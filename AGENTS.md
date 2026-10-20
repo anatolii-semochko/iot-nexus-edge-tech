@@ -1,0 +1,199 @@
+# nexus-edge-tech - AGENTS.md
+
+The public website of the Nexus Edge platform: **nexus-edge.tech**. The
+living technical reference of this repo - keep it current with every
+change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
+(Ukrainian); if the two disagree on this repo's state, this file wins.
+
+## 1. What the site is
+
+- A product site with a technical look: a home page of full-width
+  scrolling blocks (the first one dark, with Nexus Edge screenshots /
+  short videos), the platform's features, solutions built on it (the
+  aquarium first; green energy and heating as demos), a footer.
+- Lower-level pages - the technical side of Nexus Edge (features to
+  stress - from the content base, section 6).
+- **Docs** (`/docs`) - how to work with the system (help), in depth.
+- **Library** - the public catalog of DNPs (Device / Node / Process
+  packages): generated from the Nexus Edge repo at build time.
+- **Demo** - links to the live panels at `demo.nexus-edge.tech` (a shared
+  read-only Nexus Edge instance with simulations, reset nightly - the
+  separate Nexus Edge Demo project).
+
+## 2. Decisions (2026-10-17)
+
+- Static-first: **Astro** (pages, React islands only where interaction
+  needs them) + **Starlight** (the docs: search, navigation, i18n, dark
+  theme). No backend, no database, no admin panel - content is generated
+  and maintained in git (by Claude; an admin can be added if ever needed).
+- Languages: **en** (default, at `/`), **es**, **de**, **uk** (at
+  `/es/`, `/de/`, `/uk/`); the browser's language detected on the first
+  visit, the choice remembered, a switcher on every page; hreflang on
+  every page.
+- SEO / AI search: sitemap, hreflang, JSON-LD (SoftwareApplication,
+  Organization, FAQ where it fits), Open Graph / Twitter cards, `llms.txt`.
+- Hosting: the static build on Cloudflare Pages (or the demo's VPS behind
+  Caddy); DNS / proxy - Cloudflare. The demo NE - a small EU VPS, only its
+  UI exposed.
+- Domains: `nexus-edge.tech` (site), `nexus-edge.tech/docs` (docs),
+  `demo.nexus-edge.tech` (live panels).
+
+## 3. Content model (planned - stage A3)
+
+- Astro content collections with typed schemas: pages and docs as
+  Markdown / MDX per language; features, solutions, screenshots as data
+  (YAML / JSON); components render them - a data-configured template, not
+  hand-written HTML per page.
+- Generated at build: the Library catalog and parts of the docs from the
+  Nexus Edge repo (`library.json`, DNP READMEs / docs) - always current.
+- Incremental updates, not a rewrite: the last Nexus Edge commit the
+  content was synced to is recorded in the repo; a sync updates only the
+  pages its changes touch. A translation records the hash of the English
+  source it was made from - only changed pages are retranslated.
+- One glossary of terms (DNP, WEM, node, process, ...) for all languages.
+
+## 4. Tooling
+
+- `/site-content` (Claude command, planned - stage E) - update the
+  content from the Nexus Edge changes since the last sync, with the
+  glossary and tone rules.
+- `/capture-screens` (iot `.claude/commands/`) - re-takes the screenshots
+  from the demo: `scripts/capture-screens.mjs` - every frame of
+  `scripts/screens.json` ({name, path, width, height, themes?, clickText?,
+  waitMs?, js?}) as an anonymous demo visitor (a fresh headless Chrome
+  profile, closed over CDP), into `src/assets/screens/<name>.png`
+  (`-dark` for a dark frame); `.env` `CAPTURE_DEMO_URL`,
+  `CAPTURE_CHROME_BIN`, `CAPTURE_DEBUG_PORT`. The NE UI is English only -
+  one frame serves every language. Videos - later.
+
+## 5. Conventions
+
+- Code, comments, file names - English; no emoji outside UI content.
+- No hardcoded config (hosts, URLs, keys) - `.env` / config files.
+- Accessibility and performance first: semantic HTML, keyboard reachable,
+  `prefers-reduced-motion` respected, images responsive (AVIF / WebP),
+  no layout shift, Lighthouse 95+ as the bar.
+- Commit only when asked; pushing is the user's.
+
+## 6. Sources of the content
+
+- `../CONTENT_DETAILS.txt` - the user's notes on what to stress (raw,
+  unstructured, growing) - the base, together with the analysis of the
+  Nexus Edge repos and docs (`../nexus-edge/AGENTS.md`, `README.md`,
+  `docs/`, the Library).
+- Filling the site with content is a later stage (E) - after the user's
+  list of features is complete.
+
+## 7. Structure (stage A3)
+
+- `astro.config.mjs` - Starlight owns the i18n (en at the root, es / de /
+  uk prefixed) and serves the docs at `/docs` (`src/content/docs/docs/`,
+  `src/content/docs/<lang>/docs/`); `.env` is loaded for the config
+  (`vite.loadEnv`); sitemap with hreflang.
+- `src/i18n/config.ts` - the locales, `localizePath`, `splitLocale`,
+  `prefixedLocales` (the `[lang]` routes' static paths). `src/i18n/ui.ts`
+  - the product pages' copy per language, one typed shape (a missing key
+  is a type error); draft copy until stage E.
+- Routes: `src/pages/<page>.astro` (en) and `src/pages/[lang]/<page>.astro`
+  are one-line wrappers of `src/views/<Page>.astro` (Home, Platform,
+  Solutions, Library, LibraryItem, Demo) - one view per page for every
+  language.
+- `src/layouts/Site.astro` - the head (title, description, canonical,
+  hreflang + x-default, Open Graph, JSON-LD), the header, the footer, the
+  language script: a remembered choice (localStorage `ne-lang`) wins; a
+  first visit to an English page goes to the browser's language once.
+- `src/components/` - `Logo` (concept 01 "Nexus node"), `Header` (on a
+  phone the sections scroll sideways under the brand), `LanguageSwitcher`
+  (a native `<details>` menu - no script to open), `Footer`.
+- `src/styles/global.css` - the design tokens (design B "Blueprint": light
+  pages on a blueprint grid, dark hero / footer; IBM Plex via fontsource -
+  no third-party font requests); `src/styles/starlight.css` - the docs in
+  the same type and accent.
+- `src/lib/library.ts` - the Library from the CORE repo
+  (`NEXUS_EDGE_PATH`/devices): `library.json`, the kind by folder,
+  `node.yaml` supports / devices by role, `docs/README.md` (marked); the
+  slug - the catalog id; "Source" links - `PUBLIC_CORE_REPO_URL` /
+  `PUBLIC_CORE_REPO_BRANCH`. Only the public CORE.
+- `src/pages/robots.txt.ts`, `src/pages/llms.txt.ts` - by `SITE_URL`.
+- `src/assets/screens/` - real NE screens (optimized by astro:assets),
+  from the demo (`/capture-screens`): `dashboard`, `aquarium-panel`,
+  `ai-assistant` (a showcase conversation).
+- Checked: the build (133 pages), every page at 390 px without a page-wide
+  horizontal scroll (a headless browser with device emulation - a plain
+  headless window is never narrower than ~500 px).
+- Known: a README's relative links / images inside CORE are not rewritten
+  yet.
+
+## 8. The demo (`demo/`, B2 - 2026-10-19)
+
+A Nexus Edge target project (generated by nexus-edge `make new-project`,
+no git of its own - part of this repo) built on `nexus-edge-aquarium`
+(nexus-edge AGENTS.md "Several project roots"):
+
+- `.env` `AQUARIUM_PATH` - the aquarium checkout. Its `plugins/`,
+  `migrations/`, `extra-res/` are the first root ("aquarium") of
+  `EXTRA_API_PLUGINS_DIR` / `EXTRA_PROCESS_PLUGINS_DIR` /
+  `EXTRA_MIGRATIONS_DIR` / `EXTRA_RES_DIR`, the demo's own the second
+  ("demo"); the UI image copies the aquarium's plugins, then the demo's
+  (`apps/ui/Dockerfile`, a second named build context).
+- Stack `nexus-edge-demo` (UI 8082, API 3123 - `.env`), `make up-all`.
+- `DEMO_MODE=true`: every visitor - the read-only `demo` account with an
+  anonymous visitor id; the admin signs in at `/#/login`. The AI for
+  visitors (`DEMO_AI_ENABLED`) - reading tools only, a shared daily budget
+  (`DEMO_AI_DAILY_TOKENS`); the visitors' conversations are removed nightly
+  (`DEMO_RESET_AT`); logs kept `LOG_RETENTION_DAYS`, raw samples
+  `SAMPLES_RETENTION_DAYS`.
+- `migrations/` (after the aquarium's; by names / `seed_key`, never ids):
+  `001_demo_fleet` - three aquariums kept (Planted Tank, Community Tank,
+  Betta Bowl), the rest of the aquarium's fleet and its control node
+  removed; `002_demo_light_profile` - the main light's daily profile "Demo
+  Day" (its own curve - the "Natural Day" shape scaled to the demo
+  light's 20 W channels, so no period clips a channel - and the periods
+  Moonlight / Sunrise / Sunny Day / Sunset); `003_demo_light_on` - the
+  light on, 600 Wh a day; `004_demo_dashboard` - the Dashboard cards (the
+  three aquariums, the light, the weather, the resources, a System folder);
+  `005_demo_planted_tank_wide` - Planted Tank opens fit-width (the site's
+  hero frame); `006_demo_ai_assistants` - the AI assistants (the whole
+  system, Planted Tank, the light) on the default AI connection;
+  `007_demo_all_simulated` - every node simulated (no hardware - else the
+  light's simulation idles and every channel reports 0 W);
+  `008_demo_weather_forecast` - the weather's forecast location (Kassel,
+  provisional) - the simulated weather node follows a real forecast;
+  `009_demo_grid_connection` - the grid meter (node `grid-meter-01`, 7
+  devices - `extra-res/devices/grid-meter-devices.yaml`) and the
+  energy-grid process "Grid Connection" (dynamic tariff on DE-LU day-ahead
+  prices, direct marketing, Europe/Berlin); `010_demo_energy_field` -
+  the Energy Field: 37 nodes (Field 1 - 14 PV blocks of 12 kWp + 3
+  ANTARIS 6.5 kW, Field 2 - 8 blocks + 1 ANTARIS 3.5 kW, Workshop roof - 6
+  blocks; 4 battery units 67 kWh / 60 kW; the site consumption 35 kW base,
+  150 kW weekday peak, 55 kW weekend), 154 devices
+  (`extra-res/devices/energy-field-devices.yaml`), the energy-field process
+  "Energy Field" (Auto, reserve 20 %), the grid limits 250 / 300 kW -
+  generated by `scripts/gen-energy-field.py` (the layout at its top; edit
+  there, never the outputs); `011_demo_energy_card` - the Dashboard card
+  "Energy" (the scene, the "summary" picture) after the main light.
+- The AI: `.env` `OPENAI_API_KEY` / `OPENAI_MODEL` - imported as the default
+  connection at the api's start while there is none (kept in `.env`, so a
+  recreated database gets it again).
+- The showcase conversations - real ones: the admin signs in (`/#/login`,
+  or the visitor's menu "Sign in"), talks to the assistants and marks a
+  conversation with the star ("Show in demo"); visitors read them, start
+  their own. They live in the database, not in migrations - on a new
+  database (the VPS) made again the same way. Now: "Installation status",
+  "Planted Tank health", "Today's light plan".
+- The demo database is disposable: recreating its volume
+  (`nexus-edge-demo_postgres-data`) replays every migration. Known: on that
+  first start a few `POST /series/declare` 500s - the orchestrator ticks the
+  aquarium's seeded processes before `001` removes them; they stop by
+  themselves.
+
+## 9. Status
+
+- 2026-10-17: the repo prepared; the design chosen (logo 01, home B); the
+  skeleton of all sections in four languages (A3). Next: the demo project
+  (`demo/` here - a Nexus Edge target project, the aquarium as a
+  dependency), the screenshots pipeline (A4), the deploy (A5).
+- 2026-10-19: the demo (`demo/`, section 8) runs locally - three
+  aquariums, the light on its daily profile, the AI with three showcase
+  conversations; the screenshots taken from it (A4). Next: the deploy (A5),
+  videos.

@@ -1,0 +1,13 @@
+---
+import LibraryItem from "../../../views/LibraryItem.astro";
+import { prefixedLocales } from "../../../i18n/config";
+import { libraryItems } from "../../../lib/library";
+
+export function getStaticPaths() {
+  return prefixedLocales().flatMap(({ params, props }) =>
+    libraryItems().map((item) => ({ params: { ...params, slug: item.slug }, props: { ...props, item } })),
+  );
+}
+const { locale, item } = Astro.props;
+---
+<LibraryItem locale={locale} item={item} />

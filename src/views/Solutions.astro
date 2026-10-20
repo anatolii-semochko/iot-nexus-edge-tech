@@ -1,0 +1,43 @@
+---
+// Solutions built on Nexus Edge - the aquarium live, the energy demos next.
+import { Image } from "astro:assets";
+import Site from "../layouts/Site.astro";
+import type { Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
+import dashboard from "../assets/screens/dashboard.png";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale);
+const demoUrl = import.meta.env.PUBLIC_DEMO_URL ?? "#";
+---
+<Site locale={locale} path="/solutions/" title={s.solutions.title} description={s.solutions.lead}>
+  <section class="dark page-hero"><div class="wrap"><h1>{s.solutions.title}</h1><p class="lead">{s.solutions.lead}</p></div></section>
+  <section class="blueprint section">
+    <div class="wrap cols">
+      <div class="card big">
+        <div class="tag">{s.solutions.live}</div>
+        <h2>{s.solutions.aquarium.title}</h2>
+        <p>{s.solutions.aquarium.text}</p>
+        <Image src={dashboard} alt="The Nexus Edge dashboard with several aquariums" widths={[560, 900, 1440]} sizes="(max-width: 900px) 90vw, 760px" class="shot" />
+        <a class="btn btn-dark" href={demoUrl}>{s.cta.demo}</a>
+      </div>
+      <div class="side">
+        <div class="card next"><div class="tag">{s.solutions.next}</div><h3>{s.solutions.energy.title}</h3><p>{s.solutions.energy.text}</p></div>
+        <div class="card next"><div class="tag">{s.solutions.next}</div><h3>{s.solutions.heating.title}</h3><p>{s.solutions.heating.text}</p></div>
+      </div>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 72px 0; }
+  .page-hero .wrap { display: flex; flex-direction: column; gap: 16px; }
+  .cols { display: flex; flex-wrap: wrap; gap: 24px; }
+  .big { flex: 2 1 560px; min-width: 0; gap: 16px; }
+  .big .btn { align-self: flex-start; }
+  .side { flex: 1 1 300px; display: flex; flex-direction: column; gap: 24px; }
+  .next { flex-grow: 1; border-style: dashed; }
+</style>

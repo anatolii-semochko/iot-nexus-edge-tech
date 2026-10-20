@@ -1,0 +1,35 @@
+// The site's languages (AGENTS.md section 2): English at the root, the
+// others under their prefix. Starlight owns the docs' i18n with the same
+// set (astro.config.mjs); the product pages route by these helpers.
+
+export const LOCALES = ["en", "es", "de", "uk"] as const;
+export type Locale = (typeof LOCALES)[number];
+export const DEFAULT_LOCALE: Locale = "en";
+
+export const LOCALE_LABELS: Record<Locale, string> = {
+  en: "English",
+  es: "Español",
+  de: "Deutsch",
+  uk: "Українська",
+};
+
+// the short form the switcher shows
+export const LOCALE_SHORT: Record<Locale, string> = { en: "EN", es: "ES", de: "DE", uk: "UK" };
+
+/** The non-default locales - the `[lang]` routes' static paths. */
+export const prefixedLocales = () => LOCALES.filter((l) => l !== DEFAULT_LOCALE).map((lang) => ({ params: { lang }, props: { locale: lang } }));
+
+/** A site path ("/platform/") in a locale ("/de/platform/"). */
+export function localizePath(path: string, locale: Locale): string {
+  const clean = path.startsWith("/") ? path : `/${path}`;
+  return locale === DEFAULT_LOCALE ? clean : `/${locale}${clean === "/" ? "/" : clean}`;
+}
+
+/** The locale a URL path is in, and the path without the locale prefix. */
+export function splitLocale(pathname: string): { locale: Locale; path: string } {
+  const [, first, ...rest] = pathname.split("/");
+  if ((LOCALES as readonly string[]).includes(first) && first !== DEFAULT_LOCALE) {
+    return { locale: first as Locale, path: `/${rest.join("/")}` };
+  }
+  return { locale: DEFAULT_LOCALE, path: pathname };
+}

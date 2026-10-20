@@ -1,0 +1,50 @@
+---
+// The site footer (dark).
+import Logo from "./Logo.astro";
+import { LOCALES, LOCALE_SHORT, localizePath, type Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+const { locale, path } = Astro.props;
+const s = t(locale);
+const demoUrl = import.meta.env.PUBLIC_DEMO_URL ?? "#";
+const repoUrl = import.meta.env.PUBLIC_CORE_REPO_URL;
+---
+<footer class="dark site-footer">
+  <div class="wrap cols">
+    <div class="col">
+      <div class="brand"><Logo size={24} /> Nexus Edge</div>
+      <p>{s.footer.tagline}</p>
+    </div>
+    <div class="col">
+      <div class="head">{s.footer.product}</div>
+      <a href={localizePath("/platform/", locale)}>{s.nav.platform}</a>
+      <a href={localizePath("/solutions/", locale)}>{s.nav.solutions}</a>
+      <a href={demoUrl}>{s.nav.demo}</a>
+    </div>
+    <div class="col">
+      <div class="head">{s.footer.developers}</div>
+      <a href={localizePath("/docs/", locale)}>{s.nav.docs}</a>
+      <a href={localizePath("/library/", locale)}>{s.nav.library}</a>
+      {repoUrl && <a href={repoUrl}>GitHub</a>}
+    </div>
+    <div class="col">
+      <div class="head">{s.nav.language}</div>
+      <div class="langs">{LOCALES.map((l) => <a href={localizePath(path, l)} hreflang={l} data-lang={l}>{LOCALE_SHORT[l]}</a>)}</div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { color: var(--muted-on-dark); font-size: 15px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; padding-top: 48px; padding-bottom: 48px; }
+  .col { display: flex; flex-direction: column; gap: 10px; }
+  .col p { margin: 0; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text-on-dark); font-weight: 600; }
+  .head { color: var(--text-on-dark); font-weight: 600; }
+  a { color: var(--muted-on-dark); text-decoration: none; }
+  .langs { display: flex; gap: 14px; font-family: var(--mono); }
+</style>

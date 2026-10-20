@@ -1,0 +1,62 @@
+---
+// One Library package: what it is, what it works with, its devices by
+// role (a node), its README (from CORE), a link to its source.
+import Site from "../layouts/Site.astro";
+import { localizePath, type Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
+import type { LibraryItem } from "../lib/library";
+
+interface Props {
+  locale: Locale;
+  item: LibraryItem;
+}
+const { locale, item } = Astro.props;
+const s = t(locale);
+---
+<Site locale={locale} path={`/library/${item.slug}/`} title={item.name} description={item.description}>
+  <section class="dark page-hero">
+    <div class="wrap">
+      <a class="back" href={localizePath("/library/", locale)}>{s.library.back}</a>
+      <div class="eyebrow">{s.library.kinds[item.kind]}</div>
+      <h1>{item.name}</h1>
+      <p class="lead">{item.description}</p>
+      {item.sourceUrl && <a class="btn btn-ghost" href={item.sourceUrl}>{s.library.source}</a>}
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap body">
+      {(item.supports.length > 0 || item.roles.length > 0) && (
+        <aside class="facts">
+          {item.supports.length > 0 && (
+            <div><h2>{s.library.supports}</h2><ul class="chips">{item.supports.map((x) => <li>{x}</li>)}</ul></div>
+          )}
+          {item.roles.length > 0 && (
+            <div><h2>{s.library.roles}</h2><dl>{item.roles.map((r) => <><dt>{r.role}</dt><dd>{r.type}</dd></>)}</dl></div>
+          )}
+        </aside>
+      )}
+      {item.readmeHtml && <article class="readme" lang="en" set:html={item.readmeHtml} />}
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 56px 0; }
+  .page-hero .wrap { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .back { font-family: var(--mono); font-size: 14px; color: var(--muted-on-dark); text-decoration: none; }
+  .body { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+  .facts { flex: 1 1 260px; display: flex; flex-direction: column; gap: 28px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .facts h2 { font-size: 15px; font-family: var(--mono); font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .chips li { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--mono); font-size: 13px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font-size: 14px; }
+  dt { font-family: var(--mono); }
+  dd { margin: 0; color: var(--muted); }
+  .readme { flex: 999 1 560px; min-width: 0; }
+  .readme :global(pre) { overflow-x: auto; padding: 14px; background: var(--ink); color: var(--text-on-dark); border-radius: 8px; font-size: 14px; }
+  .readme :global(code) { font-family: var(--mono); font-size: 0.9em; }
+  .readme :global(table) { display: block; overflow-x: auto; border-collapse: collapse; }
+  .readme :global(th), .readme :global(td) { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+  .readme :global(h1) { font-size: 32px; margin: 0 0 16px; }
+  .readme :global(h2) { font-size: 24px; margin: 32px 0 12px; }
+</style>

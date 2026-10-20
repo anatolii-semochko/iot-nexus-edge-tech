@@ -1,0 +1,8 @@
+---
+import Platform from "../../views/Platform.astro";
+import { prefixedLocales } from "../../i18n/config";
+
+export const getStaticPaths = prefixedLocales;
+const { locale } = Astro.props;
+---
+<Platform locale={locale} />

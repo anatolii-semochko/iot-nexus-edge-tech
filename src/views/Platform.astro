@@ -1,0 +1,26 @@
+---
+// Platform - what Nexus Edge is made of (draft copy; the full technical
+// pages come with stage E).
+import Site from "../layouts/Site.astro";
+import type { Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale);
+---
+<Site locale={locale} path="/platform/" title={s.platform.title} description={s.platform.lead}>
+  <section class="dark page-hero"><div class="wrap"><h1>{s.platform.title}</h1><p class="lead">{s.platform.lead}</p></div></section>
+  <section class="blueprint section">
+    <div class="wrap grid-cards">
+      {s.platform.items.map((i) => <div class="card"><h3>{i.title}</h3><p>{i.text}</p></div>)}
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 72px 0; }
+  .page-hero .wrap { display: flex; flex-direction: column; gap: 16px; }
+</style>

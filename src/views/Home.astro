@@ -1,0 +1,139 @@
+---
+// The home page - design "B Blueprint" (chosen 2026-10-17): a dark hero
+// with a strip of real screens, the device -> node -> process -> people flow
+// on the blueprint grid, the AI assistant, a Library teaser, the demo call.
+import { Image } from "astro:assets";
+import Site from "../layouts/Site.astro";
+import { localizePath, type Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
+import { libraryItems } from "../lib/library";
+import aquarium from "../assets/screens/aquarium-panel.png";
+import dashboard from "../assets/screens/dashboard.png";
+import assistant from "../assets/screens/ai-assistant.png";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale);
+const demoUrl = import.meta.env.PUBLIC_DEMO_URL ?? "#";
+const site = Astro.site?.href ?? "";
+const teaser = libraryItems().filter((i) => i.kind === "node").slice(0, 4);
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "Organization", name: "Nexus Edge", url: site, logo: new URL("/favicon.svg", site || "http://localhost").href },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Nexus Edge",
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Linux",
+    description: s.meta.description,
+    url: site,
+  },
+];
+---
+<Site locale={locale} path="/" jsonLd={jsonLd}>
+  <section class="dark hero">
+    <div class="wrap hero-text">
+      <div class="eyebrow">{s.home.eyebrow}</div>
+      <h1>{s.home.title}</h1>
+      <p class="lead">{s.home.lead}</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href={demoUrl}>{s.cta.demo}</a>
+        <a class="btn btn-ghost" href={localizePath("/docs/", locale)}>{s.cta.docs}</a>
+      </div>
+    </div>
+    <div class="wrap strip">
+      <Image src={dashboard} alt="" widths={[300, 600]} sizes="300px" class="side" loading="eager" />
+      <Image src={aquarium} alt="A Nexus Edge live panel: an aquarium's light schedule and water gauges" widths={[560, 900, 1440]} sizes="(max-width: 900px) 90vw, 680px" class="main" loading="eager" fetchpriority="high" />
+      <Image src={assistant} alt="" widths={[300, 600]} sizes="300px" class="side" loading="eager" />
+    </div>
+  </section>
+
+  <section class="blueprint section rule">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{s.home.flowEyebrow}</div>
+        <h2>{s.home.flowTitle}</h2>
+      </div>
+      <div class="grid-cards">
+        {s.home.flow.map((f) => (
+          <div class="card">
+            <div class="tag">{f.tag}</div>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="split-text">
+        <div class="eyebrow">{s.home.aiEyebrow}</div>
+        <h2>{s.home.aiTitle}</h2>
+        <p class="lead">{s.home.aiLead}</p>
+        <ul class="points">{s.home.aiPoints.map((p) => <li>{p}</li>)}</ul>
+      </div>
+      <Image src={assistant} alt="The AI assistant answering a question about the system" widths={[560, 900, 1440]} sizes="(max-width: 900px) 90vw, 640px" class="shot split-img" />
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap stack">
+      <div class="row bar-head">
+        <div>
+          <div class="eyebrow">{s.home.libraryEyebrow}</div>
+          <h2>{s.home.libraryTitle}</h2>
+        </div>
+        <a class="more" href={localizePath("/library/", locale)}>{s.cta.library}</a>
+      </div>
+      <div class="grid-cards">
+        {teaser.map((i) => (
+          <a class="card link" href={localizePath(`/library/${i.slug}/`, locale)}>
+            <div class="tag">{i.kind}</div>
+            <h3>{i.name}</h3>
+            <p>{i.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="blueprint section">
+    <div class="wrap row">
+      <div class="head">
+        <h2>{s.home.demoTitle}</h2>
+        <p class="lead">{s.home.demoLead}</p>
+      </div>
+      <a class="btn btn-dark" href={demoUrl}>{s.cta.demo}</a>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .hero { padding-top: 72px; overflow: hidden; }
+  .hero-text { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; }
+  .hero-text h1 { max-width: 960px; }
+  .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 8px 0 40px; }
+  .strip { display: flex; gap: 20px; align-items: flex-end; justify-content: center; }
+  .strip :global(img) { display: block; border: 1px solid var(--line-dark-strong); border-bottom: none; border-radius: 12px 12px 0 0; }
+  .strip :global(.main) { flex: 0 1 680px; min-width: 0; width: 680px; }
+  .strip :global(.side) { flex: 0 0 300px; width: 300px; opacity: 0.85; }
+  @media (max-width: 900px) { .strip :global(.side) { display: none; } }
+  .rule { border-bottom: 1px solid var(--line); }
+  .stack { display: flex; flex-direction: column; gap: 40px; }
+  .head { display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+  .bar-head { align-items: flex-end; }
+  .bar-head > div { display: flex; flex-direction: column; gap: 12px; }
+  .split { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .split-text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; }
+  .split :global(.split-img) { flex: 1 1 560px; min-width: 0; }
+  .points { margin: 0; padding-left: 20px; line-height: 1.9; color: #2b3846; }
+  .white { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .more { font-weight: 600; color: var(--amber-on-light); text-decoration: none; }
+  .link { text-decoration: none; color: inherit; }
+  .link:hover { border-color: var(--amber-on-light); color: inherit; }
+</style>

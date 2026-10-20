@@ -1,0 +1,54 @@
+---
+// The site header (dark - it sits on the dark hero): the mark, the
+// sections, the language switcher, the live demo. `path` - the current
+// page without its locale prefix (the switcher keeps the page).
+import Logo from "./Logo.astro";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import { localizePath, type Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+const { locale, path } = Astro.props;
+const s = t(locale);
+const demoUrl = import.meta.env.PUBLIC_DEMO_URL ?? "#";
+// `to` - the page without the locale prefix (compared with `path` for the current section)
+const links = [
+  { to: "/platform/", label: s.nav.platform },
+  { to: "/solutions/", label: s.nav.solutions },
+  { to: "/library/", label: s.nav.library },
+  { to: "/docs/", label: s.nav.docs },
+];
+---
+<header class="dark site-header">
+  <nav aria-label="Main" class="wrap bar">
+    <a href={localizePath("/", locale)} class="brand"><Logo size={28} /> Nexus Edge</a>
+    <ul class="links">
+      {links.map((l) => <li><a href={localizePath(l.to, locale)} aria-current={path.startsWith(l.to) ? "page" : undefined}>{l.label}</a></li>)}
+    </ul>
+    <div class="actions">
+      <LanguageSwitcher locale={locale} path={path} />
+      <a class="btn btn-primary" href={demoUrl}>{s.nav.demo}</a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .site-header { border-bottom: 1px solid var(--line-dark); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 14px; padding-bottom: 14px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; text-decoration: none; color: var(--text-on-dark); }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 20px; flex-grow: 1; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  .links a { color: var(--soft-on-dark); text-decoration: none; display: inline-block; padding: 10px 0; }
+  .links a[aria-current="page"] { color: var(--text-on-dark); box-shadow: inset 0 -2px 0 var(--amber); }
+  .actions { display: flex; align-items: center; gap: 12px; }
+  .actions .btn { min-height: 44px; }
+  /* a phone: the sections go to a row of their own under the brand, scrolled sideways */
+  @media (max-width: 760px) {
+    .links { order: 3; flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; gap: 20px; }
+    .links a { white-space: nowrap; }
+    .actions { margin-left: auto; }
+    .actions .btn { padding: 0 14px; }
+  }
+</style>

@@ -1,0 +1,21 @@
+/* The docs (Starlight) in the site's design system - IBM Plex, the amber
+   accent, the ink / paper grounds (styles/global.css tokens). */
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+
+:root {
+  --sl-font: "IBM Plex Sans", system-ui, sans-serif;
+  --sl-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --sl-color-accent-low: #3a2a05;
+  --sl-color-accent: #c77a00;
+  --sl-color-accent-high: #ffd58a;
+  --sl-color-black: #0a0e13;
+}
+:root[data-theme="light"] {
+  --sl-color-accent-low: #ffe8bd;
+  --sl-color-accent: #9a5f00;
+  --sl-color-accent-high: #4a2e00;
+  --sl-color-white: #0e141b;
+  --sl-color-bg: #f5f7f9;
+}

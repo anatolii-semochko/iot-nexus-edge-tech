@@ -1,0 +1,40 @@
+# The production entry (deploy/docker-compose.prod.yml's caddy service):
+# HTTPS with automatic certificates (Let's Encrypt) for the site and the
+# demo; the demo's UI container (nginx) serves the panel and proxies /api
+# and /ws to the stack itself - Caddy only terminates TLS in front of it.
+{
+	email {$ACME_EMAIL}
+}
+
+(security) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}
+
+# The site - the static Astro build
+{$SITE_DOMAIN} {
+	import security
+	root * /srv/site
+	encode zstd gzip
+	try_files {path} {path}/index.html {path}.html
+	file_server
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}
+
+www.{$SITE_DOMAIN} {
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}
+
+# The live demo - the panel and its API / live feed (WebSocket) through the UI container
+{$DEMO_DOMAIN} {
+	import security
+	encode zstd gzip
+	reverse_proxy ui:80
+}

@@ -1,0 +1,110 @@
+# Production deployment - nexus-edge.tech and its demo
+
+One server (Hetzner Cloud CX33 - 4 vCPU, 8 GB RAM, 80 GB, Germany; iot
+AGENTS_TO_DO.md 2026-10-21) runs both: the static site and the demo stack
+(nexus-edge + the aquarium + the demo - the same compose files as on the
+laptop) behind Caddy - HTTPS with automatic certificates, the only thing
+published on the host (80 / 443). The processes run continuously; the
+Ledger's journal, the learning and the AI's daily report accumulate.
+
+| File | What |
+|---|---|
+| `docker-compose.prod.yml` | the production override of `demo/`'s compose: no host ports, `restart: unless-stopped`, the `caddy` service |
+| `Caddyfile` | the site (`/srv/site` - the Astro build), `www` -> the site, the demo (`ui:80` - its nginx proxies `/api`, `/ws`) |
+| `deploy.env.example` | the deployment's settings (repositories, branches, domains, TLS contact, backups) -> `/opt/nexus-edge/deploy.env` |
+| `scripts/server-setup.sh` | once, as root, on a fresh Ubuntu 24.04: updates, firewall, fail2ban, swap, Docker, the `nexus` user, the GitHub deploy key |
+| `scripts/make-env.sh` | once: `demo/.env` from `demo/.env.example` - secrets generated, the production values set (called by deploy.sh) |
+| `scripts/deploy.sh` | each deployment: the repositories to their branches, the site built, the stack built and started |
+| `scripts/backup.sh` | nightly: the demo's database and media, kept 14 days |
+
+## 1. The server and the names
+
+1. Hetzner Cloud -> a project -> Add server: location Nuremberg or
+   Falkenstein, image Ubuntu 24.04, type **CX33**, your SSH key, (optional)
+   Backups. Note its IPv4 / IPv6.
+2. DNS of `nexus-edge.tech`: A (and AAAA) records for `@`, `www`, `demo` ->
+   the server. Caddy gets the certificates once they resolve.
+
+## 2. The repositories
+
+The server pulls the three repositories over SSH with one read-only deploy
+key. `nexus-edge-tech` has no remote yet - create a private GitHub
+repository `iot-nexus-edge-tech` and push it (`main` and `development`).
+Push the branches `deploy.env` names (`CORE_BRANCH`, `AQUARIUM_BRANCH`,
+`TECH_BRANCH`).
+
+## 3. Prepare the server (once)
+
+```sh
+scp deploy/scripts/server-setup.sh root@SERVER:
+ssh root@SERVER bash server-setup.sh
+```
+
+It prints the deploy key - add it in each repository: Settings -> Deploy
+keys -> Add (read only). From now on log in as `nexus@SERVER`.
+
+## 4. Deploy
+
+```sh
+ssh nexus@SERVER
+git clone git@github.com:anatolii-semochko/iot-nexus-edge-tech.git /opt/nexus-edge/nexus-edge-tech
+cp /opt/nexus-edge/nexus-edge-tech/deploy/deploy.env.example /opt/nexus-edge/deploy.env
+nano /opt/nexus-edge/deploy.env          # branches, domains, e-mail
+/opt/nexus-edge/nexus-edge-tech/deploy/scripts/deploy.sh
+```
+
+The first run creates `demo/.env` (secrets generated, mode 600). Then:
+
+- `nano /opt/nexus-edge/nexus-edge-tech/demo/.env` - set `OPENAI_API_KEY`
+  (and `OPENAI_MODEL`); run `deploy.sh` again (or `docker compose ... up -d
+  api`).
+- The admin's first password - `grep ^ADMIN_DEFAULT_PASSWORD demo/.env`;
+  sign in at `https://demo.nexus-edge.tech/#/login` and change it.
+
+Every update: push, then `deploy.sh` on the server (only what changed is
+rebuilt; the migrations run at the API's start; the data stays).
+
+## 5. Your laptop's demo -> the server (optional, once)
+
+The server starts from the migrations (the demo's seed). To carry over what
+the laptop's demo holds (your manual settings, the showcase conversations,
+the Ledger's journal and samples):
+
+```sh
+# on the laptop
+docker exec nexus-edge-demo-postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > demo.dump
+grep ^AI_SECRETS_KEY nexus-edge-tech/demo/.env      # the stored AI keys are encrypted with it
+scp demo.dump nexus@SERVER:/tmp/
+# on the server (after the first deploy)
+cd /opt/nexus-edge/nexus-edge-tech/demo
+C="docker compose -f docker-compose.yml -f docker-compose.edgex.yml -f ../deploy/docker-compose.prod.yml"
+$C stop api orchestrator
+docker exec -i nexus-edge-demo-postgres sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --no-owner' < /tmp/demo.dump
+nano .env                                  # AI_SECRETS_KEY = the laptop's
+$C up -d api orchestrator
+```
+
+## 6. Backups
+
+```sh
+crontab -e     # as nexus
+30 2 * * * /opt/nexus-edge/nexus-edge-tech/deploy/scripts/backup.sh >> /opt/nexus-edge/backup.log 2>&1
+```
+
+Copy them off the server too (Hetzner's server backups - the server's
+option, or a Storage Box).
+
+## 7. Operations
+
+```sh
+cd /opt/nexus-edge/nexus-edge-tech/demo
+C="docker compose -f docker-compose.yml -f docker-compose.edgex.yml -f ../deploy/docker-compose.prod.yml"
+$C ps                 # the state
+$C logs -f api        # a service's log
+$C restart orchestrator
+docker stats --no-stream
+```
+
+The stack restarts by itself after a crash or a reboot. The nightly reset
+(`DEMO_RESET_AT=03:00`) removes the visitors' conversations; the demo shows
+its units as if real (`DEMO_HIDE_SIMULATION=true`).

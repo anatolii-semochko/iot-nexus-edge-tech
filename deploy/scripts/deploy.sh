@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Deploys (or updates) the site and the demo on the server, as the deploy
+# user:  /opt/nexus-edge/nexus-edge-tech/deploy/scripts/deploy.sh
+# (the first time - from a fresh clone of nexus-edge-tech). Each run: the
+# three repositories to their deploy branches, demo/.env created once
+# (make-env.sh), the static site built, the demo stack built and started
+# with the production override (Caddy in front), unused images pruned.
+# The databases and their migrations are the stack's own - nothing here
+# touches the data.
+set -euo pipefail
+DEPLOY_ENV=${DEPLOY_ENV:-/opt/nexus-edge/deploy.env}
+# shellcheck disable=SC1090
+. "$DEPLOY_ENV"
+
+sync_repo() { # url branch dir
+  if [ -d "$3/.git" ]; then
+    git -C "$3" fetch --prune origin
+    git -C "$3" checkout -q "$2"
+    git -C "$3" reset -q --hard "origin/$2"
+  else
+    git clone -q --branch "$2" "$1" "$3"
+  fi
+  echo "$(basename "$3"): $(git -C "$3" log -1 --format='%h %s')"
+}
+sync_repo "$CORE_REPO" "$CORE_BRANCH" "$BASE_DIR/nexus-edge"
+sync_repo "$AQUARIUM_REPO" "$AQUARIUM_BRANCH" "$BASE_DIR/nexus-edge-aquarium"
+sync_repo "$TECH_REPO" "$TECH_BRANCH" "$BASE_DIR/nexus-edge-tech"
+
+TECH="$BASE_DIR/nexus-edge-tech"
+"$TECH/deploy/scripts/make-env.sh" "$DEPLOY_ENV"
+if ! grep -q '^OPENAI_API_KEY=.\+' "$TECH/demo/.env"; then
+  echo "NOTE: OPENAI_API_KEY is empty in $TECH/demo/.env - the AI assistants stay off until it is set"
+fi
+
+# the site - the static Astro build (in a container: no Node on the host)
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp \
+  -e SITE_URL="https://$SITE_DOMAIN" -e PUBLIC_DEMO_URL="https://$DEMO_DOMAIN/" -e NEXUS_EDGE_PATH=/nexus-edge \
+  -v "$TECH:/site" -v "$BASE_DIR/nexus-edge:/nexus-edge:ro" -w /site node:22-alpine \
+  sh -c "npm ci --no-audit --no-fund && npm run build"
+
+# the demo stack behind Caddy
+cd "$TECH/demo"
+export SITE_DOMAIN DEMO_DOMAIN ACME_EMAIL
+COMPOSE=(docker compose -f docker-compose.yml -f docker-compose.edgex.yml -f ../deploy/docker-compose.prod.yml)
+"${COMPOSE[@]}" build
+"${COMPOSE[@]}" up -d
+docker image prune -f >/dev/null
+"${COMPOSE[@]}" ps --format 'table {{.Name}}\t{{.Status}}'
+echo "Deployed: https://$SITE_DOMAIN  https://$DEMO_DOMAIN"

@@ -211,7 +211,44 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   heating plant), a room shows its climate (`heatingControl.room`), its
   electricity (`energyField.meter` - 12 power-meter nodes, the field's
   sub-meters, `extra-res/devices/premises-meter-devices.yaml`), its
-  aquarium and light; the weather card at the root.
+  aquarium and light; the weather card at the root; `024_demo_buildings`
+  (`scripts/gen-buildings.py`) - a heating system per building ("Office
+  building heating", "Hangar heating" with four hall heaters), a meter per
+  building (the rooms' meters summed, `of`).
+- The estate (2026-10-23): `025_demo_estate` (`scripts/gen-estate.py`) -
+  the owner's four buildings, each its own heating system and meter: the
+  owner's house (private - "House heating": heat pump 08, buffer 4, a fan
+  coil per heated room on two floors; one meter; the planted tank with the
+  main light in the kitchen-living room, the calm tank in the study), the
+  office building (floor 1 - Reception with the cichlid tank, Facility
+  staff, Accounting, Technical department - one meter; floors 2-3 - Unit
+  2.01-3.06 let, each its meter and fan coil; heat pumps 04-07, buffers
+  2-3), the commercial workshop ("Workshop heating": heat pumps 09-13,
+  buffers 5-6, six hall heaters; one meter), the hangar (its heaters "Hall
+  heater 1-4"); the halls' heaters - the Kampmann TOP model; the office
+  building's former rooms' nodes renamed into the new rooms (history
+  kept); the Dashboard - Heating a card per system, Premises a building ->
+  floors -> rooms. `026_demo_cost_accounts` (the same script) - the
+  ledger's cost accounts: the house private, floor 1 / the workshop / the
+  hangar business, each unit a tenant (its meter and its fan coil's heat -
+  what to re-bill). `027_demo_planted_light` - the planted tank's light
+  powerful: seven 60 W channels, 1800 Wh a day. `028_demo_cichlid_light`
+  (`scripts/gen-cichlid-light.py`; the aquarium's migration 045 - every
+  light its own library) - the cichlid tank's own 3-channel light (White,
+  Blue, Red - 40 W, no plant; 700 Wh a day): its light node (the tank's
+  child) and panel, their devices
+  (`extra-res/devices/cichlid-light-devices.yaml`), "Cichlid Tank Light"
+  and its simulation, its library (Default, Daylight, Sunrise, Sunset,
+  Moonlight; the curve and the day profile "Cichlid Day"), its card in the
+  reception; `029_demo_cichlid_curve` - its curve halved (peak 50 W - the
+  Daylight white share within its 40 W channel, no conflict).
+- Later (after the first release and the hosting - the user, 2026-10-23):
+  the workshop's business - powder coating with sheet-metal work: a
+  compressor room (two screw compressors, one with a VFD, a 2-3 m3
+  receiver as the pressure store, leak tests), the compressors' heat
+  recovered into a tank (the hall, the pretreatment bath), the curing oven
+  (180-200 C, pre-heated by tariff / PV), the spray booth's ventilation
+  (VFD by mode), peak shaving; as new processes.
 - `.env` `DEMO_HIDE_SIMULATION=true` - the demo shows its units as if real
   (no simulation tint / badges in the UI; nexus-edge AGENTS.md, the demo mode).
 - The AI: `.env` `OPENAI_API_KEY` / `OPENAI_MODEL` - imported as the default

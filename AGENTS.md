@@ -265,6 +265,19 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   first start a few `POST /series/declare` 500s - the orchestrator ticks the
   aquarium's seeded processes before `001` removes them; they stop by
   themselves.
+- The Energy Ledger's past (2026-10-25): `make seed-ledger-history`
+  (`DAYS` 90) - once on a running stack (a new database too): the days
+  before the recorded ones simulated with the platform's own models
+  (`scripts/seed-ledger-history.ts` + its input query): Kassel's season,
+  clouds / wind / temperature following day to day, Hesse's holidays as
+  days off, the prices' and the consumption's shapes from the demo's own
+  samples, the forecast's errors, the batteries planned by the ledger's
+  optimiser and run on the real day; each day's record (marked `seeded`),
+  its samples and its review - the Journal, the reviews and the similar
+  days get their history; each seeded day's cost accounts scaled from a
+  recorded day of its kind (the Tenants view). Recorded days are never
+  touched; deterministic per date; `RESEED=1` makes the seeded days again. Migrations `030` (the holidays' calendar DE-HE), `031` (the AI's
+  Day Plan from 06:00 every 2 hours).
 
 ## 9. Status
 

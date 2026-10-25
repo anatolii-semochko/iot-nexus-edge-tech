@@ -1,4 +1,5 @@
-.PHONY: up down up-all down-all build logs ps restart edgex-up edgex-down sh check-version check-ports
+# seed-ledger-history - see below
+.PHONY: seed-ledger-history up down up-all down-all build logs ps restart edgex-up edgex-down sh check-version check-ports
 
 COMPOSE       := docker compose -f docker-compose.yml
 COMPOSE_FULL  := docker compose -f docker-compose.yml -f docker-compose.edgex.yml
@@ -68,3 +69,12 @@ sh:
 
 restart:
 	$(COMPOSE_FULL) restart
+
+## The Energy Ledger's simulated past (iot AGENTS_TO_DO.md 2026-10-25): DAYS (90) before the recorded ones -
+## once, on a running stack (the recorded days are never touched; scripts/seed-ledger-history.ts)
+seed-ledger-history:
+	@SRC=$$(grep -m1 '^NEXUS_EDGE_SOURCE_PATH=' .env | cut -d= -f2-); SRC=$$(cd "$$SRC" && pwd); TMP=$$(mktemp -d); \
+	$(COMPOSE) exec -T postgres sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -At' < scripts/seed-ledger-history-input.sql > $$TMP/input.json && \
+	(cd "$$SRC/apps/api" && NEXUS_EDGE_SOURCE_PATH="$$SRC" DAYS=$${DAYS:-90} RESEED=$${RESEED:-} npx tsx $(CURDIR)/scripts/seed-ledger-history.ts $$TMP/input.json) > $$TMP/seed.sql && \
+	$(COMPOSE) exec -T postgres sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -q -v ON_ERROR_STOP=1' < $$TMP/seed.sql; \
+	STATUS=$$?; rm -rf $$TMP; exit $$STATUS

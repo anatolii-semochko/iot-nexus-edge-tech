@@ -105,6 +105,7 @@ $C restart orchestrator
 docker stats --no-stream
 ```
 
-The stack restarts by itself after a crash or a reboot. The nightly reset
-(`DEMO_RESET_AT=03:00`) removes the visitors' conversations; the demo shows
-its units as if real (`DEMO_HIDE_SIMULATION=true`).
+The stack restarts by itself after a crash or a reboot. The visitors are the
+core's guest (`demo/migrations/032_demo_guest.sql`): their conversations
+are removed after a day (at `GUEST_CLEANUP_AT`, 03:00); they see the units
+as if real (the guest role has no `simulation.view`).

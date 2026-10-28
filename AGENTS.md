@@ -137,12 +137,39 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   ("demo"); the UI image copies the aquarium's plugins, then the demo's
   (`apps/ui/Dockerfile`, a second named build context).
 - Stack `nexus-edge-demo` (UI 8082, API 3123 - `.env`), `make up-all`.
-- `DEMO_MODE=true`: every visitor - the read-only `demo` account with an
-  anonymous visitor id; the admin signs in at `/#/login`. The AI for
-  visitors (`DEMO_AI_ENABLED`) - reading tools only, a shared daily budget
-  (`DEMO_AI_DAILY_TOKENS`); the visitors' conversations are removed nightly
-  (`DEMO_RESET_AT`); logs kept `LOG_RETENTION_DAYS`, raw samples
-  `SAMPLES_RETENTION_DAYS`.
+- The roles (`migrations/033_demo_roles.sql`, objects by names): Energy
+  operator, Heating operator (their plants operated, the Ledger and the
+  weather viewed), Aquarium keeper, Owner (everything viewed, no
+  simulation), Engineer (everything configured, the simulation, library,
+  backups), Administrator (built in). The guest's package - view only, each
+  with a link name for the site: Guest - Visitor (`visitor`: the weather and
+  the aquariums only - the visitors' start), Energy operator (`energy`),
+  Heating operator (`heating`), Owner (`owner`), Engineer (`engineer` - with
+  the simulation), Administrator (`admin` - everything viewed, the Users and
+  the Service pages too - a visitor sees the functions; a real system gives
+  no one these on view). `035_demo_roles_by_process.sql` (2026-10-28): the
+  operators by their processes (a process's row covers the installations it
+  uses - nexus-edge `access/usage.ts`; the heating operator 63 rows -> 6);
+  three more roles and their guest's versions - Lease manager (the Ledger
+  operated, the field and the weather viewed; `lease`), Tenant (Unit 2.01 -
+  the room operated, its meter viewed; `tenant`), Dispatcher (everything
+  viewed, the messages; `dispatcher`); Service on view for the guest's
+  engineer. Their pages (`034_demo_role_pages.sql`):
+  the operators - Dashboard, AI Assistant, Docs, messages; the keeper and
+  the owner - also Library; the engineer - all; the guest's - no messages,
+  the Visitor - the Dashboard only (no menu), the guest's engineer / admin -
+  every page. A local test account `claude-test`
+  (Administrator) - its password in `demo/.env` (TEST_USER_*; local only).
+- The visitors - the core's guest (2026-10-27; nexus-edge AGENTS.md "The
+  guest"; no `DEMO_*` any more), switched on by
+  `migrations/032_demo_guest.sql`: every visitor - a guest session of their
+  own (read only - the guest role); the admin signs in at `/#/login` or the
+  menu's "Sign in". The AI for visitors - reading tools only, 50 000 tokens
+  a day for all (the guest account's limit); their conversations public
+  (every visitor reads all, continues their own), kept a day, off-topic
+  ones dropped; logs kept `LOG_RETENTION_DAYS`, raw samples
+  `SAMPLES_RETENTION_DAYS`. A site link may open a role of the guest -
+  `?account=<the role's link name>` (Users -> Roles; none set yet).
 - `migrations/` (after the aquarium's; by names / `seed_key`, never ids):
   `001_demo_fleet` - three aquariums kept (Planted Tank, Community Tank,
   Betta Bowl), the rest of the aquarium's fleet and its control node
@@ -249,15 +276,15 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   recovered into a tank (the hall, the pretreatment bath), the curing oven
   (180-200 C, pre-heated by tariff / PV), the spray booth's ventilation
   (VFD by mode), peak shaving; as new processes.
-- `.env` `DEMO_HIDE_SIMULATION=true` - the demo shows its units as if real
-  (no simulation tint / badges in the UI; nexus-edge AGENTS.md, the demo mode).
+- The demo shows its units as if real to visitors - the guest role has no
+  `simulation.view` (no simulation tint / badges); the admin sees them.
 - The AI: `.env` `OPENAI_API_KEY` / `OPENAI_MODEL` - imported as the default
   connection at the api's start while there is none (kept in `.env`, so a
   recreated database gets it again).
-- The showcase conversations - real ones: the admin signs in (`/#/login`,
-  or the visitor's menu "Sign in"), talks to the assistants and marks a
-  conversation with the star ("Show in demo"); visitors read them, start
-  their own. They live in the database, not in migrations - on a new
+- The showcase conversations - real ones, shared: the admin signs in
+  (`/#/login`, or the visitor's menu "Sign in"), talks to the assistants and
+  shares a conversation with the star (core `ai.share`); visitors read them,
+  start their own. They live in the database, not in migrations - on a new
   database (the VPS) made again the same way. Now: "Installation status",
   "Planted Tank health", "Today's light plan".
 - The demo database is disposable: recreating its volume

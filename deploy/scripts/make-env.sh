@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # Creates the production demo/.env from demo/.env.example (once - an existing
 # .env is never overwritten): every secret generated, the production values
-# set (the time zone, the nightly reset, the demo's presentation, secure
-# cookies, the map tiles' contact), the paths to the checked-out
-# repositories. The OpenAI key is the only thing left to add by hand.
+# set (the time zone, secure cookies, the map tiles' contact), the paths to
+# the checked-out repositories. The OpenAI key is the only thing left to add by hand.
 #   deploy/scripts/make-env.sh /opt/nexus-edge/deploy.env
 set -euo pipefail
 DEPLOY_ENV=${1:-/opt/nexus-edge/deploy.env}
@@ -40,9 +39,6 @@ set_var AI_SECRETS_KEY "$(openssl rand -hex 32)"
 set_var ADMIN_DEFAULT_PASSWORD "$(secret 24 20)"
 set_var SYSTEM_DEFAULT_PASSWORD "$(secret 24 20)"
 set_var SIMULATOR_DEFAULT_PASSWORD "$(secret 24 20)"
-set_var DEMO_MODE true
-set_var DEMO_RESET_AT 03:00
-set_var DEMO_HIDE_SIMULATION true
 set_var MAP_TILES_USER_AGENT "\"NexusEdge demo (https://$SITE_DOMAIN; $ACME_EMAIL)\""
 
 echo "Created $ENV_FILE (mode 600). Left to do by hand: OPENAI_API_KEY (and OPENAI_MODEL if needed)."

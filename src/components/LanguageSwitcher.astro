@@ -6,6 +6,10 @@
 import { LOCALES, LOCALE_LABELS, LOCALE_SHORT, localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 
+// the flags (the same as the Nexus Edge interface's - from the sevens projects, 48 x 32)
+const flagFiles = import.meta.glob<{ default: ImageMetadata }>("../assets/flags/*.png", { eager: true });
+const FLAG = Object.fromEntries(Object.entries(flagFiles).map(([f, m]) => [f.match(/([a-z]{2})\.png$/)![1], m.default.src]));
+
 interface Props {
   locale: Locale;
   path: string;
@@ -13,11 +17,11 @@ interface Props {
 const { locale, path } = Astro.props;
 ---
 <details class="lang">
-  <summary aria-label={`${t(locale).nav.language}: ${LOCALE_LABELS[locale]}`}>{LOCALE_SHORT[locale]}</summary>
+  <summary aria-label={`${t(locale).nav.language}: ${LOCALE_LABELS[locale]}`}><img class="flag" src={FLAG[locale]} alt="" width="24" height="16" />{LOCALE_SHORT[locale]}</summary>
   <ul>
     {LOCALES.map((l) => (
       <li>
-        <a href={localizePath(path, l)} hreflang={l} lang={l} data-lang={l} aria-current={l === locale ? "true" : undefined}>{LOCALE_LABELS[l]}</a>
+        <a href={localizePath(path, l)} hreflang={l} lang={l} data-lang={l} aria-current={l === locale ? "true" : undefined}><img class="flag" src={FLAG[l]} alt="" width="24" height="16" />{LOCALE_LABELS[l]}</a>
       </li>
     ))}
   </ul>
@@ -28,6 +32,8 @@ const { locale, path } = Astro.props;
   summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-dark-strong); border-radius: 8px; font-family: var(--mono); font-size: 13px; color: var(--soft-on-dark); }
   summary::-webkit-details-marker { display: none; }
   ul { position: absolute; right: 0; top: calc(100% + 6px); z-index: 10; min-width: 170px; margin: 0; padding: 6px; list-style: none; background: var(--panel); border: 1px solid var(--line-dark-strong); border-radius: 10px; }
-  a { display: block; padding: 10px 12px; border-radius: 6px; text-decoration: none; color: var(--text-on-dark); }
+  .flag { width: 24px; height: 16px; border-radius: 2px; flex: none; }
+  summary { gap: 8px; }
+  a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 6px; text-decoration: none; color: var(--text-on-dark); }
   a:hover, a[aria-current="true"] { background: var(--line-dark); }
 </style>

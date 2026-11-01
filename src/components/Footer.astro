@@ -3,6 +3,7 @@
 import Logo from "./Logo.astro";
 import { LOCALES, LOCALE_SHORT, localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
+import { OWNER, LICENSE_NAME, LICENSE_URL, AUTHOR_GITHUB, AUTHOR_LINKEDIN } from "../lib/owner";
 
 interface Props {
   locale: Locale;
@@ -16,7 +17,7 @@ const repoUrl = import.meta.env.PUBLIC_CORE_REPO_URL;
 <footer class="dark site-footer">
   <div class="wrap cols">
     <div class="col">
-      <div class="brand"><Logo size={24} /> Nexus Edge</div>
+      <div class="brand"><Logo size={28} /> Nexus Edge</div>
       <p>{s.footer.tagline}</p>
     </div>
     <div class="col">
@@ -32,10 +33,17 @@ const repoUrl = import.meta.env.PUBLIC_CORE_REPO_URL;
       {repoUrl && <a href={repoUrl}>GitHub</a>}
     </div>
     <div class="col">
+      <div class="head">{s.nav.author}</div>
+      <a href={localizePath("/author/", locale)}>{OWNER}</a>
+      {AUTHOR_LINKEDIN && <a href={AUTHOR_LINKEDIN} rel="me noopener">LinkedIn</a>}
+      {AUTHOR_GITHUB && <a href={AUTHOR_GITHUB} rel="me noopener">GitHub</a>}
+    </div>
+    <div class="col">
       <div class="head">{s.nav.language}</div>
       <div class="langs">{LOCALES.map((l) => <a href={localizePath(path, l)} hreflang={l} data-lang={l}>{LOCALE_SHORT[l]}</a>)}</div>
     </div>
   </div>
+  <div class="wrap"><div class="legal">&copy; {new Date().getFullYear()} <a href={localizePath("/author/", locale)}>{OWNER}</a> &middot; <a href={LICENSE_URL}>{LICENSE_NAME}</a></div></div>
 </footer>
 
 <style>
@@ -46,5 +54,6 @@ const repoUrl = import.meta.env.PUBLIC_CORE_REPO_URL;
   .brand { display: flex; align-items: center; gap: 10px; color: var(--text-on-dark); font-weight: 600; }
   .head { color: var(--text-on-dark); font-weight: 600; }
   a { color: var(--muted-on-dark); text-decoration: none; }
+  .legal { border-top: 1px solid var(--line-dark); padding-top: 20px; padding-bottom: 28px; font-size: 14px; }
   .langs { display: flex; gap: 14px; font-family: var(--mono); }
 </style>

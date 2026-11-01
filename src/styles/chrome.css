@@ -1,0 +1,33 @@
+/* The site's design tokens and the classes its header needs - shared by
+   the product pages (global.css) and the docs (starlight.css), so both
+   get the same dark header (components/Header.astro). */
+:root {
+  --ink: #0a0e13;
+  --panel: #10161e;
+  --line-dark: #1e2935;
+  --line-dark-strong: #3a4a5c;
+  --text-on-dark: #e7edf3;
+  --muted-on-dark: #9aabbd;
+  --soft-on-dark: #c5d1dd;
+  --paper: #f5f7f9;
+  --surface: #ffffff;
+  --line: #d5dce4;
+  --grid: #e3e8ee;
+  --text: #0e141b;
+  --muted: #4a5a6b;
+  --amber: #ffb224;
+  --amber-on-light: #c77a00;
+  --cyan: #3fd3c9;
+  --cyan-on-light: #0e8a82;
+  --radius: 12px;
+  --max: 1280px;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+.dark { background: var(--ink); color: var(--text-on-dark); }
+.dark a:hover { color: var(--amber); }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.btn-primary { background: var(--amber); color: var(--ink); }
+.btn-primary:hover { color: var(--ink); background: #ffc75a; }

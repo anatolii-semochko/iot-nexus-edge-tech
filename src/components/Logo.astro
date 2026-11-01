@@ -1,22 +1,30 @@
 ---
 // The mark - logo concept 01 "Nexus node" (chosen 2026-10-17): one hub
-// joining devices, processes and people. `tone` - the strokes on a dark or
-// a light ground; the hub is always the signal amber.
+// joining devices, processes and people; in 3D since 2026-11-01 (Blender,
+// ../images/logo/make_logo_3d.py - the same geometry as logo-mark.svg, which
+// stays the favicon). `tone` - the nodes for a dark ground (light) or a light
+// one (dark); the hub is always the signal amber.
+import { Image } from "astro:assets";
+import onDark from "../assets/logo-3d-light.png";
+import onLight from "../assets/logo-3d-dark.png";
+
 interface Props {
   size?: number;
   tone?: "light" | "dark";
   label?: string;
 }
 const { size = 28, tone = "light", label } = Astro.props;
-const stroke = tone === "light" ? "#E7EDF3" : "#0E141B";
-const hub = tone === "light" ? "#FFB224" : "#C77A00";
 ---
-<svg width={size} height={size} viewBox="0 0 64 64" fill="none" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"}>
-  <line x1="32" y1="32" x2="12" y2="14" stroke={stroke} stroke-width="4"></line>
-  <line x1="32" y1="32" x2="54" y2="20" stroke={stroke} stroke-width="4"></line>
-  <line x1="32" y1="32" x2="22" y2="54" stroke={stroke} stroke-width="4"></line>
-  <circle cx="12" cy="14" r="7" fill={stroke}></circle>
-  <circle cx="54" cy="20" r="7" fill={stroke}></circle>
-  <circle cx="22" cy="54" r="7" fill={stroke}></circle>
-  <circle cx="32" cy="32" r="10" fill={hub}></circle>
-</svg>
+<Image
+  src={tone === "light" ? onDark : onLight}
+  width={size}
+  height={size}
+  densities={[1, 2, 3]}
+  alt={label ?? ""}
+  aria-hidden={label ? undefined : "true"}
+  class="logo"
+/>
+
+<style>
+  .logo { display: inline-block; vertical-align: middle; flex: none; }
+</style>

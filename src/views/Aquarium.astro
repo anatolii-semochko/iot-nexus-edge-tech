@@ -1,0 +1,231 @@
+---
+// Aquarium systems automation (/solutions/aquarium/, the user 2026-11-01) - the page shown to
+// aquarium-equipment makers: maximum automation with AI, the light, a year of autonomy, every
+// service with its own page, the offer to makers. No Live / Partly / Planned statuses: what the
+// system provides and develops (texts - src/i18n/aquarium/).
+import Site from "../layouts/Site.astro";
+import LightStory from "../components/LightStory.astro";
+import { Image } from "astro:assets";
+import { localizePath, type Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
+import { aquarium } from "../i18n/aquarium";
+import aquariumsPic from "../assets/pictures/aquariums-3d.png";
+import autonomyPic from "../assets/pictures/autonomy-island-3d.png";
+import busPic from "../assets/pictures/bus-3d.png";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const a = aquarium(locale);
+const how = t(locale).solutions.aquarium.how;
+const go = (to: string) => localizePath(to, locale);
+const page = (slug: string) => go(`/solutions/aquarium/${slug}/`);
+const demoUrl = import.meta.env.PUBLIC_DEMO_URL ?? "#";
+// where each module card leads (by position, the same in every language)
+const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fertilizers"), page("light"), go("/docs/ai/")];
+---
+<Site locale={locale} path="/solutions/aquarium/" title={a.title} description={a.description}>
+  <section class="dark page-hero">
+    <div class="wrap hero-row">
+      <div class="hero-text">
+        <div class="eyebrow"><a class="title-link" href={go("/solutions/")}>{a.eyebrow}</a></div>
+        <h1>{a.title}</h1>
+        <p class="lead">{a.lead}</p>
+        <nav class="toc" aria-label={a.title}>
+          <a href="#automation">{a.toc.automation}</a>
+          <a href="#light">{a.toc.light}</a>
+          <a href="#autonomy">{a.toc.autonomy}</a>
+          <a href="#directions">{a.toc.directions}</a>
+          <a href="#calibration">{a.calibration.eyebrow}</a>
+          <a href="#partners">{a.toc.partners}</a>
+        </nav>
+      </div>
+      <Image src={aquariumsPic} alt="" widths={[440, 880]} sizes="(max-width: 900px) 80vw, 440px" class="hero-pic" loading="eager" />
+    </div>
+  </section>
+
+  <!-- 1. maximum automation, the AI -->
+  <section id="automation" class="blueprint section rule">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{a.automation.eyebrow}</div>
+        <h2>{a.automation.title}</h2>
+        <p class="lead">{a.automation.lead}</p>
+      </div>
+      <div class="grid-cards modules">
+        {a.automation.modules.map((m, i) => (
+          <a class="card" href={moduleLinks[i] ?? "#directions"}>
+            <h3>{m.title}</h3>
+            <p>{m.text}</p>
+          </a>
+        ))}
+      </div>
+      <div class="card wide">
+        <h3>{a.automation.functionsTitle}</h3>
+        <ul class="checks">{a.automation.functions.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="head">
+        <h3 class="sub"><a class="title-link" href={go("/docs/ai/")}>{a.automation.aiTitle}</a></h3>
+        <p class="plain">{a.automation.aiLead}</p>
+      </div>
+      <div class="grid-cards">
+        {a.automation.ai.map((x) => <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>)}
+      </div>
+      <div class="arch">
+        <Image src={busPic} alt="" widths={[400, 800]} sizes="(max-width: 900px) 80vw, 400px" class="pic" />
+        <div class="arch-text">
+          <h3 class="sub"><a class="title-link" href={go("/platform/")}>{a.automation.archTitle}</a></h3>
+          <ul class="points">{a.automation.arch.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. the light -->
+  <section id="light" class="section">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{a.light.eyebrow}</div>
+        <h2><a class="title-link" href={page("light")}>{a.light.title}</a></h2>
+        <p class="lead">{a.light.lead}</p>
+      </div>
+      <LightStory locale={locale} />
+      <div class="cols">
+        {a.list.filter((d) => d.group === "guide").map((d) => (
+          <a class="card guide-card" href={page(d.slug)}>
+            <div class="eyebrow">{a.guides.eyebrow}</div>
+            <h3>{d.title}</h3>
+            <p>{d.short}</p>
+          </a>
+        ))}
+        <a class="card" href={page("light")}>
+          <h3>{t(locale).solutions.aquarium.howTitle}</h3>
+          <ul class="points small">{how.map((x) => <li>{x.text}</li>)}</ul>
+        </a>
+        <a class="card" href={page("light")}>
+          <h3>{a.light.moreTitle}</h3>
+          <ul class="points small">{a.light.more.map((x) => <li>{x}</li>)}</ul>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. a year of autonomy -->
+  <section id="autonomy" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head-row">
+        <div class="head">
+          <div class="eyebrow">{a.autonomy.eyebrow}</div>
+          <h2>{a.autonomy.title}</h2>
+          <p class="lead">{a.autonomy.lead}</p>
+        </div>
+        <Image src={autonomyPic} alt="" widths={[400, 800]} sizes="(max-width: 900px) 80vw, 420px" class="pic" />
+      </div>
+      <div class="grid-cards">
+        {a.autonomy.items.map((x) => <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>)}
+      </div>
+      <div class="card owner">
+        <h3>{a.autonomy.ownerTitle}</h3>
+        <ul class="points">{a.autonomy.owner.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. every service, its own page -->
+  <section id="directions" class="section top">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{a.directions.eyebrow}</div>
+        <h2>{a.directions.title}</h2>
+        <p class="lead">{a.directions.lead}</p>
+      </div>
+      <div class="grid-cards dirs">
+        {a.list.filter((d) => (d.group ?? "service") === "service").map((d) => (
+          <a class="card" href={page(d.slug)}>
+            <h3>{d.title}</h3>
+            <p>{d.short}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4a. calibrations, each its own page -->
+  <section id="calibration" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{a.calibration.eyebrow}</div>
+        <h2><a class="title-link" href={page("calibration")}>{a.calibration.title}</a></h2>
+        <p class="lead">{a.calibration.lead}</p>
+      </div>
+      <div class="grid-cards dirs">
+        {a.list.filter((d) => d.group === "calibration").map((d) => (
+          <a class="card" href={page(d.slug)}>
+            <h3>{d.title}</h3>
+            <p>{d.short}</p>
+          </a>
+        ))}
+      </div>
+      <a class="shot-link narrow" href={page("calibration")}><img src="/docs-screens/aq-service-calibration-light.webp" alt={a.calibration.title} class="shot" loading="lazy" /></a>
+    </div>
+  </section>
+
+  <!-- 5. for equipment makers -->
+  <section id="partners" class="dark section">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{a.partners.eyebrow}</div>
+        <h2>{a.partners.title}</h2>
+        <p class="lead">{a.partners.lead}</p>
+      </div>
+      <div class="grid-cards offers">
+        {a.partners.offers.map((x) => <div class="offer"><h3>{x.title}</h3><p>{x.text}</p></div>)}
+      </div>
+      <p class="closing">{a.partners.closing}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={go("/author/")}>{a.partners.contact}</a>
+        <a class="btn btn-ghost" href={demoUrl}>{a.partners.demo}</a>
+      </div>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 64px 0; }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
+  .hero-text { flex: 1 1 520px; display: flex; flex-direction: column; gap: 16px; }
+  :global(.hero-pic) { width: 100%; max-width: 440px; height: auto; border-radius: var(--radius); }
+  .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .toc a { padding: 6px 14px; border: 1px solid var(--line-dark-strong); border-radius: 999px; text-decoration: none; color: var(--soft-on-dark); font-size: 15px; }
+  .toc a:hover { color: var(--amber); border-color: var(--amber); }
+  .rule { border-bottom: 1px solid var(--line); }
+  .top { border-top: 1px solid var(--line); }
+  .stack { display: flex; flex-direction: column; gap: 32px; }
+  .head { display: flex; flex-direction: column; gap: 12px; max-width: 820px; }
+  .head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .head-row .head { flex: 1 1 480px; }
+  :global(.pic) { display: block; width: 100%; max-width: 420px; height: auto; border-radius: var(--radius); }
+  .sub { font-size: clamp(22px, 2.6vw, 28px); margin: 0; }
+  .plain { margin: 0; color: var(--muted); }
+  .modules, .dirs { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .wide { padding: 28px; }
+  .checks { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px 32px; font-size: 15px; line-height: 1.6; }
+  .checks li { position: relative; padding-left: 22px; }
+  .checks li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--amber); }
+  .points { margin: 0; padding-left: 20px; line-height: 1.7; color: #2b3846; }
+  .points.small { font-size: 15px; }
+  .arch { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; }
+  .arch-text { flex: 1 1 460px; display: flex; flex-direction: column; gap: 14px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }
+  .cols .card { padding: 28px; gap: 14px; }
+  .owner { max-width: 820px; }
+  .guide-card { border-left: 4px solid var(--amber); }
+  .narrow { max-width: 960px; }
+  .offers { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px 32px; }
+  .offer { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 2px solid var(--amber); }
+  .offer h3 { font-size: 19px; margin: 0; }
+  .offer p { margin: 0; color: var(--soft-on-dark); font-size: 15px; line-height: 1.6; }
+  .closing { margin: 0; font-size: 20px; max-width: 820px; color: var(--text-on-dark); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

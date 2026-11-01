@@ -1,0 +1,54 @@
+---
+// The light article (ui.ts solutions.aquarium.story) with the day chart beside it - the
+// aquarium page's light section.
+import LightDayChart from "./LightDayChart.astro";
+import { t } from "../i18n/ui";
+import type { Locale } from "../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+const a = t(Astro.props.locale).solutions.aquarium;
+---
+<div class="story-row">
+  <article class="story">
+    <div class="kicker">{a.story.kicker}</div>
+    <h3>{a.story.title}</h3>
+    <p class="story-lead">{a.story.lead}</p>
+    {a.story.sections.map((sec) => (
+      <section class="story-sec">
+        <h4>{sec.title}</h4>
+        {sec.paragraphs.map((x) => <p>{x}</p>)}
+        {sec.timeline.length > 0 && (
+          <ol class="timeline">
+            {sec.timeline.map((x) => <li><span class="era">{x.era}</span><span>{x.text}</span></li>)}
+          </ol>
+        )}
+        {sec.points.length > 0 && <ul class="story-points">{sec.points.map((x) => <li>{x}</li>)}</ul>}
+      </section>
+    ))}
+    <p class="credit">{a.story.credit}</p>
+  </article>
+  <div class="chart-side"><LightDayChart labels={a.chart} /></div>
+</div>
+
+<style>
+  .story-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; }
+  @media (max-width: 1000px) { .story-row { grid-template-columns: 1fr; } }
+  .chart-side { position: sticky; top: 24px; }
+  .story { display: flex; flex-direction: column; gap: 14px; padding: 32px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: var(--radius); }
+  @media (max-width: 600px) { .story { padding: 22px 18px; } }
+  .story h3 { font-size: clamp(22px, 2.6vw, 28px); }
+  .story p { margin: 0; line-height: 1.7; }
+  .kicker { font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber-on-light); }
+  .story-lead { font-size: 19px; color: #2b3846; }
+  .story-sec { display: flex; flex-direction: column; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .story-sec h4 { margin: 0; font-size: 19px; font-weight: 600; }
+  .timeline { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0; border-left: 2px solid var(--line); }
+  .timeline li { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 0 0 14px 18px; font-size: 15px; color: var(--muted); }
+  .timeline li::before { content: ""; position: absolute; left: -6px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--amber-on-light); }
+  .timeline li:last-child::before { background: var(--amber); }
+  .era { font-weight: 600; color: var(--text); }
+  .story-points { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; line-height: 1.6; }
+  .credit { padding: 14px 16px; background: var(--paper); border-radius: 8px; font-size: 15px; color: var(--muted); }
+</style>

@@ -1,8 +1,12 @@
 ---
-// Platform - what Nexus Edge is made of (draft copy; the full technical
-// pages come with stage E).
+// Platform - what Nexus Edge is made of (CONTENT_BRIEF.md 3.4, 3.8): the
+// way a value travels (a diagram in markup), the layers with the demo's
+// screens (the docs' screenshots, /docs-screens/), the stack, what comes
+// next ([Planned] items only there).
+import { Image } from "astro:assets";
 import Site from "../layouts/Site.astro";
-import type { Locale } from "../i18n/config";
+import busPic from "../assets/pictures/bus-3d.png";
+import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 
 interface Props {
@@ -10,12 +14,90 @@ interface Props {
 }
 const { locale } = Astro.props;
 const s = t(locale);
+const p = s.platform;
+const d = p.diagram;
+const chain = [d.devices, d.nodes, d.buses, d.gateway, d.eventBus];
+const go = (to: string) => localizePath(to, locale);
+// where each step of the diagram leads
+const chainLinks = ["/docs/platform/devices/devices/", "/docs/platform/devices/nodes/", "/docs/concepts/", "/docs/concepts/", "/docs/platform/logs/live-events/"];
+// each layer's anchor (Home's cards lead here) and its guide page - by its screenshot, the same in every language
+const layerOf: Record<string, { id: string; docs: string }> = {
+  nodes: { id: "gateway", docs: "/docs/platform/devices/nodes/" },
+  simulator: { id: "model", docs: "/docs/platform/devices/simulator/" },
+  processes: { id: "processes", docs: "/docs/platform/processes/" },
+  "live-events": { id: "alerts", docs: "/docs/platform/logs/" },
+  roles: { id: "people", docs: "/docs/platform/configuration/users/" },
+  "service-database": { id: "operations", docs: "/docs/operations/" },
+};
+const shot = (name: string, theme: "light" | "dark") => `/docs-screens/${name}-${theme}.webp`;
 ---
-<Site locale={locale} path="/platform/" title={s.platform.title} description={s.platform.lead}>
-  <section class="dark page-hero"><div class="wrap"><h1>{s.platform.title}</h1><p class="lead">{s.platform.lead}</p></div></section>
-  <section class="blueprint section">
-    <div class="wrap grid-cards">
-      {s.platform.items.map((i) => <div class="card"><h3>{i.title}</h3><p>{i.text}</p></div>)}
+<Site locale={locale} path="/platform/" title={p.title} description={p.lead}>
+  <section class="dark page-hero">
+    <div class="wrap">
+      <h1>{p.title}</h1>
+      <p class="lead">{p.lead}</p>
+    </div>
+  </section>
+
+  <!-- the way a value travels -->
+  <section id="flow" class="blueprint section rule">
+    <div class="wrap stack">
+      <div class="diagram-head">
+        <div class="head">
+          <h2>{p.diagramTitle}</h2>
+          <p class="lead">{p.diagramLead}</p>
+        </div>
+        <Image src={busPic} alt="" widths={[420, 840]} sizes="(max-width: 900px) 80vw, 480px" class="pic" />
+      </div>
+      <div class="flow">
+        {chain.map((c, i) => (
+          <>
+            <a class="step card" href={go(chainLinks[i] ?? "/docs/concepts/")}>
+              <div class="tag">{String(i + 1).padStart(2, "0")}</div>
+              <div class="step-title">{c.title}</div>
+              <p>{c.text}</p>
+            </a>
+            <div class="arrow" aria-hidden="true" />
+          </>
+        ))}
+        <div class="step fan">
+          <div class="tag">06</div>
+          <div class="step-title">{d.consumers.title}</div>
+          <ul>{d.consumers.items.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- the layers -->
+  {p.sections.map((x, i) => (
+    <section id={layerOf[x.shot]?.id} class={`section ${i % 2 ? "white" : ""}`}>
+      <div class={`wrap split ${i % 2 ? "flip" : ""}`}>
+        <div class="split-text">
+          <div class="eyebrow">{x.eyebrow}</div>
+          <h2>{layerOf[x.shot] ? <a class="title-link" href={go(layerOf[x.shot].docs)}>{x.title}</a> : x.title}</h2>
+          <p class="lead">{x.text}</p>
+          <ul class="points">{x.points.map((pt) => <li>{pt}</li>)}</ul>
+        </div>
+        <a class="shot-link split-img" href={go(layerOf[x.shot]?.docs ?? "/docs/platform/")}><img src={shot(x.shot, "light")} alt={x.alt} class="shot" loading="lazy" /></a>
+      </div>
+    </section>
+  ))}
+
+  <!-- the stack and what comes next -->
+  <section class="blueprint section top">
+    <div class="wrap cols">
+      <div class="card">
+        <h3>{p.stackTitle}</h3>
+        <table class="stack-table">
+          <tbody>{p.stack.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <div class="card next">
+        <h3>{p.nextTitle}</h3>
+        <ul class="points">{p.next.map((x) => <li>{x}</li>)}</ul>
+        <a class="more" href={localizePath("/docs/platform/", locale)}>{p.guide}</a>
+      </div>
     </div>
   </section>
 </Site>
@@ -23,4 +105,39 @@ const s = t(locale);
 <style>
   .page-hero { padding: 72px 0; }
   .page-hero .wrap { display: flex; flex-direction: column; gap: 16px; }
+  .rule { border-bottom: 1px solid var(--line); }
+  .top { border-top: 1px solid var(--line); }
+  .stack { display: flex; flex-direction: column; gap: 32px; }
+  .head { display: flex; flex-direction: column; gap: 12px; flex: 1 1 420px; }
+  .diagram-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .diagram-head :global(.pic) { width: 100%; max-width: 480px; height: auto; border-radius: var(--radius); }
+  .flow { display: flex; align-items: stretch; gap: 0; }
+  .step { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .step p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
+  .step-title { font-weight: 600; }
+  .fan { flex-grow: 1.4; border-color: var(--amber); }
+  .fan ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; }
+  .arrow { flex: 0 0 28px; align-self: center; height: 2px; background: var(--line-dark-strong); position: relative; }
+  .arrow::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--line-dark-strong); border-right: 0; }
+  @media (max-width: 1000px) {
+    .head { display: flex; flex-direction: column; gap: 12px; flex: 1 1 420px; }
+  .diagram-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .diagram-head :global(.pic) { width: 100%; max-width: 480px; height: auto; border-radius: var(--radius); }
+  .flow { flex-direction: column; }
+    .arrow { flex-basis: 24px; width: 2px; height: 24px; }
+    .arrow::after { right: -4px; top: auto; bottom: -1px; border: 5px solid transparent; border-top: 7px solid var(--line-dark-strong); border-bottom: 0; }
+  }
+  .split { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .split.flip { flex-direction: row-reverse; }
+  .split-text { flex: 1 1 400px; display: flex; flex-direction: column; gap: 16px; }
+  .split-img { flex: 1 1 560px; min-width: 0; width: auto; }
+  .white { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .points { margin: 0; padding-left: 20px; line-height: 1.8; color: #2b3846; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }
+  .cols .card { padding: 28px; gap: 16px; }
+  .stack-table { border-collapse: collapse; font-size: 15px; }
+  .stack-table th { text-align: left; font-weight: 600; padding: 6px 16px 6px 0; vertical-align: top; white-space: nowrap; }
+  .stack-table td { padding: 6px 0; color: var(--muted); }
+  .next { border-style: dashed; }
+  .more { font-weight: 600; color: var(--amber-on-light); text-decoration: none; }
 </style>

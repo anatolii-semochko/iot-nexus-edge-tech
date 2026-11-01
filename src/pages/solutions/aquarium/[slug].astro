@@ -1,0 +1,9 @@
+---
+import AquariumDirection from "../../../views/AquariumDirection.astro";
+import { aquarium } from "../../../i18n/aquarium";
+
+export function getStaticPaths() {
+  return aquarium("en").list.map((d) => ({ params: { slug: d.slug } }));
+}
+---
+<AquariumDirection locale="en" slug={Astro.params.slug} />

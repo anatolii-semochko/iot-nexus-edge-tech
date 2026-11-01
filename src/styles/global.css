@@ -7,30 +7,8 @@
 @import "@fontsource/ibm-plex-sans/600.css";
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
+@import "./chrome.css";
 
-:root {
-  --ink: #0a0e13;
-  --panel: #10161e;
-  --line-dark: #1e2935;
-  --line-dark-strong: #3a4a5c;
-  --text-on-dark: #e7edf3;
-  --muted-on-dark: #9aabbd;
-  --soft-on-dark: #c5d1dd;
-  --paper: #f5f7f9;
-  --surface: #ffffff;
-  --line: #d5dce4;
-  --grid: #e3e8ee;
-  --text: #0e141b;
-  --muted: #4a5a6b;
-  --amber: #ffb224;
-  --amber-on-light: #c77a00;
-  --cyan: #3fd3c9;
-  --cyan-on-light: #0e8a82;
-  --radius: 12px;
-  --max: 1280px;
-  --sans: "IBM Plex Sans", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, monospace;
-}
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -40,9 +18,6 @@ a { color: inherit; }
 a:hover { color: var(--amber-on-light); }
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
 
-.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-.dark { background: var(--ink); color: var(--text-on-dark); }
-.dark a:hover { color: var(--amber); }
 .blueprint {
   background-color: var(--paper);
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
@@ -58,9 +33,6 @@ h3 { font-size: 20px; line-height: 1.25; }
 .lead { font-size: 20px; color: var(--muted); max-width: 760px; margin: 0; }
 .dark .lead { color: var(--soft-on-dark); }
 
-.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; font-weight: 600; text-decoration: none; }
-.btn-primary { background: var(--amber); color: var(--ink); }
-.btn-primary:hover { color: var(--ink); background: #ffc75a; }
 .btn-ghost { border: 1px solid var(--line-dark-strong); color: var(--text-on-dark); font-weight: 500; }
 .btn-dark { background: var(--ink); color: var(--amber); }
 .btn-dark:hover { color: var(--amber); background: #1a222c; }
@@ -74,3 +46,17 @@ h3 { font-size: 20px; line-height: 1.25; }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* Clickable blocks - a whole card, a title or a screenshot leads further
+   (no "read more" texts, no underlines): the amber on hover. */
+a.card, a.block { text-decoration: none; color: inherit; }
+a.card { transition: border-color 0.15s, box-shadow 0.15s; }
+a.card:hover { color: inherit; border-color: var(--amber-on-light); box-shadow: 0 10px 28px rgba(14, 20, 27, 0.08); }
+a.card:hover :is(h3, .step-title), a.block:hover :is(h3, .thread-title) { color: var(--amber-on-light); }
+a.block:hover { color: inherit; }
+.title-link { color: inherit; text-decoration: none; }
+.title-link:hover { color: var(--amber-on-light); }
+.dark .title-link:hover { color: var(--amber); }
+a.shot-link { display: block; }
+a.shot-link .shot { transition: border-color 0.15s; }
+a.shot-link:hover .shot { border-color: var(--amber-on-light); }

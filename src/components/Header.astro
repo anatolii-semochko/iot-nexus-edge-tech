@@ -6,25 +6,24 @@ import Logo from "./Logo.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
+import { siteSections } from "../lib/nav";
 
 interface Props {
   locale: Locale;
   path: string;
+  // inside the docs' header frame (Starlight's <header>): a div, the full width,
+  // the sections in the docs' mobile menu on narrow screens
+  docs?: boolean;
 }
-const { locale, path } = Astro.props;
+const { locale, path, docs = false } = Astro.props;
+const Tag = docs ? "div" : "header";
 const s = t(locale);
 const demoUrl = import.meta.env.PUBLIC_DEMO_URL ?? "#";
-// `to` - the page without the locale prefix (compared with `path` for the current section)
-const links = [
-  { to: "/platform/", label: s.nav.platform },
-  { to: "/solutions/", label: s.nav.solutions },
-  { to: "/library/", label: s.nav.library },
-  { to: "/docs/", label: s.nav.docs },
-];
+const links = siteSections(locale);
 ---
-<header class="dark site-header">
+<Tag class:list={["dark site-header", { docs }]}>
   <nav aria-label="Main" class="wrap bar">
-    <a href={localizePath("/", locale)} class="brand"><Logo size={28} /> Nexus Edge</a>
+    <a href={localizePath("/", locale)} class="brand"><Logo size={34} /> Nexus Edge</a>
     <ul class="links">
       {links.map((l) => <li><a href={localizePath(l.to, locale)} aria-current={path.startsWith(l.to) ? "page" : undefined}>{l.label}</a></li>)}
     </ul>
@@ -33,7 +32,7 @@ const links = [
       <a class="btn btn-primary" href={demoUrl}>{s.nav.demo}</a>
     </div>
   </nav>
-</header>
+</Tag>
 
 <style>
   .site-header { border-bottom: 1px solid var(--line-dark); }
@@ -45,6 +44,11 @@ const links = [
   .actions { display: flex; align-items: center; gap: 12px; }
   .actions .btn { min-height: 44px; }
   /* a phone: the sections go to a row of their own under the brand, scrolled sideways */
+  .docs { height: 100%; border-bottom: none; }
+  .docs .bar { max-width: none; height: 100%; padding-left: var(--sl-nav-pad-x); padding-right: var(--sl-nav-pad-x); flex-wrap: nowrap; }
+  @media (max-width: 50rem) {
+    .docs .links, .docs .actions .btn { display: none; }
+  }
   @media (max-width: 760px) {
     .links { order: 3; flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; gap: 20px; }
     .links a { white-space: nowrap; }

@@ -1,24 +1,39 @@
 ---
-// The home page - design "B Blueprint" (chosen 2026-10-17): a dark hero
-// with a strip of real screens, the device -> node -> process -> people flow
-// on the blueprint grid, the AI assistant, a Library teaser, the demo call.
+// The home page - design "B Blueprint" (chosen 2026-10-17), the content by
+// CONTENT_BRIEF.md (iot): the platform first; then what it makes possible -
+// green energy first, heating, the aquarium lower, other industries; the
+// learning from its own data; the AI; the Library; the open core; the demo -
+// the only call to action. The screens are the docs' screenshots (one
+// English set, nexus-edge docs/guide/_screens, copied by scripts/sync-docs.mjs).
 import { Image } from "astro:assets";
 import Site from "../layouts/Site.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import { libraryItems } from "../lib/library";
-import aquarium from "../assets/screens/aquarium-panel.png";
-import dashboard from "../assets/screens/dashboard.png";
-import assistant from "../assets/screens/ai-assistant.png";
+import { OWNER, LICENSE_URL, AUTHOR_PROFILES } from "../lib/owner";
+import energyPic from "../assets/pictures/flows-3d.png";
+import heatingPic from "../assets/pictures/heating-3d.png";
+import aquariumPic from "../assets/pictures/autonomy-island-3d.png";
+import systemPic from "../assets/pictures/layers-3d.png";
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const s = t(locale);
+const h = s.home;
 const demoUrl = import.meta.env.PUBLIC_DEMO_URL ?? "#";
 const site = Astro.site?.href ?? "";
-const teaser = libraryItems().filter((i) => i.kind === "node").slice(0, 4);
+// the Library teaser - the packages of the energy example first, then the heating and the AI
+const TEASER = ["process-energy-field", "process-energy-ledger", "process-heating-planner", "process-ai-analyzer"];
+const teaser = TEASER.map((slug) => libraryItems().find((i) => i.slug === slug)).filter((i) => i !== undefined);
+// a docs screenshot of the given theme (public/docs-screens, synced at build)
+const shot = (name: string, theme: "light" | "dark") => `/docs-screens/${name}-${theme}.webp`;
+// where each block leads (the page without the locale prefix)
+const go = (to: string) => localizePath(to, locale);
+const layerLinks = ["/platform/#gateway", "/platform/#model", "/platform/#flow", "/platform/#processes", "/platform/#people"];
+const threadLinks = ["/docs/modules/energy/ledger/", "/platform/#processes", "/platform/#operations", "/docs/extending/"];
+const repoUrl = import.meta.env.PUBLIC_CORE_REPO_URL;
 const jsonLd = [
   { "@context": "https://schema.org", "@type": "Organization", name: "Nexus Edge", url: site, logo: new URL("/favicon.svg", site || "http://localhost").href },
   {
@@ -27,6 +42,8 @@ const jsonLd = [
     name: "Nexus Edge",
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Linux",
+    license: LICENSE_URL,
+    author: { "@type": "Person", name: OWNER, url: new URL(localizePath("/author/", locale), site || "http://localhost").href, sameAs: AUTHOR_PROFILES },
     description: s.meta.description,
     url: site,
   },
@@ -35,57 +52,137 @@ const jsonLd = [
 <Site locale={locale} path="/" jsonLd={jsonLd}>
   <section class="dark hero">
     <div class="wrap hero-text">
-      <div class="eyebrow">{s.home.eyebrow}</div>
-      <h1>{s.home.title}</h1>
-      <p class="lead">{s.home.lead}</p>
+      <div class="eyebrow">{h.eyebrow}</div>
+      <h1>{h.title}</h1>
+      <p class="lead">{h.lead}</p>
       <div class="ctas">
         <a class="btn btn-primary" href={demoUrl}>{s.cta.demo}</a>
-        <a class="btn btn-ghost" href={localizePath("/docs/", locale)}>{s.cta.docs}</a>
       </div>
     </div>
     <div class="wrap strip">
-      <Image src={dashboard} alt="" widths={[300, 600]} sizes="300px" class="side" loading="eager" />
-      <Image src={aquarium} alt="A Nexus Edge live panel: an aquarium's light schedule and water gauges" widths={[560, 900, 1440]} sizes="(max-width: 900px) 90vw, 680px" class="main" loading="eager" fetchpriority="high" />
-      <Image src={assistant} alt="" widths={[300, 600]} sizes="300px" class="side" loading="eager" />
+      <img src={shot("hero-energy", "dark")} alt={h.shots.field} class="side" loading="eager" />
+      <img src={shot("dashboard-energy", "dark")} alt={h.shots.energy} class="main" loading="eager" fetchpriority="high" />
+      <img src={shot("hero-aquarium", "dark")} alt={h.shots.aquarium} class="side" loading="eager" />
     </div>
   </section>
 
+  <!-- the platform -->
   <section class="blueprint section rule">
     <div class="wrap stack">
-      <div class="head">
-        <div class="eyebrow">{s.home.flowEyebrow}</div>
-        <h2>{s.home.flowTitle}</h2>
+      <div class="split">
+        <div class="head split-text">
+          <div class="eyebrow">{h.platformEyebrow}</div>
+          <h2><a class="title-link" href={go("/platform/")}>{h.platformTitle}</a></h2>
+          <p class="lead">{h.platformLead}</p>
+        </div>
+        <Image src={systemPic} alt="" widths={[360, 720]} sizes="(max-width: 900px) 70vw, 420px" class="pic" />
       </div>
-      <div class="grid-cards">
-        {s.home.flow.map((f) => (
-          <div class="card">
+      <div class="grid-cards layers">
+        {h.layers.map((f, i) => (
+          <a class="card" href={go(layerLinks[i] ?? "/platform/")}>
             <div class="tag">{f.tag}</div>
             <h3>{f.title}</h3>
             <p>{f.text}</p>
-          </div>
+          </a>
+        ))}
+      </div>
+      <h3 class="sub">{h.threadsTitle}</h3>
+      <div class="threads">
+        {h.threads.map((f, i) => (
+          <a class="thread block" href={go(threadLinks[i] ?? "/platform/")}>
+            <div class="thread-title">{f.title}</div>
+            <p>{f.text}</p>
+          </a>
         ))}
       </div>
     </div>
   </section>
 
+  <!-- what it makes possible: green energy first, the aquarium lower -->
   <section class="section">
-    <div class="wrap split">
-      <div class="split-text">
-        <div class="eyebrow">{s.home.aiEyebrow}</div>
-        <h2>{s.home.aiTitle}</h2>
-        <p class="lead">{s.home.aiLead}</p>
-        <ul class="points">{s.home.aiPoints.map((p) => <li>{p}</li>)}</ul>
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{h.possibleEyebrow}</div>
+        <h2><a class="title-link" href={go("/solutions/")}>{h.possibleTitle}</a></h2>
       </div>
-      <Image src={assistant} alt="The AI assistant answering a question about the system" widths={[560, 900, 1440]} sizes="(max-width: 900px) 90vw, 640px" class="shot split-img" />
+      <a class="card feature" href={go("/solutions/#energy")}>
+        <div class="feature-text">
+          <div class="tag">{h.energy.tag}</div>
+          <h3 class="big">{h.energy.title}</h3>
+          <p>{h.energy.text}</p>
+          <ul class="points">{h.energy.points.map((p) => <li>{p}</li>)}</ul>
+        </div>
+        <Image src={energyPic} alt="" widths={[360, 720]} sizes="(max-width: 900px) 70vw, 400px" class="pic" />
+      </a>
+      <div class="pair">
+        <a class="card" href={go("/docs/modules/heating/")}>
+          <Image src={heatingPic} alt="" widths={[300, 600]} sizes="300px" class="pic small" />
+          <div class="tag">{h.heating.tag}</div>
+          <h3>{h.heating.title}</h3>
+          <p>{h.heating.text}</p>
+        </a>
+        <a class="card" href={go("/solutions/aquarium/")}>
+          <Image src={aquariumPic} alt="" widths={[300, 600]} sizes="300px" class="pic small" />
+          <div class="tag">{h.aquarium.tag}</div>
+          <h3>{h.aquarium.title}</h3>
+          <p>{h.aquarium.text}</p>
+        </a>
+      </div>
+      <a class="card industries" href={go("/solutions/#industries")}>
+        <div>
+          <h3>{h.industriesTitle}</h3>
+          <p>{h.industriesLead}</p>
+          <ul class="chips">{h.industries.map((i) => <li>{i}</li>)}</ul>
+        </div>
+        <div>
+          <div class="tag">{h.nextTitle}</div>
+          <ul class="chips next">{h.next.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      </a>
     </div>
   </section>
 
+  <!-- adaptive: it learns from its own data -->
+  <section class="blueprint section rule top">
+    <div class="wrap split">
+      <div class="split-text">
+        <div class="eyebrow">{h.learnEyebrow}</div>
+        <h2><a class="title-link" href={go("/docs/modules/energy/")}>{h.learnTitle}</a></h2>
+        <p class="lead">{h.learnLead}</p>
+        <dl class="defs">
+          {h.learnPoints.map((p) => (
+            <div>
+              <dt>{p.title}</dt>
+              <dd>{p.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <a class="shot-link split-img" href={go("/docs/modules/energy/ledger/")}><img src={shot("energy-ledger", "light")} alt={h.ledgerAlt} class="shot" loading="lazy" /></a>
+    </div>
+  </section>
+
+  <!-- the AI -->
+  <section class="section">
+    <div class="wrap split">
+      <a class="shot-link split-img" href={go("/docs/ai/")}><img src={shot("ai-assistant", "light")} alt={h.shots.assistant} class="shot" loading="lazy" /></a>
+      <div class="split-text">
+        <div class="eyebrow">{h.aiEyebrow}</div>
+        <h2><a class="title-link" href={go("/docs/ai/")}>{h.aiTitle}</a></h2>
+        <p class="lead">{h.aiLead}</p>
+        <ul class="points">{h.aiPoints.map((p) => <li>{p}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- the Library -->
   <section class="section white">
     <div class="wrap stack">
       <div class="row bar-head">
         <div>
-          <div class="eyebrow">{s.home.libraryEyebrow}</div>
-          <h2>{s.home.libraryTitle}</h2>
+          <div class="eyebrow">{h.libraryEyebrow}</div>
+          <h2><a class="title-link" href={go("/library/")}>{h.libraryTitle}</a></h2>
+          <p class="lead">{h.libraryLead}</p>
         </div>
         <a class="more" href={localizePath("/library/", locale)}>{s.cta.library}</a>
       </div>
@@ -101,13 +198,20 @@ const jsonLd = [
     </div>
   </section>
 
+  <!-- the open core and the demo - the only call to action -->
   <section class="blueprint section">
-    <div class="wrap row">
-      <div class="head">
-        <h2>{s.home.demoTitle}</h2>
-        <p class="lead">{s.home.demoLead}</p>
+    <div class="wrap closing">
+      <div class="card open">
+        <div class="eyebrow">{h.openEyebrow}</div>
+        <h2>{repoUrl ? <a class="title-link" href={repoUrl}>{h.openTitle}</a> : h.openTitle}</h2>
+        <p>{h.openText}</p>
+        <p class="author"><a href={localizePath("/author/", locale)}>{h.author}</a></p>
       </div>
-      <a class="btn btn-dark" href={demoUrl}>{s.cta.demo}</a>
+      <div class="card demo">
+        <h2><a class="title-link" href={demoUrl}>{h.demoTitle}</a></h2>
+        <p>{h.demoLead}</p>
+        <a class="btn btn-dark" href={demoUrl}>{s.cta.demo}</a>
+      </div>
     </div>
   </section>
 </Site>
@@ -118,22 +222,55 @@ const jsonLd = [
   .hero-text h1 { max-width: 960px; }
   .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 8px 0 40px; }
   .strip { display: flex; gap: 20px; align-items: flex-end; justify-content: center; }
-  .strip :global(img) { display: block; border: 1px solid var(--line-dark-strong); border-bottom: none; border-radius: 12px 12px 0 0; }
-  .strip :global(.main) { flex: 0 1 680px; min-width: 0; width: 680px; }
-  .strip :global(.side) { flex: 0 0 300px; width: 300px; opacity: 0.85; }
-  @media (max-width: 900px) { .strip :global(.side) { display: none; } }
+  .strip img { display: block; border: 1px solid var(--line-dark-strong); border-bottom: none; border-radius: 12px 12px 0 0; object-fit: cover; object-position: top left; }
+  .strip .main { flex: 0 1 760px; min-width: 0; width: 760px; aspect-ratio: 1440 / 813; }
+  .strip .side { flex: 0 0 280px; width: 280px; aspect-ratio: 3 / 4; opacity: 0.85; }
+  @media (max-width: 1000px) { .strip .side { display: none; } }
   .rule { border-bottom: 1px solid var(--line); }
+  .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 40px; }
-  .head { display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
-  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
-  .bar-head { align-items: flex-end; }
+  .head { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
   .bar-head > div { display: flex; flex-direction: column; gap: 12px; }
   .split { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
   .split-text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; }
-  .split :global(.split-img) { flex: 1 1 560px; min-width: 0; }
-  .points { margin: 0; padding-left: 20px; line-height: 1.9; color: #2b3846; }
+  .split .split-img { flex: 1 1 520px; min-width: 0; width: auto; }
+  .split :global(.pic) { flex: 0 1 420px; }
+  :global(.pic) { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; border-radius: var(--radius); }
+  :global(.pic.small) { max-width: 220px; margin: 0 0 4px; }
+  .layers { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .sub { font-size: 24px; }
+  .threads { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .thread { border-left: 3px solid var(--amber); padding-left: 16px; }
+  .thread-title { font-weight: 600; }
+  .thread p { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+  .feature { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 32px; padding: 32px; }
+  .feature-text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px; }
+  .feature :global(.pic) { flex: 0 1 400px; }
+  .big { font-size: clamp(24px, 3vw, 32px); }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .industries { flex-direction: row; flex-wrap: wrap; gap: 32px; justify-content: space-between; }
+  .industries > div { flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .chips li { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; background: var(--paper); }
+  .chips.next li { border-style: dashed; }
+  .points { margin: 0; padding-left: 20px; line-height: 1.8; color: #2b3846; }
+  .card .points { font-size: 15px; }
+  .defs { margin: 8px 0 0; display: grid; gap: 14px; }
+  .defs dt { font-weight: 600; }
+  .defs dd { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
   .white { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .more { font-weight: 600; color: var(--amber-on-light); text-decoration: none; }
+  .more { font-weight: 600; color: var(--amber-on-light); text-decoration: none; white-space: nowrap; }
   .link { text-decoration: none; color: inherit; }
   .link:hover { border-color: var(--amber-on-light); color: inherit; }
+  .link p { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+  .closing { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .closing .card { padding: 32px; gap: 14px; }
+  .closing .card p { font-size: 17px; }
+  .author { padding-top: 12px; border-top: 1px solid var(--line); font-weight: 500; color: var(--text) !important; }
+  .author a { color: inherit; text-decoration: none; }
+  .author a:hover { color: var(--amber-on-light); }
+  .demo { background: var(--amber); border-color: var(--amber); }
+  .demo p { color: var(--ink); }
+  .demo .btn { align-self: flex-start; }
 </style>

@@ -1,0 +1,71 @@
+---
+// The aquarium light story's picture (CONTENT_BRIEF.md 6.4): the light per
+// day is the area under the power curve. A timer at full power for 10 h; a
+// smooth day curve with the same peak (2 h sunrise and sunset) gives 80 % of
+// that light; Nexus Edge computes the curve back from the Wh/day target, so
+// the area stays 100 %. Pure markup - no chart library.
+interface Props {
+  labels: { title: string; timer: string; smooth: string; target: string; hours: string; power: string };
+}
+const { labels } = Astro.props;
+
+const W = 640, H = 280, L = 56, R = 16, T = 16, B = 36;
+const H0 = 6, H1 = 22, YMAX = 1.4;
+const ON = 8, OFF = 18, RAMP = 2;
+const x = (h: number) => L + ((h - H0) / (H1 - H0)) * (W - L - R);
+const y = (v: number) => H - B - (v / YMAX) * (H - T - B);
+// the smooth day: a cosine sunrise and sunset around a plateau (area = 8 of 10)
+const day = (h: number) => {
+  if (h <= ON || h >= OFF) return 0;
+  if (h < ON + RAMP) return 0.5 - 0.5 * Math.cos((Math.PI * (h - ON)) / RAMP);
+  if (h > OFF - RAMP) return 0.5 - 0.5 * Math.cos((Math.PI * (OFF - h)) / RAMP);
+  return 1;
+};
+const SCALE = 10 / 8; // the same area as the timer's
+const path = (f: (h: number) => number) => {
+  const pts: string[] = [];
+  for (let h = H0; h <= H1 + 1e-9; h += 0.1) pts.push(`${x(h).toFixed(1)},${y(f(h)).toFixed(1)}`);
+  return `M${pts.join(" L")}`;
+};
+const area = (f: (h: number) => number) => `${path(f)} L${x(H1)},${y(0)} L${x(H0)},${y(0)} Z`;
+const timer = (h: number) => (h >= ON && h <= OFF ? 1 : 0);
+const target = (h: number) => day(h) * SCALE;
+const ticks = [6, 8, 10, 12, 14, 16, 18, 20, 22];
+---
+<figure class="light-chart">
+  <figcaption>{labels.title}</figcaption>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${labels.title}: ${labels.timer}; ${labels.smooth}; ${labels.target}`}>
+    <path d={area(target)} class="target-area" />
+    <path d={path(timer)} class="timer" />
+    <path d={path(day)} class="smooth" />
+    <path d={path(target)} class="target" />
+    <line x1={L} x2={W - R} y1={y(0)} y2={y(0)} class="axis" />
+    {ticks.map((h) => <text x={x(h)} y={H - B + 18} text-anchor="middle" class="tick">{h}</text>)}
+    <text x={W - R} y={H - 4} text-anchor="end" class="tick">{labels.hours}</text>
+    <text x={L - 8} y={y(1)} text-anchor="end" dominant-baseline="middle" class="tick">100%</text>
+    <text x={12} y={T + 8} class="tick">{labels.power}</text>
+  </svg>
+  <ul class="legend">
+    <li><span class="key timer-key" />{labels.timer}</li>
+    <li><span class="key smooth-key" />{labels.smooth}</li>
+    <li><span class="key target-key" />{labels.target}</li>
+  </ul>
+</figure>
+
+<style>
+  .light-chart { margin: 0; display: flex; flex-direction: column; gap: 10px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  figcaption { font-weight: 600; font-size: 18px; }
+  svg { width: 100%; height: auto; display: block; }
+  .axis { stroke: var(--line-dark-strong); stroke-width: 1; }
+  .tick { font-family: var(--mono); font-size: 17px; fill: var(--muted); }
+  .timer { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 6 5; }
+  .smooth { fill: none; stroke: var(--amber-on-light); stroke-width: 2.5; }
+  .target { fill: none; stroke: var(--cyan-on-light); stroke-width: 2.5; }
+  .target-area { fill: var(--cyan-on-light); fill-opacity: 0.12; stroke: none; }
+  .legend { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
+  .legend li { display: flex; align-items: center; gap: 10px; }
+  .key { flex: 0 0 28px; height: 0; border-top: 2.5px solid; }
+  .timer-key { border-top: 2px dashed var(--muted); }
+  .smooth-key { border-color: var(--amber-on-light); }
+  .target-key { border-color: var(--cyan-on-light); }
+</style>

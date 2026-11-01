@@ -1,0 +1,11 @@
+---
+import AquariumDirection from "../../../../views/AquariumDirection.astro";
+import { prefixedLocales } from "../../../../i18n/config";
+import { aquarium } from "../../../../i18n/aquarium";
+
+export function getStaticPaths() {
+  return prefixedLocales().flatMap((l) => aquarium(l.props.locale).list.map((d) => ({ params: { lang: l.params.lang, slug: d.slug }, props: l.props })));
+}
+const { locale } = Astro.props;
+---
+<AquariumDirection locale={locale} slug={Astro.params.slug} />

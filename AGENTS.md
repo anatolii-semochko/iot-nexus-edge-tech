@@ -7,10 +7,28 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
 
 ## 1. What the site is
 
-- A product site with a technical look: a home page of full-width
-  scrolling blocks (the first one dark, with Nexus Edge screenshots /
-  short videos), the platform's features, solutions built on it (the
-  aquarium first; green energy and heating as demos), a footer.
+- A product site with a technical look. The home page (content by
+  `../CONTENT_BRIEF.md`): a dark hero with the demo's screens; the
+  platform (its layers and what every system on it gets); what it makes
+  possible (green energy first, heating, the aquarium lower, other
+  industries and what comes to the demo); the learning from its own data;
+  the AI; the Library teaser (fixed packages); the open core (Apache-2.0)
+  and the demo - the only call to action. Its screens are the docs'
+  screenshots (`/docs-screens/`, synced from nexus-edge); its pictures -
+  3D renders in the Dashboard's style (`src/assets/pictures/`: the
+  Dashboard's folders plus the site's own - bus, flows, layers, autonomy;
+  made by `../images/dashboard/v2/make_folder_renders.py`, `blender -b -P
+  make_folder_renders.py -- <scene> 1440 128`). **All the pictures'
+  decisions, templates and data are in `../images/dashboard/PICTURES.md`
+  - start every improvement or new picture from it, and keep it current.**
+  In short: the base for the folders' pictures (since 2026-11-01) is the
+  island (the platform in an open sea under a sky - autonomy, ecology,
+  economy; day or a light night); the Premises pictures' base is the
+  countryside (a meadow, a far forest, fields, an asphalt road, the town's
+  outskirts at the horizon); options on top per the picture's theme (sun,
+  clouds, moon, constellations, sea animals, snow...) as the user names
+  them; the camera and the platform's layout never change; keep the sun
+  and anything important inside the middle the Dashboard card shows.
 - Lower-level pages - the technical side of Nexus Edge (features to
   stress - from the content base, section 6).
 - **Docs** (`/docs`) - how to work with the system (help), in depth.
@@ -63,8 +81,22 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   waitMs?, js?}) as an anonymous demo visitor (a fresh headless Chrome
   profile, closed over CDP), into `src/assets/screens/<name>.png`
   (`-dark` for a dark frame); `.env` `CAPTURE_DEMO_URL`,
-  `CAPTURE_CHROME_BIN`, `CAPTURE_DEBUG_PORT`. The NE UI is English only -
-  one frame serves every language. Videos - later.
+  `CAPTURE_CHROME_BIN`, `CAPTURE_DEBUG_PORT`. The NE UI is multilingual
+  since 2026-10-31 (en, uk, de, es - the same as the site; the visitor's
+  choice in localStorage `ne-lang`) - the frames are to be taken per
+  language (the script still takes one, in English). Videos - later.
+- The guide's screenshots (2026-10-31) - `scripts/capture-docs-screens.mjs`:
+  the frames of `NEXUS_EDGE_PATH/docs/guide/_screens/screens.json` ({name,
+  path, width?, height?, click?: [texts], js?, waitMs?, clip?: selector})
+  from the demo, signed in (`CAPTURE_DOCS_USER` / `CAPTURE_DOCS_PASSWORD` -
+  the test account; the account's language set to English for the run and
+  put back), each in the light and the dark theme, as
+  `<name>-light.webp` / `-dark.webp` - one English set for every language.
+  A page writes `![caption](screen:<name>)`; sync-docs turns it into the two
+  images (shown by the theme, `starlight.css` `.ne-shot`) and copies them to
+  `public/docs-screens/` (gitignored).
+- The language switcher shows the flags (`src/assets/flags/` - the same as
+  the NE interface's, from the sevens projects).
 
 ## 5. Conventions
 
@@ -93,10 +125,42 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
 - `src/i18n/config.ts` - the locales, `localizePath`, `splitLocale`,
   `prefixedLocales` (the `[lang]` routes' static paths). `src/i18n/ui.ts`
   - the product pages' copy per language, one typed shape (a missing key
-  is a type error); draft copy until stage E.
+  is a type error). Home, Platform and Solutions: en and uk written
+  from `../CONTENT_BRIEF.md`; de and es translated from the
+  reviewed English (2026-10-31). Platform - the way a
+  value travels (a markup diagram), the layers with the demo's screens, the
+  stack, "where it goes next"; Solutions - energy and heating, the aquarium
+  (the light story signed by the author, `components/LightDayChart.astro` -
+  the light per day as the area under the curve, status badges Live /
+  Partly / Planned), the industries table and the AI's roles. Author
+  (`views/Author.astro`, a portfolio page): role, what was built, other
+  GitHub repos, skills, contacts; JSON-LD Person with sameAs from
+  `lib/owner.ts` (`.env` PUBLIC_AUTHOR_*); linked from the header, the
+  footer (an Author column, the copyright name) and the home's author line;
+  de and es translate its texts over `...en.author` (names, repos, tags).
+- One header everywhere: the docs render the site's dark
+  `components/Header.astro` (`docs` mode) through Starlight's Header
+  override `components/docs/DocsHeader.astro`; its tokens and classes are in
+  `styles/chrome.css`, imported by `global.css` and `starlight.css`
+  (`--sl-nav-height: 76px`, Starlight's menu button restyled). The search
+  and the theme are on top of the docs' sidebar
+  (`components/docs/DocsSidebar.astro`); on narrow screens the sections are
+  in the mobile menu (`components/docs/DocsMobileMenuFooter.astro`). The
+  sections - one list, `lib/nav.ts`.
+- `styles/starlight.css`: `--sl-color-black` is dark only in the dark
+  theme - Starlight uses it as the light ground in the light theme (the
+  search field, its dialog). Starlight's missing UI strings (the search
+  results in uk and de) - `src/content/i18n/<lang>.json`.
+- Links: no "read more" texts and no underlines - a whole card (`a.card`,
+  `a.block`), a section's title (`.title-link`) or a screenshot
+  (`a.shot-link`) leads further (`styles/global.css`). Home's cards lead to
+  the Platform's anchors (`#flow`, `#gateway`, `#model`, `#processes`,
+  `#alerts`, `#people`, `#operations` - by screenshot, the same in every
+  language), Solutions' anchors and the guide's pages; Platform's and
+  Solutions' blocks lead to the guide's pages.
 - Routes: `src/pages/<page>.astro` (en) and `src/pages/[lang]/<page>.astro`
   are one-line wrappers of `src/views/<Page>.astro` (Home, Platform,
-  Solutions, Library, LibraryItem, Demo) - one view per page for every
+  Solutions, Library, LibraryItem, Demo, Author) - one view per page for every
   language.
 - `src/layouts/Site.astro` - the head (title, description, canonical,
   hreflang + x-default, Open Graph, JSON-LD), the header, the footer, the
@@ -105,6 +169,13 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
 - `src/components/` - `Logo` (concept 01 "Nexus node"), `Header` (on a
   phone the sections scroll sideways under the brand), `LanguageSwitcher`
   (a native `<details>` menu - no script to open), `Footer`.
+- The logo in 3D (2026-11-01): `../images/logo/make_logo_3d.py`
+  (`blender -b -P make_logo_3d.py -- 1024 128 <light|dark>`) - the same
+  geometry as `Logo.astro`, glossy nodes, the amber hub; used by the demo
+  (nexus-edge `apps/ui/src/assets/brand/mark-3d-*.png`, 128 px, trimmed
+  square). The demo's logo links back here (`HOME_URL`/`HOME_LANGS` in
+  `demo/.env`); the site's demo links stay in the same tab (the user,
+  2026-11-01).
 - `src/styles/global.css` - the design tokens (design B "Blueprint": light
   pages on a blueprint grid, dark hero / footer; IBM Plex via fontsource -
   no third-party font requests); `src/styles/starlight.css` - the docs in
@@ -114,7 +185,29 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   `node.yaml` supports / devices by role, `docs/README.md` (marked); the
   slug - the catalog id; "Source" links - `PUBLIC_CORE_REPO_URL` /
   `PUBLIC_CORE_REPO_BRANCH`. Only the public CORE.
+- The docs (`/docs`) - generated from the Nexus Edge repo's user guide
+  (`NEXUS_EDGE_PATH/docs/guide`, translations in `docs/guide/<lang>/`) by
+  `scripts/sync-docs.mjs` (npm `prebuild` / `predev`) into
+  `src/content/docs/docs/` and `src/content/docs/<lang>/docs/` (gitignored);
+  a missing translation - Starlight's English fallback; the guide is a tree
+  (a folder - a section, `order` in the front matter -> `sidebar.order`);
+  the sidebar - `src/lib/guideSidebar.mjs` (astro.config): a group per
+  section labelled by its index's title in every language, "Overview"
+  first, then by `order`.
+- The site's own docs pages (2026-11-01) - `docs-overlay/` (the guide's
+  tree, `<lang>/` translations), copied over the guide by sync-docs: the
+  core knows no demo, so pages about the demo live here. A link
+  `[text](demo:<query>)` becomes `PUBLIC_DEMO_URL/<query>` (no demo URL -
+  the text alone). Now: `getting-started/roles.md` - the guest (a public
+  page), the owner, the operator, the engineer, the administrator, each with
+  its demo link `?account=visitor|owner|energy|heating|engineer|admin`
+  (demo migration 033's guest roles, all read only).
 - `src/pages/robots.txt.ts`, `src/pages/llms.txt.ts` - by `SITE_URL`.
+- Search engines (2026-10-31): closed unless `PUBLIC_SEARCH_INDEXING=on`
+  (`src/lib/indexing.ts`) - `robots.txt` Disallow, a robots `noindex` meta
+  on every page (Starlight's too, `astro.config.mjs` `head`), no sitemap
+  link; in production `deploy.env` `SEARCH_INDEXING` sets it and Caddy's
+  `X-Robots-Tag` (the site and the demo). No password.
 - `src/assets/screens/` - real NE screens (optimized by astro:assets),
   from the demo (`/capture-screens`): `dashboard`, `aquarium-panel`,
   `ai-assistant` (a showcase conversation).
@@ -366,3 +459,40 @@ their branches, the site built in a node container, the stack built and
 started), `scripts/backup.sh` (nightly: the demo's database and media, 14
 days). The steps - `deploy/README.md`.
 
+
+## The aquarium pages (2026-11-01)
+
+`/solutions/aquarium/` (`views/Aquarium.astro`) and one page per service
+`/solutions/aquarium/<slug>/` (`views/AquariumDirection.astro`; 12 slugs:
+circulation, filtration, heating, aeration, water-change, co2, fertilizers,
+water-quality, uv, light, safety, maintenance) - a showcase for
+aquarium-equipment makers (the user). Sections: maximum automation with the
+AI (modules, functions, AI, how it is built), the light (the article -
+`components/LightStory.astro`, its text still `ui.ts`
+solutions.aquarium.story / chart / how), a year of autonomy, the services,
+the offer to makers. **No Live / Partly / Planned statuses** here or in the
+light texts (the user): the site tells what the system provides and
+develops; concepts are named as concepts. Texts: `src/i18n/aquarium/`
+(`types.ts`, `en.ts`, `uk.ts`; es / de fall back to English until
+translated - `index.ts`), facts from nexus-edge-aquarium AGENTS.md.
+Solutions' aquarium section is a summary linking there; Home's aquarium
+card goes to the page.
+- Second round (2026-11-01): the calibration pages (`calibration`,
+  `calibration-probes / -flow / -bottles / -pumps / -cross-checks`), the
+  light setup guide (`light-setup`, group "guide" - first in the side nav),
+  "In the interface" / "Setting it up" sections with the demo's popups on
+  the service pages. Texts: `src/i18n/aquarium/more-en.ts`, `more-uk.ts`
+  (`AqMore`: pages + `extra` sections by slug, merged by `index.ts`). The
+  cross-checks with external instruments are a concept the user asked to
+  show (not in the Calibration tab yet).
+- The popups' screenshots - the guide's set (`../nexus-edge/docs/guide/
+  _screens/screens.json`, frames `aq-*`, taken by
+  `scripts/capture-docs-screens.mjs` as the test account, synced by
+  `sync-docs.mjs`). The capture script's frames may have `steps` (click /
+  js / wait in order - the Service popup opens by its icon button, then a
+  tab) and `clipLast` (crop to the topmost popup). The demo has no
+  week / month / year light profiles yet - no frames for those tabs.
+- The home hero's side screens (2026-11-01, the user's images/first-left.png /
+  first-right.png): `hero-energy` (the energy field's generation, scrolled
+  to "The plant today") and `hero-aquarium` (Planted Aquascape) - 1080 wide,
+  3:4, the sidebar closed (the frame's step clicks `.header-toggler`), dark.

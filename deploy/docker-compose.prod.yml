@@ -54,6 +54,7 @@ services:
       SITE_DOMAIN: ${SITE_DOMAIN}
       DEMO_DOMAIN: ${DEMO_DOMAIN}
       ACME_EMAIL: ${ACME_EMAIL}
+      ROBOTS_TAG: ${ROBOTS_TAG}
     volumes:
       - ../deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - ../dist:/srv/site:ro

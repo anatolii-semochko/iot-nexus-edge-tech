@@ -11,6 +11,8 @@
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
+		# deploy.env SEARCH_INDEXING: off - "noindex, nofollow" (closed to search engines), on - "all"
+		X-Robots-Tag "{$ROBOTS_TAG}"
 		-Server
 	}
 }

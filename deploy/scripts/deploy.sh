@@ -35,12 +35,15 @@ fi
 # the site - the static Astro build (in a container: no Node on the host)
 docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp \
   -e SITE_URL="https://$SITE_DOMAIN" -e PUBLIC_DEMO_URL="https://$DEMO_DOMAIN/" -e NEXUS_EDGE_PATH=/nexus-edge \
+  -e PUBLIC_SEARCH_INDEXING="${SEARCH_INDEXING:-off}" \
   -v "$TECH:/site" -v "$BASE_DIR/nexus-edge:/nexus-edge:ro" -w /site node:22-alpine \
   sh -c "npm ci --no-audit --no-fund && npm run build"
 
 # the demo stack behind Caddy
 cd "$TECH/demo"
-export SITE_DOMAIN DEMO_DOMAIN ACME_EMAIL
+# the X-Robots-Tag Caddy sends on the site and the demo (SEARCH_INDEXING)
+if [ "${SEARCH_INDEXING:-off}" = "on" ]; then ROBOTS_TAG="all"; else ROBOTS_TAG="noindex, nofollow"; fi
+export SITE_DOMAIN DEMO_DOMAIN ACME_EMAIL ROBOTS_TAG
 COMPOSE=(docker compose -f docker-compose.yml -f docker-compose.edgex.yml -f ../deploy/docker-compose.prod.yml)
 "${COMPOSE[@]}" build
 "${COMPOSE[@]}" up -d

@@ -11,7 +11,7 @@ Ledger's journal, the learning and the AI's daily report accumulate.
 |---|---|
 | `docker-compose.prod.yml` | the production override of `demo/`'s compose: no host ports, `restart: unless-stopped`, the `caddy` service |
 | `Caddyfile` | the site (`/srv/site` - the Astro build), `www` -> the site, the demo (`ui:80` - its nginx proxies `/api`, `/ws`) |
-| `deploy.env.example` | the deployment's settings (repositories, branches, domains, TLS contact, backups) -> `/opt/nexus-edge/deploy.env` |
+| `deploy.env.example` | the deployment's settings (repositories, branches, domains, TLS contact, search indexing, backups) -> `/opt/nexus-edge/deploy.env` |
 | `scripts/server-setup.sh` | once, as root, on a fresh Ubuntu 24.04: updates, firewall, fail2ban, swap, Docker, the `nexus` user, the GitHub deploy key |
 | `scripts/make-env.sh` | once: `demo/.env` from `demo/.env.example` - secrets generated, the production values set (called by deploy.sh) |
 | `scripts/deploy.sh` | each deployment: the repositories to their branches, the site built, the stack built and started |
@@ -63,6 +63,12 @@ The first run creates `demo/.env` (secrets generated, mode 600). Then:
 
 Every update: push, then `deploy.sh` on the server (only what changed is
 rebuilt; the migrations run at the API's start; the data stays).
+
+Search engines: `deploy.env` `SEARCH_INDEXING=off` (the default) keeps the
+site and the demo out of the indexes - Caddy sends `X-Robots-Tag: noindex,
+nofollow` on every response, `robots.txt` disallows everything, every page
+carries a robots meta, no sitemap link. No password - both open to
+visitors. To open: `SEARCH_INDEXING=on`, then `deploy.sh`.
 
 ## 5. Your laptop's demo -> the server (optional, once)
 

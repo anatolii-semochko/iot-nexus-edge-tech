@@ -1,0 +1,106 @@
+#!/usr/bin/env node
+// The docs' one source (iot AGENTS_TO_DO.md 2026-10-31): the user guide lives in the Nexus Edge repo
+// (NEXUS_EDGE_PATH/docs/guide - English; docs/guide/<lang>/ - its translations, the same tree) and is
+// copied here before every build / dev run into Starlight's docs (src/content/docs/docs/ and
+// src/content/docs/<lang>/docs/ - generated, gitignored). The guide is a tree: a folder is a section
+// (its index.md - the section's own page), any depth. A page's place among its siblings - its front
+// matter `order` (a translation without one takes the English page's), turned into Starlight's
+// `sidebar.order`. A page without a translation falls back to English (Starlight's own fallback).
+// The language folders' names (LOCALES) are never sections.
+// The site's own pages (docs-overlay/, the same tree - the core knows no demo, 2026-11-01): added over
+// the guide, e.g. the roles with their links into the demo - a link `demo:<query>` becomes
+// PUBLIC_DEMO_URL with that query (`[the owner](demo:?account=owner)`).
+import fs from "node:fs";
+import path from "node:path";
+import { loadEnv } from "vite";
+
+Object.assign(process.env, { ...loadEnv(process.env.NODE_ENV ?? "production", process.cwd(), ""), ...process.env });
+const SITE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const CORE = path.resolve(SITE, process.env.NEXUS_EDGE_PATH ?? "../nexus-edge");
+const GUIDE = path.join(CORE, "docs", "guide");
+const CONTENT = path.join(SITE, "src", "content", "docs");
+const LOCALES = ["uk", "de", "es"];
+const OVERLAY = path.join(SITE, "docs-overlay");
+const DEMO_URL = (process.env.PUBLIC_DEMO_URL ?? "").replace(/\/$/, "");
+
+if (!fs.existsSync(GUIDE)) {
+  console.error(`sync-docs: no guide at ${GUIDE} (NEXUS_EDGE_PATH)`);
+  process.exit(1);
+}
+
+/** Every page under dir as relative paths ("energy/strategies.md"); the root's language folders skipped. */
+const pagesOf = (dir, root = dir, out = []) => {
+  if (!fs.existsSync(dir)) return out;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) {
+      if ((dir === root && LOCALES.includes(e.name)) || e.name.startsWith("_")) continue;
+      pagesOf(p, root, out);
+    } else if (e.name.endsWith(".md")) out.push(path.relative(root, p));
+  }
+  return out;
+};
+
+const frontMatter = (text) => {
+  const m = text.match(/^---\n([\s\S]*?)\n---\n?/);
+  return { head: m ? m[1] : "", body: m ? text.slice(m[0].length) : text };
+};
+const orderOf = (head) => head.match(/^order:\s*(\d+)/m)?.[1];
+
+/** The page for Starlight: `order` -> `sidebar.order` (its own, else the English page's). */
+// a screenshot mark - ![caption](screen:<name>) - as the light and the dark image, the theme's shown
+// (src/styles/starlight.css .ne-shot); the images - public/docs-screens/ (copied below)
+const SHOT = /!\[([^\]]*)\]\(screen:([\w-]+)\)/g;
+const shotHtml = (_, alt, name) =>
+  ["light", "dark"]
+    .map((t) => `<img class="ne-shot ne-shot-${t}" src="/docs-screens/${name}-${t}.webp" alt="${alt.replace(/"/g, "&quot;")}" loading="lazy" />`)
+    .join("");
+
+// a link into the demo - its address from the site's env (no demo configured - the text alone)
+const DEMO_LINK = /\[([^\]]*)\]\(demo:([^)]*)\)/g;
+const demoLink = (_, text, query) => (DEMO_URL ? `[${text}](${DEMO_URL}/${query})` : text);
+
+const forStarlight = (text, fallbackOrder) => {
+  const { head, body: raw } = frontMatter(text);
+  const body = raw.replace(SHOT, shotHtml).replace(DEMO_LINK, demoLink);
+  const order = orderOf(head) ?? fallbackOrder;
+  const kept = head
+    .split("\n")
+    .filter((l) => !/^order:/.test(l))
+    .join("\n");
+  return `---\n${kept}${order ? `\nsidebar:\n  order: ${order}` : ""}\n---\n${body}`;
+};
+
+const ordersOf = (root) => pagesOf(root).map((rel) => [rel, orderOf(frontMatter(fs.readFileSync(path.join(root, rel), "utf8")).head)]);
+const english = new Map([...ordersOf(GUIDE), ...ordersOf(OVERLAY)]);
+
+const copyTree = (from, to, clean = true) => {
+  if (clean) fs.rmSync(to, { recursive: true, force: true });
+  const pages = pagesOf(from);
+  for (const rel of pages) {
+    const target = path.join(to, rel);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, forStarlight(fs.readFileSync(path.join(from, rel), "utf8"), english.get(rel)));
+  }
+  return pages.length;
+};
+
+const counts = [`en ${copyTree(GUIDE, path.join(CONTENT, "docs"))}`];
+for (const l of LOCALES) counts.push(`${l} ${copyTree(path.join(GUIDE, l), path.join(CONTENT, l, "docs"))}`);
+// the site's own pages over the guide
+const overlay = pagesOf(OVERLAY);
+for (const rel of overlay) {
+  const target = path.join(CONTENT, "docs", rel);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, forStarlight(fs.readFileSync(path.join(OVERLAY, rel), "utf8"), english.get(rel)));
+}
+for (const l of LOCALES) copyTree(path.join(OVERLAY, l), path.join(CONTENT, l, "docs"), false);
+counts.push(`site ${overlay.length}`);
+// the screenshots (docs/guide/_screens) - served as they are
+const shotsFrom = path.join(GUIDE, "_screens");
+const shotsTo = path.join(SITE, "public", "docs-screens");
+fs.rmSync(shotsTo, { recursive: true, force: true });
+fs.mkdirSync(shotsTo, { recursive: true });
+const shots = fs.existsSync(shotsFrom) ? fs.readdirSync(shotsFrom).filter((f) => f.endsWith(".webp")) : [];
+for (const f of shots) fs.copyFileSync(path.join(shotsFrom, f), path.join(shotsTo, f));
+console.log(`sync-docs: ${counts.join(", ")} page(s), ${shots.length} screenshot(s) from ${path.relative(SITE, GUIDE)}`);

@@ -2,7 +2,9 @@
    accent, the ink / paper grounds (styles/global.css tokens). */
 @import "@fontsource/ibm-plex-sans/400.css";
 @import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/500.css";
 @import "@fontsource/ibm-plex-mono/400.css";
+@import "./chrome.css";
 
 :root {
   --sl-font: "IBM Plex Sans", system-ui, sans-serif;
@@ -11,11 +13,57 @@
   --sl-color-accent: #c77a00;
   --sl-color-accent-high: #ffd58a;
   --sl-color-black: #0a0e13;
+  /* the site's header (components/Header.astro) - 14px padding around a 48px button */
+  --sl-nav-height: 76px;
 }
 :root[data-theme="light"] {
   --sl-color-accent-low: #ffe8bd;
   --sl-color-accent: #9a5f00;
   --sl-color-accent-high: #4a2e00;
   --sl-color-white: #0e141b;
+  /* Starlight's "black" is the light ground in the light theme (the search
+     field, its dialog, the mobile "On this page") - the dark value above is
+     for the dark theme only */
+  --sl-color-black: #ffffff;
   --sl-color-bg: #f5f7f9;
+}
+
+/* the guide's screenshots (scripts/sync-docs.mjs): the light or the dark one - by the site's theme */
+.sl-markdown-content .ne-shot {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 6px;
+}
+:root[data-theme="light"] .ne-shot-dark,
+:root[data-theme="dark"] .ne-shot-light {
+  display: none;
+}
+
+/* the site's dark header over the docs (components/docs/DocsHeader.astro):
+   Starlight's header frame without its padding and background */
+.page > .header {
+  padding: 0;
+  background: var(--ink);
+  border-bottom-color: var(--line-dark);
+}
+@media (max-width: 50rem) {
+  /* room for Starlight's menu button on the right */
+  [data-has-sidebar] .page > .header {
+    padding-inline-end: calc(var(--sl-nav-pad-x) + var(--sl-menu-button-size));
+  }
+}
+/* Starlight's menu button on the dark header - as the language switcher */
+button.sl-menu-button,
+:root[data-theme="light"] button.sl-menu-button {
+  background-color: transparent;
+  color: var(--text-on-dark);
+  border: 1px solid var(--line-dark-strong);
+  border-radius: 8px;
+  box-shadow: none;
+}
+button.sl-menu-button:has(~ :popover-open),
+:root[data-theme="light"] button.sl-menu-button:has(~ :popover-open) {
+  background-color: var(--line-dark);
 }

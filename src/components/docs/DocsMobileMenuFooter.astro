@@ -1,0 +1,23 @@
+---
+// The docs' mobile menu footer (Starlight's MobileMenuFooter overridden):
+// the site's sections (lib/nav.ts) and the live demo over Starlight's own
+// theme and language pickers.
+import Default from "@astrojs/starlight/components/MobileMenuFooter.astro";
+import { localizePath, type Locale } from "../../i18n/config";
+import { t } from "../../i18n/ui";
+import { siteSections } from "../../lib/nav";
+
+const locale = (Astro.locals.starlightRoute.locale ?? "en") as Locale;
+const demoUrl = import.meta.env.PUBLIC_DEMO_URL ?? "#";
+---
+<nav aria-label="Main" class="sections">
+  {siteSections(locale).map((l) => <a href={localizePath(l.to, locale)} aria-current={l.to === "/docs/" ? "page" : undefined}>{l.label}</a>)}
+  <a href={demoUrl}>{t(locale).nav.demo}</a>
+</nav>
+<Default />
+
+<style>
+  .sections { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; padding: 0.75rem 0; border-top: 1px solid var(--sl-color-gray-6); }
+  .sections a { color: var(--sl-color-gray-2); text-decoration: none; padding: 0.4rem 0; }
+  .sections a[aria-current="page"] { color: var(--sl-color-white); font-weight: 600; }
+</style>

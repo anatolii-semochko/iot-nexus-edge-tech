@@ -1,0 +1,68 @@
+---
+title: "Roles - try each in the demo"
+description: "The guest, the owner, the operator, the engineer, the administrator: what each sees and does, with a link into the demo in that role."
+order: 3
+---
+
+A person works in Nexus Edge through a role. A role is a table: which objects
+(an energy field, a heating system, a tank) it may view, control or
+configure, which sections and which pages it gets
+([Roles](/docs/platform/configuration/users/roles/)). The roles below are a
+usual set - an installation makes its own.
+
+Each link opens the public demo in that role, without signing in. The demo is
+shared, so every role there is **read only**: you see the role's pages,
+panels and buttons, and nothing changes.
+
+## Guest - a public page of the system
+
+The system can be open to everyone, with no account: a visitor gets a page of
+their own - e.g. a public aquarium, a weather station, a showroom's energy.
+The administrator switches the guest on and chooses its role
+([Guest](/docs/platform/configuration/users/guest/)) - what it sees, which
+pages, how many AI tokens a day for all the visitors. Each browser has its own
+guest session; the visitor's choices (the language, the theme) stay in their
+browser; the guest changes nothing. A site may link into a chosen guest role.
+
+The demo's visitor sees the weather and the aquariums - the Dashboard only,
+with no menu.
+
+**[Open the demo as a guest](demo:?account=visitor)**
+
+## Owner - the information panels
+
+The owner of a house, a site or a business looks, does not operate: the
+Dashboard with every panel, the AI Assistant to ask about the state, the
+library, the docs, the messages. No engineering pages, no simulation marks,
+no settings to change.
+
+**[Open the demo as the owner](demo:?account=owner)**
+
+## Operator - the control panels
+
+An operator runs their own area - the same Dashboard panels, with the
+controls: modes, set points, strategies, the light, starting and stopping the
+units; the AI Assistant that may act within the role; the logs and the
+messages. The rest of the site is visible only where the work needs it (e.g.
+the weather and the Energy Ledger for the energy operator). The demo has the
+energy operator, the heating operator and the aquarium keeper.
+
+**[Open the demo as the energy operator](demo:?account=energy)** -
+**[as the heating operator](demo:?account=heating)**
+
+## Engineer - the access to everything technical
+
+The engineer configures the system: the nodes and the devices, the
+processes and their settings, the simulator, the live events and the logs,
+the library, the service (the Dashboard's cards, the commands, the
+database). Every object at every level - view, control, configure.
+
+**[Open the demo as the engineer](demo:?account=engineer)**
+
+## Administrator - the whole system
+
+The administrator (built in) does everything the engineer does, and manages
+the people: the users, their roles and AI tokens, the guest, the roles'
+tables, the AI connections, the backups.
+
+**[Open the demo as the administrator](demo:?account=admin)**

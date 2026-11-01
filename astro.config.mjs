@@ -4,11 +4,17 @@ import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import sitemap from "@astrojs/sitemap";
 import { loadEnv } from "vite";
+import path from "node:path";
+import { guideSidebar } from "./src/lib/guideSidebar.mjs";
 
 // .env values for this config (Astro reads .env for the pages, not for its own config)
 Object.assign(process.env, { ...loadEnv(process.env.NODE_ENV ?? "production", process.cwd(), ""), ...process.env });
 
 const site = process.env.SITE_URL ?? "http://localhost:4321";
+// the docs' sidebar - the user guide's tree in the Nexus Edge repo (scripts/sync-docs.mjs copies its pages)
+const docsSidebar = guideSidebar(path.resolve(process.env.NEXUS_EDGE_PATH ?? "../nexus-edge"));
+// closed to search engines unless PUBLIC_SEARCH_INDEXING is "on" (src/lib/indexing.ts)
+const searchIndexing = process.env.PUBLIC_SEARCH_INDEXING === "on";
 
 export default defineConfig({
   site,
@@ -19,8 +25,18 @@ export default defineConfig({
       logo: { src: "./src/assets/logo-mark.svg", alt: "Nexus Edge" },
       favicon: "/favicon.svg",
       customCss: ["./src/styles/starlight.css"],
+      // the docs page's head: breadcrumbs, the title, the section's pages (src/components/docs/)
+      components: {
+        PageTitle: "./src/components/docs/DocsPageTitle.astro",
+        // the site's own dark header in the docs too (components/Header.astro)
+        Header: "./src/components/docs/DocsHeader.astro",
+        MobileMenuFooter: "./src/components/docs/DocsMobileMenuFooter.astro",
+        // the search and the theme, moved from the header
+        Sidebar: "./src/components/docs/DocsSidebar.astro",
+      },
+      head: searchIndexing ? [] : [{ tag: "meta", attrs: { name: "robots", content: "noindex, nofollow" } }],
       social: process.env.PUBLIC_CORE_REPO_URL ? [{ icon: "github", label: "GitHub", href: process.env.PUBLIC_CORE_REPO_URL }] : [],
-      sidebar: [{ label: "Docs", items: [{ autogenerate: { directory: "docs" } }] }],
+      sidebar: [docsSidebar ?? { label: "Docs", items: [{ autogenerate: { directory: "docs" } }] }],
       defaultLocale: "root",
       locales: {
         root: { label: "English", lang: "en" },

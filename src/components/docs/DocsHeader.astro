@@ -1,0 +1,29 @@
+---
+// The docs' header (Starlight's Header overridden): the site's own dark
+// header (components/Header.astro), so every page has the same one. The
+// search and the theme moved to the top of the sidebar (DocsSidebar.astro);
+// on narrow screens the sections are in the mobile menu
+// (DocsMobileMenuFooter.astro).
+import Header from "../Header.astro";
+import type { Locale } from "../../i18n/config";
+
+const route = Astro.locals.starlightRoute;
+const locale = (route.locale ?? "en") as Locale;
+const prefix = route.locale ? `${route.locale}/` : "";
+// the page without its locale prefix - the language switcher keeps the page
+const rel = route.id.startsWith(prefix) ? route.id.slice(prefix.length) : route.id;
+const path = rel ? `/${rel}/` : "/";
+---
+<Header locale={locale} path={path} docs />
+
+<script>
+  // the language choice remembered as on the product pages (layouts/Site.astro)
+  document.addEventListener("click", (e) => {
+    const a = e.target instanceof Element ? e.target.closest("a[data-lang]") : null;
+    try {
+      if (a) localStorage.setItem("ne-lang", a.getAttribute("data-lang") ?? "");
+    } catch {
+      // storage blocked - nothing to remember
+    }
+  });
+</script>

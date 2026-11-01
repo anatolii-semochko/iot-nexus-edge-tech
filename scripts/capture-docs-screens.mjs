@@ -1,0 +1,142 @@
+// The user guide's screenshots (iot AGENTS_TO_DO.md 2026-10-31): every frame of the guide's
+// docs/guide/_screens/screens.json (the Nexus Edge repo, NEXUS_EDGE_PATH) taken from the demo, signed in
+// (the platform's own pages need a person's rights), in English, in the light and the dark theme, into
+// docs/guide/_screens/<name>-light.webp and -dark.webp - one English set for every language of the guide.
+//
+//   node scripts/capture-docs-screens.mjs [name ...]   (no names - every frame)
+//
+// Config (.env / the environment): CAPTURE_DEMO_URL, CAPTURE_CHROME_BIN, CAPTURE_DEBUG_PORT (as
+// capture-screens.mjs); CAPTURE_DOCS_USER, CAPTURE_DOCS_PASSWORD - the account the shots are taken as
+// (never printed); NEXUS_EDGE_PATH. The account's interface language is set to English for the shots and
+// put back after.
+// A frame: { name, path, width?, height?, click?: [texts to click in turn], js?: run before the shot,
+// waitMs?, clip?: a CSS selector - the shot cropped to that element (clipLast: true - its last match, the
+// topmost of stacked popups), steps?: [{ click: text } | { js: expression } | { wait: ms }] - in order, after `click`
+// and before `js` (a popup opened by an icon button, then its tab) }.
+import { spawn, execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const envFile = path.join(root, ".env");
+const env = fs.existsSync(envFile)
+  ? Object.fromEntries(
+      fs
+        .readFileSync(envFile, "utf8")
+        .split("\n")
+        .filter((l) => /^[A-Z_]+=/.test(l))
+        .map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1).trim()]),
+    )
+  : {};
+const need = (key) => {
+  const v = process.env[key] ?? env[key];
+  if (!v) throw new Error(`${key} is not set`);
+  return v;
+};
+const demoUrl = need("CAPTURE_DEMO_URL").replace(/\/$/, "");
+const chromeBin = need("CAPTURE_CHROME_BIN");
+const port = Number(need("CAPTURE_DEBUG_PORT"));
+const core = path.resolve(root, process.env.NEXUS_EDGE_PATH ?? env.NEXUS_EDGE_PATH ?? "../nexus-edge");
+const outDir = path.join(core, "docs/guide/_screens");
+const THEME_KEY = "coreui-free-react-admin-template-theme";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const frames = JSON.parse(fs.readFileSync(path.join(outDir, "screens.json"), "utf8"));
+const only = process.argv.slice(2);
+const todo = only.length ? frames.filter((f) => only.includes(f.name)) : frames;
+if (!todo.length) throw new Error(`no such frame: ${only.join(", ")}`);
+
+// sign in once - the session cookie for every shot
+const login = await fetch(`${demoUrl}/api/auth/login`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ username: need("CAPTURE_DOCS_USER"), password: need("CAPTURE_DOCS_PASSWORD") }),
+});
+if (!login.ok) throw new Error(`sign-in failed: ${login.status}`);
+const cookie = login.headers.getSetCookie().map((c) => c.split(";")[0]).find((c) => c.startsWith("nexus_edge_session="));
+const api = (p, init = {}) => fetch(`${demoUrl}/api${p}`, { ...init, headers: { "Content-Type": "application/json", Cookie: cookie, ...init.headers } });
+const before = (await (await api("/profile")).json()).language ?? null;
+await api("/profile", { method: "PATCH", body: JSON.stringify({ language: "en" }) });
+
+async function shoot(frame, theme) {
+  const width = frame.width ?? 1440;
+  const height = frame.height ?? 900;
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "ne-docs-shot-"));
+  const chrome = spawn(chromeBin, ["--headless=new", "--disable-gpu", "--hide-scrollbars", `--remote-debugging-port=${port}`, `--window-size=${width},${height}`, `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
+  try {
+    let target;
+    for (let i = 0; i < 50 && !target; i++) {
+      await sleep(200);
+      try {
+        target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page");
+      } catch {
+        // not up yet
+      }
+    }
+    const ws = new WebSocket(target.webSocketDebuggerUrl);
+    await new Promise((r) => (ws.onopen = r));
+    let id = 0;
+    const pending = {};
+    ws.onmessage = (m) => {
+      const d = JSON.parse(m.data);
+      if (d.id && pending[d.id]) (pending[d.id](d), delete pending[d.id]);
+    };
+    const send = (method, params = {}) => new Promise((r) => ((pending[++id] = r), ws.send(JSON.stringify({ id, method, params }))));
+    const evaluate = async (expression) => (await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true })).result?.result?.value;
+    await send("Page.enable");
+    await send("Network.enable");
+    const [name, value] = cookie.split("=");
+    await send("Network.setCookie", { name, value, url: `${demoUrl}/`, httpOnly: true });
+    await send("Page.addScriptToEvaluateOnNewDocument", { source: `localStorage.setItem('${THEME_KEY}', '${theme}'); localStorage.setItem('ne-lang', 'en')` });
+    await send("Page.navigate", { url: `${demoUrl}/#${frame.path}` });
+    await sleep(4500);
+    const clickText = async (text) => {
+      // the topmost popup's own controls first - a tab of the same name may sit behind it
+      const ok = await evaluate(`(() => { const all = [...document.querySelectorAll('a, button, .nav-link, [role=tab], .card, .list-group-item')].filter((e) => !e.closest('.sidebar') && e.textContent.trim() === ${JSON.stringify(text)}); const modals = [...document.querySelectorAll('.modal.show')]; const top = modals[modals.length - 1]; const el = (top && all.filter((e) => top.contains(e)).pop()) || all[0]; if (el) el.click(); return !!el })()`);
+      if (!ok) console.warn(`  ${frame.name}: "${text}" not found`);
+      await sleep(1500);
+    };
+    for (const text of frame.click ?? []) await clickText(text);
+    for (const step of frame.steps ?? []) {
+      if (step.click) await clickText(step.click);
+      else if (step.js) (await evaluate(step.js), await sleep(1500));
+      else if (step.wait) await sleep(step.wait);
+    }
+    if (frame.js) await evaluate(frame.js);
+    await sleep(frame.waitMs ?? 1500);
+    let clip;
+    if (frame.clip) {
+      const r = await evaluate(`(() => { const all = [...document.querySelectorAll(${JSON.stringify(frame.clip)})]; const e = ${frame.clipLast ? "all.pop()" : "all[0]"}; if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.x, y: b.y, width: b.width, height: b.height } })()`);
+      if (r) clip = { ...r, scale: 1 };
+      else console.warn(`  ${frame.name}: clip ${frame.clip} not found`);
+    }
+    const shot = await send("Page.captureScreenshot", { format: "png", ...(clip ? { clip } : {}) });
+    const png = path.join(profile, "shot.png");
+    fs.writeFileSync(png, Buffer.from(shot.result.data, "base64"));
+    const out = path.join(outDir, `${frame.name}-${theme}.webp`);
+    execFileSync("convert", [png, "-quality", "86", out]);
+    ws.close();
+    return out;
+  } finally {
+    chrome.kill();
+    // the browser may still write its profile for a moment - the cleanup never fails the run
+    await sleep(500);
+    try {
+      fs.rmSync(profile, { recursive: true, force: true, maxRetries: 3, retryDelay: 300 });
+    } catch {
+      // a temp folder left behind
+    }
+  }
+}
+
+try {
+  for (const frame of todo)
+    for (const theme of ["light", "dark"]) {
+      const out = await shoot(frame, theme);
+      console.log(`${path.relative(core, out)} ${Math.round(fs.statSync(out).size / 1024)} KB`);
+    }
+} finally {
+  await api("/profile", { method: "PATCH", body: JSON.stringify({ language: before }) });
+}

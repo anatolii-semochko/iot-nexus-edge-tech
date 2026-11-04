@@ -1,0 +1,10 @@
+---
+import EnergyCosts from "../../../views/EnergyCosts.astro";
+import { prefixedLocales } from "../../../i18n/config";
+
+export function getStaticPaths() {
+  return prefixedLocales();
+}
+const { locale } = Astro.props;
+---
+<EnergyCosts locale={locale} />

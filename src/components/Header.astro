@@ -3,6 +3,7 @@
 // sections, the language switcher, the live demo. `path` - the current
 // page without its locale prefix (the switcher keeps the page).
 import Logo from "./Logo.astro";
+import { demoLink } from "../lib/demo";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
@@ -18,7 +19,8 @@ interface Props {
 const { locale, path, docs = false } = Astro.props;
 const Tag = docs ? "div" : "header";
 const s = t(locale);
-const demoUrl = import.meta.env.PUBLIC_DEMO_URL ?? "#";
+// the demo - its page about this, in the role that opens it, in this page's language (lib/demo.ts)
+const demoUrl = demoLink(locale);
 const links = siteSections(locale);
 ---
 <Tag class:list={["dark site-header", { docs }]}>

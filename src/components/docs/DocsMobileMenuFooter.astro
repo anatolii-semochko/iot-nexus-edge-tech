@@ -3,12 +3,14 @@
 // the site's sections (lib/nav.ts) and the live demo over Starlight's own
 // theme and language pickers.
 import Default from "@astrojs/starlight/components/MobileMenuFooter.astro";
+import { demoLink } from "../../lib/demo";
 import { localizePath, type Locale } from "../../i18n/config";
 import { t } from "../../i18n/ui";
 import { siteSections } from "../../lib/nav";
 
 const locale = (Astro.locals.starlightRoute.locale ?? "en") as Locale;
-const demoUrl = import.meta.env.PUBLIC_DEMO_URL ?? "#";
+// the demo - its page about this, in the role that opens it, in this page's language (lib/demo.ts)
+const demoUrl = demoLink(locale);
 ---
 <nav aria-label="Main" class="sections">
   {siteSections(locale).map((l) => <a href={localizePath(l.to, locale)} aria-current={l.to === "/docs/" ? "page" : undefined}>{l.label}</a>)}

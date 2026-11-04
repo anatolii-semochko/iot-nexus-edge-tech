@@ -10,7 +10,8 @@
     "prebuild": "node scripts/sync-docs.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "check:demo-links": "node --experimental-strip-types scripts/check-demo-links.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

@@ -1,0 +1,154 @@
+---
+// Slow processes, steered (/solutions/slow-processes/, the user 2026-11-03 - content-notices "Page
+// Керування Повільними Процесами"): the farm and the planted tank (picture | text), why it goes wrong, the
+// camera and the AI, the hybrid analysis, steering, what Nexus Edge brings, other slow processes.
+// Texts - src/i18n/slow/; pictures - src/assets/pictures/slow/ (the library's tech/slow-processes).
+import Site from "../layouts/Site.astro";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { localizePath, type Locale } from "../i18n/config";
+import { slow } from "../i18n/slow";
+import { demoLink } from "../lib/demo";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = slow(locale);
+const go = (to: string) => localizePath(to, locale);
+const PICS = import.meta.glob<{ default: ImageMetadata }>("../assets/pictures/slow/*.png", { eager: true });
+const pic = (name?: string) => (name ? PICS[`../assets/pictures/slow/${name}.png`]?.default : undefined);
+// where each group of other slow processes leads (by position, the same in every language)
+const groupLinks = [null, "/solutions/aquarium/", "/solutions/energy-costs/", null];
+// the platform's cards - the gallery and the history to the AI Analyzer's package, the AI to its docs
+const platformLinks = ["/library/process-ai-analyzer/", "/library/process-ai-analyzer/", "/docs/ai/", "/docs/ai/", "/solutions/aquarium/fertilizers/", "/docs/ai/"];
+---
+<Site locale={locale} path="/solutions/slow-processes/" title={c.title} description={c.description}>
+  <section class="dark page-hero">
+    <div class="wrap hero">
+      <div class="eyebrow"><a class="title-link" href={go("/solutions/")}>{c.eyebrow}</a></div>
+      <h1>{c.title}</h1>
+      <p class="lead">{c.lead}</p>
+      <nav class="toc" aria-label={c.title}>
+        {(["story", "why", "solution", "analysis", "steering", "platform", "more"] as const).map((k) => <a href={`#${k}`}>{c.toc[k]}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <section id="story" class="blueprint section">
+    <div class="wrap stack">
+      {c.story.map((s) => (
+        <div class={`story ${s.side}`}>
+          <figure class="story-pic">
+            {pic(s.picture) && <Image src={pic(s.picture)!} alt="" widths={[560, 1120]} sizes="(max-width: 900px) 92vw, 560px" class="pic" />}
+            <figcaption>{s.caption}</figcaption>
+          </figure>
+          <div class="story-text">
+            <h2>{s.title}</h2>
+            {s.text.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {c.sections.map((sec, i) => (
+    <section id={sec.id} class={`section top ${i % 2 ? "blueprint" : ""}`}>
+      <div class="wrap stack">
+        <div class="head-row">
+          <div class="head">
+            <div class="eyebrow">{sec.eyebrow}</div>
+            <h2>{sec.title}</h2>
+            {sec.lead && <p class="lead">{sec.lead}</p>}
+            {sec.text?.map((p) => <p class="plain">{p}</p>)}
+          </div>
+          {pic(sec.picture) && <Image src={pic(sec.picture)!} alt="" widths={[480, 960]} sizes="(max-width: 900px) 92vw, 520px" class="pic side-pic" />}
+        </div>
+        {sec.steps && (
+          <ol class="steps">
+            {sec.steps.map((x) => <li><div class="step-title">{x.title}</div><p>{x.text}</p></li>)}
+          </ol>
+        )}
+        {sec.points && <ol class="rules">{sec.points.map((p) => <li>{p}</li>)}</ol>}
+        {sec.quote && <p class="quote">{sec.quote}</p>}
+        {sec.cards && (
+          <div class="grid-cards cards">
+            {sec.cards.map((x, k) =>
+              sec.id === "platform" ? (
+                <a class="card" href={go(platformLinks[k] ?? "/docs/ai/")}><h3>{x.title}</h3><p>{x.text}</p></a>
+              ) : (
+                <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>
+              ),
+            )}
+          </div>
+        )}
+        {sec.groups && (
+          <div class="groups">
+            {sec.groups.map((g, k) => (
+              <div class="group">
+                <h3>{groupLinks[k] ? <a class="title-link" href={go(groupLinks[k]!)}>{g.title}</a> : g.title}</h3>
+                {g.items.map((x) => <div class="item"><div class="item-title">{x.title}</div><p>{x.text}</p></div>)}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  ))}
+
+  <section class="dark section cta">
+    <div class="wrap cta-row">
+      <div class="cta-text">
+        <h2>{c.cta.title}</h2>
+        <p class="lead">{c.cta.lead}</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href={demoLink(locale, "aquarium")}>{c.cta.aquarium}</a>
+        <a class="btn btn-ghost" href={go("/solutions/aquarium/")}>{c.cta.pages}</a>
+      </div>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 64px 0; }
+  .hero { display: flex; flex-direction: column; gap: 16px; }
+  .hero .lead { max-width: 820px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .toc a { padding: 6px 14px; border: 1px solid var(--line-dark-strong); border-radius: 999px; text-decoration: none; color: var(--soft-on-dark); font-size: 15px; }
+  .toc a:hover { color: var(--amber); border-color: var(--amber); }
+  .top { border-top: 1px solid var(--line); }
+  .stack { display: flex; flex-direction: column; gap: 40px; }
+  .head { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+  .head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
+  .head-row .head { flex: 1 1 460px; }
+  .plain { margin: 0; color: #2b3846; line-height: 1.7; }
+  :global(.pic) { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+  :global(.side-pic) { flex: 0 1 520px; max-width: 520px; }
+  .story { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
+  .story.left { flex-direction: row-reverse; }
+  .story-pic { flex: 1 1 460px; max-width: 560px; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .story-pic figcaption { font-family: var(--mono); font-size: 14px; letter-spacing: 0.04em; color: var(--amber-on-light); text-transform: uppercase; }
+  .story-text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px; max-width: 620px; }
+  .story-text h2 { margin: 0; }
+  .story-text p { margin: 0; font-size: 17px; line-height: 1.75; color: #2b3846; }
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .steps li { counter-increment: step; padding: 22px 22px 22px 60px; position: relative; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .steps li::before { content: counter(step); position: absolute; left: 20px; top: 20px; width: 28px; height: 28px; border-radius: 50%; background: var(--amber); color: var(--ink); font-family: var(--mono); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .step-title { font-weight: 600; }
+  .steps p { margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+  .rules { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 10px; line-height: 1.65; max-width: 860px; }
+  .rules li::marker { font-family: var(--mono); color: var(--amber-on-light); font-weight: 600; }
+  .quote { margin: 0; max-width: 820px; font-size: 20px; line-height: 1.5; border-left: 4px solid var(--amber); padding-left: 18px; }
+  .cards { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .group { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); display: flex; flex-direction: column; gap: 12px; }
+  .group h3 { margin: 0; font-size: 19px; }
+  .item-title { font-weight: 600; }
+  .item p { margin: 4px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+  .cta { padding: 56px 0; }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .cta-text { display: flex; flex-direction: column; gap: 10px; max-width: 680px; }
+  .cta-text h2 { margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

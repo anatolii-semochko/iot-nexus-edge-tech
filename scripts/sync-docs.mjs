@@ -56,13 +56,20 @@ const shotHtml = (_, alt, name) =>
     .map((t) => `<img class="ne-shot ne-shot-${t}" src="/docs-screens/${name}-${t}.webp" alt="${alt.replace(/"/g, "&quot;")}" loading="lazy" />`)
     .join("");
 
-// a link into the demo - its address from the site's env (no demo configured - the text alone)
+// a link into the demo - its address from the site's env (no demo configured - the text alone), the
+// page's language added (`lang=` - the application opens in it; src/lib/demo.ts, the same for the pages)
 const DEMO_LINK = /\[([^\]]*)\]\(demo:([^)]*)\)/g;
-const demoLink = (_, text, query) => (DEMO_URL ? `[${text}](${DEMO_URL}/${query})` : text);
+const demoLinkOf = (lang) => (_, text, query) => {
+  if (!DEMO_URL) return text;
+  const [q, hash = ""] = query.replace(/^\?/, "").split("#");
+  const params = new URLSearchParams(q);
+  params.set("lang", lang);
+  return `[${text}](${DEMO_URL}/?${params}${hash ? `#${hash}` : ""})`;
+};
 
-const forStarlight = (text, fallbackOrder) => {
+const forStarlight = (text, fallbackOrder, lang = "en") => {
   const { head, body: raw } = frontMatter(text);
-  const body = raw.replace(SHOT, shotHtml).replace(DEMO_LINK, demoLink);
+  const body = raw.replace(SHOT, shotHtml).replace(DEMO_LINK, demoLinkOf(lang));
   const order = orderOf(head) ?? fallbackOrder;
   const kept = head
     .split("\n")
@@ -74,19 +81,19 @@ const forStarlight = (text, fallbackOrder) => {
 const ordersOf = (root) => pagesOf(root).map((rel) => [rel, orderOf(frontMatter(fs.readFileSync(path.join(root, rel), "utf8")).head)]);
 const english = new Map([...ordersOf(GUIDE), ...ordersOf(OVERLAY)]);
 
-const copyTree = (from, to, clean = true) => {
+const copyTree = (from, to, clean = true, lang = "en") => {
   if (clean) fs.rmSync(to, { recursive: true, force: true });
   const pages = pagesOf(from);
   for (const rel of pages) {
     const target = path.join(to, rel);
     fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, forStarlight(fs.readFileSync(path.join(from, rel), "utf8"), english.get(rel)));
+    fs.writeFileSync(target, forStarlight(fs.readFileSync(path.join(from, rel), "utf8"), english.get(rel), lang));
   }
   return pages.length;
 };
 
 const counts = [`en ${copyTree(GUIDE, path.join(CONTENT, "docs"))}`];
-for (const l of LOCALES) counts.push(`${l} ${copyTree(path.join(GUIDE, l), path.join(CONTENT, l, "docs"))}`);
+for (const l of LOCALES) counts.push(`${l} ${copyTree(path.join(GUIDE, l), path.join(CONTENT, l, "docs"), true, l)}`);
 // the site's own pages over the guide
 const overlay = pagesOf(OVERLAY);
 for (const rel of overlay) {
@@ -94,7 +101,7 @@ for (const rel of overlay) {
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, forStarlight(fs.readFileSync(path.join(OVERLAY, rel), "utf8"), english.get(rel)));
 }
-for (const l of LOCALES) copyTree(path.join(OVERLAY, l), path.join(CONTENT, l, "docs"), false);
+for (const l of LOCALES) copyTree(path.join(OVERLAY, l), path.join(CONTENT, l, "docs"), false, l);
 counts.push(`site ${overlay.length}`);
 // the screenshots (docs/guide/_screens) - served as they are
 const shotsFrom = path.join(GUIDE, "_screens");

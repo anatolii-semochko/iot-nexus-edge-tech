@@ -17,6 +17,11 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   screenshots (`/docs-screens/`, synced from nexus-edge); its pictures -
   3D renders in the Dashboard's style (`src/assets/pictures/`: the
   Dashboard's folders plus the site's own - bus, flows, layers, autonomy;
+  since 2026-11-01 the island versions, as on the Dashboard:
+  aquariums-island, autonomy-island, bus-island, heating-seasons,
+  layers-night, flows-island (2026-11-01 - no studio ones left); the home
+  page's own (2026-11-04, ordinary transparent pictures): zoo-house (the
+  story), layers-stack (the six layers), slow-panorama (slow processes);
   made by `../images/dashboard/v2/make_folder_renders.py`, `blender -b -P
   make_folder_renders.py -- <scene> 1440 128`). **All the pictures'
   decisions, templates and data are in `../images/dashboard/PICTURES.md`
@@ -202,6 +207,19 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   page), the owner, the operator, the engineer, the administrator, each with
   its demo link `?account=visitor|owner|energy|heating|engineer|admin`
   (demo migration 033's guest roles, all read only).
+- The links into the demo (2026-11-03): only through `src/lib/demo.ts`
+  `demoLink(locale, target)` - `DEMO_TARGETS` (home, energy, ledger,
+  heating, aquarium, aquariums, weather, ai, processes, library): each the
+  demo's page (`#/<route>`), the guest role that opens it (`?account=`) and
+  what it shows (`expect`); the page's language goes along (`lang=` -
+  nexus-edge reads it). The header, the footer, the home, the author, the
+  demo page - `home` (the admin's view - everything); Solutions - energy,
+  heating, aquarium; the aquarium pages - aquariums / aquarium; the docs'
+  `demo:` marks get `lang=` from sync-docs. `npm run check:demo-links`
+  (`scripts/check-demo-links.mjs`, after a build) opens every distinct demo
+  link of `dist/` as a fresh visitor and checks the page, the guest role,
+  the language and the `expect` text - run it after changing the demo's
+  Dashboard or roles (the cards' ids are the demo's data).
 - `src/pages/robots.txt.ts`, `src/pages/llms.txt.ts` - by `SITE_URL`.
 - Search engines (2026-10-31): closed unless `PUBLIC_SEARCH_INDEXING=on`
   (`src/lib/indexing.ts`) - `robots.txt` Disallow, a robots `noindex` meta
@@ -286,6 +304,9 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
 - The weather's scene on the width (`043_demo_weather_scene_width.sql`,
   2026-10-30): the Weather cards open on the visible width (the scene is a
   page to scroll), not shrunk into the height.
+- The System pages on the width (`044_demo_system_pages_width.sql`,
+  2026-11-01): the nodes' list opens on the visible width, as the
+  processes and the logs - edge to edge, no frame (nexus-edge `dc-page`).
 - The visitors - the core's guest (2026-10-27; nexus-edge AGENTS.md "The
   guest"; no `DEMO_*` any more), switched on by
   `migrations/032_demo_guest.sql`: every visitor - a guest session of their
@@ -445,7 +466,7 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
 
 ## Production deployment (2026-10-21)
 
-`deploy/` - one server (Hetzner Cloud CX33, Ubuntu 24.04) runs the site and
+`deploy/` - one server (any KVM VPS with Ubuntu 24.04; chosen 2026-11-01 - Contabo Cloud VPS 4, 12 months) runs the site and
 the demo behind Caddy (HTTPS, automatic certificates; the only thing on the
 host's ports): `docker-compose.prod.yml` (the demo compose's production
 override - no host ports, restart unless-stopped, the caddy service),

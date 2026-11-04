@@ -1,6 +1,7 @@
 ---
 // The live demo - what it is, and the way in.
 import Site from "../layouts/Site.astro";
+import { demoLink } from "../lib/demo";
 import type { Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 
@@ -9,7 +10,8 @@ interface Props {
 }
 const { locale } = Astro.props;
 const s = t(locale);
-const demoUrl = import.meta.env.PUBLIC_DEMO_URL ?? "#";
+// the demo - its page about this, in the role that opens it, in this page's language (lib/demo.ts)
+const demoUrl = demoLink(locale);
 ---
 <Site locale={locale} path="/demo/" title={s.demo.title} description={s.demo.lead}>
   <section class="dark page-hero">

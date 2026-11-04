@@ -4,14 +4,15 @@
 // service with its own page, the offer to makers. No Live / Partly / Planned statuses: what the
 // system provides and develops (texts - src/i18n/aquarium/).
 import Site from "../layouts/Site.astro";
+import { demoLink } from "../lib/demo";
 import LightStory from "../components/LightStory.astro";
 import { Image } from "astro:assets";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import { aquarium } from "../i18n/aquarium";
-import aquariumsPic from "../assets/pictures/aquariums-3d.png";
+import aquariumsPic from "../assets/pictures/aquariums-island-3d.png";
 import autonomyPic from "../assets/pictures/autonomy-island-3d.png";
-import busPic from "../assets/pictures/bus-3d.png";
+import busPic from "../assets/pictures/bus-island-3d.png";
 
 interface Props {
   locale: Locale;
@@ -21,7 +22,8 @@ const a = aquarium(locale);
 const how = t(locale).solutions.aquarium.how;
 const go = (to: string) => localizePath(to, locale);
 const page = (slug: string) => go(`/solutions/aquarium/${slug}/`);
-const demoUrl = import.meta.env.PUBLIC_DEMO_URL ?? "#";
+// the demo - its page about this, in the role that opens it, in this page's language (lib/demo.ts)
+const demoUrl = demoLink(locale, "aquariums");
 // where each module card leads (by position, the same in every language)
 const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fertilizers"), page("light"), go("/docs/ai/")];
 ---

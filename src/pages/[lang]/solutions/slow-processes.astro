@@ -1,0 +1,10 @@
+---
+import SlowProcesses from "../../../views/SlowProcesses.astro";
+import { prefixedLocales } from "../../../i18n/config";
+
+export function getStaticPaths() {
+  return prefixedLocales();
+}
+const { locale } = Astro.props;
+---
+<SlowProcesses locale={locale} />

@@ -6,15 +6,18 @@
 // the only call to action. The screens are the docs' screenshots (one
 // English set, nexus-edge docs/guide/_screens, copied by scripts/sync-docs.mjs).
 import { Image } from "astro:assets";
+import { demoLink } from "../lib/demo";
 import Site from "../layouts/Site.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import { libraryItems } from "../lib/library";
 import { OWNER, LICENSE_URL, AUTHOR_PROFILES } from "../lib/owner";
-import energyPic from "../assets/pictures/flows-3d.png";
-import heatingPic from "../assets/pictures/heating-3d.png";
+import energyPic from "../assets/pictures/flows-island-3d.png";
+import heatingPic from "../assets/pictures/heating-seasons-3d.png";
 import aquariumPic from "../assets/pictures/autonomy-island-3d.png";
-import systemPic from "../assets/pictures/layers-3d.png";
+import systemPic from "../assets/pictures/layers-stack-3d.png";
+import storyPic from "../assets/pictures/zoo-house-3d.png";
+import slowPic from "../assets/pictures/slow-panorama-3d.png";
 
 interface Props {
   locale: Locale;
@@ -22,7 +25,8 @@ interface Props {
 const { locale } = Astro.props;
 const s = t(locale);
 const h = s.home;
-const demoUrl = import.meta.env.PUBLIC_DEMO_URL ?? "#";
+// the demo - its page about this, in the role that opens it, in this page's language (lib/demo.ts)
+const demoUrl = demoLink(locale);
 const site = Astro.site?.href ?? "";
 // the Library teaser - the packages of the energy example first, then the heating and the AI
 const TEASER = ["process-energy-field", "process-energy-ledger", "process-heating-planner", "process-ai-analyzer"];
@@ -31,8 +35,12 @@ const teaser = TEASER.map((slug) => libraryItems().find((i) => i.slug === slug))
 const shot = (name: string, theme: "light" | "dark") => `/docs-screens/${name}-${theme}.webp`;
 // where each block leads (the page without the locale prefix)
 const go = (to: string) => localizePath(to, locale);
-const layerLinks = ["/platform/#gateway", "/platform/#model", "/platform/#flow", "/platform/#processes", "/platform/#people"];
-const threadLinks = ["/docs/modules/energy/ledger/", "/platform/#processes", "/platform/#operations", "/docs/extending/"];
+const layerLinks = ["/docs/platform/devices/nodes/", "/platform/#gateway", "/platform/#model", "/platform/#flow", "/platform/#processes", "/platform/#people"];
+// the layers' names laid over layers-stack, under each deck's front rim (x, y in the picture's 0-1 frame -
+// printed by its render, scene_layers_stack, then moved for the trimmed margins)
+const LAYER_MARKS: [number, number][] = [[0.100, 0.985], [0.249, 0.872], [0.403, 0.755], [0.562, 0.635], [0.725, 0.511], [0.894, 0.383]];
+const threadLinks = ["/docs/modules/energy/ledger/", "/platform/#processes", "/platform/#model", "/docs/extending/"];
+
 const repoUrl = import.meta.env.PUBLIC_CORE_REPO_URL;
 const jsonLd = [
   { "@context": "https://schema.org", "@type": "Organization", name: "Nexus Edge", url: site, logo: new URL("/favicon.svg", site || "http://localhost").href },
@@ -66,6 +74,22 @@ const jsonLd = [
     </div>
   </section>
 
+  <!-- how it started - the author's story (the user's interview, 2026-11-01) -->
+  <section class="section story-sec">
+    <div class="wrap split">
+      <div class="split-text story">
+        <div class="eyebrow">{h.story.eyebrow}</div>
+        <h2>{h.story.title}</h2>
+        {h.story.paragraphs.map((p) => <p>{p}</p>)}
+        <p class="needs-title">{h.story.needsTitle}</p>
+        <ul class="needs">{h.story.needs.map((n) => <li>{n}</li>)}</ul>
+        {h.story.closing.map((p) => <p>{p}</p>)}
+        <p class="sign"><a href={go("/author/")}>{h.story.signature}</a> · <a class="title-link" href={go("/author/")}>{h.story.more}</a></p>
+      </div>
+      <Image src={storyPic} alt={h.story.alt} widths={[420, 840]} sizes="(max-width: 900px) 90vw, 480px" class="pic story-pic" />
+    </div>
+  </section>
+
   <!-- the platform -->
   <section class="blueprint section rule">
     <div class="wrap stack">
@@ -75,7 +99,10 @@ const jsonLd = [
           <h2><a class="title-link" href={go("/platform/")}>{h.platformTitle}</a></h2>
           <p class="lead">{h.platformLead}</p>
         </div>
-        <Image src={systemPic} alt="" widths={[360, 720]} sizes="(max-width: 900px) 70vw, 420px" class="pic" />
+        <figure class="layers-fig">
+          <Image src={systemPic} alt={h.platformAlt} widths={[420, 840]} sizes="(max-width: 900px) 90vw, 480px" class="pic layers-pic" />
+          {h.layers.map((l, i) => LAYER_MARKS[i] && <span class="layer-mark" style={`left:${LAYER_MARKS[i][0] * 100}%;top:${LAYER_MARKS[i][1] * 100}%`}>{l.tag}</span>)}
+        </figure>
       </div>
       <div class="grid-cards layers">
         {h.layers.map((f, i) => (
@@ -105,15 +132,22 @@ const jsonLd = [
         <div class="eyebrow">{h.possibleEyebrow}</div>
         <h2><a class="title-link" href={go("/solutions/")}>{h.possibleTitle}</a></h2>
       </div>
-      <a class="card feature" href={go("/solutions/#energy")}>
+      <!-- energy: the summary of the energy-costs article - its figure, three links into it -->
+      <div class="card feature proof">
         <div class="feature-text">
           <div class="tag">{h.energy.tag}</div>
-          <h3 class="big">{h.energy.title}</h3>
+          <h3 class="big"><a class="title-link" href={go("/solutions/energy-costs/")}>{h.energy.title}</a></h3>
           <p>{h.energy.text}</p>
-          <ul class="points">{h.energy.points.map((p) => <li>{p}</li>)}</ul>
+          <a class="proof-title" href={go("/solutions/energy-costs/#proof")}>{h.energy.figure}</a>
+          <p class="figure-note">{h.energy.figureNote}</p>
+          <ul class="proof-points">{h.energy.points.map((p) => <li><a href={go("/solutions/energy-costs/") + p.to}>{p.text}</a></li>)}</ul>
+          <div class="proof-ctas">
+            <a class="btn btn-primary" href={go("/solutions/energy-costs/")}>{h.energy.more}</a>
+            <a class="btn btn-ghost" href={demoLink(locale, "energy")}>{s.cta.demoEnergy}</a>
+          </div>
         </div>
         <Image src={energyPic} alt="" widths={[360, 720]} sizes="(max-width: 900px) 70vw, 400px" class="pic" />
-      </a>
+      </div>
       <div class="pair">
         <a class="card" href={go("/docs/modules/heating/")}>
           <Image src={heatingPic} alt="" widths={[300, 600]} sizes="300px" class="pic small" />
@@ -128,17 +162,25 @@ const jsonLd = [
           <p>{h.aquarium.text}</p>
         </a>
       </div>
-      <a class="card industries" href={go("/solutions/#industries")}>
-        <div>
-          <h3>{h.industriesTitle}</h3>
-          <p>{h.industriesLead}</p>
-          <ul class="chips">{h.industries.map((i) => <li>{i}</li>)}</ul>
+      <!-- slow processes and the other industries - one block: the article's teaser, the panorama, the list -->
+      <div class="card proof slow">
+        <div class="tag">{h.slow.eyebrow}</div>
+        <a class="proof-title" href={go("/solutions/slow-processes/")}>{h.slow.title}</a>
+        <p>{h.slow.text}</p>
+        <a class="proof-more" href={go("/solutions/slow-processes/")}>{h.slow.more}</a>
+        <Image src={slowPic} alt={h.slow.alt} widths={[640, 1280]} sizes="(max-width: 1280px) 90vw, 1180px" class="panorama" />
+        <div class="industries">
+          <div>
+            <h3><a class="title-link" href={go("/solutions/#industries")}>{h.industriesTitle}</a></h3>
+            <p>{h.industriesLead}</p>
+            <ul class="chips">{h.industries.map((i) => <li>{i}</li>)}</ul>
+          </div>
+          <div>
+            <div class="tag">{h.nextTitle}</div>
+            <ul class="chips next">{h.next.map((i) => <li>{i}</li>)}</ul>
+          </div>
         </div>
-        <div>
-          <div class="tag">{h.nextTitle}</div>
-          <ul class="chips next">{h.next.map((i) => <li>{i}</li>)}</ul>
-        </div>
-      </a>
+      </div>
     </div>
   </section>
 
@@ -227,6 +269,13 @@ const jsonLd = [
   .strip .side { flex: 0 0 280px; width: 280px; aspect-ratio: 3 / 4; opacity: 0.85; }
   @media (max-width: 1000px) { .strip .side { display: none; } }
   .rule { border-bottom: 1px solid var(--line); }
+  .story-sec { border-bottom: 1px solid var(--line); }
+  .story { max-width: 680px; }
+  .story h2 { margin: 0; }
+  .story p { margin: 0; font-size: 17px; line-height: 1.75; color: #2b3846; }
+  .story .sign { font-size: 15px; color: var(--muted); }
+  .story .sign a { color: var(--text); font-style: italic; }
+  .story .sign .title-link { font-style: normal; color: var(--amber-on-light); font-weight: 600; }
   .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 40px; }
   .head { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
@@ -238,7 +287,10 @@ const jsonLd = [
   .split :global(.pic) { flex: 0 1 420px; }
   :global(.pic) { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; border-radius: var(--radius); }
   :global(.pic.small) { max-width: 220px; margin: 0 0 4px; }
-  .layers { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  /* six layers - two rows of three (the user, 2026-11-04: six, not five) */
+  .layers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .layers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .layers { grid-template-columns: 1fr; } }
   .sub { font-size: 24px; }
   .threads { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
   .thread { border-left: 3px solid var(--amber); padding-left: 16px; }
@@ -248,6 +300,33 @@ const jsonLd = [
   .feature-text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px; }
   .feature :global(.pic) { flex: 0 1 400px; }
   .big { font-size: clamp(24px, 3vw, 32px); }
+  .proof { background: var(--blue); color: var(--text-on-dark); border-color: var(--blue); padding: 32px; gap: 12px; }
+  .proof a { color: var(--text-on-dark); }
+  .proof .title-link:hover, .proof a:hover { color: var(--amber); }
+  .proof h3 { color: var(--text-on-dark); }
+  .proof .figure-note { font-size: 15px; color: var(--soft-on-dark); }
+  .proof-points { margin: 0; padding-left: 20px; line-height: 1.9; font-size: 16px; }
+  .proof-points a { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.35); text-underline-offset: 3px; }
+  .proof-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .proof .btn-primary { color: var(--ink); }
+  .btn-ghost { border: 1px solid rgba(255, 255, 255, 0.55); color: var(--text-on-dark); }
+  .proof :global(.panorama) { display: block; width: 100%; height: auto; margin: 8px 0; }
+  .proof .industries { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; border-top: 1px solid rgba(255, 255, 255, 0.25); padding-top: 20px; }
+  .proof .chips li { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.35); color: var(--text-on-dark); }
+  .story .needs-title { font-weight: 600; color: var(--text); }
+  .story .needs { margin: -8px 0 0; padding-left: 22px; font-size: 17px; line-height: 1.75; color: #2b3846; }
+  .split :global(.story-pic), .split :global(.layers-pic) { flex: 0 1 480px; max-width: 480px; }
+  .layers-fig { position: relative; flex: 0 1 480px; max-width: 480px; margin: 0; }
+  .layers-fig :global(.layers-pic) { max-width: 100%; }
+  .layer-mark { position: absolute; transform: translate(-50%, 4px); white-space: nowrap; font-family: var(--mono); font-size: 11px; color: var(--muted); background: rgba(255, 255, 255, 0.85); padding: 1px 6px; border-radius: 4px; pointer-events: none; }
+  /* the story is long - its picture stays in sight beside it */
+  .story-sec .split { align-items: flex-start; }
+  .story-sec :global(.story-pic) { position: sticky; top: 96px; }
+  .proof .tag { color: var(--amber); }
+  .proof-title, .proof a.proof-title { font-family: var(--mono); font-size: clamp(30px, 5vw, 52px); font-weight: 700; color: var(--amber); letter-spacing: -0.01em; text-decoration: none; }
+  .proof p { margin: 0; max-width: 760px; color: var(--text-on-dark); font-size: 17px; line-height: 1.6; }
+  .proof-more { font-weight: 600; color: var(--text-on-dark); }
+  .proof.slow .proof-title { font-family: var(--sans, inherit); font-size: clamp(26px, 3.6vw, 40px); }
   .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
   .industries { flex-direction: row; flex-wrap: wrap; gap: 32px; justify-content: space-between; }
   .industries > div { flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px; }

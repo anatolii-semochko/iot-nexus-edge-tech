@@ -3,13 +3,14 @@
 // first, the aquarium lower - a summary of its own page (/solutions/aquarium/, 2026-11-01: no
 // statuses there), then the industries.
 import Site from "../layouts/Site.astro";
+import { demoLink } from "../lib/demo";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import { aquarium } from "../i18n/aquarium";
 import { Image } from "astro:assets";
-import flowsPic from "../assets/pictures/flows-3d.png";
+import flowsPic from "../assets/pictures/flows-island-3d.png";
 import autonomyPic from "../assets/pictures/autonomy-island-3d.png";
-import aquariumsPic from "../assets/pictures/aquariums-3d.png";
+import aquariumsPic from "../assets/pictures/aquariums-island-3d.png";
 
 interface Props {
   locale: Locale;
@@ -17,7 +18,8 @@ interface Props {
 const { locale } = Astro.props;
 const s = t(locale);
 const p = s.solutions;
-const demoUrl = import.meta.env.PUBLIC_DEMO_URL ?? "#";
+// the demo - its page about this, in the role that opens it, in this page's language (lib/demo.ts)
+const demoUrl = demoLink(locale);
 const shot = (name: string, theme: "light" | "dark") => `/docs-screens/${name}-${theme}.webp`;
 const aq = aquarium(locale);
 // where each block leads - the guide's pages (by position / screenshot, the same in every language)
@@ -44,7 +46,7 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
       <div class="head-row">
         <div class="head">
           <div class="eyebrow">{p.energy.eyebrow}</div>
-          <h2><a class="title-link" href={go("/docs/modules/energy/")}>{p.energy.title}</a></h2>
+          <h2><a class="title-link" href={go("/solutions/energy-costs/")}>{p.energy.title}</a></h2>
           <p class="lead">{p.energy.lead}</p>
         </div>
         <Image src={flowsPic} alt="" widths={[400, 800]} sizes="(max-width: 900px) 80vw, 440px" class="pic" />
@@ -62,6 +64,10 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
       </div>
       <p class="plain">{p.energy.island}</p>
       <p class="note"><span class="badge partly">{p.status.partly}</span> {p.energy.note}</p>
+      <div class="demo-links">
+        <a class="btn demo-btn" href={demoLink(locale, "energy")}>{s.cta.demoEnergy}</a>
+        <a class="btn demo-btn" href={demoLink(locale, "heating")}>{s.cta.demoHeating}</a>
+      </div>
     </div>
   </section>
 
@@ -90,6 +96,9 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
       </div>
       <div class="dir-links">
         {aq.list.map((d) => <a href={go(`/solutions/aquarium/${d.slug}/`)}>{d.title}</a>)}
+      </div>
+      <div class="demo-links">
+        <a class="btn demo-btn" href={demoLink(locale, "aquarium")}>{s.cta.demoAquarium}</a>
       </div>
       <a class="shot-link narrow" href={go(shotLinks[p.aquarium.shot.name] ?? "/docs/modules/aquarium/")}><img src={shot(p.aquarium.shot.name, "light")} alt={p.aquarium.shot.alt} class="shot" loading="lazy" /></a>
     </div>
@@ -153,4 +162,7 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
   .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 24px; }
   .role span { color: var(--muted); }
   .btn { align-self: flex-start; }
+  .demo-links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .demo-btn { border: 1px solid var(--line); color: var(--text); background: var(--surface); font-weight: 500; }
+  .demo-btn:hover { border-color: var(--amber); color: var(--amber-on-light); }
 </style>

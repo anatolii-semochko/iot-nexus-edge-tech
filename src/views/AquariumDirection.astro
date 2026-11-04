@@ -2,6 +2,8 @@
 // One service of the aquarium (/solutions/aquarium/<slug>/) - what it does, equipment,
 // installation, configuration, calibration, maintenance, protection (src/i18n/aquarium/).
 import Site from "../layouts/Site.astro";
+import { demoLink } from "../lib/demo";
+import { slow } from "../i18n/slow";
 import { localizePath, type Locale } from "../i18n/config";
 import { aquarium } from "../i18n/aquarium";
 
@@ -14,8 +16,11 @@ const a = aquarium(locale);
 const d = a.list.find((x) => x.slug === slug)!;
 const go = (to: string) => localizePath(to, locale);
 const page = (s: string) => go(`/solutions/aquarium/${s}/`);
-const demoUrl = import.meta.env.PUBLIC_DEMO_URL ?? "#";
+// the demo - its page about this, in the role that opens it, in this page's language (lib/demo.ts)
+const demoUrl = demoLink(locale, "aquarium");
 const GROUPS = ["guide", "service", "calibration"] as const;
+// the services whose results come slowly - a link to the slow-processes page
+const SLOW_PAGES = ["co2", "fertilizers", "light", "water-quality"];
 // the demo's popups - the guide's screenshots (light theme, like the rest of the site)
 const shot = (name: string) => `/docs-screens/${name}-light.webp`;
 ---
@@ -46,6 +51,7 @@ const shot = (name: string) => `/docs-screens/${name}-light.webp`;
           </section>
         ))}
         {d.docs && <p class="guide"><a class="title-link" href={go(d.docs)}>{a.directions.guide}</a></p>}
+        {SLOW_PAGES.includes(slug) && <p class="guide"><a class="title-link" href={go("/solutions/slow-processes/")}>{slow(locale).title}</a></p>}
       </div>
       <nav class="side" aria-label={a.directions.others}>
         {GROUPS.map((g) => (

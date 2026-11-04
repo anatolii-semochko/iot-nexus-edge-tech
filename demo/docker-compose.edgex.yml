@@ -91,6 +91,12 @@ services:
       ALL_SERVICES_DATABASE_HOST: edgex-postgres
       ALL_SERVICES_MESSAGEBUS_HOST: edgex-mqtt-broker
       ALL_SERVICES_REGISTRY_HOST: edgex-core-keeper
+      # Service.MaxResultCount - the most results one EdgeX query returns, common to all the services (its
+      # default, 1024, cut the demo's device list short - the device-service took the rest for missing).
+      # The bootstrapper writes it into core-keeper only when the key is not there yet: on a running stack,
+      # PUT /api/v3/kvs/key/edgex/v4/core-common-config-bootstrapper/all-services/Service/MaxResultCount
+      # {"value": N}, then restart core-metadata / -data / -command and the device-service.
+      ALL_SERVICES_SERVICE_MAXRESULTCOUNT: ${EDGEX_MAX_RESULT_COUNT}
       APP_SERVICES_CLIENTS_CORE_METADATA_HOST: edgex-core-metadata
       DEVICE_SERVICES_CLIENTS_CORE_METADATA_HOST: edgex-core-metadata
       EDGEX_SECURITY_SECRET_STORE: "false"

@@ -103,6 +103,15 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
 - The language switcher shows the flags (`src/assets/flags/` - the same as
   the NE interface's, from the sevens projects).
 
+- `tools/ops-mcp/` (2026-11-04) - the operations MCP server `nexus-edge-ops`
+  (stdio, on the operator's machine): the local demo stack and the server
+  over SSH - containers' status and logs, restarts, read-only SQL, the
+  API's reads as the internal service, the EdgeX keeper, HTTP / TLS checks,
+  the link crawl of the site, deploys. Typed tools, no free shell; changes
+  to the system itself - the instance's Nexus Edge MCP server. Its targets -
+  `tools/ops-mcp/targets.json` (gitignored; `targets.example.json`). The
+  tools and the setup - `tools/ops-mcp/README.md`.
+
 ## 5. Conventions
 
 - Code, comments, file names - English; no emoji outside UI content.

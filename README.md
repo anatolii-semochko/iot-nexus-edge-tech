@@ -22,6 +22,7 @@ first copy it from the Nexus Edge repo (`NEXUS_EDGE_PATH`, default
 `../nexus-edge`, `docs/guide/`) with its screenshots; the site's own docs
 pages live in `docs-overlay/`. The screenshots are taken from a local demo
 by `scripts/capture-docs-screens.mjs`. Deploying - `deploy/README.md`
-(closed to search engines until `SEARCH_INDEXING=on`).
+(closed to search engines until `SEARCH_INDEXING=on`); operating the server and
+the demo from an MCP client - `tools/ops-mcp/README.md`.
 
 See `AGENTS.md` for the decisions, the content model and the conventions.

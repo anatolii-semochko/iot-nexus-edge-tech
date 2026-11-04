@@ -1,5 +1,5 @@
 # The production override of the demo stack (iot AGENTS_TO_DO.md
-# 2026-10-21 - Hetzner CX33): used from demo/ as
+# 2026-10-21; a VPS, chosen 2026-11-01 - Contabo Cloud VPS 4): used from demo/ as
 #   docker compose -f docker-compose.yml -f docker-compose.edgex.yml -f ../deploy/docker-compose.prod.yml ...
 # (deploy/scripts/deploy.sh). Nothing of the stack is published on the
 # host any more - Caddy (80 / 443) is the only way in; every service

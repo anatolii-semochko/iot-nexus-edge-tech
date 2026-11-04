@@ -15,3 +15,6 @@ src/content/docs/*/docs/
 
 # the guide's screenshots - copied from the Nexus Edge repo (scripts/sync-docs.mjs)
 public/docs-screens/
+
+# the ops MCP server: its targets (hosts) are local
+tools/ops-mcp/targets.json

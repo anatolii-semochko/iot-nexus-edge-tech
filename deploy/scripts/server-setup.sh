@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# One-time preparation of a fresh Ubuntu 24.04 server (Hetzner CX33) for the
+# One-time preparation of a fresh Ubuntu 24.04 server (any KVM VPS; chosen - Contabo Cloud VPS 4) for the
 # Nexus Edge site and demo. Run as root:  bash server-setup.sh
 # What it does: system updates and automatic security updates, a firewall
 # (SSH, HTTP, HTTPS only), fail2ban for SSH, a 4 GB swap file, Docker
 # (the official repository), the deploy user `nexus` (in the docker group,
-# your SSH key copied from root), the base directory and the deploy key for
-# GitHub (printed at the end - add it to the three repositories as a
-# read-only deploy key).
+# your SSH key copied from root), the base directory and the deploy keys for
+# GitHub - one per repository (printed at the end - add each to its repository
+# as a read-only deploy key).
 set -euo pipefail
 
 DEPLOY_USER=nexus
@@ -60,14 +60,26 @@ if [ -f /root/.ssh/authorized_keys ]; then
 fi
 install -d -o "$DEPLOY_USER" -g "$DEPLOY_USER" "$BASE_DIR"
 
-# the GitHub deploy key (read-only access to the repositories)
-if [ ! -f "/home/$DEPLOY_USER/.ssh/id_ed25519" ]; then
-  sudo -u "$DEPLOY_USER" ssh-keygen -t ed25519 -N "" -C "nexus-edge-deploy@$(hostname)" -f "/home/$DEPLOY_USER/.ssh/id_ed25519"
-fi
+# the GitHub deploy keys - one per repository (GitHub accepts a deploy key in one repository only), each
+# behind its own SSH host alias: deploy.env's *_REPO use git@github-<alias>:owner/repo.git
+DEPLOY_KEYS="core aquarium tech"
+SSH_CONFIG="/home/$DEPLOY_USER/.ssh/config"
+for name in $DEPLOY_KEYS; do
+  key="/home/$DEPLOY_USER/.ssh/deploy_$name"
+  [ -f "$key" ] || sudo -u "$DEPLOY_USER" ssh-keygen -q -t ed25519 -N "" -C "nexus-edge-deploy-$name@$(hostname)" -f "$key"
+  if ! grep -qs "^Host github-$name\$" "$SSH_CONFIG"; then
+    printf 'Host github-%s\n  HostName github.com\n  User git\n  IdentityFile %s\n  IdentitiesOnly yes\n\n' "$name" "$key" >> "$SSH_CONFIG"
+  fi
+done
+chown "$DEPLOY_USER:$DEPLOY_USER" "$SSH_CONFIG"
+chmod 600 "$SSH_CONFIG"
 sudo -u "$DEPLOY_USER" sh -c 'ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null'
 
 echo
-echo "Done. Add this key as a read-only Deploy key to the three GitHub repositories:"
-cat "/home/$DEPLOY_USER/.ssh/id_ed25519.pub"
+echo "Done. Add each key as a read-only Deploy key to its GitHub repository (Settings -> Deploy keys):"
+for name in $DEPLOY_KEYS; do
+  echo "- $name:"
+  cat "/home/$DEPLOY_USER/.ssh/deploy_$name.pub"
+done
 echo
 echo "Then, as $DEPLOY_USER: copy deploy.env.example to $BASE_DIR/deploy.env, fill it in, run deploy.sh."

@@ -4,7 +4,7 @@
 # configuration, the AI conversations) and its media / avatars volumes;
 # kept BACKUP_KEEP_DAYS days. EdgeX's own database is not kept - the stack
 # provisions it again from extra-res. Copy the backups off the server too
-# (Hetzner's server backups or a storage box) - one disk is no backup.
+# (the provider's snapshots or a storage off the server) - one disk is no backup.
 set -euo pipefail
 DEPLOY_ENV=${DEPLOY_ENV:-/opt/nexus-edge/deploy.env}
 # shellcheck disable=SC1090

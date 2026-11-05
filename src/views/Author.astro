@@ -5,10 +5,12 @@
 // education and languages, the links (GitHub, LinkedIn - .env
 // PUBLIC_AUTHOR_*; the live demo). JSON-LD Person with sameAs.
 import Site from "../layouts/Site.astro";
+import { Image } from "astro:assets";
+import photo from "../assets/author/anatolii-semochko.png";
 import { demoLink } from "../lib/demo";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
-import { AUTHOR_GITHUB, AUTHOR_LINKEDIN, AUTHOR_PROFILES, AUTHOR_ADDRESS, AUTHOR_SCHOOL } from "../lib/owner";
+import { AUTHOR_GITHUB, AUTHOR_LINKEDIN, AUTHOR_EMAIL, AUTHOR_PROFILES, AUTHOR_ADDRESS, AUTHOR_SCHOOL } from "../lib/owner";
 
 interface Props {
   locale: Locale;
@@ -26,9 +28,11 @@ const jsonLd = [
     "@type": "Person",
     name: a.name,
     jobTitle: a.role,
+    image: new URL(photo.src, site || "http://localhost").href,
     address: { "@type": "PostalAddress", ...AUTHOR_ADDRESS },
     alumniOf: { "@type": "CollegeOrUniversity", name: AUTHOR_SCHOOL },
     url: new URL(localizePath("/author/", locale), site || "http://localhost").href,
+    ...(AUTHOR_EMAIL ? { email: `mailto:${AUTHOR_EMAIL}` } : {}),
     sameAs: AUTHOR_PROFILES,
     knowsAbout: a.skills.flatMap((g) => g.items),
   },
@@ -36,7 +40,9 @@ const jsonLd = [
 ---
 <Site locale={locale} path="/author/" title={`${a.name} - ${a.role}`} description={a.tagline} jsonLd={jsonLd}>
   <section class="dark page-hero">
-    <div class="wrap hero">
+    <div class="wrap hero-row">
+    <Image src={photo} alt={a.name} widths={[240, 480]} sizes="240px" class="photo" loading="eager" />
+    <div class="hero">
       <div class="eyebrow">{a.eyebrow}</div>
       <h1>{a.name}</h1>
       <div class="role">{a.role}</div>
@@ -45,9 +51,12 @@ const jsonLd = [
       <p class="open">{a.open}</p>
       <div class="links">
         {AUTHOR_LINKEDIN && <a class="btn btn-primary" href={AUTHOR_LINKEDIN} rel="me noopener" target="_blank">{a.links.linkedin}</a>}
+        {AUTHOR_EMAIL && <a class="btn btn-ghost" href={`mailto:${AUTHOR_EMAIL}`}>{AUTHOR_EMAIL}</a>}
         {AUTHOR_GITHUB && <a class="btn btn-ghost" href={AUTHOR_GITHUB} rel="me noopener" target="_blank">{a.links.github}</a>}
         <a class="btn btn-ghost" href={demoUrl}>{a.links.demo}</a>
+        <a class="btn btn-ghost" href={localizePath("/why/", locale)}>{a.links.why}</a>
       </div>
+    </div>
     </div>
   </section>
 
@@ -155,6 +164,7 @@ const jsonLd = [
         <p>{a.contactText}</p>
         <div class="links">
           {AUTHOR_LINKEDIN && <a class="btn btn-dark" href={AUTHOR_LINKEDIN} rel="me noopener" target="_blank">{a.links.linkedin}</a>}
+          {AUTHOR_EMAIL && <a class="btn btn-dark" href={`mailto:${AUTHOR_EMAIL}`}>{AUTHOR_EMAIL}</a>}
           {AUTHOR_GITHUB && <a class="btn btn-dark" href={AUTHOR_GITHUB} rel="me noopener" target="_blank">{a.links.github}</a>}
           <a class="btn btn-dark" href={demoUrl}>{a.links.demo}</a>
         </div>
@@ -166,6 +176,10 @@ const jsonLd = [
 <style>
   .page-hero { padding: 72px 0; }
   .hero { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px; }
+  .hero-row .hero { flex: 1 1 520px; }
+  :global(.photo) { flex: 0 0 auto; width: 240px; height: auto; aspect-ratio: 1008 / 1160; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line-dark-strong); }
+  @media (max-width: 700px) { :global(.photo) { width: 160px; } }
   .role { font-size: clamp(20px, 2.6vw, 28px); font-weight: 500; color: var(--amber); }
   .meta { font-family: var(--mono); font-size: 14px; color: var(--muted-on-dark); }
   .open { margin: 0; padding: 10px 14px; border: 1px solid var(--line-dark-strong); border-radius: 8px; color: var(--soft-on-dark); }

@@ -12,11 +12,16 @@ export const GET: APIRoute = ({ site }) => {
     `> ${s.meta.description}`,
     "",
     "## Pages",
+    `- [Capabilities](${url("/capabilities/")}): what the platform can do - any bus and equipment, the price and the scale, reliability, extension; each claim marked live, possible or planned`,
+    `- [Integrations and AI](${url("/integrations/")}): outside services, the business's systems, roles, the AI assistant from installation to servicing, MCP; each claim marked live, possible or planned`,
+    `- [A system for your equipment](${url("/your-equipment/")}): modernising old machines, upgrading working ones, adapters, one system over scattered ones, sites from scratch; an example estimate and how a project goes`,
     `- [Platform](${url("/platform/")}): ${s.platform.lead}`,
     `- [Solutions](${url("/solutions/")}): ${s.solutions.lead}`,
     `- [Library](${url("/library/")}): ${s.library.lead}`,
     `- [Docs](${url("/docs/")}): how to work with the system`,
     `- [Live demo](${url("/demo/")}): ${s.demo.lead}`,
+    `- [Why Nexus Edge](${url("/why/")}): the problem, the requirements, the options that existed and the decisions behind the platform`,
+    `- [Author](${url("/author/")}): ${s.author.tagline}`,
     "",
   ].join("\n");
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

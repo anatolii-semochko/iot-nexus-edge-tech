@@ -18,6 +18,7 @@ proposals under that instance's access levels.
 | --- | --- | --- |
 | `ops_targets` | the configured targets and what each offers | - |
 | `ops_status` | every container of the stack (state, health, restarts, started at), the host's load / memory / disk | - |
+| `ops_cpu` | where the CPU goes over a few seconds: cores / model, load, user / system / iowait / **steal** / idle, the stack's containers by CPU and memory, the busiest processes | - |
 | `ops_logs` | a container's log since a moment, the last lines, optionally `grep -E` | - |
 | `ops_restart` | `docker restart` of named containers | yes |
 | `ops_db_query` | one SELECT / WITH / EXPLAIN / SHOW / TABLE / VALUES in a READ ONLY transaction with a timeout, CSV | - |

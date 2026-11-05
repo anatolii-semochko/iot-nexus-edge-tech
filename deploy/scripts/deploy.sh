@@ -32,8 +32,12 @@ if ! grep -q '^OPENAI_API_KEY=.\+' "$TECH/demo/.env"; then
   echo "NOTE: OPENAI_API_KEY is empty in $TECH/demo/.env - the AI assistants stay off until it is set"
 fi
 
-# the site - the static Astro build (in a container: no Node on the host)
-docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp \
+# the site - the static Astro build (in a container: no Node on the host). Its public values (the
+# author's profiles and e-mail, the core's repository) - .env.example, a server's own .env over them; the
+# -e values below win over both.
+SITE_ENV=(--env-file "$TECH/.env.example")
+if [ -f "$TECH/.env" ]; then SITE_ENV+=(--env-file "$TECH/.env"); fi
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp "${SITE_ENV[@]}" \
   -e SITE_URL="https://$SITE_DOMAIN" -e PUBLIC_DEMO_URL="https://$DEMO_DOMAIN/" -e NEXUS_EDGE_PATH=/nexus-edge \
   -e PUBLIC_SEARCH_INDEXING="${SEARCH_INDEXING:-off}" \
   -v "$TECH:/site" -v "$BASE_DIR/nexus-edge:/nexus-edge:ro" -w /site node:22-alpine \

@@ -14,7 +14,7 @@ Ledger's journal, the learning and the AI's daily report accumulate.
 | `deploy.env.example` | the deployment's settings (repositories, branches, domains, TLS contact, search indexing, backups) -> `/opt/nexus-edge/deploy.env` |
 | `scripts/server-setup.sh` | once, as root, on a fresh Ubuntu 24.04: updates, firewall, fail2ban, swap, Docker, the `nexus` user, the GitHub deploy keys (one per repository) |
 | `scripts/make-env.sh` | once: `demo/.env` from `demo/.env.example` - secrets generated, the production values set (called by deploy.sh) |
-| `scripts/deploy.sh` | each deployment: the repositories to their branches, the site built, the stack built and started |
+| `scripts/deploy.sh` | each deployment: the repositories to their branches, the site built (its public values - the author's profiles and e-mail, the core's repository - from `.env.example`, a server's own `nexus-edge-tech/.env` over them), the stack built and started |
 | `scripts/backup.sh` | nightly: the demo's database and media, kept 14 days |
 
 ## 1. The server and the names

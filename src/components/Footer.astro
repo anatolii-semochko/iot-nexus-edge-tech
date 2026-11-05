@@ -4,7 +4,7 @@ import Logo from "./Logo.astro";
 import { LOCALES, LOCALE_SHORT, localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import { demoLink } from "../lib/demo";
-import { OWNER, LICENSE_NAME, LICENSE_URL, AUTHOR_GITHUB, AUTHOR_LINKEDIN } from "../lib/owner";
+import { OWNER, LICENSE_NAME, LICENSE_URL, AUTHOR_GITHUB, AUTHOR_LINKEDIN, AUTHOR_EMAIL } from "../lib/owner";
 
 interface Props {
   locale: Locale;
@@ -37,6 +37,7 @@ const repoUrl = import.meta.env.PUBLIC_CORE_REPO_URL;
     <div class="col">
       <div class="head">{s.nav.author}</div>
       <a href={localizePath("/author/", locale)}>{OWNER}</a>
+      {AUTHOR_EMAIL && <a href={`mailto:${AUTHOR_EMAIL}`}>{AUTHOR_EMAIL}</a>}
       {AUTHOR_LINKEDIN && <a href={AUTHOR_LINKEDIN} rel="me noopener">LinkedIn</a>}
       {AUTHOR_GITHUB && <a href={AUTHOR_GITHUB} rel="me noopener">GitHub</a>}
     </div>

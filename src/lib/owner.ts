@@ -6,6 +6,8 @@ export const LICENSE_URL = "https://www.apache.org/licenses/LICENSE-2.0";
 // from .env (PUBLIC_AUTHOR_*); an unset profile is simply not linked
 export const AUTHOR_GITHUB = import.meta.env.PUBLIC_AUTHOR_GITHUB_URL ?? "";
 export const AUTHOR_LINKEDIN = import.meta.env.PUBLIC_AUTHOR_LINKEDIN_URL ?? "";
+// the contact e-mail (PUBLIC_AUTHOR_EMAIL) - the footer, the Author page, the equipment page's call
+export const AUTHOR_EMAIL = import.meta.env.PUBLIC_AUTHOR_EMAIL ?? "";
 export const AUTHOR_PROFILES = [AUTHOR_GITHUB, AUTHOR_LINKEDIN].filter(Boolean);
 // where the author is based (the Author page's JSON-LD) and his school
 export const AUTHOR_ADDRESS = { addressLocality: "Lviv", addressCountry: "UA" };

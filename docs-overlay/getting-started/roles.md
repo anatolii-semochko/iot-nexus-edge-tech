@@ -1,6 +1,6 @@
 ---
 title: "Roles - try each in the demo"
-description: "The guest, the owner, the operator, the engineer, the administrator: what each sees and does, with a link into the demo in that role."
+description: "The guest, the owner, the operator, the engineer, the service technician, the administrator: what each sees and does, with a link into the demo in that role."
 order: 3
 ---
 
@@ -58,6 +58,15 @@ the library, the service (the Dashboard's cards, the commands, the
 database). Every object at every level - view, control, configure.
 
 **[Open the demo as the engineer](demo:?account=engineer)**
+
+## Service technician - the maintenance
+
+The service technician keeps the equipment working: the tests, the
+calibrations, the cleaning and the replacements, on every installation -
+view, control, configure. The units show as if real: no simulator, no
+simulation marks, no system service (backups, the database).
+
+**[Open the demo as the service technician](demo:?account=service)**
 
 ## Administrator - the whole system
 

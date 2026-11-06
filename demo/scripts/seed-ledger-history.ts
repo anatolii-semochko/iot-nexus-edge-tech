@@ -30,7 +30,15 @@ const { accuracyOf } = await mod("devices/processes/energy-ledger/learning.ts");
 const { optimise } = await mod("devices/processes/energy-ledger/plan.ts");
 const { dayPrices, reviewDay } = await mod("devices/processes/energy-ledger/review.ts");
 const { shape, STRATEGY_DEFAULTS } = await mod("devices/processes/energy-ledger/strategies.ts");
-const Holidays = createRequire(path.join(SOURCE, "apps/api/package.json"))("date-holidays");
+// date-holidays: the api's (a checkout with its packages installed), else beside this script (the server's
+// seed container - deploy/scripts/seed-history.sh installs it there)
+const Holidays = (() => {
+  try {
+    return createRequire(path.join(SOURCE, "apps/api/package.json"))("date-holidays");
+  } catch {
+    return createRequire(import.meta.url)("date-holidays");
+  }
+})();
 
 const input = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const DAYS = Number(process.env.DAYS ?? 90);

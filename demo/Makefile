@@ -78,3 +78,13 @@ seed-ledger-history:
 	(cd "$$SRC/apps/api" && NEXUS_EDGE_SOURCE_PATH="$$SRC" DAYS=$${DAYS:-90} RESEED=$${RESEED:-} npx tsx $(CURDIR)/scripts/seed-ledger-history.ts $$TMP/input.json) > $$TMP/seed.sql && \
 	$(COMPOSE) exec -T postgres sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -q -v ON_ERROR_STOP=1' < $$TMP/seed.sql; \
 	STATUS=$$?; rm -rf $$TMP; exit $$STATUS
+
+## The demo's past (iot AGENTS_TO_DO.md 2026-11-06, stage 3): the Energy Ledger's (above), then the aquariums' -
+## their series and the service visits' tests / calibrations, DAYS (90) before the first recorded sample; once
+## (a marker), RESEED=1 - made again. On a running stack, after it has recorded a while.
+seed-demo-history: seed-ledger-history
+	@AQ=$$(grep -m1 '^AQUARIUM_PATH=' .env | cut -d= -f2-); AQ=$$(cd "$$AQ" && pwd); SRC=$$(grep -m1 '^NEXUS_EDGE_SOURCE_PATH=' .env | cut -d= -f2-); SRC=$$(cd "$$SRC" && pwd); TMP=$$(mktemp -d); \
+	$(COMPOSE) exec -T postgres sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -At' < scripts/seed-demo-history-input.sql > $$TMP/input.json && \
+	(cd "$$SRC/apps/api" && AQUARIUM_PATH="$$AQ" DAYS=$${DAYS:-90} RESEED=$${RESEED:-} npx tsx $(CURDIR)/scripts/seed-demo-history.ts $$TMP/input.json) > $$TMP/seed.sql && \
+	$(COMPOSE) exec -T postgres sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -q -v ON_ERROR_STOP=1' < $$TMP/seed.sql; \
+	STATUS=$$?; rm -rf $$TMP; exit $$STATUS

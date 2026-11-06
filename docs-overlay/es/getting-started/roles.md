@@ -1,6 +1,6 @@
 ---
 title: "Roles - pruebe cada uno en la demo"
-description: "Invitado, propietario, operador, ingeniero, administrador: qué ve y hace cada uno, con un enlace a la demo en ese rol."
+description: "Invitado, propietario, operador, ingeniero, técnico de servicio, administrador: qué ve y hace cada uno, con un enlace a la demo en ese rol."
 ---
 
 Una persona trabaja en Nexus Edge a través de un rol. Un rol es una tabla:
@@ -55,6 +55,16 @@ biblioteca, el servicio (las tarjetas del Panel, los comandos, la base de
 datos). Cada objeto en cada nivel - ver, controlar, configurar.
 
 **[Abrir la demo como ingeniero](demo:?account=engineer)**
+
+## Técnico de servicio - el mantenimiento
+
+El técnico de servicio mantiene el equipo en funcionamiento: pruebas,
+calibraciones, limpieza y reemplazos en cada instalación - ver, controlar,
+configurar. Las instalaciones se ven como reales: sin simulador, sin
+marcas de simulación, sin el servicio del sistema (copias de seguridad,
+base de datos).
+
+**[Abrir la demo como técnico de servicio](demo:?account=service)**
 
 ## Administrador - todo el sistema
 

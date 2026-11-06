@@ -1,6 +1,6 @@
 ---
 title: "Rollen - jede in der Demo ausprobieren"
-description: "Gast, Eigentümer, Bediener, Ingenieur, Administrator: was jede Rolle sieht und tut, mit einem Link in die Demo in dieser Rolle."
+description: "Gast, Eigentümer, Bediener, Ingenieur, Servicetechniker, Administrator: was jede Rolle sieht und tut, mit einem Link in die Demo in dieser Rolle."
 ---
 
 Eine Person arbeitet in Nexus Edge über eine Rolle. Eine Rolle ist eine
@@ -56,6 +56,15 @@ den Service (Dashboard-Karten, Befehle, Datenbank). Jedes Objekt auf jeder
 Stufe - ansehen, steuern, konfigurieren.
 
 **[Demo als Ingenieur öffnen](demo:?account=engineer)**
+
+## Servicetechniker - die Wartung
+
+Der Servicetechniker hält die Anlagen in Betrieb: Tests, Kalibrierungen,
+Reinigung und Austausch an jeder Anlage - ansehen, steuern, konfigurieren.
+Die Anlagen erscheinen wie echte: kein Simulator, keine
+Simulationsmarkierungen, kein Systemservice (Backups, Datenbank).
+
+**[Demo als Servicetechniker öffnen](demo:?account=service)**
 
 ## Administrator - das ganze System
 

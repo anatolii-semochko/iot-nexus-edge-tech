@@ -28,6 +28,7 @@ proposals under that instance's access levels.
 | `ops_http_check` | from this machine: status, time, redirect, TLS days left | - |
 | `ops_site_crawl` | the link check: crawls a site's pages, checks links, images, styles, scripts and `#anchors`; external on request | - |
 | `ops_deploy` | the server's `deploy.sh`: start (in the background, a log per run) / status (the log's tail) | yes |
+| `ops_seed_history` | the demo's past on the server (`seed-history.sh` beside `deploy.sh`): the Ledger's and the aquariums' history, once (`reseed` - again); start / status like the deploy | yes |
 
 Container names are given with or without the stack prefix (`api`,
 `device-service`, `edgex-core-metadata`). Answers are cut at `maxChars`.

@@ -292,7 +292,34 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   the operators - Dashboard, AI Assistant, Docs, messages; the keeper and
   the owner - also Library; the engineer - all; the guest's - no messages,
   the Visitor - the Dashboard only (no menu), the guest's engineer / admin -
-  every page. A local test account `claude-test`
+  every page. `045_demo_staff.sql` (2026-11-06): the Service technician -
+  every installation viewed, operated, configured (maintenance,
+  calibrations, tests), no simulation, no Service section, no Simulator page;
+  its guest's version (`service`); a fictional staff - one person per
+  people's role (j.weber energy, l.hoffmann heating, m.schneider aquariums,
+  t.becker owner, d.wagner engineer, m.klein service technician - the
+  maintenance process acts for him, s.fischer lease, e.yilmaz tenant, k.wolf
+  dispatcher); they cannot sign in (a hash bcrypt never matches - the admin
+  may set a password in Users). The guest's administrator sees Users
+  without e-mails (nexus-edge: the guest never gets them).
+- The service visits (`046_demo_maintenance.sql`, `plugins/demo-maintenance/`
+  - the demo's own process kind, 2026-11-06): "Service visits" (System
+  group) acts for m.klein (nexus-edge "Acts as" - his rights, his name on
+  what it records) - Monday and Thursday from 09:00 Europe/Berlin (config
+  `visits`), every simulated aquarium: the due water tests (the model's KH /
+  NO3 / NH4 / pH at the kits' resolution; GH / NO2 / PO4 / Fe - the last
+  test's value or `unmodeled`), the due probe calibrations, the UV lamp /
+  cartridges / CO2 cylinder / bio-filter / fertilizer bottles due before
+  the next visit (or in a warning), a new dosing module's calibration (the
+  bottles' levels a portion at a time, then the pumps, then fertilizer). The
+  physical part - the aquarium's simulation actions, then the dashboard's
+  command. The tests and the calibrations - what runs out before the
+  next visit (the aquarium's `services.testIntervals` /
+  `calibrationIntervals`), so no reminder waits for a visit. Realistic: `lateShare` of the visits a day late, `leaveShare` of
+  the items (never an error) left to the next visit - by the date, the same
+  on a restart. A visit - a queue of steps a few a tick (`stepsPerTick`),
+  the waits between ticks. Metrics: `lastVisit` (done / left / failed),
+  `nextVisit`, `running`; "Acts as" not set - a warning. A local test account `claude-test`
   (Administrator) - its password in `demo/.env` (TEST_USER_*; local only).
 - The Dashboard's overviews (`036_demo_dashboard_overviews.sql`,
   2026-10-29; nexus-edge migration 100 - the cards' three kinds): the
@@ -473,7 +500,25 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   its samples and its review - the Journal, the reviews and the similar
   days get their history; each seeded day's cost accounts scaled from a
   recorded day of its kind (the Tenants view). Recorded days are never
-  touched; deterministic per date; `RESEED=1` makes the seeded days again. Migrations `030` (the holidays' calendar DE-HE), `031` (the AI's
+  touched; deterministic per date; `RESEED=1` makes the seeded days again.
+- The demo's past, all of it (2026-11-06): `make seed-demo-history` (the
+  Ledger's above, then `scripts/seed-demo-history.ts` + its input query) -
+  DAYS (90) before the first recorded aquarium sample: every aquarium-control
+  series played from its own recorded day (a 15-minute time-of-day profile,
+  its spread, a slow day-to-day wander; a few-valued one - a day's quantile,
+  so a heater / the UV keep a schedule; logged on change - only changes),
+  the fertilizer bottles and the filter cartridges as a sawtooth (used at
+  the configured rate, refilled / replaced on a visit), the counters and
+  the dosing pumps not played; the service visits' tests and calibrations
+  (plugins/demo-maintenance's calendar and rules - its exports; the values
+  from the played series / the simulation's water), by m.klein. Raw samples
+  on the grid, then the hourly / daily aggregates refreshed over the window
+  (older than `SAMPLES_RETENTION_DAYS` only they stay). Once - the marker
+  `system_settings` 'demo.history' (the window); `RESEED=1` - the window
+  made again. On the server - `deploy/scripts/seed-history.sh` (both seeds
+  in a node container, no Node on the host; ops MCP `ops_seed_history`), run
+  after a deploy: an aquarium model older than 2026-11-06 would take the
+  seeded tests as the water now. Migrations `030` (the holidays' calendar DE-HE), `031` (the AI's
   Day Plan from 06:00 every 2 hours).
 
 ## 9. Status
@@ -502,7 +547,10 @@ values; on an existing `.env` it appends the settings `.env.example` gained),
 `scripts/deploy.sh` (each deployment: the three repositories to their
 branches - re-run as its new version when the sync changed it, the site
 built in a node container with `.env.example` and the server's `.env`
-(the public values), the stack built and started), `scripts/backup.sh` (nightly: the demo's database and media, 14
+(the public values), the stack built and started; the api and the
+orchestrator restarted when the deploy changed what they mount - the
+aquarium's / the demo's plugins, migrations, resources - the images don't
+change with them, 2026-11-06), `scripts/backup.sh` (nightly: the demo's database and media, 14
 days). The steps - `deploy/README.md`. Per server in `demo/.env` (2026-11-06,
 the server's load - iot `PERF_PROD_2026-11-05.md`): `ORCHESTRATOR_TICK_CONCURRENCY`,
 `API_NODE_OPTIONS` / `ORCHESTRATOR_NODE_OPTIONS` (the GC's young generation);

@@ -25,6 +25,10 @@ sync_repo() { # url branch dir
 # this script is in nexus-edge-tech: if syncing it changed the script, the rest runs as the new
 # version (bash reads a running script as it goes - the old one would finish the deploy)
 SELF_BEFORE=$(sha256sum "$0" | cut -d' ' -f1)
+# what the stack mounts from the checkouts (the aquarium's plugins / migrations / resources, the demo's) - the
+# images don't change with them, so the containers using them are restarted below when they changed
+head_of() { git -C "$1" rev-parse -q --verify HEAD 2>/dev/null || echo none; }
+export MOUNTED_BEFORE=${MOUNTED_BEFORE:-"$(head_of "$BASE_DIR/nexus-edge-aquarium") $(head_of "$BASE_DIR/nexus-edge-tech")"}
 sync_repo "$CORE_REPO" "$CORE_BRANCH" "$BASE_DIR/nexus-edge"
 sync_repo "$AQUARIUM_REPO" "$AQUARIUM_BRANCH" "$BASE_DIR/nexus-edge-aquarium"
 sync_repo "$TECH_REPO" "$TECH_BRANCH" "$BASE_DIR/nexus-edge-tech"
@@ -58,6 +62,13 @@ export SITE_DOMAIN DEMO_DOMAIN ACME_EMAIL ROBOTS_TAG
 COMPOSE=(docker compose -f docker-compose.yml -f docker-compose.edgex.yml -f ../deploy/docker-compose.prod.yml)
 "${COMPOSE[@]}" build
 "${COMPOSE[@]}" up -d
+read -r AQUARIUM_BEFORE TECH_BEFORE <<<"$MOUNTED_BEFORE"
+changed() { [ "$2" = none ] || ! git -C "$1" diff --quiet "$2" HEAD -- "${@:3}"; }
+if changed "$BASE_DIR/nexus-edge-aquarium" "$AQUARIUM_BEFORE" plugins migrations extra-res ||
+  changed "$TECH" "$TECH_BEFORE" demo/plugins demo/migrations demo/extra-res; then
+  echo "the mounted plugins / migrations / resources changed - the api and the orchestrator restarted"
+  "${COMPOSE[@]}" restart api orchestrator
+fi
 docker image prune -f >/dev/null
 "${COMPOSE[@]}" ps --format 'table {{.Name}}\t{{.Status}}'
 echo "Deployed: https://$SITE_DOMAIN  https://$DEMO_DOMAIN"

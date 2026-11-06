@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Creates the production demo/.env from demo/.env.example (once - an existing
-# .env is never overwritten): every secret generated, the production values
+# .env is never overwritten; a setting added to .env.example later is appended
+# to it with the example's value, the existing ones never touched): every secret generated, the production values
 # set (the time zone, secure cookies, the map tiles' contact), the paths to
 # the checked-out repositories. The OpenAI key is the only thing left to add by hand.
 #   deploy/scripts/make-env.sh /opt/nexus-edge/deploy.env
@@ -12,7 +13,18 @@ DEPLOY_ENV=${1:-/opt/nexus-edge/deploy.env}
 TECH="$BASE_DIR/nexus-edge-tech"
 ENV_FILE="$TECH/demo/.env"
 if [ -f "$ENV_FILE" ]; then
-  echo "$ENV_FILE exists - left as it is"
+  # the settings .env.example gained since (e.g. ORCHESTRATOR_TICK_CONCURRENCY) - appended with the
+  # example's value, every existing line kept; set them for this server afterwards if needed
+  added=""
+  while IFS= read -r line; do
+    key=${line%%=*}
+    if ! grep -q "^$key=" "$ENV_FILE"; then
+      [ -z "$added" ] && printf '\n# added from .env.example by make-env.sh (%s)\n' "$(date +%F)" >> "$ENV_FILE"
+      echo "$line" >> "$ENV_FILE"
+      added="$added $key"
+    fi
+  done < <(grep -E '^[A-Z][A-Z0-9_]*=' "$TECH/demo/.env.example")
+  if [ -n "$added" ]; then echo "$ENV_FILE: new settings added from .env.example:$added"; else echo "$ENV_FILE exists - up to date"; fi
   exit 0
 fi
 cp "$TECH/demo/.env.example" "$ENV_FILE"

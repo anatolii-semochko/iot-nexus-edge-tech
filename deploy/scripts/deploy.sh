@@ -22,9 +22,16 @@ sync_repo() { # url branch dir
   fi
   echo "$(basename "$3"): $(git -C "$3" log -1 --format='%h %s')"
 }
+# this script is in nexus-edge-tech: if syncing it changed the script, the rest runs as the new
+# version (bash reads a running script as it goes - the old one would finish the deploy)
+SELF_BEFORE=$(sha256sum "$0" | cut -d' ' -f1)
 sync_repo "$CORE_REPO" "$CORE_BRANCH" "$BASE_DIR/nexus-edge"
 sync_repo "$AQUARIUM_REPO" "$AQUARIUM_BRANCH" "$BASE_DIR/nexus-edge-aquarium"
 sync_repo "$TECH_REPO" "$TECH_BRANCH" "$BASE_DIR/nexus-edge-tech"
+if [ -z "${DEPLOY_REEXEC:-}" ] && [ "$(sha256sum "$0" | cut -d' ' -f1)" != "$SELF_BEFORE" ]; then
+  echo "deploy.sh changed - running the new version"
+  exec env DEPLOY_REEXEC=1 bash "$0" "$@"
+fi
 
 TECH="$BASE_DIR/nexus-edge-tech"
 "$TECH/deploy/scripts/make-env.sh" "$DEPLOY_ENV"

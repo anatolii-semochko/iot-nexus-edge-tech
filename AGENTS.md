@@ -40,8 +40,9 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
 - **Library** - the public catalog of DNPs (Device / Node / Process
   packages): generated from the Nexus Edge repo at build time.
 - **Demo** - links to the live panels at `demo.nexus-edge.tech` (a shared
-  read-only Nexus Edge instance with simulations, reset nightly - the
-  separate Nexus Edge Demo project).
+  read-only Nexus Edge instance with simulations - the separate Nexus Edge
+  Demo project; its database persists, the visitors' conversations are kept
+  a day).
 
 ## 2. Decisions (2026-10-17)
 
@@ -107,7 +108,8 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   (stdio, on the operator's machine): the local demo stack and the server
   over SSH - containers' status and logs, restarts, read-only SQL, the
   API's reads as the internal service, the EdgeX keeper, HTTP / TLS checks,
-  the link crawl of the site, deploys. Typed tools, no free shell; changes
+  the link crawl of the site, deploys, the CPU picture (`ops_cpu`: cores,
+  steal, vmstat, D-state processes, containers). Typed tools, no free shell; changes
   to the system itself - the instance's Nexus Edge MCP server. Its targets -
   `tools/ops-mcp/targets.json` (gitignored; `targets.example.json`). The
   tools and the setup - `tools/ops-mcp/README.md`.
@@ -152,6 +154,18 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   `lib/owner.ts` (`.env` PUBLIC_AUTHOR_*); linked from the header, the
   footer (an Author column, the copyright name) and the home's author line;
   de and es translate its texts over `...en.author` (names, repos, tags).
+  Its e-mail - `PUBLIC_AUTHOR_EMAIL` (footer, Author, Equipment).
+- The pages behind the home's "What Nexus Edge is" block (2026-11-05; the
+  author promoted softly, Nexus Edge first): `/why/` (`views/Why.astro`),
+  `/capabilities/` (`views/Capabilities.astro`, slogan B, statuses Live /
+  Possible / Planned), `/integrations/` (`views/Integrations.astro` - the
+  buses, the AI, external control: the object as a managed node over MCP /
+  API), `/your-equipment/` (`views/Equipment.astro`, slogan C - retrofit
+  of old equipment and objects from scratch); each with its own i18n
+  folder `src/i18n/<page>/{types,en,uk,es,de,index}.ts`; their 3D pictures
+  `capabilities-bus` / `-scale`, `integrations-hub`, `equipment-retrofit`.
+  The home (slogan A): the block's three cards lead to them, its picture
+  floats in the right column; the six-layers picture without layer marks.
 - One header everywhere: the docs render the site's dark
   `components/Header.astro` (`docs` mode) through Starlight's Header
   override `components/docs/DocsHeader.astro`; its tokens and classes are in
@@ -483,11 +497,16 @@ override - no host ports, restart unless-stopped, the caddy service),
 `deploy.env.example` (repositories, branches, domains, backups),
 `scripts/server-setup.sh` (once, root: updates, ufw, fail2ban, swap,
 Docker with log rotation, the `nexus` user, the GitHub deploy key),
-`scripts/make-env.sh` (once: `demo/.env` - secrets generated, production
-values), `scripts/deploy.sh` (each deployment: the three repositories to
-their branches, the site built in a node container, the stack built and
-started), `scripts/backup.sh` (nightly: the demo's database and media, 14
-days). The steps - `deploy/README.md`.
+`scripts/make-env.sh` (`demo/.env` - secrets generated, production
+values; on an existing `.env` it appends the settings `.env.example` gained),
+`scripts/deploy.sh` (each deployment: the three repositories to their
+branches - re-run as its new version when the sync changed it, the site
+built in a node container with `.env.example` and the server's `.env`
+(the public values), the stack built and started), `scripts/backup.sh` (nightly: the demo's database and media, 14
+days). The steps - `deploy/README.md`. Per server in `demo/.env` (2026-11-06,
+the server's load - iot `PERF_PROD_2026-11-05.md`): `ORCHESTRATOR_TICK_CONCURRENCY`,
+`API_NODE_OPTIONS` / `ORCHESTRATOR_NODE_OPTIONS` (the GC's young generation);
+EdgeX core-data stores no events (`WRITABLE_PERSISTDATA=false`).
 
 
 ## The aquarium pages (2026-11-01)

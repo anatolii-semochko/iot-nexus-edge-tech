@@ -1,0 +1,8 @@
+---
+import Hardware from "../../views/Hardware.astro";
+import { HARDWARE_PAGES, type HardwarePage } from "../../i18n/hardware";
+
+export const getStaticPaths = () => HARDWARE_PAGES.map((page) => ({ params: { page } }));
+const page = Astro.params.page as HardwarePage;
+---
+<Hardware locale="en" page={page} />

@@ -12,6 +12,10 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+/* a desktop: an anchor's heading below the fixed header (components/Header.astro) */
+@media (min-width: 761px) { html { scroll-padding-top: calc(var(--header-h) + 16px); } }
+/* a phone: below the sections' row that stays at the top */
+@media (max-width: 760px) { html { scroll-padding-top: 64px; } }
 body { margin: 0; background: var(--paper); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
 img { max-width: 100%; height: auto; }
 a { color: inherit; }

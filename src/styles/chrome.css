@@ -22,6 +22,8 @@
   --blue: #2168c3;
   --radius: 12px;
   --max: 1280px;
+  /* the header (components/Header.astro) - the demo's own header height, the same scrolled or not */
+  --header-h: 64px;
   --sans: "IBM Plex Sans", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
 }

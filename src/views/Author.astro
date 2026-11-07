@@ -175,6 +175,8 @@ const jsonLd = [
 
 <style>
   .page-hero { padding: 72px 0; }
+  /* a phone: the photo right under the header - the side margins' 24px above it */
+  @media (max-width: 760px) { .page-hero { padding-top: 24px; } }
   .hero { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
   .hero-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px; }
   .hero-row .hero { flex: 1 1 520px; }

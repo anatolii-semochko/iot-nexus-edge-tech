@@ -13,9 +13,12 @@
   --sl-color-accent: #c77a00;
   --sl-color-accent-high: #ffd58a;
   --sl-color-black: #0a0e13;
-  /* the site's header (components/Header.astro) - 14px padding around a 48px button */
-  --sl-nav-height: 76px;
+  /* the site's header (components/Header.astro, styles/chrome.css) */
+  --sl-nav-height: var(--header-h);
+  /* the menu button (a phone) - as tall as the language switcher next to it */
+  --sl-menu-button-size: 44px;
 }
+
 :root[data-theme="light"] {
   --sl-color-accent-low: #ffe8bd;
   --sl-color-accent: #9a5f00;
@@ -48,10 +51,11 @@
   background: var(--ink);
   border-bottom-color: var(--line-dark);
 }
-@media (max-width: 50rem) {
-  /* room for Starlight's menu button on the right */
+@media (max-width: 49.99rem) {
+  /* room for Starlight's menu button at the right edge - the language switcher 12px before it (as the
+     header's buttons on a desktop) */
   [data-has-sidebar] .page > .header {
-    padding-inline-end: calc(var(--sl-nav-pad-x) + var(--sl-menu-button-size));
+    padding-inline-end: calc(var(--sl-nav-pad-x) + var(--sl-menu-button-size) + 12px);
   }
 }
 /* Starlight's menu button on the dark header - as the language switcher */
@@ -62,8 +66,37 @@ button.sl-menu-button,
   border: 1px solid var(--line-dark-strong);
   border-radius: 8px;
   box-shadow: none;
+  /* the icon in the middle of the larger button (--sl-menu-button-size) */
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+/* shown only where Starlight shows it (a phone) - a display of its own here would show it on a desktop too */
+@media (max-width: 49.99rem) {
+  button.sl-menu-button { display: flex; }
+}
+button.sl-menu-button svg {
+  width: 20px;
+  height: 20px;
 }
 button.sl-menu-button:has(~ :popover-open),
 :root[data-theme="light"] button.sl-menu-button:has(~ :popover-open) {
   background-color: var(--line-dark);
+}
+
+/* The docs within the site's column (2026-11-07): the sections, the page and "On this page" between the
+   same edges as the header's row (--max, centered; --scrollbar - the script in components/Header.astro) */
+@media (min-width: 50rem) {
+  :root { --ne-gutter: max(0px, (100vw - var(--scrollbar, 0px) - var(--max)) / 2); }
+  .sidebar-pane { inset-inline-start: calc(var(--ne-gutter) + 24px - var(--sl-sidebar-pad-x)); }
+  .main-frame {
+    padding-inline-start: calc(var(--sl-content-inline-start) + var(--ne-gutter) + 24px - var(--sl-sidebar-pad-x));
+    padding-inline-end: var(--ne-gutter);
+  }
+}
+/* narrower: "On this page" gives up its width first (down to 13rem), then the page */
+@media (min-width: 72rem) {
+  :root { --ne-toc-width: clamp(13rem, 100% - var(--sl-content-width) - 3rem, var(--sl-sidebar-width)); }
+  .right-sidebar-container { width: var(--ne-toc-width); }
+  [data-has-sidebar][data-has-toc] .main-pane { width: calc(100% - var(--ne-toc-width)); }
 }

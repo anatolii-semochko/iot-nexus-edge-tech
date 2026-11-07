@@ -7,6 +7,7 @@
 // English set, nexus-edge docs/guide/_screens, copied by scripts/sync-docs.mjs).
 import { Image } from "astro:assets";
 import { demoLink } from "../lib/demo";
+import { linkParts } from "../lib/linkText";
 import Site from "../layouts/Site.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
@@ -98,7 +99,7 @@ const jsonLd = [
         </div>
       </div>
       <div class="facts">
-        <ul>{h.audience.facts.map((f) => <li>{f.replace("{n}", String(libraryItems().length))}</li>)}</ul>
+        <ul>{h.audience.facts.map((f) => <li>{linkParts(f.replace("{n}", String(libraryItems().length)), locale).map((x) => (x.href ? <a href={x.href}>{x.text}</a> : x.text))}</li>)}</ul>
         <a class="more" href={go("/why/")}>{h.audience.why} →</a>
       </div>
     </div>
@@ -298,6 +299,10 @@ const jsonLd = [
   .facts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 20px; border-top: 1px solid var(--line); }
   .facts ul { display: flex; flex-wrap: wrap; gap: 8px 0; margin: 0; padding: 0; list-style: none; font-family: var(--mono); font-size: 14px; color: var(--muted); }
   .facts li:not(:last-child)::after { content: "·"; margin: 0 12px; color: var(--amber-on-light); }
+  /* a link - its arrow, no underline (the user, 2026-11-07: underlines overloaded the line) */
+  .facts li a { color: inherit; text-decoration: none; }
+  .facts li a::after { content: " →"; color: var(--amber-on-light); }
+  .facts li a:hover { color: var(--amber-on-light); }
   .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 40px; }
   .head { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }

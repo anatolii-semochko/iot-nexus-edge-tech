@@ -170,7 +170,28 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   `components/Header.astro` (`docs` mode) through Starlight's Header
   override `components/docs/DocsHeader.astro`; its tokens and classes are in
   `styles/chrome.css`, imported by `global.css` and `starlight.css`
-  (`--sl-nav-height: 76px`, Starlight's menu button restyled). The search
+  (`--sl-nav-height: var(--header-h)`, Starlight's menu button restyled -
+  44px, as the language switcher, at the right edge, 12px after it). The
+  same row everywhere (the `.wrap`, centered `--max`), `--header-h` 64px -
+  the demo's header height, scrolled or not (2026-11-07: a header shrinking
+  on scroll left a gap under it - dropped). A desktop: fixed at the top (a
+  spacer keeps the page below it), one row - 761..1023px the mark without
+  the name and the flag without the code, tighter; a phone: the brand's
+  row (the flag only) goes up with the page, the sections' row stays at the
+  top - the header fixed (as the docs') and moved up by a scroll-driven
+  animation (`animation-timeline: scroll()`, the compositor's - a sticky
+  header with a negative top shook while scrolling) by the scroll's own
+  amount up to `--row1` (the sections' row's offset), the space under it
+  `--header-total` (both measured by the script, a ResizeObserver, written
+  only on a change) - nothing opens between them over the dark / light
+  blocks; the timeline in a rule of its own (the minifier folded it into
+  the `animation` shorthand, which Chrome drops); no scroll-driven
+  animations - sticky. The sections' row swiped without a scrollbar. The demo button - "Demo"
+  (`nav.demoShort`) up to 1023px. The docs within the site's column:
+  the sidebar and the page shifted by `--ne-gutter` ((100vw - scrollbar -
+  --max) / 2; `--scrollbar` - the script in Header.astro); narrower - "On
+  this page" first (`--ne-toc-width`: 13rem .. the sidebar's width), then
+  the page. The search
   and the theme are on top of the docs' sidebar
   (`components/docs/DocsSidebar.astro`); on narrow screens the sections are
   in the mobile menu (`components/docs/DocsMobileMenuFooter.astro`). The
@@ -244,6 +265,11 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   the language and the `expect` text - run it after changing the demo's
   Dashboard or roles (the cards' ids are the demo's data).
 - `src/pages/robots.txt.ts`, `src/pages/llms.txt.ts` - by `SITE_URL`.
+- The hardware pages (2026-11-07): `/hardware/stm32/`, `/hardware/esp32/`, `/hardware/raspberry-pi/` (with
+  `#server`) in every locale - what it is, its job in Nexus Edge, the Library's packages on it, the other
+  hardware; texts `src/i18n/hardware/`, the view `views/Hardware.astro`; the photos - the user's, to come.
+  Links inside a translated text - `lib/linkText.ts` `linkParts`: `[words](/site/path/)` (localized) or
+  `[words](demo:<DEMO_TARGETS key>)` (the demo's page in its role); the home's facts use it.
 - The legal pages (2026-11-07): `/impressum/` (the legal notice) and `/privacy/` (the privacy policy) in every
   locale, the text in German and English (the German first on `/de/`) - `src/lib/legal.ts`, the view
   `views/Legal.astro`; the provider's data in `lib/owner.ts` (`AUTHOR_LEGAL_FORM`, `AUTHOR_LEGAL_ADDRESS`, the

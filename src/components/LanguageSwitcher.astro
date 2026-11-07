@@ -17,7 +17,7 @@ interface Props {
 const { locale, path } = Astro.props;
 ---
 <details class="lang">
-  <summary aria-label={`${t(locale).nav.language}: ${LOCALE_LABELS[locale]}`}><img class="flag" src={FLAG[locale]} alt="" width="24" height="16" />{LOCALE_SHORT[locale]}</summary>
+  <summary aria-label={`${t(locale).nav.language}: ${LOCALE_LABELS[locale]}`}><img class="flag" src={FLAG[locale]} alt="" width="24" height="16" /><span class="code">{LOCALE_SHORT[locale]}</span></summary>
   <ul>
     {LOCALES.map((l) => (
       <li>

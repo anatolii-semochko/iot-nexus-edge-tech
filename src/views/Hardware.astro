@@ -1,0 +1,98 @@
+---
+// The hardware pages (/hardware/<page>/, 2026-11-07): what the piece of hardware is, its job in Nexus Edge,
+// the packages that run on it (the Library), the other hardware. Texts - src/i18n/hardware/; the photos -
+// later (the user's; a page with none shows none).
+import Site from "../layouts/Site.astro";
+import { localizePath, type Locale } from "../i18n/config";
+import { hardware, HARDWARE_PAGES, type HardwarePage } from "../i18n/hardware";
+
+interface Props {
+  locale: Locale;
+  page: HardwarePage;
+}
+const { locale, page } = Astro.props;
+const c = hardware(locale);
+const p = c.pages[page];
+const go = (to: string) => localizePath(to, locale);
+const others = HARDWARE_PAGES.filter((x) => x !== page);
+---
+<Site locale={locale} path={`/hardware/${page}/`} title={p.title} description={p.description}>
+  <section class="dark page-hero">
+    <div class="wrap hero">
+      <div class="eyebrow">{c.eyebrow}</div>
+      <h1>{p.title}</h1>
+      <p class="lead">{p.lead}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="text">
+        <h2>{p.what.title}</h2>
+        {p.what.paragraphs.map((x) => <p>{x}</p>)}
+      </div>
+      <div class="text">
+        <h2>{p.role.title}</h2>
+        <ul>{p.role.points.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  {p.extra && (
+    <section id={p.extra.id} class="section white">
+      <div class="wrap">
+        <div class="text">
+          <h2>{p.extra.title}</h2>
+          {p.extra.paragraphs.map((x) => <p>{x}</p>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap stack">
+      <h2>{p.examples.title}</h2>
+      <div class="grid-cards">
+        {p.examples.items.map((x) =>
+          x.slug ? (
+            <a class="card" href={go(`/library/${x.slug}/`)}>
+              <h3>{x.name}</h3>
+              <p>{x.text}</p>
+            </a>
+          ) : (
+            <div class="card">
+              <h3>{x.name}</h3>
+              <p>{x.text}</p>
+            </div>
+          ),
+        )}
+      </div>
+      <a class="more" href={go("/library/")}>{c.library}</a>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap stack">
+      <h2>{c.others}</h2>
+      <div class="grid-cards">
+        {others.map((x) => (
+          <a class="card" href={go(`/hardware/${x}/`)}>
+            <h3>{c.pages[x].title}</h3>
+            <p>{c.pages[x].description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 64px 0; }
+  .hero { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; }
+  .text { max-width: 760px; }
+  .text p, .text li { line-height: 1.7; }
+  .text ul { padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .stack { display: flex; flex-direction: column; gap: 24px; }
+  .more { align-self: flex-start; color: var(--amber-on-light); font-weight: 600; text-decoration: none; }
+</style>

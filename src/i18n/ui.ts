@@ -9,7 +9,7 @@ const en = {
     description:
       "Nexus Edge - an open, edge-first automation platform: devices on real buses, orchestrated processes, live dashboards, simulation and an AI assistant with an MCP server.",
   },
-  nav: { platform: "Platform", solutions: "Solutions", library: "Library", docs: "Docs", author: "Author", demo: "Live demo", language: "Language" },
+  nav: { platform: "Platform", solutions: "Solutions", library: "Library", docs: "Docs", author: "Author", demo: "Live demo", demoShort: "Demo", language: "Language" },
   cta: { demo: "Open the live demo", docs: "Read the docs", library: "Browse the library", more: "Learn more", demoEnergy: "The energy in the demo", demoHeating: "The heating in the demo", demoAquarium: "The aquarium in the demo" },
   home: {
     eyebrow: "Open automation platform",
@@ -32,10 +32,10 @@ const en = {
         { tag: "Your equipment", title: "A system for your equipment", text: "Old machines get new control instead of being replaced: sensors, drives and relays on presses, compressors, machine tools and farm equipment, brought into one system - at a fraction of the cost of new equipment. Or an integrated site built from scratch.", more: "Your equipment" },
       ],
       facts: [
-        "STM32 / ESP32 nodes, a Raspberry Pi or a server",
-        "One stack from the node firmware to the AI",
-        "{n} device and process packages",
-        "A live demo: energy, heating, aquariums",
+        "[STM32](/hardware/stm32/) / [ESP32](/hardware/esp32/) nodes, a [Raspberry Pi](/hardware/raspberry-pi/) or a [server](/hardware/raspberry-pi/#server)",
+        "[One stack from the node firmware to the AI](/platform/)",
+        "[{n} device and process packages](/library/)",
+        "A [live demo](demo:home): [energy](demo:energy), [heating](demo:heating), [aquariums](demo:aquariums)",
         "4 languages",
       ],
       why: "Why Nexus Edge",
@@ -430,7 +430,7 @@ const es: UiStrings = {
     description:
       "Nexus Edge - una plataforma de automatización abierta y edge-first: dispositivos en buses reales, procesos orquestados, paneles en vivo, simulación y un asistente de IA con servidor MCP.",
   },
-  nav: { platform: "Plataforma", solutions: "Soluciones", library: "Biblioteca", docs: "Documentación", author: "Autor", demo: "Demo en vivo", language: "Idioma" },
+  nav: { platform: "Plataforma", solutions: "Soluciones", library: "Biblioteca", docs: "Documentación", author: "Autor", demo: "Demo en vivo", demoShort: "Demo", language: "Idioma" },
   cta: { demo: "Abrir la demo en vivo", docs: "Leer la documentación", library: "Explorar la biblioteca", more: "Más información", demoEnergy: "La energía en la demo", demoHeating: "La calefacción en la demo", demoAquarium: "El acuario en la demo" },
   home: {
     eyebrow: "Plataforma de automatización abierta",
@@ -453,10 +453,10 @@ const es: UiStrings = {
         { tag: "Su equipo", title: "Un sistema para su equipo", text: "Las máquinas viejas reciben un control nuevo en lugar de sustituirse: sensores, accionamientos y relés en prensas, compresores, máquinas herramienta y maquinaria agrícola, reunidos en un solo sistema - por una fracción del precio de un equipo nuevo. O un sitio integrado desde cero.", more: "Su equipo" },
       ],
       facts: [
-        "Nodos STM32 / ESP32, una Raspberry Pi o un servidor",
-        "Una sola pila del firmware del nodo a la IA",
-        "{n} paquetes de dispositivos y procesos",
-        "Una demo en vivo: energía, calefacción, acuarios",
+        "Nodos [STM32](/hardware/stm32/) / [ESP32](/hardware/esp32/), una [Raspberry Pi](/hardware/raspberry-pi/) o un [servidor](/hardware/raspberry-pi/#server)",
+        "[Una sola pila del firmware del nodo a la IA](/platform/)",
+        "[{n} paquetes de dispositivos y procesos](/library/)",
+        "Una [demo en vivo](demo:home): [energía](demo:energy), [calefacción](demo:heating), [acuarios](demo:aquariums)",
         "4 idiomas",
       ],
       why: "Por qué Nexus Edge",
@@ -859,7 +859,7 @@ const de: UiStrings = {
     description:
       "Nexus Edge - eine offene, Edge-first Automatisierungsplattform: Geräte an echten Bussen, orchestrierte Prozesse, Live-Dashboards, Simulation und ein KI-Assistent mit MCP-Server.",
   },
-  nav: { platform: "Plattform", solutions: "Lösungen", library: "Bibliothek", docs: "Dokumentation", author: "Autor", demo: "Live-Demo", language: "Sprache" },
+  nav: { platform: "Plattform", solutions: "Lösungen", library: "Bibliothek", docs: "Dokumentation", author: "Autor", demo: "Live-Demo", demoShort: "Demo", language: "Sprache" },
   cta: { demo: "Live-Demo öffnen", docs: "Dokumentation lesen", library: "Bibliothek ansehen", more: "Mehr erfahren", demoEnergy: "Die Energie in der Demo", demoHeating: "Die Heizung in der Demo", demoAquarium: "Das Aquarium in der Demo" },
   home: {
     eyebrow: "Offene Automatisierungsplattform",
@@ -882,10 +882,10 @@ const de: UiStrings = {
         { tag: "Ihre Ausrüstung", title: "Ein System für Ihre Ausrüstung", text: "Alte Maschinen bekommen eine neue Steuerung, statt ersetzt zu werden: Sensoren, Antriebe und Relais an Pressen, Kompressoren, Werkzeugmaschinen und Landtechnik, in einem System vereint - zu einem Bruchteil des Preises neuer Ausrüstung. Oder eine integrierte Anlage von Grund auf.", more: "Ihre Ausrüstung" },
       ],
       facts: [
-        "STM32- / ESP32-Knoten, ein Raspberry Pi oder ein Server",
-        "Ein Stack von der Knoten-Firmware bis zur KI",
-        "{n} Geräte- und Prozesspakete",
-        "Eine Live-Demo: Energie, Heizung, Aquarien",
+        "[STM32](/hardware/stm32/)- / [ESP32](/hardware/esp32/)-Knoten, ein [Raspberry Pi](/hardware/raspberry-pi/) oder ein [Server](/hardware/raspberry-pi/#server)",
+        "[Ein Stack von der Knoten-Firmware bis zur KI](/platform/)",
+        "[{n} Geräte- und Prozesspakete](/library/)",
+        "Eine [Live-Demo](demo:home): [Energie](demo:energy), [Heizung](demo:heating), [Aquarien](demo:aquariums)",
         "4 Sprachen",
       ],
       why: "Warum Nexus Edge",
@@ -1283,7 +1283,7 @@ const uk: UiStrings = {
     description:
       "Nexus Edge - відкрита edge-first платформа автоматизації: пристрої на реальних шинах, оркестровані процеси, живі панелі, симуляція та ШІ-асистент із MCP-сервером.",
   },
-  nav: { platform: "Платформа", solutions: "Рішення", library: "Бібліотека", docs: "Документація", author: "Автор", demo: "Живе демо", language: "Мова" },
+  nav: { platform: "Платформа", solutions: "Рішення", library: "Бібліотека", docs: "Документація", author: "Автор", demo: "Живе демо", demoShort: "Демо", language: "Мова" },
   cta: { demo: "Відкрити живе демо", docs: "Читати документацію", library: "Переглянути бібліотеку", more: "Детальніше", demoEnergy: "Енергетика в демо", demoHeating: "Опалення в демо", demoAquarium: "Акваріум у демо" },
   home: {
     eyebrow: "Відкрита платформа автоматизації",
@@ -1306,10 +1306,10 @@ const uk: UiStrings = {
         { tag: "Ваше обладнання", title: "Система під ваше обладнання", text: "Старе обладнання отримує нове керування замість заміни: датчики, приводи й реле на пресах, компресорах, верстатах і фермерській техніці, зведені в одну систему, - за частку ціни нового обладнання. Або інтегрований об'єкт з нуля.", more: "Ваше обладнання" },
       ],
       facts: [
-        "Вузли STM32 / ESP32, Raspberry Pi або сервер",
-        "Один стек від прошивки вузла до ШІ",
-        "{n} пакетів пристроїв і процесів",
-        "Живе демо: енергетика, опалення, акваріуми",
+        "Вузли [STM32](/hardware/stm32/) / [ESP32](/hardware/esp32/), [Raspberry Pi](/hardware/raspberry-pi/) або [сервер](/hardware/raspberry-pi/#server)",
+        "[Один стек від прошивки вузла до ШІ](/platform/)",
+        "[{n} пакетів пристроїв і процесів](/library/)",
+        "[Живе демо](demo:home): [енергетика](demo:energy), [опалення](demo:heating), [акваріуми](demo:aquariums)",
         "4 мови",
       ],
       why: "Чому Nexus Edge",

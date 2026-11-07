@@ -4,6 +4,15 @@
 # (deploy/scripts/deploy.sh). Nothing of the stack is published on the
 # host any more - Caddy (80 / 443) is the only way in; every service
 # restarts after a crash or a reboot.
+# Container logs (json-file) are capped per service: max-size per file, max-file
+# files kept (.env DOCKER_LOG_MAX_SIZE / DOCKER_LOG_MAX_FILE). Unbounded, the
+# stacks' logs reached 43 GB in two weeks on a dev machine (2026-11-07).
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: ${DOCKER_LOG_MAX_SIZE:-10m}
+    max-file: ${DOCKER_LOG_MAX_FILE:-3}
+
 services:
   postgres:
     ports: !reset []
@@ -43,6 +52,7 @@ services:
     restart: unless-stopped
 
   caddy:
+    logging: *logging
     image: caddy:2-alpine
     container_name: nexus-edge-demo-caddy
     restart: unless-stopped

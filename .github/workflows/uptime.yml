@@ -1,0 +1,81 @@
+# The site's and the demo's check from outside the server (iot AGENTS_TO_DO.md 2026-11-07): every 30 minutes
+# - the site, the demo's panel, its API, its processes alive (the newest heartbeat), the TLS certificates.
+# A failed run - GitHub e-mails the account that last changed this schedule (its notification settings:
+# Actions - failed workflows). Each check is tried a few times (a deploy restarts the API for a minute).
+# The addresses - the repository's variables (Settings -> Variables), these by default. A schedule runs on
+# the default branch only; GitHub pauses it after 60 days without a commit to the repository.
+name: Uptime
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      SITE_URL: ${{ vars.UPTIME_SITE_URL || 'https://nexus-edge.tech' }}
+      DEMO_URL: ${{ vars.UPTIME_DEMO_URL || 'https://demo.nexus-edge.tech' }}
+      # the guest account whose processes show the orchestrator alive; their heartbeat at most this old
+      GUEST_ACCOUNT: ${{ vars.UPTIME_GUEST_ACCOUNT || 'visitor' }}
+      HEARTBEAT_MAX_AGE_S: ${{ vars.UPTIME_HEARTBEAT_MAX_AGE_S || '300' }}
+      CERT_MIN_DAYS: ${{ vars.UPTIME_CERT_MIN_DAYS || '14' }}
+      TRIES: 4
+      PAUSE_S: 30
+    steps:
+      - name: Check
+        shell: bash
+        run: |
+          set -u
+          failures=()
+          # a check (a function) - tried TRIES times, PAUSE_S apart
+          try() {
+            local name=$1; shift
+            for i in $(seq 1 "$TRIES"); do
+              if out=$("$@" 2>&1); then echo "ok    $name ${out}"; return 0; fi
+              [ "$i" -lt "$TRIES" ] && sleep "$PAUSE_S"
+            done
+            echo "FAIL  $name: $out"; failures+=("$name: $out")
+          }
+          status() { # url expected-status
+            local code; code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$1"); [ "$code" = "$2" ] || { echo "HTTP $code"; return 1; }
+          }
+          health() {
+            curl -sf --max-time 20 "$DEMO_URL/api/health" | grep -q '"status":"ok"' || { echo "not ok"; return 1; }
+          }
+          heartbeat() {
+            local jar; jar=$(mktemp)
+            curl -sf --max-time 20 -c "$jar" "$DEMO_URL/api/auth/me?account=$GUEST_ACCOUNT" -o /dev/null || { echo "no guest session"; return 1; }
+            curl -sf --max-time 20 -b "$jar" "$DEMO_URL/api/processes" | python3 -c '
+          import sys, json, datetime, os
+          try: processes = json.load(sys.stdin)
+          except ValueError: print("not a process list"); sys.exit(1)
+          seen = [p.get("heartbeatLastSeenAt") for p in processes if p.get("heartbeatLastSeenAt")]
+          if not seen: print("no heartbeats"); sys.exit(1)
+          newest = max(datetime.datetime.fromisoformat(s.replace("Z", "+00:00")) for s in seen)
+          age = (datetime.datetime.now(datetime.timezone.utc) - newest).total_seconds()
+          print(f"newest {age:.0f} s ago")
+          sys.exit(0 if age <= float(os.environ["HEARTBEAT_MAX_AGE_S"]) else 1)'
+          }
+          cert() { # host
+            local end days
+            end=$(echo | openssl s_client -servername "$1" -connect "$1:443" 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2)
+            [ -n "$end" ] || { echo "no certificate"; return 1; }
+            days=$(( ($(date -d "$end" +%s) - $(date +%s)) / 86400 ))
+            echo "$days days left"; [ "$days" -ge "$CERT_MIN_DAYS" ]
+          }
+
+          try "site" status "$SITE_URL/" 200
+          try "demo panel" status "$DEMO_URL/" 200
+          try "demo API" health
+          try "demo processes alive" heartbeat
+          host() { local h=${1#https://}; echo "${h%%/*}"; }
+          try "site certificate" cert "$(host "$SITE_URL")"
+          try "demo certificate" cert "$(host "$DEMO_URL")"
+
+          if [ ${#failures[@]} -gt 0 ]; then
+            { echo "### Problems"; printf -- '- %s\n' "${failures[@]}"; } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi

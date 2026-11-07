@@ -12,3 +12,12 @@ export const AUTHOR_PROFILES = [AUTHOR_GITHUB, AUTHOR_LINKEDIN].filter(Boolean);
 // where the author is based (the Author page's JSON-LD) and his school
 export const AUTHOR_ADDRESS = { addressLocality: "Lviv", addressCountry: "UA" };
 export const AUTHOR_SCHOOL = "Lviv Polytechnic National University";
+// the legal pages' provider data (lib/legal.ts): the legal form and the address
+export const AUTHOR_LEGAL_FORM = {
+  de: "Einzelunternehmer (FOP), registriert in der Ukraine",
+  en: "Individual entrepreneur (FOP), registered in Ukraine",
+};
+export const AUTHOR_LEGAL_ADDRESS = {
+  de: ["Schowkwa", "Oblast Lwiw", "Ukraine"],
+  en: ["Zhovkva", "Lviv Oblast", "Ukraine"],
+};

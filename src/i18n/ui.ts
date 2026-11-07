@@ -360,8 +360,8 @@ const en = {
     name: "Anatolii Semochko",
     role: "Edge AI & Industrial Automation Engineer",
     tagline: "Cyber-physical systems with AI on top - from the bus and the node's firmware to the control logic, the operator's screen and the assistant.",
-    location: "Lviv, Ukraine - remote",
-    open: "Open to roles in Edge AI, industrial automation and AI-powered cyber-physical systems - remote or B2B, with product companies and startups in Europe and the US.",
+    location: "Lviv, Ukraine - remote, on site or relocation",
+    open: "Open to different kinds of cooperation - employment, B2B (a registered individual entrepreneur in Ukraine) or projects - in Edge AI, industrial automation and AI-powered cyber-physical systems. Remote, or on site at the client for the long term: relocation to another country, business trips.",
     links: { github: "GitHub", linkedin: "LinkedIn", demo: "Live demo", why: "Why Nexus Edge" },
     aboutTitle: "About",
     about: [
@@ -419,7 +419,7 @@ const en = {
     contactTitle: "Get in touch",
     contactText: "The quickest way is LinkedIn; the code is on GitHub; the system itself is in the live demo.",
   },
-  footer: { tagline: "Open edge automation. Made in Ukraine.", product: "Product", developers: "Developers" },
+  footer: { tagline: "Open edge automation. Made in Ukraine.", product: "Product", developers: "Developers", legal: "Legal notice", privacy: "Privacy" },
 };
 
 export type UiStrings = typeof en;
@@ -788,8 +788,8 @@ const es: UiStrings = {
     title: "Autor",
     eyebrow: "El autor de Nexus Edge",
     tagline: "Sistemas ciberfísicos con IA encima - desde el bus y el firmware del nodo hasta la lógica de control, la pantalla del operador y el asistente.",
-    location: "Leópolis (Lviv), Ucrania - en remoto",
-    open: "Abierto a puestos en Edge AI, automatización industrial y sistemas ciberfísicos con IA - en remoto o B2B, con empresas de producto y startups de Europa y EE. UU.",
+    location: "Leópolis (Lviv), Ucrania - en remoto, in situ o reubicación",
+    open: "Abierto a distintas formas de colaboración - empleo, B2B (empresario individual registrado en Ucrania) o proyectos - en Edge AI, automatización industrial y sistemas ciberfísicos con IA. En remoto o in situ con el cliente a largo plazo: reubicación a otro país, viajes de trabajo.",
     links: { github: "GitHub", linkedin: "LinkedIn", demo: "Demo en vivo", why: "Por qué Nexus Edge" },
     aboutTitle: "Sobre el autor",
     about: [
@@ -850,7 +850,7 @@ const es: UiStrings = {
     contactTitle: "Contacto",
     contactText: "Lo más rápido es LinkedIn; el código está en GitHub; el sistema, en la demo en vivo.",
   },
-  footer: { tagline: "Automatización abierta en el edge. Hecho en Ucrania.", product: "Producto", developers: "Desarrolladores" },
+  footer: { tagline: "Automatización abierta en el edge. Hecho en Ucrania.", product: "Producto", developers: "Desarrolladores", legal: "Aviso legal", privacy: "Privacidad" },
 };
 
 const de: UiStrings = {
@@ -1212,8 +1212,8 @@ const de: UiStrings = {
     title: "Autor",
     eyebrow: "Der Autor von Nexus Edge",
     tagline: "Cyber-physische Systeme mit KI obendrauf - vom Bus und der Firmware des Knotens bis zur Steuerlogik, zum Bildschirm des Bedieners und zum Assistenten.",
-    location: "Lwiw, Ukraine - remote",
-    open: "Offen für Rollen in Edge AI, Industrieautomatisierung und KI-gestützten cyber-physischen Systemen - remote oder B2B, mit Produktunternehmen und Startups in Europa und den USA.",
+    location: "Lwiw, Ukraine - remote, vor Ort oder Umzug",
+    open: "Offen für verschiedene Formen der Zusammenarbeit - Anstellung, B2B (Einzelunternehmer, registriert in der Ukraine) oder Projekte - in Edge AI, Industrieautomatisierung und KI-gestützten cyber-physischen Systemen. Remote oder langfristig vor Ort beim Kunden: Umzug in ein anderes Land, Dienstreisen.",
     links: { github: "GitHub", linkedin: "LinkedIn", demo: "Live-Demo", why: "Warum Nexus Edge" },
     aboutTitle: "Über mich",
     about: [
@@ -1274,7 +1274,7 @@ const de: UiStrings = {
     contactTitle: "Kontakt",
     contactText: "Am schnellsten über LinkedIn; der Code liegt auf GitHub; das System selbst in der Live-Demo.",
   },
-  footer: { tagline: "Offene Edge-Automatisierung. Made in Ukraine.", product: "Produkt", developers: "Entwickler" },
+  footer: { tagline: "Offene Edge-Automatisierung. Made in Ukraine.", product: "Produkt", developers: "Entwickler", legal: "Impressum", privacy: "Datenschutz" },
 };
 
 const uk: UiStrings = {
@@ -1639,8 +1639,8 @@ const uk: UiStrings = {
     name: "Anatolii Semochko",
     role: "Edge AI & Industrial Automation Engineer",
     tagline: "Кіберфізичні системи з ШІ - від шини й прошивки ноди до логіки керування, екрана оператора й асистента.",
-    location: "Львів, Україна - віддалено",
-    open: "Відкритий до ролей у Edge AI, промисловій автоматизації та кіберфізичних системах з ШІ - віддалено або B2B, з продуктовими компаніями й стартапами Європи та США.",
+    location: "Львів, Україна - віддалено, на місці або релокація",
+    open: "Відкритий до різних форм співпраці - найм, B2B (ФОП, зареєстрований в Україні) чи проєкти - в Edge AI, промисловій автоматизації та кіберфізичних системах з ШІ. Віддалено або надовго на місці в замовника: релокація в іншу країну, відрядження.",
     links: { github: "GitHub", linkedin: "LinkedIn", demo: "Живе демо", why: "Чому Nexus Edge" },
     aboutTitle: "Про автора",
     about: [
@@ -1695,7 +1695,7 @@ const uk: UiStrings = {
     contactTitle: "Зв'язатися",
     contactText: "Найшвидше - через LinkedIn; код - на GitHub; сама система - у живому демо.",
   },
-  footer: { tagline: "Відкрита edge-автоматизація. Зроблено в Україні.", product: "Продукт", developers: "Розробникам" },
+  footer: { tagline: "Відкрита edge-автоматизація. Зроблено в Україні.", product: "Продукт", developers: "Розробникам", legal: "Правова інформація", privacy: "Конфіденційність" },
 };
 
 const STRINGS: Record<Locale, UiStrings> = { en, es, de, uk };

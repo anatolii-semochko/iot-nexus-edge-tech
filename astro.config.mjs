@@ -34,7 +34,16 @@ export default defineConfig({
         // the search and the theme, moved from the header
         Sidebar: "./src/components/docs/DocsSidebar.astro",
       },
-      head: searchIndexing ? [] : [{ tag: "meta", attrs: { name: "robots", content: "noindex, nofollow" } }],
+      // the link preview (og:image) and the icons the site's own pages have too (layouts/Site.astro)
+      head: [
+        { tag: "link", attrs: { rel: "icon", href: "/favicon.ico", sizes: "48x48" } },
+        { tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } },
+        { tag: "meta", attrs: { property: "og:image", content: new URL("/og-image.png", site).href } },
+        { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
+        { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
+        { tag: "meta", attrs: { name: "twitter:image", content: new URL("/og-image.png", site).href } },
+        ...(searchIndexing ? [] : [{ tag: "meta", attrs: { name: "robots", content: "noindex, nofollow" } }]),
+      ],
       social: process.env.PUBLIC_CORE_REPO_URL ? [{ icon: "github", label: "GitHub", href: process.env.PUBLIC_CORE_REPO_URL }] : [],
       sidebar: [docsSidebar ?? { label: "Docs", items: [{ autogenerate: { directory: "docs" } }] }],
       defaultLocale: "root",

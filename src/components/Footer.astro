@@ -46,7 +46,7 @@ const repoUrl = import.meta.env.PUBLIC_CORE_REPO_URL;
       <div class="langs">{LOCALES.map((l) => <a href={localizePath(path, l)} hreflang={l} data-lang={l}>{LOCALE_SHORT[l]}</a>)}</div>
     </div>
   </div>
-  <div class="wrap"><div class="legal">&copy; {new Date().getFullYear()} <a href={localizePath("/author/", locale)}>{OWNER}</a> &middot; <a href={LICENSE_URL}>{LICENSE_NAME}</a></div></div>
+  <div class="wrap"><div class="legal">&copy; {new Date().getFullYear()} <a href={localizePath("/author/", locale)}>{OWNER}</a> &middot; <a href={LICENSE_URL}>{LICENSE_NAME}</a> &middot; <a href={localizePath("/impressum/", locale)}>{s.footer.legal}</a> &middot; <a href={localizePath("/privacy/", locale)}>{s.footer.privacy}</a></div></div>
 </footer>
 
 <style>

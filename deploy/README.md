@@ -117,6 +117,28 @@ crontab -e     # as nexus
 Copy them off the server too (the provider's snapshot / backup option, or
 any storage off the server) - one disk is no backup.
 
+`BACKUP_DIR` - a folder the deploy user owns (`/opt/nexus-edge/backups`;
+`/var/backups` is root's - the backup could not be written there, and none
+was made until 2026-11-07).
+
+Restore (tested 2026-11-07 on a scratch container - every table's rows
+back, the TimescaleDB jobs too; the role must exist first - the stack's
+`POSTGRES_USER`):
+
+```sh
+D=$(ls -t /opt/nexus-edge/backups/demo-db_*.dump | head -1)
+P="docker exec -i nexus-edge-demo-postgres sh -c"
+$P 'psql -U "$POSTGRES_USER" -d postgres -c "DROP DATABASE $POSTGRES_DB WITH (FORCE)" -c "CREATE DATABASE $POSTGRES_DB"'
+$P 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "CREATE EXTENSION timescaledb" -c "SELECT timescaledb_pre_restore()"'
+$P 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < "$D"
+$P 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT timescaledb_post_restore()"'
+docker restart nexus-edge-demo-api nexus-edge-demo-orchestrator
+```
+
+The raw samples older than `SAMPLES_RETENTION_DAYS` are dropped by the
+retention job right after a restore (the hourly / daily aggregates keep
+them).
+
 ## 7. Operations
 
 ```sh

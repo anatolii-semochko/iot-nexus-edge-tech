@@ -3,7 +3,7 @@
  * the demo runs without people, so a process does what a technician would - on a calendar (Monday and
  * Thursday 09:00 by default), every simulated aquarium: the due water tests (the values the model's water
  * has, at the test kit's resolution), the due probe calibrations, the filter cartridges, the UV lamp, the
- * CO2 cylinder, the bio-filter, the fertilizer bottles and a new dosing module's calibration (the bottles'
+ * CO2 cylinder, the bio-filter, the circulation flow's calibration, the fertilizer bottles and a new dosing module's calibration (the bottles'
  * levels, then the pumps) - what is due before the next visit, or already in a warning.
  *
  * It acts for a person (nexus-edge: the process's "Acts as", set by an administrator - the demo's
@@ -37,9 +37,14 @@ export interface Config {
   // the dosing module's calibration
   sensorSettleMs?: number;
   pumpCalibrationTimeoutMs?: number;
+  // the circulation flow's calibration (the control's sweep)
+  flowCalibrationTimeoutMs?: number;
   defaultBottleMl?: number;
   // steps a tick at most (each one a request or two)
   stepsPerTick?: number;
+  // at the end of a visit the notifications are looked through: the resolved ones marked read (the active
+  // stay unread) - the header's counters show what came since the last visit, not weeks of it
+  readNotifications?: boolean;
 }
 
 export const DEFAULTS: Required<Config> = {
@@ -52,12 +57,16 @@ export const DEFAULTS: Required<Config> = {
   unmodeled: { GH: 7, NO2: 0.02, PO4: 0.6, Fe: 0.08 },
   sensorSettleMs: 4000,
   pumpCalibrationTimeoutMs: 3 * 3600_000,
+  flowCalibrationTimeoutMs: 30 * 60_000,
   defaultBottleMl: 2000,
   stepsPerTick: 3,
+  readNotifications: true,
 };
 
 const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 export const PROBE_KEYS: Record<string, string> = { pH: "ph", EC: "ec", NO3: "no3", NH4: "nh4", DO: "do" };
+// the notifications looked through at the end of a visit - a page of the list (the API's largest)
+const NOTIFICATIONS_PAGE = 100;
 export const CALIBRATION_POINTS: Record<string, number[]> = { ph: [7, 4], ec: [1413], no3: [10, 100], nh4: [1, 10], do: [100] };
 
 // A step of a visit: a request (as the person, or reading as the process), a wait, a poll, or steps made
@@ -258,6 +267,18 @@ export default function registerDemoMaintenance(register: Any, { apiClient, logg
       steps.push({ t: "done", label: `${name}: bio-filter cleaned` });
     }
 
+    // the circulation flow not calibrated (a new pump, a changed path) - the control's automatic sweep, after the
+    // bio-filter's cleaning (the curve of a clean filter); never left - the flow control runs blind without it
+    if ((control.messages ?? []).some((x: Any) => x.code === "flow_uncalibrated")) {
+      const controlState = async () => (await apiClient.request(`/processes/${control.id}`)).metrics ?? {};
+      steps.push(
+        { t: "write", label: `${name}: flow calibration started`, ...command(control.id, "calibrateFlow") },
+        { t: "until", label: `${name}: flow calibration started`, check: async () => Boolean((await controlState()).calibration), pollMs: 2000, timeoutMs: 60_000 },
+        { t: "until", label: `${name}: flow calibration`, check: async () => !(await controlState()).calibration, pollMs: 10_000, timeoutMs: cfg.flowCalibrationTimeoutMs },
+        { t: "done", label: `${name}: flow calibrated` },
+      );
+    }
+
     // a new dosing module: the bottles' levels, then the pumps, then the fertilizer (Service -> Calibration's way)
     if (byId.has("dosingSetup") && dosing) steps.push(...dosingSetupSteps(cfg, name, control, sim, dosing));
     else {
@@ -315,7 +336,7 @@ export default function registerDemoMaintenance(register: Any, { apiClient, logg
   }
 
   // The visit's plan: every simulated aquarium (its control, simulation, CO2 and dosing processes).
-  async function planVisit(cfg: Required<Config>, date: string, now: number): Promise<Visit> {
+  async function planVisit(cfg: Required<Config>, process: Any, date: string, now: number): Promise<Visit> {
     const visit: Visit = { date, startedAt: now, steps: [], waitUntil: 0, done: [], left: [], failed: [] };
     const [processes, nodes] = await Promise.all([apiClient.fetchProcesses(), apiClient.listNodes()]);
     const parentOf = new Map<number, number | null>(nodes.map((n: Any) => [n.id, n.parent_id ?? null]));
@@ -329,7 +350,24 @@ export default function registerDemoMaintenance(register: Any, { apiClient, logg
       const dosing = processes.find((p: Any) => p.kind === "aquarium-nutrient-dosing" && aquariumOf(p) === control.node_id) ?? null;
       visit.steps.push(...(await aquariumSteps(cfg, visit, control, sim, co2, dosing, horizon)));
     }
+    if (cfg.readNotifications) visit.steps.push({ t: "then", make: () => notificationSteps(process) });
     return visit;
+  }
+
+  // The notifications he sees (his rights - the simulations' are not his): the resolved ones marked read.
+  async function notificationSteps(process: Any): Promise<Step[]> {
+    const person = apiClient.asPerson(process.id);
+    const resolved: number[] = [];
+    for (let page = 1; ; page++) {
+      const { items, total } = await person.request(`/log-messages?type=all&scope=new&page=${page}&pageSize=${NOTIFICATIONS_PAGE}`);
+      for (const m of items) if (m.resolved_at) resolved.push(m.id);
+      if (items.length === 0 || page * NOTIFICATIONS_PAGE >= total) break;
+    }
+    if (resolved.length === 0) return [];
+    return [
+      ...resolved.map((id): Step => ({ t: "write", label: "notification read", path: `/log-messages/${id}`, method: "PATCH", body: { hidden: true } })),
+      { t: "done", label: `notifications read (${resolved.length})` },
+    ];
   }
 
   // Runs the visit's steps: a few a tick, the waits between ticks.
@@ -404,7 +442,7 @@ export default function registerDemoMaintenance(register: Any, { apiClient, logg
     if (!st.visit && stepDue(process.id, 60_000, st.lastCheckAt, now)) {
       st.lastCheckAt = now;
       if (visitOn(cfg, local.date) && local.minute >= minuteOf(cfg.visits.at ?? "09:00") && st.lastVisitDate !== local.date) {
-        st.visit = await planVisit(cfg, local.date, now);
+        st.visit = await planVisit(cfg, process, local.date, now);
         logger.info({ processId: process.id, date: local.date, steps: st.visit.steps.length }, "maintenance visit started");
       }
     }

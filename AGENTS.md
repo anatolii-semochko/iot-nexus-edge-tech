@@ -244,6 +244,20 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   the language and the `expect` text - run it after changing the demo's
   Dashboard or roles (the cards' ids are the demo's data).
 - `src/pages/robots.txt.ts`, `src/pages/llms.txt.ts` - by `SITE_URL`.
+- The legal pages (2026-11-07): `/impressum/` (the legal notice) and `/privacy/` (the privacy policy) in every
+  locale, the text in German and English (the German first on `/de/`) - `src/lib/legal.ts`, the view
+  `views/Legal.astro`; the provider's data in `lib/owner.ts` (`AUTHOR_LEGAL_FORM`, `AUTHOR_LEGAL_ADDRESS`, the
+  e-mail - `PUBLIC_AUTHOR_EMAIL`); linked from the footer's bottom line. The privacy text states the facts of
+  deploy/ (Caddy without an access log, the demo's session cookie and container logs, the AI provider, the
+  backups' 14 days) - change it with them.
+- The uptime check (2026-11-07, `.github/workflows/uptime.yml`): every 30 minutes from GitHub - the site, the
+  demo's panel, `/api/health`, the processes' newest heartbeat (a guest session), the TLS certificates
+  (>= 14 days); a failed run - GitHub's e-mail to the account that last changed the schedule. It runs from
+  the default branch (`main`); the addresses - repository variables `UPTIME_*`.
+- The link preview and the icons (2026-11-07): `public/og-image.png` (1200 x 630 - the logo, the name, the
+  layers picture; its source in `ne-development/images/current/tech/og/`), `favicon.ico` (16 / 32 / 48) and
+  `apple-touch-icon.png` (180) from the 3D logo; `og:image` / `twitter:image` in `layouts/Site.astro` and in
+  Starlight's `head` (astro.config.mjs) - absolute, by `SITE_URL`.
 - Search engines (2026-10-31): closed unless `PUBLIC_SEARCH_INDEXING=on`
   (`src/lib/indexing.ts`) - `robots.txt` Disallow, a robots `noindex` meta
   on every page (Starlight's too, `astro.config.mjs` `head`), no sitemap
@@ -310,7 +324,9 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   NO3 / NH4 / pH at the kits' resolution; GH / NO2 / PO4 / Fe - the last
   test's value or `unmodeled`), the due probe calibrations, the UV lamp /
   cartridges / CO2 cylinder / bio-filter / fertilizer bottles due before
-  the next visit (or in a warning), a new dosing module's calibration (the
+  the next visit (or in a warning), the circulation flow's calibration when
+  the control warns it isn't (the control's sweep, after the bio-filter;
+  2026-11-07), a new dosing module's calibration (the
   bottles' levels a portion at a time, then the pumps, then fertilizer). The
   physical part - the aquarium's simulation actions, then the dashboard's
   command. The tests and the calibrations - what runs out before the
@@ -319,7 +335,12 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   the items (never an error) left to the next visit - by the date, the same
   on a restart. A visit - a queue of steps a few a tick (`stepsPerTick`),
   the waits between ticks. Metrics: `lastVisit` (done / left / failed),
-  `nextVisit`, `running`; "Acts as" not set - a warning. A local test account `claude-test`
+  `nextVisit`, `running`; "Acts as" not set - a warning. At the end of a
+  visit he looks through the notifications (`readNotifications`,
+  2026-11-07): the resolved ones he sees marked read (his name in Logs),
+  the active stay unread - the header's counters show what came since the
+  last visit; the simulations' are not his (nexus-edge: quiet without
+  simulation.view). A local test account `claude-test`
   (Administrator) - its password in `demo/.env` (TEST_USER_*; local only).
 - The Dashboard's overviews (`036_demo_dashboard_overviews.sql`,
   2026-10-29; nexus-edge migration 100 - the cards' three kinds): the

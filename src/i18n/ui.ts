@@ -32,7 +32,7 @@ const en = {
         { tag: "Your equipment", title: "A system for your equipment", text: "Old machines get new control instead of being replaced: sensors, drives and relays on presses, compressors, machine tools and farm equipment, brought into one system - at a fraction of the cost of new equipment. Or an integrated site built from scratch.", more: "Your equipment" },
       ],
       facts: [
-        "[STM32](/hardware/stm32/) / [ESP32](/hardware/esp32/) nodes, a [Raspberry Pi](/hardware/raspberry-pi/) or a [server](/hardware/raspberry-pi/#server)",
+        "[STM32](/hardware/stm32/) / [ESP32](/hardware/esp32/) nodes, a [Raspberry Pi](/hardware/raspberry-pi/) or an [industrial server](/hardware/raspberry-pi/#server)",
         "[One stack from the node firmware to the AI](/platform/)",
         "[{n} device and process packages](/library/)",
         "A [live demo](demo:home): [energy](demo:energy), [heating](demo:heating), [aquariums](demo:aquariums)",
@@ -213,7 +213,7 @@ const en = {
     title: "Solutions",
     lead: "What runs on Nexus Edge today - green energy with heating, and aquariums - and what the same platform gives other industries.",
     status: { live: "Live", partly: "Partly", planned: "Planned" },
-    toc: { energy: "Energy and heating", aquarium: "Aquarium system automation", industries: "Industries" },
+    toc: { energy: "Energy and heating", aquarium: "Aquarium system automation", hardware: "Hardware", industries: "Industries" },
     energy: {
       eyebrow: "Green energy and heating",
       title: "All the resources together - by strategy",
@@ -313,6 +313,22 @@ const en = {
         { status: "planned", text: "A feeder with a year's supply" },
       ],
       shot: { name: "aquarium", alt: "An aquarium's panel: the light, the water and the maintenance" },
+    },
+    hardware: {
+      eyebrow: "The technical solution",
+      title: "What Nexus Edge runs on",
+      lead: [
+        "Nexus Edge is built in two layers. At the machines, small nodes on STM32 or ESP32 microcontrollers read the sensors and drive the pumps, valves and lights in real time - and keep a safe state on their own if the link drops.",
+        "Above them, one computer - a Raspberry Pi, a DIN-rail controller, an industrial PC or a server - runs the platform itself: the plans, the processes, the history, the interface and the AI assistant. The nodes reach it over a CAN bus, Wi-Fi or Ethernet. The same software runs on a board for a few dozen euros and on a server, so a project starts small and grows without being rewritten.",
+      ],
+      choose: "How to choose",
+      points: [
+        "Wired, close to the machine, where it must never stop - an STM32 node on the CAN bus.",
+        "No wires - on a battery, in a field, on something that moves, or with a camera - an ESP32 node.",
+        "The computer by the size of the site: a Raspberry Pi for a house or a workshop, an industrial PC or a server for a factory floor or many buildings.",
+        "Most projects mix them: STM32 nodes in the cabinet, ESP32 sensors around the site, one computer above them.",
+      ],
+      cards: { "stm32": "The wired workhorse: a response in microseconds, CAN in the chip, industrial temperatures, a few euros a node.", "esp32": "Wi-Fi and Bluetooth in the chip: battery sensors, cameras, drones - wherever a wire can't go.", "raspberry-pi": "The computer the platform runs on - from a board in a DIN-rail case to a server for many buildings." },
     },
     industries: {
       eyebrow: "Industries",
@@ -453,7 +469,7 @@ const es: UiStrings = {
         { tag: "Su equipo", title: "Un sistema para su equipo", text: "Las máquinas viejas reciben un control nuevo en lugar de sustituirse: sensores, accionamientos y relés en prensas, compresores, máquinas herramienta y maquinaria agrícola, reunidos en un solo sistema - por una fracción del precio de un equipo nuevo. O un sitio integrado desde cero.", more: "Su equipo" },
       ],
       facts: [
-        "Nodos [STM32](/hardware/stm32/) / [ESP32](/hardware/esp32/), una [Raspberry Pi](/hardware/raspberry-pi/) o un [servidor](/hardware/raspberry-pi/#server)",
+        "Nodos [STM32](/hardware/stm32/) / [ESP32](/hardware/esp32/), una [Raspberry Pi](/hardware/raspberry-pi/) o un [servidor industrial](/hardware/raspberry-pi/#server)",
         "[Una sola pila del firmware del nodo a la IA](/platform/)",
         "[{n} paquetes de dispositivos y procesos](/library/)",
         "Una [demo en vivo](demo:home): [energía](demo:energy), [calefacción](demo:heating), [acuarios](demo:aquariums)",
@@ -640,7 +656,7 @@ const es: UiStrings = {
     title: "Soluciones",
     lead: "Lo que funciona hoy en Nexus Edge - energía verde con calefacción, y acuarios - y lo que la misma plataforma ofrece a otras industrias.",
     status: { live: "Funciona", partly: "En parte", planned: "Previsto" },
-    toc: { energy: "Energía y calefacción", aquarium: "Automatización de sistemas de acuario", industries: "Industrias" },
+    toc: { energy: "Energía y calefacción", aquarium: "Automatización de sistemas de acuario", hardware: "Hardware", industries: "Industrias" },
     energy: {
       eyebrow: "Energía verde y calefacción",
       title: "Todos los recursos juntos - por estrategia",
@@ -740,6 +756,22 @@ const es: UiStrings = {
         { status: "planned", text: "Un comedero con provisión para un año" },
       ],
       shot: { name: "aquarium", alt: "El panel de un acuario: la luz, el agua y el mantenimiento" },
+    },
+    hardware: {
+      eyebrow: "La solución técnica",
+      title: "Sobre qué funciona Nexus Edge",
+      lead: [
+        "Nexus Edge está construido en dos niveles. Junto a las máquinas, pequeños nodos con microcontroladores STM32 o ESP32 leen los sensores y mueven bombas, válvulas y luces en tiempo real - y mantienen por sí mismos un estado seguro si se cae la conexión.",
+        "Por encima, un ordenador - una Raspberry Pi, un controlador en carril DIN, un PC industrial o un servidor - ejecuta la plataforma: los planes, los procesos, el historial, la interfaz y el asistente de IA. Los nodos llegan a él por un bus CAN, Wi-Fi o Ethernet. El mismo software funciona en una placa de unas decenas de euros y en un servidor, así que un proyecto empieza pequeño y crece sin reescribirse.",
+      ],
+      choose: "Cómo elegir",
+      points: [
+        "Cableado, junto a la máquina, donde nada puede pararse - un nodo STM32 en el bus CAN.",
+        "Sin cables - con batería, en un campo, en algo que se mueve o con cámara - un nodo ESP32.",
+        "El ordenador según el tamaño de la instalación: una Raspberry Pi para una casa o un taller, un PC industrial o un servidor para una nave o muchos edificios.",
+        "La mayoría de los proyectos los combinan: nodos STM32 en el armario, sensores ESP32 alrededor, un ordenador por encima.",
+      ],
+      cards: { "stm32": "El caballo de batalla cableado: respuesta en microsegundos, CAN en el chip, temperaturas industriales, unos euros por nodo.", "esp32": "Wi-Fi y Bluetooth en el chip: sensores con batería, cámaras, drones - donde no llega un cable.", "raspberry-pi": "El ordenador en el que funciona la plataforma - desde una placa en caja de carril DIN hasta un servidor para muchos edificios." },
     },
     industries: {
       eyebrow: "Industrias",
@@ -882,7 +914,7 @@ const de: UiStrings = {
         { tag: "Ihre Ausrüstung", title: "Ein System für Ihre Ausrüstung", text: "Alte Maschinen bekommen eine neue Steuerung, statt ersetzt zu werden: Sensoren, Antriebe und Relais an Pressen, Kompressoren, Werkzeugmaschinen und Landtechnik, in einem System vereint - zu einem Bruchteil des Preises neuer Ausrüstung. Oder eine integrierte Anlage von Grund auf.", more: "Ihre Ausrüstung" },
       ],
       facts: [
-        "[STM32](/hardware/stm32/)- / [ESP32](/hardware/esp32/)-Knoten, ein [Raspberry Pi](/hardware/raspberry-pi/) oder ein [Server](/hardware/raspberry-pi/#server)",
+        "[STM32](/hardware/stm32/)- / [ESP32](/hardware/esp32/)-Knoten, ein [Raspberry Pi](/hardware/raspberry-pi/) oder ein [Industrieserver](/hardware/raspberry-pi/#server)",
         "[Ein Stack von der Knoten-Firmware bis zur KI](/platform/)",
         "[{n} Geräte- und Prozesspakete](/library/)",
         "Eine [Live-Demo](demo:home): [Energie](demo:energy), [Heizung](demo:heating), [Aquarien](demo:aquariums)",
@@ -1064,7 +1096,7 @@ const de: UiStrings = {
     title: "Lösungen",
     lead: "Was heute auf Nexus Edge läuft - grüne Energie mit Heizung und Aquarien - und was dieselbe Plattform anderen Branchen bietet.",
     status: { live: "Läuft", partly: "Teilweise", planned: "Geplant" },
-    toc: { energy: "Energie und Heizung", aquarium: "Automatisierung von Aquariensystemen", industries: "Branchen" },
+    toc: { energy: "Energie und Heizung", aquarium: "Automatisierung von Aquariensystemen", hardware: "Hardware", industries: "Branchen" },
     energy: {
       eyebrow: "Grüne Energie und Heizung",
       title: "Alle Ressourcen zusammen - nach Strategie",
@@ -1164,6 +1196,22 @@ const de: UiStrings = {
         { status: "planned", text: "Ein Futterautomat mit Jahresvorrat" },
       ],
       shot: { name: "aquarium", alt: "Das Panel eines Aquariums: Licht, Wasser und Pflege" },
+    },
+    hardware: {
+      eyebrow: "Die technische Lösung",
+      title: "Worauf Nexus Edge läuft",
+      lead: [
+        "Nexus Edge ist in zwei Ebenen gebaut. An den Maschinen lesen kleine Knoten auf STM32- oder ESP32-Mikrocontrollern die Sensoren und steuern Pumpen, Ventile und Licht in Echtzeit - und halten selbst einen sicheren Zustand, wenn die Verbindung abreißt.",
+        "Darüber führt ein Rechner - ein Raspberry Pi, ein Hutschienen-Controller, ein Industrie-PC oder ein Server - die Plattform selbst aus: die Pläne, die Prozesse, den Verlauf, die Oberfläche und den KI-Assistenten. Die Knoten erreichen ihn über einen CAN-Bus, WLAN oder Ethernet. Dieselbe Software läuft auf einem Board für ein paar Dutzend Euro und auf einem Server, also fängt ein Projekt klein an und wächst, ohne neu geschrieben zu werden.",
+      ],
+      choose: "Wie wählen",
+      points: [
+        "Verkabelt, nah an der Maschine, wo nichts stehen bleiben darf - ein STM32-Knoten am CAN-Bus.",
+        "Ohne Leitungen - mit Batterie, auf dem Feld, an etwas Beweglichem oder mit Kamera - ein ESP32-Knoten.",
+        "Den Rechner nach der Größe der Anlage: ein Raspberry Pi für ein Haus oder eine Werkstatt, ein Industrie-PC oder ein Server für eine Werkshalle oder viele Gebäude.",
+        "Die meisten Projekte mischen: STM32-Knoten im Schaltschrank, ESP32-Sensoren rundherum, ein Rechner darüber.",
+      ],
+      cards: { "stm32": "Das verkabelte Arbeitstier: Antwort in Mikrosekunden, CAN im Chip, industrielle Temperaturen, ein paar Euro pro Knoten.", "esp32": "WLAN und Bluetooth im Chip: Batteriesensoren, Kameras, Drohnen - überall, wo kein Kabel hinkommt.", "raspberry-pi": "Der Rechner, auf dem die Plattform läuft - vom Board im Hutschienengehäuse bis zum Server für viele Gebäude." },
     },
     industries: {
       eyebrow: "Branchen",
@@ -1306,7 +1354,7 @@ const uk: UiStrings = {
         { tag: "Ваше обладнання", title: "Система під ваше обладнання", text: "Старе обладнання отримує нове керування замість заміни: датчики, приводи й реле на пресах, компресорах, верстатах і фермерській техніці, зведені в одну систему, - за частку ціни нового обладнання. Або інтегрований об'єкт з нуля.", more: "Ваше обладнання" },
       ],
       facts: [
-        "Вузли [STM32](/hardware/stm32/) / [ESP32](/hardware/esp32/), [Raspberry Pi](/hardware/raspberry-pi/) або [сервер](/hardware/raspberry-pi/#server)",
+        "Вузли [STM32](/hardware/stm32/) / [ESP32](/hardware/esp32/), [Raspberry Pi](/hardware/raspberry-pi/) або [промисловий сервер](/hardware/raspberry-pi/#server)",
         "[Один стек від прошивки вузла до ШІ](/platform/)",
         "[{n} пакетів пристроїв і процесів](/library/)",
         "[Живе демо](demo:home): [енергетика](demo:energy), [опалення](demo:heating), [акваріуми](demo:aquariums)",
@@ -1492,7 +1540,7 @@ const uk: UiStrings = {
     title: "Рішення",
     lead: "Що працює на Nexus Edge сьогодні - зелена енергетика з опаленням і акваріуми - і що та сама платформа дає іншим галузям.",
     status: { live: "Працює", partly: "Частково", planned: "Заплановано" },
-    toc: { energy: "Енергетика й опалення", aquarium: "Автоматизація акваріумних систем", industries: "Галузі" },
+    toc: { energy: "Енергетика й опалення", aquarium: "Автоматизація акваріумних систем", hardware: "Обладнання", industries: "Галузі" },
     energy: {
       eyebrow: "Зелена енергетика й опалення",
       title: "Усі ресурси разом - за стратегією",
@@ -1592,6 +1640,22 @@ const uk: UiStrings = {
         { status: "planned", text: "Годівниця із запасом корму на рік" },
       ],
       shot: { name: "aquarium", alt: "Панель акваріума: світло, вода й обслуговування" },
+    },
+    hardware: {
+      eyebrow: "Технічне рішення",
+      title: "На чому працює Nexus Edge",
+      lead: [
+        "Nexus Edge збудований у два рівні. Біля машин - невеликі вузли на мікроконтролерах STM32 чи ESP32: вони читають датчики й керують насосами, клапанами та світлом у реальному часі, а якщо зв'язок зникне - самі тримають безпечний стан.",
+        "Над ними - один комп'ютер: Raspberry Pi, контролер на DIN-рейку, промисловий комп'ютер або сервер. На ньому працює сама платформа - плани, процеси, історія, інтерфейс і ШІ-асистент. Вузли зв'язуються з ним шиною CAN, через Wi-Fi чи Ethernet. Те саме програмне забезпечення працює і на платі за кілька десятків євро, і на сервері, тож проєкт починається з малого й росте без переписування.",
+      ],
+      choose: "Як обрати",
+      points: [
+        "Дротовий вузол біля машини, що не має права зупинитися, - STM32 на шині CAN.",
+        "Без дротів - на батареї, у полі, на тому, що рухається, або з камерою - вузол ESP32.",
+        "Комп'ютер - за розміром об'єкта: Raspberry Pi для будинку чи майстерні, промисловий комп'ютер або сервер для цеху чи багатьох будівель.",
+        "Більшість проєктів поєднує їх: вузли STM32 у шафі, датчики ESP32 довкола, один комп'ютер над ними.",
+      ],
+      cards: { "stm32": "Дротова робоча конячка: відповідь за мікросекунди, CAN у чипі, промислові температури, кілька євро за вузол.", "esp32": "Wi-Fi і Bluetooth у чипі: датчики на батареях, камери, дрони - всюди, куди не дотягнеш дріт.", "raspberry-pi": "Комп'ютер, на якому працює платформа, - від плати в корпусі на DIN-рейку до сервера для багатьох будівель." },
     },
     industries: {
       eyebrow: "Галузі",

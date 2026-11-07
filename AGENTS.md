@@ -267,7 +267,21 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
 - `src/pages/robots.txt.ts`, `src/pages/llms.txt.ts` - by `SITE_URL`.
 - The hardware pages (2026-11-07): `/hardware/stm32/`, `/hardware/esp32/`, `/hardware/raspberry-pi/` (with
   `#server`) in every locale - what it is, its job in Nexus Edge, the Library's packages on it, the other
-  hardware; texts `src/i18n/hardware/`, the view `views/Hardware.astro`; the photos - the user's, to come.
+  hardware; texts `src/i18n/hardware/`, the view `views/Hardware.astro`. Filled 2026-11-07: the pictures
+  (`src/assets/hardware/*.webp` - the user's collection `../images/content/`, trimmed, the dirty
+  backgrounds whitened, the wires / marks painted out), a specifications table side by side (Pi 4 / Pi 5,
+  Blue Pill / Black Pill, ESP32 / ESP32-S3 - checked against the datasheets), sections (points, chips -
+  the interfaces, pictures, cards - the variants), the datasheets (raspberrypi.com, st.com, espressif.com
+  - st.com refuses bots, the link checker sees 000). The story and practice sections (twice the first
+  text), "When to choose" on STM32 / ESP32 and "Which one to choose" on the Pi; `below` / `wide` pictures
+  (the pinouts, the STM32 family chart - redrawn from `../images/content/STM32/stm32-family-source.html`
+  at DPR 2, no watermark). "How a node is made" (`stages`): a wide 3D render per page - chip, board, open
+  case (the ESP32's - the drone's lower body with its camera), at its place - from
+  `../images/dashboard/v2/make_folder_renders.py stages-<kind>`; the webp cut by the alpha bbox (4 %)
+  with the edges' alpha faded (the shadow catcher's faint pixels otherwise show a rectangle). The page's
+  sections are tighter than the product pages' (40px; no paragraph margins at a block's edges).
+  `/solutions/#hardware` - "What Nexus Edge runs on": the two layers, how to choose, the three pages
+  (`ui.ts` `solutions.hardware`).
   Links inside a translated text - `lib/linkText.ts` `linkParts`: `[words](/site/path/)` (localized) or
   `[words](demo:<DEMO_TARGETS key>)` (the demo's page in its role); the home's facts use it.
 - The legal pages (2026-11-07): `/impressum/` (the legal notice) and `/privacy/` (the privacy policy) in every

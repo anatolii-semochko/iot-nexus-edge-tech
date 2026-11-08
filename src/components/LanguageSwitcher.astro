@@ -35,5 +35,6 @@ const { locale, path } = Astro.props;
   .flag { width: 24px; height: 16px; border-radius: 2px; flex: none; }
   summary { gap: 8px; }
   a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 6px; text-decoration: none; color: var(--text-on-dark); }
-  a:hover, a[aria-current="true"] { background: var(--line-dark); }
+  a[aria-current="true"] { background: var(--line-dark); }
+  @media (hover: hover) { a:hover { background: var(--line-dark); } }
 </style>

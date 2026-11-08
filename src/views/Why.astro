@@ -145,7 +145,7 @@ const TOC = ["problem", "requirements", "options", "decisions", "results", "next
   .hero .lead { max-width: 820px; }
   .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
   .toc a { padding: 6px 14px; border: 1px solid var(--line-dark-strong); border-radius: 999px; text-decoration: none; color: var(--soft-on-dark); font-size: 15px; }
-  .toc a:hover { color: var(--amber); border-color: var(--amber); }
+  @media (hover: hover) { .toc a:hover { color: var(--amber); border-color: var(--amber); } }
   .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 32px; }
   .head { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
@@ -180,7 +180,7 @@ const TOC = ["problem", "requirements", "options", "decisions", "results", "next
   .quote { margin: 0; max-width: 820px; font-size: 20px; line-height: 1.5; border-left: 4px solid var(--amber); padding-left: 18px; }
   .results { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .link { text-decoration: none; color: inherit; }
-  .link:hover { border-color: var(--amber-on-light); color: inherit; }
+  @media (hover: hover) { .link:hover { border-color: var(--amber-on-light); color: inherit; } }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .chips li { padding: 4px 12px; border: 1px dashed var(--line); border-radius: 999px; font-size: 14px; background: var(--paper); }
   .more { font-weight: 600; color: var(--amber-on-light); text-decoration: none; }

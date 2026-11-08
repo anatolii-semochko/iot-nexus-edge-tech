@@ -19,7 +19,7 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
 img { max-width: 100%; height: auto; }
 a { color: inherit; }
-a:hover { color: var(--amber-on-light); }
+@media (hover: hover) { a:hover { color: var(--amber-on-light); } }
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
 
 .blueprint {
@@ -39,7 +39,7 @@ h3 { font-size: 20px; line-height: 1.25; }
 
 .btn-ghost { border: 1px solid var(--line-dark-strong); color: var(--text-on-dark); font-weight: 500; }
 .btn-dark { background: var(--ink); color: var(--amber); }
-.btn-dark:hover { color: var(--amber); background: #1a222c; }
+@media (hover: hover) { .btn-dark:hover { color: var(--amber); background: #1a222c; } }
 
 .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .card { display: flex; flex-direction: column; gap: 10px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
@@ -55,12 +55,12 @@ h3 { font-size: 20px; line-height: 1.25; }
    (no "read more" texts, no underlines): the amber on hover. */
 a.card, a.block { text-decoration: none; color: inherit; }
 a.card { transition: border-color 0.15s, box-shadow 0.15s; }
-a.card:hover { color: inherit; border-color: var(--amber-on-light); box-shadow: 0 10px 28px rgba(14, 20, 27, 0.08); }
-a.card:hover :is(h3, .step-title), a.block:hover :is(h3, .thread-title) { color: var(--amber-on-light); }
-a.block:hover { color: inherit; }
+@media (hover: hover) { a.card:hover { color: inherit; border-color: var(--amber-on-light); box-shadow: 0 10px 28px rgba(14, 20, 27, 0.08); } }
+@media (hover: hover) { a.card:hover :is(h3, .step-title), a.block:hover :is(h3, .thread-title) { color: var(--amber-on-light); } }
+@media (hover: hover) { a.block:hover { color: inherit; } }
 .title-link { color: inherit; text-decoration: none; }
-.title-link:hover { color: var(--amber-on-light); }
-.dark .title-link:hover { color: var(--amber); }
+@media (hover: hover) { .title-link:hover { color: var(--amber-on-light); } }
+@media (hover: hover) { .dark .title-link:hover { color: var(--amber); } }
 a.shot-link { display: block; }
 a.shot-link .shot { transition: border-color 0.15s; }
-a.shot-link:hover .shot { border-color: var(--amber-on-light); }
+@media (hover: hover) { a.shot-link:hover .shot { border-color: var(--amber-on-light); } }

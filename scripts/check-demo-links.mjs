@@ -41,6 +41,8 @@ const arg = (name) => {
 const langs = arg("--lang")?.split(",") ?? null;
 const limit = Number(arg("--limit") ?? Infinity);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// the longest wait for a page to settle (in its role, its language, on its card)
+const SETTLE_MS = 25000;
 
 // the targets' expectations, by their path and role (src/lib/demo.ts - the one list)
 const { DEMO_TARGETS } = await import(path.join(root, "src/lib/demo.ts"));
@@ -79,6 +81,8 @@ async function check(href) {
   const account = url.searchParams.get("account");
   const lang = url.searchParams.get("lang");
   const hashPath = (url.hash.replace(/^#/, "").split("?")[0] || "/").replace(/\/$/, "") || "/";
+  // with its query - a card by its titles' path (`/dashboard?at=...`)
+  const hashFull = decodeURI(url.hash.replace(/^#/, "")) || "/";
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "ne-demo-link-"));
   const chrome = spawn(chromeBin, ["--headless=new", "--disable-gpu", `--remote-debugging-port=${port}`, "--window-size=1440,900", `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
   try {
@@ -102,21 +106,39 @@ async function check(href) {
     const send = (method, params = {}) => new Promise((r) => ((pending[++id] = r), ws.send(JSON.stringify({ id, method, params }))));
     await send("Page.enable");
     await send("Page.navigate", { url: href });
-    await sleep(7000);
-    const r = await send("Runtime.evaluate", {
-      returnByValue: true,
-      expression: `JSON.stringify({ hash: location.hash, lang: document.documentElement.lang, header: document.querySelector('.header, header')?.innerText ?? '', body: document.body.innerText })`,
-    });
+    // until the page settles - in the role (a guest's header), in the language, on a card (a title's path
+    // resolved) - up to SETTLE_MS: a far server is slower than a local demo (a fixed 7 s wait failed ~10 %
+    // of the server's links at random)
+    const read = async () =>
+      JSON.parse(
+        (
+          await send("Runtime.evaluate", {
+            returnByValue: true,
+            expression: `JSON.stringify({ hash: location.hash, lang: document.documentElement.lang, header: document.querySelector('.header, header')?.innerText ?? '', body: document.body.innerText })`,
+          })
+        ).result.result.value,
+      );
+    const settled = (p) =>
+      (!account || /Guest/.test(p.header)) &&
+      (!lang || p.lang === lang) &&
+      !(hashFull.startsWith("/dashboard?at=") && /[?&]at=/.test(p.hash));
+    let page;
+    for (const started = Date.now(); ; ) {
+      await sleep(1000);
+      page = await read();
+      if ((Date.now() - started > 5000 && settled(page)) || Date.now() - started > SETTLE_MS) break;
+    }
     ws.close();
-    const page = JSON.parse(r.result.result.value);
     const problems = [];
     const at = (page.hash.replace(/^#/, "").split("?")[0] || "/").replace(/\/$/, "") || "/";
     if (at === "/login") problems.push("sent to the sign-in page");
-    else if (at !== hashPath && !(hashPath === "/" && at.startsWith("/dashboard"))) problems.push(`landed on ${at}, not ${hashPath}`);
+    // a card by its titles' path (`/dashboard?at=...`) lands on that card's own id
+    else if (hashFull.startsWith("/dashboard?at=") ? !/^\/dashboard\/\d+$/.test(at) : at !== hashPath && !(hashPath === "/" && at.startsWith("/dashboard")))
+      problems.push(`landed on ${at}, not ${hashPath}`);
     if (/don't have access|not found/i.test(page.body)) problems.push("no access / not found");
     if (account && !/Guest/.test(page.header)) problems.push("not in a guest role");
     if (lang && page.lang !== lang) problems.push(`in ${page.lang}, not ${lang}`);
-    const expect = expectOf(hashPath, account);
+    const expect = expectOf(hashFull, account) ?? expectOf(hashPath, account);
     if (expect && lang === "en" && !page.body.includes(expect)) problems.push(`"${expect}" not shown`);
     return problems;
   } finally {

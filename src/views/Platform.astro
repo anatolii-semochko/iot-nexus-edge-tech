@@ -8,6 +8,8 @@ import Site from "../layouts/Site.astro";
 import busPic from "../assets/pictures/bus-island-3d.png";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
+import type { ImageMetadata } from "astro";
+import { hardware, HARDWARE_PAGES } from "../i18n/hardware";
 
 interface Props {
   locale: Locale;
@@ -30,6 +32,11 @@ const layerOf: Record<string, { id: string; docs: string }> = {
   "service-database": { id: "operations", docs: "/docs/operations/" },
 };
 const shot = (name: string, theme: "light" | "dark") => `/docs-screens/${name}-${theme}.webp`;
+// the node layer: a picture per part (src/assets/platform/node-<id>.webp), the hardware pages under it
+const nodePics = import.meta.glob<{ default: ImageMetadata }>("../assets/platform/node-*.webp", { eager: true });
+const nodePic = (id: string) => nodePics[`../assets/platform/node-${id}.webp`]?.default;
+const hw = hardware(locale);
+const n = p.node;
 ---
 <Site locale={locale} path="/platform/" title={p.title} description={p.lead}>
   <section class="dark page-hero">
@@ -65,6 +72,36 @@ const shot = (name: string, theme: "light" | "dark") => `/docs-screens/${name}-$
           <div class="step-title">{d.consumers.title}</div>
           <ul>{d.consumers.items.map((x) => <li>{x}</li>)}</ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- layer 0: the node and its firmware (the home's "one stack from the node's firmware" leads here) -->
+  <section id="node" class="section">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{n.eyebrow}</div>
+        <h2>{n.title}</h2>
+        <p class="lead">{n.lead}</p>
+      </div>
+      {n.parts.map((x, i) => (
+        <div id={`node-${x.id}`} class:list={["node-row", { flip: i % 2 === 1 }]}>
+          {nodePic(x.id) && <Image src={nodePic(x.id)!} alt={x.alt} widths={[560, 840, 1120]} sizes="(max-width: 900px) 92vw, 600px" class="node-pic" />}
+          <div class="node-text">
+            <h3>{x.title}</h3>
+            {x.text.map((t) => <p>{t}</p>)}
+            <ul class="chips">{x.built.map((b) => <li>{b}</li>)}</ul>
+          </div>
+        </div>
+      ))}
+      <h3 class="node-hw">{n.hardwareTitle}</h3>
+      <div class="grid-cards node-cards">
+        {HARDWARE_PAGES.map((x) => (
+          <a class="card" href={go(`/hardware/${x}/`)}>
+            <h3>{hw.pages[x].title}</h3>
+            <p>{s.solutions.hardware.cards[x]}</p>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -140,4 +177,17 @@ const shot = (name: string, theme: "light" | "dark") => `/docs-screens/${name}-$
   .stack-table td { padding: 6px 0; color: var(--muted); }
   .next { border-style: dashed; }
   .more { font-weight: 600; color: var(--amber-on-light); text-decoration: none; }
+  .node-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .node-row.flip :global(.node-pic) { order: 2; }
+  @media (max-width: 900px) { .node-row { grid-template-columns: minmax(0, 1fr); gap: 16px; } .node-row.flip :global(.node-pic) { order: 0; } }
+  .node-row :global(.node-pic) { width: 100%; height: auto; }
+  .node-text { display: flex; flex-direction: column; gap: 12px; }
+  .node-text h3 { font-size: 26px; }
+  .node-text p { margin: 0; line-height: 1.7; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .chips li { font-family: var(--mono); font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+  /* .head grows in the diagram's row; in the column it must not (its basis became a 420px height) */
+  #node .head { flex: none; }
+  .node-hw { margin-top: 8px; }
+  .node-cards { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 </style>

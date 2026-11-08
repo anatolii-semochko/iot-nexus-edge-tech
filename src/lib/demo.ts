@@ -14,15 +14,17 @@ export interface DemoTarget {
   expect: string;
 }
 
+// a Dashboard card by its titles' path (`?at=`), never its id - the ids are each database's own (the
+// server's differ from a local demo's; the links led to a card the role could not see - 2026-11-07)
 export const DEMO_TARGETS = {
   // the finest view - every Dashboard, the technical pages too
   home: { path: "/dashboard", account: "admin", expect: "Dashboard" },
-  energy: { path: "/dashboard/16", account: "energy", expect: "Energy" },
-  ledger: { path: "/dashboard/15", account: "energy", expect: "Energy Ledger" },
-  heating: { path: "/dashboard/17", account: "heating", expect: "Heating" },
-  aquarium: { path: "/dashboard/1", account: "visitor", expect: "Planted Aquascape" },
-  aquariums: { path: "/dashboard/18", account: "visitor", expect: "Aquariums" },
-  weather: { path: "/dashboard/5", account: "visitor", expect: "Weather" },
+  energy: { path: "/dashboard?at=Energy", account: "energy", expect: "Energy" },
+  ledger: { path: "/dashboard?at=Energy/Energy Ledger", account: "energy", expect: "Energy Ledger" },
+  heating: { path: "/dashboard?at=Heating", account: "heating", expect: "Heating" },
+  aquarium: { path: "/dashboard?at=Aquariums/Planted Aquascape", account: "visitor", expect: "Planted Aquascape" },
+  aquariums: { path: "/dashboard?at=Aquariums", account: "visitor", expect: "Aquariums" },
+  weather: { path: "/dashboard?at=Weather", account: "visitor", expect: "Weather" },
   ai: { path: "/ai-assistant", account: "owner", expect: "AI Assistant" },
   processes: { path: "/processes", account: "engineer", expect: "Processes" },
   library: { path: "/library", account: "owner", expect: "Library" },
@@ -37,5 +39,5 @@ export const demoLink = (locale: Locale, key: DemoTargetKey = "home", account?: 
   if (!BASE) return "#";
   const t = DEMO_TARGETS[key];
   const q = new URLSearchParams({ account: account ?? t.account, lang: locale });
-  return `${BASE}/?${q}#${t.path}`;
+  return `${BASE}/?${q}#${encodeURI(t.path)}`;
 };

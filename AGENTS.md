@@ -280,6 +280,11 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   `../images/dashboard/v2/make_folder_renders.py stages-<kind>`; the webp cut by the alpha bbox (4 %)
   with the edges' alpha faded (the shadow catcher's faint pixels otherwise show a rectangle). The page's
   sections are tighter than the product pages' (40px; no paragraph margins at a block's edges).
+  `/platform/#node` - "The node and its firmware" (layer 0, right after the value's way): six parts (reads,
+  acts, stays safe, talks over a bus, firmware, a twin) - two paragraphs and component chips each, facts
+  from the nodes' firmware (AHT20 / BMP280 / DS18B20, PCA9685 + INA226, the watchdog's 2 s); a 3D
+  diorama per part (`make_folder_renders.py node-<id>`, `src/assets/platform/node-<id>.webp`, cut and
+  faded like the stages), the three hardware cards under them (`ui.ts` `platform.node`).
   `/solutions/#hardware` - "What Nexus Edge runs on": the two layers, how to choose, the three pages
   (`ui.ts` `solutions.hardware`).
   Links inside a translated text - `lib/linkText.ts` `linkParts`: `[words](/site/path/)` (localized) or

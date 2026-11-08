@@ -100,3 +100,15 @@ button.sl-menu-button:has(~ :popover-open),
   .right-sidebar-container { width: var(--ne-toc-width); }
   [data-has-sidebar][data-has-toc] .main-pane { width: calc(100% - var(--ne-toc-width)); }
 }
+
+/* the phone's "On this page" bar (components/docs/DocsMobileToc.astro): the filter, the button, the
+   current heading in one row; the list under the whole bar */
+mobile-starlight-toc nav.ne-toc-bar { display: flex; align-items: center; gap: 0.5rem; padding-inline-start: 1rem; }
+mobile-starlight-toc nav.ne-toc-bar details { flex: 1 1 auto; min-width: 0; }
+mobile-starlight-toc nav.ne-toc-bar summary { padding-inline-start: 0; border-bottom: 0; cursor: default; }
+mobile-starlight-toc nav.ne-toc-bar { border-bottom: 1px solid var(--sl-color-hairline-shade); }
+mobile-starlight-toc nav.ne-toc-bar .dropdown { position: absolute; inset-inline: 0; top: 100%; }
+.ne-toc-filter { flex: 0 1 8.5rem; min-width: 5.5rem; height: 2.1rem; padding: 0 0.6rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; background: var(--sl-color-black); color: var(--sl-color-white); font-size: var(--sl-text-sm); }
+.ne-toc-filter:focus { outline: none; border-color: var(--sl-color-accent); }
+.ne-toc-none { margin: 0; padding: 0.6rem 1rem; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+mobile-starlight-toc li[hidden] { display: none; }

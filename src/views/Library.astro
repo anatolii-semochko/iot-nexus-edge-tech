@@ -55,5 +55,5 @@ const groups = kinds.map((k) => ({ kind: k, items: items.filter((i) => i.kind ==
   .group { padding: 56px 0; }
   .group h2 { margin-bottom: 24px; }
   .link { text-decoration: none; color: inherit; }
-  .link:hover { border-color: var(--amber-on-light); color: inherit; }
+  @media (hover: hover) { .link:hover { border-color: var(--amber-on-light); color: inherit; } }
 </style>

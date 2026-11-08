@@ -1,0 +1,75 @@
+---
+// The docs' "On this page" on a narrow screen (Starlight's MobileTableOfContents, kept as it is, wrapped -
+// the user's phone, 2026-11-07): only its button opens the list (the whole bar used to), and a filter
+// left of it - a part of a word narrows the page's anchors as you type (Enter - the first one).
+import Default from "@astrojs/starlight/components/MobileTableOfContents.astro";
+
+const LABEL: Record<string, string> = { en: "Find on this page", uk: "Пошук на сторінці", de: "Auf der Seite suchen", es: "Buscar en la página" };
+const PLACEHOLDER: Record<string, string> = { en: "Find", uk: "Пошук", de: "Suchen", es: "Buscar" };
+const NONE: Record<string, string> = { en: "Nothing found", uk: "Нічого не знайдено", de: "Nichts gefunden", es: "No se encontró nada" };
+const lang = (Astro.locals.starlightRoute.lang ?? "en").slice(0, 2);
+---
+{Astro.locals.starlightRoute.toc && (
+  <template id="ne-toc-filter">
+    <input class="ne-toc-filter" type="search" enterkeyhint="go" placeholder={PLACEHOLDER[lang] ?? PLACEHOLDER.en} aria-label={LABEL[lang] ?? LABEL.en} data-none={NONE[lang] ?? NONE.en} />
+  </template>
+)}
+<Default />
+
+<script>
+  const setup = () => {
+    const nav = document.querySelector<HTMLElement>("mobile-starlight-toc nav");
+    const details = nav?.querySelector<HTMLDetailsElement>("details");
+    const summary = details?.querySelector("summary");
+    const tpl = document.querySelector<HTMLTemplateElement>("#ne-toc-filter");
+    if (!nav || !details || !summary || !tpl || nav.querySelector(".ne-toc-filter")) return;
+    // only the button toggles - a tap on the rest of the bar (the current heading) does nothing
+    summary.addEventListener("click", (e) => {
+      if (!(e.target instanceof Element) || !e.target.closest(".toggle")) e.preventDefault();
+    });
+    const input = tpl.content.firstElementChild!.cloneNode(true) as HTMLInputElement;
+    nav.classList.add("ne-toc-bar");
+    nav.insertBefore(input, details);
+    const list = details.querySelector<HTMLElement>(".dropdown > ul");
+    const none = document.createElement("p");
+    none.className = "ne-toc-none";
+    none.textContent = input.dataset.none ?? "";
+    none.hidden = true;
+    list?.after(none);
+    const items = [...(list?.querySelectorAll<HTMLLIElement>("li") ?? [])];
+    const filter = () => {
+      const q = input.value.trim().toLowerCase();
+      // an item stays when its own text or any of its children's matches
+      let shown = 0;
+      for (const li of [...items].reverse()) {
+        const own = (li.querySelector(":scope > a")?.textContent ?? "").toLowerCase();
+        const child = [...li.querySelectorAll(":scope > ul > li")].some((c) => !(c as HTMLElement).hidden);
+        li.hidden = q !== "" && !own.includes(q) && !child;
+        if (!li.hidden) shown++;
+      }
+      none.hidden = shown > 0;
+      if (q && !details.open) details.open = true;
+    };
+    input.addEventListener("input", filter);
+    input.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      const first = items.find((li) => !li.hidden)?.querySelector<HTMLAnchorElement>(":scope > a");
+      if (first) {
+        details.open = false;
+        input.blur();
+        location.hash = first.hash;
+      }
+    });
+    // Starlight closes the list on a click outside it - the filter is outside: keep it open while typing
+    input.addEventListener("click", (e) => e.stopPropagation());
+    // back from the browser's cache: closed, the filter empty
+    window.addEventListener("pageshow", (e) => {
+      if (!e.persisted) return;
+      details.open = false;
+      input.value = "";
+      filter();
+    });
+  };
+  setup();
+</script>

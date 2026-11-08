@@ -67,6 +67,24 @@ const links = siteSections(locale);
   window.addEventListener("resize", update, { passive: true });
   // the fonts' arrival or a wrap changes the rows' heights
   if (header) new ResizeObserver(update).observe(header);
+
+  // a page back from the browser's cache (Back) comes as it was left: the language menu open, the tapped
+  // link focused (highlighted) - the user's phone, 2026-11-07. Closed and blurred on the way back; the menu
+  // also closes after a choice and on a tap outside it.
+  const closeMenus = (except?: Element | null) =>
+    document.querySelectorAll<HTMLDetailsElement>("details.lang[open]").forEach((d) => {
+      if (d !== except) d.removeAttribute("open");
+    });
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    closeMenus();
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  });
+  document.addEventListener("click", (e) => {
+    const target = e.target instanceof Element ? e.target : null;
+    if (target?.closest("details.lang a")) closeMenus();
+    else closeMenus(target?.closest("details.lang"));
+  });
 </script>
 
 <style>
@@ -76,6 +94,9 @@ const links = siteSections(locale);
   .brand :global(img) { width: 28px; height: 28px; }
   .links { display: flex; flex-wrap: wrap; gap: 4px 20px; flex-grow: 1; margin: 0; padding: 0; list-style: none; font-size: 15px; }
   .links a { color: var(--soft-on-dark); text-decoration: none; display: inline-block; padding: 10px 0; }
+  /* a tap leaves no focus ring (the keyboard's stays) */
+  .links a:focus:not(:focus-visible) { outline: none; }
+  .links a { -webkit-tap-highlight-color: transparent; }
   /* the underline - a 2px background line, not an inset shadow (scaled on a phone's layer, the shadow left a
      hairline at the link's edge) */
   .links a[aria-current="page"] { color: var(--text-on-dark); background: linear-gradient(var(--amber), var(--amber)) left bottom / 100% 2px no-repeat; }

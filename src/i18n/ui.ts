@@ -145,6 +145,74 @@ const en = {
       eventBus: { title: "Event bus", text: "Every value and command, pushed live" },
       consumers: { title: "Read the same data", items: ["Processes", "Simulator", "Dashboard and UI", "AI Assistant and MCP"] },
     },
+    node: {
+      eyebrow: "Layer 0 - the node",
+      title: "The node and its firmware",
+      lead: "Under the platform is the layer people see least and rely on most: small controllers right at the machines. They read the sensors, drive the actuators in real time and keep everything safe when the computer above them goes quiet. This is what a node does - and what it is made of.",
+      parts: [
+        {
+          id: "senses",
+          title: "It reads the world",
+          text: [
+            "A node lives next to what it watches - in a cabinet by a machine, under an aquarium, on a greenhouse post. It reads its sensors many times a second: analog ones through the chip's 12-bit converters (a pH probe, a photoresistor), digital ones directly, smart sensors over I2C or 1-Wire - an AHT20 for humidity, a BMP280 for pressure, a DS18B20 in the water.",
+            "Raw readings are noisy, so the node filters and averages them, turns them into units and sends what matters: a change beyond a threshold, and a heartbeat every second, so the platform knows that silence means \"nothing changed\", not \"something broke\". A bus with dozens of nodes stays calm until something really happens.",
+          ],
+          built: ["12-bit ADC", "I2C: AHT20, BMP280", "1-Wire: DS18B20", "Filters and thresholds", "Heartbeat 1/s"],
+          alt: "A node board in the middle, a pH probe in water, a thermometer, a light sensor under the sun and a weather box sending glowing lines into it",
+        },
+        {
+          id: "acts",
+          title: "It acts in real time",
+          text: [
+            "The platform decides what should happen - the light's curve for the day, a dose of fertilizer, a heater's target. The node makes it happen at the machine, to the millisecond: hardware timers generate the PWM for LED drivers (a PCA9685 gives sixteen 12-bit channels), a dosing pump runs for exactly the counted time, a relay switches a heater without chattering.",
+            "The node doesn't wait for a command every second. A light channel's ramp is played by the node itself, smoothly, step by step, whatever the network is doing. And it reports what actually happened - an INA226 on every light channel measures the real power - so the platform compares the result with the plan and notices a dying LED or a stuck pump.",
+          ],
+          built: ["Hardware timers, PWM", "PCA9685: 16 LED channels", "INA226: power per channel", "Relays, MOSFETs", "Ramps on the node"],
+          alt: "A node driving a light bar over two plants, a dosing pump, a relay and a heater along amber lines",
+        },
+        {
+          id: "safe",
+          title: "It stays safe on its own",
+          text: [
+            "A computer restarts for an update, a cable gets kicked, a network switch dies. A node is built for that moment: the rules that protect people, animals and machines live in the node, not only in the platform. A float switch stops a pump, an over-temperature cuts a heater, a light never goes above its safe ceiling - at once, without asking anyone.",
+            "The node and the platform watch each other. Nexus Edge sends a pulse over the bus; when it stops, the nodes keep their last plan within their own limits. A dedicated watchdog node goes further: after two seconds of silence it lights its LEDs, sounds its buzzer in stages and, if the computer doesn't come back, pulses its reset line. It works with Nexus Edge down - that is its whole point.",
+          ],
+          built: ["Local interlocks", "Safe limits in the firmware", "The platform's pulse", "Watchdog node: LEDs, buzzer, reset"],
+          alt: "The computer's cable cut, its LED red; the node under a glowing shield keeps its pump running, its LED green",
+        },
+        {
+          id: "bus",
+          title: "It talks over a bus",
+          text: [
+            "Wired nodes share one CAN bus: two twisted wires through a whole building, hundreds of metres, dozens of nodes. CAN was made for cars - it shrugs off electrical noise, checks every frame and lets the most important message through first. On the computer it is an ordinary Linux network interface (SocketCAN) behind a small USB-CAN adapter.",
+            "Wireless nodes - ESP32 on Wi-Fi - speak MQTT to the platform's broker. On the computer a device service of our own (EdgeX Foundry has none for CAN) turns every frame and every message into the same thing: a value of a device, with its node, its time and its unit. From there on, the platform doesn't care which wire - or which air - it came by.",
+          ],
+          built: ["CAN 2.0, SocketCAN", "USB-CAN adapter", "MQTT over Wi-Fi", "EdgeX device service (Go)"],
+          alt: "Nodes tapped onto one orange CAN cable with glowing messages travelling to the computer; a wireless node sending over Wi-Fi",
+        },
+        {
+          id: "firmware",
+          title: "Its firmware",
+          text: [
+            "Every node type keeps its firmware next to its package in the same repository - one PlatformIO project, built and flashed with one command. STM32 boards run the Arduino framework (STM32duino) and are flashed through an ST-Link; ESP32 boards through USB, and they can be updated over the air.",
+            "Every value that may change - pins, CAN ids, timings, thresholds - sits in one config file; the logic has no magic numbers. A new wireless node opens its own setup portal: you give it the Wi-Fi and the broker from a phone, and it starts reporting to Nexus Edge. A firmware bug fixed once is fixed for every node of that type.",
+          ],
+          built: ["PlatformIO", "Arduino: STM32duino, ESP32", "ST-Link, USB, over the air", "One config file", "Setup portal"],
+          alt: "A laptop with code on its screen, a USB cable into an STM32 board and the same build flying over Wi-Fi into an ESP32 board",
+        },
+        {
+          id: "twin",
+          title: "A twin before the hardware",
+          text: [
+            "Every node type also exists as a model in the platform: the same devices, the same values, the same commands - computed by a simulation instead of measured. The whole live demo runs on such twins: every aquarium, heat pump and battery you see there is simulated.",
+            "So a project starts before its hardware. The control is written and tested against the twin; then the real node takes its place - one switch, live, no process changed. And if a node breaks, its twin stands in for it while the new one is on the way.",
+          ],
+          built: ["Virtual and simulated devices", "Simulation processes", "Switched live"],
+          alt: "A real board and dosing pump on the left, their glowing translucent twins on the right",
+        },
+      ],
+      hardwareTitle: "Hardware for the nodes - and the computer above them",
+    },
     sections: [
       {
         eyebrow: "Gateway",
@@ -587,6 +655,74 @@ const es: UiStrings = {
       eventBus: { title: "Bus de eventos", text: "Cada valor y comando, enviado en vivo" },
       consumers: { title: "Leen los mismos datos", items: ["Procesos", "Simulador", "Panel e interfaz", "Asistente de IA y MCP"] },
     },
+    node: {
+      eyebrow: "Nivel 0 - el nodo",
+      title: "El nodo y su firmware",
+      lead: "Bajo la plataforma está el nivel que menos se ve y del que más se depende: pequeños controladores junto a las máquinas. Leen los sensores, mueven los actuadores en tiempo real y mantienen todo seguro cuando el ordenador de encima se queda callado. Esto es lo que hace un nodo - y de qué está hecho.",
+      parts: [
+        {
+          id: "senses",
+          title: "Lee el mundo",
+          text: [
+            "Un nodo vive junto a lo que vigila - en un armario junto a una máquina, bajo un acuario, en un poste del invernadero. Lee sus sensores muchas veces por segundo: los analógicos con los convertidores de 12 bits del chip (una sonda de pH, una fotorresistencia), los digitales directamente, los sensores inteligentes por I2C o 1-Wire - un AHT20 para la humedad, un BMP280 para la presión, un DS18B20 en el agua.",
+            "Las lecturas en bruto tienen ruido, así que el nodo las filtra y promedia, las convierte a unidades y envía lo que importa: un cambio por encima de un umbral y un latido cada segundo, para que la plataforma sepa que el silencio significa \"nada cambió\" y no \"algo se rompió\". Un bus con decenas de nodos sigue tranquilo hasta que de verdad pasa algo.",
+          ],
+          built: ["ADC de 12 bits", "I2C: AHT20, BMP280", "1-Wire: DS18B20", "Filtros y umbrales", "Latido 1/s"],
+          alt: "Una placa de nodo en el centro; una sonda de pH en agua, un termómetro, un sensor de luz bajo el sol y una caja meteorológica le envían líneas luminosas",
+        },
+        {
+          id: "acts",
+          title: "Actúa en tiempo real",
+          text: [
+            "La plataforma decide qué debe pasar - la curva de luz del día, una dosis de abono, el objetivo de un calentador. El nodo lo hace realidad junto a la máquina, al milisegundo: los temporizadores de hardware generan el PWM de los drivers LED (un PCA9685 da dieciséis canales de 12 bits), una bomba dosificadora funciona exactamente el tiempo contado, un relé conmuta un calentador sin rebotes.",
+            "El nodo no espera una orden cada segundo. La rampa de un canal de luz la ejecuta él mismo, suave, paso a paso, haga lo que haga la red. E informa de lo que realmente pasó - un INA226 en cada canal de luz mide la potencia real -, así la plataforma compara el resultado con el plan y nota un LED que se apaga o una bomba atascada.",
+          ],
+          built: ["Temporizadores, PWM", "PCA9685: 16 canales LED", "INA226: potencia por canal", "Relés, MOSFET", "Rampas en el nodo"],
+          alt: "Un nodo mueve una barra de luz sobre dos plantas, una bomba dosificadora, un relé y un calentador por líneas ámbar",
+        },
+        {
+          id: "safe",
+          title: "Se mantiene seguro por sí solo",
+          text: [
+            "Un ordenador se reinicia por una actualización, alguien tropieza con un cable, muere un switch de red. Un nodo está hecho para ese momento: las reglas que protegen a personas, animales y máquinas viven en el nodo, no solo en la plataforma. Un flotador para una bomba, el sobrecalentamiento corta un calentador, una luz nunca supera su techo seguro - al instante, sin preguntar a nadie.",
+            "El nodo y la plataforma se vigilan mutuamente. Nexus Edge envía un pulso por el bus; cuando se detiene, los nodos mantienen su último plan dentro de sus propios límites. Un nodo vigilante dedicado va más allá: tras dos segundos de silencio enciende sus LED, hace sonar su zumbador por etapas y, si el ordenador no vuelve, da un pulso en su línea de reinicio. Funciona con Nexus Edge caído - para eso existe.",
+          ],
+          built: ["Enclavamientos locales", "Límites seguros en el firmware", "El pulso de la plataforma", "Nodo vigilante: LED, zumbador, reinicio"],
+          alt: "El cable del ordenador cortado, su LED rojo; el nodo bajo un escudo luminoso sigue moviendo su bomba, su LED verde",
+        },
+        {
+          id: "bus",
+          title: "Habla por un bus",
+          text: [
+            "Los nodos cableados comparten un bus CAN: dos hilos trenzados por todo un edificio, cientos de metros, decenas de nodos. CAN se hizo para los coches - ignora el ruido eléctrico, comprueba cada trama y deja pasar primero el mensaje más importante. En el ordenador es una interfaz de red Linux corriente (SocketCAN) tras un pequeño adaptador USB-CAN.",
+            "Los nodos inalámbricos - ESP32 por Wi-Fi - hablan MQTT con el broker de la plataforma. En el ordenador, un device service propio (EdgeX Foundry no tiene uno para CAN) convierte cada trama y cada mensaje en lo mismo: un valor de un dispositivo, con su nodo, su hora y su unidad. A partir de ahí a la plataforma le da igual por qué cable - o por qué aire - llegó.",
+          ],
+          built: ["CAN 2.0, SocketCAN", "Adaptador USB-CAN", "MQTT por Wi-Fi", "EdgeX device service (Go)"],
+          alt: "Nodos conectados a un cable CAN naranja con mensajes luminosos viajando al ordenador; un nodo inalámbrico transmite por Wi-Fi",
+        },
+        {
+          id: "firmware",
+          title: "Su firmware",
+          text: [
+            "Cada tipo de nodo guarda su firmware junto a su paquete en el mismo repositorio - un proyecto PlatformIO que se compila y se graba con un solo comando. Las placas STM32 usan el framework Arduino (STM32duino) y se graban con un ST-Link; las ESP32, por USB, y pueden actualizarse por el aire.",
+            "Cada valor que puede cambiar - pines, identificadores CAN, tiempos, umbrales - está en un único archivo de configuración; la lógica no tiene números mágicos. Un nodo inalámbrico nuevo abre su propio portal de configuración: desde el teléfono se le da el Wi-Fi y el broker, y empieza a informar a Nexus Edge. Un fallo de firmware corregido una vez queda corregido en todos los nodos de ese tipo.",
+          ],
+          built: ["PlatformIO", "Arduino: STM32duino, ESP32", "ST-Link, USB, por el aire", "Un archivo de configuración", "Portal de configuración"],
+          alt: "Un portátil con código en pantalla, un cable USB a una placa STM32 y la misma compilación volando por Wi-Fi a una placa ESP32",
+        },
+        {
+          id: "twin",
+          title: "Un gemelo antes del hardware",
+          text: [
+            "Cada tipo de nodo existe también como modelo en la plataforma: los mismos dispositivos, los mismos valores, las mismas órdenes - calculados por una simulación en lugar de medidos. Toda la demo en vivo funciona con estos gemelos: cada acuario, bomba de calor y batería que ve allí está simulado.",
+            "Así un proyecto empieza antes que su hardware. El control se escribe y se prueba contra el gemelo; luego el nodo real ocupa su lugar - un cambio, en vivo, sin tocar ningún proceso. Y si un nodo se estropea, su gemelo lo sustituye mientras el nuevo está en camino.",
+          ],
+          built: ["Dispositivos virtuales y simulados", "Procesos de simulación", "Cambio en vivo"],
+          alt: "Una placa real y una bomba dosificadora a la izquierda, sus gemelos translúcidos y luminosos a la derecha",
+        },
+      ],
+      hardwareTitle: "Hardware para los nodos - y el ordenador por encima",
+    },
     sections: [
       {
         eyebrow: "Pasarela",
@@ -1026,6 +1162,74 @@ const de: UiStrings = {
       gateway: { title: "Gateway", text: "EdgeX Foundry und der Device-Service" },
       eventBus: { title: "Ereignisbus", text: "Jeder Wert und Befehl, live verteilt" },
       consumers: { title: "Lesen dieselben Daten", items: ["Prozesse", "Simulator", "Dashboard und Oberfläche", "KI-Assistent und MCP"] },
+    },
+    node: {
+      eyebrow: "Ebene 0 - der Knoten",
+      title: "Der Knoten und seine Firmware",
+      lead: "Unter der Plattform liegt die Ebene, die man am wenigsten sieht und auf die man sich am meisten verlässt: kleine Controller direkt an den Maschinen. Sie lesen die Sensoren, steuern die Aktoren in Echtzeit und halten alles sicher, wenn der Rechner über ihnen verstummt. Das tut ein Knoten - und daraus besteht er.",
+      parts: [
+        {
+          id: "senses",
+          title: "Er liest die Welt",
+          text: [
+            "Ein Knoten sitzt neben dem, was er beobachtet - im Schaltschrank an der Maschine, unter einem Aquarium, an einem Pfosten im Gewächshaus. Er liest seine Sensoren viele Male pro Sekunde: analoge über die 12-Bit-Wandler des Chips (eine pH-Sonde, ein Fotowiderstand), digitale direkt, intelligente Sensoren über I2C oder 1-Wire - ein AHT20 für die Feuchte, ein BMP280 für den Druck, ein DS18B20 im Wasser.",
+            "Rohe Messwerte rauschen, also filtert und mittelt der Knoten sie, rechnet sie in Einheiten um und sendet, was zählt: eine Änderung über einer Schwelle und jede Sekunde einen Heartbeat - damit die Plattform weiß, dass Stille \"nichts geändert\" heißt und nicht \"etwas ist kaputt\". Ein Bus mit Dutzenden Knoten bleibt ruhig, bis wirklich etwas passiert.",
+          ],
+          built: ["12-Bit-ADC", "I2C: AHT20, BMP280", "1-Wire: DS18B20", "Filter und Schwellen", "Heartbeat 1/s"],
+          alt: "Ein Knoten-Board in der Mitte, eine pH-Sonde im Wasser, ein Thermometer, ein Lichtsensor unter der Sonne und eine Wetterbox senden leuchtende Linien hinein",
+        },
+        {
+          id: "acts",
+          title: "Er handelt in Echtzeit",
+          text: [
+            "Die Plattform entscheidet, was geschehen soll - die Lichtkurve des Tages, eine Dosis Dünger, das Ziel einer Heizung. Der Knoten setzt es an der Maschine um, auf die Millisekunde: Hardware-Timer erzeugen die PWM für LED-Treiber (ein PCA9685 liefert sechzehn 12-Bit-Kanäle), eine Dosierpumpe läuft genau die gezählte Zeit, ein Relais schaltet eine Heizung ohne Flattern.",
+            "Der Knoten wartet nicht jede Sekunde auf einen Befehl. Die Rampe eines Lichtkanals fährt er selbst, sanft, Schritt für Schritt, was auch immer das Netz gerade tut. Und er meldet, was wirklich geschah - ein INA226 an jedem Lichtkanal misst die echte Leistung -, so vergleicht die Plattform das Ergebnis mit dem Plan und bemerkt eine schwächelnde LED oder eine hängende Pumpe.",
+          ],
+          built: ["Hardware-Timer, PWM", "PCA9685: 16 LED-Kanäle", "INA226: Leistung je Kanal", "Relais, MOSFETs", "Rampen im Knoten"],
+          alt: "Ein Knoten steuert eine Lichtleiste über zwei Pflanzen, eine Dosierpumpe, ein Relais und eine Heizung über bernsteinfarbene Linien",
+        },
+        {
+          id: "safe",
+          title: "Er bleibt allein sicher",
+          text: [
+            "Ein Rechner startet für ein Update neu, jemand stößt an ein Kabel, ein Netzwerk-Switch fällt aus. Ein Knoten ist für genau diesen Moment gebaut: Die Regeln, die Menschen, Tiere und Maschinen schützen, leben im Knoten, nicht nur in der Plattform. Ein Schwimmerschalter stoppt eine Pumpe, Übertemperatur schaltet eine Heizung ab, ein Licht überschreitet nie seine sichere Grenze - sofort, ohne jemanden zu fragen.",
+            "Knoten und Plattform passen aufeinander auf. Nexus Edge sendet einen Puls über den Bus; bleibt er aus, halten die Knoten ihren letzten Plan innerhalb ihrer eigenen Grenzen. Ein eigener Wächter-Knoten geht weiter: Nach zwei Sekunden Stille schaltet er seine LEDs, lässt seinen Summer in Stufen ertönen und gibt, wenn der Rechner nicht zurückkommt, einen Impuls auf dessen Reset-Leitung. Er arbeitet, wenn Nexus Edge ausgefallen ist - genau dafür ist er da.",
+          ],
+          built: ["Lokale Verriegelungen", "Sichere Grenzen in der Firmware", "Der Puls der Plattform", "Wächter-Knoten: LEDs, Summer, Reset"],
+          alt: "Das Kabel des Rechners durchtrennt, seine LED rot; der Knoten unter einem leuchtenden Schild lässt seine Pumpe weiterlaufen, seine LED grün",
+        },
+        {
+          id: "bus",
+          title: "Er spricht über einen Bus",
+          text: [
+            "Verkabelte Knoten teilen sich einen CAN-Bus: zwei verdrillte Adern durch ein ganzes Gebäude, Hunderte Meter, Dutzende Knoten. CAN wurde für Autos gemacht - es steckt elektrische Störungen weg, prüft jeden Frame und lässt die wichtigste Nachricht zuerst durch. Auf dem Rechner ist es eine gewöhnliche Linux-Netzwerkschnittstelle (SocketCAN) hinter einem kleinen USB-CAN-Adapter.",
+            "Drahtlose Knoten - ESP32 im WLAN - sprechen MQTT mit dem Broker der Plattform. Auf dem Rechner macht ein eigener Device-Service (EdgeX Foundry hat keinen für CAN) aus jedem Frame und jeder Nachricht dasselbe: einen Wert eines Geräts, mit seinem Knoten, seiner Zeit und seiner Einheit. Ab da ist es der Plattform egal, über welchen Draht - oder durch welche Luft - er kam.",
+          ],
+          built: ["CAN 2.0, SocketCAN", "USB-CAN-Adapter", "MQTT über WLAN", "EdgeX Device-Service (Go)"],
+          alt: "Knoten an einem orangefarbenen CAN-Kabel, leuchtende Nachrichten laufen zum Rechner; ein drahtloser Knoten sendet über WLAN",
+        },
+        {
+          id: "firmware",
+          title: "Seine Firmware",
+          text: [
+            "Jeder Knotentyp hält seine Firmware neben seinem Paket im selben Repository - ein PlatformIO-Projekt, mit einem Befehl gebaut und geflasht. STM32-Boards laufen mit dem Arduino-Framework (STM32duino) und werden über einen ST-Link geflasht; ESP32-Boards über USB, und sie lassen sich über die Luft aktualisieren.",
+            "Jeder Wert, der sich ändern kann - Pins, CAN-IDs, Zeiten, Schwellen -, steht in einer Konfigurationsdatei; die Logik kennt keine magischen Zahlen. Ein neuer drahtloser Knoten öffnet sein eigenes Einrichtungsportal: Vom Telefon aus gibt man ihm das WLAN und den Broker, und er beginnt, an Nexus Edge zu melden. Ein einmal behobener Firmware-Fehler ist für jeden Knoten dieses Typs behoben.",
+          ],
+          built: ["PlatformIO", "Arduino: STM32duino, ESP32", "ST-Link, USB, über die Luft", "Eine Konfigurationsdatei", "Einrichtungsportal"],
+          alt: "Ein Laptop mit Code auf dem Bildschirm, ein USB-Kabel zu einem STM32-Board und derselbe Build, der über WLAN zu einem ESP32-Board fliegt",
+        },
+        {
+          id: "twin",
+          title: "Ein Zwilling vor der Hardware",
+          text: [
+            "Jeder Knotentyp existiert auch als Modell in der Plattform: dieselben Geräte, dieselben Werte, dieselben Befehle - von einer Simulation berechnet statt gemessen. Die ganze Live-Demo läuft auf solchen Zwillingen: Jedes Aquarium, jede Wärmepumpe und jede Batterie, die Sie dort sehen, ist simuliert.",
+            "So beginnt ein Projekt vor seiner Hardware. Die Steuerung wird gegen den Zwilling geschrieben und getestet; dann nimmt der echte Knoten seinen Platz ein - ein Umschalten, live, ohne einen Prozess zu ändern. Und fällt ein Knoten aus, springt sein Zwilling ein, bis der neue unterwegs ist.",
+          ],
+          built: ["Virtuelle und simulierte Geräte", "Simulationsprozesse", "Live umgeschaltet"],
+          alt: "Ein echtes Board und eine Dosierpumpe links, ihre leuchtenden durchscheinenden Zwillinge rechts",
+        },
+      ],
+      hardwareTitle: "Hardware für die Knoten - und der Rechner darüber",
     },
     sections: [
       {
@@ -1471,6 +1675,74 @@ const uk: UiStrings = {
       gateway: { title: "Шлюз", text: "EdgeX Foundry і device-service" },
       eventBus: { title: "Шина подій", text: "Кожне значення й команда - наживо" },
       consumers: { title: "Читають ті самі дані", items: ["Процеси", "Симулятор", "Панель і інтерфейс", "ШІ-асистент і MCP"] },
+    },
+    node: {
+      eyebrow: "Рівень 0 - вузол",
+      title: "Вузол і його прошивка",
+      lead: "Під платформою - рівень, якого люди бачать найменше, а покладаються на нього найбільше: невеликі контролери просто біля машин. Вони читають датчики, керують виконавчими пристроями в реальному часі й тримають усе в безпеці, коли комп'ютер над ними замовкає. Ось що робить вузол - і з чого він зроблений.",
+      parts: [
+        {
+          id: "senses",
+          title: "Він читає світ",
+          text: [
+            "Вузол живе поруч із тим, за чим стежить, - у шафі біля машини, під акваріумом, на стійці теплиці. Він читає датчики багато разів на секунду: аналогові - через 12-бітні перетворювачі чипа (pH-зонд, фоторезистор), цифрові - напряму, розумні датчики - по I2C чи 1-Wire: AHT20 для вологості, BMP280 для тиску, DS18B20 у воді.",
+            "Сирі виміри шумні, тож вузол фільтрує й усереднює їх, переводить в одиниці й надсилає те, що важливо: зміну понад поріг і heartbeat щосекунди - щоб платформа знала, що тиша означає \"нічого не змінилось\", а не \"щось зламалось\". Шина з десятками вузлів лишається спокійною, доки справді щось не станеться.",
+          ],
+          built: ["12-бітний АЦП", "I2C: AHT20, BMP280", "1-Wire: DS18B20", "Фільтри й пороги", "Heartbeat 1/с"],
+          alt: "Плата вузла посередині, pH-зонд у воді, термометр, датчик світла під сонцем і погодна коробка шлють до неї світні лінії",
+        },
+        {
+          id: "acts",
+          title: "Він діє в реальному часі",
+          text: [
+            "Платформа вирішує, що має статися, - добова крива світла, доза добрива, уставка нагрівача. Вузол виконує це біля машини з точністю до мілісекунди: апаратні таймери дають ШІМ для LED-драйверів (PCA9685 - шістнадцять 12-бітних каналів), дозувальний насос працює рівно відлічений час, реле вмикає нагрівач без брязкоту.",
+            "Вузол не чекає команди щосекунди. Плавну зміну яскравості каналу світла веде сам вузол, крок за кроком, хоч би що робила мережа. І він повідомляє, що сталося насправді, - INA226 на кожному каналі світла вимірює реальну потужність, - тож платформа порівнює результат із планом і помічає, що світлодіод згасає чи насос заклинило.",
+          ],
+          built: ["Апаратні таймери, ШІМ", "PCA9685: 16 каналів LED", "INA226: потужність каналу", "Реле, MOSFET", "Плавні зміни на вузлі"],
+          alt: "Вузол керує світильником над двома рослинами, дозувальним насосом, реле й нагрівачем по бурштинових лініях",
+        },
+        {
+          id: "safe",
+          title: "Він сам тримає безпеку",
+          text: [
+            "Комп'ютер перезавантажується для оновлення, хтось зачепив кабель, помер мережевий комутатор. Вузол збудований саме для цієї миті: правила, що захищають людей, тварин і машини, живуть у вузлі, а не лише в платформі. Поплавець зупиняє насос, перегрів вимикає нагрівач, світло ніколи не перевищує безпечної межі - одразу, нікого не питаючи.",
+            "Вузол і платформа стежать одне за одним. Nexus Edge шле пульс по шині; коли він зникає, вузли тримають свій останній план у власних межах. Окремий вузол-сторож іде далі: після двох секунд тиші вмикає світлодіоди, ступенями подає звук і, якщо комп'ютер не повертається, імпульсом смикає лінію його скидання. Він працює, коли Nexus Edge лежить, - у цьому весь його сенс.",
+          ],
+          built: ["Локальні блокування", "Безпечні межі в прошивці", "Пульс платформи", "Вузол-сторож: світлодіоди, звук, скидання"],
+          alt: "Кабель комп'ютера перерізано, його світлодіод червоний; вузол під світним щитом далі веде свій насос, його світлодіод зелений",
+        },
+        {
+          id: "bus",
+          title: "Він говорить по шині",
+          text: [
+            "Дротові вузли ділять одну шину CAN: два скручені дроти через усю будівлю, сотні метрів, десятки вузлів. CAN зробили для автомобілів - вона не зважає на електричні завади, перевіряє кожен кадр і першим пропускає найважливіше повідомлення. На комп'ютері це звичайний мережевий інтерфейс Linux (SocketCAN) за невеликим USB-CAN адаптером.",
+            "Бездротові вузли - ESP32 по Wi-Fi - говорять з брокером платформи по MQTT. На комп'ютері власний device service (для CAN в EdgeX Foundry його немає) перетворює кожен кадр і кожне повідомлення на одне й те саме: значення пристрою з його вузлом, часом і одиницею. Далі платформі байдуже, яким дротом - чи яким повітрям - воно прийшло.",
+          ],
+          built: ["CAN 2.0, SocketCAN", "USB-CAN адаптер", "MQTT по Wi-Fi", "EdgeX device service (Go)"],
+          alt: "Вузли на одному помаранчевому кабелі CAN, світні повідомлення біжать до комп'ютера; бездротовий вузол шле по Wi-Fi",
+        },
+        {
+          id: "firmware",
+          title: "Його прошивка",
+          text: [
+            "Кожен тип вузла тримає прошивку поруч зі своїм пакетом в одному репозиторії - один проєкт PlatformIO, що збирається й прошивається однією командою. Плати STM32 працюють на Arduino-фреймворку (STM32duino) і прошиваються через ST-Link; ESP32 - через USB, і їх можна оновлювати по повітрю.",
+            "Кожне значення, що може змінитися, - піни, ідентифікатори CAN, часи, пороги - лежить в одному файлі конфігурації; у логіці немає магічних чисел. Новий бездротовий вузол відкриває власний портал налаштування: з телефона даєте йому Wi-Fi і брокер - і він починає звітувати в Nexus Edge. Помилка прошивки, виправлена раз, виправлена для всіх вузлів цього типу.",
+          ],
+          built: ["PlatformIO", "Arduino: STM32duino, ESP32", "ST-Link, USB, по повітрю", "Один файл конфігурації", "Портал налаштування"],
+          alt: "Ноутбук з кодом на екрані, USB-кабель до плати STM32 і та сама збірка, що летить по Wi-Fi до плати ESP32",
+        },
+        {
+          id: "twin",
+          title: "Двійник раніше за залізо",
+          text: [
+            "Кожен тип вузла існує і як модель у платформі: ті самі пристрої, ті самі значення, ті самі команди - пораховані симуляцією, а не виміряні. На таких двійниках працює все живе демо: кожен акваріум, тепловий насос і батарея, які ви там бачите, симульовані.",
+            "Тож проєкт починається раніше за своє залізо. Керування пишуть і перевіряють на двійнику; потім його місце займає справжній вузол - одним перемиканням, наживо, без зміни процесу. А якщо вузол зламався, двійник підміняє його, поки новий у дорозі.",
+          ],
+          built: ["Віртуальні й симульовані пристрої", "Процеси симуляції", "Перемикання наживо"],
+          alt: "Справжня плата й дозувальний насос ліворуч, їхні світні напівпрозорі двійники праворуч",
+        },
+      ],
+      hardwareTitle: "Залізо для вузлів - і комп'ютер над ними",
     },
     sections: [
       {

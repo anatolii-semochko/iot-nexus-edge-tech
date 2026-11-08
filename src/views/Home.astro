@@ -302,7 +302,7 @@ const jsonLd = [
   /* a link - its arrow, no underline (the user, 2026-11-07: underlines overloaded the line) */
   .facts li a { color: inherit; text-decoration: none; }
   .facts li a::after { content: " →"; color: var(--amber-on-light); }
-  .facts li a:hover { color: var(--amber-on-light); }
+  @media (hover: hover) { .facts li a:hover { color: var(--amber-on-light); } }
   .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 40px; }
   .head { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
@@ -329,7 +329,7 @@ const jsonLd = [
   .big { font-size: clamp(24px, 3vw, 32px); }
   .proof { background: var(--blue); color: var(--text-on-dark); border-color: var(--blue); padding: 32px; gap: 12px; }
   .proof a { color: var(--text-on-dark); }
-  .proof .title-link:hover, .proof a:hover { color: var(--amber); }
+  @media (hover: hover) { .proof .title-link:hover, .proof a:hover { color: var(--amber); } }
   .proof h3 { color: var(--text-on-dark); }
   .proof .figure-note { font-size: 15px; color: var(--soft-on-dark); }
   .proof-points { margin: 0; padding-left: 20px; line-height: 1.9; font-size: 16px; }
@@ -362,14 +362,14 @@ const jsonLd = [
   .white { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .more { font-weight: 600; color: var(--amber-on-light); text-decoration: none; white-space: nowrap; }
   .link { text-decoration: none; color: inherit; }
-  .link:hover { border-color: var(--amber-on-light); color: inherit; }
+  @media (hover: hover) { .link:hover { border-color: var(--amber-on-light); color: inherit; } }
   .link p { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
   .closing { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
   .closing .card { padding: 32px; gap: 14px; }
   .closing .card p { font-size: 17px; }
   .author { padding-top: 12px; border-top: 1px solid var(--line); font-weight: 500; color: var(--text) !important; }
   .author a { color: inherit; text-decoration: none; }
-  .author a:hover { color: var(--amber-on-light); }
+  @media (hover: hover) { .author a:hover { color: var(--amber-on-light); } }
   .demo { background: var(--amber); border-color: var(--amber); }
   .demo p { color: var(--ink); }
   .demo .btn { align-self: flex-start; }

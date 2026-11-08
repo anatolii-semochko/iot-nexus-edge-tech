@@ -109,7 +109,7 @@ const shot = (name: string) => `/docs-screens/${name}-light.webp`;
   .side ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
   @media (max-width: 900px) { .side ul { flex-direction: row; flex-wrap: wrap; gap: 6px 14px; } }
   .side a { display: block; padding: 5px 0; color: var(--text); text-decoration: none; font-size: 15px; }
-  .side a:hover { color: var(--amber-on-light); }
+  @media (hover: hover) { .side a:hover { color: var(--amber-on-light); } }
   .side a[aria-current="page"] { color: var(--amber-on-light); font-weight: 600; }
   .cta { padding: 56px 0; }
   .cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }

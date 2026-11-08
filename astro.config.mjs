@@ -33,6 +33,8 @@ export default defineConfig({
         MobileMenuFooter: "./src/components/docs/DocsMobileMenuFooter.astro",
         // the search and the theme, moved from the header
         Sidebar: "./src/components/docs/DocsSidebar.astro",
+        // "On this page" on a phone: only its button opens it, a filter beside it
+        MobileTableOfContents: "./src/components/docs/DocsMobileToc.astro",
       },
       // the link preview (og:image) and the icons the site's own pages have too (layouts/Site.astro)
       head: [

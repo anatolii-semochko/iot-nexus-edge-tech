@@ -30,7 +30,7 @@
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 .dark { background: var(--ink); color: var(--text-on-dark); }
-.dark a:hover { color: var(--amber); }
+@media (hover: hover) { .dark a:hover { color: var(--amber); } }
 .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; font-weight: 600; text-decoration: none; }
 .btn-primary { background: var(--amber); color: var(--ink); }
-.btn-primary:hover { color: var(--ink); background: #ffc75a; }
+@media (hover: hover) { .btn-primary:hover { color: var(--ink); background: #ffc75a; } }

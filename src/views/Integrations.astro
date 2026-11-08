@@ -152,7 +152,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 900px) { .three { grid-template-columns: 1fr; } }
   .link { text-decoration: none; color: inherit; }
-  .link:hover { border-color: var(--amber-on-light); color: inherit; }
+  @media (hover: hover) { .link:hover { border-color: var(--amber-on-light); color: inherit; } }
   .link p { -webkit-line-clamp: unset; overflow: visible; display: block; flex: 1; }
   .more { font-weight: 600; color: var(--amber-on-light); }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }

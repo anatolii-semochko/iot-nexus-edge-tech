@@ -200,7 +200,7 @@ const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fe
   :global(.hero-pic) { width: 100%; max-width: 440px; height: auto; border-radius: var(--radius); }
   .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
   .toc a { padding: 6px 14px; border: 1px solid var(--line-dark-strong); border-radius: 999px; text-decoration: none; color: var(--soft-on-dark); font-size: 15px; }
-  .toc a:hover { color: var(--amber); border-color: var(--amber); }
+  @media (hover: hover) { .toc a:hover { color: var(--amber); border-color: var(--amber); } }
   .rule { border-bottom: 1px solid var(--line); }
   .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 32px; }

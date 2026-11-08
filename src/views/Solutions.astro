@@ -179,7 +179,7 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
   .narrow { max-width: 960px; }
   .dir-links { display: flex; flex-wrap: wrap; gap: 10px; }
   .dir-links a { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--text); font-size: 15px; background: var(--surface); }
-  .dir-links a:hover { color: var(--amber-on-light); border-color: var(--amber-on-light); }
+  @media (hover: hover) { .dir-links a:hover { color: var(--amber-on-light); border-color: var(--amber-on-light); } }
   .table-wrap { padding: 8px 20px; overflow-x: auto; }
   .industries { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 640px; }
   .industries th, .industries td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -191,5 +191,5 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
   .btn { align-self: flex-start; }
   .demo-links { display: flex; flex-wrap: wrap; gap: 12px; }
   .demo-btn { border: 1px solid var(--line); color: var(--text); background: var(--surface); font-weight: 500; }
-  .demo-btn:hover { border-color: var(--amber); color: var(--amber-on-light); }
+  @media (hover: hover) { .demo-btn:hover { border-color: var(--amber); color: var(--amber-on-light); } }
 </style>

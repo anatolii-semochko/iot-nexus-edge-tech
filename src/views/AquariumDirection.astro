@@ -6,6 +6,7 @@ import { demoLink } from "../lib/demo";
 import { slow } from "../i18n/slow";
 import { localizePath, type Locale } from "../i18n/config";
 import { aquarium } from "../i18n/aquarium";
+import SiestaChart from "../components/SiestaChart.astro";
 
 interface Props {
   locale: Locale;
@@ -18,7 +19,7 @@ const go = (to: string) => localizePath(to, locale);
 const page = (s: string) => go(`/solutions/aquarium/${s}/`);
 // the demo - its page about this, in the role that opens it, in this page's language (lib/demo.ts)
 const demoUrl = demoLink(locale, "aquarium");
-const GROUPS = ["guide", "service", "calibration"] as const;
+const GROUPS = ["article", "guide", "service", "calibration"] as const;
 // the services whose results come slowly - a link to the slow-processes page
 const SLOW_PAGES = ["co2", "fertilizers", "light", "water-quality"];
 // the demo's popups - the guide's screenshots (light theme, like the rest of the site)
@@ -39,6 +40,7 @@ const shot = (name: string) => `/docs-screens/${name}-light.webp`;
         {d.sections.map((sec) => (
           <section class="card part">
             <h2>{sec.title}</h2>
+            {sec.chart === "siesta" && <SiestaChart labels={a.articles.siestaChart} />}
             {sec.text?.map((x) => <p>{x}</p>)}
             {sec.steps && <ol class="steps">{sec.steps.map((x) => <li>{x}</li>)}</ol>}
             {sec.points && <ul class="points">{sec.points.map((x) => <li>{x}</li>)}</ul>}
@@ -47,6 +49,11 @@ const shot = (name: string) => `/docs-screens/${name}-light.webp`;
                 <a href={shot(sec.shot.name)} target="_blank" rel="noopener"><img src={shot(sec.shot.name)} alt={sec.shot.caption} class="shot" loading="lazy" /></a>
                 <figcaption>{sec.shot.caption}</figcaption>
               </figure>
+            )}
+            {sec.links && (
+              <div class="sec-links">
+                {sec.links.map((l) => <a href={l.page ? page(l.page) : go(l.to ?? "/")}>{l.label} →</a>)}
+              </div>
             )}
           </section>
         ))}
@@ -96,6 +103,9 @@ const shot = (name: string) => `/docs-screens/${name}-light.webp`;
   .points { margin: 0; padding-left: 20px; line-height: 1.7; color: #2b3846; display: flex; flex-direction: column; gap: 6px; }
   .steps { margin: 0; padding-left: 22px; line-height: 1.7; color: #2b3846; display: flex; flex-direction: column; gap: 8px; }
   .steps li::marker { font-family: var(--mono); color: var(--amber-on-light); font-weight: 600; }
+  .sec-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .sec-links a { font-weight: 600; color: var(--amber-on-light); text-decoration: none; }
+  @media (hover: hover) { .sec-links a:hover { text-decoration: underline; } }
   .shot-fig { margin: 8px 0 0; display: flex; flex-direction: column; gap: 8px; }
   .shot-fig a { display: block; }
   .shot-fig .shot { display: block; width: auto; max-width: 100%; height: auto; box-shadow: none; border: 1px solid var(--line); border-radius: 8px; }

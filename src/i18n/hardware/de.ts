@@ -40,7 +40,7 @@ export const de: HardwareContent = {
       },
       stages: {
         "title": "Wie ein Knoten entsteht",
-        "text": "Vom Chip in Fingernagelgröße zur Box, die eine Maschine steuert: der Chip kommt auf ein Board mit Quarz, Spannungsregler und Steckern; das Board in ein Gehäuse mit Klemmen für die Drähte; das Gehäuse an die Wand neben der Drehmaschine - und von da an läuft es einfach, Schicht für Schicht.",
+        "text": "Vom Chip in Fingernagelgröße zur Box, die eine Maschine steuert: Der Chip kommt auf ein Board mit Quarz, Spannungsregler und Steckern; das Board in ein Gehäuse mit Klemmen für die Drähte; das Gehäuse an die Wand neben der Drehmaschine - und von da an läuft es einfach, Schicht für Schicht.",
         "image": {
           "key": "stages-stm32",
           "alt": "Die Stufen eines STM32-Knotens: der Chip, das Board mit Steckern, das Board im offenen Gehäuse, das Gehäuse an der Wand neben einer Drehmaschine"
@@ -154,7 +154,7 @@ export const de: HardwareContent = {
             "Ein STM32-Knoten ist die richtige Wahl, wenn das meiste davon zutrifft:"
           ],
           "points": [
-            "Der Knoten ist verkabelt: ein CAN- oder RS-485-Bus führt an ihm vorbei, oder er sitzt im Schaltschrank neben dem Rechner.",
+            "Der Knoten ist verkabelt: Ein CAN- oder RS-485-Bus führt an ihm vorbei, oder er sitzt im Schaltschrank neben dem Rechner.",
             "Er steuert etwas, das sofort reagieren und selbst sicher stoppen muss - eine Pumpe, ein Ventil, eine Heizung, einen Motor.",
             "Er arbeitet jahrelang im Schaltschrank, im Technikraum oder an einer Maschine: elektrische Störungen, Hitze und Kälte (-40 bis +85 °C, manche Chips bis +105 °C).",
             "Es wird viele gleiche Knoten geben, und ein paar Euro pro Knoten summieren sich.",
@@ -236,7 +236,7 @@ export const de: HardwareContent = {
         {
           "title": "Vom WLAN-Chip für zwei Dollar zur Milliarde",
           "paragraphs": [
-            "2014 tat der ESP8266 von Espressif, was niemand erwartet hatte: er brachte WLAN auf ein Modul für etwa zwei Dollar. Erst stürzten sich die Bastler darauf, dann die Industrie. 2016 folgte der ESP32 - zwei Kerne, Bluetooth, viel mehr Ein- und Ausgänge - und bis 2023 hatte Espressif über eine Milliarde Chips ausgeliefert.",
+            "2014 tat der ESP8266 von Espressif, was niemand erwartet hatte: Er brachte WLAN auf ein Modul für etwa zwei Dollar. Erst stürzten sich die Bastler darauf, dann die Industrie. 2016 folgte der ESP32 - zwei Kerne, Bluetooth, viel mehr Ein- und Ausgänge - und bis 2023 hatte Espressif über eine Milliarde Chips ausgeliefert.",
             "Die Gemeinschaft darum ist riesig: Arduino, Espressifs eigenes ESP-IDF, MicroPython, ESPHome. Welchen Sensor oder welches Display Sie auch anschließen wollen, jemand hat die Bibliothek schon geschrieben."
           ]
         },
@@ -312,7 +312,7 @@ export const de: HardwareContent = {
         {
           "title": "Updates über die Luft",
           "paragraphs": [
-            "Die Firmware wird über WLAN aktualisiert: die neue Version wird neben die alte geschrieben, und startet sie nicht, kehrt der Knoten von selbst zurück. Niemand muss mit dem Laptop aufs Dach oder aufs Feld."
+            "Die Firmware wird über WLAN aktualisiert: Die neue Version wird neben die alte geschrieben, und startet sie nicht, kehrt der Knoten von selbst zurück. Niemand muss mit dem Laptop aufs Dach oder aufs Feld."
           ]
         },
         {
@@ -475,7 +475,7 @@ export const de: HardwareContent = {
         points: [
           "Der ganze Stack in Docker-Containern - dieselben Images auf einem Raspberry Pi und auf einem Server.",
           "Er arbeitet ohne Internet: die Steuerung bleibt vor Ort, externe Dienste (Wetter, Preise, die KI) kommen obendrauf.",
-          "Von einem eigenen Knoten überwacht: der Steuerknoten am CAN-Bus startet einen hängenden Rechner neu.",
+          "Von einem eigenen Knoten überwacht: Der Steuerknoten am CAN-Bus startet einen hängenden Rechner neu.",
         ],
       },
       extra: {

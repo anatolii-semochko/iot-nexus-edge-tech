@@ -2,6 +2,7 @@
 // The public URL comes from the environment (SITE_URL), never hardcoded.
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import searchIndex from "./scripts/search-index.mjs";
 import sitemap from "@astrojs/sitemap";
 import { loadEnv } from "vite";
 import path from "node:path";
@@ -25,6 +26,8 @@ export default defineConfig({
       logo: { src: "./src/assets/logo-mark.svg", alt: "Nexus Edge" },
       favicon: "/favicon.svg",
       customCss: ["./src/styles/starlight.css"],
+      // the docs search - the site's own in the header (components/SiteSearch.astro), not Pagefind
+      pagefind: false,
       // the docs page's head: breadcrumbs, the title, the section's pages (src/components/docs/)
       components: {
         PageTitle: "./src/components/docs/DocsPageTitle.astro",
@@ -56,6 +59,8 @@ export default defineConfig({
         uk: { label: "Українська", lang: "uk" },
       },
     }),
+    // the site search's index per language after the build (components/SiteSearch.astro)
+    searchIndex(),
     sitemap({ i18n: { defaultLocale: "en", locales: { en: "en", es: "es", de: "de", uk: "uk" } } }),
   ],
 });

@@ -1,4 +1,5 @@
 import type { AqMore } from "./types";
+import { articlesEn, articlesMetaEn } from "./articles-en";
 
 // The calibration pages, the light setup guide and the processes with the demo's popups
 // (the user, 2026-11-01). Facts from nexus-edge-aquarium (the wizards, the light control).
@@ -13,9 +14,11 @@ export const moreEn: AqMore = {
     title: "Guides",
     lead: "",
   },
-  groups: { guide: "Guides", service: "Services", calibration: "Calibration" },
+  articles: articlesMetaEn,
+  groups: { guide: "Guides", service: "Services", calibration: "Calibration", article: "Articles" },
 
   pages: [
+    ...articlesEn,
     {
       slug: "light-setup",
       group: "guide",

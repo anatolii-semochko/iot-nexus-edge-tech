@@ -31,3 +31,4 @@ pnpm-debug.log*
 
 # source archives kept locally only
 *.zip
+.ui-dev/

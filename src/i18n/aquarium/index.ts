@@ -7,13 +7,14 @@ import { uk } from "./uk";
 import { moreEn } from "./more-en";
 import { moreUk } from "./more-uk";
 
-type Base = Omit<AqContent, "calibration" | "guides" | "groups">;
+type Base = Omit<AqContent, "calibration" | "guides" | "articles" | "groups">;
 
 /** The first round's content with the second's pages and sections joined in. */
 const merge = (base: Base, more: AqMore): AqContent => ({
   ...base,
   calibration: more.calibration,
   guides: more.guides,
+  articles: more.articles,
   groups: more.groups,
   list: [
     ...more.pages.filter((p) => p.group === "guide"),

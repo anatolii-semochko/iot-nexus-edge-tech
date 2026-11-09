@@ -330,6 +330,20 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   ("demo"); the UI image copies the aquarium's plugins, then the demo's
   (`apps/ui/Dockerfile`, a second named build context).
 - Stack `nexus-edge-demo` (UI 8082, API 3123 - `.env`), `make up-all`.
+- The UI with live reload (2026-11-09): `make ui-dev` (`scripts/ui-dev.sh`) - Vite's dev server over
+  nexus-edge's `apps/ui` on `UI_DEV_PORT` (8092), the aquarium's and the demo's plugins linked into
+  `.ui-dev/plugins` (as the Dockerfile copies them), `/api` and `/ws` through the running stack's UI
+  (`UI_PORT`). A change in apps/ui, devices/ or a plugin shows at once - rebuild the `ui` image only to
+  ship. nexus-edge's `vite.config.mjs` reads `UI_PLUGINS_DIR`, `UI_DEV_PROXY`, `UI_DEV_PORT`.
+- The Dashboard navigator (2026-11-09, `plugins/demo-navigator`, `demo.navigator`, migration 047 - under
+  the root's cards, for every role): one component, three modes kept in the browser - a tree with a
+  part-of-a-word filter and the 5 recent cards, the zones as strips, a map of the buildings' storeys
+  (`maps.js`: a building by its titles in the tree, its storeys top first). A storey is a picture of its
+  block (iot `images/dashboard/v2` `storey_block()`, scenes `storey-*`) with its hot spots - the rooms'
+  floors and the aquariums projected by the same render into a JSON beside it; a hover names a room, a click
+  opens its card (an aquarium - its room's `aquarium.dashboard` card). Status dots - the worst of a card's
+  own process and everything under it (`useProcessesLiveState`). A new storey: a `storey-*` scene with
+  `rooms=` in its cells' order, the webp + JSON into `ui/assets/`, a line in `maps.js`.
 - The roles (`migrations/033_demo_roles.sql`, objects by names): Energy
   operator, Heating operator (their plants operated, the Ledger and the
   weather viewed), Aquarium keeper, Owner (everything viewed, no
@@ -659,3 +673,27 @@ card goes to the page.
   first-right.png): `hero-energy` (the energy field's generation, scrolled
   to "The plant today") and `hero-aquarium` (Planted Aquascape) - 1080 wide,
   3:4, the sidebar closed (the frame's step clicks `.header-toggler`), dark.
+
+## The site search (2026-11-09)
+
+- One box in the header for the whole site, the docs included (`components/SiteSearch.astro`; Starlight's
+  Pagefind off - `pagefind: false`): a wide screen (1200 px+) - the field left of the language, Ctrl+K /
+  Cmd+K to it; narrower - a magnifier opening the field over the header's row (the docs' menu button hidden
+  meanwhile). Results under it, grouped by the header's sections, a snippet each with the found words
+  marked, at most 12 and 2 sections of one page; the arrows, Enter, Esc.
+- The index: MiniSearch, built after every `astro build` by the integration `scripts/search-index.mjs` -
+  each language's pages cut into sections (a heading and its text; the text before the h1, menus and the
+  docs' section-pages list left out) into `dist/search/<lang>.json` (~200 KB gzipped), loaded on the box's
+  first use. A section's link - its heading's id, else a text fragment (`#:~:text=`). Options in one place
+  for both sides (`lib/searchOptions.ts`): title x3, heading x2, a word's start, a typo forgiven in words of
+  4+ letters, every word required.
+
+## The texts check (2026-11-09)
+
+`npm run check:lang [-- uk|de]` (`scripts/check-lang.mjs`) - every Ukrainian and German string of the site
+(src/i18n, the English fallbacks skipped) and of the guide (docs/guide/<lang>/) sent to a local LanguageTool
+(docker `erikvl87/languagetool`, `127.0.0.1:LANGUAGETOOL_PORT`, never an outside service) in batches (~30 s);
+a report only, rule by rule, into `ne-development/content-notices/languagetool-report.md`. The site's own style
+(a plain hyphen as the dash, straight quotes) and its terms are not reported. Start the container once:
+`docker run -d --name ne-languagetool --restart unless-stopped -p 127.0.0.1:8095:8010 erikvl87/languagetool`.
+

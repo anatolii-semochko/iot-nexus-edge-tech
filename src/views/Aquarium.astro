@@ -93,6 +93,21 @@ const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fe
         <p class="lead">{a.light.lead}</p>
       </div>
       <LightStory locale={locale} />
+      <!-- the light articles (2026-11-09): the siesta, the rain, the templates -->
+      <div class="head">
+        <div class="eyebrow">{a.articles.eyebrow}</div>
+        <h3>{a.articles.title}</h3>
+        <p class="plain">{a.articles.lead}</p>
+      </div>
+      <div class="cols">
+        {a.list.filter((d) => d.group === "article").map((d) => (
+          <a class="card guide-card" href={page(d.slug)}>
+            <div class="eyebrow">{a.articles.eyebrow}</div>
+            <h3>{d.title}</h3>
+            <p>{d.short}</p>
+          </a>
+        ))}
+      </div>
       <div class="cols">
         {a.list.filter((d) => d.group === "guide").map((d) => (
           <a class="card guide-card" href={page(d.slug)}>

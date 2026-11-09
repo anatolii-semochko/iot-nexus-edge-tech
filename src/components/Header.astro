@@ -10,6 +10,7 @@
 import Logo from "./Logo.astro";
 import { demoLink } from "../lib/demo";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
+import SiteSearch from "./SiteSearch.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import { siteSections } from "../lib/nav";
@@ -36,6 +37,7 @@ const links = siteSections(locale);
       {links.map((l) => <li><a href={localizePath(l.to, locale)} aria-current={path.startsWith(l.to) ? "page" : undefined}>{l.label}</a></li>)}
     </ul>
     <div class="actions">
+      <SiteSearch locale={locale} />
       <LanguageSwitcher locale={locale} path={path} />
       <a class="btn btn-primary" href={demoUrl} aria-label={s.nav.demo}><span class="demo-full">{s.nav.demo}</span><span class="demo-short">{s.nav.demoShort}</span></a>
     </div>

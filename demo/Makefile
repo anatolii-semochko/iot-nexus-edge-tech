@@ -1,5 +1,5 @@
 # seed-ledger-history - see below
-.PHONY: seed-ledger-history up down up-all down-all build logs ps restart edgex-up edgex-down sh check-version check-ports
+.PHONY: ui-dev seed-ledger-history up down up-all down-all build logs ps restart edgex-up edgex-down sh check-version check-ports
 
 COMPOSE       := docker compose -f docker-compose.yml
 COMPOSE_FULL  := docker compose -f docker-compose.yml -f docker-compose.edgex.yml
@@ -32,6 +32,10 @@ check-version:
 # tells you about a real problem, doesn't stop the build over it.
 check-ports:
 	@./scripts/check-ports.sh --check
+
+## The UI with live reload over the running stack (scripts/ui-dev.sh) - no image rebuild per change
+ui-dev:
+	@./scripts/ui-dev.sh
 
 ## Platform services only (postgres, redis, rabbitmq, orchestrator, api, ui)
 up: check-version check-ports

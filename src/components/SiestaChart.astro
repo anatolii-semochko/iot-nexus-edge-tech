@@ -1,0 +1,110 @@
+---
+// The Siesta article's picture (iot AGENTS_TO_DO.md, long task 16): the demo's "Siesta" day as the light
+// really runs it (src/data/siesta-day.json - the system's own plan at 1800 Wh/day) - the whole light's
+// power (an area) and the plant channel's (a line), two four-hour plateaus with the three-hour dip, the
+// spectrum of each part of the day as a band over it. Pure markup - no chart library.
+import day from "../data/siesta-day.json";
+
+interface Props {
+  labels: {
+    title: string;
+    total: string;
+    plant: string;
+    active: string;
+    dip: string;
+    spectra: Record<string, string>;
+  };
+}
+const { labels } = Astro.props;
+
+const W = 680, H = 320, L = 48, R = 16, T = 54, B = 34;
+const cells = day.cells as [number, number, number][];
+const YMAX = Math.ceil(Math.max(...cells.map((c) => c[1])) / 50) * 50;
+const x = (minute: number) => L + (minute / 1440) * (W - L - R);
+const y = (w: number) => H - B - (w / YMAX) * (H - T - B);
+// the cells are 30-minute steps - drawn at their middles, the day's ends held
+const pts = (k: 1 | 2) => [[0, cells[0][k]], ...cells.map((c) => [c[0] + 15, c[k]]), [1440, cells[cells.length - 1][k]]] as [number, number][];
+// a smooth line through the points (Catmull-Rom as cubic Béziers)
+const smooth = (p: [number, number][]) => {
+  const P = p.map(([m, w]) => [x(m), y(w)]);
+  let d = `M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[i - 1] ?? P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] ?? p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0].toFixed(1)},${Math.min(c1[1], y(0)).toFixed(1)} ${c2[0].toFixed(1)},${Math.min(c2[1], y(0)).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  }
+  return d;
+};
+const total = smooth(pts(1));
+const plant = smooth(pts(2));
+const area = `${total} L${x(1440)},${y(0)} L${x(0)},${y(0)} Z`;
+// the spectra's colours - the band over the day
+const SPECTRUM: Record<string, string> = {
+  moon: "#3b5b9a",
+  sunrise: "#f08c3a",
+  sun: "#f6d365",
+  overcast: "#9aa6b2",
+  rain: "#6f8aa6",
+  sunset: "#e0603a",
+};
+const hours = [0, 3, 6, 9, 12, 15, 18, 21, 24];
+// the two plateaus and the dip (the article's 4-3-4): 9:00-13:00, 13:00-16:00, 16:00-20:00
+const spans = [
+  { from: 540, to: 780, text: labels.active },
+  { from: 780, to: 960, text: labels.dip },
+  { from: 960, to: 1200, text: labels.active },
+];
+---
+<figure class="siesta-chart">
+  <figcaption>{labels.title}</figcaption>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${labels.title}: ${labels.total}; ${labels.plant}`}>
+    {day.periods.map((p) => (
+      <rect x={x(p.start)} y={T - 22} width={x(p.end) - x(p.start)} height={12} fill={SPECTRUM[p.spectrum]}>
+        <title>{labels.spectra[p.spectrum]}</title>
+      </rect>
+    ))}
+    {spans.map((s) => (
+      <g>
+        <line x1={x(s.from) + 2} x2={x(s.to) - 2} y1={T - 32} y2={T - 32} class="span" />
+        <text x={(x(s.from) + x(s.to)) / 2} y={T - 38} class="span-text" text-anchor="middle">{s.text}</text>
+      </g>
+    ))}
+    {[0, 0.5, 1].map((f) => (
+      <g>
+        <line x1={L} x2={W - R} y1={y(YMAX * f)} y2={y(YMAX * f)} class="grid" />
+        <text x={L - 8} y={y(YMAX * f) + 4} text-anchor="end" class="tick">{Math.round(YMAX * f)}</text>
+      </g>
+    ))}
+    {spans.map((s) => <rect x={x(s.from)} y={T} width={x(s.to) - x(s.from)} height={H - T - B} class={s.text === labels.dip ? "dip-zone" : "day-zone"} />)}
+    <path d={area} class="total-area" />
+    <path d={total} class="total" />
+    <path d={plant} class="plant" />
+    {hours.map((h) => <text x={x(h * 60)} y={H - 12} text-anchor="middle" class="tick">{`${String(h).padStart(2, "0")}:00`}</text>)}
+  </svg>
+  <div class="legend">
+    <span><i class="sw total-sw"></i>{labels.total}</span>
+    <span><i class="sw plant-sw"></i>{labels.plant}</span>
+    {Object.entries(labels.spectra).map(([k, v]) => <span><i class="sw" style={`background:${SPECTRUM[k]}`}></i>{v}</span>)}
+  </div>
+</figure>
+
+<style>
+  .siesta-chart { margin: 0; padding: 20px 20px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  figcaption { font-weight: 600; margin-bottom: 8px; }
+  svg { width: 100%; height: auto; display: block; }
+  .grid { stroke: var(--line); stroke-width: 1; }
+  .tick { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+  .day-zone { fill: rgba(246, 211, 101, 0.08); }
+  .dip-zone { fill: rgba(111, 138, 166, 0.10); }
+  .total-area { fill: rgba(245, 166, 35, 0.22); }
+  .total { fill: none; stroke: #e8a317; stroke-width: 2.5; }
+  .plant { fill: none; stroke: #2eb85c; stroke-width: 2.5; }
+  .span { stroke: var(--muted); stroke-width: 1; }
+  .span-text { font-family: var(--mono); font-size: 12px; fill: var(--text); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; }
+  .total-sw { background: rgba(245, 166, 35, 0.5); border: 1px solid #e8a317; }
+  .plant-sw { background: #2eb85c; height: 3px; }
+</style>

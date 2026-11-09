@@ -1,0 +1,260 @@
+---
+// The site search in the header (iot AGENTS_TO_DO.md, long task 15, 2026-11-09 - the docs' too: it
+// replaced Starlight's Pagefind). A wide screen - the field left of the language; narrower - a magnifier
+// that opens the field over the header's row. The language's index (scripts/search-index.mjs,
+// `/search/<lang>.json`) loads on the first use; MiniSearch searches by a word's start and forgives a
+// typo (lib/searchOptions.ts); the results under the field, grouped by the site's sections, each with
+// its snippet, the found words marked. Ctrl+K (Cmd+K) - to the field; the arrows, Enter, Esc.
+import { t } from "../i18n/ui";
+import type { Locale } from "../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale);
+const WORDS: Record<string, { search: string; label: string; none: string; loading: string; close: string; home: string }> = {
+  en: { search: "Search", label: "Search the site", none: "Nothing found", loading: "Loading…", close: "Close the search", home: "Nexus Edge" },
+  uk: { search: "Пошук", label: "Пошук по сайту", none: "Нічого не знайдено", loading: "Завантаження…", close: "Закрити пошук", home: "Nexus Edge" },
+  de: { search: "Suchen", label: "Die Website durchsuchen", none: "Nichts gefunden", loading: "Wird geladen…", close: "Suche schließen", home: "Nexus Edge" },
+  es: { search: "Buscar", label: "Buscar en el sitio", none: "No se encontró nada", loading: "Cargando…", close: "Cerrar la búsqueda", home: "Nexus Edge" },
+};
+const w = WORDS[locale] ?? WORDS.en;
+// the result groups' names, in the header's order (lib/nav.ts)
+const AREAS = { platform: s.nav.platform, solutions: s.nav.solutions, library: s.nav.library, docs: s.nav.docs, author: s.nav.author };
+---
+<div class="ne-search" data-lang={locale} data-areas={JSON.stringify(AREAS)} data-none={w.none} data-loading={w.loading}>
+  <button type="button" class="ne-search-open" aria-label={w.label} title={`${w.label} (Ctrl+K)`}>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="ne-search-box">
+    <svg class="ne-search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input type="search" class="ne-search-input" placeholder={w.search} aria-label={w.label} autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" enterkeyhint="go" />
+    <kbd class="ne-search-kbd">Ctrl K</kbd>
+    <button type="button" class="ne-search-close" aria-label={w.close}>×</button>
+    <div class="ne-search-results" role="listbox" hidden></div>
+  </div>
+</div>
+
+<script>
+  import MiniSearch from "minisearch";
+  import { SEARCH_FIELDS, SEARCH_LIMIT, SEARCH_OPTIONS, SEARCH_PER_PAGE, SEARCH_STORE } from "../lib/searchOptions";
+
+  type Hit = { id: string; url: string; title: string; heading: string; excerpt: string; area: string; terms: string[] };
+
+  const root = document.querySelector<HTMLElement>(".ne-search");
+  const input = root?.querySelector<HTMLInputElement>(".ne-search-input");
+  const list = root?.querySelector<HTMLElement>(".ne-search-results");
+  if (root && input && list) {
+    const lang = root.dataset.lang ?? "en";
+    const areas: Record<string, string> = JSON.parse(root.dataset.areas ?? "{}");
+    let index: MiniSearch | null = null;
+    let loading: Promise<void> | null = null;
+    let hits: Hit[] = [];
+    let active = -1;
+
+    const load = () =>
+      (loading ??= fetch(`/search/${lang}.json`)
+        .then((r) => r.text())
+        .then((json) => {
+          index = MiniSearch.loadJSON(json, { fields: SEARCH_FIELDS, storeFields: SEARCH_STORE });
+        })
+        .catch(() => {
+          loading = null;
+        }));
+
+    const message = (text: string) => {
+      const p = document.createElement("p");
+      p.className = "ne-search-msg";
+      p.textContent = text;
+      list.replaceChildren(p);
+      list.hidden = false;
+    };
+
+    // the excerpt with the found words marked - text nodes only (the excerpt is page text, never HTML)
+    const marked = (text: string, terms: string[]) => {
+      const frag = document.createDocumentFragment();
+      const words = terms.filter((x) => x.length > 1).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      if (!words.length) {
+        frag.append(text);
+        return frag;
+      }
+      const re = new RegExp(`(${words.join("|")})`, "gi");
+      let last = 0;
+      for (const m of text.matchAll(re)) {
+        frag.append(text.slice(last, m.index));
+        const mark = document.createElement("mark");
+        mark.textContent = m[0];
+        frag.append(mark);
+        last = (m.index ?? 0) + m[0].length;
+      }
+      frag.append(text.slice(last));
+      return frag;
+    };
+
+    const setActive = (i: number) => {
+      const items = [...list.querySelectorAll<HTMLAnchorElement>(".ne-search-hit")];
+      active = items.length ? (i + items.length) % items.length : -1;
+      items.forEach((a, k) => a.classList.toggle("active", k === active));
+      items[active]?.scrollIntoView({ block: "nearest" });
+    };
+
+    const render = () => {
+      if (!hits.length) return message(root.dataset.none ?? "");
+      const groups = new Map<string, Hit[]>();
+      for (const h of hits) groups.set(h.area, [...(groups.get(h.area) ?? []), h]);
+      const nodes: Node[] = [];
+      for (const area of Object.keys(areas)) {
+        const group = groups.get(area);
+        if (!group) continue;
+        const head = document.createElement("div");
+        head.className = "ne-search-group";
+        head.textContent = areas[area];
+        nodes.push(head);
+        for (const h of group) {
+          const a = document.createElement("a");
+          a.className = "ne-search-hit";
+          a.href = h.url;
+          a.setAttribute("role", "option");
+          const title = document.createElement("span");
+          title.className = "ne-search-title";
+          title.append(marked(h.title, h.terms));
+          if (h.heading) {
+            const sub = document.createElement("span");
+            sub.className = "ne-search-sub";
+            sub.append(" · ", marked(h.heading, h.terms));
+            title.append(sub);
+          }
+          const ex = document.createElement("span");
+          ex.className = "ne-search-ex";
+          ex.append(marked(h.excerpt, h.terms));
+          a.append(title, ex);
+          nodes.push(a);
+        }
+      }
+      list.replaceChildren(...nodes);
+      list.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+      setActive(-1);
+    };
+
+    let timer = 0;
+    const run = () => {
+      const q = input.value.trim();
+      if (!q) {
+        list.hidden = true;
+        input.setAttribute("aria-expanded", "false");
+        return;
+      }
+      if (!index) {
+        message(root.dataset.loading ?? "");
+        load()?.then(run);
+        return;
+      }
+      // one hit per section, the best first; a page's sections may all come - the limit keeps it short
+      const perPage = new Map<string, number>();
+      hits = (index.search(q, SEARCH_OPTIONS) as unknown as Hit[])
+        .filter((h) => {
+          const page = h.url.split("#")[0];
+          const n = (perPage.get(page) ?? 0) + 1;
+          perPage.set(page, n);
+          return n <= SEARCH_PER_PAGE;
+        })
+        .slice(0, SEARCH_LIMIT);
+      render();
+    };
+    input.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(run, 80);
+    });
+    input.addEventListener("focus", () => {
+      load();
+      if (input.value.trim()) run();
+    });
+
+    const open = () => {
+      root.classList.add("open");
+      input.focus();
+    };
+    const close = () => {
+      root.classList.remove("open");
+      list.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+      input.blur();
+    };
+    root.querySelector(".ne-search-open")?.addEventListener("click", open);
+    root.querySelector(".ne-search-close")?.addEventListener("click", () => {
+      input.value = "";
+      close();
+    });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setActive(active + 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setActive(active - 1);
+      } else if (e.key === "Enter") {
+        const items = list.querySelectorAll<HTMLAnchorElement>(".ne-search-hit");
+        const target = items[active] ?? items[0];
+        if (target) {
+          e.preventDefault();
+          location.href = target.href;
+        }
+      } else if (e.key === "Escape") {
+        if (input.value) input.value = "";
+        close();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        open();
+      }
+    });
+    // a click outside - the results away (the field stays as it was)
+    document.addEventListener("pointerdown", (e) => {
+      if (!(e.target instanceof Node) || root.contains(e.target)) return;
+      list.hidden = true;
+      if (root.classList.contains("open") && !input.value) root.classList.remove("open");
+    });
+    // back from the browser's cache: the results closed
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) close();
+    });
+  }
+</script>
+
+<style>
+  .ne-search { position: relative; display: flex; align-items: center; }
+  .ne-search-open { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid var(--line-dark-strong); border-radius: 8px; background: transparent; color: var(--text-on-dark); cursor: pointer; }
+  .ne-search-box { position: relative; display: flex; align-items: center; gap: 6px; width: 230px; height: 40px; padding: 0 8px 0 10px; border: 1px solid var(--line-dark-strong); border-radius: 8px; background: rgba(255, 255, 255, 0.06); color: var(--soft-on-dark); }
+  .ne-search-box:focus-within { border-color: var(--amber); }
+  .ne-search-input { flex: 1 1 auto; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; color: var(--text-on-dark); font: inherit; font-size: 15px; }
+  .ne-search-input::placeholder { color: var(--muted-on-dark); }
+  .ne-search-input::-webkit-search-cancel-button { display: none; }
+  .ne-search-kbd { white-space: nowrap; flex-shrink: 0; font-family: var(--mono); font-size: 11px; padding: 1px 5px; border: 1px solid var(--line-dark-strong); border-radius: 4px; color: var(--muted-on-dark); }
+  .ne-search-box:focus-within .ne-search-kbd { display: none; }
+  .ne-search-close { display: none; border: 0; background: transparent; color: var(--soft-on-dark); font-size: 22px; line-height: 1; cursor: pointer; padding: 0 4px; }
+  .ne-search-results { position: absolute; top: calc(100% + 8px); right: 0; width: min(560px, calc(100vw - 32px)); max-height: min(70vh, 640px); overflow-y: auto; overscroll-behavior: contain; padding: 6px 0; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 16px 40px rgba(14, 20, 27, 0.22); z-index: 200; text-align: start; }
+  .ne-search-results :global(.ne-search-group) { padding: 10px 16px 4px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber-on-light); }
+  .ne-search-results :global(.ne-search-hit) { display: flex; flex-direction: column; gap: 2px; padding: 8px 16px; color: var(--text); text-decoration: none; }
+  .ne-search-results :global(.ne-search-hit.active), .ne-search-results :global(.ne-search-hit:focus-visible) { background: var(--paper); outline: none; }
+  @media (hover: hover) { .ne-search-results :global(.ne-search-hit:hover) { background: var(--paper); color: var(--text); } }
+  .ne-search-results :global(.ne-search-title) { font-weight: 600; font-size: 15px; }
+  .ne-search-results :global(.ne-search-sub) { font-weight: 400; color: var(--muted); }
+  .ne-search-results :global(.ne-search-ex) { font-size: 13px; color: var(--muted); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ne-search-results :global(mark) { background: rgba(245, 166, 35, 0.3); color: inherit; padding: 0 1px; border-radius: 2px; }
+  .ne-search-results :global(.ne-search-msg) { margin: 0; padding: 12px 16px; color: var(--muted); font-size: 14px; }
+  /* narrower than a wide desktop: the magnifier; the field opens over the header's row */
+  @media (max-width: 1199px) {
+    .ne-search-open { display: inline-flex; }
+    .ne-search-box { display: none; }
+    .ne-search.open .ne-search-box { display: flex; position: fixed; top: 8px; left: 12px; right: 12px; width: auto; height: 48px; z-index: 1000; background: #0e141b; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+    .ne-search.open .ne-search-close { display: inline-block; }
+    /* the docs' menu button (outside the header's stacking) away while the field is open over the row */
+    :global(:root:has(.ne-search.open) .sl-menu-button) { visibility: hidden; }
+    .ne-search.open .ne-search-kbd { display: none; }
+    .ne-search.open .ne-search-results { position: fixed; top: 64px; left: 12px; right: 12px; width: auto; max-height: calc(100dvh - 80px); z-index: 1000; }
+  }
+</style>

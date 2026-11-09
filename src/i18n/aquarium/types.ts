@@ -3,6 +3,15 @@
 // Live / Partly / Planned statuses. The light article itself stays in ui.ts
 // (solutions.aquarium.story / chart / how) - one text for both pages.
 
+export interface SiestaChartLabels {
+  title: string;
+  total: string;
+  plant: string;
+  active: string;
+  dip: string;
+  spectra: Record<string, string>;
+}
+
 export interface AqCard {
   title: string;
   text: string;
@@ -21,10 +30,14 @@ export interface AqSection {
   // numbered steps of a procedure
   steps?: string[];
   shot?: AqShot;
+  // a picture of the site's own (an article's chart): "siesta" - components/SiestaChart.astro
+  chart?: "siesta";
+  // links under the section - another aquarium page (`page`: its slug) or a site path (`to`)
+  links?: { label: string; page?: string; to?: string }[];
 }
 
-// a page's group in the lists: a service of the tank, a calibration, a setup guide
-export type AqGroup = "service" | "calibration" | "guide";
+// a page's group in the lists: a service of the tank, a calibration, a setup guide, an article
+export type AqGroup = "service" | "calibration" | "guide" | "article";
 
 export interface AqDirection {
   slug: string;
@@ -62,6 +75,7 @@ export interface AqContent {
   directions: { eyebrow: string; title: string; lead: string; back: string; others: string; guide: string };
   calibration: { eyebrow: string; title: string; lead: string };
   guides: { eyebrow: string; title: string; lead: string };
+  articles: { eyebrow: string; title: string; lead: string; siestaChart: SiestaChartLabels };
   groups: Record<AqGroup, string>;
   list: AqDirection[];
   partners: { eyebrow: string; title: string; lead: string; offers: AqCard[]; closing: string; contact: string; demo: string };
@@ -72,6 +86,7 @@ export interface AqContent {
 export interface AqMore {
   calibration: AqContent["calibration"];
   guides: AqContent["guides"];
+  articles: AqContent["articles"];
   groups: AqContent["groups"];
   pages: AqDirection[];
   extra: Record<string, AqSection[]>;

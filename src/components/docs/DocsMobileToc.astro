@@ -1,7 +1,10 @@
 ---
 // The docs' "On this page" on a narrow screen (Starlight's MobileTableOfContents, kept as it is, wrapped -
-// the user's phone, 2026-11-07): only its button opens the list (the whole bar used to), and a filter
-// left of it - a part of a word narrows the page's anchors as you type (Enter - the first one).
+// the user's phone, 2026-11-07): only its button opens the list (the whole bar used to), and a find box
+// left of it. The find box searches the page's text, not only its headings (2026-11-09: most docs pages
+// have no headings at all - a filter of headings found nothing there): a part of a word, the matches
+// grouped by the page's sections with a snippet each, all of them highlighted in the text; a tap on one
+// (Enter - the first) scrolls to it.
 import Default from "@astrojs/starlight/components/MobileTableOfContents.astro";
 
 const LABEL: Record<string, string> = { en: "Find on this page", uk: "Пошук на сторінці", de: "Auf der Seite suchen", es: "Buscar en la página" };
@@ -17,12 +20,79 @@ const lang = (Astro.locals.starlightRoute.lang ?? "en").slice(0, 2);
 <Default />
 
 <script>
+  const SNIPPETS_PER_SECTION = 3;
+  const SNIPPET_CONTEXT = 32;
+  const BLOCKS = "p, li, td, th, h2, h3, h4, dt, dd, figcaption, blockquote, pre";
+  const HAS_HIGHLIGHTS = typeof CSS !== "undefined" && "highlights" in CSS;
+
+  interface Hit { range: Range; snippet: [string, string, string] }
+  interface Section { id: string; label: string; texts: Text[]; hits: Hit[] }
+
+  // the page's text by its sections: before the first heading - the TOC's first entry ("Overview")
+  const readSections = (root: Element, firstLabel: string): Section[] => {
+    const sections: Section[] = [{ id: "_top", label: firstLabel, texts: [], hits: [] }];
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => {
+        if (n instanceof Element) {
+          // the headings' "Section titled ..." link text, scripts, styles - not the page's text
+          if (n.matches(".sl-anchor-link, script, style, template, svg")) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_SKIP;
+        }
+        return n.nodeValue?.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      },
+    });
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const heading = n.parentElement?.closest("h2[id], h3[id]");
+      if (heading && root.contains(heading)) {
+        const last = sections[sections.length - 1];
+        if (last.id !== heading.id) sections.push({ id: heading.id, label: heading.textContent?.trim() ?? "", texts: [], hits: [] });
+      }
+      sections[sections.length - 1].texts.push(n as Text);
+    }
+    return sections;
+  };
+
+  const search = (sections: Section[], q: string) => {
+    for (const s of sections) {
+      s.hits = [];
+      for (const t of s.texts) {
+        const text = t.nodeValue ?? "";
+        const low = text.toLowerCase();
+        for (let i = low.indexOf(q); i >= 0; i = low.indexOf(q, i + q.length)) {
+          const range = document.createRange();
+          range.setStart(t, i);
+          range.setEnd(t, i + q.length);
+          // the snippet from the whole block (a paragraph, a list item, a cell), not this one text node -
+          // a word in bold splits a paragraph into several
+          const block = t.parentElement?.closest(BLOCKS) ?? t.parentElement;
+          const full = (block?.textContent ?? text).replace(/\s+/g, " ");
+          let at = i;
+          if (block) {
+            const lead = document.createRange();
+            lead.setStart(block, 0);
+            lead.setEnd(t, i);
+            at = lead.toString().replace(/\s+/g, " ").length;
+          }
+          const end = at + q.length;
+          const from = Math.max(0, at - SNIPPET_CONTEXT);
+          const to = Math.min(full.length, end + SNIPPET_CONTEXT);
+          s.hits.push({
+            range,
+            snippet: [(from > 0 ? "…" : "") + full.slice(from, at).trimStart(), full.slice(at, end), full.slice(end, to).trimEnd() + (to < full.length ? "…" : "")],
+          });
+        }
+      }
+    }
+    return sections.filter((s) => s.hits.length > 0);
+  };
+
   const setup = () => {
     const nav = document.querySelector<HTMLElement>("mobile-starlight-toc nav");
     const details = nav?.querySelector<HTMLDetailsElement>("details");
     const summary = details?.querySelector("summary");
     const tpl = document.querySelector<HTMLTemplateElement>("#ne-toc-filter");
-    if (!nav || !details || !summary || !tpl || nav.querySelector(".ne-toc-filter")) return;
+    const content = document.querySelector(".sl-markdown-content");
+    if (!nav || !details || !summary || !tpl || !content || nav.querySelector(".ne-toc-filter")) return;
     // only the button toggles - a tap on the rest of the bar (the current heading) does nothing
     summary.addEventListener("click", (e) => {
       if (!(e.target instanceof Element) || !e.target.closest(".toggle")) e.preventDefault();
@@ -31,44 +101,90 @@ const lang = (Astro.locals.starlightRoute.lang ?? "en").slice(0, 2);
     nav.classList.add("ne-toc-bar");
     nav.insertBefore(input, details);
     const list = details.querySelector<HTMLElement>(".dropdown > ul");
+    if (!list) return;
+    const results = document.createElement("ul");
+    results.className = "ne-toc-results";
+    results.hidden = true;
     const none = document.createElement("p");
     none.className = "ne-toc-none";
     none.textContent = input.dataset.none ?? "";
     none.hidden = true;
-    list?.after(none);
-    const items = [...(list?.querySelectorAll<HTMLLIElement>("li") ?? [])];
-    const filter = () => {
-      const q = input.value.trim().toLowerCase();
-      // an item stays when its own text or any of its children's matches
-      let shown = 0;
-      for (const li of [...items].reverse()) {
-        const own = (li.querySelector(":scope > a")?.textContent ?? "").toLowerCase();
-        const child = [...li.querySelectorAll(":scope > ul > li")].some((c) => !(c as HTMLElement).hidden);
-        li.hidden = q !== "" && !own.includes(q) && !child;
-        if (!li.hidden) shown++;
-      }
-      none.hidden = shown > 0;
-      if (q && !details.open) details.open = true;
+    list.after(results, none);
+
+    const firstLabel = list.querySelector("a")?.textContent?.trim() ?? "";
+    let sections: Section[] | null = null;
+    let found: Section[] = [];
+
+    const highlight = (all: Range[], current?: Range) => {
+      if (!HAS_HIGHLIGHTS) return;
+      CSS.highlights.set("ne-find", new Highlight(...all));
+      if (current) CSS.highlights.set("ne-find-current", new Highlight(current));
+      else CSS.highlights.delete("ne-find-current");
     };
-    input.addEventListener("input", filter);
+
+    const go = (hit: Hit) => {
+      details.open = false;
+      input.blur();
+      highlight(found.flatMap((s) => s.hits.map((h) => h.range)), hit.range);
+      const el = hit.range.startContainer.parentElement;
+      el?.scrollIntoView({ block: "center" });
+    };
+
+    const render = () => {
+      const q = input.value.trim().toLowerCase();
+      if (!q) {
+        found = [];
+        results.hidden = true;
+        none.hidden = true;
+        list.hidden = false;
+        highlight([]);
+        return;
+      }
+      // read once, on the first search - the page's text doesn't change
+      sections ??= readSections(content, firstLabel);
+      found = search(sections, q);
+      results.replaceChildren(
+        ...found.map((s) => {
+          const li = document.createElement("li");
+          const head = document.createElement("a");
+          head.href = `#${s.id}`;
+          head.className = "ne-toc-section";
+          head.textContent = `${s.label} (${s.hits.length})`;
+          head.addEventListener("click", (e) => { e.preventDefault(); go(s.hits[0]); });
+          li.append(head);
+          for (const hit of s.hits.slice(0, SNIPPETS_PER_SECTION)) {
+            const a = document.createElement("a");
+            a.href = `#${s.id}`;
+            a.className = "ne-toc-snippet";
+            const mark = document.createElement("mark");
+            mark.textContent = hit.snippet[1];
+            a.append(hit.snippet[0], mark, hit.snippet[2]);
+            a.addEventListener("click", (e) => { e.preventDefault(); go(hit); });
+            li.append(a);
+          }
+          return li;
+        }),
+      );
+      list.hidden = true;
+      results.hidden = found.length === 0;
+      none.hidden = found.length > 0;
+      highlight(found.flatMap((s) => s.hits.map((h) => h.range)));
+      if (!details.open) details.open = true;
+    };
+    input.addEventListener("input", render);
     input.addEventListener("keydown", (e) => {
       if (e.key !== "Enter") return;
       e.preventDefault();
-      const first = items.find((li) => !li.hidden)?.querySelector<HTMLAnchorElement>(":scope > a");
-      if (first) {
-        details.open = false;
-        input.blur();
-        location.hash = first.hash;
-      }
+      if (found[0]) go(found[0].hits[0]);
     });
-    // Starlight closes the list on a click outside it - the filter is outside: keep it open while typing
+    // Starlight closes the list on a click outside it - the find box is outside: keep it open while typing
     input.addEventListener("click", (e) => e.stopPropagation());
-    // back from the browser's cache: closed, the filter empty
+    // back from the browser's cache: closed, the find box empty
     window.addEventListener("pageshow", (e) => {
       if (!e.persisted) return;
       details.open = false;
       input.value = "";
-      filter();
+      render();
     });
   };
   setup();

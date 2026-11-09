@@ -12,6 +12,9 @@ import { Image } from "astro:assets";
 import flowsPic from "../assets/pictures/flows-island-3d.png";
 import autonomyPic from "../assets/pictures/autonomy-island-3d.png";
 import aquariumsPic from "../assets/pictures/aquariums-island-3d.png";
+import stm32Pic from "../assets/hardware/stm32-board.webp";
+import esp32Pic from "../assets/hardware/esp32-devkit.webp";
+import rpiPic from "../assets/hardware/rpi4-board.webp";
 
 interface Props {
   locale: Locale;
@@ -26,6 +29,8 @@ const aq = aquarium(locale);
 const hw = hardware(locale);
 // where each block leads - the guide's pages (by position / screenshot, the same in every language)
 const go = (to: string) => localizePath(to, locale);
+// each hardware card's small picture - one board (the user, 2026-11-09)
+const hwPics: Record<string, ImageMetadata> = { stm32: stm32Pic, esp32: esp32Pic, "raspberry-pi": rpiPic };
 const groupLinks = ["/docs/modules/energy/strategies/", "/docs/modules/energy/strategies/", "/docs/modules/heating/", "/docs/modules/energy/ledger/"];
 const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/energy/ledger/", "heating-overview": "/docs/modules/heating/", aquarium: "/docs/modules/aquarium/" };
 ---
@@ -122,7 +127,10 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
       <div class="grid-cards hw-pick">
         {HARDWARE_PAGES.map((x) => (
           <a class="card" href={go(`/hardware/${x}/`)}>
-            <h3>{hw.pages[x].title}</h3>
+            <div class="hw-head">
+              <h3>{hw.pages[x].title}</h3>
+              {hwPics[x] && <Image src={hwPics[x]} alt="" width={240} class="hw-pic" />}
+            </div>
             <p>{p.hardware.cards[x]}</p>
           </a>
         ))}
@@ -166,6 +174,9 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
   :global(.pic) { display: block; width: 100%; max-width: 440px; height: auto; border-radius: var(--radius); }
   .head { display: flex; flex-direction: column; gap: 12px; max-width: 820px; }
   .hw-pick { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .hw-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .hw-head h3 { margin: 0; }
+  :global(.hw-pic) { flex: 0 0 auto; width: 104px; height: auto; border-radius: 6px; }
   .groups { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   .points { margin: 0; padding-left: 20px; line-height: 1.7; color: #2b3846; }
   .points.small { font-size: 15px; }

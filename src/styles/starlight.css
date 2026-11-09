@@ -112,3 +112,24 @@ mobile-starlight-toc nav.ne-toc-bar .dropdown { position: absolute; inset-inline
 .ne-toc-filter:focus { outline: none; border-color: var(--sl-color-accent); }
 .ne-toc-none { margin: 0; padding: 0.6rem 1rem; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
 mobile-starlight-toc li[hidden] { display: none; }
+/* the find box's results: a section (its matches' count), then up to three snippets */
+.ne-toc-results { list-style: none; margin: 0; padding: 0.3rem 0; max-height: min(60dvh, 28rem); overflow-y: auto; overscroll-behavior: contain; }
+.ne-toc-results li { margin: 0; padding: 0.3rem 1rem; }
+.ne-toc-results li + li { border-top: 1px solid var(--sl-color-hairline-shade); }
+.ne-toc-results a { display: block; text-decoration: none; }
+.ne-toc-section { color: var(--sl-color-white); font-weight: 600; font-size: var(--sl-text-sm); padding: 0.2rem 0; }
+.ne-toc-snippet { color: var(--sl-color-gray-2); font-size: var(--sl-text-xs); line-height: 1.4; padding: 0.25rem 0; }
+.ne-toc-snippet mark { background: var(--sl-color-accent-low); color: var(--sl-color-white); border-radius: 2px; }
+::highlight(ne-find) { background-color: color-mix(in srgb, var(--sl-color-accent) 28%, transparent); }
+::highlight(ne-find-current) { background-color: var(--sl-color-accent); color: var(--sl-color-black); }
+
+/* "Previous / Next" at the page's end: always one row of two columns (a phone stacked them - the user,
+   2026-11-09); "Next" stays in the right column when there is no "Previous"; smaller on a phone */
+.pagination-links { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.pagination-links > a[rel="next"] { grid-column: 2; }
+@media (max-width: 50rem) {
+  .pagination-links > a { padding: 0.7rem 0.75rem; gap: 0.35rem; }
+  .pagination-links .link-title { font-size: var(--sl-text-lg); }
+}
+/* Starlight's hover stuck after a tap on a phone */
+@media (hover: none) { .pagination-links > a:hover { border-color: var(--sl-color-gray-5); } }

@@ -64,3 +64,25 @@ a.card { transition: border-color 0.15s, box-shadow 0.15s; }
 a.shot-link { display: block; }
 a.shot-link .shot { transition: border-color 0.15s; }
 @media (hover: hover) { a.shot-link:hover .shot { border-color: var(--amber-on-light); } }
+
+/* narrow screens: a picture narrower than its column stands in its middle (the user, 2026-11-09 - they
+   were pressed to the left): the 3D pictures, the screenshots, the photos, a figure holding one. Beside
+   text (a flex row) there is no free room - nothing moves; the wide layout untouched. */
+@media (max-width: 900px) {
+  img.pic, img.hero-pic, img.shot, img.photo, main figure {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  /* the hardware pages' boards: the block itself (as wide as its pictures) in the middle of its line */
+  .hero-pics { justify-content: center; margin-left: auto; margin-right: auto; }
+}
+/* the 3D pictures beside text stack under it up to ~1070 px (each layout at its own width, measured
+   2026-11-09: 960-1070) - a narrow desktop window too: then alone in their row, in its middle. Wider -
+   always beside their text, untouched. (A picture always alone - a card's small one, a wide one - keeps
+   its place on a desktop.) */
+@media (max-width: 1070px) {
+  img.pic:not(.small):not(.wide-pic), img.hero-pic, .layers-fig {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}

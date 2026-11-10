@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { CButton } from '@coreui/react'
+import React, { useEffect, useRef } from 'react'
+import { usePersistedState } from 'src/hooks/usePersistedState'
 import { packageT } from 'src/i18n'
 import { CardThumb, StatusDot } from './parts'
 
@@ -11,8 +11,18 @@ const t = packageT('demo-navigator')
  * card, comfortable on a phone.
  */
 const StripMode = ({ tree, onOpen }) => {
-  // the chosen folder on each level (ids, from the top)
-  const [chain, setChain] = useState([])
+  // the chosen folder on each level (ids, from the top) - kept in the browser, as the tree's open folders
+  // (the user, 2026-11-10)
+  const [kept, setKept] = usePersistedState('nexusedge.navigator.zones', { chain: [] })
+  const chain = kept.chain
+  // back on the tab - each strip scrolled to its chosen tile (sideways only, the page stays where it is)
+  const box = useRef(null)
+  useEffect(() => {
+    box.current?.querySelectorAll('.nav-strip').forEach((strip) => {
+      const tile = strip.querySelector('.nav-tile.active')
+      if (tile) strip.scrollLeft = tile.offsetLeft - 8
+    })
+  }, [])
   const levels = [{ list: tree.roots, parent: null }]
   for (const id of chain) {
     const node = tree.byId.get(id)
@@ -21,20 +31,27 @@ const StripMode = ({ tree, onOpen }) => {
   }
   const choose = (depth, node) => {
     if (node.children.length === 0) return onOpen(node)
-    setChain((c) =>
-      c[depth] === node.card.id ? c.slice(0, depth) : [...c.slice(0, depth), node.card.id],
-    )
+    setKept({
+      chain:
+        chain[depth] === node.card.id
+          ? chain.slice(0, depth)
+          : [...chain.slice(0, depth), node.card.id],
+    })
   }
   return (
-    <div className="d-flex flex-column gap-2">
+    <div ref={box} className="d-flex flex-column gap-2">
       {levels.map(({ list, parent }, depth) => (
         <div key={parent?.card.id ?? 'root'}>
           {parent && (
             <div className="d-flex align-items-center gap-2 mb-1 small">
-              <span className="text-body-secondary">{parent.path.join(' / ')}</span>
-              <CButton size="sm" color="link" className="p-0" onClick={() => onOpen(parent)}>
-                {t('Open')} →
-              </CButton>
+              {/* the chosen folder's path - a click opens the folder itself */}
+              <button
+                type="button"
+                className="btn btn-link btn-sm p-0 text-body-secondary"
+                onClick={() => onOpen(parent)}
+              >
+                {parent.path.join(' / ')}
+              </button>
             </div>
           )}
           <div className="nav-strip" role="list">

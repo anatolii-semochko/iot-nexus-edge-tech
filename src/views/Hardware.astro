@@ -153,7 +153,7 @@ const pic = (img: HardwareImage) => files[`../assets/hardware/${img.key}.webp`]?
       <div class="wrap stack">
         <h2>{p.datasheets.title}</h2>
         <ul class="sheets">
-          {p.datasheets.links.map((l) => <li><a href={l.href} rel="noopener" target="_blank">{l.label} →</a></li>)}
+          {p.datasheets.links.map((l) => <li><a href={l.href} rel="noopener" target="_blank">{l.label}</a></li>)}
         </ul>
       </div>
     </section>
@@ -177,7 +177,7 @@ const pic = (img: HardwareImage) => files[`../assets/hardware/${img.key}.webp`]?
           ),
         )}
       </div>
-      <a class="more" href={go("/library/")}>{c.library} →</a>
+      <a class="more" href={go("/library/")}>{c.library}</a>
     </div>
   </section>
 
@@ -237,6 +237,6 @@ const pic = (img: HardwareImage) => files[`../assets/hardware/${img.key}.webp`]?
   .note { margin: 0; font-size: 15px; color: var(--muted); }
   .hw-cards .card-pic { width: 100%; height: 180px; object-fit: contain; background: #fff; border-radius: 8px; }
   .sheets { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
-  .sheets a { color: var(--amber-on-light); font-weight: 600; text-decoration: none; }
-  .more { align-self: flex-start; color: var(--amber-on-light); font-weight: 600; text-decoration: none; }
+  .sheets a { color: var(--link); font-weight: 600; text-decoration: none; }
+  .more { align-self: flex-start; color: var(--link); font-weight: 600; text-decoration: none; }
 </style>

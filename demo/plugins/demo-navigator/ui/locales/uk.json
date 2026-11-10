@@ -1,5 +1,4 @@
 {
-  "A building's storeys - a room or an aquarium opens its card": "Поверхи будівлі - кімната чи акваріум відкриває свою картку",
   "A warning": "Попередження",
   "All the storeys": "Усі поверхи",
   "All well": "Усе гаразд",
@@ -18,6 +17,7 @@
   "Nothing found": "Нічого не знайдено",
   "Open": "Відкрити",
   "Recent": "Нещодавні",
+  "The site's zones - a building opens its storeys": "Зони об'єкта - будівля відкриває свої поверхи",
   "The zones as strips - a tap opens the next level": "Зони стрічками - дотик відкриває наступний рівень",
   "Tree": "Дерево",
   "Zones": "Зони",

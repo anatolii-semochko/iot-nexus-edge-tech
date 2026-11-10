@@ -1,24 +1,33 @@
 import React, { useState } from 'react'
-import { CButton } from '@coreui/react'
 import { cardImageUrl } from 'src/views/dashboard/Dashboard'
 import { packageT } from 'src/i18n'
-import { BUILDINGS, ITEM_COMPONENTS } from './maps'
+import { ITEM_COMPONENTS } from './maps'
 import { findByPath, STATUS_COLOR } from './navTree'
 import { CardThumb, StatusDot, STATUS_WORD } from './parts'
 
 const t = packageT('demo-navigator')
-
-// the storeys' overlap in the stack - a share of the stack's width (a margin's % is of the width): the
-// upper one's slab over the lower one's back wall, as a building
-const STACK_OVERLAP = 0.04
 
 const centroid = (poly) => {
   const n = poly.length
   return [poly.reduce((a, p) => a + p[0], 0) / n, poly.reduce((a, p) => a + p[1], 0) / n]
 }
 
+/**
+ * A picture's label - its status and name, laid over the picture's empty top right corner (the blocks are
+ * drawn from the front left, the corner stays free), not a row of its own; the name opens the card (the
+ * user, 2026-11-10 - no separate "Open").
+ */
+const Label = ({ node, onOpen }) => (
+  <div className="nav-pic-label">
+    <StatusDot status={node.status} />
+    <button type="button" className="btn btn-link btn-sm p-0" onClick={() => onOpen(node)}>
+      {node.card.title}
+    </button>
+  </div>
+)
+
 /** One storey: its picture, the rooms and the items over it - a hover names one, a click opens its card. */
-const Storey = ({ storey, node, onOpen, style }) => {
+const Storey = ({ storey, node, onOpen }) => {
   const [tip, setTip] = useState(null)
   const spots = [
     ...storey.spots.rooms.map((r) => ({
@@ -32,7 +41,7 @@ const Storey = ({ storey, node, onOpen, style }) => {
     }),
   ].filter((s) => s.node)
   return (
-    <div className="position-relative" style={style}>
+    <div className="position-relative">
       <img
         src={storey.image}
         alt={storey.title}
@@ -98,109 +107,53 @@ const Storey = ({ storey, node, onOpen, style }) => {
   )
 }
 
-/**
- * The map: a building as its storeys stacked one over another (top floor on top) - a room or an aquarium
- * on a storey opens its card, a storey's name shows it alone, larger; a zone with no storeys - one block.
- */
-const MapMode = ({ tree, onOpen, building, setBuilding }) => {
-  const [focused, setFocused] = useState(null)
-  const zones = BUILDINGS.map((b) => ({ ...b, node: findByPath(tree.roots, b.path) })).filter(
-    (b) => b.node,
-  )
-  if (zones.length === 0)
-    return <div className="small text-body-secondary py-3">{t('No buildings to show.')}</div>
-  const current = zones.find((z) => z.node.card.title === building) ?? zones[0]
-  const storeys = (current.storeys ?? [])
-    .map((s) => ({ ...s, node: findByPath(current.node.children, [s.title]) }))
-    .filter((s) => s.node)
-  const shown = focused ? storeys.filter((s) => s.title === focused) : storeys
-  const own =
-    cardImageUrl(current.node.card, 'icon') || cardImageUrl(current.node.card, 'background')
+/** A zone with no storeys - its folder's own picture, the whole of it opens the card. */
+const ZoneBlock = ({ node, onOpen }) => {
+  const own = cardImageUrl(node.card, 'icon') || cardImageUrl(node.card, 'background')
   return (
-    <div>
-      <div className="d-flex flex-wrap gap-2 mb-3">
-        {zones.map((z) => (
-          <CButton
-            key={z.node.card.id}
-            size="sm"
-            color="secondary"
-            variant={z === current ? undefined : 'outline'}
-            className="d-flex align-items-center gap-2"
-            onClick={() => {
-              setBuilding(z.node.card.title)
-              setFocused(null)
-            }}
-          >
-            <StatusDot status={z.node.status} />
-            {z.node.card.title}
-          </CButton>
-        ))}
-      </div>
-      {storeys.length > 0 ? (
-        <div className="mx-auto" style={{ maxWidth: focused ? 960 : 720 }}>
-          {focused && (
-            <CButton size="sm" color="link" className="p-0 mb-2" onClick={() => setFocused(null)}>
-              ← {t('All the storeys')}
-            </CButton>
-          )}
-          {shown.map((s, i) => (
-            <div key={s.title} style={{ position: 'relative', zIndex: shown.length - i }}>
-              <div
-                className="d-flex align-items-center gap-2 small mb-1"
-                style={{ position: 'relative', zIndex: 5 }}
-              >
-                <StatusDot status={s.node.status} />
-                <button
-                  type="button"
-                  className="btn btn-link btn-sm p-0"
-                  onClick={() => setFocused(focused ? null : s.title)}
-                >
-                  {s.node.card.title}
-                </button>
-                <CButton
-                  size="sm"
-                  color="link"
-                  className="p-0 ms-auto"
-                  onClick={() => onOpen(s.node)}
-                >
-                  {t('Open')} →
-                </CButton>
-              </div>
-              <Storey
-                storey={s}
-                node={s.node}
-                onOpen={onOpen}
-                style={
-                  i < shown.length - 1 ? { marginBottom: `-${STACK_OVERLAP * 100}%` } : undefined
-                }
-              />
-            </div>
-          ))}
-        </div>
-      ) : (
-        <button
-          type="button"
-          className="nav-row flex-column mx-auto"
-          style={{ maxWidth: 520 }}
-          onClick={() => onOpen(current.node)}
-        >
-          {own ? (
-            <img
-              src={own}
-              alt={current.node.card.title}
-              style={{ width: '100%', height: 'auto', borderRadius: 12 }}
-            />
-          ) : (
-            <CardThumb card={current.node.card} size={120} />
-          )}
-          <span className="d-flex align-items-center gap-2">
-            <StatusDot status={current.node.status} />
-            {current.node.card.title} →
+    <div className="nav-pic-card">
+      <button
+        type="button"
+        className="nav-pic-button"
+        onClick={() => onOpen(node)}
+        aria-label={node.card.title}
+      >
+        {own ? (
+          <img src={own} alt="" style={{ width: '100%', height: 'auto', display: 'block' }} />
+        ) : (
+          <span className="d-flex justify-content-center py-4">
+            <CardThumb card={node.card} size={120} />
           </span>
-        </button>
-      )}
+        )}
+      </button>
+      <Label node={node} onOpen={onOpen} />
     </div>
   )
 }
 
-export default MapMode
+/**
+ * A building's tab: its storeys as blocks side by side on a wide screen, one column on a narrow one (the
+ * user, 2026-11-10) - a room or an aquarium opens its card, a storey's name the storey's; a zone with no
+ * storeys - its one picture.
+ */
+export const BuildingMap = ({ zone, onOpen }) => {
+  const storeys = (zone.storeys ?? [])
+    .map((s) => ({ ...s, node: findByPath(zone.node.children, [s.title]) }))
+    .filter((s) => s.node)
+  if (storeys.length === 0)
+    return (
+      <div className="mx-auto" style={{ maxWidth: 640 }}>
+        <ZoneBlock node={zone.node} onOpen={onOpen} />
+      </div>
+    )
+  return (
+    <div className="nav-pic-grid">
+      {storeys.map((s) => (
+        <div key={s.title} className="nav-pic-card">
+          <Storey storey={s} node={s.node} onOpen={onOpen} />
+          <Label node={s.node} onOpen={onOpen} />
+        </div>
+      ))}
+    </div>
+  )
+}

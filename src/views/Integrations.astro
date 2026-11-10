@@ -60,7 +60,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         <p class="lead">{c.external.lead}</p>
       </div>
       <ul class="claims wide">{c.external.items.map((x) => <li><span class={`badge ${x.status}`}>{c.status[x.status]}</span><span>{x.text}</span></li>)}</ul>
-      <a class="more-link" href="#mcp">MCP →</a>
+      <a class="more-link" href="#mcp">MCP</a>
     </div>
   </section>
 
@@ -72,7 +72,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         <p class="lead">{c.people.lead}</p>
       </div>
       <ul class="claims wide">{c.people.items.map((x) => <li><span class={`badge ${x.status}`}>{c.status[x.status]}</span><span>{x.text}</span></li>)}</ul>
-      <a class="more-link" href={go("/docs/getting-started/roles/")}>{c.people.more} →</a>
+      <a class="more-link" href={go("/docs/getting-started/roles/")}>{c.people.more}</a>
     </div>
   </section>
 
@@ -84,7 +84,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
           <h2><a class="title-link" href={go("/docs/ai/")}>{c.ai.title}</a></h2>
           <p class="lead">{c.ai.lead}</p>
           <ul class="claims">{c.ai.limits.map((x) => <li><span class={`badge ${x.status}`}>{c.status[x.status]}</span><span>{x.text}</span></li>)}</ul>
-          <a class="more-link" href={go("/docs/ai/")}>{c.ai.more} →</a>
+          <a class="more-link" href={go("/docs/ai/")}>{c.ai.more}</a>
         </div>
         <Image src={aiPic} alt={c.ai.alt} widths={[440, 880]} sizes="(max-width: 900px) 90vw, 460px" class="pic side-pic" />
       </div>
@@ -101,7 +101,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         <h2>{c.mcp.title}</h2>
         <p class="lead">{c.mcp.text}</p>
         <ul class="points">{c.mcp.points.map((p) => <li>{p}</li>)}</ul>
-        <a class="more-link" href={go("/docs/ai/connections/")}>{c.mcp.more} →</a>
+        <a class="more-link" href={go("/docs/ai/connections/")}>{c.mcp.more}</a>
       </div>
     </div>
   </section>
@@ -154,7 +154,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   .link { text-decoration: none; color: inherit; }
   @media (hover: hover) { .link:hover { border-color: var(--amber-on-light); color: inherit; } }
   .link p { -webkit-line-clamp: unset; overflow: visible; display: block; flex: 1; }
-  .more { font-weight: 600; color: var(--amber-on-light); }
+  .more { font-weight: 600; color: var(--link); text-decoration: none; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn-outline { border: 1px solid var(--line); color: var(--text); background: var(--surface); }
   .cta { padding: 56px 0; }
@@ -166,7 +166,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   @media (max-width: 1100px) { .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 600px) { .stages { grid-template-columns: 1fr; } }
   .stages .card p { -webkit-line-clamp: unset; overflow: visible; display: block; }
-  .more-link { font-weight: 600; color: var(--amber-on-light); text-decoration: none; }
+  .more-link { font-weight: 600; color: var(--link); text-decoration: none; }
   .mcp { display: flex; flex-direction: column; gap: 14px; max-width: 860px; padding: 28px 32px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: var(--radius); }
   .mcp h2, .mcp p { margin: 0; }
   @media (max-width: 600px) { .mcp { padding: 22px 18px; } }

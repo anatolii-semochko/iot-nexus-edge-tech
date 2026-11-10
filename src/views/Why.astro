@@ -121,7 +121,7 @@ const TOC = ["problem", "requirements", "options", "decisions", "results", "next
         <p class="lead">{c.next.text}</p>
       </div>
       <ul class="chips">{c.next.chips.map((x) => <li>{x}</li>)}</ul>
-      <a class="more" href={go("/solutions/slow-processes/")}>{c.next.more} →</a>
+      <a class="more" href={go("/solutions/slow-processes/")}>{c.next.more}</a>
     </div>
   </section>
 
@@ -183,7 +183,7 @@ const TOC = ["problem", "requirements", "options", "decisions", "results", "next
   @media (hover: hover) { .link:hover { border-color: var(--amber-on-light); color: inherit; } }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .chips li { padding: 4px 12px; border: 1px dashed var(--line); border-radius: 999px; font-size: 14px; background: var(--paper); }
-  .more { font-weight: 600; color: var(--amber-on-light); text-decoration: none; }
+  .more { font-weight: 600; color: var(--link); text-decoration: none; }
   .cta { padding: 56px 0; }
   .cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
   .cta-text { display: flex; flex-direction: column; gap: 10px; max-width: 680px; }

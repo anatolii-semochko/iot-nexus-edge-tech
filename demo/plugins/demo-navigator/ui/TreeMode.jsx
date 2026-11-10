@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { CFormInput } from '@coreui/react'
+import { usePersistedState } from 'src/hooks/usePersistedState'
 import { packageT } from 'src/i18n'
 import { allNodes } from './navTree'
 import { CardThumb, Marked, StatusDot } from './parts'
@@ -16,19 +17,16 @@ const MAX_FOUND = 60
  */
 const TreeMode = ({ tree, recent, onOpen }) => {
   const [q, setQ] = useState('')
-  // the open folders - the first level open at the start
-  const [open, setOpen] = useState(() => new Set(tree.roots.map((n) => n.card.id)))
+  // the open folders kept in the browser (the user, 2026-11-10 - the tree opened fully every time); all
+  // closed at the first visit
+  const [kept, setKept] = usePersistedState('nexusedge.navigator.tree', { open: [] })
+  const open = useMemo(() => new Set(kept.open), [kept.open])
   const query = q.trim().toLowerCase()
   const nodes = useMemo(() => allNodes(tree.roots), [tree])
   const found = query ? nodes.filter((n) => n.card.title.toLowerCase().includes(query)) : null
   const recentNodes = recent.map((id) => tree.byId.get(id)).filter(Boolean)
   const toggle = (id) =>
-    setOpen((s) => {
-      const next = new Set(s)
-      if (next.has(id)) next.delete(id)
-      else next.add(id)
-      return next
-    })
+    setKept({ open: open.has(id) ? kept.open.filter((x) => x !== id) : [...kept.open, id] })
 
   const row = (node, depth = 0, withPath = false) => {
     const folder = node.children.length > 0

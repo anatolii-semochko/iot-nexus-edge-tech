@@ -62,7 +62,7 @@ const shot = (name: string) => `/docs-screens/${name}-light.webp`;
             ))}
             {sec.links && (
               <div class="sec-links">
-                {sec.links.map((l) => <a href={l.page ? page(l.page) : go(l.to ?? "/")}>{l.label} →</a>)}
+                {sec.links.map((l) => <a href={l.page ? page(l.page) : go(l.to ?? "/")}>{l.label}</a>)}
               </div>
             )}
           </section>
@@ -123,17 +123,16 @@ const shot = (name: string) => `/docs-screens/${name}-light.webp`;
   .steps li::marker { font-family: var(--mono); color: var(--amber-on-light); font-weight: 600; }
   .sources h2 { font-size: 18px; }
   .sources .points { font-size: 15px; }
-  .sources a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .sources a { color: var(--link); text-decoration: none; overflow-wrap: anywhere; }
   @media (hover: hover) { .sources a:hover { color: var(--amber-on-light); text-decoration-color: currentColor; } }
   .sec-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-  .sec-links a { font-weight: 600; color: var(--amber-on-light); text-decoration: none; }
-  @media (hover: hover) { .sec-links a:hover { text-decoration: underline; } }
+  .sec-links a { font-weight: 600; color: var(--link); text-decoration: none; }
   .shot-fig { margin: 8px 0 0; display: flex; flex-direction: column; gap: 8px; }
   .shot-fig a { display: block; }
   .shot-fig .shot { display: block; width: auto; max-width: 100%; height: auto; box-shadow: none; border: 1px solid var(--line); border-radius: 8px; }
   .shot-fig figcaption { font-size: 14px; color: var(--muted); }
   .guide { margin: 0; font-weight: 600; }
-  .guide .title-link { color: var(--amber-on-light); }
+  .guide .title-link { color: var(--link); }
   .side { position: sticky; top: 24px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
   @media (max-width: 900px) { .side { position: static; } }
   .side-group + .side-group { margin-top: 16px; }

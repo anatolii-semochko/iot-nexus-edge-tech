@@ -19,6 +19,11 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
 img { max-width: 100%; height: auto; }
 a { color: inherit; }
+/* the content's links - standard blue, no underline, no arrows (the user, 2026-11-10); a link styled as a
+   pill, a card, a button or a menu item keeps its own look */
+:root { --link: var(--blue); --link-on-dark: #7db3f5; }
+main p a:not([class]), main li a:not([class]), .text-link { color: var(--link); text-decoration: none; }
+.dark p a:not([class]), .dark li a:not([class]), .dark .text-link { color: var(--link-on-dark); }
 @media (hover: hover) { a:hover { color: var(--amber-on-light); } }
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
 

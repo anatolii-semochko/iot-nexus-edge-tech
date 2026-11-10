@@ -17,13 +17,31 @@ const path = rel ? `/${rel}/` : "/";
 <Header locale={locale} path={path} docs />
 
 <script>
+  // the guide's headings - their ids are slugs of each language's own text, so the place on the other
+  // language's page travels as the heading's position (the pages are translations, the same structure)
+  const HEADINGS = ".sl-markdown-content h2[id], .sl-markdown-content h3[id]";
+  const POS_KEY = "ne-docs-heading";
   // the language choice remembered as on the product pages (layouts/Site.astro)
   document.addEventListener("click", (e) => {
     const a = e.target instanceof Element ? e.target.closest("a[data-lang]") : null;
+    if (!a) return;
+    const all = [...document.querySelectorAll<HTMLElement>(HEADINGS)];
+    const onScreen = all.filter((el) => el.getBoundingClientRect().top <= 140).pop();
     try {
-      if (a) localStorage.setItem("ne-lang", a.getAttribute("data-lang") ?? "");
+      localStorage.setItem("ne-lang", a.getAttribute("data-lang") ?? "");
+      if (onScreen) sessionStorage.setItem(POS_KEY, String(all.indexOf(onScreen)));
     } catch {
-      // storage blocked - nothing to remember
+      // storage blocked - the other page opens at the top
     }
   });
+  // arrived from the language switcher - back to the same heading
+  try {
+    const pos = sessionStorage.getItem(POS_KEY);
+    if (pos !== null) {
+      sessionStorage.removeItem(POS_KEY);
+      document.querySelectorAll<HTMLElement>(HEADINGS)[Number(pos)]?.scrollIntoView();
+    }
+  } catch {
+    // storage blocked
+  }
 </script>

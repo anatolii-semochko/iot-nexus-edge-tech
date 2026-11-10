@@ -30,6 +30,8 @@ export interface AqSection {
   // numbered steps of a procedure
   steps?: string[];
   shot?: AqShot;
+  // more screenshots under the first (an editor's forms opened, 2026-11-10)
+  shots?: AqShot[];
   // a picture of the site's own (an article's chart): "siesta" - components/SiestaChart.astro
   chart?: "siesta";
   // links under the section - another aquarium page (`page`: its slug) or a site path (`to`)

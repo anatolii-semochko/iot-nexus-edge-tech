@@ -115,6 +115,7 @@ mobile-starlight-toc li[hidden] { display: none; }
 /* the find box's results: a section (its matches' count), then up to three snippets */
 .ne-toc-results { list-style: none; margin: 0; padding: 0.3rem 0; max-height: min(60dvh, 28rem); overflow-y: auto; overscroll-behavior: contain; }
 .ne-toc-results li { margin: 0; padding: 0.3rem 1rem; }
+.right-sidebar .ne-toc-results li { padding-inline: 0; }
 .ne-toc-results li + li { border-top: 1px solid var(--sl-color-hairline-shade); }
 .ne-toc-results a { display: block; text-decoration: none; }
 .ne-toc-section { color: var(--sl-color-white); font-weight: 600; font-size: var(--sl-text-sm); padding: 0.2rem 0; }

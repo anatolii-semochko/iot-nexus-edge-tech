@@ -1,0 +1,35 @@
+---
+// The docs' "On this page" in the desktop's right column (Starlight's TableOfContents, kept, wrapped -
+// 2026-11-10, the user found the phone's find box and missed it here): the same find box over the list -
+// the page's text searched (lib/docsFind.ts), the results in place of the headings while there is a query.
+import Default from "@astrojs/starlight/components/TableOfContents.astro";
+
+const LABEL: Record<string, string> = { en: "Find on this page", uk: "Пошук на сторінці", de: "Auf der Seite suchen", es: "Buscar en la página" };
+const PLACEHOLDER: Record<string, string> = { en: "Find on this page", uk: "Пошук на сторінці", de: "Auf der Seite suchen", es: "Buscar en la página" };
+const NONE: Record<string, string> = { en: "Nothing found", uk: "Нічого не знайдено", de: "Nichts gefunden", es: "No se encontró nada" };
+const lang = (Astro.locals.starlightRoute.lang ?? "en").slice(0, 2);
+---
+{Astro.locals.starlightRoute.toc && (
+  <input class="ne-toc-filter ne-toc-filter-side" type="search" placeholder={PLACEHOLDER[lang] ?? PLACEHOLDER.en} aria-label={LABEL[lang] ?? LABEL.en} data-none={NONE[lang] ?? NONE.en} />
+)}
+<Default />
+
+<script>
+  import { attachFind } from "../../lib/docsFind";
+
+  const input = document.querySelector<HTMLInputElement>(".ne-toc-filter-side");
+  const list = document.querySelector<HTMLElement>("starlight-toc nav > ul");
+  const content = document.querySelector(".sl-markdown-content");
+  if (input && list && content) {
+    const render = attachFind({ input, list, content });
+    window.addEventListener("pageshow", (e) => {
+      if (!e.persisted) return;
+      input.value = "";
+      render();
+    });
+  }
+</script>
+
+<style>
+  .ne-toc-filter-side { display: block; box-sizing: border-box; width: 100%; max-width: 100%; flex: none; margin-bottom: 0.75rem; }
+</style>

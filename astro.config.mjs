@@ -38,6 +38,8 @@ export default defineConfig({
         Sidebar: "./src/components/docs/DocsSidebar.astro",
         // "On this page" on a phone: only its button opens it, a filter beside it
         MobileTableOfContents: "./src/components/docs/DocsMobileToc.astro",
+        // "On this page" on a desktop - the same find box over it
+        TableOfContents: "./src/components/docs/DocsToc.astro",
       },
       // the link preview (og:image) and the icons the site's own pages have too (layouts/Site.astro)
       head: [

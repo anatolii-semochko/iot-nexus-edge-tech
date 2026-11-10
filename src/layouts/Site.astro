@@ -57,7 +57,15 @@ const ogLocale: Record<Locale, string> = { en: "en_US", es: "es_ES", de: "de_DE"
       try {
         document.addEventListener("click", (e) => {
           const a = e.target instanceof Element ? e.target.closest("a[data-lang]") : null;
-          if (a) localStorage.setItem("ne-lang", a.getAttribute("data-lang"));
+          if (!a) return;
+          // the same place on the other language's page (the user, 2026-11-10 - it opened at the top): the
+          // section on the screen now, else the address's anchor
+          const onScreen = [...document.querySelectorAll("main section[id], main h2[id], main h3[id]")]
+            .filter((el) => el.getBoundingClientRect().top <= 120)
+            .pop();
+          const anchor = onScreen ? `#${onScreen.id}` : location.hash;
+          if (anchor) a.setAttribute("href", a.getAttribute("href").split("#")[0] + anchor);
+          localStorage.setItem("ne-lang", a.getAttribute("data-lang"));
         });
         const saved = localStorage.getItem("ne-lang");
         const wanted = saved ?? (navigator.languages || [navigator.language]).map((l) => String(l).slice(0, 2).toLowerCase()).find((l) => locales.includes(l));

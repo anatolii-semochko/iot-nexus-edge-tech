@@ -7,6 +7,7 @@ import { slow } from "../i18n/slow";
 import { localizePath, type Locale } from "../i18n/config";
 import { aquarium } from "../i18n/aquarium";
 import SiestaChart from "../components/SiestaChart.astro";
+import { AQ_SOURCES } from "../i18n/aquarium/sources";
 
 interface Props {
   locale: Locale;
@@ -20,6 +21,9 @@ const page = (s: string) => go(`/solutions/aquarium/${s}/`);
 // the demo - its page about this, in the role that opens it, in this page's language (lib/demo.ts)
 const demoUrl = demoLink(locale, "aquarium");
 const GROUPS = ["article", "guide", "service", "calibration"] as const;
+// the outside knowledge the page rests on (i18n/aquarium/sources.ts) and the block's title in this language
+const sources = AQ_SOURCES[slug] ?? [];
+const SOURCES_TITLE: Record<string, string> = { en: "Sources", uk: "Джерела", de: "Quellen", es: "Fuentes" };
 // the services whose results come slowly - a link to the slow-processes page
 const SLOW_PAGES = ["co2", "fertilizers", "light", "water-quality"];
 // the demo's popups - the guide's screenshots (light theme, like the rest of the site)
@@ -50,6 +54,12 @@ const shot = (name: string) => `/docs-screens/${name}-light.webp`;
                 <figcaption>{sec.shot.caption}</figcaption>
               </figure>
             )}
+            {sec.shots?.map((x) => (
+              <figure class="shot-fig">
+                <a href={shot(x.name)} target="_blank" rel="noopener"><img src={shot(x.name)} alt={x.caption} class="shot" loading="lazy" /></a>
+                <figcaption>{x.caption}</figcaption>
+              </figure>
+            ))}
             {sec.links && (
               <div class="sec-links">
                 {sec.links.map((l) => <a href={l.page ? page(l.page) : go(l.to ?? "/")}>{l.label} →</a>)}
@@ -57,6 +67,14 @@ const shot = (name: string) => `/docs-screens/${name}-light.webp`;
             )}
           </section>
         ))}
+        {sources.length > 0 && (
+          <section class="card part sources">
+            <h2>{SOURCES_TITLE[locale] ?? SOURCES_TITLE.en}</h2>
+            <ul class="points">
+              {sources.map((x) => <li><a href={x.href} target="_blank" rel="noopener nofollow">{x.label}</a></li>)}
+            </ul>
+          </section>
+        )}
         {d.docs && <p class="guide"><a class="title-link" href={go(d.docs)}>{a.directions.guide}</a></p>}
         {SLOW_PAGES.includes(slug) && <p class="guide"><a class="title-link" href={go("/solutions/slow-processes/")}>{slow(locale).title}</a></p>}
       </div>
@@ -103,6 +121,10 @@ const shot = (name: string) => `/docs-screens/${name}-light.webp`;
   .points { margin: 0; padding-left: 20px; line-height: 1.7; color: #2b3846; display: flex; flex-direction: column; gap: 6px; }
   .steps { margin: 0; padding-left: 22px; line-height: 1.7; color: #2b3846; display: flex; flex-direction: column; gap: 8px; }
   .steps li::marker { font-family: var(--mono); color: var(--amber-on-light); font-weight: 600; }
+  .sources h2 { font-size: 18px; }
+  .sources .points { font-size: 15px; }
+  .sources a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  @media (hover: hover) { .sources a:hover { color: var(--amber-on-light); text-decoration-color: currentColor; } }
   .sec-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .sec-links a { font-weight: 600; color: var(--amber-on-light); text-decoration: none; }
   @media (hover: hover) { .sec-links a:hover { text-decoration: underline; } }

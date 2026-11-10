@@ -51,8 +51,39 @@ export const articlesEn: AqDirection[] = [
           "At one point I decided to check it myself. Before the experiment my planted tank had eight hours of light without a break, and the green algae on the glass and the leaves kept coming back.",
           "I changed nothing in the system except the light day: the same CO2, the same fertilisers, the same water changes, the same plants and fish. Instead of eight hours in a row - two active parts of four hours with a three-hour break between them (4-3-4).",
           "Within a couple of weeks the difference was plain to see: noticeably less green film, cleaner leaves. And it held through the months that followed. One tank is not a study - but the result was enough for such a day to become a mode of its own in the system.",
+          "A siesta is not a self-sufficient way to fight algae in an aquarium. But the approach works, and together with the other ways of fighting algae and stable parameters in the system it has a good chance of giving a better result in the end than any of them alone. All the more so as Nexus Edge offers it out of the box - with no extra money, hardware or labour.",
         ],
         points: ["Anatolii Semochko, the author of Nexus Edge"],
+      },
+      {
+        title: "A siesta is one link of the chain",
+        text: [
+          "No single trick beats the algae - a balance does: the plants must use the light and the nutrients faster than the algae can. A siesta works together with the rest of that balance:",
+        ],
+        points: [
+          "Steady CO2 through the light day - what the plants lack most and the algae profit from",
+          "Balanced fertilisers in small daily doses - no surplus of nitrate and phosphate, no starving plants",
+          "Regular water changes - even chemistry instead of swings between big changes",
+          "Enough fast-growing plants - they take the nutrients from the algae",
+          "Good circulation and filtration - no dead corners, a clogging filter noticed in time",
+          "A UV steriliser against algae floating in the water",
+          "Cleaners among the inhabitants: shrimps, snails, otocinclus",
+          "Light counted in Wh per day - exactly as much as the plants can use",
+        ],
+      },
+      {
+        title: "All of it is already in the Nexus Edge Aquarium System",
+        text: [
+          "The Nexus Edge Aquarium System has a whole set of systems for this balance, and the siesta is just one of them: CO2 fed by pH, daily fertiliser doses checked against the bottles' levels, a daily automatic water change, circulation with the filter's clogging watched, a UV steriliser, water-quality probes with their calibration, and light run by its daily energy.",
+          "Each service keeps its own parameter even, and the siesta takes care of the light. Together they give exactly the stability the plants like and the algae don't.",
+        ],
+        links: [
+          { label: "The CO2 service", page: "co2" },
+          { label: "Fertilisers", page: "fertilizers" },
+          { label: "Water change", page: "water-change" },
+          { label: "Probes and water quality", page: "water-quality" },
+          { label: "UV steriliser", page: "uv" },
+        ],
       },
       {
         title: "How Nexus Edge runs a day with a siesta",
@@ -92,22 +123,71 @@ export const articlesEn: AqDirection[] = [
     slug: "rain",
     group: "article",
     title: "Rain instead of an air pump",
-    short: "Drops falling on the water bring oxygen in more quietly and naturally than bubbles. Rain as the main way, the air pump as a reserve, and lightning in the light - in development.",
-    lead: "Every aquarium needs a moving surface: the water breathes through it. Usually an air pump does the job. Rain does the same - more quietly, more naturally and more beautifully. In Nexus Edge it is the next step, and part of it already works.",
+    short: "Surface spray aeration: drops falling on the water bring oxygen in more quietly and naturally than bubbles. How rain works, what to watch in a planted tank, and how Nexus Edge will run the rain and the lightning.",
+    lead: "Every aquarium needs a moving surface: the water breathes through it. Usually an air pump does the job. Rain - surface spray aeration - does the same more quietly, more naturally and more beautifully. In Nexus Edge the rain and the lightning are built into the light system and the aquarium panel; we are finishing the control logic now.",
     sections: [
       {
         title: "Why the surface must move",
         text: [
-          "Oxygen enters the water, and surplus carbon dioxide leaves it, through the surface. The more the surface moves, the better the water breathes. An air pump does it with bubbles: they rise, break the surface and stir the water.",
-          "But bubbles gurgle, the compressor hums, and in a planted tank an air pump also drives out by day the CO2 the owner pays to give the plants.",
+          "Oxygen enters the water, and surplus carbon dioxide leaves it, through the surface. The more the surface moves, the faster the gas exchange - both ways: the water takes up oxygen faster and gives off CO2 faster.",
+          "An air pump does it with bubbles: they rise, break the surface and stir the water. But bubbles gurgle, the compressor hums, and in a planted tank an air pump drives out by day the CO2 the owner pays to give the plants.",
         ],
       },
       {
-        title: "Rain - the more natural way",
+        title: "How rain works",
         text: [
-          "A rain system takes water from the filter's outlet and sprinkles it over the surface through a perforated tube or nozzles. The drops break the surface just as bubbles do and bring oxygen in - with no compressor.",
-          "For people it is the steady quiet sound of rain, more calming than any background noise. For the inhabitants it is familiar: many aquarium fish come from tropical rivers where the rains set the rhythm of life, and in many species the rainy season triggers spawning.",
-          "Rain fits the light day well. By day, while the plants use CO2, rain is short or not needed. At night, with CO2 off and the plants breathing oxygen too, rain drives out the rest of the carbon dioxide and lifts the oxygen until morning.",
+          "A rain system is a spray bar: a tube with a row of holes above the water. Water from the filter's outlet or a pump of its own leaves the holes in jets, the drops fall on the water, break the surface and draw air into it - with no compressor.",
+          "The bar's height and the holes' direction decide how strong the rain is: high above the water - real rain, strong aeration and the sound of drops; just over the surface - a light ripple; jets at the glass - the water dies against it and hardly moves the surface. Under the water the same bar gives only an even current, no aeration.",
+        ],
+        points: [
+          "Oxygen with no compressor and no bubbles in the water column",
+          "The film on the surface (protein, bacterial) breaks - the water breathes freely",
+          "The steady sound of rain - calmer than any background noise",
+          "Familiar to the inhabitants: many aquarium fish come from tropical rivers where the rains set the rhythm of life",
+        ],
+      },
+      {
+        title: "The rainy season - honestly",
+        text: [
+          "Aquarists have long imitated the rainy season to bring fish to spawn: first a \"dry season\" with a lower water level, then several days of changes with cooler (1-2 °C) soft water. A spray bar raining during those changes is part of the imitation.",
+          "But experienced keepers agree: the fish answer the change of temperature and chemistry first, not the drops themselves. And species differ - check each against its native habitat. Rain is a fine addition here, not a magic button.",
+        ],
+      },
+      {
+        title: "Best at night",
+        text: [
+          "The main rule of rain in an aquarium: the real rain at night, by day only short light showers.",
+          "At night there is no light, photosynthesis stops, and everything gives off carbon dioxide: the fish, the plants, the filter's bacteria. The CO2 feed is off, so the night rain actively drives out that surplus and brings oxygen in exactly when the tank has least of it. The water meets the morning with steady oxygen and no surplus CO2.",
+          "By day the rain is a short light shower of a few minutes: beautiful, with cloudy light, but not long enough to wash out the CO2 fed to the plants.",
+        ],
+      },
+      {
+        title: "Careful: rain and CO2",
+        text: [
+          "In a CO2-injected planted tank strong aeration by day washes out the carbon dioxide fed to the plants. So by day the rain is short or light, and the main work is at night: CO2 is off, the plants breathe oxygen too, and the rain drives out the rest of the carbon dioxide and lifts the oxygen until morning.",
+          "Steadiness matters as well: stable CO2 needs a steadily moving surface. So the rain follows a schedule tied to the light day rather than switching on and off at random.",
+        ],
+        points: [
+          "Splashes and evaporation - topping up more often, condensation on the lid",
+          "The rain pump's noise - a quiet pump and the right height of the bar",
+          "Strong rain over calm zones - not for fish that like still water",
+        ],
+      },
+      {
+        title: "Rain in Nexus Edge - as designed",
+        text: [
+          "The rain and the lightning are part of the system from the start. The indicators are already on the aquarium panel: the cloud, the rain and the lightning. The settings live in the light templates: a period of the day with a rainy or stormy template (\"Rainy Day\", \"Thunderstorm\") can switch on the rain and the storm along with its spectrum. We are finishing the control logic now.",
+          "A pump of its own will run the rain, with levels - from a drizzle to a downpour, each level its own pump power. The level comes from the light template or a schedule, so a cloudy siesta by day can bring a light drizzle and the night a steady rain that drives out CO2 and adds oxygen.",
+          "The rain can follow the rain outside too: when the weather node's rain sensor sees rain, the system switches to the rain spectrum template (\"Rainy Day\" by default), starts a short light shower and, if there is a storm outside, the lightning. The tank lives with the weather behind the window.",
+        ],
+        links: [{ label: "Siesta: a light day with a break", page: "siesta" }],
+      },
+      {
+        title: "Lightning - two ways",
+        points: [
+          "By the template: \"Thunderstorm\" gives short flashes of the white channels in the cloudy light; their frequency and brightness - the template's parameters",
+          "By the real weather: the weather node has a light sensor; short flashes on it - a storm outside - are repeated in the tank, so the tank's storm matches the one behind the window",
+          "Now: the \"Thunderstorm\" spectrum without flashes; for the sync the weather node is to read its light sensor more often, to catch a flash",
         ],
       },
       {
@@ -120,20 +200,14 @@ export const articlesEn: AqDirection[] = [
         links: [{ label: "The aeration service", page: "aeration" }],
       },
       {
-        title: "Lightning in the light - in development",
-        text: [
-          "Rain asks for light too: short flashes of the white channels in a cloudy day, like a distant storm. We are developing light effects for the templates that call for them: the \"Thunderstorm\" template will get lightning flashes, their frequency and brightness - the template's parameters.",
-          "Today \"Thunderstorm\" is an ordinary spectrum template without flashes, and the aquarium panel already shows the weather element: the cloud, the rain and the lightning.",
-        ],
-      },
-      {
         title: "What is there and what comes next",
         points: [
           "There: the aeration service with schedules, protection and messages",
           "There: the spectrum templates \"Overcast\", \"Rainy Day\", \"Thunderstorm\" for the day's cloudy and rainy periods",
-          "There: the weather element on the aquarium panel - the cloud, the rain, the lightning",
-          "In development: rain control - a pump or a valve as a node output with a schedule tied to the light day",
-          "In development: lightning flashes in the light templates",
+          "There: the indicators on the aquarium panel - the cloud, the rain, the lightning",
+          "There: the weather node with its light sensor, wind and rain",
+          "In development: the rain pump with levels, switched by the light templates, a schedule or the rain outside",
+          "In development: lightning flashes in the templates and the sync with a storm outside through the weather node",
         ],
       },
     ],
@@ -161,7 +235,16 @@ export const articlesEn: AqDirection[] = [
           "A spectrum template is the channels' shares, a base power, an icon and a description. The plant channels are marked, so the system always knows how much light goes to the plants themselves. The preview shows the colour the luminaire will give.",
           "The demo has thirteen of them: from moonlight to a sunny day, clouds, rain and a storm. Copy one and change it for your luminaire.",
         ],
-        shot: { name: "aq-light-spectrum-edit", caption: "The spectrum editor: the \"Sunny Day\" template's channel shares" },
+        points: [
+          "The power - all the channels together; change it and every slider moves in proportion (the + button goes grey once a channel reaches its maximum)",
+          "A slider for each of the luminaire's channels - in its colour, from zero to the channel's maximum",
+          "The test shows on the luminaire what is in the form right now - before saving",
+        ],
+        shot: { name: "aq-light-spectrum", caption: "The spectrum templates: the colour, the power, Wh per day" },
+        shots: [
+          { name: "aq-light-spectrum-edit", caption: "The spectrum editor: the \"Sunny Day\" template" },
+          { name: "aq-light-spectrum-edit-2", caption: "The spectrum editor: \"Tropical Sun\" - the plant channels and the warm white near their maximum" },
+        ],
       },
       {
         title: "The day curve",
@@ -170,7 +253,17 @@ export const articlesEn: AqDirection[] = [
           "Every curve is drawn on one scale - so you see which gives more light. That is why \"Siesta\" looks modest in the editor next to the powerful curves: its shape matters, the dose comes from the Wh/day target.",
           "The fast test button plays the whole curve in a few seconds on the luminaire itself.",
         ],
-        shot: { name: "aq-light-curves-siesta", caption: "The curve editor: \"Siesta\", every 30 minutes" },
+        points: [
+          "The step - the points' grid: 1 to 60 minutes",
+          "Smooth / Raw - smooth changes or steps",
+          "The chart's zoom (Fit, 2x ... 16x) - to drag the points of a fine step comfortably",
+          "The test - the spectrum to play the curve with, and the duration: a curve has no spectrum of its own",
+        ],
+        shot: { name: "aq-light-curves", caption: "The day curves: the shape, the peak, Wh per day" },
+        shots: [
+          { name: "aq-light-curves-edit", caption: "The curve editor: \"Summer Day\" - a long day with one plateau" },
+          { name: "aq-light-curves-siesta", caption: "The curve editor: \"Siesta\" - two plateaus and the dip between them" },
+        ],
       },
       {
         title: "The daily profile",
@@ -178,7 +271,16 @@ export const articlesEn: AqDirection[] = [
           "A daily profile takes a curve and paints it with spectra: each period - its template from a given time. The band over the chart shows the light's colour through the day, the blue lines - the periods' borders.",
           "The profile's table shows what it can give: the peak power, Wh per day (all and the plants'), and the largest day without clipping a channel. If a period runs into a channel's limit, the template blinks and shows where.",
         ],
-        shot: { name: "aq-light-day-siesta", caption: "The \"Siesta\" daily profile: eight periods from moonlight to a moonlit evening" },
+        points: [
+          "The curve - the day's shape the profile takes its power from",
+          "The periods - a start time (the ± buttons move it by a step), a spectrum, an order; Add Period adds one",
+          "The step - only for convenience: how many minutes the periods' borders move by",
+        ],
+        shot: { name: "aq-light-day", caption: "The daily profiles: the colour band, the peak and Wh per day of each" },
+        shots: [
+          { name: "aq-light-day-edit", caption: "The \"Summer Day\" daily profile: sunrise, a long sunny day, sunset, night" },
+          { name: "aq-light-day-siesta", caption: "The \"Siesta\" daily profile: eight periods from moonlight to a moonlit evening" },
+        ],
       },
       {
         title: "The seasons: a week, a month, a year",

@@ -243,6 +243,11 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   the sidebar - `src/lib/guideSidebar.mjs` (astro.config): a group per
   section labelled by its index's title in every language, "Overview"
   first, then by `order`.
+- The projects' guide parts (2026-11-10) - `GUIDE_PARTS` (comma-separated
+  `docs/guide` dirs, relative to the site; the deploy mounts the aquarium repo
+  and passes `/aquarium/docs/guide`): copied over the core's guide (pages,
+  translations, `_screens`); `capture-docs-screens.mjs` reads each part's
+  `_screens/screens.json` and saves its frames beside it.
 - The site's own docs pages (2026-11-01) - `docs-overlay/` (the guide's
   tree, `<lang>/` translations), copied over the guide by sync-docs: the
   core knows no demo, so pages about the demo live here. A link

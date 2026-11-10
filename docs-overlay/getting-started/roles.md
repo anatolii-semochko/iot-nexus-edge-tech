@@ -1,6 +1,6 @@
 ---
 title: "Roles - try each in the demo"
-description: "The guest, the owner, the operator, the engineer, the service technician, the administrator: what each sees and does, with a link into the demo in that role."
+description: "The guest, the owner, the operators, the engineer, the service technician, the dispatcher, the lease manager and the tenant, the administrator: what each sees and does, with a link into the demo in that role."
 order: 3
 ---
 
@@ -67,6 +67,31 @@ view, control, configure. The units show as if real: no simulator, no
 simulation marks, no system service (backups, the database).
 
 **[Open the demo as the service technician](demo:?account=service)**
+
+## Dispatcher - the whole site at a glance
+
+A dispatcher watches everything and runs nothing: every panel, the nodes,
+the devices, the processes, the live events and the logs - to see a problem
+first and call the one who fixes it.
+
+**[Open the demo as the dispatcher](demo:?account=dispatcher)**
+
+## Lease manager and tenant - the rented units
+
+The lease manager sees the office building's units, their meters and the
+Energy Ledger's bills by tenant. A tenant sees only their own unit (Unit 2.01)
+and its meter - their consumption and what it cost, nothing of the others.
+
+**[Open the demo as the lease manager](demo:?account=lease)** -
+**[as the tenant](demo:?account=tenant)**
+
+## The AI Assistant in the demo
+
+Every role above except the visitor can talk to the AI Assistant about what
+the role sees - read only: it explains, checks and plans, it changes nothing.
+The demo's visitors share one budget of AI tokens a day; when it is used up,
+the assistant asks to come back tomorrow. A question off the site's topic is
+not answered and not kept.
 
 ## Administrator - the whole system
 

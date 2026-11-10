@@ -58,7 +58,6 @@ export const en: IndustriesContent = {
   listLead: "The order follows the demand on the edge automation market and where the platform brings the most out of the ordinary.",
   problem: "The task",
   does: "What Nexus Edge does",
-  imagePending: "The picture is coming",
   items: [
     {
       title: "Energy and microgrids",
@@ -73,7 +72,7 @@ export const en: IndustriesContent = {
         { label: "How costs come down", to: "/solutions/energy-costs/" },
         { label: "The energy in the demo", to: "demo:energy" },
       ],
-      image: "A microgrid island in the site's style: solar panels, wind turbines, a row of batteries and a house, energy lines to a Nexus Edge cabinet; a price chart aside, evening light.",
+      image: "A diorama: two wind turbines, solar panels, a house and three batteries, a price chart on a board; a faint ray from each to the Nexus Edge cabinet.",
     },
     {
       title: "Manufacturing: modernising the shop floor",
@@ -88,7 +87,7 @@ export const en: IndustriesContent = {
         { label: "Your equipment", to: "/your-equipment/" },
         { label: "Integrations", to: "/integrations/" },
       ],
-      image: "A workshop: an old machine tool and a compressor with small glowing sensor nodes, thin rays from them to one Nexus Edge cabinet; an engineer with a tablet.",
+      image: "A shop floor: an old lathe and a compressor, each with a small node, rays to the Nexus Edge cabinet; an operator in a hard hat.",
     },
     {
       title: "Buildings and heat",
@@ -103,7 +102,7 @@ export const en: IndustriesContent = {
         { label: "The heating in the demo", to: "demo:heating" },
         { label: "How costs come down", to: "/solutions/energy-costs/" },
       ],
-      image: "An office building in section: floors with rooms, a heat pump and a tank in the basement, warm and cool flows through the floors, the units' meters.",
+      image: "A building in section: two floors with a radiator and a meter each, a buffer tank below, warm and cool pipes up the wall, a heat pump outside, rays to the Nexus Edge cabinet.",
     },
     {
       title: "Cold chain and food",
@@ -118,7 +117,7 @@ export const en: IndustriesContent = {
         { label: "Platform", to: "/platform/" },
         { label: "Capabilities", to: "/capabilities/" },
       ],
-      image: "A cold store: rows of rooms with frost on the doors, a glowing sensor on each, a wall panel with temperature bars, one room highlighted in yellow.",
+      image: "A cold store: four cold rooms with frost on the doors, one door lit amber, two condensing units, a temperature chart on a board; an operator.",
     },
     {
       title: "Logistics and warehouses",
@@ -133,7 +132,7 @@ export const en: IndustriesContent = {
         { label: "Integrations", to: "/integrations/" },
         { label: "ESP32 nodes", to: "/hardware/esp32/" },
       ],
-      image: "A hangar warehouse: racks of pallets, a forklift on charge, light zones of different brightness, solar panels on the roof.",
+      image: "A warehouse: pallet racks, a forklift on charge, a bright and a dim light bar, PV panels on the back wall over a roller door, rays to the Nexus Edge cabinet.",
     },
     {
       title: "Agriculture",
@@ -148,7 +147,7 @@ export const en: IndustriesContent = {
         { label: "Slow processes", to: "/solutions/slow-processes/" },
         { label: "ESP32 nodes", to: "/hardware/esp32/" },
       ],
-      image: "A greenhouse and a field side by side: rows of plants, a camera drone over the field, beehives at the edge, small solar sensors in the soil.",
+      image: "A greenhouse beside a field in rows, a camera drone over it, three beehives, small solar soil sensors, rays to the Nexus Edge cabinet.",
     },
     {
       title: "Water and pumping stations",
@@ -163,7 +162,7 @@ export const en: IndustriesContent = {
         { label: "The node and its firmware", to: "/platform/#node" },
         { label: "STM32 nodes", to: "/hardware/stm32/" },
       ],
-      image: "A pumping station: two pumps with pipes, a reservoir with a level gauge, a control cabinet, glowing pressure sensors on the pipes.",
+      image: "A pumping station: a reservoir with a level gauge, two pumps with pipes, pressure gauges on the outlets, rays to the Nexus Edge cabinet.",
     },
     {
       title: "Labs, pharma and winemaking",
@@ -178,7 +177,7 @@ export const en: IndustriesContent = {
         { label: "Capabilities", to: "/capabilities/" },
         { label: "Platform", to: "/platform/" },
       ],
-      image: "A winery and a lab: fermentation tanks with temperature sensors, a lab bench with flasks, fermentation curves on a screen.",
+      image: "Three stainless fermentation tanks, a lab bench with flasks and a screen of curves, an operator; rays to the Nexus Edge cabinet.",
     },
     {
       title: "Aquariums, aquaculture and zoos",
@@ -193,7 +192,7 @@ export const en: IndustriesContent = {
         { label: "Aquarium systems automation", to: "/solutions/aquarium/" },
         { label: "The aquarium in the demo", to: "demo:aquarium" },
       ],
-      image: "A planted tank in the site's style: an aquarium with plants and fish, a lamp over it, a CO2 cylinder and fertiliser bottles in the cabinet, glowing nodes.",
+      image: "A planted aquarium with fish and its lamp, a CO2 cylinder and fertiliser bottles beside it, rays to the Nexus Edge cabinet.",
     },
   ],
   sourcesTitle: "Sources",

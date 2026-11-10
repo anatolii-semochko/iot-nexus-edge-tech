@@ -50,8 +50,8 @@ SITE_ENV=(--env-file "$TECH/.env.example")
 if [ -f "$TECH/.env" ]; then SITE_ENV+=(--env-file "$TECH/.env"); fi
 docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp "${SITE_ENV[@]}" \
   -e SITE_URL="https://$SITE_DOMAIN" -e PUBLIC_DEMO_URL="https://$DEMO_DOMAIN/" -e NEXUS_EDGE_PATH=/nexus-edge \
-  -e PUBLIC_SEARCH_INDEXING="${SEARCH_INDEXING:-off}" \
-  -v "$TECH:/site" -v "$BASE_DIR/nexus-edge:/nexus-edge:ro" -w /site node:22-alpine \
+  -e GUIDE_PARTS=/aquarium/docs/guide -e PUBLIC_SEARCH_INDEXING="${SEARCH_INDEXING:-off}" \
+  -v "$TECH:/site" -v "$BASE_DIR/nexus-edge:/nexus-edge:ro" -v "$BASE_DIR/nexus-edge-aquarium:/aquarium:ro" -w /site node:22-alpine \
   sh -c "npm ci --no-audit --no-fund && npm run build"
 
 # the demo stack behind Caddy

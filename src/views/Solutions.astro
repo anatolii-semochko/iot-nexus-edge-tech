@@ -17,6 +17,17 @@ import aquariumsPic from "../assets/pictures/aquariums-island-3d.png";
 import stm32Pic from "../assets/hardware/stm32-board.webp";
 import esp32Pic from "../assets/hardware/esp32-devkit.webp";
 import rpiPic from "../assets/hardware/rpi4-board.webp";
+// the industries' pictures - in the order of the list (i18n/industries items)
+import indEnergy from "../assets/pictures/industries/ind-energy-3d.png";
+import indManufacturing from "../assets/pictures/industries/ind-manufacturing-3d.png";
+import indBuildings from "../assets/pictures/industries/ind-buildings-3d.png";
+import indCold from "../assets/pictures/industries/ind-cold-3d.png";
+import indLogistics from "../assets/pictures/industries/ind-logistics-3d.png";
+import indAgriculture from "../assets/pictures/industries/ind-agriculture-3d.png";
+import indWater from "../assets/pictures/industries/ind-water-3d.png";
+import indLabs from "../assets/pictures/industries/ind-labs-3d.png";
+import indAquarium from "../assets/pictures/industries/ind-aquarium-3d.png";
+const IND_PICS = [indEnergy, indManufacturing, indBuildings, indCold, indLogistics, indAgriculture, indWater, indLabs, indAquarium];
 
 interface Props {
   locale: Locale;
@@ -165,12 +176,10 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
       <h3>{ind.listTitle}</h3>
       <p class="plain">{ind.listLead}</p>
       <div class="inds">
-        {ind.items.map((x) => (
+        {ind.items.map((x, i) => (
           <article class="card ind">
-            {/* the picture's place - its brief until the render is made */}
-            <figure class="ind-pic pending">
-              <span class="pending-label">{ind.imagePending}</span>
-              <figcaption>{x.image}</figcaption>
+            <figure class="ind-pic">
+              <Image src={IND_PICS[i]} alt={x.image} widths={[400, 800]} sizes="(max-width: 900px) 90vw, 420px" />
             </figure>
             <div class="ind-body">
               <h4>{x.title}</h4>
@@ -240,10 +249,8 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
   .ind:nth-child(even) .ind-pic { order: 2; }
   .ind-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .ind-label { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-top: 4px !important; }
-  .ind-pic { margin: 0; aspect-ratio: 4 / 3; border-radius: var(--radius); display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 20px; }
-  .ind-pic.pending { border: 2px dashed var(--line); background: var(--paper); }
-  .pending-label { font-family: var(--mono); font-size: 12px; color: var(--amber-on-light); text-transform: uppercase; letter-spacing: .04em; }
-  .ind-pic figcaption { font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .ind-pic { margin: 0; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; }
+  .ind-pic img { width: 100%; height: 100%; object-fit: contain; }
   @media (max-width: 760px) {
     .ind { grid-template-columns: 1fr; padding: 20px; }
     .ind:nth-child(even) { grid-template-columns: 1fr; }

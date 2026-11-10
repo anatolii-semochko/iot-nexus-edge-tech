@@ -58,7 +58,6 @@ export const es: IndustriesContent = {
   listLead: "El orden sigue la demanda del mercado de automatización edge y los campos donde la plataforma aporta más de lo habitual.",
   problem: "La tarea",
   does: "Lo que hace Nexus Edge",
-  imagePending: "La imagen está en camino",
   items: [
     {
       title: "Energía y microrredes",
@@ -73,7 +72,7 @@ export const es: IndustriesContent = {
         { label: "Cómo bajan los costes", to: "/solutions/energy-costs/" },
         { label: "La energía en la demo", to: "demo:energy" },
       ],
-      image: "Una isla de microrred al estilo del sitio: paneles solares, aerogeneradores, una fila de baterías y una casa, líneas de energía hacia un armario Nexus Edge; al lado, un gráfico de precios, luz de atardecer.",
+      image: "Un diorama: dos aerogeneradores, paneles solares, una casa y tres baterías, un gráfico de precios en un panel; de cada uno, un rayo fino al armario Nexus Edge.",
     },
     {
       title: "Fabricación: modernizar la planta",
@@ -88,7 +87,7 @@ export const es: IndustriesContent = {
         { label: "Tus equipos", to: "/your-equipment/" },
         { label: "Integraciones", to: "/integrations/" },
       ],
-      image: "Un taller: un torno antiguo y un compresor con pequeños nodos sensores luminosos, finos rayos desde ellos a un solo armario Nexus Edge; un ingeniero con una tableta.",
+      image: "Una nave: un torno antiguo y un compresor, cada uno con un pequeño nodo, rayos al armario Nexus Edge; un operario con casco.",
     },
     {
       title: "Edificios y calor",
@@ -103,7 +102,7 @@ export const es: IndustriesContent = {
         { label: "La calefacción en la demo", to: "demo:heating" },
         { label: "Cómo bajan los costes", to: "/solutions/energy-costs/" },
       ],
-      image: "Un edificio de oficinas en sección: plantas con salas, bomba de calor y depósito en el sótano, flujos cálidos y fríos por las plantas, los contadores de las unidades.",
+      image: "Un edificio en sección: dos plantas con un radiador y un contador cada una, abajo un depósito de inercia, tuberías calientes y frías por la pared, fuera una bomba de calor, rayos al armario Nexus Edge.",
     },
     {
       title: "Cadena de frío y alimentación",
@@ -118,7 +117,7 @@ export const es: IndustriesContent = {
         { label: "Plataforma", to: "/platform/" },
         { label: "Capacidades", to: "/capabilities/" },
       ],
-      image: "Un almacén frigorífico: filas de cámaras con escarcha en las puertas, un sensor luminoso en cada una, un panel en la pared con barras de temperatura, una cámara resaltada en amarillo.",
+      image: "Un almacén frigorífico: cuatro cámaras con escarcha en las puertas, una puerta iluminada en ámbar, dos unidades condensadoras, un gráfico de temperaturas en un panel; un operario.",
     },
     {
       title: "Logística y almacenes",
@@ -133,7 +132,7 @@ export const es: IndustriesContent = {
         { label: "Integraciones", to: "/integrations/" },
         { label: "Nodos ESP32", to: "/hardware/esp32/" },
       ],
-      image: "Un almacén tipo hangar: estanterías con palés, una carretilla cargando, zonas de luz de distinta intensidad, paneles solares en el tejado.",
+      image: "Un almacén: estanterías con palés, una carretilla cargando, una lámpara brillante y otra tenue, paneles solares en la pared del fondo sobre una puerta enrollable, rayos al armario Nexus Edge.",
     },
     {
       title: "Agricultura",
@@ -148,7 +147,7 @@ export const es: IndustriesContent = {
         { label: "Procesos lentos", to: "/solutions/slow-processes/" },
         { label: "Nodos ESP32", to: "/hardware/esp32/" },
       ],
-      image: "Un invernadero y un campo uno al lado del otro: hileras de plantas, un dron con cámara sobre el campo, colmenas en el borde, pequeños sensores solares en el suelo.",
+      image: "Un invernadero junto a un campo en hileras, un dron con cámara encima, tres colmenas, pequeños sensores solares en el suelo, rayos al armario Nexus Edge.",
     },
     {
       title: "Agua y estaciones de bombeo",
@@ -163,7 +162,7 @@ export const es: IndustriesContent = {
         { label: "El nodo y su firmware", to: "/platform/#node" },
         { label: "Nodos STM32", to: "/hardware/stm32/" },
       ],
-      image: "Una estación de bombeo: dos bombas con tuberías, un depósito con indicador de nivel, un armario de control, sensores de presión luminosos en las tuberías.",
+      image: "Una estación de bombeo: un depósito con indicador de nivel, dos bombas con tuberías, manómetros en las salidas, rayos al armario Nexus Edge.",
     },
     {
       title: "Laboratorios, farmacia y enología",
@@ -178,7 +177,7 @@ export const es: IndustriesContent = {
         { label: "Capacidades", to: "/capabilities/" },
         { label: "Plataforma", to: "/platform/" },
       ],
-      image: "Una bodega y un laboratorio: depósitos de fermentación con sensores de temperatura, una mesa de laboratorio con matraces, curvas de fermentación en una pantalla.",
+      image: "Tres depósitos de fermentación de acero inoxidable, una mesa de laboratorio con matraces y una pantalla con curvas, un operario; rayos al armario Nexus Edge.",
     },
     {
       title: "Acuarios, acuicultura y zoológicos",
@@ -193,7 +192,7 @@ export const es: IndustriesContent = {
         { label: "Automatización de sistemas de acuario", to: "/solutions/aquarium/" },
         { label: "El acuario en la demo", to: "demo:aquarium" },
       ],
-      image: "Un acuario plantado al estilo del sitio: un tanque con plantas y peces, una lámpara encima, una bombona de CO2 y botellas de fertilizante en el mueble, nodos luminosos.",
+      image: "Un acuario plantado con peces y su lámpara, al lado una bombona de CO2 y botellas de fertilizante, rayos al armario Nexus Edge.",
     },
   ],
   sourcesTitle: "Fuentes",

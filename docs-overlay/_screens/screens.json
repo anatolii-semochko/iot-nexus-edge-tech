@@ -1,0 +1,30 @@
+[
+  {
+    "name": "demo-navigator",
+    "path": "/dashboard",
+    "waitMs": 3500,
+    "steps": [
+      {
+        "js": "(()=>{const n=document.querySelector('.demo-navigator');n&&n.scrollIntoView();const b=n&&[...n.querySelectorAll('.nav-link')].find(x=>/Owner/.test(x.textContent));b&&b.click()})()"
+      },
+      {
+        "wait": 2000
+      }
+    ],
+    "clip": ".demo-navigator"
+  },
+  {
+    "name": "demo-navigator-zones",
+    "path": "/dashboard",
+    "waitMs": 3500,
+    "steps": [
+      {
+        "js": "(()=>{const n=document.querySelector('.demo-navigator');n&&n.scrollIntoView();const b=[...n.querySelectorAll('.nav-link')].find(x=>/Zones|Зони/.test(x.textContent));b&&b.click()})()"
+      },
+      {
+        "wait": 1200
+      }
+    ],
+    "clip": ".demo-navigator"
+  }
+]

@@ -40,10 +40,19 @@ const chromeBin = need("CAPTURE_CHROME_BIN");
 const port = Number(need("CAPTURE_DEBUG_PORT"));
 const core = path.resolve(root, process.env.NEXUS_EDGE_PATH ?? env.NEXUS_EDGE_PATH ?? "../nexus-edge");
 const outDir = path.join(core, "docs/guide/_screens");
+// the projects' guide parts (GUIDE_PARTS, as sync-docs.mjs): their frames - their own screens.json, their
+// shots saved beside it
+const parts = (process.env.GUIDE_PARTS ?? env.GUIDE_PARTS ?? "")
+  .split(",")
+  .map((p) => p.trim())
+  .filter(Boolean)
+  .map((p) => path.join(path.resolve(root, p), "_screens"))
+  .concat([path.join(root, "docs-overlay", "_screens")]) // the site's own (the demo's) frames
+  .filter((d) => fs.existsSync(path.join(d, "screens.json")));
 const THEME_KEY = "coreui-free-react-admin-template-theme";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const frames = JSON.parse(fs.readFileSync(path.join(outDir, "screens.json"), "utf8"));
+const frames = [outDir, ...parts].flatMap((dir) => JSON.parse(fs.readFileSync(path.join(dir, "screens.json"), "utf8")).map((f) => ({ ...f, dir })));
 const only = process.argv.slice(2);
 const todo = only.length ? frames.filter((f) => only.includes(f.name)) : frames;
 if (!todo.length) throw new Error(`no such frame: ${only.join(", ")}`);
@@ -115,7 +124,7 @@ async function shoot(frame, theme) {
     const shot = await send("Page.captureScreenshot", { format: "png", ...(clip ? { clip } : {}) });
     const png = path.join(profile, "shot.png");
     fs.writeFileSync(png, Buffer.from(shot.result.data, "base64"));
-    const out = path.join(outDir, `${frame.name}-${theme}.webp`);
+    const out = path.join(frame.dir, `${frame.name}-${theme}.webp`);
     execFileSync("convert", [png, "-quality", "86", out]);
     ws.close();
     return out;

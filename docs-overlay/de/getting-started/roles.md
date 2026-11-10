@@ -1,6 +1,6 @@
 ---
 title: "Rollen - jede in der Demo ausprobieren"
-description: "Gast, Eigentümer, Bediener, Ingenieur, Servicetechniker, Administrator: was jede Rolle sieht und tut, mit einem Link in die Demo in dieser Rolle."
+description: "Gast, Eigentümer, Bediener, Ingenieur, Servicetechniker, Disponent, Vermietungsmanager und Mieter, Administrator: was jede Rolle sieht und tut, mit einem Link in die Demo in dieser Rolle."
 ---
 
 Eine Person arbeitet in Nexus Edge über eine Rolle. Eine Rolle ist eine
@@ -65,6 +65,33 @@ Die Anlagen erscheinen wie echte: kein Simulator, keine
 Simulationsmarkierungen, kein Systemservice (Backups, Datenbank).
 
 **[Demo als Servicetechniker öffnen](demo:?account=service)**
+
+## Disponent - der ganze Standort auf einen Blick
+
+Ein Disponent sieht alles und steuert nichts: jedes Panel, die Knoten, die
+Geräte, die Prozesse, die Live-Ereignisse und die Protokolle - um ein Problem
+als Erster zu bemerken und den zu rufen, der es behebt.
+
+**[Demo als Disponent öffnen](demo:?account=dispatcher)**
+
+## Vermietungsmanager und Mieter - die vermieteten Einheiten
+
+Der Vermietungsmanager sieht die Einheiten des Bürogebäudes, ihre Zähler und
+die Rechnungen des Energy Ledgers nach Mietern. Ein Mieter sieht nur seine
+eigene Einheit (Unit 2.01) und ihren Zähler - seinen Verbrauch und was er
+gekostet hat, nichts von den anderen.
+
+**[Demo als Vermietungsmanager öffnen](demo:?account=lease)** -
+**[als Mieter](demo:?account=tenant)**
+
+## Der KI-Assistent in der Demo
+
+Jede Rolle oben außer dem Besucher kann mit dem KI-Assistenten über das
+sprechen, was die Rolle sieht - nur lesend: Er erklärt, prüft und plant, er
+ändert nichts. Die Besucher der Demo teilen sich ein Budget an KI-Tokens pro
+Tag; ist es aufgebraucht, bittet der Assistent, morgen wiederzukommen. Eine
+Frage, die nichts mit dem Standort zu tun hat, beantwortet er nicht und
+speichert sie nicht.
 
 ## Administrator - das ganze System
 

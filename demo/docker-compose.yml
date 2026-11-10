@@ -151,6 +151,7 @@ services:
       # apps/api/src/ai/docs.ts, AI_DOCS_SOURCES in .env)
       - ./README.md:/workspace/project-docs/README.md:ro
       - ${AQUARIUM_PATH}/AGENTS.md:/workspace/project-docs/AQUARIUM.md:ro
+      - ${AQUARIUM_PATH}/docs/guide:/workspace/project-docs/guide-aquarium:ro
     networks:
       - nexus-edge-demo-network
 
@@ -186,6 +187,7 @@ services:
       args:
         VITE_PROJECT_NAME: ${PROJECT_NAME}
         VITE_NODE_ENV: ${NODE_ENV:-production}
+        VITE_SIMULATION_BADGE: ${SIMULATION_BADGE:-}
         VITE_HOME_URL: ${HOME_URL:-}
         VITE_HOME_LANGS: ${HOME_LANGS:-}
     container_name: nexus-edge-demo-ui

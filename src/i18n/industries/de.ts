@@ -58,7 +58,6 @@ export const de: IndustriesContent = {
   listLead: "Die Reihenfolge folgt der Nachfrage auf dem Markt der Edge-Automatisierung und dem, wo die Plattform am meisten Ungewöhnliches bringt.",
   problem: "Die Aufgabe",
   does: "Was Nexus Edge tut",
-  imagePending: "Das Bild kommt",
   items: [
     {
       title: "Energie und Microgrids",
@@ -73,7 +72,7 @@ export const de: IndustriesContent = {
         { label: "Wie die Kosten sinken", to: "/solutions/energy-costs/" },
         { label: "Die Energie in der Demo", to: "demo:energy" },
       ],
-      image: "Eine Microgrid-Insel im Stil der Website: Solarmodule, Windräder, eine Reihe Batterien und ein Haus, Energielinien zu einem Nexus-Edge-Schrank; daneben ein Preisdiagramm, Abendlicht.",
+      image: "Ein Diorama: zwei Windräder, Solarmodule, ein Haus und drei Batterien, ein Preisdiagramm auf einer Tafel; von jedem ein feiner Strahl zum Nexus-Edge-Schrank.",
     },
     {
       title: "Produktion: Modernisierung der Werkhalle",
@@ -88,7 +87,7 @@ export const de: IndustriesContent = {
         { label: "Ihre Anlagen", to: "/your-equipment/" },
         { label: "Integrationen", to: "/integrations/" },
       ],
-      image: "Eine Werkhalle: eine alte Drehmaschine und ein Kompressor mit kleinen leuchtenden Sensorknoten, feine Strahlen von ihnen zu einem Nexus-Edge-Schrank; ein Ingenieur mit Tablet.",
+      image: "Eine Werkhalle: eine alte Drehmaschine und ein Kompressor, jeweils mit einem kleinen Knoten, Strahlen zum Nexus-Edge-Schrank; ein Bediener mit Helm.",
     },
     {
       title: "Gebäude und Wärme",
@@ -103,7 +102,7 @@ export const de: IndustriesContent = {
         { label: "Die Heizung in der Demo", to: "demo:heating" },
         { label: "Wie die Kosten sinken", to: "/solutions/energy-costs/" },
       ],
-      image: "Ein Bürogebäude im Schnitt: Etagen mit Räumen, Wärmepumpe und Speicher im Keller, warme und kühle Ströme durch die Etagen, die Zähler der Einheiten.",
+      image: "Ein Gebäude im Schnitt: zwei Etagen mit je einem Heizkörper und einem Zähler, unten ein Pufferspeicher, warme und kalte Rohre an der Wand, draußen eine Wärmepumpe, Strahlen zum Nexus-Edge-Schrank.",
     },
     {
       title: "Kühlkette und Lebensmittel",
@@ -118,7 +117,7 @@ export const de: IndustriesContent = {
         { label: "Plattform", to: "/platform/" },
         { label: "Fähigkeiten", to: "/capabilities/" },
       ],
-      image: "Ein Kühllager: Reihen von Zellen mit Reif an den Türen, an jeder ein leuchtender Sensor, an der Wand eine Tafel mit Temperaturbalken, eine Zelle gelb hervorgehoben.",
+      image: "Ein Kühllager: vier Kühlräume mit Reif an den Türen, eine Tür gelb beleuchtet, zwei Verflüssiger, ein Temperaturdiagramm auf einer Tafel; ein Bediener.",
     },
     {
       title: "Logistik und Lager",
@@ -133,7 +132,7 @@ export const de: IndustriesContent = {
         { label: "Integrationen", to: "/integrations/" },
         { label: "ESP32-Knoten", to: "/hardware/esp32/" },
       ],
-      image: "Ein Hallenlager: Regale mit Paletten, ein Stapler an der Ladestation, Lichtzonen unterschiedlicher Helligkeit, Solarmodule auf dem Dach.",
+      image: "Ein Lager: Palettenregale, ein Gabelstapler an der Ladestation, eine helle und eine gedimmte Leuchte, PV-Module an der Rückwand über einem Rolltor, Strahlen zum Nexus-Edge-Schrank.",
     },
     {
       title: "Landwirtschaft",
@@ -148,7 +147,7 @@ export const de: IndustriesContent = {
         { label: "Langsame Prozesse", to: "/solutions/slow-processes/" },
         { label: "ESP32-Knoten", to: "/hardware/esp32/" },
       ],
-      image: "Gewächshaus und Feld nebeneinander: Pflanzenreihen, eine Kameradrohne über dem Feld, Bienenstöcke am Rand, kleine Solarsensoren im Boden.",
+      image: "Ein Gewächshaus neben einem Feld in Reihen, darüber eine Kameradrohne, drei Bienenstöcke, kleine solarbetriebene Bodensensoren, Strahlen zum Nexus-Edge-Schrank.",
     },
     {
       title: "Wasser und Pumpstationen",
@@ -163,7 +162,7 @@ export const de: IndustriesContent = {
         { label: "Der Knoten und seine Firmware", to: "/platform/#node" },
         { label: "STM32-Knoten", to: "/hardware/stm32/" },
       ],
-      image: "Eine Pumpstation: zwei Pumpen mit Rohren, ein Behälter mit Füllstandsanzeige, ein Schaltschrank, leuchtende Drucksensoren an den Rohren.",
+      image: "Eine Pumpstation: ein Behälter mit Füllstandsanzeige, zwei Pumpen mit Rohren, Manometer an den Ausgängen, Strahlen zum Nexus-Edge-Schrank.",
     },
     {
       title: "Labore, Pharma und Weinbau",
@@ -178,7 +177,7 @@ export const de: IndustriesContent = {
         { label: "Fähigkeiten", to: "/capabilities/" },
         { label: "Plattform", to: "/platform/" },
       ],
-      image: "Ein Weingut und ein Labor: Gärtanks mit Temperatursensoren, ein Labortisch mit Kolben, Gärkurven auf einem Bildschirm.",
+      image: "Drei Gärtanks aus Edelstahl, ein Labortisch mit Kolben und einem Bildschirm mit Kurven, ein Bediener; Strahlen zum Nexus-Edge-Schrank.",
     },
     {
       title: "Aquarien, Aquakultur und Zoos",
@@ -193,7 +192,7 @@ export const de: IndustriesContent = {
         { label: "Automatisierung von Aquariensystemen", to: "/solutions/aquarium/" },
         { label: "Das Aquarium in der Demo", to: "demo:aquarium" },
       ],
-      image: "Ein Pflanzenaquarium im Stil der Website: Becken mit Pflanzen und Fischen, eine Lampe darüber, CO2-Flasche und Düngerflaschen im Unterschrank, leuchtende Knoten.",
+      image: "Ein bepflanztes Aquarium mit Fischen und Leuchte, daneben eine CO2-Flasche und Düngerflaschen, Strahlen zum Nexus-Edge-Schrank.",
     },
   ],
   sourcesTitle: "Quellen",

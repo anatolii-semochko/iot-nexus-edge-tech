@@ -7,6 +7,9 @@
 // matter `order` (a translation without one takes the English page's), turned into Starlight's
 // `sidebar.order`. A page without a translation falls back to English (Starlight's own fallback).
 // The language folders' names (LOCALES) are never sections.
+// The projects' own guide parts (GUIDE_PARTS - their docs/guide, comma-separated, relative to the site;
+// 2026-11-10: the aquarium package's pages live in its own, private repo) - the same tree, added over the
+// core's guide with their screenshots.
 // The site's own pages (docs-overlay/, the same tree - the core knows no demo, 2026-11-01): added over
 // the guide, e.g. the roles with their links into the demo - a link `demo:<query>` becomes
 // PUBLIC_DEMO_URL with that query (`[the owner](demo:?account=owner)`).
@@ -22,6 +25,16 @@ const CONTENT = path.join(SITE, "src", "content", "docs");
 const LOCALES = ["uk", "de", "es"];
 const OVERLAY = path.join(SITE, "docs-overlay");
 const DEMO_URL = (process.env.PUBLIC_DEMO_URL ?? "").replace(/\/$/, "");
+const PARTS = (process.env.GUIDE_PARTS ?? "")
+  .split(",")
+  .map((p) => p.trim())
+  .filter(Boolean)
+  .map((p) => path.resolve(SITE, p))
+  .filter((p) => {
+    if (fs.existsSync(p)) return true;
+    console.warn(`sync-docs: no guide part at ${p} (GUIDE_PARTS) - skipped`);
+    return false;
+  });
 
 if (!fs.existsSync(GUIDE)) {
   console.error(`sync-docs: no guide at ${GUIDE} (NEXUS_EDGE_PATH)`);
@@ -79,7 +92,7 @@ const forStarlight = (text, fallbackOrder, lang = "en") => {
 };
 
 const ordersOf = (root) => pagesOf(root).map((rel) => [rel, orderOf(frontMatter(fs.readFileSync(path.join(root, rel), "utf8")).head)]);
-const english = new Map([...ordersOf(GUIDE), ...ordersOf(OVERLAY)]);
+const english = new Map([...ordersOf(GUIDE), ...PARTS.flatMap((p) => ordersOf(p)), ...ordersOf(OVERLAY)]);
 
 const copyTree = (from, to, clean = true, lang = "en") => {
   if (clean) fs.rmSync(to, { recursive: true, force: true });
@@ -94,6 +107,11 @@ const copyTree = (from, to, clean = true, lang = "en") => {
 
 const counts = [`en ${copyTree(GUIDE, path.join(CONTENT, "docs"))}`];
 for (const l of LOCALES) counts.push(`${l} ${copyTree(path.join(GUIDE, l), path.join(CONTENT, l, "docs"), true, l)}`);
+// the projects' parts over the core's
+for (const part of PARTS) {
+  counts.push(`${path.basename(path.resolve(part, "../.."))} ${copyTree(part, path.join(CONTENT, "docs"), false)}`);
+  for (const l of LOCALES) copyTree(path.join(part, l), path.join(CONTENT, l, "docs"), false, l);
+}
 // the site's own pages over the guide
 const overlay = pagesOf(OVERLAY);
 for (const rel of overlay) {
@@ -108,6 +126,11 @@ const shotsFrom = path.join(GUIDE, "_screens");
 const shotsTo = path.join(SITE, "public", "docs-screens");
 fs.rmSync(shotsTo, { recursive: true, force: true });
 fs.mkdirSync(shotsTo, { recursive: true });
-const shots = fs.existsSync(shotsFrom) ? fs.readdirSync(shotsFrom).filter((f) => f.endsWith(".webp")) : [];
-for (const f of shots) fs.copyFileSync(path.join(shotsFrom, f), path.join(shotsTo, f));
+const shots = [];
+// the core's, the parts', the site's own (docs-overlay/_screens - the demo's frames)
+for (const dir of [shotsFrom, ...PARTS.map((p) => path.join(p, "_screens")), path.join(OVERLAY, "_screens")]) {
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".webp")) : [];
+  for (const f of files) fs.copyFileSync(path.join(dir, f), path.join(shotsTo, f));
+  shots.push(...files);
+}
 console.log(`sync-docs: ${counts.join(", ")} page(s), ${shots.length} screenshot(s) from ${path.relative(SITE, GUIDE)}`);

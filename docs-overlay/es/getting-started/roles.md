@@ -1,6 +1,6 @@
 ---
 title: "Roles - pruebe cada uno en la demo"
-description: "Invitado, propietario, operador, ingeniero, técnico de servicio, administrador: qué ve y hace cada uno, con un enlace a la demo en ese rol."
+description: "Invitado, propietario, operadores, ingeniero, técnico de servicio, despachador, gestor de alquileres e inquilino, administrador: qué ve y hace cada uno, con un enlace a la demo en ese rol."
 ---
 
 Una persona trabaja en Nexus Edge a través de un rol. Un rol es una tabla:
@@ -65,6 +65,32 @@ marcas de simulación, sin el servicio del sistema (copias de seguridad,
 base de datos).
 
 **[Abrir la demo como técnico de servicio](demo:?account=service)**
+
+## Despachador: toda la instalación de un vistazo
+
+Un despachador lo ve todo y no maneja nada: cada panel, los nodos, los
+dispositivos, los procesos, los eventos en vivo y los registros, para ver un
+problema el primero y llamar a quien lo resuelve.
+
+**[Abrir la demo como despachador](demo:?account=dispatcher)**
+
+## Gestor de alquileres e inquilino: las unidades alquiladas
+
+El gestor de alquileres ve las unidades del edificio de oficinas, sus
+contadores y las facturas del Energy Ledger por inquilino. Un inquilino solo ve
+su propia unidad (Unit 2.01) y su contador: lo que consumió y lo que costó, nada
+de los demás.
+
+**[Abrir la demo como gestor de alquileres](demo:?account=lease)** -
+**[como inquilino](demo:?account=tenant)**
+
+## El asistente de IA en la demo
+
+Todos los roles de arriba, salvo el visitante, pueden hablar con el asistente
+de IA sobre lo que ve el rol, solo en lectura: explica, comprueba y planifica, y
+no cambia nada. Los visitantes de la demo comparten un presupuesto de tokens de
+IA al día; cuando se agota, el asistente pide volver mañana. Una pregunta ajena
+a la instalación no la responde ni la guarda.
 
 ## Administrador - todo el sistema
 

@@ -1,0 +1,38 @@
+// The Platform page's story (the user, 2026-11-11): the way a value travels, then the six layers in the
+// order and numbering of the home page's layers (01 the field ... 06 people and the AI), each with its
+// explanation, points, a picture and the links to its detail; how it runs on site; the sources.
+// A link `to`: a site path ("/integrations/#ai"), an anchor on this page ("#node") or the docs.
+export interface PfLink {
+  label: string;
+  to: string;
+}
+
+export interface PfStep {
+  title: string;
+  text: string;
+  to: string;
+}
+
+export interface PfSection {
+  id: string; // the anchor - the home page's layer cards lead here
+  eyebrow: string;
+  title: string;
+  text: string[];
+  points: string[];
+  // the docs' screenshot (/docs-screens/<shot>-<theme>.webp) or "stack" - the on-site diagram
+  visual: string;
+  alt: string;
+  links: PfLink[];
+}
+
+export interface PlatformContent {
+  lead: string;
+  diagramTitle: string;
+  diagramLead: string;
+  steps: PfStep[]; // 01-05
+  consumers: { title: string; text: string; items: PfLink[] }; // 06
+  journey: { title: string; lead: string; steps: string[] };
+  sections: PfSection[];
+  stackBox: { title: string; site: string; groups: { title: string; items: string[] }[]; outside: string; people: string };
+  sourcesTitle: string;
+}

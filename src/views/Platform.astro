@@ -1,8 +1,9 @@
 ---
-// Platform - what Nexus Edge is made of (CONTENT_BRIEF.md 3.4, 3.8): the
-// way a value travels (a diagram in markup), the layers with the demo's
-// screens (the docs' screenshots, /docs-screens/), the stack, what comes
-// next ([Planned] items only there).
+// Platform - what Nexus Edge is made of (CONTENT_BRIEF.md 3.4, 3.8; reworked 2026-11-11): the way a
+// value travels (a diagram in markup, each step a link to its layer) and one value's journey as an
+// example; the six layers in the home page's order and numbering (01 the node ... 06 people and the AI),
+// each explained with its screenshot and links; how it runs on site (a diagram in markup); the stack,
+// what comes next, the sources (i18n/platform).
 import { Image } from "astro:assets";
 import Site from "../layouts/Site.astro";
 import busPic from "../assets/pictures/bus-island-3d.png";
@@ -10,6 +11,7 @@ import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import type { ImageMetadata } from "astro";
 import { hardware, HARDWARE_PAGES } from "../i18n/hardware";
+import { platformPage, PF_SOURCES } from "../i18n/platform";
 
 interface Props {
   locale: Locale;
@@ -17,20 +19,9 @@ interface Props {
 const { locale } = Astro.props;
 const s = t(locale);
 const p = s.platform;
-const d = p.diagram;
-const chain = [d.devices, d.nodes, d.buses, d.gateway, d.eventBus];
-const go = (to: string) => localizePath(to, locale);
-// where each step of the diagram leads
-const chainLinks = ["/docs/platform/devices/devices/", "/docs/platform/devices/nodes/", "/docs/concepts/", "/docs/concepts/", "/docs/platform/logs/live-events/"];
-// each layer's anchor (Home's cards lead here) and its guide page - by its screenshot, the same in every language
-const layerOf: Record<string, { id: string; docs: string }> = {
-  nodes: { id: "gateway", docs: "/docs/platform/devices/nodes/" },
-  simulator: { id: "model", docs: "/docs/platform/devices/simulator/" },
-  processes: { id: "processes", docs: "/docs/platform/processes/" },
-  "live-events": { id: "alerts", docs: "/docs/platform/logs/" },
-  roles: { id: "people", docs: "/docs/platform/configuration/users/" },
-  "service-database": { id: "operations", docs: "/docs/operations/" },
-};
+const pf = platformPage(locale);
+// a link of the page's own content: an anchor here ("#node") as it is, a site / docs path localised
+const go = (to: string) => (to.startsWith("#") ? to : localizePath(to, locale));
 const shot = (name: string, theme: "light" | "dark") => `/docs-screens/${name}-${theme}.webp`;
 // the node layer: a picture per part (src/assets/platform/node-<id>.webp), the hardware pages under it
 const nodePics = import.meta.glob<{ default: ImageMetadata }>("../assets/platform/node-*.webp", { eager: true });
@@ -38,28 +29,28 @@ const nodePic = (id: string) => nodePics[`../assets/platform/node-${id}.webp`]?.
 const hw = hardware(locale);
 const n = p.node;
 ---
-<Site locale={locale} path="/platform/" title={p.title} description={p.lead}>
+<Site locale={locale} path="/platform/" title={p.title} description={pf.lead}>
   <section class="dark page-hero">
     <div class="wrap">
       <h1>{p.title}</h1>
-      <p class="lead">{p.lead}</p>
+      <p class="lead">{pf.lead}</p>
     </div>
   </section>
 
-  <!-- the way a value travels -->
+  <!-- the way a value travels: each step a link to its layer; then one value's journey -->
   <section id="flow" class="blueprint section rule">
     <div class="wrap stack">
       <div class="diagram-head">
         <div class="head">
-          <h2>{p.diagramTitle}</h2>
-          <p class="lead">{p.diagramLead}</p>
+          <h2>{pf.diagramTitle}</h2>
+          <p class="lead">{pf.diagramLead}</p>
         </div>
         <Image src={busPic} alt="" widths={[420, 840]} sizes="(max-width: 900px) 80vw, 480px" class="pic" />
       </div>
       <div class="flow">
-        {chain.map((c, i) => (
+        {pf.steps.map((c, i) => (
           <>
-            <a class="step card" href={go(chainLinks[i] ?? "/docs/concepts/")}>
+            <a class="step card" href={go(c.to)}>
               <div class="tag">{String(i + 1).padStart(2, "0")}</div>
               <div class="step-title">{c.title}</div>
               <p>{c.text}</p>
@@ -69,14 +60,22 @@ const n = p.node;
         ))}
         <div class="step fan">
           <div class="tag">06</div>
-          <div class="step-title">{d.consumers.title}</div>
-          <ul>{d.consumers.items.map((x) => <li>{x}</li>)}</ul>
+          <div class="step-title">{pf.consumers.title}</div>
+          <p>{pf.consumers.text}</p>
+          <ul>{pf.consumers.items.map((x) => <li><a href={go(x.to)}>{x.label}</a></li>)}</ul>
         </div>
+      </div>
+      <div class="journey">
+        <h3>{pf.journey.title}</h3>
+        <p class="plain">{pf.journey.lead}</p>
+        <ol class="journey-steps">
+          {pf.journey.steps.map((x, i) => <li><span class="journey-n">{String(i + 1).padStart(2, "0")}</span><p>{x}</p></li>)}
+        </ol>
       </div>
     </div>
   </section>
 
-  <!-- layer 0: the node and its firmware (the home's "one stack from the node's firmware" leads here) -->
+  <!-- layer 01: the node and its firmware (the home's "one stack from the node's firmware" leads here) -->
   <section id="node" class="section">
     <div class="wrap stack">
       <div class="head">
@@ -106,17 +105,38 @@ const n = p.node;
     </div>
   </section>
 
-  <!-- the layers -->
-  {p.sections.map((x, i) => (
-    <section id={layerOf[x.shot]?.id} class={`section ${i % 2 ? "white" : ""}`}>
-      <div class={`wrap split ${i % 2 ? "flip" : ""}`}>
+  <!-- the layers 02-06 and the site - each explained, its picture, its links -->
+  {pf.sections.map((x, i) => (
+    <section id={x.id} class={`section ${i % 2 ? "" : "white"}`}>
+      <div class={`wrap split ${i % 2 ? "" : "flip"}`}>
         <div class="split-text">
           <div class="eyebrow">{x.eyebrow}</div>
-          <h2>{layerOf[x.shot] ? <a class="title-link" href={go(layerOf[x.shot].docs)}>{x.title}</a> : x.title}</h2>
-          <p class="lead">{x.text}</p>
+          <h2>{x.title}</h2>
+          {x.text.map((t, k) => <p class:list={["plain", { lead: k === 0 }]}>{t}</p>)}
           <ul class="points">{x.points.map((pt) => <li>{pt}</li>)}</ul>
+          <div class="pf-links">{x.links.map((l) => <a href={go(l.to)}>{l.label}</a>)}</div>
         </div>
-        <a class="shot-link split-img" href={go(layerOf[x.shot]?.docs ?? "/docs/platform/")}><img src={shot(x.shot, "light")} alt={x.alt} class="shot" loading="lazy" /></a>
+        {x.visual === "stack" ? (
+          <div class="split-img stack-box" role="img" aria-label={pf.stackBox.title}>
+            <div class="sb-outside">{pf.stackBox.outside}</div>
+            <div class="sb-site">
+              <div class="sb-head"><strong>{pf.stackBox.title}</strong><span>{pf.stackBox.site}</span></div>
+              <div class="sb-groups">
+                {pf.stackBox.groups.map((g) => (
+                  <div class="sb-group">
+                    <div class="sb-title">{g.title}</div>
+                    {g.items.map((it) => <div class="sb-item">{it}</div>)}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div class="sb-outside">{pf.stackBox.people}</div>
+          </div>
+        ) : (
+          <a class="shot-link split-img" href={go(x.links[x.links.length - 1].to)}>
+            <img src={shot(x.visual, "light")} alt={x.alt} class="shot" loading="lazy" />
+          </a>
+        )}
       </div>
     </section>
   ))}
@@ -135,6 +155,12 @@ const n = p.node;
         <ul class="points">{p.next.map((x) => <li>{x}</li>)}</ul>
         <a class="more" href={localizePath("/docs/platform/", locale)}>{p.guide}</a>
       </div>
+    </div>
+    <div class="wrap">
+      <section class="card sources">
+        <h4>{pf.sourcesTitle}</h4>
+        <ul>{PF_SOURCES.map((x) => <li><a href={x.href} rel="noopener" target="_blank">{x.label}</a></li>)}</ul>
+      </section>
     </div>
   </section>
 </Site>
@@ -190,4 +216,28 @@ const n = p.node;
   #node .head { flex: none; }
   .node-hw { margin-top: 8px; }
   .node-cards { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .fan p { margin: 0 0 4px; font-size: 14px; color: var(--muted); line-height: 1.45; }
+  .fan a { color: var(--link); text-decoration: none; }
+  .journey { display: flex; flex-direction: column; gap: 10px; }
+  .journey h3 { margin: 0; }
+  .journey-steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .journey-steps li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .journey-steps p { margin: 0; font-size: 15px; line-height: 1.6; }
+  .journey-n { font-family: var(--mono); font-size: 13px; color: var(--amber-on-light); padding-top: 3px; }
+  .split-text .plain { margin: 0; line-height: 1.7; }
+  .pf-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .pf-links a { color: var(--link); text-decoration: none; font-weight: 600; }
+  .stack-box { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+  .sb-outside { font-size: 14px; color: var(--muted); text-align: center; border: 1px dashed var(--line); border-radius: var(--radius); padding: 10px 14px; }
+  .sb-site { border: 2px solid var(--amber); border-radius: var(--radius); background: var(--surface); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .sb-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
+  .sb-head span { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .sb-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .sb-group { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; background: var(--paper); }
+  .sb-title { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--amber-on-light); }
+  .sb-item { font-size: 14px; line-height: 1.4; }
+  .sources { margin-top: 24px; gap: 10px; }
+  .sources h4 { margin: 0; font-size: 18px; }
+  .sources ul { margin: 0; padding-left: 20px; line-height: 1.8; }
+  .sources a { color: var(--link); text-decoration: none; overflow-wrap: anywhere; }
 </style>

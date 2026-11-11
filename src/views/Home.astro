@@ -36,7 +36,8 @@ const teaser = TEASER.map((slug) => libraryItems().find((i) => i.slug === slug))
 const shot = (name: string, theme: "light" | "dark") => `/docs-screens/${name}-${theme}.webp`;
 // where each block leads (the page without the locale prefix)
 const go = (to: string) => localizePath(to, locale);
-const layerLinks = ["/docs/platform/devices/nodes/", "/platform/#gateway", "/platform/#model", "/platform/#flow", "/platform/#processes", "/platform/#people"];
+// the six layers - their own sections on the Platform page, in the same order and numbering
+const layerLinks = ["/platform/#node", "/platform/#gateway", "/platform/#model", "/platform/#bus", "/platform/#processes", "/platform/#people"];
 // the "what it is" cards' links: the capabilities, the integrations and the AI, your equipment
 const audienceLinks = [go("/capabilities/"), go("/integrations/"), go("/your-equipment/")];
 const threadLinks = ["/docs/modules/energy/ledger/", "/platform/#processes", "/platform/#model", "/docs/extending/"];

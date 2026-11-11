@@ -290,6 +290,12 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   from the nodes' firmware (AHT20 / BMP280 / DS18B20, PCA9685 + INA226, the watchdog's 2 s); a 3D
   diorama per part (`make_folder_renders.py node-<id>`, `src/assets/platform/node-<id>.webp`, cut and
   faded like the stages), the three hardware cards under them (`ui.ts` `platform.node`).
+  The rest of `/platform/` (2026-11-11) - its texts in `src/i18n/platform/` (`types.ts`, uk the original,
+  en / de / es, `sources.ts`): the value's way with every step a link (devices -> /your-equipment/, nodes
+  #node, buses #node-bus, gateway #gateway, the bus #bus; the readers - #processes #model #people,
+  /integrations/#ai), one value's journey (25.8 C in an aquarium), the layers #gateway #model #bus
+  #processes #people in the home's order and numbers (the home's `layerLinks` lead to the same anchors),
+  #operations with the stack box (containers by groups, outside / people) instead of a screenshot, Sources.
   `/solutions/#hardware` - "What Nexus Edge runs on": the two layers, how to choose, the three pages
   (`ui.ts` `solutions.hardware`).
   Links inside a translated text - `lib/linkText.ts` `linkParts`: `[words](/site/path/)` (localized) or
@@ -348,7 +354,10 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   floors and the aquariums projected by the same render into a JSON beside it; a hover names a room, a click
   opens its card (an aquarium - its room's `aquarium.dashboard` card). Status dots - the worst of a card's
   own process and everything under it (`useProcessesLiveState`). A new storey: a `storey-*` scene with
-  `rooms=` in its cells' order, the webp + JSON into `ui/assets/`, a line in `maps.js`.
+  `rooms=` in its cells' order, the webp + JSON into `ui/assets/`, a line in `maps.js`. A card opens
+  through the app's router (`useAppNavigate` from core `src/navigation.js`, 2026-11-11), not
+  `location.hash` - every card gets a history entry of its own, so Back returns to the place left.
+- The header's and the footer's name - `PROJECT_NAME=Nexus Edge` (demo `.env`, `.env.example`).
 - The roles (`migrations/033_demo_roles.sql`, objects by names): Energy
   operator, Heating operator (their plants operated, the Ledger and the
   weather viewed), Aquarium keeper, Owner (everything viewed, no

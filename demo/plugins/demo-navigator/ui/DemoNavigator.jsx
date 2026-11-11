@@ -6,7 +6,8 @@ import { usePersistedState } from 'src/hooks/usePersistedState'
 import { packageT } from 'src/i18n'
 import { BUILDINGS } from './maps'
 import { BuildingMap } from './MapMode'
-import { buildTree, findByPath, openCard } from './navTree'
+import { useAppNavigate } from 'src/navigation'
+import { buildTree, cardPath, findByPath } from './navTree'
 import { NAV_CSS, StatusDot } from './parts'
 import StripMode from './StripMode'
 import TreeMode from './TreeMode'
@@ -60,11 +61,13 @@ export default function DemoNavigator() {
         : [],
     [tree],
   )
+  const go = useAppNavigate()
   const open = (node) => {
     setState({
       recent: [node.card.id, ...state.recent.filter((id) => id !== node.card.id)].slice(0, RECENT),
     })
-    openCard(node.card.id)
+    // a new history entry, as a link - Back returns to the Dashboard where it was left
+    go(cardPath(node.card.id))
   }
   const tabs = [
     ...zones

@@ -81,7 +81,5 @@ export const allNodes = (roots) => {
   return out
 }
 
-/** Opens a card on the Dashboard (the app's hash router - no router import in a plugin). */
-export const openCard = (id) => {
-  window.location.hash = `#/dashboard/${id}`
-}
+/** A card's page on the Dashboard - opened through the app's router (src/navigation useAppNavigate). */
+export const cardPath = (id) => `/dashboard/${id}`

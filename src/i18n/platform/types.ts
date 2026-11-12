@@ -22,7 +22,14 @@ export interface PfSection {
   // the docs' screenshot (/docs-screens/<shot>-<theme>.webp) or "stack" - the on-site diagram
   visual: string;
   alt: string;
+  // a 3D picture over the screenshot (src/assets/platform/plat-<name>.webp, 2026-11-12)
+  picture?: PfPicture;
   links: PfLink[];
+}
+
+export interface PfPicture {
+  name: string;
+  alt: string;
 }
 
 export interface PlatformContent {
@@ -31,7 +38,7 @@ export interface PlatformContent {
   diagramLead: string;
   steps: PfStep[]; // 01-05
   consumers: { title: string; text: string; items: PfLink[] }; // 06
-  journey: { title: string; lead: string; steps: string[] };
+  journey: { title: string; lead: string; picture: PfPicture; steps: string[] };
   sections: PfSection[];
   stackBox: { title: string; site: string; groups: { title: string; items: string[] }[]; outside: string; people: string };
   sourcesTitle: string;

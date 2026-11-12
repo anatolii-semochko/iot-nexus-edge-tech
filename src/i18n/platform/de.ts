@@ -4,7 +4,7 @@ import type { PlatformContent } from "./types";
 export const de: PlatformContent = {
   lead: "Eine Laufzeitumgebung vom Draht bis zur Entscheidung. Der Sensor an der Maschine, der Prozess, der sie steuert, der Bildschirm des Bedieners und der KI-Assistent arbeiten mit denselben Daten, auf einem Rechner vor Ort - und jede Schicht macht nur ihre eigene Arbeit.",
   diagramTitle: "Der Weg eines Werts",
-  diagramLead: "An einem Ende des Busses ein Rechner der Raspberry-Pi-Klasse, am anderen Knoten mit ihren Geräten (im Bild zu Aquarien gruppiert). Ein Wert durchläuft fünf Schritte, danach lesen ihn alle, die ihn brauchen, gleichzeitig. Klicken Sie auf einen Schritt, um mehr darüber zu lesen.",
+  diagramLead: "An einem Ende des Busses steht ein Rechner der Raspberry-Pi-Klasse, am anderen sitzen Knoten mit ihren Geräten (im Bild zu Aquarien gruppiert). Ein Wert durchläuft fünf Schritte, danach lesen ihn alle, die ihn brauchen, gleichzeitig. Klicken Sie auf einen Schritt, um mehr darüber zu lesen.",
   steps: [
     { title: "Geräte", text: "Sensoren und Aktoren - physisch oder simuliert", to: "/your-equipment/" },
     { title: "Knoten", text: "Steuerungen am Bus: STM32, ESP32", to: "#node" },
@@ -25,10 +25,11 @@ export const de: PlatformContent = {
   journey: {
     title: "Ein Beispiel: 25,8 °C im Wasser eines Aquariums",
     lead: "Wie aus einer Messung in Bruchteilen einer Sekunde eine Entscheidung, eine Zeile Historie und eine Zahl auf dem Bildschirm wird.",
+    picture: { name: "journey", alt: "Der Weg eines Werts: der Fühler im Aquarium, der Knoten darunter, Nachrichten über das orange CAN-Kabel zum Nexus-Edge-Schrank; von dort der Befehl zurück an die Heizung, das Verlaufsdiagramm, der Bildschirm des Bedieners und ein Smartphone" },
     steps: [
       "Ein DS18B20 im Wasser meldet seine Temperatur über 1-Wire; der Knoten unter dem Becken liest ihn mehrmals pro Sekunde, filtert das Rauschen und sieht: Das Wasser ist 0,2 °C kühler - eine Änderung über der Schwelle.",
-      "Der Knoten packt den Wert in einen CAN-Frame und schickt ihn über den Bus. Hätte sich nichts geändert, käme trotzdem sein Heartbeat - Stille auf dem Bus heißt \"alles stabil\", nicht \"etwas ist kaputt\".",
-      "Unser Device-Service auf dem Rechner nimmt den Frame an, erkennt Knoten und Gerät und übergibt an EdgeX keine Bytes, sondern einen Wert: \"Planted Aquascape, temperature, 25,8 °C, 08:14:03\".",
+      "Der Knoten packt den Wert in einen CAN-Frame und schickt ihn über den Bus. Hätte sich nichts geändert, käme trotzdem sein Heartbeat - Stille auf dem Bus heißt „alles stabil“, nicht „etwas ist kaputt“.",
+      "Unser Device-Service auf dem Rechner nimmt den Frame an, erkennt Knoten und Gerät und übergibt an EdgeX keine Bytes, sondern einen Wert: „Planted Aquascape, temperature, 25,8 °C, 08:14:03“.",
       "Der Wert wird zu einem Ereignis auf dem Ereignisbus. Woher er kam - CAN, MQTT oder die Simulation -, spielt keine Rolle mehr: Ab hier sehen alle denselben Eintrag.",
       "Der Prozess des Aquariums bekommt das Ereignis und schaltet den Heizer ein. Bevor der Befehl nach unten geht, prüft die Zustandsprüfung, dass Heizer und Kühler nie gleichzeitig laufen.",
       "Im selben Augenblick ändert sich die Zahl im Dashboard des Bedieners, der Wert landet in der Historie, der Befehl im Protokoll mit seinem Urheber - und der KI-Assistent sieht auf Nachfrage dasselbe wie der Mensch.",
@@ -51,6 +52,7 @@ export const de: PlatformContent = {
       ],
       visual: "devices-expanded",
       alt: "Die Seite Geräte: ein aufgeklapptes Gerät - Backend, EdgeX-Name, Wert und Einstellungen",
+      picture: { name: "gateway", alt: "Eine Tür: Die Kabel der Knoten (CAN), eines Kompressors (RS-485) und eines Wechselrichters (Ethernet), das WLAN eines Funkknotens sowie Preise und Wetter von außen führen durch eine beleuchtete Tür in den Schrank" },
       links: [
         { label: "Ohne Grenzen bei Bus und Hersteller", to: "/capabilities/#universal" },
         { label: "Geräte in der Dokumentation", to: "/docs/platform/devices/devices/" },
@@ -63,7 +65,7 @@ export const de: PlatformContent = {
       text: [
         "Über dem Gateway hält das System ein Modell des ganzen Standorts: welche Knoten es gibt, welche Geräte an jedem und in welcher Rolle, welche Prozesse sie nutzen, wie alles in Gebäude, Etagen und Räume gegliedert ist. Keine Zeichnung auf Papier - damit arbeiten die Prozesse, das Dashboard und die KI.",
         "Jeder Knoten und jedes Gerät im Modell kann physisch oder simuliert sein und wechselt im laufenden Betrieb. Ein simuliertes liefert die Werte, die ein echtes liefern würde, und nimmt dieselben Befehle an. So wird ein System gebaut und geprüft, bevor der erste Sensor gekauft ist, und so ersetzt der Zwilling einen defekten Knoten für einen Tag, ohne dass der Rest des Standorts es merkt.",
-        "Das Modell weiß auch, was nie geschehen darf. Zustandsregeln liegen am Knoten - etwa \"Heizer und Kühler laufen nie gleichzeitig\". Ein Befehl, der zu einem verbotenen Zustand führen würde, wird abgelehnt, bevor er die Hardware erreicht, egal von wem: von einem Menschen, einem Prozess oder der KI.",
+        "Das Modell weiß auch, was nie geschehen darf. Zustandsregeln liegen am Knoten - etwa „Heizer und Kühler laufen nie gleichzeitig“. Ein Befehl, der zu einem verbotenen Zustand führen würde, wird abgelehnt, bevor er die Hardware erreicht, egal von wem: von einem Menschen, einem Prozess oder der KI.",
       ],
       points: [
         "Physisch / simuliert für jeden Knoten, ohne Neustart umgeschaltet",
@@ -94,6 +96,7 @@ export const de: PlatformContent = {
       ],
       visual: "live-events",
       alt: "Live-Ereignisse: Werte, Befehle und Meldungen in dem Moment, in dem sie geschehen",
+      picture: { name: "bus", alt: "Der Ereignisring: Werte und Befehle laufen auf ihm um; ein Prozess, die Verlaufsdatenbank, die Protokolle und ein Bildschirm hören mit, ein Knoten am Bus speist ihn" },
       links: [
         { label: "Live-Ereignisse", to: "/docs/platform/logs/live-events/" },
         { label: "Protokolle", to: "/docs/platform/logs/logs/" },

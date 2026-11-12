@@ -25,6 +25,7 @@ export const es: PlatformContent = {
   journey: {
     title: "Un ejemplo: 25,8 °C en el agua de un acuario",
     lead: "Cómo una medida se convierte, en una fracción de segundo, en una decisión, una línea de historia y una cifra en la pantalla.",
+    picture: { name: "journey", alt: "El camino de un valor: la sonda en el acuario, el nodo bajo él, los mensajes por el cable CAN naranja hasta el armario de Nexus Edge; de él, la orden de vuelta al calentador, el gráfico del historial, la pantalla del operador y un móvil" },
     steps: [
       "Un DS18B20 en el agua da su temperatura por 1-Wire; el nodo bajo el acuario lo lee varias veces por segundo, quita el ruido y ve el agua 0,2 °C más fría: un cambio por encima de su umbral.",
       "El nodo mete el valor en una trama CAN y lo envía por el bus. Si nada hubiera cambiado, enviaría igualmente su latido: el silencio en el bus significa \"todo estable\", no \"algo se rompió\".",
@@ -51,6 +52,7 @@ export const es: PlatformContent = {
       ],
       visual: "devices-expanded",
       alt: "La página Dispositivos: un dispositivo desplegado, con su backend, su nombre en EdgeX, su valor y sus ajustes",
+      picture: { name: "gateway", alt: "Una sola puerta: los cables de los nodos (CAN), de un compresor (RS-485) y de un inversor (Ethernet), el Wi-Fi de un nodo inalámbrico y los precios y el tiempo de fuera entran en el armario por una puerta iluminada" },
       links: [
         { label: "Sin límites de bus ni fabricante", to: "/capabilities/#universal" },
         { label: "Los dispositivos en la documentación", to: "/docs/platform/devices/devices/" },
@@ -94,6 +96,7 @@ export const es: PlatformContent = {
       ],
       visual: "live-events",
       alt: "Eventos en vivo: valores, órdenes y mensajes en el momento en que ocurren",
+      picture: { name: "bus", alt: "El anillo de eventos: los valores y las órdenes circulan por él; un proceso, la base del historial, los registros y una pantalla lo escuchan, y un nodo del bus lo alimenta" },
       links: [
         { label: "Eventos en vivo", to: "/docs/platform/logs/live-events/" },
         { label: "Registros", to: "/docs/platform/logs/logs/" },

@@ -51,7 +51,7 @@ export const de: HardwareContent = {
           "title": "Milliarden Chips seit 2007",
           "paragraphs": [
             "ST brachte den ersten STM32 2007 heraus - einer der ersten Mikrocontroller mit dem damals brandneuen Arm-Kern Cortex-M3. Acht Jahre später verließ der milliardste das Werk; inzwischen liegt die Zahl weit über zehn Milliarden.",
-            "Genau wegen dieser Größenordnung haben wir ihn gewählt. Ein Bauteil, das in Millionen Produkten steckt, ist bis zum letzten Register dokumentiert, in jedem Klima erprobt, bei jedem Distributor auf Lager - und welches Problem Sie auch treffen, jemand hat es vor Ihnen getroffen und die Lösung aufgeschrieben."
+            "Genau wegen dieser Größenordnung haben wir ihn gewählt. Ein Bauteil, das in Millionen Produkten steckt, ist bis zum letzten Register dokumentiert, in jedem Klima erprobt, bei jedem Distributor auf Lager - und auf welches Problem Sie auch stoßen, jemand ist vor Ihnen darauf gestoßen und hat die Lösung aufgeschrieben."
           ]
         },
         {
@@ -124,7 +124,7 @@ export const de: HardwareContent = {
           "title": "Schnell genug für die echte Welt",
           "paragraphs": [
             "Ein Mikrocontroller antwortet auf ein Signal in deutlich unter einer Mikrosekunde - kein Betriebssystem entscheidet, wann er an der Reihe ist. Timer erzeugen die PWM für eine Pumpe oder ein Licht in Hardware, DMA schiebt die Messwerte in den Speicher, während der Prozessor ruht.",
-            "Das macht ihn sicher: meldet ein Schwimmerschalter, dass der Tank voll ist, stoppt der Knoten die Pumpe selbst, sofort - er wartet nicht, bis eine Nachricht zu einem Server und zurück gereist ist."
+            "Das macht ihn sicher: Meldet ein Schwimmerschalter, dass der Tank voll ist, stoppt der Knoten die Pumpe selbst, sofort - er wartet nicht, bis eine Nachricht zu einem Server und zurück gereist ist."
           ]
         },
         {
@@ -174,9 +174,9 @@ export const de: HardwareContent = {
       role: {
         title: "In Nexus Edge",
         points: [
-          "Eigene Firmware (PlatformIO): der Knoten meldet der Plattform seine Geräte, führt ihre Befehle aus - und erledigt seine Aufgabe weiter, wenn die Plattform nicht da ist.",
+          "Eigene Firmware (PlatformIO): Der Knoten meldet der Plattform seine Geräte, führt ihre Befehle aus - und erledigt seine Aufgabe weiter, wenn die Plattform nicht da ist.",
           "Der CAN-Bus: kabelgebunden und robust, Hunderte Meter, viele Knoten an einem Adernpaar.",
-          "Ein Knoten bedient viele einfache Geräte: ein Sensor, ein Relais oder eine Pumpe braucht keinen eigenen Controller.",
+          "Ein Knoten bedient viele einfache Geräte: Ein Sensor, ein Relais oder eine Pumpe braucht keinen eigenen Controller.",
           "Die Echtzeitarbeit an der Maschine (die Dosis einer Pumpe, die Rampe eines Lichts, eine Sicherheitsabschaltung) macht der Knoten - die Plattform plant und überwacht.",
         ],
       },
@@ -201,7 +201,7 @@ export const de: HardwareContent = {
       what: {
         title: "Was es ist",
         paragraphs: [
-          "Wie der STM32 ein ganzer Computer auf einem Chip - plus Funk: er verbindet sich mit dem WLAN der Anlage, spricht über Bluetooth mit einem Handy oder direkt mit einem anderen ESP32, ohne Router dazwischen.",
+          "Wie der STM32 ein ganzer Computer auf einem Chip - plus Funk: Er verbindet sich mit dem WLAN der Anlage, spricht über Bluetooth mit einem Handy oder direkt mit einem anderen ESP32, ohne Router dazwischen.",
           "Die Chips von Espressif stecken in Hunderten Millionen Geräten - smarten Steckdosen und Lampen, Sensoren, Kameras, Haushaltsgeräten. Die Boards gibt es in jeder Größe: vom Fingernagel mit USB-C bis zum Board mit Kamera, Display oder Akkulader.",
         ],
       },
@@ -254,13 +254,13 @@ export const de: HardwareContent = {
           title: "Wo keine Kabel hinkommen",
           paragraphs: [
             "Ein Sensor in der hintersten Ecke eines Feldes, an einer drehenden oder fahrenden Maschine, im Freien, in einem gemieteten Gebäude, dessen Wände nicht geöffnet werden dürfen, eine temporäre Installation - ein drahtloser Knoten ist in Minuten aufgestellt und bei Bedarf versetzt.",
-            "Mit Batterie: im Tiefschlaf braucht der ESP32 Mikroampere, und sein Ultra-Low-Power-Koprozessor liest einen Sensor, während die Hauptkerne schlafen. Ein Knoten, der alle paar Minuten meldet, läuft monatelang mit einer Batterie, mit einem kleinen Solarmodul noch länger.",
+            "Mit Batterie: Im Tiefschlaf braucht der ESP32 Mikroampere, und sein Ultra-Low-Power-Koprozessor liest einen Sensor, während die Hauptkerne schlafen. Ein Knoten, der alle paar Minuten meldet, läuft monatelang mit einer Batterie, mit einem kleinen Solarmodul noch länger.",
           ],
         },
         {
           title: "Auf mobilen Geräten",
           paragraphs: [
-            "Auf einem Fahrzeug, einem Wagen, einem tragbaren Messgerät oder einem Wearable: der Knoten verbindet sich mit jedem bekannten WLAN, das er trifft, oder spricht über Bluetooth mit einem Handy und schickt seine Daten darüber weiter.",
+            "Auf einem Fahrzeug, einem Wagen, einem tragbaren Messgerät oder einem Wearable: Der Knoten verbindet sich mit jedem bekannten WLAN, das er trifft, oder spricht über Bluetooth mit einem Handy und schickt seine Daten darüber weiter.",
           ],
         },
         {
@@ -345,7 +345,7 @@ export const de: HardwareContent = {
       role: {
         title: "In Nexus Edge",
         points: [
-          "Eigene Firmware: der Knoten verbindet sich mit dem MQTT-Broker der Plattform, seine Geräte werden über ihre Rollen gefunden.",
+          "Eigene Firmware: Der Knoten verbindet sich mit dem MQTT-Broker der Plattform, seine Geräte werden über ihre Rollen gefunden.",
           "Drahtlos - kein Bus zu verlegen; dasselbe Modell von Knoten und Geräten wie am CAN.",
           "Dieselben Regeln: jeder Wert und jeder Befehl im Protokoll, der Knoten simuliert, solange die Hardware fehlt.",
           "Wo ein Kabel einfach ist - ein STM32-Knoten am CAN; wo nicht - ein ESP32; beide in einem System.",
@@ -353,7 +353,7 @@ export const de: HardwareContent = {
       },
       examples: {
         title: "Läuft auf ESP32",
-        items: [{ name: "KI-Kamera", text: "Eine experimentelle WLAN-Kamera: ein Taster sendet ein Bild, die kurze Antwort des KI-Analysators kommt auf ihr Display zurück.", slug: "node-ai-camera" }],
+        items: [{ name: "KI-Kamera", text: "Eine experimentelle WLAN-Kamera: Ein Taster sendet ein Bild, die kurze Antwort des KI-Analysators kommt auf ihr Display zurück.", slug: "node-ai-camera" }],
       },
     },
     "raspberry-pi": {
@@ -474,7 +474,7 @@ export const de: HardwareContent = {
         title: "In Nexus Edge",
         points: [
           "Der ganze Stack in Docker-Containern - dieselben Images auf einem Raspberry Pi und auf einem Server.",
-          "Er arbeitet ohne Internet: die Steuerung bleibt vor Ort, externe Dienste (Wetter, Preise, die KI) kommen obendrauf.",
+          "Er arbeitet ohne Internet: Die Steuerung bleibt vor Ort, externe Dienste (Wetter, Preise, die KI) kommen obendrauf.",
           "Von einem eigenen Knoten überwacht: Der Steuerknoten am CAN-Bus startet einen hängenden Rechner neu.",
         ],
       },

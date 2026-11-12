@@ -25,6 +25,7 @@ export const en: PlatformContent = {
   journey: {
     title: "An example: 25.8 °C in an aquarium's water",
     lead: "How one reading becomes, in a fraction of a second, a decision, a line of history and a figure on a screen.",
+    picture: { name: "journey", alt: "One value's way: the probe in the aquarium, the node under it, messages on the orange CAN cable to the Nexus Edge cabinet; from it the command back to the heater, the history's chart, the operator's screen and a phone" },
     steps: [
       "A DS18B20 in the water reports its temperature over 1-Wire; the node under the tank reads it several times a second, drops the noise and sees the water 0.2 °C cooler - a change above its threshold.",
       "The node puts the value into a CAN frame and sends it down the bus. Had nothing changed, it would still send its heartbeat - silence on the bus means \"all steady\", not \"something broke\".",
@@ -51,6 +52,7 @@ export const en: PlatformContent = {
       ],
       visual: "devices-expanded",
       alt: "The Devices page: a device expanded - its backend, its EdgeX name, its value and settings",
+      picture: { name: "gateway", alt: "One door: the cables of the nodes (CAN), a compressor (RS-485) and an inverter (Ethernet), a wireless node's Wi-Fi and the prices and weather from outside all enter the cabinet through one lit door" },
       links: [
         { label: "No limits by bus or vendor", to: "/capabilities/#universal" },
         { label: "Devices in the docs", to: "/docs/platform/devices/devices/" },
@@ -94,6 +96,7 @@ export const en: PlatformContent = {
       ],
       visual: "live-events",
       alt: "Live events: values, commands and messages the moment they happen",
+      picture: { name: "bus", alt: "The ring of events: values and commands travel round it; a process, the history's database, the logs and a screen listen to it, a node on the bus feeds it" },
       links: [
         { label: "Live events", to: "/docs/platform/logs/live-events/" },
         { label: "Logs", to: "/docs/platform/logs/logs/" },

@@ -26,6 +26,9 @@ const shot = (name: string, theme: "light" | "dark") => `/docs-screens/${name}-$
 // the node layer: a picture per part (src/assets/platform/node-<id>.webp), the hardware pages under it
 const nodePics = import.meta.glob<{ default: ImageMetadata }>("../assets/platform/node-*.webp", { eager: true });
 const nodePic = (id: string) => nodePics[`../assets/platform/node-${id}.webp`]?.default;
+// the 3D pictures of the value's way and the layers (2026-11-12): src/assets/platform/plat-<name>.webp
+const platPics = import.meta.glob<{ default: ImageMetadata }>("../assets/platform/plat-*.webp", { eager: true });
+const platPic = (name: string) => platPics[`../assets/platform/plat-${name}.webp`]?.default;
 const hw = hardware(locale);
 const n = p.node;
 ---
@@ -68,6 +71,7 @@ const n = p.node;
       <div class="journey">
         <h3>{pf.journey.title}</h3>
         <p class="plain">{pf.journey.lead}</p>
+        {platPic(pf.journey.picture.name) && <Image src={platPic(pf.journey.picture.name)!} alt={pf.journey.picture.alt} widths={[720, 1080, 1440, 1800]} sizes="(max-width: 1200px) 94vw, 1100px" class="journey-pic" />}
         <ol class="journey-steps">
           {pf.journey.steps.map((x, i) => <li><span class="journey-n">{String(i + 1).padStart(2, "0")}</span><p>{x}</p></li>)}
         </ol>
@@ -132,6 +136,13 @@ const n = p.node;
             </div>
             <div class="sb-outside">{pf.stackBox.people}</div>
           </div>
+        ) : x.picture && platPic(x.picture.name) ? (
+          <div class="split-img pf-visuals">
+            <Image src={platPic(x.picture.name)!} alt={x.picture.alt} widths={[560, 840, 1120]} sizes="(max-width: 900px) 92vw, 600px" class="pf-pic" />
+            <a class="shot-link" href={go(x.links[x.links.length - 1].to)}>
+              <img src={shot(x.visual, "light")} alt={x.alt} class="shot" loading="lazy" />
+            </a>
+          </div>
         ) : (
           <a class="shot-link split-img" href={go(x.links[x.links.length - 1].to)}>
             <img src={shot(x.visual, "light")} alt={x.alt} class="shot" loading="lazy" />
@@ -194,6 +205,9 @@ const n = p.node;
   .split.flip { flex-direction: row-reverse; }
   .split-text { flex: 1 1 400px; display: flex; flex-direction: column; gap: 16px; }
   .split-img { flex: 1 1 560px; min-width: 0; width: auto; }
+  .pf-visuals { display: flex; flex-direction: column; gap: 20px; }
+  .pf-pic { width: 100%; max-width: 560px; height: auto; align-self: center; }
+  .journey-pic { width: 100%; max-width: 1100px; height: auto; align-self: center; margin: 8px 0 4px; }
   .white { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .points { margin: 0; padding-left: 20px; line-height: 1.8; color: #2b3846; }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }

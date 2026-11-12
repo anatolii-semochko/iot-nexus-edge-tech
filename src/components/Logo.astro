@@ -1,22 +1,19 @@
 ---
-// The mark - logo concept 01 "Nexus node" (chosen 2026-10-17): one hub
-// joining devices, processes and people; in 3D since 2026-11-01 (Blender,
-// ../images/logo/make_logo_3d.py - the same geometry as logo-mark.svg, which
-// stays the favicon). `tone` - the nodes for a dark ground (light) or a light
-// one (dark); the hub is always the signal amber.
+// The mark - logo concept 01 "Nexus node" (chosen 2026-10-17): one hub joining devices, processes and
+// people; in 3D - the yellow hub, three blue nodes, white connectors darkening to their ends (2026-11-12,
+// iot images/dashboard/v2/make_folder_renders.py scene `logo-single`) - one image on a light and a dark
+// ground alike. logo-mark.svg - the same in flat colours (the docs' logo, the favicon).
 import { Image } from "astro:assets";
-import onDark from "../assets/logo-3d-light.png";
-import onLight from "../assets/logo-3d-dark.png";
+import mark from "../assets/logo-3d-blue.png";
 
 interface Props {
   size?: number;
-  tone?: "light" | "dark";
   label?: string;
 }
-const { size = 28, tone = "light", label } = Astro.props;
+const { size = 28, label } = Astro.props;
 ---
 <Image
-  src={tone === "light" ? onDark : onLight}
+  src={mark}
   width={size}
   height={size}
   densities={[1, 2, 3]}

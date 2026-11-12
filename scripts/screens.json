@@ -1,5 +1,0 @@
-[
-  { "name": "dashboard", "path": "/dashboard", "width": 1440, "height": 813 },
-  { "name": "aquarium-panel", "path": "/dashboard", "clickText": "Planted Tank", "width": 1440, "height": 813 },
-  { "name": "ai-assistant", "path": "/ai-assistant", "clickText": "Planted Tank health", "width": 1440, "height": 813 }
-]

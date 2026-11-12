@@ -37,7 +37,7 @@ export const de: IntegrationsContent = {
     title: "Eine ganze Anlage als ein intelligenter Knoten",
     lead: "Nexus Edge muss nicht die Spitze des Systems sein. Eine Anlage mit eigener Steuerung, Sicherheit und Historie kann selbst Knoten eines größeren Systems sein - einer Gruppe von Anlagen, des SCADA oder ERP eines Unternehmens, eines KI-Agenten -, nimmt Befehle von oben an und hält dabei ihre eigenen Regeln.",
     items: [
-      { status: "live", text: "MCP: ein externer KI-Agent liest die Anlage und schlägt Änderungen vor oder wendet sie an - Konfiguration, Befehle, Installation - mit der Zugriffsstufe, die die Anlage ihm gegeben hat." },
+      { status: "live", text: "MCP: Ein externer KI-Agent liest die Anlage und schlägt Änderungen vor oder wendet sie an - Konfiguration, Befehle, Installation - mit der Zugriffsstufe, die die Anlage ihm gegeben hat." },
       { status: "live", text: "Die REST-API: dieselben Aktionen wie die Oberfläche, mit den Rechten eines Benutzers." },
       { status: "live", text: "Die Sicherheitsregeln bleiben lokal: ein externer Befehl, der eine verletzen würde, wird vor Ort abgewiesen - egal, wer ihn sendet." },
       { status: "possible", text: "Werte und Ereignisse nach oben über MQTT oder an OPC UA / SCADA über die Export-Services von EdgeX." },

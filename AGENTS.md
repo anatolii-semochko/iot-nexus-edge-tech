@@ -81,16 +81,13 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
 - `/site-content` (Claude command, planned - stage E) - update the
   content from the Nexus Edge changes since the last sync, with the
   glossary and tone rules.
-- `/capture-screens` (iot `.claude/commands/`) - re-takes the screenshots
-  from the demo: `scripts/capture-screens.mjs` - every frame of
-  `scripts/screens.json` ({name, path, width, height, themes?, clickText?,
-  waitMs?, js?}) as an anonymous demo visitor (a fresh headless Chrome
-  profile, closed over CDP), into `src/assets/screens/<name>.png`
-  (`-dark` for a dark frame); `.env` `CAPTURE_DEMO_URL`,
-  `CAPTURE_CHROME_BIN`, `CAPTURE_DEBUG_PORT`. The NE UI is multilingual
-  since 2026-10-31 (en, uk, de, es - the same as the site; the visitor's
-  choice in localStorage `ne-lang`) - the frames are to be taken per
-  language (the script still takes one, in English). Videos - later.
+- `/capture-screens` (iot `.claude/commands/`) - re-takes the guide's screenshots (below), which are
+  the site's too (`/docs-screens/`, copied by `sync-docs.mjs`). The site's own set
+  (`scripts/capture-screens.mjs`, `src/assets/screens/`) was removed 2026-11-12 - nothing used it.
+- The core README's GIF (2026-11-12) - `scripts/capture-readme-gif.mjs`: a scripted walk (Dashboard,
+  the navigator, the energy field, heating, the AI Assistant) signed in as the guide's account, in English
+  and the light theme, into `NEXUS_EDGE_PATH/docs/readme/demo-walk.gif` (ImageMagick `CAPTURE_CONVERT_BIN`:
+  960 px, 160 colours, ~0.8 MB). The walk follows the demo's cards - change it with the demo.
 - The guide's screenshots (2026-10-31) - `scripts/capture-docs-screens.mjs`:
   the frames of `NEXUS_EDGE_PATH/docs/guide/_screens/screens.json` ({name,
   path, width?, height?, click?: [texts], js?, waitMs?, clip?: selector})
@@ -218,11 +215,13 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
 - `src/components/` - `Logo` (concept 01 "Nexus node"), `Header` (on a
   phone the sections scroll sideways under the brand), `LanguageSwitcher`
   (a native `<details>` menu - no script to open), `Footer`.
-- The logo in 3D (2026-11-01): `../images/logo/make_logo_3d.py`
-  (`blender -b -P make_logo_3d.py -- 1024 128 <light|dark>`) - the same
-  geometry as `Logo.astro`, glossy nodes, the amber hub; used by the demo
-  (nexus-edge `apps/ui/src/assets/brand/mark-3d-*.png`, 128 px, trimmed
-  square). The demo's logo links back here (`HOME_URL`/`HOME_LANGS` in
+- The logo in 3D (2026-11-12, replaces the two-tone one of 2026-11-01): the yellow hub, three blue
+  nodes, white connectors darkening to their ends - one image for every ground (`src/assets/logo-3d-blue.png`,
+  `Logo.astro`); rendered by `../images/dashboard/v2/make_folder_renders.py` scene `logo-single` (the model
+  `ne_logo_blue`, the pictures' connections standard - `../images/dashboard/PICTURES.md` 13). The flat one in
+  the same colours: `src/assets/logo-mark.svg` (the docs' logo) and `public/favicon.svg`; `favicon.ico`,
+  `apple-touch-icon.png` and the logo in `og-image.png` from the 3D render. The demo uses the same
+  (nexus-edge `apps/ui/src/assets/brand/mark-3d.png`). The demo's logo links back here (`HOME_URL`/`HOME_LANGS` in
   `demo/.env`); the site's demo links stay in the same tab (the user,
   2026-11-01).
 - `src/styles/global.css` - the design tokens (design B "Blueprint": light

@@ -5,8 +5,8 @@
 //
 //   node scripts/capture-docs-screens.mjs [name ...]   (no names - every frame)
 //
-// Config (.env / the environment): CAPTURE_DEMO_URL, CAPTURE_CHROME_BIN, CAPTURE_DEBUG_PORT (as
-// capture-screens.mjs); CAPTURE_DOCS_USER, CAPTURE_DOCS_PASSWORD - the account the shots are taken as
+// Config (.env / the environment): CAPTURE_DEMO_URL, CAPTURE_CHROME_BIN, CAPTURE_DEBUG_PORT;
+// CAPTURE_DOCS_USER, CAPTURE_DOCS_PASSWORD - the account the shots are taken as
 // (never printed); NEXUS_EDGE_PATH. The account's interface language is set to English for the shots and
 // put back after.
 // A frame: { name, path, width?, height?, click?: [texts to click in turn], js?: run before the shot,

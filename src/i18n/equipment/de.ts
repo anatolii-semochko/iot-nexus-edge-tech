@@ -66,7 +66,7 @@ export const de: EquipmentContent = {
     ],
     gets: [
       { status: "live", text: "Zeitpläne und Regelkreise - nach Uhrzeit, Preisen, Wetter, dem Zustand einer anderen Maschine." },
-      { status: "live", text: "Schutz: ein verbotener Zustand wird abgewiesen, bevor er die Maschine erreicht." },
+      { status: "live", text: "Schutz: Ein verbotener Zustand wird abgewiesen, bevor er die Maschine erreicht." },
       { status: "live", text: "Historie, Alarme nach Stufe und Gruppe, jeder Befehl mit seinem Urheber." },
       { status: "live", text: "Energie und Geld: was jede Maschine verbraucht hat und was es kostete." },
       { status: "live", text: "Der KI-Assistent - liest die Maschinen und schlägt Änderungen in den Rechten vor, die Sie ihm gegeben haben." },

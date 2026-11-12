@@ -3,7 +3,7 @@
 # apps/ui with this stack's plugins - the aquarium's, then this project's own on top, linked into one
 # folder the way apps/ui/Dockerfile copies them - and /api, /ws sent to the running stack's UI (its nginx).
 # A change in apps/ui, devices/ or a plugin shows in the browser at once; no image rebuild. The stack
-# itself (`make up`) must be running. Settings - .env: UI_DEV_PORT (the dev server, default 8092),
+# itself (`make up`) must be running. The aquarium's guide part - on the Docs page too. Settings - .env: UI_DEV_PORT (the dev server, default 8092),
 # UI_PORT (the stack's UI it proxies to), NEXUS_EDGE_SOURCE_PATH, AQUARIUM_PATH.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -31,6 +31,8 @@ for dir in "$AQUARIUM"/plugins/*/ "$PWD"/plugins/*/; do
 done
 
 export UI_PLUGINS_DIR="$PWD/$PLUGINS"
+# the aquarium's guide pages over the core's (the Docs page, as the image copies them)
+export UI_GUIDE_PART_DIR="$AQUARIUM/docs/guide"
 export UI_DEV_PROXY="http://localhost:${UI_PORT}"
 export UI_DEV_PORT="$DEV_PORT"
 export VITE_PROJECT_NAME="$(env_get PROJECT_NAME)"

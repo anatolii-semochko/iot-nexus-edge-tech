@@ -10,7 +10,8 @@
 // (never printed); NEXUS_EDGE_PATH. The account's interface language is set to English for the shots and
 // put back after.
 // A frame: { name, path, width?, height?, click?: [texts to click in turn], js?: run before the shot,
-// waitMs?, clip?: a CSS selector - the shot cropped to that element (clipLast: true - its last match, the
+// waitMs?, scale?: the clip rendered that many times larger (a small element, sharp - default 1),
+// clip?: a CSS selector - the shot cropped to that element (clipLast: true - its last match, the
 // topmost of stacked popups), steps?: [{ click: text } | { js: expression } | { wait: ms }] - in order, after `click`
 // and before `js` (a popup opened by an icon button, then its tab) }.
 import { spawn, execFileSync } from "node:child_process";
@@ -118,7 +119,7 @@ async function shoot(frame, theme) {
     let clip;
     if (frame.clip) {
       const r = await evaluate(`(() => { const all = [...document.querySelectorAll(${JSON.stringify(frame.clip)})]; const e = ${frame.clipLast ? "all.pop()" : "all[0]"}; if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.x, y: b.y, width: b.width, height: b.height } })()`);
-      if (r) clip = { ...r, scale: 1 };
+      if (r) clip = { ...r, scale: frame.scale ?? 1 };
       else console.warn(`  ${frame.name}: clip ${frame.clip} not found`);
     }
     const shot = await send("Page.captureScreenshot", { format: "png", ...(clip ? { clip } : {}) });

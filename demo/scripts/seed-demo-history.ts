@@ -28,7 +28,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { CALIBRATION_POINTS, DEFAULTS, dueBefore, fixed, share, visitOn, daysToNext, type Config } from "../plugins/demo-maintenance/process.ts";
+import { calibrationData, DEFAULTS, dueBefore, fixed, share, visitOn, daysToNext, type Config } from "../plugins/demo-maintenance/process.ts";
 
 const AQUARIUM = path.resolve(process.env.AQUARIUM_PATH ?? "../../nexus-edge-aquarium");
 const mod = (p: string) => import(pathToFileURL(path.join(AQUARIUM, p)).href);
@@ -259,7 +259,7 @@ for (const control of input.controls as Any[]) {
     if (calibrationDue.length > 0 && !(share(`leave:${v.date}:${control.id}:calibration`) < cfg.leaveShare)) {
       calibrationDue.forEach((p, k) => {
         const t = v.t + 15 * 60_000 + k * 90_000;
-        const data = JSON.stringify({ points: CALIBRATION_POINTS[p] ?? [], by: "service visit" });
+        const data = JSON.stringify(calibrationData(p, `${iso(t).slice(0, 10)} ${p}`));
         calibrations.push(`(${control.nodeId}, ${sqlText(p)}, ${sqlText(iso(t))}, ${sqlText(data)}::jsonb, ${technician ?? "NULL"})`);
         lastCal[p] = iso(t);
       });

@@ -67,7 +67,33 @@ const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 export const PROBE_KEYS: Record<string, string> = { pH: "ph", EC: "ec", NO3: "no3", NH4: "nh4", DO: "do" };
 // the notifications looked through at the end of a visit - a page of the list (the API's largest)
 const NOTIFICATIONS_PAGE = 100;
+// the reference solutions a technician calibrates each probe with
 export const CALIBRATION_POINTS: Record<string, number[]> = { ph: [7, 4], ec: [1413], no3: [10, 100], nh4: [1, 10], do: [100] };
+
+/**
+ * A visit's calibration record as the calibration wizard saves it (aquarium ProbeCalibrationWizard.jsx): each
+ * point - the probe's reading in the reference solution and the reference, then the correction (one point -
+ * an offset; two - slope and offset). The reading drifts a little from the reference (within +-3 %), the same
+ * for the same `seed` (a visit's day and probe) - so the live visits and the seeded past agree.
+ */
+export function calibrationData(probe: string, seed: string): Record<string, unknown> {
+  let h = 2166136261;
+  for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  const drift = ((h % 1000) / 1000 - 0.5) * 0.06; // -3 % .. +3 %
+  const points = (CALIBRATION_POINTS[probe] ?? []).map((reference, k) => ({
+    reading: Math.round(reference * (1 + drift + k * drift * 0.15) * 1000) / 1000,
+    reference,
+  }));
+  const r3 = (v: number) => Math.round(v * 1000) / 1000;
+  let fit: { slope: number; offset: number } | null = null;
+  if (points.length === 1) fit = { slope: 1, offset: r3(points[0].reference - points[0].reading) };
+  if (points.length >= 2) {
+    const [a, b] = points;
+    const slope = (b.reference - a.reference) / (b.reading - a.reading);
+    fit = { slope: r3(slope), offset: r3(a.reference - slope * a.reading) };
+  }
+  return { points, ...(fit ?? {}), by: "service visit" };
+}
 
 // A step of a visit: a request (as the person, or reading as the process), a wait, a poll, or steps made
 // when it is reached (a loop over the sensors' answers).
@@ -230,7 +256,7 @@ export default function registerDemoMaintenance(register: Any, { apiClient, logg
           label: `${name}: ${label} probe calibration`,
           path: "/aquarium-calibrations",
           method: "POST",
-          body: { aquariumNodeId: control.node_id, probe, data: { points: CALIBRATION_POINTS[probe] ?? [], by: "service visit" } },
+          body: { aquariumNodeId: control.node_id, probe, data: calibrationData(probe, `${new Date().toISOString().slice(0, 10)} ${probe}`) },
         });
       }
       steps.push({ t: "done", label: `${name}: probes calibrated (${calibrationDue.join(", ")})` });

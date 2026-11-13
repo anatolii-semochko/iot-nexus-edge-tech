@@ -90,7 +90,8 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   960 px, 160 colours, ~0.8 MB). The walk follows the demo's cards - change it with the demo.
 - The guide's screenshots (2026-10-31) - `scripts/capture-docs-screens.mjs`:
   the frames of `NEXUS_EDGE_PATH/docs/guide/_screens/screens.json` ({name,
-  path, width?, height?, click?: [texts], js?, waitMs?, clip?: selector})
+  path, width?, height?, click?: [texts], js?, waitMs?, clip?: selector, scale?: a small clip rendered
+  larger and sharp})
   from the demo, signed in (`CAPTURE_DOCS_USER` / `CAPTURE_DOCS_PASSWORD` -
   the test account; the account's language set to English for the run and
   put back), each in the light and the dark theme, as

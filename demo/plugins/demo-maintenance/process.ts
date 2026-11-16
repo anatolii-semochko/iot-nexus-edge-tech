@@ -67,6 +67,10 @@ const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 export const PROBE_KEYS: Record<string, string> = { pH: "ph", EC: "ec", NO3: "no3", NH4: "nh4", DO: "do" };
 // the notifications looked through at the end of a visit - a page of the list (the API's largest)
 const NOTIFICATIONS_PAGE = 100;
+// a fertilizer bottle's level sensor reads below this when the bottle is empty (the model's sensor: 300
+// empty, 3700 full)
+const EMPTY_RAW_BELOW = 400;
+
 // the reference solutions a technician calibrates each probe with
 export const CALIBRATION_POINTS: Record<string, number[]> = { ph: [7, 4], ec: [1413], no3: [10, 100], nh4: [1, 10], do: [100] };
 
@@ -332,16 +336,30 @@ export default function registerDemoMaintenance(register: Any, { apiClient, logg
     const steps: Step[] = [
       // the levels: empty bottles, then a portion of water at a time
       { t: "write", label: `${name}: bottles emptied (model)`, ...command(sim.id, "emptyBottle", { channels: selected }) },
-      { t: "wait", ms: cfg.sensorSettleMs },
+      // the level sensors show the bottles empty before the calibration starts (its point 0)
+      { t: "until", label: `${name}: bottles read empty`, check: async () => {
+          const ch: Any[] = (await dosingState()).channels ?? [];
+          return selected.every((i) => ch[i] && ch[i].raw !== null && Number(ch[i].raw) < EMPTY_RAW_BELOW);
+        }, pollMs: 2000, timeoutMs: 120_000 },
       { t: "write", label: `${name}: level calibration started`, ...command(dosing.id, "levelCalStart", { channels: selected, portionMl }) },
       { t: "until", label: `${name}: level calibration started`, check: async () => Boolean((await dosingState()).levelCal), pollMs: 2000, timeoutMs: 60_000 },
+      // point 0 recorded (the empty bottles) before the first portion
+      { t: "until", label: `${name}: empty point recorded`, check: async () => {
+          const lc = (await dosingState()).levelCal;
+          return Boolean(lc) && (lc.pending ?? []).every((n: number) => n <= 0);
+        }, pollMs: 2000, timeoutMs: 120_000 },
     ];
     for (let k = 0; k < portions; k++) {
       steps.push(
         { t: "write", label: `${name}: ${portionMl} ml poured (model)`, ...command(sim.id, "addToBottle", { channels: selected, ml: portionMl, water: true }) },
         { t: "wait", ms: cfg.sensorSettleMs },
         { t: "write", label: `${name}: level point`, ...command(dosing.id, "levelCalStep") },
-        { t: "wait", ms: 1500 },
+        // the next portion only after this point is recorded (the dosing process waits for the level to
+        // rise and settle - two portions under one point would bend the table)
+        { t: "until", label: `${name}: level point recorded`, check: async () => {
+          const lc = (await dosingState()).levelCal;
+          return Boolean(lc) && Number(lc.asked ?? 0) >= k + 1 && (lc.pending ?? []).every((n: number) => n <= 0);
+        }, pollMs: 2000, timeoutMs: 180_000 },
       );
     }
     steps.push(

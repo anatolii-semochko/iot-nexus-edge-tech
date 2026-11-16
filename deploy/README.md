@@ -15,7 +15,7 @@ Ledger's journal, the learning and the AI's daily report accumulate.
 | `scripts/server-setup.sh` | once, as root, on a fresh Ubuntu 24.04: updates, firewall, fail2ban, swap, Docker, the `nexus` user, the GitHub deploy keys (one per repository) |
 | `scripts/make-env.sh` | once: `demo/.env` from `demo/.env.example` - secrets generated, the production values set (called by deploy.sh) |
 | `scripts/deploy.sh` | each deployment: the repositories to their branches, the site built (its public values - the author's profiles and e-mail, the core's repository - from `.env.example`, a server's own `nexus-edge-tech/.env` over them), the stack built and started |
-| `scripts/backup.sh` | nightly: the demo's database and media, kept 14 days |
+| `scripts/backup.sh` | nightly: the demo's database and media - every night's kept 14 days, a week's first 13 weeks, a month's first 12 months; listed in the demo's Service -> Database |
 
 ## 1. The server and the names
 
@@ -115,7 +115,10 @@ crontab -e     # as nexus
 ```
 
 Copy them off the server too (the provider's snapshot / backup option, or
-any storage off the server) - one disk is no backup.
+`BACKUP_REMOTE` in deploy.env - an rsync destination the script mirrors the
+folder to) - one disk is no backup. A week's and a month's first backups are
+hard links in `weekly/` and `monthly/` (no second copy on the disk); the API
+mounts the folder read only and lists it in Service -> Database.
 
 `BACKUP_DIR` - a folder the deploy user owns (`/opt/nexus-edge/backups`;
 `/var/backups` is root's - the backup could not be written there, and none

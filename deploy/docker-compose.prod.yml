@@ -27,6 +27,14 @@ services:
   api:
     ports: !reset []
     restart: unless-stopped
+    # the nightly backups (scripts/backup.sh) - listed in Service -> Database, read only
+    volumes:
+      - ${BACKUP_DIR:-/opt/nexus-edge/backups}:/workspace/backups:ro
+    environment:
+      BACKUP_LIST_DIR: /workspace/backups
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+      BACKUP_KEEP_WEEKS: ${BACKUP_KEEP_WEEKS:-13}
+      BACKUP_KEEP_MONTHS: ${BACKUP_KEEP_MONTHS:-12}
   messaging-gateway:
     restart: unless-stopped
   ui:

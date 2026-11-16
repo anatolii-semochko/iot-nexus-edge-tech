@@ -10,7 +10,10 @@
 set -euo pipefail
 DEPLOY_ENV=${DEPLOY_ENV:-/opt/nexus-edge/deploy.env}
 # shellcheck disable=SC1090
+# exported - the compose files read BACKUP_* (the API lists the backups, read only)
+set -a
 . "$DEPLOY_ENV"
+set +a
 
 sync_repo() { # url branch dir
   if [ -d "$3/.git" ]; then

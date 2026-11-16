@@ -118,7 +118,31 @@ async function shoot(frame, theme) {
     await sleep(frame.waitMs ?? 1500);
     let clip;
     if (frame.clip) {
-      const r = await evaluate(`(() => { const all = [...document.querySelectorAll(${JSON.stringify(frame.clip)})]; const e = ${frame.clipLast ? "all.pop()" : "all[0]"}; if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.x, y: b.y, width: b.width, height: b.height } })()`);
+      // the element's own edge off - its border, rounding and shadow, and those of every element inside it
+      // touching its edges (a card filling a section) - the site frames a shot itself; then the clip snapped
+      // inwards to whole pixels at the clip's scale, one pixel in: a fractional rectangle took a pixel of the
+      // backdrop or a neighbour's border around every shot (2026-11-13)
+      const r = await evaluate(`(async () => {
+        const all = [...document.querySelectorAll(${JSON.stringify(frame.clip)})];
+        const e = ${frame.clipLast ? "all.pop()" : "all[0]"};
+        if (!e) return null;
+        const plain = (el) => { for (const [k, v] of [['border', '0'], ['border-radius', '0'], ['box-shadow', 'none'], ['outline', '0']]) el.style.setProperty(k, v, 'important'); };
+        plain(e);
+        const o = e.getBoundingClientRect();
+        for (const d of e.querySelectorAll('*')) {
+          const b = d.getBoundingClientRect();
+          const near = (a, c) => Math.abs(a - c) <= 2;
+          if (near(b.left, o.left) || near(b.top, o.top) || near(b.right, o.right) || near(b.bottom, o.bottom)) {
+            const cs = getComputedStyle(d);
+            if (parseFloat(cs.borderTopLeftRadius) || parseFloat(cs.borderTopRightRadius) || parseFloat(cs.borderBottomLeftRadius) || parseFloat(cs.borderBottomRightRadius)) d.style.setProperty('border-radius', '0', 'important');
+          }
+        }
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const b = e.getBoundingClientRect();
+        const s = ${Number(frame.scale ?? 1)};
+        const x = (Math.ceil(b.left * s) + 1) / s, y = (Math.ceil(b.top * s) + 1) / s;
+        return { x, y, width: (Math.floor(b.right * s) - 1) / s - x, height: (Math.floor(b.bottom * s) - 1) / s - y };
+      })()`);
       if (r) clip = { ...r, scale: frame.scale ?? 1 };
       else console.warn(`  ${frame.name}: clip ${frame.clip} not found`);
     }

@@ -400,7 +400,12 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   the next visit (or in a warning), the circulation flow's calibration when
   the control warns it isn't (the control's sweep, after the bio-filter;
   2026-11-07), a new dosing module's calibration (the
-  bottles' levels a portion at a time, then the pumps, then fertilizer). The
+  bottles' levels a portion at a time - the next portion once the dosing
+  process has recorded the last point, `levelCal.pending` all 0, 2026-11-13 -
+  then the pumps, then fertilizer). A probe calibration is recorded as the
+  wizard records it (`calibrationData`: each point the probe's reading with a
+  small drift and the reference, slope / offset; demo 057 converted the
+  earlier bare values). The
   physical part - the aquarium's simulation actions, then the dashboard's
   command. The tests and the calibrations - what runs out before the
   next visit (the aquarium's `services.testIntervals` /

@@ -6,6 +6,7 @@ import Site from "../layouts/Site.astro";
 import { Image } from "astro:assets";
 import { localizePath, type Locale } from "../i18n/config";
 import { equipment } from "../i18n/equipment";
+import { EQ_SOURCES } from "../i18n/equipment/sources";
 import { AUTHOR_EMAIL, AUTHOR_LINKEDIN } from "../lib/owner";
 import heroPic from "../assets/pictures/equipment-retrofit-3d.png";
 
@@ -15,6 +16,8 @@ interface Props {
 const { locale } = Astro.props;
 const c = equipment(locale);
 const go = (to: string) => localizePath(to, locale);
+// the block's title in this language - the sources the example estimates rest on (i18n/equipment/sources.ts)
+const SOURCES_TITLE: Record<string, string> = { en: "Sources", uk: "Джерела", de: "Quellen", es: "Fuentes" };
 ---
 <Site locale={locale} path="/your-equipment/" title={c.title} description={c.description}>
   <section class="dark page-hero">
@@ -56,24 +59,26 @@ const go = (to: string) => localizePath(to, locale);
     </div>
   </section>
 
-  <section id="example" class="section top">
-    <div class="wrap split">
-      <div class="split-text">
-        <div class="eyebrow">{c.example.eyebrow}</div>
-        <h2>{c.example.title}</h2>
-        <p class="lead">{c.example.lead}</p>
-        <p class="compare">{c.example.compare}</p>
-        <p class="note">{c.example.note}</p>
+  {c.examples.items.map((x, i) => (
+    <section id={i === 0 ? "example" : undefined} class="section top">
+      <div class="wrap split">
+        <div class="split-text">
+          <div class="eyebrow">{c.examples.eyebrow}</div>
+          <h2>{x.title}</h2>
+          <p class="lead">{x.lead}</p>
+          <p class="compare">{x.compare}</p>
+          {i === c.examples.items.length - 1 && <p class="note">{c.examples.note}</p>}
+        </div>
+        <div class="table-wrap estimate">
+          <table class="cmp">
+            <thead><tr><th>{c.examples.head.part}</th><th class="num">{c.examples.head.price}</th></tr></thead>
+            <tbody>{x.rows.map((r) => <tr><td>{r.part}</td><td class="num">{r.price}</td></tr>)}</tbody>
+            <tfoot><tr><th>{x.total.part}</th><th class="num">{x.total.price}</th></tr></tfoot>
+          </table>
+        </div>
       </div>
-      <div class="table-wrap estimate">
-        <table class="cmp">
-          <thead><tr><th>{c.example.head.part}</th><th class="num">{c.example.head.price}</th></tr></thead>
-          <tbody>{c.example.rows.map((r) => <tr><td>{r.part}</td><td class="num">{r.price}</td></tr>)}</tbody>
-          <tfoot><tr><th>{c.example.total.part}</th><th class="num">{c.example.total.price}</th></tr></tfoot>
-        </table>
-      </div>
-    </div>
-  </section>
+    </section>
+  ))}
 
   <section id="machines" class="blueprint section top">
     <div class="wrap stack">
@@ -129,6 +134,15 @@ const go = (to: string) => localizePath(to, locale);
     </div>
   </section>
 
+  <section id="sources" class="section top">
+    <div class="wrap stack">
+      <h2 class="sources-title">{SOURCES_TITLE[locale] ?? SOURCES_TITLE.en}</h2>
+      <ul class="sources">
+        {EQ_SOURCES.map((x) => <li><a href={x.href} target="_blank" rel="noopener nofollow">{x.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
   <section id="contact" class="dark section cta">
     <div class="wrap cta-row">
       <div class="cta-text">
@@ -178,6 +192,9 @@ const go = (to: string) => localizePath(to, locale);
   .estimate .cmp { min-width: 0; }
   .compare { margin: 0; font-size: 19px; font-weight: 600; border-left: 4px solid var(--amber); padding-left: 16px; }
   .note { margin: 0; font-size: 14px; color: var(--muted); }
+  .sources-title { font-size: 20px; margin: 0; }
+  .sources { margin: 0; padding-left: 20px; font-size: 14px; color: var(--muted); display: grid; gap: 4px; }
+  .sources a { overflow-wrap: anywhere; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .chips li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; background: var(--surface); }
   .chain { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: center; }

@@ -14,7 +14,7 @@ export const GET: APIRoute = ({ site }) => {
     "## Pages",
     `- [Capabilities](${url("/capabilities/")}): what the platform can do - any bus and equipment, the price and the scale, reliability, extension; each claim marked live, possible or planned`,
     `- [Integrations and AI](${url("/integrations/")}): outside services, the business's systems, roles, the AI assistant from installation to servicing, MCP; each claim marked live, possible or planned`,
-    `- [A system for your equipment](${url("/your-equipment/")}): modernising old machines, upgrading working ones, adapters, one system over scattered ones, sites from scratch; an example estimate and how a project goes`,
+    `- [A system for your equipment](${url("/your-equipment/")}): modernising old machines, upgrading working ones, adapters, one system over scattered ones, sites from scratch; example estimates (a compressor, an injection moulding machine, a boiler room) and how a project goes`,
     `- [Platform](${url("/platform/")}): ${s.platform.lead}`,
     `- [Solutions](${url("/solutions/")}): ${s.solutions.lead}`,
     `- [Library](${url("/library/")}): ${s.library.lead}`,

@@ -17,15 +17,18 @@ export interface EquipmentContent {
     head: { what: string; buy: string; ours: string };
     rows: { what: string; buy: string; ours: string }[];
   };
-  example: {
+  // example estimates: one machine, an expensive machine, a whole set (the sources - sources.ts)
+  examples: {
     eyebrow: string;
-    title: string;
-    lead: string;
     head: { part: string; price: string };
-    rows: { part: string; price: string }[];
-    total: { part: string; price: string };
-    compare: string;
     note: string;
+    items: {
+      title: string;
+      lead: string;
+      rows: { part: string; price: string }[];
+      total: { part: string; price: string };
+      compare: string;
+    }[];
   };
   machines: { eyebrow: string; title: string; chips: string[] };
   how: {

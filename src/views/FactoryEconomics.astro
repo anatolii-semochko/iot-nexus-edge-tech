@@ -1,0 +1,178 @@
+---
+// The Factory section's economics page (/solutions/factory/economics/, 2026-11-19): the method, the demo shop's month
+// (the operations' hours by hand and freed), the investment, the payback, three shops' profiles, the calculator.
+// Every figure comes from src/data/factory-economics.ts - the same the calculator counts with.
+import Site from "../layouts/Site.astro";
+import { localizePath, type Locale } from "../i18n/config";
+import { calcLabels, factoryPages, FACTORY_SOURCES } from "../i18n/factory";
+import FactorySources from "../components/FactorySources.astro";
+import FactoryCalculator from "../components/FactoryCalculator.astro";
+import { DEFAULTS, GROSS_SKILLED_EUR_MONTH, PRESETS, compute, type PresetKey } from "../data/factory-economics";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const f = factoryPages(locale);
+const e = f.economics;
+const t = calcLabels(locale);
+const go = (to: string) => localizePath(to, locale);
+const nf = (v: number, d = 0) => v.toLocaleString(locale, { maximumFractionDigits: d, minimumFractionDigits: d });
+const r = compute(DEFAULTS);
+const half = compute({ ...DEFAULTS, usefulSharePct: 50 });
+const pct = (v: number) => `${nf(v)} %`;
+// the texts' figures (`{name}` in i18n/factory/pages-*.ts)
+const values: Record<string, string> = {
+  rate: nf(DEFAULTS.labourCostEurH, 2),
+  gross: nf(GROSS_SKILLED_EUR_MONTH),
+  post: nf(Math.round((DEFAULTS.labourCostEurH * DEFAULTS.hoursPerPersonMonth) / 100) * 100),
+  share: pct(r.savedShare * 100),
+  freed: nf(r.savedH),
+  people: nf(r.people, 1),
+  eur: nf(r.savedEur),
+  eng: nf(DEFAULTS.engineeringEurH),
+  run: nf(DEFAULTS.runningEurMonth),
+  usefulShare: pct(DEFAULTS.usefulSharePct),
+  eurAll: nf(r.savedEur),
+  eurUseful: nf(r.usefulEur),
+  capex: nf(r.capexEur),
+  payback: r.paybackMonths === null ? "-" : nf(r.paybackMonths, 1),
+  payback50: half.paybackMonths === null ? "-" : nf(half.paybackMonths),
+};
+const fill = (s: string) => s.replace(/\{(\w+)\}/g, (m, k) => values[k] ?? m);
+// the table: the automated operations (most hours first), the ones kept by people summed into one row
+const automated = r.ops.filter((o) => o.savedH > 0.05).sort((a, b) => b.savedH - a.savedH);
+const profiles = (["small", "medium", "large"] as PresetKey[]).map((k) => ({ k, r: compute(PRESETS[k]) }));
+---
+<Site locale={locale} path="/solutions/factory/economics/" title={e.title} description={e.description}>
+  <section class="dark page-hero">
+    <div class="wrap hero-text">
+      <div class="eyebrow"><a class="title-link" href={go("/solutions/factory/")}>{f.common.back}</a></div>
+      <h1>{e.title}</h1>
+      <p class="lead">{e.lead}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack">
+      <div class="head">
+        <h2>{e.method.title}</h2>
+        {e.method.text.map((x) => <p class="plain">{fill(x)}</p>)}
+      </div>
+
+      <div class="head">
+        <h2>{e.result.title}</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>{t.cols.operation}</th><th class="n">{t.cols.timesMonth}</th><th class="n">{t.cols.manualMin}</th><th class="n">{t.cols.leftMin}</th><th class="n">{t.cols.savedH}</th><th class="n">€</th></tr>
+          </thead>
+          <tbody>
+            {automated.map((o) => (
+              <tr><td>{t.ops[o.op.key] ?? o.op.key}</td><td class="n">{nf(o.timesMonth)}</td><td class="n">{nf(o.op.manualMin, 1)}</td><td class="n">{nf(o.op.leftMin, 1)}</td><td class="n">{nf(o.savedH)}</td><td class="n">{nf(o.savedEur)}</td></tr>
+            ))}
+            <tr class="kept"><td>{e.result.peopleRow}</td><td></td><td></td><td></td><td class="n">0</td><td class="n">0</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td>{e.result.totalRow}</td><td></td><td></td><td></td><td class="n">{nf(r.savedH)}</td><td class="n">{nf(r.savedEur)}</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="total">{fill(e.result.total)}</p>
+      <p class="plain narrow">{e.result.notCut}</p>
+      <p class="plain narrow">{e.result.careful}</p>
+
+      <div class="head">
+        <h2>{e.capex.title}</h2>
+        <p class="plain">{e.capex.lead}</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>{t.cols.item}</th><th class="n">{t.cols.units}</th><th class="n">{t.cols.eur}</th><th class="n">{t.cols.hours}</th><th class="n">{t.cols.total}</th></tr>
+          </thead>
+          <tbody>
+            {[...r.capex].sort((a, b) => b.eur - a.eur).map((c) => (
+              <tr><td>{t.capex[c.item.key] ?? c.item.key}</td><td class="n">{nf(c.units)}</td><td class="n">{nf(c.hardwareEur)}</td><td class="n">{nf(c.units * c.item.hours)}</td><td class="n">{nf(c.eur)}</td></tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr><td>{e.result.totalRow}</td><td></td><td></td><td class="n">{nf(r.capex.reduce((a, c) => a + c.units * c.item.hours, 0))}</td><td class="n">{nf(r.capexEur)}</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="plain narrow">{fill(e.capex.note)}</p>
+
+      <div class="head">
+        <h2>{e.payback.title}</h2>
+        <p class="plain">{fill(e.payback.useful)}</p>
+        <p class="formula">{fill(e.payback.formula)}</p>
+        <p class="plain">{fill(e.payback.why)}</p>
+      </div>
+
+      <div class="head">
+        <h2>{e.profiles.title}</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>{e.profiles.cols.profile}</th><th>{e.profiles.cols.what}</th><th class="n">{e.profiles.cols.freed}</th><th class="n">{e.profiles.cols.share}</th>
+              <th class="n">{e.profiles.cols.people}</th><th class="n">{e.profiles.cols.eur}</th><th class="n">{e.profiles.cols.capex}</th><th class="n">{e.profiles.cols.payback}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {profiles.map(({ k, r: p }) => (
+              <tr>
+                <td>{t.presets[k]}</td><td>{e.profiles.what[k]}</td><td class="n">{nf(p.savedH)}</td><td class="n">{pct(p.savedShare * 100)}</td>
+                <td class="n">{nf(p.people, 1)}</td><td class="n">{nf(p.usefulEur)}</td><td class="n">{nf(p.capexEur)}</td>
+                <td class="n">{p.paybackMonths === null ? "-" : `${nf(p.paybackMonths, 1)} ${f.common.months}`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head">
+        <h2>{e.calculator.title}</h2>
+        <p class="plain">{e.calculator.lead}</p>
+      </div>
+      <FactoryCalculator locale={locale} />
+    </div>
+  </section>
+
+  <section class="section top">
+    <div class="wrap stack">
+      <div class="actions">
+        <a class="btn btn-primary" href={go("/solutions/factory/automation/")}>{f.overview.pages.automation.title}</a>
+      </div>
+      <FactorySources title={f.common.sources} items={FACTORY_SOURCES.economics} />
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 64px 0; }
+  .hero-text { display: flex; flex-direction: column; gap: 16px; }
+  .top { border-top: 1px solid var(--line); }
+  .stack { display: flex; flex-direction: column; gap: 24px; }
+  .head { display: flex; flex-direction: column; gap: 12px; max-width: 860px; }
+  h2 { margin: 0; }
+  .plain { margin: 0; color: var(--muted); }
+  .narrow { max-width: 860px; }
+  .total { margin: 0; font-size: 20px; font-weight: 600; max-width: 860px; }
+  .formula { margin: 0; font-size: 20px; font-weight: 700; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); }
+  .n { text-align: right; white-space: nowrap; }
+  tfoot td { font-weight: 700; border-bottom: none; }
+  .kept td { color: var(--muted); font-style: italic; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

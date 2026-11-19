@@ -7,6 +7,8 @@ import { demoLink } from "../lib/demo";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import { aquarium } from "../i18n/aquarium";
+import { factoryPages } from "../i18n/factory";
+import factoryPic from "../assets/pictures/factory/factory-island.png";
 import { hardware, HARDWARE_PAGES } from "../i18n/hardware";
 import { industries, IND_SOURCES } from "../i18n/industries";
 import type { DemoTargetKey } from "../lib/demo";
@@ -39,6 +41,7 @@ const p = s.solutions;
 const demoUrl = demoLink(locale);
 const shot = (name: string, theme: "light" | "dark") => `/docs-screens/${name}-${theme}.webp`;
 const aq = aquarium(locale);
+const fa = factoryPages(locale);
 const hw = hardware(locale);
 const ind = industries(locale);
 // a link of the industries block: a site path, or `demo:<target>` - the demo on that page
@@ -58,6 +61,7 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
       <nav class="toc" aria-label={p.title}>
         <a href="#energy">{p.toc.energy}</a>
         <a href="#aquarium">{p.toc.aquarium}</a>
+        <a href="#factory">{fa.common.back}</a>
         <a href="#hardware">{p.toc.hardware}</a>
         <a href="#industries">{p.toc.industries}</a>
       </nav>
@@ -125,6 +129,33 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
         <a class="btn demo-btn" href={demoLink(locale, "aquarium")}>{s.cta.demoAquarium}</a>
       </div>
       <a class="shot-link narrow" href={go(shotLinks[p.aquarium.shot.name] ?? "/docs/modules/aquarium/")}><img src={shot(p.aquarium.shot.name, "light")} alt={p.aquarium.shot.alt} class="shot" loading="lazy" /></a>
+    </div>
+  </section>
+
+  <!-- the factory: a summary - the whole story is its own pages (/solutions/factory/, 2026-11-19) -->
+  <section id="factory" class="section top">
+    <div class="wrap stack">
+      <div class="head-row">
+        <div class="head">
+          <div class="eyebrow">{fa.common.back}</div>
+          <h2><a class="title-link" href={go("/solutions/factory/")}>{fa.overview.title}</a></h2>
+          <p class="lead">{fa.overview.lead}</p>
+        </div>
+        <Image src={factoryPic} alt="" widths={[400, 800]} sizes="(max-width: 900px) 80vw, 440px" class="pic" />
+      </div>
+      <div class="cols">
+        <a class="card" href={go("/solutions/factory/automation/")}>
+          <h3>{fa.overview.pages.automation.title}</h3>
+          <p>{fa.overview.pages.automation.text}</p>
+        </a>
+        <a class="card" href={go("/solutions/factory/economics/")}>
+          <h3>{fa.overview.pages.economics.title}</h3>
+          <p>{fa.overview.pages.economics.text}</p>
+        </a>
+      </div>
+      <div class="demo-links">
+        <a class="btn demo-btn" href={demoLink(locale, "factory")}>{fa.common.demo}</a>
+      </div>
     </div>
   </section>
 

@@ -78,7 +78,7 @@ export type Per =
   | "shopShift" // each machining shift
   | "month";
 
-export type Zone = "line" | "oven" | "qc" | "utilities" | "machining" | "shop";
+export type Zone = "line" | "oven" | "qc" | "utilities" | "chem" | "machining" | "shop";
 
 export interface Operation {
   key: string;
@@ -111,8 +111,12 @@ export const OPERATIONS: Operation[] = [
   // QC
   { key: "thicknessRecord", zone: "qc", per: "bar", times: 1, manualMin: 5, leftMin: 1, by: ["coating-gauge node", "quality-control process"], basis: "estimate" },
   { key: "visualCheck", zone: "qc", per: "bar", times: 1, manualMin: 6, leftMin: 6, by: [], basis: "estimate" },
+  // the chemistry and wastewater (2026-11-19): the baths' topping-up with the concentrates, the tanks' stock, the
+  // wastewater's checks
+  { key: "bathDosing", zone: "chem", per: "lineShift", times: 1, manualMin: 15, leftMin: 0, by: ["chem-wastewater process (dosing by the drag-out)", "dosing pumps"], basis: "estimate" },
+  { key: "tankStock", zone: "chem", per: "siteDay", times: 1, manualMin: 10, leftMin: 1, by: ["chemical-tank nodes (level)", "the days each lasts, the reorder warning"], basis: "estimate" },
+  { key: "wastewaterChecks", zone: "chem", per: "siteDay", times: 4, manualMin: 10, leftMin: 0, by: ["wastewater-treatment node", "pH sensor", "dosing", "logbook from the series"], basis: "regulation" },
   // the utilities
-  { key: "wastewaterChecks", zone: "utilities", per: "siteDay", times: 4, manualMin: 10, leftMin: 0, by: ["wastewater-treatment node", "pH sensor", "dosing", "logbook from the series"], basis: "regulation" },
   { key: "diWaterChecks", zone: "utilities", per: "siteDay", times: 2, manualMin: 5, leftMin: 0, by: ["di-water node", "conductivity sensor"], basis: "estimate" },
   { key: "utilityRounds", zone: "utilities", per: "siteShift", times: 1, manualMin: 10, leftMin: 0, by: ["air-compressor node", "process-chiller node", "warnings"], basis: "estimate" },
   // the machining
@@ -184,6 +188,11 @@ export const CAPEX: CapexItem[] = [
   // the site: the wastewater's pH measuring set, its dosing pump and control, the DI water's conductivity
   { key: "wastewaterPh", per: "site", eur: 1024, hours: 4, basis: "price" },
   { key: "wastewaterDosing", per: "site", eur: 2500, hours: 8, basis: "estimate" },
+  // the site: the wastewater's collection tank and settler levels (the transfer pump, the filter press by them)
+  { key: "wastewaterLevels", per: "site", eur: 900, hours: 4, basis: "estimate" },
+  // each line: the dosing pumps for its dosed baths (five) with their control; the concentrates' tanks' levels
+  { key: "bathDosing", per: "line", eur: 4500, hours: 20, basis: "estimate" },
+  { key: "tankLevels", per: "site", eur: 1500, hours: 6, basis: "estimate" },
   { key: "diConductivity", per: "site", eur: 900, hours: 2, basis: "estimate" },
   // the site: energy meters, the compressor's and the chiller's pressure / temperature sensors
   { key: "utilityMeters", per: "site", eur: 3000, hours: 12, basis: "estimate" },
@@ -303,8 +312,8 @@ export const SOURCES = {
     url: "https://eshop.krohne.com/nl/analysis-instruments/ph/70/2-wire-measuring-set-with-digital-ph-sensor-out-of-glass",
   },
   engineeringRates: {
-    title: "freelancermap: PLC programmers' hourly rates in Germany (about 70-110 EUR)",
-    url: "https://www.freelancermap.at/freelancer-verzeichnis/sps-programmierung-38464",
+    title: "freelancermap: freelance software developers' hourly rates in Germany (the median 90 EUR net, half 80-100 EUR)",
+    url: "https://www.freelancermap.de/blog/?p=72121",
   },
   qualanod: {
     title: "QUALANOD - the quality label for sulfuric acid anodizing: in-house control, inspections",

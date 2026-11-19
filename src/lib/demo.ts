@@ -28,6 +28,8 @@ export const DEMO_TARGETS = {
   ai: { path: "/ai-assistant", account: "owner", expect: "AI Assistant" },
   processes: { path: "/processes", account: "engineer", expect: "Processes" },
   library: { path: "/library", account: "owner", expect: "Library" },
+  // the metal shop (the Factory section, 2026-11-19; the guests see its processes - demo migrations 068, 071)
+  factory: { path: "/dashboard?at=Factory/Metal shop", account: "visitor", expect: "Metal shop" },
 } satisfies Record<string, DemoTarget>;
 
 export type DemoTargetKey = keyof typeof DEMO_TARGETS;

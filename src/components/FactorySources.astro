@@ -1,0 +1,24 @@
+---
+// The Factory section's Sources block (i18n/factory/sources.ts) - the links a page's text rests on.
+import type { FSource } from "../i18n/factory/types";
+
+interface Props {
+  title: string;
+  items: FSource[];
+}
+const { title, items } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="card fsources">
+    <h2>{title}</h2>
+    <ul>{items.map((x) => <li><a href={x.url} target="_blank" rel="noopener nofollow">{x.title}</a></li>)}</ul>
+  </section>
+)}
+
+<style>
+  .fsources { gap: 10px; max-width: 920px; }
+  .fsources h2 { font-size: 18px; margin: 0; }
+  .fsources ul { margin: 0; padding-left: 20px; line-height: 1.7; font-size: 15px; }
+  .fsources a { color: var(--link); text-decoration: none; overflow-wrap: anywhere; }
+  @media (hover: hover) { .fsources a:hover { color: var(--amber-on-light); } }
+</style>

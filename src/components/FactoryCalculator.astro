@@ -1,0 +1,206 @@
+---
+// The Factory section's calculator (the user, 2026-11-19: "розширений калькулятор" with three presets): the volumes,
+// the money, the operations' minutes and the investment's prices - each editable, the presets fill them all. The
+// figures - src/data/factory-economics.ts (the page's text takes the same); rendered with the medium preset (the
+// demo shop), so the page reads without scripts too.
+import type { Locale } from "../i18n/config";
+import { calcLabels } from "../i18n/factory";
+import { CAPEX, DEFAULTS, OPERATIONS, PRESETS, compute, type FactoryInputs } from "../data/factory-economics";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = calcLabels(locale);
+const r = compute(DEFAULTS);
+const nf = (v: number, d = 0) => v.toLocaleString(locale, { maximumFractionDigits: d, minimumFractionDigits: d });
+const VOLUMES: (keyof FactoryInputs)[] = ["lines", "barsPerDay", "bathsPerBar", "lineDaysPerMonth", "lineShiftsPerDay", "shopDaysPerMonth", "shopShiftsPerDay", "cncMachines"];
+const MONEY: (keyof FactoryInputs)[] = ["labourCostEurH", "hoursPerPersonMonth", "engineeringEurH", "runningEurMonth", "usefulSharePct"];
+const STEP: Partial<Record<keyof FactoryInputs, number>> = { lineDaysPerMonth: 0.1, shopDaysPerMonth: 0.1, labourCostEurH: 0.5 };
+const presets = Object.keys(PRESETS) as (keyof typeof PRESETS)[];
+---
+<div class="fcalc" data-locale={locale} data-never={t.results.never} data-months={t.results.months}>
+  <div class="presets" role="group">
+    {presets.map((k) => <button type="button" data-preset={k} aria-pressed={k === "medium" ? "true" : "false"}>{t.presets[k]}</button>)}
+  </div>
+
+  <div class="results" aria-live="polite">
+    <div class="tile"><b data-out="savedH">{nf(r.savedH)}</b><span>{t.results.savedH}</span></div>
+    <div class="tile"><b data-out="share">{nf(r.savedShare * 100)} %</b><span>{t.results.share}</span></div>
+    <div class="tile"><b data-out="people">{nf(r.people, 1)}</b><span>{t.results.people}</span></div>
+    <div class="tile"><b data-out="savedEur">{nf(r.usefulEur)}</b><span>{t.results.savedEur}</span></div>
+    <div class="tile"><b data-out="capex">{nf(r.capexEur)}</b><span>{t.results.capex}</span></div>
+    <div class="tile accent"><b data-out="payback">{r.paybackMonths === null ? t.results.never : `${nf(r.paybackMonths, 1)} ${t.results.months}`}</b><span>{t.results.payback}</span></div>
+  </div>
+
+  <div class="fields">
+    {[[t.groups.volumes, VOLUMES], [t.groups.money, MONEY]].map(([title, keys]) => (
+      <fieldset>
+        <legend>{title as string}</legend>
+        {(keys as (keyof FactoryInputs)[]).map((k) => (
+          <label>
+            <span>{t.fields[k]}</span>
+            <input type="number" inputmode="decimal" min="0" max={k === "usefulSharePct" ? 100 : undefined} step={STEP[k] ?? 1} data-field={k} value={DEFAULTS[k]} />
+          </label>
+        ))}
+      </fieldset>
+    ))}
+  </div>
+
+  <details>
+    <summary>{t.groups.operations}</summary>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>{t.cols.operation}</th><th>{t.cols.timesMonth}</th><th>{t.cols.manualMin}</th><th>{t.cols.leftMin}</th><th>{t.cols.savedH}</th></tr></thead>
+        <tbody>
+          {r.ops.map((o) => (
+            <tr data-op={o.op.key}>
+              <td>{t.ops[o.op.key] ?? o.op.key}{o.op.manualMin === o.op.leftMin && <em> - {t.kept}</em>}</td>
+              <td data-cell="times">{nf(o.timesMonth)}</td>
+              <td><input type="number" inputmode="decimal" min="0" step="0.5" data-col="manualMin" value={o.op.manualMin} aria-label={`${t.ops[o.op.key]}: ${t.cols.manualMin}`} /></td>
+              <td><input type="number" inputmode="decimal" min="0" step="0.5" data-col="leftMin" value={o.op.leftMin} aria-label={`${t.ops[o.op.key]}: ${t.cols.leftMin}`} /></td>
+              <td data-cell="saved">{nf(o.savedH)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details>
+    <summary>{t.groups.capex}</summary>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>{t.cols.item}</th><th>{t.cols.units}</th><th>{t.cols.eur}</th><th>{t.cols.hours}</th><th>{t.cols.total}</th></tr></thead>
+        <tbody>
+          {r.capex.map((c) => (
+            <tr data-capex={c.item.key}>
+              <td>{t.capex[c.item.key] ?? c.item.key}</td>
+              <td data-cell="units">{nf(c.units)}</td>
+              <td><input type="number" inputmode="decimal" min="0" step="100" data-col="eur" value={c.item.eur} aria-label={`${t.capex[c.item.key]}: ${t.cols.eur}`} /></td>
+              <td><input type="number" inputmode="decimal" min="0" step="1" data-col="hours" value={c.item.hours} aria-label={`${t.capex[c.item.key]}: ${t.cols.hours}`} /></td>
+              <td data-cell="total">{nf(c.eur)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <button type="button" class="reset" data-reset>{t.reset}</button>
+</div>
+
+<script>
+  import { CAPEX, OPERATIONS, PRESETS, compute, type FactoryInputs, type PresetKey } from "../data/factory-economics";
+
+  for (const root of document.querySelectorAll<HTMLElement>(".fcalc")) {
+    const locale = root.dataset.locale ?? "en";
+    const nf = (v: number, d = 0) => v.toLocaleString(locale, { maximumFractionDigits: d, minimumFractionDigits: d });
+    const num = (el: HTMLInputElement, fallback: number) => {
+      const v = Number(el.value);
+      return Number.isFinite(v) && v >= 0 ? v : fallback;
+    };
+    let preset: PresetKey = "medium";
+    const fields = [...root.querySelectorAll<HTMLInputElement>("[data-field]")];
+    const opRows = [...root.querySelectorAll<HTMLElement>("[data-op]")];
+    const capexRows = [...root.querySelectorAll<HTMLElement>("[data-capex]")];
+    const out = (k: string, text: string) => {
+      const el = root.querySelector(`[data-out="${k}"]`);
+      if (el) el.textContent = text;
+    };
+
+    const update = () => {
+      const base = PRESETS[preset];
+      const inputs = { ...base };
+      for (const el of fields) {
+        const k = el.dataset.field as keyof FactoryInputs;
+        inputs[k] = num(el, base[k]);
+      }
+      const ops = OPERATIONS.map((op) => {
+        const row = opRows.find((x) => x.dataset.op === op.key);
+        const cell = (c: string) => row?.querySelector<HTMLInputElement>(`[data-col="${c}"]`);
+        const manualMin = cell("manualMin") ? num(cell("manualMin")!, op.manualMin) : op.manualMin;
+        const leftMin = cell("leftMin") ? Math.min(manualMin, num(cell("leftMin")!, op.leftMin)) : op.leftMin;
+        return { ...op, manualMin, leftMin };
+      });
+      const capex = CAPEX.map((item) => {
+        const row = capexRows.find((x) => x.dataset.capex === item.key);
+        const cell = (c: string) => row?.querySelector<HTMLInputElement>(`[data-col="${c}"]`);
+        return { ...item, eur: cell("eur") ? num(cell("eur")!, item.eur) : item.eur, hours: cell("hours") ? num(cell("hours")!, item.hours) : item.hours };
+      });
+      const r = compute(inputs, ops, capex);
+      out("savedH", nf(r.savedH));
+      out("share", `${nf(r.savedShare * 100)} %`);
+      out("people", nf(r.people, 1));
+      out("savedEur", nf(r.usefulEur));
+      out("capex", nf(r.capexEur));
+      out("payback", r.paybackMonths === null ? (root.dataset.never ?? "-") : `${nf(r.paybackMonths, 1)} ${root.dataset.months ?? ""}`);
+      for (const o of r.ops) {
+        const row = opRows.find((x) => x.dataset.op === o.op.key);
+        row!.querySelector('[data-cell="times"]')!.textContent = nf(o.timesMonth);
+        row!.querySelector('[data-cell="saved"]')!.textContent = nf(o.savedH);
+      }
+      for (const c of r.capex) {
+        const row = capexRows.find((x) => x.dataset.capex === c.item.key);
+        row!.querySelector('[data-cell="units"]')!.textContent = nf(c.units);
+        row!.querySelector('[data-cell="total"]')!.textContent = nf(c.eur);
+      }
+    };
+
+    // a preset fills the volumes and the money; the tables go back to their defaults
+    const apply = (key: PresetKey) => {
+      preset = key;
+      for (const b of root.querySelectorAll<HTMLButtonElement>("[data-preset]")) b.setAttribute("aria-pressed", String(b.dataset.preset === key));
+      for (const el of fields) el.value = String(PRESETS[key][el.dataset.field as keyof FactoryInputs]);
+      for (const op of OPERATIONS) {
+        const row = opRows.find((x) => x.dataset.op === op.key);
+        row!.querySelector<HTMLInputElement>('[data-col="manualMin"]')!.value = String(op.manualMin);
+        row!.querySelector<HTMLInputElement>('[data-col="leftMin"]')!.value = String(op.leftMin);
+      }
+      for (const item of CAPEX) {
+        const row = capexRows.find((x) => x.dataset.capex === item.key);
+        row!.querySelector<HTMLInputElement>('[data-col="eur"]')!.value = String(item.eur);
+        row!.querySelector<HTMLInputElement>('[data-col="hours"]')!.value = String(item.hours);
+      }
+      update();
+    };
+
+    root.addEventListener("input", update);
+    root.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button");
+      if (!b) return;
+      if (b.dataset.preset) apply(b.dataset.preset as PresetKey);
+      else if (b.dataset.reset !== undefined) apply(preset);
+    });
+  }
+</script>
+
+<style>
+  .fcalc { display: grid; gap: 20px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; }
+  .presets button, .reset {
+    font: 600 15px var(--sans); padding: 10px 16px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  }
+  .presets button[aria-pressed="true"] { background: var(--ink); color: var(--text-on-dark); border-color: var(--ink); }
+  .reset { justify-self: start; font-weight: 500; }
+  .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 4px; }
+  .tile b { font: 700 28px var(--sans); font-variant-numeric: tabular-nums; color: var(--text); }
+  .tile span { font-size: 14px; color: var(--muted); }
+  .tile.accent { border-color: var(--amber-on-light); }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px 16px; margin: 0; display: grid; gap: 10px; align-content: start; background: var(--surface); min-width: 0; }
+  legend { font-weight: 600; padding: 0 6px; }
+  label { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; color: var(--text); }
+  input { width: 96px; font: 500 15px var(--mono); padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--text); text-align: right; }
+  details { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  summary { cursor: pointer; padding: 12px 16px; font-weight: 600; }
+  .scroll { overflow-x: auto; padding: 0 16px 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; white-space: normal; }
+  td em { color: var(--muted); font-style: normal; }
+  td input { width: 80px; }
+  td[data-cell] { font-variant-numeric: tabular-nums; }
+</style>

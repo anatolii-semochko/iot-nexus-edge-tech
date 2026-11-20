@@ -528,3 +528,19 @@ deviceList:
     protocols:
       backend: { mode: "virtual" }
       virtual: { "initial.Relay": false }
+
+  - name: "pm-metal-shop-power"
+    profileName: "NexusEdge-Power"
+    description: "Metal shop meter - power"
+    labels: [ "sensor" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.Power": 0 }
+
+  - name: "pm-metal-shop-energy"
+    profileName: "NexusEdge-Energy"
+    description: "Metal shop meter - energy"
+    labels: [ "sensor" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.Energy": 0 }

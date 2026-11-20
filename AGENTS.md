@@ -693,6 +693,30 @@ card goes to the page.
   to "The plant today") and `hero-aquarium` (Planted Aquascape) - 1080 wide,
   3:4, the sidebar closed (the frame's step clicks `.header-toggler`), dark.
 
+## The Factory pages and the demo's metal shop (2026-11-18 - 11-20)
+
+**The site:** `/solutions/factory/` (`views/Factory.astro` - the shop's seven zones and a part's route, live in
+the demo, the people), `/solutions/factory/automation/` (`views/FactoryAutomation.astro` - zone by zone: by hand /
+with Nexus Edge / with what / stays with people, each zone's picture), `/solutions/factory/economics/`
+(`views/FactoryEconomics.astro` - the method, the demo shop's month, the investment, the payback, three shops,
+`components/FactoryCalculator.astro`). Texts `src/i18n/factory/pages-{en,uk,de,es}.ts` (uk / de written as
+originals), the calculator's labels `{en,uk,de,es}.ts`, the Sources `sources.ts` (`components/FactorySources.astro`).
+Every figure - `src/data/factory-economics.ts` (operations with their minutes by hand and left, `perMonth`;
+investment items `CAPEX` per bath / line / machine / site; `compute` - freed hours, their money, the useful share
+`usefulSharePct` (default 80 %), the payback; three `PRESETS`) - the pages' tables and texts (`{name}` filled) and
+the calculator count with the same. Pictures `src/assets/pictures/factory/` (published to the iot library
+`ne-development/images/current/site/solutions/factory/`). The factory's block on `/solutions/`; the demo link
+`lib/demo.ts` `factory` (Factory/Metal shop, the visitor).
+
+**The demo's seed:** `demo/scripts/gen-factory.py` generates migrations 062-067, 070 and 073 (the line, the oven, QC,
+the utilities, the machining, the summary, the chemistry and wastewater) and `extra-res/devices/factory-devices.yaml`;
+an applied migration is never edited - the generator keeps 065's old pH resource name ("Ph", renamed by 069) and
+066 to its own nodes (`MACH_NODES`). Hand-written: 061 (the Factory folder and card), 068 / 071 (the guests see
+the shop's processes), 069 (the pH resource `PH`), 072 (the dosing seen often - narrow bands, slow pumps).
+073 (generated) - the shop's energy: its meter `pm-metal-shop` (a sub-meter of the site's Energy Field with the
+metal-shop process as its load, `loadProcessIds`), the Energy Ledger's account "Metal shop" and its peak limit
+170 -> 280 kW, the line's baths by the price (`price.energyProcessId`).
+
 ## The site search (2026-11-09)
 
 - One box in the header for the whole site, the docs included (`components/SiteSearch.astro`; Starlight's

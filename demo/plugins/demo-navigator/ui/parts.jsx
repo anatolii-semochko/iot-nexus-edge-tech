@@ -83,7 +83,8 @@ export const NAV_CSS = `
   .nav-tile .small { font-size: .72rem; }
   .nav-tile .nav-dot { top: 5px; right: 5px; }
 }
-.nav-map-spot { cursor: pointer; fill: var(--cui-primary); fill-opacity: 0; stroke: var(--cui-primary); stroke-opacity: 0; stroke-width: 2; vector-effect: non-scaling-stroke; }
+/* never an outline: the spots' SVG is 1 x 1 stretched over the picture - a focus ring grew into an ellipse over it (2026-11-21, the metal shop's plan) */
+.nav-map-spot { cursor: pointer; fill: var(--cui-primary); fill-opacity: 0; stroke: var(--cui-primary); stroke-opacity: 0; stroke-width: 2; vector-effect: non-scaling-stroke; outline: none; }
 .nav-map-spot:hover, .nav-map-spot:focus-visible { fill-opacity: .18; stroke-opacity: .9; outline: none; }
 .nav-map-spot.item { fill: var(--cui-info); stroke: var(--cui-info); }
 .nav-tabs-scroll { flex-wrap: wrap; border-bottom: 0; }

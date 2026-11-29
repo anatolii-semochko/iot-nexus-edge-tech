@@ -18,3 +18,6 @@ public/docs-screens/
 
 # the ops MCP server: its targets (hosts) are local
 tools/ops-mcp/targets.json
+
+# the factory fast mode's saved configs (factory-fast.sh)
+.factory-fast-backup.json

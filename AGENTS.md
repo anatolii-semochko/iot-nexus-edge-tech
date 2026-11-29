@@ -716,6 +716,10 @@ the shop's processes), 069 (the pH resource `PH`), 072 (the dosing seen often - 
 073 (generated) - the shop's energy: its meter `pm-metal-shop` (a sub-meter of the site's Energy Field with the
 metal-shop process as its load, `loadProcessIds`), the Energy Ledger's account "Metal shop" and its peak limit
 170 -> 280 kW, the line's baths by the price (`price.energyProcessId`).
+Hand-written later: 075-077 (the CNC tray, the line's crew, the packer - the processes' links), 078 (2026-11-29:
+the shop round the clock - three shifts, seven days: the machining's, the utilities' and the chemistry's `shift`
+0-24 every day, the bar stock every `deliveryEveryMin` 120; visitors never find the shop standing). Local tests:
+`demo/factory-fast.sh on|off|status` - every factory process with short times (its configs saved and written back).
 
 ## The site search (2026-11-09)
 

@@ -718,7 +718,10 @@ metal-shop process as its load, `loadProcessIds`), the Energy Ledger's account "
 170 -> 280 kW, the line's baths by the price (`price.energyProcessId`).
 Hand-written later: 075-077 (the CNC tray, the line's crew, the packer - the processes' links), 078 (2026-11-29:
 the shop round the clock - three shifts, seven days: the machining's, the utilities' and the chemistry's `shift`
-0-24 every day, the bar stock every `deliveryEveryMin` 120; visitors never find the shop standing). Local tests:
+0-24 every day, the bar stock every `deliveryEveryMin` 120; visitors never find the shop standing), 079
+(2026-11-30: the showcase's pace - CNC cycles 15-40 s, setups 30 s, baths 5 s with `coatingScale` 540, drying
+20 s, QC 30 s, bars of 5 parts, the stock every 10 min, the chemicals 10 min after their order, the processes
+stepping every 1-2 s), 080 (the baths by their kind: chemical 10 s, rinses 3 s, `coatingScale` 270). Local tests:
 `demo/factory-fast.sh on|off|status` - every factory process with short times (its configs saved and written back).
 
 ## The site search (2026-11-09)

@@ -64,9 +64,41 @@ const orderOf = (head) => head.match(/^order:\s*(\d+)/m)?.[1];
 // a screenshot mark - ![caption](screen:<name>) - as the light and the dark image, the theme's shown
 // (src/styles/starlight.css .ne-shot); the images - public/docs-screens/ (copied below)
 const SHOT = /!\[([^\]]*)\]\(screen:([\w-]+)\)/g;
+// a WebP's width and height from its header (VP8 / VP8L / VP8X) - the image tags carry them, so the page does not
+// jump while the screenshots load (2026-12-01, SEO - the layout shift); null - not a WebP read
+function webpSize(file) {
+  let b;
+  try {
+    b = fs.readFileSync(file);
+  } catch {
+    return null;
+  }
+  if (b.length < 30 || b.toString("ascii", 0, 4) !== "RIFF" || b.toString("ascii", 8, 12) !== "WEBP") return null;
+  const kind = b.toString("ascii", 12, 16);
+  if (kind === "VP8X") return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+  if (kind === "VP8L") {
+    const bits = b.readUInt32LE(21);
+    return { w: (bits & 0x3fff) + 1, h: ((bits >> 14) & 0x3fff) + 1 };
+  }
+  if (kind === "VP8 ") return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+  return null;
+}
+// the screenshots' folders: the core's, the parts', the site's (the same as copied below)
+const shotDirs = [path.join(GUIDE, "_screens"), ...PARTS.map((p) => path.join(p, "_screens")), path.join(OVERLAY, "_screens")];
+const shotSize = (file) => {
+  for (const dir of shotDirs) {
+    const size = webpSize(path.join(dir, file));
+    if (size) return size;
+  }
+  return null;
+};
 const shotHtml = (_, alt, name) =>
   ["light", "dark"]
-    .map((t) => `<img class="ne-shot ne-shot-${t}" src="/docs-screens/${name}-${t}.webp" alt="${alt.replace(/"/g, "&quot;")}" loading="lazy" />`)
+    .map((t) => {
+      const size = shotSize(`${name}-${t}.webp`);
+      const dims = size ? ` width="${size.w}" height="${size.h}"` : "";
+      return `<img class="ne-shot ne-shot-${t}" src="/docs-screens/${name}-${t}.webp" alt="${alt.replace(/"/g, "&quot;")}"${dims} loading="lazy" />`;
+    })
     .join("");
 
 // a link into the demo - its address from the site's env (no demo configured - the text alone), the

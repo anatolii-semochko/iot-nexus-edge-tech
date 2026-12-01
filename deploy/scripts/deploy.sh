@@ -49,11 +49,18 @@ fi
 # the site - the static Astro build (in a container: no Node on the host). Its public values (the
 # author's profiles and e-mail, the core's repository) - .env.example, a server's own .env over them; the
 # -e values below win over both.
+# the guide pages' dates for the sitemap (each file's last commit) - here, the build container has no git
+LASTMOD="$TECH/.guide-lastmod.json"
+( cd "$BASE_DIR/nexus-edge" && git ls-files 'docs/guide/*.md' | while read -r f; do
+    printf '%s\t%s\n' "$f" "$(git log -1 --format=%cI -- "$f")"
+  done ) | python3 -c 'import sys, json; print(json.dumps(dict(l.rstrip("\n").split("\t", 1) for l in sys.stdin if "\t" in l)))' > "$LASTMOD" \
+  || echo "NOTE: the guide dates not read - the sitemap without lastmod"
 SITE_ENV=(--env-file "$TECH/.env.example")
 if [ -f "$TECH/.env" ]; then SITE_ENV+=(--env-file "$TECH/.env"); fi
 docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp "${SITE_ENV[@]}" \
   -e SITE_URL="https://$SITE_DOMAIN" -e PUBLIC_DEMO_URL="https://$DEMO_DOMAIN/" -e NEXUS_EDGE_PATH=/nexus-edge \
-  -e GUIDE_PARTS=/aquarium/docs/guide -e PUBLIC_SEARCH_INDEXING="${SEARCH_INDEXING:-off}" \
+  -e GUIDE_LASTMOD_FILE=/site/.guide-lastmod.json -e GUIDE_PARTS=/aquarium/docs/guide -e PUBLIC_SEARCH_INDEXING="${SEARCH_INDEXING:-off}" \
+  -e PUBLIC_UMAMI_SRC="https://${STATS_DOMAIN:-stats.$SITE_DOMAIN}/script.js" \
   -v "$TECH:/site" -v "$BASE_DIR/nexus-edge:/nexus-edge:ro" -v "$BASE_DIR/nexus-edge-aquarium:/aquarium:ro" -w /site node:22-alpine \
   sh -c "npm ci --no-audit --no-fund && npm run build"
 
@@ -61,7 +68,10 @@ docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp "${SITE_ENV[@]}" \
 cd "$TECH/demo"
 # the X-Robots-Tag Caddy sends on the site and the demo (SEARCH_INDEXING)
 if [ "${SEARCH_INDEXING:-off}" = "on" ]; then ROBOTS_TAG="all"; else ROBOTS_TAG="noindex, nofollow"; fi
-export SITE_DOMAIN DEMO_DOMAIN ACME_EMAIL ROBOTS_TAG
+# the visits' statistics (Umami): its address and its tracker for the demo's UI build
+STATS_DOMAIN=${STATS_DOMAIN:-stats.$SITE_DOMAIN}
+UMAMI_SRC="https://$STATS_DOMAIN/script.js"
+export SITE_DOMAIN DEMO_DOMAIN STATS_DOMAIN ACME_EMAIL ROBOTS_TAG UMAMI_SRC
 COMPOSE=(docker compose -f docker-compose.yml -f docker-compose.edgex.yml -f ../deploy/docker-compose.prod.yml)
 "${COMPOSE[@]}" build
 "${COMPOSE[@]}" up -d

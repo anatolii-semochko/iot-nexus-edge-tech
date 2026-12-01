@@ -190,6 +190,8 @@ services:
         VITE_SIMULATION_BADGE: ${SIMULATION_BADGE:-}
         VITE_DEFAULT_THEME: ${DEFAULT_THEME:-auto}
         VITE_NAVIGATOR_DEFAULT_TABS: ${NAVIGATOR_DEFAULT_TABS:-}
+        VITE_UMAMI_SRC: ${UMAMI_SRC:-}
+        VITE_UMAMI_WEBSITE_ID: ${UMAMI_DEMO_WEBSITE_ID:-}
         VITE_HOME_URL: ${HOME_URL:-}
         VITE_HOME_LANGS: ${HOME_LANGS:-}
     container_name: nexus-edge-demo-ui

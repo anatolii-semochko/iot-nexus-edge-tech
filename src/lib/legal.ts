@@ -1,7 +1,8 @@
 // The legal pages (2026-11-07): the legal notice (Impressum) and the privacy policy (Datenschutzerklärung) -
 // in German and English on every locale's page (a German visitor expects the German text; the English one
 // for everyone else). The provider's data - lib/owner.ts; the facts about the processing - deploy/
-// (Caddy without an access log, the demo's containers' logs, its session cookie, the AI provider).
+// (Caddy without an access log, the demo's containers' logs, its session cookie, the AI provider; the visit
+// statistics - Umami on our server, 2026-12-01).
 import { OWNER, AUTHOR_EMAIL, AUTHOR_LEGAL_ADDRESS, AUTHOR_LEGAL_FORM } from "./owner";
 
 export type LegalPage = "impressum" | "privacy";
@@ -77,7 +78,8 @@ export const LEGAL: Record<LegalPage, LegalText[]> = {
         {
           title: "Website (nexus-edge.tech)",
           body: [
-            "Die Website ist statisch: keine Cookies, keine Analyse- oder Tracking-Dienste, keine Inhalte von Drittanbietern; die Schriften werden vom eigenen Server geladen. Der Webserver führt kein Zugriffsprotokoll. Die gewählte Sprache (und in der Dokumentation die helle / dunkle Darstellung) merkt sich nur Ihr Browser (Local Storage).",
+            "Die Website ist statisch: keine Cookies, keine Inhalte von Drittanbietern; die Schriften werden vom eigenen Server geladen. Der Webserver führt kein Zugriffsprotokoll. Die gewählte Sprache (und in der Dokumentation die helle / dunkle Darstellung) merkt sich nur Ihr Browser (Local Storage).",
+            "Besuchsstatistik: Umami auf dem eigenen Server (stats.nexus-edge.tech) zählt Seitenaufrufe - Seite, Zeitpunkt, die Seite, von der Sie kamen, Browser, System, Gerätetyp, Bildschirmgröße, Sprache und das aus der IP-Adresse abgeleitete Land. Ohne Cookies; die IP-Adresse wird nicht gespeichert (sie geht nur in eine täglich wechselnde, nicht umkehrbare Kennung ein), keine Weitergabe an Dritte; eine \"Do Not Track\"-Einstellung Ihres Browsers wird beachtet.",
           ],
         },
         {
@@ -86,7 +88,8 @@ export const LEGAL: Record<LegalPage, LegalText[]> = {
             [
               "Sitzungs-Cookie: technisch notwendig für die Anmeldung als Gast oder Benutzer; es enthält keine personenbezogenen Daten über Sie.",
               "Server-Protokolle: IP-Adresse, Zeitpunkt und angefragte Adresse in den technischen Protokollen der Demo - für Betrieb, Fehlersuche und Sicherheit, nicht ausgewertet und nicht weitergegeben; sie werden spätestens mit der nächsten Aktualisierung der Dienste gelöscht.",
-              "Gastzugänge sind gemeinsam genutzte Demo-Konten: Ihre Unterhaltungen mit dem KI-Assistenten können andere Besucher desselben Gastzugangs sehen; sie werden nach einigen Tagen gelöscht (außer Sie teilen sie). Geben Sie keine personenbezogenen Daten ein.",
+              "Gastzugänge sind gemeinsam genutzte Demo-Konten: Ihre Unterhaltungen mit dem KI-Assistenten sehen nur Sie (in diesem Browser) und der Betreiber der Demo; sie werden 12 Monate aufbewahrt. Geben Sie keine personenbezogenen Daten ein.",
+              "Besuche als Gast: welche Seiten der Demo Sie wann öffnen und was Ihr Browser dazu mitteilt (Sprache, Zeitzone, Bildschirmgröße, Browser und System, die Seite, von der Sie kamen) - ohne IP-Adresse; nur der Betreiber sieht es, um zu verstehen, wie die Demo genutzt wird; 12 Monate aufbewahrt.",
               "KI-Assistent: Ihre Fragen und die dazu nötigen Daten der Demo werden zur Beantwortung an OpenAI (OpenAI, L.L.C., USA) übermittelt.",
               "Datenbank-Sicherungen der Demo werden 14 Tage aufbewahrt.",
             ],
@@ -117,7 +120,8 @@ export const LEGAL: Record<LegalPage, LegalText[]> = {
         {
           title: "The site (nexus-edge.tech)",
           body: [
-            "The site is static: no cookies, no analytics or tracking, no third-party content; the fonts come from this server. The web server keeps no access log. The language you chose (and in the docs the light / dark theme) is remembered by your browser only (local storage).",
+            "The site is static: no cookies, no third-party content; the fonts come from this server. The web server keeps no access log. The language you chose (and in the docs the light / dark theme) is remembered by your browser only (local storage).",
+            "Visit statistics: Umami on our own server (stats.nexus-edge.tech) counts the page views - the page, the time, the page you came from, the browser, the system, the device type, the screen size, the language and the country derived from the IP address. No cookies; the IP address is not stored (it only goes into a daily changing, irreversible identifier), nothing is passed on; your browser's \"Do Not Track\" setting is respected.",
           ],
         },
         {
@@ -126,7 +130,8 @@ export const LEGAL: Record<LegalPage, LegalText[]> = {
             [
               "A session cookie - needed to sign in as a guest or a user; it holds no personal data about you.",
               "Server logs: the IP address, the time and the requested address in the demo's technical logs - for its operation, troubleshooting and security, not analysed and not passed on; deleted at the latest with the next update of the services.",
-              "The guest accounts are shared demo accounts: your conversations with the AI assistant can be seen by other visitors of the same guest account; they are deleted after a few days (unless you share them). Please enter no personal data.",
+              "The guest accounts are shared demo accounts: your conversations with the AI assistant are seen only by you (in this browser) and the demo's operator; they are kept 12 months. Please enter no personal data.",
+              "Visits as a guest: which pages of the demo you open and when, and what your browser tells with it (the language, the time zone, the screen size, the browser and the system, the page you came from) - no IP address; only the operator sees it, to understand how the demo is used; kept 12 months.",
               "AI assistant: your questions and the demo's data needed to answer them are sent to OpenAI (OpenAI, L.L.C., USA).",
               "The demo's database backups are kept 14 days.",
             ],

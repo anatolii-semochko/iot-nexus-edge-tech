@@ -9,6 +9,7 @@ import type { ImageMetadata } from "astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import LangMemory from "../components/LangMemory.astro";
+import Stats from "../components/Stats.astro";
 import { DEFAULT_LOCALE, LOCALES, englishOnly, localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import { searchIndexing } from "../lib/indexing";
@@ -27,11 +28,13 @@ interface Props {
   ogImage?: ImageMetadata;
   // never indexed (the language versions' 404)
   noindex?: boolean;
+  // the title as it is, without " - Nexus Edge" (the author's own page - a person, not the product; 2026-12-01)
+  bareTitle?: boolean;
 }
-const { locale, path, title, description, jsonLd = [], ogImage, noindex = false } = Astro.props;
+const { locale, path, title, description, jsonLd = [], ogImage, noindex = false, bareTitle = false } = Astro.props;
 const s = t(locale);
 const site = Astro.site ?? new URL("http://localhost:4321");
-const fullTitle = title ? `${title} - Nexus Edge` : `Nexus Edge - ${s.meta.tagline}`;
+const fullTitle = title ? (bareTitle ? title : `${title} - Nexus Edge`) : `Nexus Edge - ${s.meta.tagline}`;
 // the head's description - whole sentences up to the search results' length (lib/seo.ts)
 const desc = metaDescription(description ?? s.meta.description);
 // an English-only section's page (the Library): the English one is canonical, the language versions not indexed
@@ -102,6 +105,7 @@ const baseLd = pageJsonLd({
     <meta name="twitter:image" content={ogImageUrl} />
     {[baseLd, ...jsonLd].map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
     <LangMemory locale={locale} />
+    <Stats />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

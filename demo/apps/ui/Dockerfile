@@ -52,6 +52,11 @@ ENV VITE_DEFAULT_THEME=$VITE_DEFAULT_THEME
 # the demo navigator's tabs by priority when the person has not chosen one (demo-navigator; 2026-12-01)
 ARG VITE_NAVIGATOR_DEFAULT_TABS=
 ENV VITE_NAVIGATOR_DEFAULT_TABS=$VITE_NAVIGATOR_DEFAULT_TABS
+# the visits' statistics - the Umami tracker and the demo's website id (index.html; empty - none; 2026-12-01)
+ARG VITE_UMAMI_SRC=
+ENV VITE_UMAMI_SRC=$VITE_UMAMI_SRC
+ARG VITE_UMAMI_WEBSITE_ID=
+ENV VITE_UMAMI_WEBSITE_ID=$VITE_UMAMI_WEBSITE_ID
 # The project's own website (homeSite.js, 2026-11-01) - optional: the logo and the user menu link
 # to it, in the interface's language when the site has it (VITE_HOME_LANGS). Empty - no link.
 ARG VITE_HOME_URL=

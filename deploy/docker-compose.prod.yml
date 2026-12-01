@@ -71,6 +71,7 @@ services:
     environment:
       SITE_DOMAIN: ${SITE_DOMAIN}
       DEMO_DOMAIN: ${DEMO_DOMAIN}
+      STATS_DOMAIN: ${STATS_DOMAIN}
       ACME_EMAIL: ${ACME_EMAIL}
       ROBOTS_TAG: ${ROBOTS_TAG}
     volumes:
@@ -80,9 +81,41 @@ services:
       - caddy-config:/config
     depends_on:
       - ui
+      - umami
+    networks:
+      - nexus-edge-demo-network
+
+  # the visits' statistics (2026-12-01): Umami on this server - no cookies, no IP address kept; its own database;
+  # Caddy serves it at STATS_DOMAIN. Its first admin is admin / umami - the password changed at the first sign-in.
+  umami-db:
+    logging: *logging
+    image: postgres:16-alpine
+    container_name: nexus-edge-umami-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: umami
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${UMAMI_DB_PASSWORD:?UMAMI_DB_PASSWORD - make-env.sh generates it}
+    volumes:
+      - umami-db:/var/lib/postgresql/data
+    networks:
+      - nexus-edge-demo-network
+
+  umami:
+    logging: *logging
+    image: ghcr.io/umami-software/umami:3.4.1
+    container_name: nexus-edge-umami
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://umami:${UMAMI_DB_PASSWORD}@umami-db:5432/umami
+      APP_SECRET: ${UMAMI_APP_SECRET:?UMAMI_APP_SECRET - make-env.sh generates it}
+      DISABLE_TELEMETRY: "1"
+    depends_on:
+      - umami-db
     networks:
       - nexus-edge-demo-network
 
 volumes:
   caddy-data:
   caddy-config:
+  umami-db:

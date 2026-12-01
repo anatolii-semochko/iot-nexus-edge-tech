@@ -25,6 +25,13 @@ if [ -f "$ENV_FILE" ]; then
     fi
   done < <(grep -E '^[A-Z][A-Z0-9_]*=' "$TECH/demo/.env.example")
   if [ -n "$added" ]; then echo "$ENV_FILE: new settings added from .env.example:$added"; else echo "$ENV_FILE exists - up to date"; fi
+  # the secrets added later (an empty value from .env.example) - generated once
+  for key in UMAMI_DB_PASSWORD UMAMI_APP_SECRET; do
+    if grep -q "^$key=$" "$ENV_FILE"; then
+      sed -i "s|^$key=$|$key=$(openssl rand -base64 48 | tr -d '/+=\n' | cut -c1-40)|" "$ENV_FILE"
+      echo "$ENV_FILE: $key generated"
+    fi
+  done
   exit 0
 fi
 cp "$TECH/demo/.env.example" "$ENV_FILE"
@@ -51,6 +58,8 @@ set_var AI_SECRETS_KEY "$(openssl rand -hex 32)"
 set_var ADMIN_DEFAULT_PASSWORD "$(secret 24 20)"
 set_var SYSTEM_DEFAULT_PASSWORD "$(secret 24 20)"
 set_var SIMULATOR_DEFAULT_PASSWORD "$(secret 24 20)"
+set_var UMAMI_DB_PASSWORD "$(secret)"
+set_var UMAMI_APP_SECRET "$(secret 48 40)"
 set_var MAP_TILES_USER_AGENT "\"NexusEdge demo (https://$SITE_DOMAIN; $ACME_EMAIL)\""
 
 echo "Created $ENV_FILE (mode 600). Left to do by hand: OPENAI_API_KEY (and OPENAI_MODEL if needed)."

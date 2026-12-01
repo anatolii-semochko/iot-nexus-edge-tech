@@ -23,7 +23,7 @@ Ledger's journal, the learning and the AI's daily report accumulate.
    Ubuntu 24.04, your SSH public key under "Login & password"). Note its
    IPv4 (and IPv6 - only if `ip -6 addr` on the server shows a global
    address). The stack needs ~1 GB RAM running; the 8 GB are for the builds.
-2. DNS of `nexus-edge.tech` (at the registrar, or Cloudflare in "DNS only"
+2. DNS of `nexus-edge.tech` (at the registrar - NIC.UA, ns10-12.uadns.com; or Cloudflare in "DNS only"
    mode): A records (AAAA if there is IPv6) for `@`, `www`, `demo` -> the
    server. Caddy gets the certificates once they resolve.
 
@@ -141,6 +141,21 @@ docker restart nexus-edge-demo-api nexus-edge-demo-orchestrator
 The raw samples older than `SAMPLES_RETENTION_DAYS` are dropped by the
 retention job right after a restore (the hourly / daily aggregates keep
 them).
+
+## 6a. Visit statistics (Umami)
+
+The site's and the demo's visits are counted by Umami on this server (`umami`, `umami-db` in
+`docker-compose.prod.yml`; no cookies, no IP address kept). Once:
+
+1. DNS: an A / AAAA record `stats.<SITE_DOMAIN>` (or `STATS_DOMAIN` in deploy.env) -> the server, before the deploy
+   (Caddy takes its certificate on the first request).
+2. Deploy - `make-env.sh` generates `UMAMI_DB_PASSWORD` and `UMAMI_APP_SECRET` into `demo/.env`.
+3. Open `https://stats.<SITE_DOMAIN>`, sign in as `admin` / `umami` and change the password at once.
+4. Settings -> Websites: add the site (`<SITE_DOMAIN>`) and the demo (`<DEMO_DOMAIN>`); their website ids go to
+   `nexus-edge-tech/.env` `PUBLIC_UMAMI_WEBSITE_ID` (the site) and `demo/.env` `UMAMI_DEMO_WEBSITE_ID` (the demo).
+5. Deploy again - the site's pages and the demo's UI load the tracker (`script.js` from the stats domain).
+
+The demo's own guest report (Logs -> Visits, the administrator only) works without Umami.
 
 ## 7. Operations
 

@@ -51,6 +51,8 @@ const parts = (process.env.GUIDE_PARTS ?? env.GUIDE_PARTS ?? "")
   .concat([path.join(root, "docs-overlay", "_screens")]) // the site's own (the demo's) frames
   .filter((d) => fs.existsSync(path.join(d, "screens.json")));
 const THEME_KEY = "coreui-free-react-admin-template-theme";
+// the person's own theme choice (the core's src/theme.js, 2026-12-01) - it wins over the stack's DEFAULT_THEME
+const THEME_CHOSEN_KEY = "nexusedge.theme.chosen";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const frames = [outDir, ...parts].flatMap((dir) => JSON.parse(fs.readFileSync(path.join(dir, "screens.json"), "utf8")).map((f) => ({ ...f, dir })));
@@ -99,7 +101,7 @@ async function shoot(frame, theme) {
     await send("Network.enable");
     const [name, value] = cookie.split("=");
     await send("Network.setCookie", { name, value, url: `${demoUrl}/`, httpOnly: true });
-    await send("Page.addScriptToEvaluateOnNewDocument", { source: `localStorage.setItem('${THEME_KEY}', '${theme}'); localStorage.setItem('ne-lang', 'en')` });
+    await send("Page.addScriptToEvaluateOnNewDocument", { source: `localStorage.setItem('${THEME_KEY}', '${theme}'); localStorage.setItem('${THEME_CHOSEN_KEY}', '${theme}'); localStorage.setItem('ne-lang', 'en')` });
     await send("Page.navigate", { url: `${demoUrl}/#${frame.path}` });
     await sleep(4500);
     const clickText = async (text) => {

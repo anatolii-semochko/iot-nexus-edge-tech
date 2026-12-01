@@ -35,6 +35,11 @@ export interface FactoryInputs {
   // the share of the freed hours that goes into useful work, % (the rest is lost in the day's gaps - the
   // payback counts only this share; the user, 2026-11-19)
   usefulSharePct: number;
+  // an interruption (2026-12-01, the user: the person leaves their other work for the line): the walk to the line
+  // and back, min, and getting back into the work left, min (the resumption lag - studies measure seconds to
+  // minutes; a cautious estimate)
+  walkMin: number;
+  resumeMin: number;
 }
 
 export const DEFAULTS: FactoryInputs = {
@@ -51,6 +56,8 @@ export const DEFAULTS: FactoryInputs = {
   engineeringEurH: 85,
   runningEurMonth: 300,
   usefulSharePct: 80,
+  walkMin: 0.5,
+  resumeMin: 0.5,
 };
 
 // the calculator's quick presets - "medium" is the demo shop (DEFAULTS)
@@ -150,6 +157,12 @@ export const perMonth = (per: Per, i: FactoryInputs): number => {
       return 1;
   }
 };
+
+// the line's interruptions (the synthetic row `interruptions`, per bar): by hand the person is called away for each
+// hoist move (the loading and the unloading - in the first and the last move's visit); with Nexus Edge only twice -
+// to hang the parts and to take them off, called by the line's lamp when the tray waits
+export const VISITS_LEFT_PER_BAR = 2;
+export const visitsManualPerBar = (i: FactoryInputs) => i.bathsPerBar + 1;
 
 export interface OperationResult {
   op: Operation;
@@ -256,6 +269,24 @@ export const compute = (
     const savedH = manualH - leftH;
     return { op, timesMonth, manualH, leftH, savedH, savedEur: savedH * i.labourCostEurH };
   });
+  // the interruptions - each one's walk and resumption, by hand and with Nexus Edge
+  const visitMin = i.walkMin + i.resumeMin;
+  const interruptions: Operation = {
+    key: "interruptions",
+    zone: "line",
+    per: "bar",
+    times: 1,
+    manualMin: visitsManualPerBar(i) * visitMin,
+    leftMin: VISITS_LEFT_PER_BAR * visitMin,
+    by: ["the line's lamp and buttons", "the trays wait for the person"],
+    basis: "estimate",
+  };
+  {
+    const timesMonth = perMonth("bar", i);
+    const manualH = (timesMonth * interruptions.manualMin) / 60;
+    const leftH = (timesMonth * interruptions.leftMin) / 60;
+    ops.push({ op: interruptions, timesMonth, manualH, leftH, savedH: manualH - leftH, savedEur: (manualH - leftH) * i.labourCostEurH });
+  }
   const sum = (k: "manualH" | "leftH" | "savedH" | "savedEur") => ops.reduce((a, o) => a + o[k], 0);
   const manualH = sum("manualH");
   const savedH = sum("savedH");

@@ -17,6 +17,7 @@ const en = {
     lead: "Nexus Edge puts sensors, relays, pumps and inverters on one network and controls them from one place. It records every value, learns from its own history, and works alongside an AI that stays within the limits you set.",
     shots: {
       energy: "The energy field: generation, storage, the grid and the house, live",
+      factory: "The metal shop live: the saw, the CNC, the anodizing line with its hoist, the oven, the people at work",
       dashboard: "The Dashboard: folders for the energy, the heating and the aquariums",
       assistant: "The AI Assistant answering about the system",
       field: "The energy field's generation: every panel and turbine, live",
@@ -452,6 +453,7 @@ const es: UiStrings = {
     lead: "Nexus Edge conecta sensores, relés, bombas e inversores en una sola red y los controla desde un solo lugar. Registra cada valor, aprende de su propia historia y trabaja junto a una IA que se queda dentro de los límites que usted fija.",
     shots: {
       energy: "El campo energético: generación, almacenamiento, la red y la casa, en vivo",
+      factory: "El taller de metal en vivo: la sierra, el CNC, la línea de anodizado con su grúa, el horno, las personas trabajando",
       dashboard: "El panel: carpetas de energía, calefacción y acuarios",
       assistant: "El asistente de IA respondiendo sobre el sistema",
       field: "La generación del campo energético: cada panel y cada aerogenerador, en vivo",
@@ -895,6 +897,7 @@ const de: UiStrings = {
     lead: "Nexus Edge bringt Sensoren, Relais, Pumpen und Wechselrichter in ein Netz und steuert sie von einem Ort aus. Es zeichnet jeden Wert auf, lernt aus der eigenen Geschichte und arbeitet mit einer KI, die in den Grenzen bleibt, die Sie setzen.",
     shots: {
       energy: "Das Energiefeld: Erzeugung, Speicher, Netz und Haus, live",
+      factory: "Die Metallwerkstatt live: Säge, CNC, Eloxallinie mit Kran, Ofen, die Menschen bei der Arbeit",
       dashboard: "Das Dashboard: Ordner für Energie, Heizung und Aquarien",
       assistant: "Der KI-Assistent antwortet zum System",
       field: "Die Erzeugung des Energiefelds: jedes Modul und jede Windturbine, live",
@@ -1333,6 +1336,7 @@ const uk: UiStrings = {
     lead: "Nexus Edge з'єднує датчики, реле, помпи й інвертори в одну мережу і керує ними з одного місця. Записує кожне значення, вчиться на власній історії, а ШІ працює поруч - у межах, які ви йому дали.",
     shots: {
       energy: "Енергетичне поле: генерація, накопичення, мережа й будинок наживо",
+      factory: "Металообробний цех наживо: пила, ЧПК, лінія анодування з краном, піч, люди за роботою",
       dashboard: "Панель: теки енергетики, опалення й акваріумів",
       assistant: "ШІ-асистент відповідає про систему",
       field: "Генерація енергетичного поля: кожна панель і вітряк наживо",

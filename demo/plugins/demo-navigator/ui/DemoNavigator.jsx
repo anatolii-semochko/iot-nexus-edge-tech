@@ -24,6 +24,17 @@ const MODES = [
 ]
 // the recently opened cards kept (this browser only)
 const RECENT = 5
+// the tabs shown when the person has not chosen one (2026-12-01, the user: the demo shows the owner's house
+// first): the stack's NAVIGATOR_DEFAULT_TABS (the VITE_ build arg) - comma-separated, by priority; each a
+// building's title, 'tree' or 'zones'; the first one this person has, else the tree
+const DEFAULT_TABS = String(import.meta.env.VITE_NAVIGATOR_DEFAULT_TABS || '')
+  .split(',')
+  .map((x) => x.trim().toLowerCase())
+  .filter(Boolean)
+const tabMatches = (tab, name) =>
+  tab.key === name ||
+  (tab.zone && tab.zone.node.card.title.toLowerCase() === name) ||
+  (tab.key === 'strip' && name === 'zones')
 
 /**
  * The Dashboard navigator (iot AGENTS_TO_DO.md, long task 14 - a demo of the ways to find a card): one
@@ -33,8 +44,10 @@ const RECENT = 5
  * card at the root, its title hidden).
  */
 export default function DemoNavigator() {
+  // `chosen` - the person clicked a tab (only then is `mode` theirs; an older save without it - the default)
   const [state, setState] = usePersistedState('nexusedge.navigator', {
     mode: 'tree',
+    chosen: false,
     recent: [],
     building: '',
   })
@@ -75,8 +88,11 @@ export default function DemoNavigator() {
       .map((z) => ({ key: `building:${z.node.card.title}`, label: z.node.card.title, zone: z })),
     ...MODES.map((m) => ({ ...m, label: t(m.label), hint: t(m.hint) })),
   ]
-  // the kept tab - a building's no longer there (renamed, not visible to this person) falls back to the tree
-  const active = tabs.find((x) => x.key === state.mode) ?? tabs.find((x) => x.key === 'tree')
+  // the person's tab - else the first of the default list this person has - else the tree (a building no longer
+  // there - renamed, not visible to this person - falls back the same way)
+  const chosen = state.chosen ? tabs.find((x) => x.key === state.mode) : undefined
+  const byDefault = DEFAULT_TABS.map((name) => tabs.find((x) => tabMatches(x, name))).find(Boolean)
+  const active = chosen ?? byDefault ?? tabs.find((x) => x.key === 'tree')
   return (
     <div className="demo-navigator">
       <style>{NAV_CSS}</style>
@@ -91,7 +107,7 @@ export default function DemoNavigator() {
                 active={x === active}
                 aria-selected={x === active}
                 title={x.hint}
-                onClick={() => setState({ mode: x.key })}
+                onClick={() => setState({ mode: x.key, chosen: true })}
               >
                 {x.zone && <StatusDot status={x.zone.node.status} />}
                 {x.label}

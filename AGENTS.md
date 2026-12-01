@@ -56,6 +56,35 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   every page.
 - SEO / AI search: sitemap, hreflang, JSON-LD (SoftwareApplication,
   Organization, FAQ where it fits), Open Graph / Twitter cards, `llms.txt`.
+  Every page (2026-12-01) carries a base JSON-LD graph (`src/lib/jsonld.ts`):
+  WebSite, the page (WebPage; an Article for /solutions/, /hardware/, /why/;
+  a TechArticle for the guide), its author, the breadcrumbs - the site's
+  layout and the docs' `Head` override (`components/docs/DocsHead.astro`);
+  a page adds its own nodes beside it (the home, the author; the factory
+  automation page's FAQPage). The breadcrumbs name the sections above with a
+  page of their own (Solutions, Factory, Aquarium, Library). A page may pass
+  its picture (`ogImage`) - the link preview, 1200 wide JPEG, the meta tags
+  with its real size; else `/og-image.png`. The meta description - whole
+  sentences up to 160 characters (`src/lib/seo.ts`; the page's text is not
+  touched); in the guide a short one gets its section's name, and a title
+  another guide page has too gets its section's (`DocsHead.astro`).
+- English-only content (`ENGLISH_ONLY` in `src/i18n/config.ts`, 2026-12-01):
+  the Library's packages and READMEs are only in English (`lang="en"` on
+  them). Each language keeps its address and its interface (the visitor's
+  language is not lost - the user, 2026-12-01), but only the English page is
+  indexed: the language versions are canonical to it, `noindex, follow`, out
+  of the sitemap; hreflang en + x-default only, the English pages' sitemap
+  entries without alternates. `deploy/Caddyfile` redirects (301) any
+  `/en/...` to the root; a missing page under `/uk|de|es/` gets that
+  language's 404 (`views/NotFound.astro`, never indexed; the root's - the
+  docs' English one). The visitor's language (`components/LangMemory.astro`,
+  the site's layout and the docs' head): the switcher's choice is remembered
+  (localStorage `ne-lang`) and wins on every page - a link in another
+  language goes to the remembered one; a first visit to a language page takes
+  its language, to an English page - the browser's. README links to another
+  package are relative (`../<slug>/` - the page's language kept). The demo is
+  never indexed (its own X-Robots-Tag and
+  robots.txt); `deploy.sh` recreates Caddy when the Caddyfile changes.
 - Hosting: the static build on Cloudflare Pages (or the demo's VPS behind
   Caddy); DNS / proxy - Cloudflare. The demo NE - a small EU VPS, only its
   UI exposed.
@@ -234,6 +263,15 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   `node.yaml` supports / devices by role, `docs/README.md` (marked); the
   slug - the catalog id; "Source" links - `PUBLIC_CORE_REPO_URL` /
   `PUBLIC_CORE_REPO_BRANCH`. Only the public CORE.
+  A package page also shows its other documents under the README, each under
+  its anchor - `docs/wiring.md` (#doc-wiring), `firmware/README.md`
+  (#doc-firmware), `pcb/README.md` (#doc-pcb), whichever exist (2026-12-01).
+  Their relative links are rewritten (marked `walkTokens`): a rendered
+  sibling document - its anchor; the package's own png / jpg / webp / svg /
+  gif / pdf / zip / csv - `/library-files/<slug>/<path>` (copied into the
+  build by `pages/library-files/[...path].ts`, only the linked ones);
+  another package's `docs/README.md` - its page; code and folders - the
+  source repo (`tree` / `blob`).
 - The docs (`/docs`) - generated from the Nexus Edge repo's user guide
   (`NEXUS_EDGE_PATH/docs/guide`, translations in `docs/guide/<lang>/`) by
   `scripts/sync-docs.mjs` (npm `prebuild` / `predev`) into
@@ -300,6 +338,14 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   (`ui.ts` `solutions.hardware`).
   Links inside a translated text - `lib/linkText.ts` `linkParts`: `[words](/site/path/)` (localized) or
   `[words](demo:<DEMO_TARGETS key>)` (the demo's page in its role); the home's facts use it.
+- The control unit article (2026-12-01): `/hardware/control-unit/` - an industrial-grade controller on a budget
+  (a Raspberry Pi, a 24 V supply with a battery, the Raspberry Control Board and its cross-supervising control
+  node, the parts' prices, the perfboard prototype). Its own view `views/ControlUnit.astro` and texts
+  `src/i18n/control-unit/` (en, uk, de, es), `sources.ts`; the pictures
+  `src/assets/control-unit/` (the board's KiCad renders from the core's node docs, the prototype photos, the
+  supply and battery cleaned of the sellers' marks), the pulse video `public/media/control-unit/` (a 1 s
+  WebM / MP4 loop at the LED's real 1 Hz, autoplay muted). Linked from `/solutions/#hardware` (a fourth
+  card) and the hardware pages' "other hardware".
 - The legal pages (2026-11-07): `/impressum/` (the legal notice) and `/privacy/` (the privacy policy) in every
   locale, the text in German and English (the German first on `/de/`) - `src/lib/legal.ts`, the view
   `views/Legal.astro`; the provider's data in `lib/owner.ts` (`AUTHOR_LEGAL_FORM`, `AUTHOR_LEGAL_ADDRESS`, the
@@ -346,6 +392,11 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   `.ui-dev/plugins` (as the Dockerfile copies them), `/api` and `/ws` through the running stack's UI
   (`UI_PORT`). A change in apps/ui, devices/ or a plugin shows at once - rebuild the `ui` image only to
   ship. nexus-edge's `vite.config.mjs` reads `UI_PLUGINS_DIR`, `UI_DEV_PROXY`, `UI_DEV_PORT`.
+- The navigator's tab before a person chose one (2026-12-01): `NAVIGATOR_DEFAULT_TABS` in `demo/.env`
+  (the `VITE_NAVIGATOR_DEFAULT_TABS` build arg) - comma-separated by priority, each a building's title,
+  `tree` or `zones`; the first one the person has, else the tree (the demo: the owner's house first). A tab
+  the person clicked is kept (`chosen` in `nexusedge.navigator`) and wins. The demo's UI theme - `dark`
+  (`DEFAULT_THEME`, the core's AGENTS.md).
 - The Dashboard navigator (2026-11-09, `plugins/demo-navigator`, `demo.navigator`, migration 047 - under
   the root's cards, for every role): one component, three modes kept in the browser - a tree with a
   part-of-a-word filter and the 5 recent cards, the zones as strips, a map of the buildings' storeys
@@ -721,7 +772,10 @@ the shop round the clock - three shifts, seven days: the machining's, the utilit
 0-24 every day, the bar stock every `deliveryEveryMin` 120; visitors never find the shop standing), 079
 (2026-11-30: the showcase's pace - CNC cycles 15-40 s, setups 30 s, baths 5 s with `coatingScale` 540, drying
 20 s, QC 30 s, bars of 5 parts, the stock every 10 min, the chemicals 10 min after their order, the processes
-stepping every 1-2 s), 080 (the baths by their kind: chemical 10 s, rinses 3 s, `coatingScale` 270). Local tests:
+stepping every 1-2 s), 080 (the baths by their kind: chemical 10 s, rinses 3 s, `coatingScale` 270), 081 (the
+oven's fault after 1 min off its band - `recoverMin`), 082 (2026-12-01: two bars in the line at once - chemical 35 s,
+rinses 15 s, `coatingScale` 77; the single hoist needs ~29.4 s to serve the other bar, the model admits the second
+from 28 / 11 s, 20 % spared). Local tests:
 `demo/factory-fast.sh on|off|status` - every factory process with short times (its configs saved and written back).
 
 ## The site search (2026-11-09)

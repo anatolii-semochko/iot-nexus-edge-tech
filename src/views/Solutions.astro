@@ -19,6 +19,8 @@ import aquariumsPic from "../assets/pictures/aquariums-island-3d.png";
 import stm32Pic from "../assets/hardware/stm32-board.webp";
 import esp32Pic from "../assets/hardware/esp32-devkit.webp";
 import rpiPic from "../assets/hardware/rpi4-board.webp";
+import controlUnitPic from "../assets/control-unit/rcb-iso.webp";
+import { controlUnit, CONTROL_UNIT_PATH } from "../i18n/control-unit";
 // the industries' pictures - in the order of the list (i18n/industries items)
 import indEnergy from "../assets/pictures/industries/ind-energy-3d.png";
 import indManufacturing from "../assets/pictures/industries/ind-manufacturing-3d.png";
@@ -53,7 +55,7 @@ const hwPics: Record<string, ImageMetadata> = { stm32: stm32Pic, esp32: esp32Pic
 const groupLinks = ["/docs/modules/energy/strategies/", "/docs/modules/energy/strategies/", "/docs/modules/heating/", "/docs/modules/energy/ledger/"];
 const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/energy/ledger/", "heating-overview": "/docs/modules/heating/", aquarium: "/docs/modules/aquarium/" };
 ---
-<Site locale={locale} path="/solutions/" title={p.title} description={p.lead}>
+<Site locale={locale} path="/solutions/" title={p.title} description={p.lead} ogImage={factoryPic}>
   <section class="dark page-hero">
     <div class="wrap">
       <h1>{p.title}</h1>
@@ -181,6 +183,13 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
             <p>{p.hardware.cards[x]}</p>
           </a>
         ))}
+        <a class="card" href={go(CONTROL_UNIT_PATH)}>
+          <div class="hw-head">
+            <h3>{controlUnit(locale).card.title}</h3>
+            <Image src={controlUnitPic} alt="" width={240} class="hw-pic" />
+          </div>
+          <p>{controlUnit(locale).card.text}</p>
+        </a>
       </div>
     </div>
   </section>

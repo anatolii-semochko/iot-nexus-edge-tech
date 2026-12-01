@@ -72,6 +72,11 @@ if changed "$BASE_DIR/nexus-edge-aquarium" "$AQUARIUM_BEFORE" plugins migrations
   echo "the mounted plugins / migrations / resources changed - the api and the orchestrator restarted"
   "${COMPOSE[@]}" restart api orchestrator
 fi
+# the Caddyfile is a mounted file - a new one (a pull replaces the file) needs Caddy recreated (2026-12-01)
+if changed "$TECH" "$TECH_BEFORE" deploy/Caddyfile; then
+  echo "the Caddyfile changed - Caddy recreated"
+  "${COMPOSE[@]}" up -d --force-recreate --no-deps caddy
+fi
 docker image prune -f >/dev/null
 "${COMPOSE[@]}" ps --format 'table {{.Name}}\t{{.Status}}'
 echo "Deployed: https://$SITE_DOMAIN  https://$DEMO_DOMAIN"

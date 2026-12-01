@@ -16,7 +16,9 @@ const r = compute(DEFAULTS);
 const nf = (v: number, d = 0) => v.toLocaleString(locale, { maximumFractionDigits: d, minimumFractionDigits: d });
 const VOLUMES: (keyof FactoryInputs)[] = ["lines", "barsPerDay", "bathsPerBar", "lineDaysPerMonth", "lineShiftsPerDay", "shopDaysPerMonth", "shopShiftsPerDay", "cncMachines"];
 const MONEY: (keyof FactoryInputs)[] = ["labourCostEurH", "hoursPerPersonMonth", "engineeringEurH", "runningEurMonth", "usefulSharePct"];
-const STEP: Partial<Record<keyof FactoryInputs, number>> = { lineDaysPerMonth: 0.1, shopDaysPerMonth: 0.1, labourCostEurH: 0.5 };
+// an interruption's walk and resumption (2026-12-01)
+const VISITS: (keyof FactoryInputs)[] = ["walkMin", "resumeMin"];
+const STEP: Partial<Record<keyof FactoryInputs, number>> = { lineDaysPerMonth: 0.1, shopDaysPerMonth: 0.1, labourCostEurH: 0.5, walkMin: 0.1, resumeMin: 0.1 };
 const presets = Object.keys(PRESETS) as (keyof typeof PRESETS)[];
 ---
 <div class="fcalc" data-locale={locale} data-never={t.results.never} data-months={t.results.months}>
@@ -34,7 +36,7 @@ const presets = Object.keys(PRESETS) as (keyof typeof PRESETS)[];
   </div>
 
   <div class="fields">
-    {[[t.groups.volumes, VOLUMES], [t.groups.money, MONEY]].map(([title, keys]) => (
+    {[[t.groups.volumes, VOLUMES], [t.groups.money, MONEY], [t.groups.interruptions, VISITS]].map(([title, keys]) => (
       <fieldset>
         <legend>{title as string}</legend>
         {(keys as (keyof FactoryInputs)[]).map((k) => (
@@ -53,15 +55,26 @@ const presets = Object.keys(PRESETS) as (keyof typeof PRESETS)[];
       <table>
         <thead><tr><th>{t.cols.operation}</th><th>{t.cols.timesMonth}</th><th>{t.cols.manualMin}</th><th>{t.cols.leftMin}</th><th>{t.cols.savedH}</th></tr></thead>
         <tbody>
-          {r.ops.map((o) => (
-            <tr data-op={o.op.key}>
-              <td>{t.ops[o.op.key] ?? o.op.key}{o.op.manualMin === o.op.leftMin && <em> - {t.kept}</em>}</td>
-              <td data-cell="times">{nf(o.timesMonth)}</td>
-              <td><input type="number" inputmode="decimal" min="0" step="0.5" data-col="manualMin" value={o.op.manualMin} aria-label={`${t.ops[o.op.key]}: ${t.cols.manualMin}`} /></td>
-              <td><input type="number" inputmode="decimal" min="0" step="0.5" data-col="leftMin" value={o.op.leftMin} aria-label={`${t.ops[o.op.key]}: ${t.cols.leftMin}`} /></td>
-              <td data-cell="saved">{nf(o.savedH)}</td>
-            </tr>
-          ))}
+          {r.ops.map((o) =>
+            o.op.key === "interruptions" ? (
+              // the interruptions' minutes come from the walk and the resumption above - not edited here
+              <tr data-op={o.op.key} data-derived>
+                <td>{t.ops[o.op.key] ?? o.op.key}</td>
+                <td data-cell="times">{nf(o.timesMonth)}</td>
+                <td data-cell="manual">{nf(o.op.manualMin, 1)}</td>
+                <td data-cell="left">{nf(o.op.leftMin, 1)}</td>
+                <td data-cell="saved">{nf(o.savedH)}</td>
+              </tr>
+            ) : (
+              <tr data-op={o.op.key}>
+                <td>{t.ops[o.op.key] ?? o.op.key}{o.op.manualMin === o.op.leftMin && <em> - {t.kept}</em>}</td>
+                <td data-cell="times">{nf(o.timesMonth)}</td>
+                <td><input type="number" inputmode="decimal" min="0" step="0.5" data-col="manualMin" value={o.op.manualMin} aria-label={`${t.ops[o.op.key]}: ${t.cols.manualMin}`} /></td>
+                <td><input type="number" inputmode="decimal" min="0" step="0.5" data-col="leftMin" value={o.op.leftMin} aria-label={`${t.ops[o.op.key]}: ${t.cols.leftMin}`} /></td>
+                <td data-cell="saved">{nf(o.savedH)}</td>
+              </tr>
+            ),
+          )}
         </tbody>
       </table>
     </div>
@@ -139,6 +152,10 @@ const presets = Object.keys(PRESETS) as (keyof typeof PRESETS)[];
         const row = opRows.find((x) => x.dataset.op === o.op.key);
         row!.querySelector('[data-cell="times"]')!.textContent = nf(o.timesMonth);
         row!.querySelector('[data-cell="saved"]')!.textContent = nf(o.savedH);
+        if (row!.dataset.derived !== undefined) {
+          row!.querySelector('[data-cell="manual"]')!.textContent = nf(o.op.manualMin, 1);
+          row!.querySelector('[data-cell="left"]')!.textContent = nf(o.op.leftMin, 1);
+        }
       }
       for (const c of r.capex) {
         const row = capexRows.find((x) => x.dataset.capex === c.item.key);

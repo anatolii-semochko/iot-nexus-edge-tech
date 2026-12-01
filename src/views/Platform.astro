@@ -6,6 +6,7 @@
 // what comes next, the sources (i18n/platform).
 import { Image } from "astro:assets";
 import Site from "../layouts/Site.astro";
+import StackLine from "../components/StackLine.astro";
 import busPic from "../assets/pictures/bus-island-3d.png";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
@@ -32,7 +33,7 @@ const platPic = (name: string) => platPics[`../assets/platform/plat-${name}.webp
 const hw = hardware(locale);
 const n = p.node;
 ---
-<Site locale={locale} path="/platform/" title={p.title} description={pf.lead}>
+<Site locale={locale} path="/platform/" title={p.title} description={pf.lead} ogImage={busPic}>
   <section class="dark page-hero">
     <div class="wrap">
       <h1>{p.title}</h1>
@@ -121,8 +122,8 @@ const n = p.node;
           <div class="pf-links">{x.links.map((l) => <a href={go(l.to)}>{l.label}</a>)}</div>
         </div>
         {x.visual === "stack" ? (
-          <div class="split-img stack-box" role="img" aria-label={pf.stackBox.title}>
-            <div class="sb-outside">{pf.stackBox.outside}</div>
+          <div class="split-img stack-box" role="group" aria-label={pf.stackBox.title}>
+            <div class="sb-outside"><StackLine line={pf.stackBox.outside} locale={locale} /></div>
             <div class="sb-site">
               <div class="sb-head"><strong>{pf.stackBox.title}</strong><span>{pf.stackBox.site}</span></div>
               <div class="sb-groups">
@@ -134,7 +135,7 @@ const n = p.node;
                 ))}
               </div>
             </div>
-            <div class="sb-outside">{pf.stackBox.people}</div>
+            <div class="sb-outside">{pf.stackBox.people.map((l, k) => <>{k > 0 && "; "}<StackLine line={l} locale={locale} /></>)}</div>
           </div>
         ) : x.picture && platPic(x.picture.name) ? (
           <div class="split-img pf-visuals">

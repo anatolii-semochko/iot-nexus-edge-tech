@@ -4,7 +4,7 @@ export const calc: CalcLabels = {
   title: "Work it out for your shop",
   lead: "Pick a profile to see the order of the figures, then put in your own volumes, rates and minutes.",
   presets: { small: "Small shop", medium: "Medium (the demo)", large: "Large shop" },
-  groups: { volumes: "Volumes", money: "Money", operations: "Operations - minutes each time", capex: "Investment - per unit" },
+  groups: { volumes: "Volumes", money: "Money", operations: "Operations - minutes each time", capex: "Investment - per unit", interruptions: "Interruptions - each time the line calls" },
   fields: {
     lines: "Anodizing lines",
     barsPerDay: "Bars a day (all lines)",
@@ -19,8 +19,11 @@ export const calc: CalcLabels = {
     engineeringEurH: "Integrator's hour, €",
     runningEurMonth: "Running costs a month, €",
     usefulSharePct: "Freed time put to useful work, %",
+    walkMin: "Walk to the line and back, min",
+    resumeMin: "Getting back into the work left, min",
   },
   ops: {
+    interruptions: "Line interruptions (walk and resumption)",
     hoistMoves: "Moving the bars",
     bathTiming: "Timing the baths",
     rectifierSetup: "Setting the rectifier",

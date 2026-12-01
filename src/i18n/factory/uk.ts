@@ -4,7 +4,7 @@ export const calc: CalcLabels = {
   title: "Порахуйте для свого цеху",
   lead: "Оберіть профіль, щоб побачити порядок цифр, а тоді підставте свої обсяги, ставки й хвилини.",
   presets: { small: "Малий цех", medium: "Середній (демо)", large: "Великий цех" },
-  groups: { volumes: "Обсяги", money: "Гроші", operations: "Операції - хвилини на один раз", capex: "Вкладення - на одиницю" },
+  groups: { volumes: "Обсяги", money: "Гроші", operations: "Операції - хвилини на один раз", capex: "Вкладення - на одиницю", interruptions: "Переривання - щоразу, як кличе лінія" },
   fields: {
     lines: "Ліній анодування",
     barsPerDay: "Підвісок на добу (усі лінії)",
@@ -19,8 +19,11 @@ export const calc: CalcLabels = {
     engineeringEurH: "Година інтегратора, €",
     runningEurMonth: "Щомісячні витрати, €",
     usefulSharePct: "Частка звільненого часу в корисній роботі, %",
+    walkMin: "Дорога до лінії й назад, хв",
+    resumeMin: "Повернення до покинутої роботи, хв",
   },
   ops: {
+    interruptions: "Переривання на лінію (дорога й повернення)",
     hoistMoves: "Перенесення підвісок",
     bathTiming: "Час у ваннах",
     rectifierSetup: "Режим випрямляча",

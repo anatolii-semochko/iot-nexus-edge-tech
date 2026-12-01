@@ -40,6 +40,12 @@ export interface PlatformContent {
   consumers: { title: string; text: string; items: PfLink[] }; // 06
   journey: { title: string; lead: string; picture: PfPicture; steps: string[] };
   sections: PfSection[];
-  stackBox: { title: string; site: string; groups: { title: string; items: string[] }[]; outside: string; people: string };
+  // the stack box's outside lines: a label and its items, each to its page (`to` - without the locale) or plain
+  stackBox: { title: string; site: string; groups: { title: string; items: string[] }[]; outside: SbLine; people: SbLine[] };
   sourcesTitle: string;
+}
+
+export interface SbLine {
+  label: string;
+  items: { text: string; to?: string }[];
 }

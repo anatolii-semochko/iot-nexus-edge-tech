@@ -2,6 +2,7 @@
 // One service of the aquarium (/solutions/aquarium/<slug>/) - what it does, equipment,
 // installation, configuration, calibration, maintenance, protection (src/i18n/aquarium/).
 import Site from "../layouts/Site.astro";
+import aquariumsPic from "../assets/pictures/aquariums-island-3d.png";
 import { demoLink } from "../lib/demo";
 import { slow } from "../i18n/slow";
 import { localizePath, type Locale } from "../i18n/config";
@@ -24,12 +25,15 @@ const GROUPS = ["article", "guide", "service", "calibration"] as const;
 // the outside knowledge the page rests on (i18n/aquarium/sources.ts) and the block's title in this language
 const sources = AQ_SOURCES[slug] ?? [];
 const SOURCES_TITLE: Record<string, string> = { en: "Sources", uk: "Джерела", de: "Quellen", es: "Fuentes" };
+// the head's title: the page and one word of its section (2026-12-01, SEO - the section's full name made the titles
+// 70-107 characters; it stays in the page's eyebrow)
+const AQ_WORD: Record<Locale, string> = { en: "Aquarium", uk: "Акваріум", de: "Aquarium", es: "Acuario" };
 // the services whose results come slowly - a link to the slow-processes page
 const SLOW_PAGES = ["co2", "fertilizers", "light", "water-quality"];
 // the demo's popups - the guide's screenshots (light theme, like the rest of the site)
 const shot = (name: string) => `/docs-screens/${name}-light.webp`;
 ---
-<Site locale={locale} path={`/solutions/aquarium/${slug}/`} title={`${d.title} - ${a.title}`} description={d.lead}>
+<Site locale={locale} path={`/solutions/aquarium/${slug}/`} title={`${d.title} - ${AQ_WORD[locale]}`} description={d.lead} ogImage={aquariumsPic}>
   <section class="dark page-hero">
     <div class="wrap hero">
       <div class="eyebrow"><a class="title-link" href={go("/solutions/aquarium/")}>{a.directions.back}</a></div>

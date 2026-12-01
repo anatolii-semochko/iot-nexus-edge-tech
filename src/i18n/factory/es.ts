@@ -5,7 +5,7 @@ export const calc: CalcLabels = {
   title: "Haga la cuenta para su taller",
   lead: "Elija un perfil para ver el orden de magnitud y luego introduzca sus propios volúmenes, tarifas y minutos.",
   presets: { small: "Taller pequeño", medium: "Mediano (la demo)", large: "Taller grande" },
-  groups: { volumes: "Volúmenes", money: "Costes", operations: "Operaciones - minutos por vez", capex: "Inversión - por unidad" },
+  groups: { volumes: "Volúmenes", money: "Costes", operations: "Operaciones - minutos por vez", capex: "Inversión - por unidad", interruptions: "Interrupciones - cada vez que la línea llama" },
   fields: {
     lines: "Líneas de anodizado",
     barsPerDay: "Bastidores al día (todas las líneas)",
@@ -20,8 +20,11 @@ export const calc: CalcLabels = {
     engineeringEurH: "Hora del integrador, €",
     runningEurMonth: "Costes corrientes al mes, €",
     usefulSharePct: "Parte del tiempo liberado en trabajo útil, %",
+    walkMin: "Ir a la línea y volver, min",
+    resumeMin: "Retomar el trabajo dejado, min",
   },
   ops: {
+    interruptions: "Interrupciones por la línea (camino y retomar)",
     hoistMoves: "Trasladar los bastidores",
     bathTiming: "Controlar los tiempos de baño",
     rectifierSetup: "Ajustar el rectificador",

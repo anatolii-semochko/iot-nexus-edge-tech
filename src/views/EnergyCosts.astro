@@ -4,6 +4,7 @@
 // factors, the strategies, one process with the AI, the proof - a month's bridge from the demo's Ledger.
 // Texts - src/i18n/costs/; pictures - src/assets/pictures/costs/ (the library's tech/energy-costs).
 import Site from "../layouts/Site.astro";
+import costsPic from "../assets/pictures/flows-island-3d.png";
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import { localizePath, type Locale } from "../i18n/config";
@@ -34,7 +35,7 @@ const pct = (v: number) => `${((v / B.without) * 100).toFixed(2)}%`;
 const eur = (v: number) => `${v < 0 ? "−" : ""}€${Math.abs(v).toLocaleString("en-US").replace(/,/g, locale === "en" ? "," : " ")}`;
 const savedPct = Math.round((1 - B.paid / B.without) * 100);
 ---
-<Site locale={locale} path="/solutions/energy-costs/" title={c.title} description={c.description}>
+<Site locale={locale} path="/solutions/energy-costs/" title={c.title} description={c.description} ogImage={costsPic}>
   <section class="dark page-hero">
     <div class="wrap hero">
       <div class="eyebrow"><a class="title-link" href={go("/solutions/")}>{c.eyebrow}</a></div>

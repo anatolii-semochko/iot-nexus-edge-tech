@@ -19,7 +19,7 @@ const c = integrations(locale);
 const go = (to: string) => localizePath(to, locale);
 const STATUSES: CapStatus[] = ["live", "possible", "planned"];
 ---
-<Site locale={locale} path="/integrations/" title={c.title} description={c.description}>
+<Site locale={locale} path="/integrations/" title={c.title} description={c.description} ogImage={servicesPic}>
   <section class="dark page-hero">
     <div class="wrap hero">
       <div class="eyebrow">{c.eyebrow}</div>

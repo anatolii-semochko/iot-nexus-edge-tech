@@ -27,7 +27,7 @@ const demoUrl = demoLink(locale, "aquariums");
 // where each module card leads (by position, the same in every language)
 const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fertilizers"), page("light"), go("/docs/ai/")];
 ---
-<Site locale={locale} path="/solutions/aquarium/" title={a.title} description={a.description}>
+<Site locale={locale} path="/solutions/aquarium/" title={a.title} description={a.description} ogImage={aquariumsPic}>
   <section class="dark page-hero">
     <div class="wrap hero-row">
       <div class="hero-text">

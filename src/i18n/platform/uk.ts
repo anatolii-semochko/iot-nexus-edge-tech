@@ -179,8 +179,12 @@ export const uk: PlatformContent = {
       { title: "Дані", items: ["PostgreSQL + TimescaleDB", "Redis: живі значення"] },
       { title: "Інтерфейс", items: ["React, чотири мови"] },
     ],
-    outside: "Ззовні, за бажанням: ціни, погода, хмарна модель ШІ",
-    people: "Люди: браузер, телефон; агенти: MCP",
+    // the outside services and the people / agents - each to its page (2026-12-01, the user; the phone - no page yet)
+    outside: { label: "Ззовні, за бажанням", items: [{ text: "ціни", to: "/integrations/#services" }, { text: "погода", to: "/docs/modules/weather/" }, { text: "хмарна модель ШІ", to: "/docs/ai/connections/" }] },
+    people: [
+      { label: "Люди", items: [{ text: "браузер", to: "/docs/platform/dashboard/" }, { text: "телефон" }] },
+      { label: "агенти", items: [{ text: "MCP", to: "/integrations/#mcp" }] },
+    ],
   },
   sourcesTitle: "Джерела",
 };

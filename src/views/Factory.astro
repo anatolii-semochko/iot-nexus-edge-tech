@@ -20,7 +20,7 @@ const o = f.overview;
 const go = (to: string) => localizePath(to, locale);
 const demoUrl = demoLink(locale, "factory");
 ---
-<Site locale={locale} path="/solutions/factory/" title={o.title} description={o.description}>
+<Site locale={locale} path="/solutions/factory/" title={o.title} description={o.description} ogImage={islandPic}>
   <section class="dark page-hero">
     <div class="wrap hero-row">
       <div class="hero-text">

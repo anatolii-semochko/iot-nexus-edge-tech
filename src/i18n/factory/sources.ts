@@ -24,6 +24,23 @@ const AUTOMATION: FSource[] = [
   ECON.qualanod,
 ];
 
-const ECONOMICS: FSource[] = [ECON.labourCost, ECON.nonWage, ECON.grossEarnings, ECON.phSet, ECON.engineeringRates, ECON.wastewaterLogbook];
+// the guide's blocks (2026-12-01): people and the automation (jidoka, andon), the racking's payback
+const GUIDE: FSource[] = [
+  { title: "Toyota: the Toyota Production System - jidoka (automation with a human touch) and the andon", url: "https://global.toyota/en/company/vision-and-philosophy/production-system/" },
+  { title: "Toyota UK Magazine: Jidoka - Toyota Production System guide", url: "https://mag.toyota.co.uk/jidoka-toyota-production-system/" },
+  { title: "Toyota UK Magazine: Andon - Toyota Production System guide", url: "https://mag.toyota.co.uk/andon-toyota-production-system/" },
+  { title: "Products Finishing: Racking and conveyor automation solutions - the racking automation's payback in a high-mix, low-volume shop", url: "https://pfonline.com/articles/racking-and-conveyor-automation-solutions" },
+];
 
-export const FACTORY_SOURCES = { overview: [...PROCESS, AUTOMATION[0], AUTOMATION[1]], automation: [...PROCESS, ...AUTOMATION], economics: ECONOMICS };
+// the economics' blocks (2026-12-01): the interruptions, the walking, the bottleneck, the skilled-worker shortage
+const ECON_GUIDE: FSource[] = [
+  { title: "Opportune moments for task interruptions: the cognitive mechanisms of interruption-timing effects (PMC, 2025)", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11775001/" },
+  { title: "Iqbal, Horvitz: Disruption and recovery of computing tasks - field study, analysis and directions (CHI 2007)", url: "https://www.erichorvitz.com/CHI_2007_Iqbal_Horvitz.pdf" },
+  { title: "Lean Enterprise Institute: how a simple spaghetti chart led to huge wins at Thrustmaster of Texas", url: "https://www.lean.org/the-lean-post/articles/small-chart-big-impact-how-a-simple-spaghetti-chart-led-to-huge-wins-at-thrustmaster-of-texas/" },
+  { title: "Theory of constraints - Goldratt's five focusing steps, the system's one constraint", url: "https://en.wikipedia.org/wiki/Theory_of_constraints" },
+  { title: "KOFA (IW Köln): Fachkräftereport Q3 2025 - the skilled-worker gap in metalworking occupations", url: "https://www.kofa.de/media/Publikationen/KOFA_Kompakt/Fachkraeftereport_Q3.25.pdf" },
+];
+
+const ECONOMICS: FSource[] = [...ECON_GUIDE, ECON.labourCost, ECON.nonWage, ECON.grossEarnings, ECON.phSet, ECON.engineeringRates, ECON.wastewaterLogbook];
+
+export const FACTORY_SOURCES = { overview: [...PROCESS, AUTOMATION[0], AUTOMATION[1]], automation: [...GUIDE, ...PROCESS, ...AUTOMATION], economics: ECONOMICS };

@@ -21,7 +21,7 @@ const go = (to: string) => localizePath(to, locale);
 const target = (to: string) => (to === "demo" ? demoLink(locale) : go(to));
 const TOC = ["problem", "requirements", "options", "decisions", "results", "next"] as const;
 ---
-<Site locale={locale} path="/why/" title={c.title} description={c.description}>
+<Site locale={locale} path="/why/" title={c.title} description={c.description} ogImage={storyPic}>
   <section class="dark page-hero">
     <div class="wrap hero">
       <div class="eyebrow">{c.eyebrow}</div>

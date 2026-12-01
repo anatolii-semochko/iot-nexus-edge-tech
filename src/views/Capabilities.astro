@@ -23,7 +23,7 @@ const n = String(libraryItems().length);
 const fill = (x: string) => x.replace("{n}", n);
 const STATUSES: CapStatus[] = ["live", "possible", "planned"];
 ---
-<Site locale={locale} path="/capabilities/" title={c.title} description={c.description}>
+<Site locale={locale} path="/capabilities/" title={c.title} description={c.description} ogImage={busPic}>
   <section class="dark page-hero">
     <div class="wrap hero">
       <div class="eyebrow">{c.eyebrow}</div>

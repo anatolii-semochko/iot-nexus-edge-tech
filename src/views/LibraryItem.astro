@@ -1,6 +1,7 @@
 ---
 // One Library package: what it is, what it works with, its devices by
-// role (a node), its README (from CORE), a link to its source.
+// role (a node), its README and its other documents - wiring, firmware, PCB (from CORE; the pictures and files
+// they link to served from /library-files/), a link to its source.
 import Site from "../layouts/Site.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
@@ -19,7 +20,7 @@ const s = t(locale);
       <a class="back" href={localizePath("/library/", locale)}>{s.library.back}</a>
       <div class="eyebrow">{s.library.kinds[item.kind]}</div>
       <h1>{item.name}</h1>
-      <p class="lead">{item.description}</p>
+      <p class="lead" lang="en">{item.description}</p>
       {item.sourceUrl && <a class="btn btn-ghost" href={item.sourceUrl}>{s.library.source}</a>}
     </div>
   </section>
@@ -35,7 +36,12 @@ const s = t(locale);
           )}
         </aside>
       )}
-      {item.readmeHtml && <article class="readme" lang="en" set:html={item.readmeHtml} />}
+      {(item.readmeHtml || item.docs.length > 0) && (
+        <div class="readme">
+          {item.readmeHtml && <article id="readme" lang="en" set:html={item.readmeHtml} />}
+          {item.docs.map((d) => <article id={d.id} class="doc" lang="en" set:html={d.html} />)}
+        </div>
+      )}
     </div>
   </section>
 </Site>
@@ -57,6 +63,12 @@ const s = t(locale);
   .readme :global(code) { font-family: var(--mono); font-size: 0.9em; }
   .readme :global(table) { display: block; overflow-x: auto; border-collapse: collapse; }
   .readme :global(th), .readme :global(td) { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
-  .readme :global(h1) { font-size: 32px; margin: 0 0 16px; }
-  .readme :global(h2) { font-size: 24px; margin: 32px 0 12px; }
+  /* the documents' headings come one level down (lib/library.ts - the page's own h1): a document's title is an h2 */
+  .readme :global(h2) { font-size: 30px; margin: 32px 0 16px; }
+  .readme :global(h2:first-child) { margin-top: 0; }
+  .readme :global(h3) { font-size: 22px; margin: 28px 0 12px; }
+  .readme :global(img) { max-width: 100%; height: auto; }
+  .readme :global(a) { color: var(--link); }
+  /* the package's further documents (wiring, firmware, PCB) - each from its own file, under its anchor */
+  .doc { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
 </style>

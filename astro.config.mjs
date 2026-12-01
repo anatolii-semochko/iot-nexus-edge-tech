@@ -31,6 +31,8 @@ export default defineConfig({
       // the docs page's head: breadcrumbs, the title, the section's pages (src/components/docs/)
       components: {
         PageTitle: "./src/components/docs/DocsPageTitle.astro",
+        // the page's base JSON-LD after Starlight's own head tags (lib/jsonld.ts)
+        Head: "./src/components/docs/DocsHead.astro",
         // the site's own dark header in the docs too (components/Header.astro)
         Header: "./src/components/docs/DocsHeader.astro",
         MobileMenuFooter: "./src/components/docs/DocsMobileMenuFooter.astro",
@@ -63,6 +65,12 @@ export default defineConfig({
     }),
     // the site search's index per language after the build (components/SiteSearch.astro)
     searchIndex(),
-    sitemap({ i18n: { defaultLocale: "en", locales: { en: "en", es: "es", de: "de", uk: "uk" } } }),
+    sitemap({
+      i18n: { defaultLocale: "en", locales: { en: "en", es: "es", de: "de", uk: "uk" } },
+      // the Library's language versions are not indexed (src/i18n/config.ts ENGLISH_ONLY): out of the sitemap, and
+      // its English pages without language alternates
+      filter: (page) => !/^https?:\/\/[^/]+\/(uk|de|es)\/(library(\/|$)|404\/)/.test(page),
+      serialize: (item) => (/^https?:\/\/[^/]+\/library(\/|$)/.test(item.url) ? { ...item, links: undefined } : item),
+    }),
   ],
 });

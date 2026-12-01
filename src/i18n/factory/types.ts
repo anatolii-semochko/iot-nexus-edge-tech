@@ -6,7 +6,7 @@ export interface CalcLabels {
   title: string;
   lead: string;
   presets: Record<PresetKey, string>;
-  groups: { volumes: string; money: string; operations: string; capex: string };
+  groups: { volumes: string; money: string; operations: string; capex: string; interruptions: string };
   fields: Record<keyof FactoryInputs, string>;
   // the operations' names (OPERATIONS[].key) and the investment items' (CAPEX[].key)
   ops: Record<string, string>;
@@ -58,7 +58,14 @@ export interface FZone {
   before: string[];
   now: string[];
   how: string[];
+  // where the person and the automation meet: what the person does, how the automation knows (2026-12-01)
+  handover: string[];
   people: string[];
+}
+
+export interface FQa {
+  q: string;
+  a: string;
 }
 
 export interface FactoryContent {
@@ -77,17 +84,30 @@ export interface FactoryContent {
     title: string;
     description: string;
     lead: string;
-    labels: { before: string; now: string; how: string; people: string };
+    labels: { before: string; now: string; how: string; handover: string; people: string };
+    toc: { approach: string; together: string; zones: string; rollout: string; faq: string };
+    // how to approach it, the person and the automation as one line, how it is rolled out, the FAQ (2026-12-01)
+    approach: { title: string; lead: string; steps: FCard[] };
+    together: { title: string; lead: string; rules: FCard[]; named: string; result: string };
+    zonesTitle: string;
+    rollout: { title: string; lead: string; steps: FCard[]; risksTitle: string; risks: string[] };
+    faq: { title: string; items: FQa[] };
     zones: FZone[];
   };
   economics: {
     title: string;
     description: string;
     lead: string;
+    // where the time really goes (the interruptions), how far people walk (2026-12-01)
+    time: { title: string; text: string[] };
+    walking: { title: string; text: string };
     method: { title: string; text: string[] };
     result: { title: string; total: string; notCut: string; careful: string; peopleRow: string; totalRow: string };
     capex: { title: string; lead: string; note: string };
     payback: { title: string; useful: string; formula: string; why: string };
+    // before buying - the bottleneck; beyond the hours (2026-12-01)
+    bottleneck: { title: string; text: string[] };
+    beyond: { title: string; lead: string; points: FCard[] };
     profiles: {
       title: string;
       cols: { profile: string; what: string; freed: string; share: string; people: string; eur: string; capex: string; payback: string };

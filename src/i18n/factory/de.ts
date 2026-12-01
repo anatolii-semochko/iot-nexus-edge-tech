@@ -5,7 +5,7 @@ export const calc: CalcLabels = {
   title: "Rechnen Sie es für Ihren Betrieb aus",
   lead: "Wählen Sie ein Profil, um die Größenordnung zu sehen, und setzen Sie dann Ihre eigenen Mengen, Sätze und Minuten ein.",
   presets: { small: "Kleiner Betrieb", medium: "Mittel (die Demo)", large: "Großer Betrieb" },
-  groups: { volumes: "Mengen", money: "Kosten", operations: "Tätigkeiten - Minuten je Vorgang", capex: "Investition - je Einheit" },
+  groups: { volumes: "Mengen", money: "Kosten", operations: "Tätigkeiten - Minuten je Vorgang", capex: "Investition - je Einheit", interruptions: "Unterbrechungen - jedes Mal, wenn die Linie ruft" },
   fields: {
     lines: "Eloxallinien",
     barsPerDay: "Warenträger pro Tag (alle Linien)",
@@ -20,8 +20,11 @@ export const calc: CalcLabels = {
     engineeringEurH: "Stundensatz des Integrators, €",
     runningEurMonth: "Laufende Kosten im Monat, €",
     usefulSharePct: "Anteil der frei gewordenen Zeit in nützlicher Arbeit, %",
+    walkMin: "Weg zur Linie und zurück, min",
+    resumeMin: "Wieder in die liegengebliebene Arbeit finden, min",
   },
   ops: {
+    interruptions: "Unterbrechungen für die Linie (Weg und Wiedereinstieg)",
     hoistMoves: "Warenträger umsetzen",
     bathTiming: "Badzeiten überwachen",
     rectifierSetup: "Gleichrichter einstellen",

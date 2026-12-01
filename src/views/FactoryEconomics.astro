@@ -3,11 +3,12 @@
 // (the operations' hours by hand and freed), the investment, the payback, three shops' profiles, the calculator.
 // Every figure comes from src/data/factory-economics.ts - the same the calculator counts with.
 import Site from "../layouts/Site.astro";
+import islandPic from "../assets/pictures/factory/factory-island.png";
 import { localizePath, type Locale } from "../i18n/config";
 import { calcLabels, factoryPages, FACTORY_SOURCES } from "../i18n/factory";
 import FactorySources from "../components/FactorySources.astro";
 import FactoryCalculator from "../components/FactoryCalculator.astro";
-import { DEFAULTS, GROSS_SKILLED_EUR_MONTH, PRESETS, compute, type PresetKey } from "../data/factory-economics";
+import { DEFAULTS, GROSS_SKILLED_EUR_MONTH, PRESETS, VISITS_LEFT_PER_BAR, compute, visitsManualPerBar, type PresetKey } from "../data/factory-economics";
 
 interface Props {
   locale: Locale;
@@ -38,13 +39,20 @@ const values: Record<string, string> = {
   capex: nf(r.capexEur),
   payback: r.paybackMonths === null ? "-" : nf(r.paybackMonths, 1),
   payback50: half.paybackMonths === null ? "-" : nf(half.paybackMonths),
+  // the line's interruptions (2026-12-01)
+  visitsManual: nf(visitsManualPerBar(DEFAULTS)),
+  interrDay: nf(visitsManualPerBar(DEFAULTS) * DEFAULTS.barsPerDay),
+  interrDayLeft: nf(VISITS_LEFT_PER_BAR * DEFAULTS.barsPerDay),
+  walk: nf(DEFAULTS.walkMin, 1),
+  resume: nf(DEFAULTS.resumeMin, 1),
+  intH: nf(r.ops.find((o) => o.op.key === "interruptions")?.savedH ?? 0),
 };
 const fill = (s: string) => s.replace(/\{(\w+)\}/g, (m, k) => values[k] ?? m);
 // the table: the automated operations (most hours first), the ones kept by people summed into one row
 const automated = r.ops.filter((o) => o.savedH > 0.05).sort((a, b) => b.savedH - a.savedH);
 const profiles = (["small", "medium", "large"] as PresetKey[]).map((k) => ({ k, r: compute(PRESETS[k]) }));
 ---
-<Site locale={locale} path="/solutions/factory/economics/" title={e.title} description={e.description}>
+<Site locale={locale} path="/solutions/factory/economics/" title={e.title} description={e.description} ogImage={islandPic}>
   <section class="dark page-hero">
     <div class="wrap hero-text">
       <div class="eyebrow"><a class="title-link" href={go("/solutions/factory/")}>{f.common.back}</a></div>
@@ -55,6 +63,15 @@ const profiles = (["small", "medium", "large"] as PresetKey[]).map((k) => ({ k, 
 
   <section class="section">
     <div class="wrap stack">
+      <div class="head">
+        <h2>{e.time.title}</h2>
+        {e.time.text.map((x) => <p class="plain">{fill(x)}</p>)}
+      </div>
+      <div class="head">
+        <h3 class="sub">{e.walking.title}</h3>
+        <p class="plain">{e.walking.text}</p>
+      </div>
+
       <div class="head">
         <h2>{e.method.title}</h2>
         {e.method.text.map((x) => <p class="plain">{fill(x)}</p>)}
@@ -109,6 +126,19 @@ const profiles = (["small", "medium", "large"] as PresetKey[]).map((k) => ({ k, 
         <p class="plain">{fill(e.payback.useful)}</p>
         <p class="formula">{fill(e.payback.formula)}</p>
         <p class="plain">{fill(e.payback.why)}</p>
+      </div>
+
+      <div class="head">
+        <h2>{e.bottleneck.title}</h2>
+        {e.bottleneck.text.map((x) => <p class="plain">{x}</p>)}
+      </div>
+
+      <div class="head">
+        <h2>{e.beyond.title}</h2>
+        <p class="plain">{e.beyond.lead}</p>
+      </div>
+      <div class="beyond">
+        {e.beyond.points.map((x) => <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>)}
       </div>
 
       <div class="head">
@@ -175,4 +205,9 @@ const profiles = (["small", "medium", "large"] as PresetKey[]).map((k) => ({ k, 
   tfoot td { font-weight: 700; border-bottom: none; }
   .kept td { color: var(--muted); font-style: italic; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .sub { margin: 0; font-size: 19px; }
+  .beyond { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .beyond .card { padding: 20px; gap: 8px; }
+  .beyond h3 { margin: 0; font-size: 17px; }
+  .beyond p { margin: 0; line-height: 1.6; color: #2b3846; }
 </style>

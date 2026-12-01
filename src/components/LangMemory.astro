@@ -1,0 +1,51 @@
+---
+// The visitor's language kept across the site and the docs (2026-12-01, the user: the language was lost): the
+// switcher's choice is remembered (localStorage "ne-lang") and wins on every page - a link from elsewhere in
+// another language goes to the remembered one; a first visit to a language page takes that page's language, to a
+// default-language page - the browser's. Every page exists in all the languages (the Library too - its language
+// versions not indexed). Search engines keep no storage: they see each page as it is.
+import { DEFAULT_LOCALE, LOCALES, type Locale } from "../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+<script is:inline define:vars={{ locales: LOCALES, current: locale, defaultLocale: DEFAULT_LOCALE }}>
+  try {
+    document.addEventListener("click", (e) => {
+      const a = e.target instanceof Element ? e.target.closest("a[data-lang]") : null;
+      if (!a) return;
+      // the same place on the other language's page (the user, 2026-11-10 - it opened at the top): the section on
+      // the screen now, else the address's anchor
+      const onScreen = [...document.querySelectorAll("main section[id], main h2[id], main h3[id]")]
+        .filter((el) => el.getBoundingClientRect().top <= 120)
+        .pop();
+      const anchor = onScreen ? `#${onScreen.id}` : location.hash;
+      if (anchor) a.setAttribute("href", a.getAttribute("href").split("#")[0] + anchor);
+      localStorage.setItem("ne-lang", a.getAttribute("data-lang"));
+    });
+    // the same page in another language
+    const go = (to) => {
+      // already under that language (a page that does not know its own address - the 404): stay, no loop
+      if (to !== defaultLocale && (location.pathname === `/${to}` || location.pathname.startsWith(`/${to}/`))) return;
+      if (to === defaultLocale && locales.some((l) => l !== defaultLocale && location.pathname.startsWith(`/${l}/`)) && current === defaultLocale) return;
+      const bare = current === defaultLocale ? location.pathname : location.pathname.slice(current.length + 1) || "/";
+      location.replace(`${to === defaultLocale ? "" : `/${to}`}${bare}${location.search}${location.hash}`);
+    };
+    const saved = localStorage.getItem("ne-lang");
+    if (saved && locales.includes(saved)) {
+      if (saved !== current) go(saved);
+    } else if (current !== defaultLocale) {
+      // a first visit to a language page - its language is the choice (a link in that language was followed)
+      localStorage.setItem("ne-lang", current);
+    } else {
+      // a first visit to a default-language page goes to the browser's language once
+      const wanted = (navigator.languages || [navigator.language]).map((l) => String(l).slice(0, 2).toLowerCase()).find((l) => locales.includes(l));
+      localStorage.setItem("ne-lang", wanted ?? defaultLocale);
+      if (wanted && wanted !== current) go(wanted);
+    }
+  } catch {
+    // storage blocked - stay on the page as it is
+  }
+</script>

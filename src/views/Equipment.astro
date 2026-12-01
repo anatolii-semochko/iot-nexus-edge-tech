@@ -19,7 +19,7 @@ const go = (to: string) => localizePath(to, locale);
 // the block's title in this language - the sources the example estimates rest on (i18n/equipment/sources.ts)
 const SOURCES_TITLE: Record<string, string> = { en: "Sources", uk: "Джерела", de: "Quellen", es: "Fuentes" };
 ---
-<Site locale={locale} path="/your-equipment/" title={c.title} description={c.description}>
+<Site locale={locale} path="/your-equipment/" title={c.title} description={c.description} ogImage={heroPic}>
   <section class="dark page-hero">
     <div class="wrap hero">
       <div class="eyebrow">{c.eyebrow}</div>

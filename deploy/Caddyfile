@@ -11,8 +11,6 @@
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
-		# deploy.env SEARCH_INDEXING: off - "noindex, nofollow" (closed to search engines), on - "all"
-		X-Robots-Tag "{$ROBOTS_TAG}"
 		-Server
 	}
 }
@@ -20,11 +18,20 @@
 # The site - the static Astro build
 {$SITE_DOMAIN} {
 	import security
+	# deploy.env SEARCH_INDEXING: off - "noindex, nofollow" (closed to search engines), on - "all"
+	header X-Robots-Tag "{$ROBOTS_TAG}"
+	# English lives at the root: an /en/ address goes there (2026-12-01)
+	redir /en / permanent
+	@en path_regexp en ^/en(/.*)$
+	redir @en {re.en.1} permanent
 	root * /srv/site
 	encode zstd gzip
 	try_files {path} {path}/index.html {path}.html
 	file_server
 	handle_errors {
+		# a language version's missing page - its own 404 in that language (the root's - the docs' English one)
+		@lang404 path_regexp lang404 ^/(uk|de|es)/
+		rewrite @lang404 /{re.lang404.1}/404/index.html
 		rewrite * /404.html
 		file_server
 	}
@@ -37,6 +44,13 @@ www.{$SITE_DOMAIN} {
 # The live demo - the panel and its API / live feed (WebSocket) through the UI container
 {$DEMO_DOMAIN} {
 	import security
+	# the demo is never indexed, whatever the site's SEARCH_INDEXING (2026-12-01): an app behind a sign-in
+	header X-Robots-Tag "noindex, nofollow"
+	handle /robots.txt {
+		respond "User-agent: *
+Disallow: /
+" 200
+	}
 	encode zstd gzip
 	reverse_proxy ui:80
 }

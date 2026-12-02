@@ -25,8 +25,12 @@ every building, a weather station and three aquariums.
 - **[Weather](weather/)** - the station every other system reads.
 - **[Aquariums](aquariums/)** - three tanks: light, CO2, dosing, water,
   maintenance.
+- **[Factory](factory/)** - a metal shop from the bar to the pallet: the CNC, the
+  anodizing line, the oven, the chemistry, the people.
 - **[Simulation and service](simulation/)** - how the demo runs without
   hardware, and the service visits.
+- **[The demo on a phone](phone/)** - the same panel on a narrow screen: what
+  changes, the factory across a phone turned sideways, the home screen.
 
 New examples join as the demo grows.
 

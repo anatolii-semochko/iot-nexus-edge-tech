@@ -44,11 +44,54 @@ grandes y su planificador lleva el calor a las horas baratas (Calefacción).
 
 ## Qué muestra
 
-- **Energy -> Energy** - el campo: cada grupo y cada unidad en vivo, la carga de
-  las baterías, el flujo de la red, la decisión en palabras.
-- **Energy -> Energy Ledger** - los días en dinero, el plan, los días parecidos
-  por los que se eligió, las anomalías, las facturas de los inquilinos.
-- **Energy -> Overview** - toda la energía en una pantalla.
+![Toda la energía en una pantalla: la red, la generación, las baterías, el consumo y el dinero del día](screen:energy-overview)
+
+**Energy -> Overview** reúne toda la energía en una pantalla: la generación
+(el sol y el viento de ahora), la red con el precio de compra y de venta de
+este cuarto de hora, la carga de las baterías y lo que hacen, el consumo del
+sitio. En el centro, el modo (Auto, Manual, Island), el plan en palabras
+(«mantiene las baterías») y los precios de las 24 horas siguientes como barras
+coloreadas según lo que el plan hace en ellas (barato - cargar, caro -
+vender); debajo, el día hasta ahora: comprado, vendido, el balance en dinero,
+generado y consumido, la reserva para un apagón.
+
+![La generación del campo de energía: cada bloque FV y cada aerogenerador de los cuatro grupos, en vivo](screen:hero-energy)
+
+**Energy -> Energy** es el campo mismo: los cuatro grupos con cada bloque FV y
+cada aerogenerador, cada uno con su propio rendimiento (la suciedad, la sombra
+y el emplazamiento hacen distintos dos bloques iguales), los armarios de
+baterías con su carga, el flujo de la red y los consumidores. Un equipo, un
+grupo o la red abren su ventana.
+
+![La ventana de la conexión a la red: la potencia, las fases, la frecuencia, los precios y el gráfico del día con los límites de la conexión](screen:common-unit-popup)
+
+La ventana de la **conexión a la red** muestra lo que ve el contador - la
+potencia, las tres fases, la frecuencia - con el precio de compra y de venta
+de este cuarto de hora y el gráfico del día frente a los límites de la
+conexión (importación, exportación, el límite de pico bajo el que el Ledger se
+mantiene).
+
+## El dinero
+
+![El Energy Ledger: la cuenta del día, el plan por delante, la estrategia y lo que ahorra](screen:energy-ledger)
+
+**Energy -> Energy Ledger** lo cuenta todo en dinero, como la factura. Su
+**Journal** lleva un día, un mes o un año paso a paso de lo que la energía
+habría costado sin el sistema - el desplazamiento de las bombas de calor, el
+almacenamiento, la generación propia, las ventas - a lo que de verdad se pagó.
+La pestaña **Tenants** da a los doce inquilinos de la oficina y a los
+edificios sus propias cuentas con sus propios contadores, así que la factura
+de un inquilino es un informe, no una hoja de cálculo. Encima, el asistente de
+IA describe en pocas frases la operación del día: la estrategia, por qué, el
+tiempo y los precios.
+
+El **plan del día** se hace por adelantado en cuartos de hora con los precios
+del día siguiente y la previsión del tiempo, con una de las estrategias (menor
+coste, autosuficiencia, reserva, recorte de picos, ventas), fija o tomada cada
+mañana de los días registrados más parecidos (el tiempo, los precios, el tipo
+de día, la estación). Cuando los precios nuevos abaratan otra estrategia, el
+Ledger la propone: aplicada al momento o a la espera de que una persona pulse
+Accept. La pestaña **Plan** muestra los cuartos de hora por delante.
 
 ## Qué cambiar
 

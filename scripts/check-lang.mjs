@@ -66,9 +66,15 @@ for (const [name, file, fn] of MODULES) {
 }
 await server.close();
 
-// the guide's pages: the prose (front matter, code, the screenshot and link marks left out)
-for (const lang of langs) {
-  const dir = path.join(GUIDE, lang);
+// the guide's pages: the prose (front matter, code, the screenshot and link marks left out) - the core's, its
+// parts' (GUIDE_PARTS - the aquarium's) and the site's own (docs-overlay - the examples; 2026-12-02)
+const GUIDES = [
+  GUIDE,
+  ...(env.GUIDE_PARTS ?? "").split(",").filter(Boolean).map((p) => path.resolve(ROOT, p)),
+  path.join(ROOT, "docs-overlay"),
+];
+for (const lang of langs) for (const base of GUIDES) {
+  const dir = path.join(base, lang);
   const walk = (d) => {
     for (const e of fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }) : []) {
       const f = path.join(d, e.name);
@@ -79,7 +85,7 @@ for (const lang of langs) {
           .split(/\n\s*\n/)
           .map((p) => p.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[*_`#>]/g, "").replace(/\s+/g, " ").trim())
           .filter((p) => /[\p{L}]{3}/u.test(p));
-        for (const p of paras) texts[lang].push({ where: `guide: ${path.relative(GUIDE, f)}`, text: p });
+        for (const p of paras) texts[lang].push({ where: `guide: ${path.relative(path.dirname(base), f)}`, text: p });
       }
     }
   };

@@ -15,7 +15,7 @@ die Seiten, Panels und Schaltflächen der Rolle, nichts ändert sich.
 
 ## Gast - eine öffentliche Seite des Systems
 
-Das System kann für alle offen sein, ohne Konto: ein Besucher bekommt eine
+Das System kann für alle offen sein, ohne Konto: Ein Besucher bekommt eine
 eigene Seite - z. B. ein öffentliches Aquarium, eine Wetterstation, die
 Energie eines Showrooms. Der Administrator schaltet den Gast ein und wählt
 seine Rolle ([Gast](/de/docs/platform/configuration/users/guest/)) - was er

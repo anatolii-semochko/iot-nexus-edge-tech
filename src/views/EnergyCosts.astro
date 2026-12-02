@@ -1,4 +1,5 @@
 ---
+import { sizeOf } from "../lib/shotSize";
 // Energy costs, optimised (/solutions/energy-costs/, the user 2026-11-03 - content-notices "Page Оптимізація
 // Витрат"): the owner's story in pictures (picture | text blocks), what can and can't be controlled, the
 // factors, the strategies, one process with the AI, the proof - a month's bridge from the demo's Ledger.
@@ -119,7 +120,7 @@ const savedPct = Math.round((1 - B.paid / B.without) * 100);
         <div class="saved"><b>−{savedPct} %</b> {c.proof.saved}</div>
         <p class="note">{c.proof.note}</p>
       </div>
-      <a class="shot-link" href={demoLink(locale, "ledger")}><img src={shot("energy-ledger")} alt={c.proof.shotAlt} class="shot" loading="lazy" /></a>
+      <a class="shot-link" href={demoLink(locale, "ledger")}><img src={shot("energy-ledger")} {...sizeOf(shot("energy-ledger"))} alt={c.proof.shotAlt} class="shot" loading="lazy" /></a>
     </div>
   </section>
 

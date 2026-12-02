@@ -25,13 +25,16 @@ for (let i = 1; i <= parts.length; i++) {
   const id = parts.slice(0, i).join("/");
   crumbs.push({ name: i === parts.length ? route.entry.data.title : titleOf(id), url: urlOf(id) });
 }
+const GUIDE_NAME: Record<string, string> = { en: "The Nexus Edge guide", uk: "Посібник Nexus Edge", de: "Das Nexus-Edge-Handbuch", es: "La guía de Nexus Edge" };
 // a title another page of this language has too (a module and its example, a section and its first page): the
 // section's name added to the head's title (2026-12-01, SEO - unique titles); the page's heading stays
 const sameLang = all.filter((e) => (route.locale ? e.id.startsWith(prefix) : !/^(uk|de|es)\//.test(e.id)));
 const own = route.entry.data.title;
 const clash = sameLang.some((e) => e.id !== route.id && e.data.title === own);
 const parentId = parts.length > 1 ? parts.slice(0, -1).join("/") : null;
-const headTitle = clash && parentId ? `${own} - ${titleOf(parentId)}` : null;
+// the guide's start page is titled with the product's own name - "Nexus Edge | Nexus Edge" in the head; the
+// guide's name instead (2026-12-02, the SEO audit)
+const headTitle = clash && parentId ? `${own} - ${titleOf(parentId)}` : !parentId && own === "Nexus Edge" ? GUIDE_NAME[locale] ?? GUIDE_NAME.en : null;
 // the description for search results (lib/seo.ts): a long one - whole sentences up to the limit; a short one (a few
 // words in the guide) - with the guide's section it belongs to
 const GUIDE: Record<string, string> = { en: "Nexus Edge guide", uk: "Посібник Nexus Edge", de: "Nexus-Edge-Handbuch", es: "Guía de Nexus Edge" };

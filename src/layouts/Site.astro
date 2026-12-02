@@ -10,7 +10,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import LangMemory from "../components/LangMemory.astro";
 import Stats from "../components/Stats.astro";
-import { DEFAULT_LOCALE, LOCALES, englishOnly, localizePath, type Locale } from "../i18n/config";
+import { DEFAULT_LOCALE, localesOf, localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import { searchIndexing } from "../lib/indexing";
 import { pageJsonLd, siteTypeOf } from "../lib/jsonld";
@@ -37,10 +37,12 @@ const site = Astro.site ?? new URL("http://localhost:4321");
 const fullTitle = title ? (bareTitle ? title : `${title} - Nexus Edge`) : `Nexus Edge - ${s.meta.tagline}`;
 // the head's description - whole sentences up to the search results' length (lib/seo.ts)
 const desc = metaDescription(description ?? s.meta.description);
-// an English-only section's page (the Library): the English one is canonical, the language versions not indexed
-const onlyEnglish = englishOnly(path);
-const canonical = new URL(localizePath(path, onlyEnglish ? DEFAULT_LOCALE : locale), site).href;
-const noindexHere = noindex || (onlyEnglish && locale !== DEFAULT_LOCALE);
+// a page not written in this language (the Library, an untranslated page - i18n/coverage.mjs): the English one
+// is canonical, this version not indexed; hreflang names only the languages it is written in
+const written = localesOf(path);
+const ownText = written.includes(locale);
+const canonical = new URL(localizePath(path, ownText ? locale : DEFAULT_LOCALE), site).href;
+const noindexHere = noindex || !ownText;
 const ogLocale: Record<Locale, string> = { en: "en_US", es: "es_ES", de: "de_DE", uk: "uk_UA" };
 // the link preview's picture: the page's own as a JPEG 1200 wide (social sites take it best; its own proportions -
 // the meta tags give its real size), else the site's
@@ -84,7 +86,7 @@ const baseLd = pageJsonLd({
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
-    {!noindex && (englishOnly(path) ? [DEFAULT_LOCALE] : LOCALES).map((l) => <link rel="alternate" hreflang={l} href={new URL(localizePath(path, l), site).href} />)}
+    {!noindex && written.map((l) => <link rel="alternate" hreflang={l} href={new URL(localizePath(path, l), site).href} />)}
     {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(localizePath(path, DEFAULT_LOCALE), site).href} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />

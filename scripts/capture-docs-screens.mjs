@@ -13,7 +13,11 @@
 // waitMs?, scale?: the clip rendered that many times larger (a small element, sharp - default 1),
 // clip?: a CSS selector - the shot cropped to that element (clipLast: true - its last match, the
 // topmost of stacked popups), steps?: [{ click: text } | { js: expression } | { wait: ms }] - in order, after `click`
-// and before `js` (a popup opened by an icon button, then its tab) }.
+// and before `js` (a popup opened by an icon button, then its tab), phone?: true - a phone (2026-12-02, the guide's
+// "The demo on a phone"): a mobile device emulated - touch, the phone layout, `width` x `height` (default 390 x 844,
+// a landscape one - say 844 x 390) at `dpr` (default 2), guest?: "<account>" - taken as the demo's guest of that
+// account, not signed in (2026-12-02: a guest has no `simulation.view` - the units shown as real, no simulation
+// tint or badge) }.
 import { spawn, execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -73,8 +77,8 @@ const before = (await (await api("/profile")).json()).language ?? null;
 await api("/profile", { method: "PATCH", body: JSON.stringify({ language: "en" }) });
 
 async function shoot(frame, theme) {
-  const width = frame.width ?? 1440;
-  const height = frame.height ?? 900;
+  const width = frame.width ?? (frame.phone ? 390 : 1440);
+  const height = frame.height ?? (frame.phone ? 844 : 900);
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "ne-docs-shot-"));
   const chrome = spawn(chromeBin, ["--headless=new", "--disable-gpu", "--hide-scrollbars", `--remote-debugging-port=${port}`, `--window-size=${width},${height}`, `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
   try {
@@ -99,10 +103,16 @@ async function shoot(frame, theme) {
     const evaluate = async (expression) => (await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true })).result?.result?.value;
     await send("Page.enable");
     await send("Network.enable");
-    const [name, value] = cookie.split("=");
-    await send("Network.setCookie", { name, value, url: `${demoUrl}/`, httpOnly: true });
+    if (frame.phone) {
+      await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: frame.dpr ?? 2, mobile: true });
+      await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
+    }
+    if (!frame.guest) {
+      const [name, value] = cookie.split("=");
+      await send("Network.setCookie", { name, value, url: `${demoUrl}/`, httpOnly: true });
+    }
     await send("Page.addScriptToEvaluateOnNewDocument", { source: `localStorage.setItem('${THEME_KEY}', '${theme}'); localStorage.setItem('${THEME_CHOSEN_KEY}', '${theme}'); localStorage.setItem('ne-lang', 'en')` });
-    await send("Page.navigate", { url: `${demoUrl}/#${frame.path}` });
+    await send("Page.navigate", { url: `${demoUrl}/${frame.guest ? `?account=${encodeURIComponent(frame.guest)}` : ""}#${frame.path}` });
     await sleep(4500);
     const clickText = async (text) => {
       // the topmost popup's own controls first - a tab of the same name may sit behind it

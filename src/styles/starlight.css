@@ -39,6 +39,13 @@
   border: 1px solid var(--sl-color-hairline);
   border-radius: 6px;
 }
+/* a phone's upright frame - two side by side (the light / dark one hidden by the rule below) */
+.sl-markdown-content .ne-shot-phone {
+  display: inline-block;
+  width: calc(50% - 0.75rem);
+  margin: 0 0.5rem 0.75rem 0;
+  vertical-align: top;
+}
 :root[data-theme="light"] .ne-shot-dark,
 :root[data-theme="dark"] .ne-shot-light {
   display: none;

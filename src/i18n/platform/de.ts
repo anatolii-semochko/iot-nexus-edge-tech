@@ -179,10 +179,10 @@ export const de: PlatformContent = {
       { title: "Daten", items: ["PostgreSQL + TimescaleDB", "Redis: Live-Werte"] },
       { title: "Oberfläche", items: ["React, vier Sprachen"] },
     ],
-    // the outside services and the people / agents - each to its page (2026-12-01, the user; the phone - no page yet)
+    // the outside services and the people / agents - each to its page (2026-12-01, the user; the phone - the demo on a phone, 2026-12-02)
     outside: { label: "Von außen, nach Wunsch", items: [{ text: "Preise", to: "/integrations/#services" }, { text: "Wetter", to: "/docs/modules/weather/" }, { text: "ein KI-Modell in der Cloud", to: "/docs/ai/connections/" }] },
     people: [
-      { label: "Menschen", items: [{ text: "Browser", to: "/docs/platform/dashboard/" }, { text: "Telefon" }] },
+      { label: "Menschen", items: [{ text: "Browser", to: "/docs/platform/dashboard/" }, { text: "Smartphone", to: "/docs/examples/phone/" }] },
       { label: "Agenten", items: [{ text: "MCP", to: "/integrations/#mcp" }] },
     ],
   },

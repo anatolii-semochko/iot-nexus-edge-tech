@@ -7,6 +7,7 @@ import sitemap from "@astrojs/sitemap";
 import { loadEnv } from "vite";
 import path from "node:path";
 import { guideSidebar } from "./src/lib/guideSidebar.mjs";
+import { writtenIn } from "./src/i18n/coverage.mjs";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 
@@ -106,7 +107,14 @@ export default defineConfig({
       i18n: { defaultLocale: "en", locales: { en: "en", es: "es", de: "de", uk: "uk" } },
       // the Library's language versions are not indexed (src/i18n/config.ts ENGLISH_ONLY): out of the sitemap, and
       // its English pages without language alternates
-      filter: (page) => !/^https?:\/\/[^/]+\/(uk|de|es)\/(library(\/|$)|404\/)/.test(page),
+      // the language versions' 404 and the versions a page is not written in (i18n/coverage.mjs) left out
+      filter: (page) => {
+        const m = new URL(page).pathname.match(/^\/(uk|de|es)(\/.*)$/);
+        if (!m) return true;
+        if (m[2].startsWith("/404/")) return false;
+        const written = writtenIn(m[2]);
+        return !written || written.includes(m[1]);
+      },
       serialize: (item) => {
         const out = /^https?:\/\/[^/]+\/library(\/|$)/.test(item.url) ? { ...item, links: undefined } : item;
         const lastmod = guideLastmod(item.url);

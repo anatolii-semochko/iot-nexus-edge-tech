@@ -8,5 +8,5 @@ export const IND_SOURCES = [
   { label: "Reliable Plant - Compressed air leak and energy waste statistics (the DOE data)", href: "https://reliamag.com/topics/guides/compressed-air-leak-statistics" },
   { label: "Fluke - Optimising compressed air systems with leak detection", href: "https://www.fluke.com/en-id/learn/blog/leak-detection/compressed-air-optimization" },
   { label: "LineMetrics - HACCP cold room monitoring", href: "https://www.linemetrics.com/en/usecases/haccp-cold-room-monitoring-for-food/" },
-  { label: "Kelsius - Automated temperature monitoring for food and healthcare transport", href: "https://kelsius.com/2026/01/13/" },
+  { label: "Kelsius - automated temperature monitoring (food and healthcare)", href: "https://kelsius.com/tag/automated-temperature-monitoring/" },
 ];

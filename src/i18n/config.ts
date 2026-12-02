@@ -23,8 +23,15 @@ export const prefixedLocales = () => LOCALES.filter((l) => l !== DEFAULT_LOCALE)
 // the sections whose content is only in English (2026-12-01, the user: the Library and the packages' READMEs):
 // each language has its address (the interface in the visitor's language - the user keeps it, 2026-12-01), but
 // only the English page is indexed - the others canonical to it, noindex, out of the sitemap, hreflang en only
-export const ENGLISH_ONLY = ["/library/"];
-export const englishOnly = (path: string) => ENGLISH_ONLY.some((p) => path === p.slice(0, -1) || path.startsWith(p));
+import { writtenIn } from "./coverage.mjs";
+
+/** The languages the path is written in (i18n/coverage.mjs) - every language unless listed there. */
+export const localesOf = (path: string): Locale[] => (writtenIn(path) as Locale[] | null) ?? [...LOCALES];
+/** The section is English only (the Library). */
+export const englishOnly = (path: string) => {
+  const l = writtenIn(path);
+  return !!l && l.length === 1 && l[0] === DEFAULT_LOCALE;
+};
 
 export function localizePath(path: string, locale: Locale): string {
   const clean = path.startsWith("/") ? path : `/${path}`;

@@ -1,0 +1,151 @@
+import type { CostsContent } from "./types";
+
+export const de: CostsContent = {
+  title: "Energiekosten, optimiert",
+  description: "Ein Bürogebäude und eine stromhungrige Werkstatt: warum Solarmodule und Batterien allein die Rechnung nicht weit genug senken und wie Nexus Edge alle 15 Minuten entscheidet, was mit jeder Kilowattstunde geschieht.",
+  eyebrow: "Lösungen / Energie",
+  lead: "Ein Bürogebäude und eine stromhungrige Werkstatt. Solarmodule, Windräder und Speicher senken die Rechnung - die größere Ersparnis aber kommt daher, alle fünfzehn Minuten zu entscheiden, was mit jeder Kilowattstunde geschieht.",
+  toc: { story: "Die Geschichte", control: "Was wir steuern", factors: "Was die Zahlen bewegt", strategies: "Die Strategien", platform: "Ein Prozess", proof: "Der Beweis" },
+  story: [
+    {
+      picture: "before",
+      side: "right",
+      caption: "Hohe Energiekosten. Und jetzt?",
+      title: "Die Rechnung",
+      text: [
+        "Ein Unternehmen mit einem Bürogebäude und einer Produktionswerkstatt. Die Werkstatt verbraucht Strom von der ersten bis zur letzten Schicht, und beide Gebäude brauchen im Winter Wärme und im Sommer Kühlung.",
+        "Die Monatsrechnung wächst weiter - und der Inhaber liest sie inzwischen zweimal, als könnte sich die Zahl dabei ändern.",
+      ],
+    },
+    {
+      picture: "after",
+      side: "left",
+      caption: "Beschlossen. Gekauft. Installiert.",
+      title: "Die Technik",
+      text: [
+        "Die Geschäftsführung beschließt, die monatlichen Energiekosten mit eigener Technik zu senken: Solarmodule, Windräder, Wärmepumpen.",
+        "Dann die Frage der Größe. An Werktagen braucht die Werkstatt am meisten, am Wochenende weit weniger. Im Winter verlieren die Gebäude Wärme und brauchen mehr Leistung, im Sommer Kühlung, im Frühjahr und Herbst läuft die Heizung kaum. Wie groß soll die Erzeugung sein?",
+        "Die goldene Mitte: auf den durchschnittlichen Verbrauch auslegen, aus dem Netz kaufen, wenn es nicht reicht, verkaufen, wenn es Überschuss gibt - und Puffer dazwischen. Batterien speichern Energie, wenn sie kostenlos oder günstig ist, und geben sie zurück, wenn das Netz teuer ist. Wärmespeicher nehmen Wärme auf, wenn der Strom günstig und die Außenluft mild ist, und geben sie im umgekehrten Fall ab.",
+        "Die Erzeugung läuft, die Energie wird gespeichert und genutzt, wenn sie gebraucht wird. Die Rechnungen sinken spürbar, am meisten im Frühjahr und Herbst. Mission erfüllt!",
+      ],
+    },
+    {
+      picture: "doubt",
+      side: "right",
+      small: true,
+      caption: "Oder doch nicht ganz?",
+      title: "Nicht ganz",
+      text: [
+        "In der Logistik gilt eine alte Regel: Der Gewinn liegt nicht darin, wie viele Ressourcen man hat, sondern darin, wie gut man sie nutzt.",
+        "Module, Windräder und Batterien sind erst der Anfang. Dieselbe Technik spart wenig oder viel - je nachdem, was sie Stunde für Stunde mit jeder Kilowattstunde tut.",
+      ],
+    },
+  ],
+  sections: [
+    {
+      id: "control",
+      eyebrow: "Was wir steuern",
+      title: "Manches entscheiden nicht wir. Manches schon",
+      lead: "Vor jeder Strategie muss das System wissen, welche Teile es bewegen kann und an welche es sich nur anpassen kann.",
+      picture: "controls",
+      columns: [
+        {
+          title: "Nicht in unserer Hand",
+          tone: "fixed",
+          items: [
+            { title: "Sonne und Wind", text: "Die Erzeugung hängt allein vom Wetter ab. Wir nehmen alles - außer wenn der Verkaufspreis negativ wird oder die Einspeisung begrenzt ist; dann lohnt es sich abzuregeln, und auch das rechnet das System mit." },
+            { title: "Die Verbraucher", text: "Menschen und Maschinen nehmen, was ihre Arbeit braucht. Das System ist für sie gebaut: Es bedient den Verbrauch und passt sich ihm an, nie umgekehrt." },
+          ],
+        },
+        {
+          title: "In unserer Hand",
+          tone: "ours",
+          items: [
+            { title: "Das Netz", text: "So wenig wie möglich und zu den günstigsten Preisen kaufen; verkaufen, wenn der Preis hoch ist." },
+            { title: "Die Batterien", text: "Gefüllt mit kostenloser Energie (der eigenen Erzeugung) oder günstiger aus dem Netz; geleert, wenn das Netz nicht reicht oder teuer ist - oder verkauft, wenn der Überschuss nicht gebraucht wird." },
+            { title: "Die Wärme", text: "Wärmepumpen und Speicher erzeugen die Wärme, wenn der Strom günstig und die Luft warm ist - an einem milden Nachmittag holt eine Wärmepumpe aus einer Kilowattstunde mehr Wärme -, und die Räume überbrücken die teuren Stunden mit der gespeicherten Wärme." },
+            { title: "Lasten, die warten können", text: "Die Heizung selbst, Kompressoren, das Laden - ein Teil des Verbrauchs lässt sich zeitlich verschieben, ohne dass es jemand merkt." },
+          ],
+        },
+      ],
+      quote: "Das Ziel: durch Kaufen, Verkaufen und Verschieben der Energie über die Puffer den Zeitraum mit dem niedrigsten Saldo auf dem Energiekonto abschließen.",
+    },
+    {
+      id: "factors",
+      eyebrow: "Was die Zahlen bewegt",
+      title: "Was die Zahlen bewegt - und die Daten zu jedem Punkt",
+      cards: [
+        { title: "Die Netzpreise", text: "Bezugs- und Verkaufspreise ändern sich über den Tag. Die des nächsten Tages sind im Voraus bekannt, die der kommenden Wochen als Prognosen." },
+        { title: "Das Wetter", text: "Die Vorhersage für die nächsten Stunden und Tage bestimmt, wie viel Module und Windräder liefern - und wie effizient die Wärmepumpen arbeiten." },
+        { title: "Die Verbraucher", text: "Nach der Art des Tages prognostiziert: ein Werktag - hoher Verbrauch in der Arbeitszeit, niedriger danach; ein freier Tag - nur die Grundlast und die Heizung." },
+        { title: "Die Spitze", text: "Für ein Unternehmen können die höchsten Kilowatt des Monats mehr kosten als die Kilowattstunden selbst. Die Netzspitze niedrig zu halten ist eine eigene Ersparnis." },
+        { title: "Der Verschleiß", text: "Jeder Batteriezyklus hat seinen Preis. Das System fährt die Batterie nicht, um einen Cent zu gewinnen." },
+      ],
+    },
+    {
+      id: "strategies",
+      eyebrow: "Die Strategien",
+      title: "Nicht „Batterie laden, wenn die Sonne scheint“",
+      lead: "Mit den Stellgrößen und den Daten in der Hand ergeben sich die Regeln von selbst - und es ist nie eine Regel für jeden Tag.",
+      picture: "week",
+      points: [
+        "Der Arbeitstag geht zu Ende, die Last fällt gleich: aus dem eigenen Speicher und der Erzeugung leben, nicht kaufen.",
+        "Morgen ist ein freier Tag - die Batterien heute Morgen nicht füllen.",
+        "Ein sonniger freier Tag - Überschuss: in den teuren Stunden verkaufen, in den günstigen speichern und auf einen besseren Preis warten.",
+        "Morgen ist ein Werktag - Batterien und Speicher aus der eigenen Erzeugung füllen, in den günstigsten Zeitfenstern aus dem Netz nachladen.",
+        "Ein freier Tag - die Heizung hält die Räume auf einer sicheren statt einer behaglichen Temperatur und bringt sie vor Schichtbeginn zurück.",
+        "Ein Sturm in der Vorhersage - die Batterien vorher voll, falls das Netz ausfällt.",
+        "Ein schwerer Anlauf in der Werkstatt - die Batterien fangen die Spitze ab, die Netzspitze bleibt unter ihrer Grenze.",
+      ],
+      text: ["In Nexus Edge tragen diese Regeln Namen - geringste Kosten, Autarkie, Reserve, Spitzenkappung, Verkauf über einer Schwelle -, und der Plan, den sie erstellen, blickt eine Viertelstunde voraus, jede Viertelstunde neu."],
+    },
+    {
+      id: "platform",
+      eyebrow: "Ein Prozess",
+      title: "Die Strategie ist klar, die Daten sind da. Wer führt sie aus?",
+      lead: "Ein Dutzend Steuerungen mit je eigenem Programm kann keinen Preis gegen eine Prognose gegen einen Schichtplan abwägen. Ein Prozess, der alles sieht, kann es.",
+      picture: "hub",
+      text: [
+        "Nexus Edge bringt jeden Teil des Standorts an einen Ort: die Daten jedes Knotens und Geräts, die ganze Steuerung, die äußeren Quellen - Preise, Wetter, Kalender. Das ergibt:",
+      ],
+      points: [
+        "einen Prozess, der jeden aktuellen Wert und jede Prognose liest und die Strategie für die Energieflüsse fünfzehn Minuten im Voraus festlegt;",
+        "eine KI mit Zugriff auf all diese Daten und auf die Steuerung - in den Grenzen, die ein Mensch ihr setzt;",
+        "Menschen auf denselben Daten über ein Dashboard für jede Rolle - Inhaber, Bediener, Buchhaltung.",
+      ],
+      quote: "Alles, was die Aufgabe braucht, in einem Paket. Nexus Edge wurde für komplexe physische Prozesse gebaut - mit der KI darin.",
+      cards: [
+        { title: "Die KI wählt die Strategie", text: "Jeden Morgen legt sie aus Lage und Prognosen den Tagesplan für Energie und Heizung fest; im sicheren Modus bestätigt ihn ein Mensch mit einem Klick." },
+        { title: "Sie reagiert auf Änderungen", text: "Das Ende eines Abrechnungszeitraums, ein neuer Tarif, ein Wetterumschwung, eine geänderte Anlage, der Ausfall einer Komponente - die Strategie für den nächsten Zeitraum ändert sich mit." },
+        { title: "Sie läuft auch ohne KI", text: "Ist die KI nicht erreichbar, führt der Automatikmodus die eingestellte Strategie weiter - und liest dabei weiter jeden Eingang und jede Prognose." },
+        { title: "Sie lernt aus der eigenen Geschichte", text: "Jeden Morgen nimmt sie die Strategie, die an den ähnlichsten aufgezeichneten Tagen am besten war; jeden Abend vergleicht sie den Tag mit dem bestmöglichen und korrigiert ihre Prognosen an dem, was die Module wirklich geliefert haben." },
+        { title: "Sie bemisst den nächsten Schritt", text: "Mehr Module oder eine größere Batterie geplant? Die aufgezeichneten Tage beantworten, wie viel eine Kandidatengröße gespart hätte - bevor etwas gekauft wird." },
+        { title: "Jeder Euro abgerechnet", text: "Der Ledger führt Ersparnis und Bezahltes pro Tag, Monat und Jahr, pro Konto - Büro, Werkstatt, Mieter - bereit zur Abrechnung." },
+      ],
+    },
+  ],
+  proof: {
+    eyebrow: "Der Beweis",
+    title: "Ein Monat in der Demo: 22.636 € ohne das System, 11.609 € bezahlt",
+    lead: "Der Energy Ledger zerlegt jeden Tag - von dem, was die Energie ohne das System gekostet hätte, bis zu dem, was wirklich bezahlt wurde. Der Standort der Demo - ein Haus, ein Bürogebäude, eine Werkstatt und ein Hangar - im September:",
+    steps: { without: "Ohne das System", heatPumps: "Wärmepumpen", storage: "Wärmespeicher", own: "Eigene Energie", sales: "Verkauf", paid: "Bezahlt" },
+    hints: {
+      without: "Der ganze Verbrauch zum Preis jedes Zeitfensters aus dem Netz gekauft, die Räume mit Direktheizung beheizt",
+      heatPumps: "Mehrere kWh Wärme aus jeder kWh Strom",
+      storage: "Die Speicher lassen die Wärmepumpen laufen, wenn der Strom günstiger oder das Wetter milder ist",
+      own: "PV, Wind und die Batterien deckten diesen Teil des Verbrauchs",
+      sales: "Der Überschuss ins Netz verkauft",
+      paid: "Die Netzrechnung abzüglich des Verkaufs",
+    },
+    saved: "weniger",
+    note: "Die Zahlen der Demo für September; der Ledger zeigt jeden Tag, Monat und jedes Jahr auf dieselbe Weise.",
+    shotAlt: "Der Energy Ledger in der Demo: der Tagesplan, die Auswertung des Tages und die Ersparnis",
+  },
+  cta: {
+    title: "Sehen, wie der Plan entsteht",
+    lead: "Die Demo führt die Energie eines Hauses, eines Bürogebäudes, einer Werkstatt und eines Hangars auf simulierter Technik - mit den Strategien, dem Ledger und dem Tagesplan der KI.",
+    energy: "Die Energie in der Demo",
+    ledger: "Der Ledger in der Demo",
+    docs: "Die Strategien im Handbuch",
+  },
+};

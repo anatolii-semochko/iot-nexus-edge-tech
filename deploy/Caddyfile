@@ -52,8 +52,10 @@ www.{$SITE_DOMAIN} {
 	import security
 	# the demo is never indexed, whatever the site's SEARCH_INDEXING (2026-12-01): an app behind a sign-in
 	header X-Robots-Tag "noindex, nofollow"
-	# never framed by another site (clickjacking); a full policy for the app - a separate test first
-	header Content-Security-Policy "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+	# the app's full policy (2026-12-02, tested behind a local Caddy with violation reports over every section -
+	# none): its own scripts and the early inline ones (index.html - the theme, the stats' loader), the stats'
+	# tracker; its live feed (WebSocket) on its own host; images incl. data: (inlined) and blob: (uploads previewed)
+	header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://{$STATS_DOMAIN}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' wss://{http.request.host} https://{$STATS_DOMAIN}; worker-src 'self' blob:; manifest-src 'self'; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
 	handle /robots.txt {
 		respond "User-agent: *
 Disallow: /

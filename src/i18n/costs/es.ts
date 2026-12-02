@@ -1,0 +1,151 @@
+import type { CostsContent } from "./types";
+
+export const es: CostsContent = {
+  title: "Costes de energía, optimizados",
+  description: "Un edificio de oficinas y un taller que consume mucha energía: por qué los paneles solares y las baterías no bastan para bajar la factura lo suficiente y cómo Nexus Edge decide cada 15 minutos qué hacer con cada kilovatio-hora.",
+  eyebrow: "Soluciones / Energía",
+  lead: "Un edificio de oficinas y un taller que consume mucha energía. Los paneles solares, los aerogeneradores y el almacenamiento bajan la factura, pero el ahorro mayor viene de decidir, cada quince minutos, qué hacer con cada kilovatio-hora.",
+  toc: { story: "La historia", control: "Qué controlamos", factors: "Qué mueve las cifras", strategies: "Las estrategias", platform: "Un solo proceso", proof: "La prueba" },
+  story: [
+    {
+      picture: "before",
+      side: "right",
+      caption: "Costes de energía altos. ¿Y ahora?",
+      title: "La factura",
+      text: [
+        "Una empresa con un edificio de oficinas y un taller de producción. El taller consume electricidad del primer turno al último, y los dos edificios necesitan calor en invierno y frío en verano.",
+        "La factura mensual no deja de crecer, y el dueño ya la lee dos veces, como si la cifra pudiera cambiar.",
+      ],
+    },
+    {
+      picture: "after",
+      side: "left",
+      caption: "Decidido. Comprado. Instalado.",
+      title: "El equipo",
+      text: [
+        "La dirección decide bajar el gasto mensual en energía con equipos propios: paneles solares, aerogeneradores, bombas de calor.",
+        "Luego, la cuestión del tamaño. En los días laborables el taller consume lo máximo; los fines de semana, mucho menos. En invierno los edificios pierden calor y necesitan más potencia, en verano necesitan frío, y en primavera y otoño la calefacción apenas funciona. ¿De qué tamaño debe ser la generación?",
+        "El término medio: dimensionarla para el consumo medio, comprar a la red cuando falta, vender cuando sobra y poner reservas en medio. Las baterías guardan la energía cuando es gratis o barata y la devuelven cuando la red está cara. Los depósitos de calor guardan calor cuando la electricidad es barata y el aire exterior templado, y lo devuelven en el caso contrario.",
+        "La generación funciona, la energía se almacena y se usa cuando hace falta. Las facturas bajan de forma notable, sobre todo en primavera y otoño. ¡Misión cumplida!",
+      ],
+    },
+    {
+      picture: "doubt",
+      side: "right",
+      small: true,
+      caption: "¿O no del todo?",
+      title: "No del todo",
+      text: [
+        "La logística tiene una regla antigua: el beneficio no está en cuántos recursos se tienen, sino en lo bien que se usan.",
+        "Los paneles, los aerogeneradores y las baterías son solo el principio. El mismo equipo puede ahorrar poco o mucho, según lo que haga, hora a hora, con cada kilovatio-hora.",
+      ],
+    },
+  ],
+  sections: [
+    {
+      id: "control",
+      eyebrow: "Qué controlamos",
+      title: "Algo no depende de nosotros. Algo sí",
+      lead: "Antes de cualquier estrategia, el sistema tiene que saber qué partes puede mover y a cuáles solo puede adaptarse.",
+      picture: "controls",
+      columns: [
+        {
+          title: "No está en nuestras manos",
+          tone: "fixed",
+          items: [
+            { title: "El sol y el viento", text: "La generación depende solo del tiempo. La aprovechamos toda, salvo cuando el precio de venta se vuelve negativo o la exportación está limitada; entonces conviene recortar, y el sistema también lo cuenta." },
+            { title: "Los consumidores", text: "Las personas y las máquinas toman lo que su trabajo necesita. El sistema está hecho para ellas: atiende el consumo y se adapta a él, nunca al revés." },
+          ],
+        },
+        {
+          title: "En nuestras manos",
+          tone: "ours",
+          items: [
+            { title: "La red", text: "Comprar lo menos posible y a los precios más bajos; vender cuando el precio está alto." },
+            { title: "Las baterías", text: "Se llenan con energía gratis (la generación propia) o barata de la red; se vacían cuando la red no alcanza o está cara, o se vende lo que sobra si no hace falta." },
+            { title: "El calor", text: "Las bombas de calor y los depósitos producen el calor cuando la electricidad es barata y el aire está templado - una bomba de calor saca más calor de un kilovatio-hora en una tarde suave - y las salas pasan las horas caras con el calor guardado." },
+            { title: "Las cargas que pueden esperar", text: "La propia calefacción, los compresores, la carga de vehículos: parte del consumo se puede mover en el tiempo sin que nadie lo note." },
+          ],
+        },
+      ],
+      quote: "El objetivo: comprando, vendiendo y moviendo la energía por las reservas, cerrar el periodo con el saldo más bajo en la cuenta de energía.",
+    },
+    {
+      id: "factors",
+      eyebrow: "Qué mueve las cifras",
+      title: "Qué mueve las cifras, y los datos de cada cosa",
+      cards: [
+        { title: "Los precios de la red", text: "Los precios de compra y de venta cambian a lo largo del día. Los del día siguiente se conocen de antemano; los de las próximas semanas, como previsiones." },
+        { title: "El tiempo", text: "La previsión para las próximas horas y días fija cuánto darán los paneles y los aerogeneradores, y con qué eficiencia trabajarán las bombas de calor." },
+        { title: "Los consumidores", text: "Se prevén por el tipo de día: un laborable, consumo alto en el horario de trabajo y bajo después; un festivo, solo la carga base y la calefacción." },
+        { title: "El pico", text: "Para una empresa, los kilovatios más altos del mes pueden costar más que los propios kilovatios-hora. Mantener bajo el pico de la red es un ahorro en sí mismo." },
+        { title: "El desgaste", text: "Cada ciclo de batería tiene un precio. El sistema no usa la batería para ganar un céntimo." },
+      ],
+    },
+    {
+      id: "strategies",
+      eyebrow: "Las estrategias",
+      title: "No «cargar la batería cuando hace sol»",
+      lead: "Con los mandos y los datos en la mano, las reglas salen solas, y nunca es una sola regla para todos los días.",
+      picture: "week",
+      points: [
+        "La jornada está terminando y la carga va a bajar: tirar del almacenamiento y la generación propios, no comprar.",
+        "Mañana es festivo: no llenar las baterías esta mañana.",
+        "Un festivo soleado, con excedente: vender en las horas caras, guardar en las baratas y esperar un precio mejor.",
+        "Mañana es laborable: llenar las baterías y los depósitos con la generación propia y completarlos desde la red en los tramos más baratos.",
+        "Un festivo: la calefacción mantiene las salas a una temperatura segura en lugar de confortable y las recupera antes de que empiece el turno.",
+        "Una tormenta en la previsión: las baterías llenas de antemano, por si cae la red.",
+        "Un arranque fuerte en el taller: las baterías absorben el pico y el pico de la red se queda bajo su límite.",
+      ],
+      text: ["En Nexus Edge son estrategias con nombre - menor coste, autosuficiencia, reserva, recorte de picos, ventas por encima de un umbral - y el plan que hacen mira quince minutos por delante, cada quince minutos."],
+    },
+    {
+      id: "platform",
+      eyebrow: "Un solo proceso",
+      title: "La estrategia está clara y los datos están. ¿Quién la lleva?",
+      lead: "Una docena de controladores, cada uno con su programa, no puede sopesar un precio frente a una previsión frente a un plan de turnos. Un proceso que lo ve todo, sí.",
+      picture: "hub",
+      text: [
+        "Nexus Edge reúne cada parte del sitio en un solo lugar: los datos de cada nodo y equipo, todo el control, las fuentes externas - precios, tiempo, calendarios. Eso da:",
+      ],
+      points: [
+        "un proceso que lee cada valor actual y cada previsión y fija la estrategia de los flujos de energía con quince minutos de antelación;",
+        "una IA con acceso a todos esos datos y al control, dentro de los límites que le pone una persona;",
+        "personas sobre los mismos datos a través de un Dashboard para cada rol: el dueño, el operador, el contable.",
+      ],
+      quote: "Todo lo que el trabajo necesita, en un solo paquete. Nexus Edge se hizo para procesos físicos complejos, con la IA conectada a ellos.",
+      cards: [
+        { title: "La IA elige la estrategia", text: "Cada mañana prepara el plan del día para la energía y la calefacción a partir de la situación y las previsiones; en el modo seguro, una persona lo confirma con un clic." },
+        { title: "Reacciona a los cambios", text: "El final de un periodo de facturación, una tarifa nueva, un cambio de tiempo, una instalación modificada, el fallo de un componente: la estrategia del periodo siguiente cambia con ellos." },
+        { title: "Funciona sin la IA", text: "Si la IA no está disponible, el modo automático sigue con la estrategia configurada, leyendo igualmente cada entrada y cada previsión." },
+        { title: "Aprende de su propia historia", text: "Cada mañana toma la estrategia que mejor funcionó en los días registrados más parecidos; cada noche compara el día con el mejor posible y corrige sus previsiones con lo que de verdad dieron los paneles." },
+        { title: "Dimensiona el paso siguiente", text: "¿Piensa en más paneles o en una batería mayor? Los días registrados dicen cuánto habría ahorrado un tamaño candidato, antes de comprar nada." },
+        { title: "Cada euro, contabilizado", text: "El Ledger lleva lo ahorrado y lo pagado por día, mes y año, por cuenta - la oficina, el taller, los inquilinos -, listo para facturar." },
+      ],
+    },
+  ],
+  proof: {
+    eyebrow: "La prueba",
+    title: "Un mes en la demo: 22 636 € sin el sistema, 11 609 € pagados",
+    lead: "El Energy Ledger desglosa cada día: de lo que la energía habría costado sin el sistema a lo que se pagó de verdad. El sitio de la demo - una casa, un edificio de oficinas, un taller y un hangar - en septiembre:",
+    steps: { without: "Sin el sistema", heatPumps: "Bombas de calor", storage: "Almacén de calor", own: "Energía propia", sales: "Ventas", paid: "Pagado" },
+    hints: {
+      without: "Todo el consumo comprado a la red al precio de cada tramo, las salas calentadas con calefacción eléctrica directa",
+      heatPumps: "Varios kWh de calor por cada kWh de electricidad",
+      storage: "Los depósitos dejan funcionar las bombas de calor cuando la electricidad es más barata o el tiempo más suave",
+      own: "La FV, el viento y las baterías cubrieron esta parte del consumo",
+      sales: "El excedente vendido a la red",
+      paid: "La factura de la red menos las ventas",
+    },
+    saved: "menos",
+    note: "Las cifras de la demo para septiembre; el Ledger muestra cada día, mes y año del mismo modo.",
+    shotAlt: "El Energy Ledger en la demo: el plan del día, el repaso del día y el ahorro",
+  },
+  cta: {
+    title: "Ver cómo se hace el plan",
+    lead: "La demo lleva la energía de una casa, un edificio de oficinas, un taller y un hangar con equipos simulados, con las estrategias, el Ledger y el plan del día de la IA.",
+    energy: "La energía en la demo",
+    ledger: "El Ledger en la demo",
+    docs: "Las estrategias en la guía",
+  },
+};

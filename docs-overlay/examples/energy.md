@@ -43,11 +43,50 @@ their planner shifts heat into the cheap hours (Heating).
 
 ## What it shows
 
-- **Energy -> Energy** - the field: every group and unit live, the batteries'
-  SoC, the grid's flow, the decision in words.
-- **Energy -> Energy Ledger** - the days in money, the plan, the similar days
-  the plan was chosen by, the anomalies, the tenants' bills.
-- **Energy -> Overview** - the whole energy on one screen.
+![The whole energy on one screen: the grid, the generation, the batteries, the consumption and the day's money](screen:energy-overview)
+
+**Energy -> Overview** puts the whole energy on one screen: the generation (the
+sun and the wind now), the grid with this quarter hour's buy and sell price,
+the batteries' charge and what they do, the site's consumption. In the middle -
+the mode (Auto, Manual, Island), the plan in words ("holding the batteries")
+and the next 24 hours' prices as bars coloured by what the plan does in them
+(cheap - charge, dear - sell); under it the day so far: bought, sold, the
+balance in money, generated and consumed, the reserve kept for an outage.
+
+![The energy field's generation: every PV block and turbine of the four groups, live](screen:hero-energy)
+
+**Energy -> Energy** is the field itself: the four groups with every PV block
+and turbine, each with its own output (the soiling, the shade and the site make
+two blocks of the same size differ), the battery cabinets with their charge,
+the grid's flow and the consumers. A unit, a group or the grid opens its popup.
+
+![The grid connection's popup: the power, the phases, the frequency, the prices and the day's chart with the connection's limits](screen:common-unit-popup)
+
+The **grid connection's** popup shows what the meter sees - the power, the
+three phases, the frequency - with the buy and sell price of this quarter hour
+and the day's chart against the connection's limits (import, export, the peak
+limit the Ledger keeps under).
+
+## The money
+
+![The Energy Ledger: the day's account, the plan ahead, the strategy and what it saves](screen:energy-ledger)
+
+**Energy -> Energy Ledger** counts all of it in money, the way the bill
+does. Its **Journal** takes a day, a month or a year from what the energy would
+have cost without the system, step by step - the heat pumps' shifting, the
+storage, the own generation, the sales - to what was really paid. Its
+**Tenants** tab gives the twelve office tenants and the buildings their own
+accounts from their own meters, so a tenant's bill is a report, not a
+spreadsheet. Over it the AI Assistant writes the day's operation in a few
+sentences: the strategy, why, the weather and the prices.
+
+The **day plan** is made ahead in quarter hours by the day-ahead prices and
+the weather forecast, with one of the strategies - least cost,
+self-sufficiency, reserve, peak shaving, sales - fixed or taken each morning
+from the most similar recorded days (the weather, the prices, the day's type,
+the season). When new prices make another strategy cheaper, the Ledger proposes
+it - applied at once or waiting for a person's Accept. The **Plan** tab shows
+the quarter hours ahead.
 
 ## What to change
 

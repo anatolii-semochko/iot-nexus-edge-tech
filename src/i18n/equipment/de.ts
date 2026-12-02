@@ -59,7 +59,7 @@ export const de: EquipmentContent = {
           { part: "Drehstrom-Energiezähler mit Modbus", price: "120-170 €" },
           { part: "Kühlwasser: Durchflussmesser und zwei Temperatursensoren", price: "80-200 €" },
           { part: "Temperatursensoren für Hydrauliköl und Werkzeugwasser", price: "30-60 €" },
-          { part: "Zyklussignal - ein induktiver Sensor oder der potentialfreie Kontakt der Maschine", price: "15-40 €" },
+          { part: "Zyklussignal - ein induktiver Sensor oder der potenzialfreie Kontakt der Maschine", price: "15-40 €" },
           { part: "STM32-Knoten mit CAN", price: "30-60 €" },
           { part: "Gehäuse, Verdrahtung, Klemmen", price: "60-120 €" },
           { part: "Server - derselbe wie für den Kompressor", price: "0 €" },

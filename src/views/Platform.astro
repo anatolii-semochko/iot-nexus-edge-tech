@@ -1,4 +1,5 @@
 ---
+import { sizeOf } from "../lib/shotSize";
 // Platform - what Nexus Edge is made of (CONTENT_BRIEF.md 3.4, 3.8; reworked 2026-11-11): the way a
 // value travels (a diagram in markup, each step a link to its layer) and one value's journey as an
 // example; the six layers in the home page's order and numbering (01 the node ... 06 people and the AI),
@@ -141,12 +142,12 @@ const n = p.node;
           <div class="split-img pf-visuals">
             <Image src={platPic(x.picture.name)!} alt={x.picture.alt} widths={[560, 840, 1120]} sizes="(max-width: 900px) 92vw, 600px" class="pf-pic" />
             <a class="shot-link" href={go(x.links[x.links.length - 1].to)}>
-              <img src={shot(x.visual, "light")} alt={x.alt} class="shot" loading="lazy" />
+              <img src={shot(x.visual, "light")} {...sizeOf(shot(x.visual, "light"))} alt={x.alt} class="shot" loading="lazy" />
             </a>
           </div>
         ) : (
           <a class="shot-link split-img" href={go(x.links[x.links.length - 1].to)}>
-            <img src={shot(x.visual, "light")} alt={x.alt} class="shot" loading="lazy" />
+            <img src={shot(x.visual, "light")} {...sizeOf(shot(x.visual, "light"))} alt={x.alt} class="shot" loading="lazy" />
           </a>
         )}
       </div>

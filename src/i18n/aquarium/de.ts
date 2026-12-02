@@ -57,7 +57,7 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
       "Jedes Modul ist ein Knoten - ein STM32-Controller an einem CAN-Bus; einen Sensor an RS-485 (einen Durchflussmesser) fragt sein Knoten über Modbus RTU ab",
       "Ein Rechner der Raspberry-Pi-Klasse bedient eine Flotte: ein Gebäude mit mehreren Aquarien verschiedener Ausstattung an einem Bus",
       "Jeder Knoten und jedes Gerät ist physisch oder simuliert, im laufenden Betrieb umschaltbar - das ganze System läuft und wird abgestimmt, bevor die Hardware gebaut ist",
-      "Ausgänge, die Schaden anrichten können - das Frischwasserventil, das CO2-Ventil, die Dosierpumpen - sind zeitlich begrenzte Freigaben: eine ausgefallene Steuerung kann sie nie offen lassen",
+      "Ausgänge, die Schaden anrichten können - das Frischwasserventil, das CO2-Ventil, die Dosierpumpen - sind zeitlich begrenzte Freigaben: Eine ausgefallene Steuerung kann sie nie offen lassen",
       "Ein ausgefallener Sensor meldet einen unmöglichen Wert; jeder Messwert wird auf seinen Bereich geprüft und sein Alter überwacht - ein veralteter übergibt die Regelung an die Rückfallebene",
       "Geräte werden über ihre Rolle gefunden, nicht über den Namen - ein Modul eines anderen Herstellers steckt sich unter denselben Rollen ein",
     ],

@@ -1,4 +1,5 @@
 ---
+import { sizeOf } from "../lib/shotSize";
 // One service of the aquarium (/solutions/aquarium/<slug>/) - what it does, equipment,
 // installation, configuration, calibration, maintenance, protection (src/i18n/aquarium/).
 import Site from "../layouts/Site.astro";
@@ -32,8 +33,11 @@ const AQ_WORD: Record<Locale, string> = { en: "Aquarium", uk: "Акваріум"
 const SLOW_PAGES = ["co2", "fertilizers", "light", "water-quality"];
 // the demo's popups - the guide's screenshots (light theme, like the rest of the site)
 const shot = (name: string) => `/docs-screens/${name}-light.webp`;
+// the head's title with the section's word - unless that makes it longer than the search results show (65 with
+// " - Nexus Edge"; 2026-12-02, the SEO audit): then the article's own title alone
+const headTitle = `${d.title} - ${AQ_WORD[locale]} - Nexus Edge`.length <= 65 ? `${d.title} - ${AQ_WORD[locale]}` : d.title;
 ---
-<Site locale={locale} path={`/solutions/aquarium/${slug}/`} title={`${d.title} - ${AQ_WORD[locale]}`} description={d.lead} ogImage={aquariumsPic}>
+<Site locale={locale} path={`/solutions/aquarium/${slug}/`} title={headTitle} description={d.lead} ogImage={aquariumsPic}>
   <section class="dark page-hero">
     <div class="wrap hero">
       <div class="eyebrow"><a class="title-link" href={go("/solutions/aquarium/")}>{a.directions.back}</a></div>
@@ -54,13 +58,13 @@ const shot = (name: string) => `/docs-screens/${name}-light.webp`;
             {sec.points && <ul class="points">{sec.points.map((x) => <li>{x}</li>)}</ul>}
             {sec.shot && (
               <figure class="shot-fig">
-                <a href={shot(sec.shot.name)} target="_blank" rel="noopener"><img src={shot(sec.shot.name)} alt={sec.shot.caption} class="shot" loading="lazy" /></a>
+                <a href={shot(sec.shot.name)} target="_blank" rel="noopener"><img src={shot(sec.shot.name)} {...sizeOf(shot(sec.shot.name))} alt={sec.shot.caption} class="shot" loading="lazy" /></a>
                 <figcaption>{sec.shot.caption}</figcaption>
               </figure>
             )}
             {sec.shots?.map((x) => (
               <figure class="shot-fig">
-                <a href={shot(x.name)} target="_blank" rel="noopener"><img src={shot(x.name)} alt={x.caption} class="shot" loading="lazy" /></a>
+                <a href={shot(x.name)} target="_blank" rel="noopener"><img src={shot(x.name)} {...sizeOf(shot(x.name))} alt={x.caption} class="shot" loading="lazy" /></a>
                 <figcaption>{x.caption}</figcaption>
               </figure>
             ))}

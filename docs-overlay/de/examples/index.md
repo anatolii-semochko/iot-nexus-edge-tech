@@ -25,8 +25,12 @@ und drei Aquarien.
 - **[Wetter](weather/)** - die Station, die alle anderen Systeme lesen.
 - **[Aquarien](aquariums/)** - drei Becken: Licht, CO2, Dosierung, Wasser,
   Wartung.
+- **[Fabrik](factory/)** - eine Metallbearbeitung vom Stangenmaterial bis zur
+  Palette: CNC, Eloxallinie, Ofen, Chemie, die Menschen.
 - **[Simulation und Service](simulation/)** - wie die Demo ohne Hardware läuft,
   und die Servicebesuche.
+- **[Die Demo auf dem Smartphone](phone/)** - dasselbe Panel auf dem schmalen
+  Bildschirm: was sich ändert, die Fabrik quer, der Home-Bildschirm.
 
 Neue Beispiele kommen dazu, wenn die Demo wächst.
 

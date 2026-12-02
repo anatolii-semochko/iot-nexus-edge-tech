@@ -25,8 +25,12 @@ meteorológica y tres acuarios.
 - **[Tiempo](weather/)** - la estación que leen todos los demás sistemas.
 - **[Acuarios](aquariums/)** - tres tanques: luz, CO2, dosificación, agua,
   mantenimiento.
+- **[Fábrica](factory/)** - un taller de mecanizado de la barra al palé: el CNC,
+  la línea de anodizado, el horno, la química, las personas.
 - **[Simulación y servicio](simulation/)** - cómo funciona la demo sin hardware,
   y las visitas de servicio.
+- **[La demo en el móvil](phone/)** - el mismo panel en una pantalla estrecha:
+  qué cambia, la fábrica en horizontal, la pantalla de inicio.
 
 Habrá más ejemplos a medida que crezca la demo.
 

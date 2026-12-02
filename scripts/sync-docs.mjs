@@ -97,7 +97,9 @@ const shotHtml = (_, alt, name) =>
     .map((t) => {
       const size = shotSize(`${name}-${t}.webp`);
       const dims = size ? ` width="${size.w}" height="${size.h}"` : "";
-      return `<img class="ne-shot ne-shot-${t}" src="/docs-screens/${name}-${t}.webp" alt="${alt.replace(/"/g, "&quot;")}"${dims} loading="lazy" />`;
+      // a phone's upright frame (2026-12-02, "The demo on a phone") - narrow, a few in a row (starlight.css)
+      const phone = name.startsWith("phone-") && size && size.h > size.w ? " ne-shot-phone" : "";
+      return `<img class="ne-shot ne-shot-${t}${phone}" src="/docs-screens/${name}-${t}.webp" alt="${alt.replace(/"/g, "&quot;")}"${dims} loading="lazy" />`;
     })
     .join("");
 

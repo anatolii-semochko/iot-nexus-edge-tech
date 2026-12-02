@@ -1,4 +1,5 @@
 ---
+import { sizeOf } from "../lib/shotSize";
 // Aquarium systems automation (/solutions/aquarium/, the user 2026-11-01) - the page shown to
 // aquarium-equipment makers: maximum automation with AI, the light, a year of autonomy, every
 // service with its own page, the offer to makers. No Live / Partly / Planned statuses: what the
@@ -184,7 +185,7 @@ const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fe
           </a>
         ))}
       </div>
-      <a class="shot-link narrow" href={page("calibration")}><img src="/docs-screens/aq-service-calibration-light.webp" alt={a.calibration.title} class="shot" loading="lazy" /></a>
+      <a class="shot-link narrow" href={page("calibration")}><img src="/docs-screens/aq-service-calibration-light.webp" {...sizeOf("/docs-screens/aq-service-calibration-light.webp")} alt={a.calibration.title} class="shot" loading="lazy" /></a>
     </div>
   </section>
 

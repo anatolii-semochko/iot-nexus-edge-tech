@@ -1,7 +1,7 @@
 ---
 title: "Simulation and service"
 description: "How the demo runs with no hardware - the simulated nodes and physics - and the service technician's visits it plays."
-order: 6
+order: 7
 ---
 
 ![The Simulator](screen:simulator)

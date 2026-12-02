@@ -1,4 +1,5 @@
 ---
+import { sizeOf } from "../lib/shotSize";
 // Solutions (CONTENT_BRIEF.md 3.2, 3.6, 3.7, 4): green energy with heating
 // first, the aquarium lower - a summary of its own page (/solutions/aquarium/, 2026-11-01: no
 // statuses there), then the industries.
@@ -90,7 +91,7 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
         ))}
       </div>
       <div class="shots">
-        {p.energy.shots.map((x) => <a class="shot-link" href={go(shotLinks[x.name] ?? "/docs/modules/energy/")}><img src={shot(x.name, "light")} alt={x.alt} class="shot" loading="lazy" /></a>)}
+        {p.energy.shots.map((x) => <a class="shot-link" href={go(shotLinks[x.name] ?? "/docs/modules/energy/")}><img src={shot(x.name, "light")} {...sizeOf(shot(x.name, "light"))} alt={x.alt} class="shot" loading="lazy" /></a>)}
       </div>
       <p class="plain">{p.energy.island}</p>
       <p class="note"><span class="badge partly">{p.status.partly}</span> {p.energy.note}</p>
@@ -157,7 +158,7 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
       <div class="demo-links">
         <a class="btn demo-btn" href={demoLink(locale, "aquarium")}>{s.cta.demoAquarium}</a>
       </div>
-      <a class="shot-link narrow" href={go(shotLinks[p.aquarium.shot.name] ?? "/docs/modules/aquarium/")}><img src={shot(p.aquarium.shot.name, "light")} alt={p.aquarium.shot.alt} class="shot" loading="lazy" /></a>
+      <a class="shot-link narrow" href={go(shotLinks[p.aquarium.shot.name] ?? "/docs/modules/aquarium/")}><img src={shot(p.aquarium.shot.name, "light")} {...sizeOf(shot(p.aquarium.shot.name, "light"))} alt={p.aquarium.shot.alt} class="shot" loading="lazy" /></a>
     </div>
   </section>
 

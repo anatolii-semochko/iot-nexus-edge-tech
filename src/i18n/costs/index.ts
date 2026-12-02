@@ -1,11 +1,13 @@
-// The energy-costs page's texts by locale. es / de - the English until translated (English is the
-// source, the user 2026-11-01).
+// The energy-costs page's texts by locale (English is the source, the user 2026-11-01;
+// de / es - 2026-12-02).
 import type { Locale } from "../config";
 import type { CostsContent } from "./types";
 import { en } from "./en";
 import { uk } from "./uk";
+import { de } from "./de";
+import { es } from "./es";
 
-const BY_LOCALE: Partial<Record<Locale, CostsContent>> = { en, uk };
+const BY_LOCALE: Partial<Record<Locale, CostsContent>> = { en, uk, de, es };
 
 export const costs = (locale: Locale): CostsContent => BY_LOCALE[locale] ?? en;
 

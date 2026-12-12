@@ -487,6 +487,7 @@ export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
         },
         {
           title: "Equipment and connection",
+          gallery: { caption: "Prototype", pics: [{ pic: "light-node-prototype-1", alt: "The light node's prototype (1)" }, { pic: "light-node-prototype-2", alt: "The light node's prototype (2)" }, { pic: "light-node-prototype-3", alt: "The light node's prototype (3)" }] },
           points: [
             "A Light Control node: eight main channels, each with a power driver and a power sensor (the commanded and the measured watts), four external dimmer channels",
             "A panel node: a display, three buttons (auto, a short and a long manual press), a buzzer",
@@ -587,7 +588,7 @@ export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
       { title: "New directions", text: "Feeders, reactors, chillers, osmosis, top-off, marine and pond equipment - the services, schedules, reserves and rules are ready for them." },
     ],
     closing: "Everything the market or the hobby asks for can be built here. The platform provides the control, the history, the alarms, the simulation and the AI; a new device or service is a package on top of it.",
-    contact: "Talk to the author",
+    contact: "Contact the author",
     demo: "Open the live demo",
   },
 };

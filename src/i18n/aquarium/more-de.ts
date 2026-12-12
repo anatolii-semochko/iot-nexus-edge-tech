@@ -1,5 +1,8 @@
 import type { AqMore } from "./types";
 import { articlesDe, articlesMetaDe } from "./articles-de";
+import { EQUIPMENT } from "./equipment";
+import { SYSTEM } from "./system";
+import { AUTONOMY } from "./autonomy";
 
 // The calibration pages, the light setup guide and the processes with the demo's popups
 // (the user, 2026-11-01). Facts from nexus-edge-aquarium (the wizards, the light control).
@@ -16,8 +19,13 @@ export const moreDe: AqMore = {
   },
   articles: articlesMetaDe,
   groups: { guide: "Anleitungen", service: "Dienste", calibration: "Kalibrierung", article: "Artikel" },
+  equipment: EQUIPMENT.de,
+  stubLabel: "Rechner - folgt",
+  systemLabel: "Aufbau des Systems",
 
   pages: [
+    SYSTEM.de,
+    AUTONOMY.de,
     ...articlesDe,
     {
       slug: "light-setup",

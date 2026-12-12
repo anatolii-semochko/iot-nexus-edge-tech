@@ -15,7 +15,8 @@ import { industries, IND_SOURCES } from "../i18n/industries";
 import type { DemoTargetKey } from "../lib/demo";
 import { Image } from "astro:assets";
 import flowsPic from "../assets/pictures/flows-island-3d.png";
-import autonomyPic from "../assets/pictures/autonomy-island-3d.png";
+import systemPic from "../assets/pictures/aquarium/aq-system-3d.png";
+import LightDayChart from "../components/LightDayChart.astro";
 import aquariumsPic from "../assets/pictures/aquariums-island-3d.png";
 import stm32Pic from "../assets/hardware/stm32-board.webp";
 import esp32Pic from "../assets/hardware/esp32-devkit.webp";
@@ -44,6 +45,7 @@ const p = s.solutions;
 const demoUrl = demoLink(locale);
 const shot = (name: string, theme: "light" | "dark") => `/docs-screens/${name}-${theme}.webp`;
 const aq = aquarium(locale);
+const aqSystem = aq.list.find((d) => d.slug === "system")!;
 const fa = factoryPages(locale);
 const hw = hardware(locale);
 const ind = industries(locale);
@@ -141,15 +143,16 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
         <Image src={aquariumsPic} alt="" widths={[400, 800]} sizes="(max-width: 900px) 80vw, 440px" class="pic" />
       </div>
       <div class="cols">
-        <a class="card" href={go("/solutions/aquarium/#light")}>
+        <!-- the physical build's overview with its 3D picture, the light with its day chart (2026-12-11) -->
+        <a class="card aq-card" href={go("/solutions/aquarium/system/")}>
+          <Image src={systemPic} alt="" widths={[600, 1200]} sizes="(max-width: 900px) 90vw, 600px" class="aq-pic" />
+          <h3>{aqSystem.title}</h3>
+          <p>{aqSystem.lead}</p>
+        </a>
+        <a class="card aq-card" href={go("/solutions/aquarium/#light")}>
+          <LightDayChart labels={s.solutions.aquarium.chart} />
           <h3>{aq.light.title}</h3>
           <p>{aq.light.lead}</p>
-          <ul class="points small">{p.aquarium.how.map((x) => <li>{x.text}</li>)}</ul>
-        </a>
-        <a class="card" href={go("/solutions/aquarium/#autonomy")}>
-          <Image src={autonomyPic} alt="" widths={[400, 800]} sizes="(max-width: 900px) 80vw, 420px" class="pic" />
-          <h3>{aq.autonomy.title}</h3>
-          <p>{aq.autonomy.lead}</p>
         </a>
       </div>
       <div class="dir-links">
@@ -273,6 +276,10 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
   .note { margin: 0; color: var(--muted); font-size: 15px; max-width: 820px; }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }
   .cols .card { padding: 28px; gap: 14px; }
+  .cols .aq-card { align-self: stretch; }
+  :global(.aq-pic) { display: block; width: 100%; height: auto; }
+  /* the day chart inside a card - no frame of its own */
+  .aq-card :global(.light-chart) { padding: 0; border: 0; border-radius: 0; background: none; }
   .badge { flex: 0 0 auto; font-family: var(--mono); font-size: 12px; padding: 1px 8px; border-radius: 6px; border: 1px solid; }
   .badge.partly { color: var(--amber-on-light); border-color: var(--amber-on-light); }
   .narrow { max-width: 960px; }

@@ -487,6 +487,7 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
         },
         {
           title: "Geräte und Anschluss",
+          gallery: { caption: "Prototyp", pics: [{ pic: "light-node-prototype-1", alt: "Der Prototyp des Lichtknotens (1)" }, { pic: "light-node-prototype-2", alt: "Der Prototyp des Lichtknotens (2)" }, { pic: "light-node-prototype-3", alt: "Der Prototyp des Lichtknotens (3)" }] },
           points: [
             "Ein Light-Control-Knoten: acht Hauptkanäle, jeder mit Leistungstreiber und Leistungssensor (die vorgegebenen und die gemessenen Watt), vier externe Dimmerkanäle",
             "Ein Bedienteil-Knoten: ein Display, drei Tasten (Automatik, ein kurzer und ein langer manueller Druck), ein Summer",
@@ -587,7 +588,7 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
       { title: "Neue Richtungen", text: "Futterautomaten, Reaktoren, Kühler, Osmose, Nachfüllung, Meerwasser- und Teichtechnik - Dienste, Zeitpläne, Vorräte und Regeln stehen für sie bereit." },
     ],
     closing: "Alles, was der Markt oder das Hobby verlangt, lässt sich hier bauen. Die Plattform liefert die Steuerung, die Geschichte, die Alarme, die Simulation und die KI; ein neues Gerät oder ein neuer Dienst ist ein Paket darauf.",
-    contact: "Mit dem Autor sprechen",
+    contact: "Kontakt zum Autor",
     demo: "Die Live-Demo öffnen",
   },
 };

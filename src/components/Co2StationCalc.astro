@@ -1,0 +1,123 @@
+---
+// The CO2 generation station's calculator (the station article, 2026-12-12; the user's mock-up
+// images/aquarium-content/co2-generator-calculator-conception.png): the storage a liquid CO2 cylinder's worth
+// takes, the sessions to fill it, the reagents and their price - and the station's scheme, drawn for the
+// numbers. The model - lib/co2Station.ts; the first render is the server's (the defaults), the script redraws.
+import {
+  EQUIVALENT_STEPS,
+  STATION_DEFAULTS,
+  STATION_RANGES,
+  cylindersFor,
+  stationSvg,
+} from "../lib/co2Station";
+import type { Co2CalcLabels } from "../i18n/aquarium/co2-station";
+
+interface Props {
+  labels: Co2CalcLabels;
+  prices: { soda: number; acid: number };
+  locale: string;
+}
+const { labels, prices, locale } = Astro.props;
+const D = STATION_DEFAULTS;
+// the default liquid cylinder compared with (the user, 2026-12-12: 10 l) and the cylinders it takes
+const equivalent = D.equivalent;
+const cylinders = cylindersFor(equivalent, D.cylinderL, D.pressure);
+const fmt = (x: number) => new Intl.NumberFormat(locale).format(x);
+const svg = stationSvg({ generators: D.generators, cylinders, liquidL: equivalent, liquid: labels.liquid, title: labels.scheme });
+const R = STATION_RANGES;
+---
+<div class="calc" data-labels={JSON.stringify(labels)} data-locale={locale}>
+  <form class="calc-form" onsubmit="return false">
+    <label>
+      <span>{labels.equivalent}</span>
+      <select name="equivalent">
+        {EQUIVALENT_STEPS.map((x) => <option value={x} selected={x === equivalent}>{fmt(x)} {labels.unitL}</option>)}
+      </select>
+    </label>
+    <label><span>{labels.pressure}, {labels.unitBar}</span><input name="pressure" type="number" {...R.pressure} value={D.pressure} /></label>
+    <label><span>{labels.generatorL}, {labels.unitL}</span><input name="generatorL" type="number" {...R.generatorL} value={D.generatorL} /></label>
+    <label><span>{labels.generators}</span><input name="generators" type="number" {...R.generators} value={D.generators} /></label>
+    <label><span>{labels.fill}, %</span><input name="fill" type="number" {...R.fill} value={D.fill * 100} /></label>
+    <label><span>{labels.cylinderL}, {labels.unitL}</span><input name="cylinderL" type="number" {...R.cylinderL} value={D.cylinderL} /></label>
+    <label><span>{labels.sodaPrice}, {labels.unitEurKg}</span><input name="soda" type="number" min="0" step="0.05" value={prices.soda} /></label>
+    <label><span>{labels.acidPrice}, {labels.unitEurKg}</span><input name="acid" type="number" min="0" step="0.05" value={prices.acid} /></label>
+  </form>
+  <table class="calc-results">
+    <caption>{labels.results}</caption>
+    <tbody data-results></tbody>
+  </table>
+  <div class="calc-scheme" data-scheme set:html={svg} />
+  <p class="calc-note">{labels.assumptions}</p>
+</div>
+
+<script>
+  import { LIQUID_G_PER_L, cylindersFor, fillStation, pressureFor, reagentsFor, stationSvg } from "../lib/co2Station";
+
+  type L = Record<string, string>;
+  for (const root of document.querySelectorAll<HTMLElement>(".calc")) {
+    const labels = JSON.parse(root.dataset.labels ?? "{}") as L;
+    const nf = (digits: number) => new Intl.NumberFormat(root.dataset.locale, { maximumFractionDigits: digits, minimumFractionDigits: digits });
+    const form = root.querySelector("form")!;
+    const body = root.querySelector<HTMLElement>("[data-results]")!;
+    const scheme = root.querySelector<HTMLElement>("[data-scheme]")!;
+    const num = (name: string) => {
+      const el = form.elements.namedItem(name) as HTMLInputElement;
+      const v = Number(el.value);
+      const min = el.min === "" ? -Infinity : Number(el.min);
+      const max = el.max === "" ? Infinity : Number(el.max);
+      return Math.min(max, Math.max(min, Number.isFinite(v) ? v : min));
+    };
+    const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+    const row = (name: string, value: string) => `<tr><th scope="row">${name}</th><td>${value}</td></tr>`;
+    const update = () => {
+      const liquidL = Number((form.elements.namedItem("equivalent") as HTMLSelectElement).value);
+      const pressure = num("pressure");
+      const cylinderL = num("cylinderL");
+      const generators = Math.round(num("generators"));
+      // the cylinders for the liquid cylinder's worth at the working pressure set; then filled only to the pressure
+      // that holds exactly that worth (the user, 2026-12-12: every number from the exact liters)
+      const cylinders = cylindersFor(liquidL, cylinderL, pressure);
+      const fillTo = Math.min(pressure, pressureFor(liquidL * LIQUID_G_PER_L, cylinderL * cylinders));
+      const r = fillStation({ generators, generatorL: num("generatorL"), fill: num("fill") / 100, cylinderL, cylinders, pressure: fillTo });
+      const s = r.perSession;
+      const sessionSoda = (s.soda * generators) / 1000;
+      const sessionAcid = (s.acid * generators) / 1000;
+      const sessionWater = s.water * generators;
+      const total = reagentsFor(r.produced);
+      const priceSoda = num("soda");
+      const priceAcid = num("acid");
+      const kg = nf(1);
+      const pct = nf(0);
+      body.innerHTML = [
+        row(labels.fillTo, fill(labels.fillToValue, { p: nf(1).format(fillTo), max: nf(0).format(pressure) })),
+        row(labels.cylinders, fill(labels.cylindersValue, { n: String(cylinders), l: nf(0).format(cylinderL), total: nf(0).format(r.storageL) })),
+        row(labels.stored, fill(labels.storedValue, { kg: kg.format(r.usable / 1000), l: kg.format(r.usable / LIQUID_G_PER_L) })),
+        row(labels.sessions, nf(1).format(r.sessions)),
+        row(labels.perSession, fill(labels.reagentsValue, { soda: kg.format(sessionSoda), acid: kg.format(sessionAcid), water: kg.format(sessionWater) })),
+        row(labels.costSession, `${nf(2).format(sessionSoda * priceSoda + sessionAcid * priceAcid)} €`),
+        row(labels.fullFill, fill(labels.reagentsValue, { soda: kg.format(total.soda / 1000), acid: kg.format(total.acid / 1000), water: kg.format(sessionWater * r.sessions) })),
+        row(labels.costFull, `${nf(2).format((total.soda / 1000) * priceSoda + (total.acid / 1000) * priceAcid)} €`),
+        row(labels.share, fill(labels.shareValue, { first: pct.format(r.firstShare * 100), last: pct.format(r.lastShare * 100) })),
+      ].join("");
+      scheme.innerHTML = stationSvg({ generators, cylinders, liquidL, liquid: labels.liquid, title: labels.scheme });
+    };
+    form.addEventListener("input", update);
+    form.addEventListener("change", update);
+    update();
+  }
+</script>
+
+<style>
+  .calc { display: flex; flex-direction: column; gap: 18px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: #fbfcfd; }
+  .calc-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px 16px; }
+  /* the fields on one line even when a label wraps */
+  .calc-form label { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; font-size: 14px; color: var(--muted); }
+  .calc-form input, .calc-form select { font: inherit; font-size: 16px; color: var(--text); height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  .calc-results { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .calc-results caption { text-align: left; font-weight: 600; font-size: 16px; padding-bottom: 8px; }
+  .calc-results :global(th) { text-align: left; font-weight: 400; color: var(--muted); padding: 7px 12px 7px 0; border-top: 1px solid var(--line); width: 46%; }
+  .calc-results :global(td) { font-weight: 700; padding: 7px 0; border-top: 1px solid var(--line); }
+  .calc-scheme { overflow-x: auto; }
+  .calc-scheme :global(svg) { display: block; width: 100%; min-width: 640px; height: auto; }
+  .calc-note { margin: 0; font-size: 13px !important; line-height: 1.5 !important; color: var(--muted) !important; }
+</style>

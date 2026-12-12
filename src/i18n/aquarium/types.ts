@@ -23,8 +23,35 @@ export interface AqShot {
   caption: string;
 }
 
+import type { DemoTargetKey } from "../../lib/demo";
+
+// A picture of the site's own (the user's schemes, the library's illustrations):
+// src/assets/pictures/aquarium/<pic>.png. "side" - a tall picture beside the section's text,
+// "full" - a detailed scheme across the card, above the text.
+export interface AqFigure {
+  pic: string;
+  alt: string;
+  caption?: string;
+  layout: "side" | "full";
+  // the scheme's numbers to list under it - their names from AqContent.equipment
+  legend?: number[];
+  // a picture with its own numbering (not the tank's scheme - the CO2 station's, 2026-12-12): the numbers with
+  // their names, each leading to a section of the same page (`to` - the section's anchor, its English title's slug)
+  items?: { n: number; label: string; to?: string }[];
+}
+
+// A calculator still to come - a placeholder box with what it will compute
+export interface AqStub {
+  title: string;
+  text: string;
+  // the box's label when it is not a calculator (an article in preparation)
+  label?: string;
+}
+
 export interface AqSection {
   title: string;
+  figure?: AqFigure;
+  stub?: AqStub;
   text?: string[];
   points?: string[];
   // numbered steps of a procedure
@@ -32,8 +59,22 @@ export interface AqSection {
   shot?: AqShot;
   // more screenshots under the first (an editor's forms opened, 2026-11-10)
   shots?: AqShot[];
-  // a picture of the site's own (an article's chart): "siesta" - components/SiestaChart.astro
-  chart?: "siesta";
+  // a picture of the site's own (an article's chart): "siesta" - components/SiestaChart.astro, "co2-volume" -
+  // components/Co2VolumeChart.astro (the CO2 station's generator before the reaction)
+  chart?: "siesta" | "co2-volume";
+  // an interactive calculator: "co2-station" - components/Co2StationCalc.astro
+  calc?: "co2-station";
+  // a warning box (pressure, gas - what can hurt): its title and points
+  warning?: { title: string; points: string[] };
+  // photos of the site's own in a row under the section (the light node's prototype, 2026-12-12): the caption, the
+  // pictures (src/assets/pictures/aquarium/<pic>.png - cut out, transparent)
+  gallery?: { caption: string; pics: { pic: string; alt: string }[] };
+  // links into the live demo - a tank that shows what the section is about (lib/demo.ts targets)
+  demo?: { label: string; target: DemoTargetKey }[];
+  // links as cards with a thumbnail (the system page's "where each part is explained" - the user, 2026-12-10:
+  // plain links were easy to miss); pic - src/assets/pictures/aquarium/<pic>.png
+  // `page` - a page's slug, or "slug#anchor" (a section of it - the page's scheme, 2026-12-12)
+  cards?: { label: string; page: string; pic: string }[];
   // links under the section - another aquarium page (`page`: its slug) or a site path (`to`)
   links?: { label: string; page?: string; to?: string }[];
 }
@@ -45,6 +86,9 @@ export interface AqDirection {
   slug: string;
   group?: AqGroup;
   title: string;
+  // the browser tab's and the search results' title when the page's own is too long for them (taken as is,
+  // " - Nexus Edge" added; keep it with that under 65 characters)
+  seoTitle?: string;
   // the card on the main page
   short: string;
   lead: string;
@@ -80,6 +124,12 @@ export interface AqContent {
   articles: { eyebrow: string; title: string; lead: string; siestaChart: SiestaChartLabels };
   groups: Record<AqGroup, string>;
   list: AqDirection[];
+  // the equipment scheme's numbered positions (aquarium-equipment.png) - the figures' legends
+  equipment: Record<number, string>;
+  // the label of a calculator still to come
+  stubLabel: string;
+  // the hero's link to the equipment overview (the system page)
+  systemLabel: string;
   partners: { eyebrow: string; title: string; lead: string; offers: AqCard[]; closing: string; contact: string; demo: string };
 }
 
@@ -91,5 +141,8 @@ export interface AqMore {
   articles: AqContent["articles"];
   groups: AqContent["groups"];
   pages: AqDirection[];
+  equipment: AqContent["equipment"];
+  stubLabel: string;
+  systemLabel: string;
   extra: Record<string, AqSection[]>;
 }

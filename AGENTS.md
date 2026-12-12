@@ -187,6 +187,13 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   footer (an Author column, the copyright name) and the home's author line;
   de and es translate its texts over `...en.author` (names, repos, tags).
   Its e-mail - `PUBLIC_AUTHOR_EMAIL` (footer, Author, Equipment).
+  The author's documents (2026-12-12): `/author/documents/` (`views/AuthorDocuments.astro`, texts
+  `i18n/documents.ts`) - the specialist diploma with its supplement, the 1990 - 1991 radio electronics
+  and informatics awards, the music school; each the original's photo (`assets/documents/*.jpg`,
+  straightened from the user's photos and cropped to the page's own edges - the wooden table in the corners (a
+  cut-out onto black was tried and dropped, the user), the diploma's series and numbers painted over) beside its text
+  (uk - the documents' own words, en / de / es - the translation). A block with the diploma's thumbnail
+  under the Author page's education links to it.
 - The pages behind the home's "What Nexus Edge is" block (2026-11-05; the
   author promoted softly, Nexus Edge first): `/why/` (`views/Why.astro`),
   `/capabilities/` (`views/Capabilities.astro`, slogan B, statuses Live /
@@ -737,6 +744,53 @@ card goes to the page.
   (`AqMore`: pages + `extra` sections by slug, merged by `index.ts`). The
   cross-checks with external instruments are a concept the user asked to
   show (not in the Calibration tab yet).
+- The site's own pictures on the aquarium pages (2026-12-10, the user's system article): `AqSection.figure`
+  (`pic` - `src/assets/pictures/aquarium/<pic>.png`, published first to `ne-development/images/current/tech/aquarium/`;
+  `layout` "full" - a detailed scheme above the text, sideways scroll at 720 px on a phone; "side" - a tall picture
+  floated beside the text; `legend` - the scheme's numbers, named by `i18n/aquarium/equipment.ts`, the user's
+  numbering of aquarium-equipment.png 1-48, 3 and 9 twice on purpose) and `AqSection.stub` - a calculator still to
+  come (`stubLabel`). A missing picture fails the build.
+- Section anchors and the legend's links (2026-12-11): every section of an aquarium page has `id` = the slug of its
+  English title (one anchor for all languages - the pages share their sections' order; a language whose section count
+  differs from English fails the build). A legend name links to where that position is explained best
+  (`EQUIPMENT_LINKS` in `equipment.ts`, "<page>#<anchor>"; a link to a missing page / section fails the build); the
+  number is bold black, the name a link. Renaming an English section title changes its anchor - update the map.
+- `AqDirection.seoTitle` (2026-12-11): the head's / og title for a page whose own title is too long for the search
+  results (the system page's "Designing and building ...: approaches, problems, solutions" - ~100 characters); used
+  as is, " - Nexus Edge" added, under 65 with it. The H1 keeps the full title.
+- The aquarium main page (2026-12-11): the physical build's pages (`BUILD_SLUGS` in `i18n/aquarium/index.ts` - the
+  system overview, the year of autonomy, the `build-*` pages) are their own block "How the system is built" at the
+  end of #automation: the overview as a wide card with its 3D render (`aq-system-3d.png`, picture wider than the
+  text), the others as cards; the light section lists only the other articles. Card grids stretch (equal heights).
+  The Solutions page's aquarium block: the overview with the 3D render and the light with `LightDayChart`.
+- The year-of-autonomy article (`i18n/aquarium/autonomy.ts`, slug `autonomy`, 2026-12-11) - the main page's
+  #autonomy block grown into a page; its figures are parts of the scheme (`aq-autonomy-*.png`, crops of
+  `aquarium-equipment.png`) and the site's islands. A figure's `pic` may name a shared `pictures/*.png` too
+  (AquariumDirection's PICS; the aquarium folder wins on the same name).
+- The CO2 generation station article (`i18n/aquarium/co2-station.ts`, slug `co2-generator-station`, 2026-12-12; the
+  user's notes `ne-development/content-notices/CO2 generator.txt`) - placed after `co2-system` (index.ts `withAfter`),
+  in `BUILD_SLUGS`. The model behind every number of its text, its volume chart (`components/Co2VolumeChart.astro`)
+  and its calculator (`components/Co2StationCalc.astro`, the scheme drawn as an SVG string so the server's first
+  render and the browser share it) is `lib/co2Station.ts`: real-gas CO2 density (virial), the reaction unit with a
+  15 % acid excess, the storage filled session by session without a compressor (each session ends at the storage's
+  pressure; what stays in the generators is lost on venting). AqSection gained `warning` (a red box), `calc`,
+  `demo` (links into the live demo - `lib/demo.ts` targets, `calmTank` / `cichlidTank` added) and the `co2-volume`
+  chart; AqFigure gained `items` - a picture's own numbering whose entries lead to sections of the same page
+  (checked at build). A tall `full` figure is capped at 560 px.
+  AqSection `gallery` - cut-out photos in a row with a caption (the light node's prototype on the light page's
+  "Equipment and connection", `light-node-prototype-*.png`).
+- The equipment overview `/solutions/aquarium/system/` (2026-12-10; `i18n/aquarium/system.ts`, all four languages,
+  first of the articles; the main page's first hero link `systemLabel`): the scheme with the legend 1-48, the order
+  of the processes, the layout's rules (branches from the top, the drain 6 from below, no air locks), the optional
+  parts, links to the service pages by number ranges.
+- Stage 3 of the system article (2026-12-10; `i18n/aquarium/build-en.ts`, English first): new articles `water-path`,
+  `co2-system`, `camera-and-nodes` (right after `system`) and sections added to the service pages (`extra` - water-quality,
+  filtration, uv, circulation, heating, water-change, safety, fertilizers, aeration, co2, light), joined by `withBuild`
+  in `index.ts`. A page not yet written in a language is the English one in its place (`withEnglishPages`) - the
+  addresses and links the same everywhere; the other languages - stage 5. `AqStub.label` - a box that is not a calculator.
+- Stage 5 (2026-12-10): `build-uk.ts` / `build-de.ts` / `build-es.ts` - the same pages and sections, uk / de written as
+  originals; `withEnglishPages` stays as a guard only. A figure with words (the drop checkers) has a picture per language
+  (`aq-co2-checkers-<lang>`, labels added by `images/dashboard/v2/aq_checker_labels.sh`).
 - The popups' screenshots - the guide's set (`../nexus-edge/docs/guide/
   _screens/screens.json`, frames `aq-*`, taken by
   `scripts/capture-docs-screens.mjs` as the test account, synced by

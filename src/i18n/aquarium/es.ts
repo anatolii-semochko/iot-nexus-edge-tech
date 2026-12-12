@@ -487,6 +487,7 @@ export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
         },
         {
           title: "Equipo y conexión",
+          gallery: { caption: "Prototipo", pics: [{ pic: "light-node-prototype-1", alt: "El prototipo del nodo de luz (1)" }, { pic: "light-node-prototype-2", alt: "El prototipo del nodo de luz (2)" }, { pic: "light-node-prototype-3", alt: "El prototipo del nodo de luz (3)" }] },
           points: [
             "Un nodo Light Control: ocho canales principales, cada uno con un driver de potencia y un sensor de potencia (los vatios ordenados y los medidos), cuatro canales de regulación externos",
             "Un nodo de panel: una pantalla, tres botones (automático, una pulsación manual corta y una larga), un zumbador",
@@ -587,7 +588,7 @@ export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
       { title: "Nuevas direcciones", text: "Comederos, reactores, enfriadores, ósmosis, reposición, equipos marinos y de estanque - los servicios, horarios, reservas y reglas están listos para ellos." },
     ],
     closing: "Todo lo que pidan el mercado o la afición se puede construir aquí. La plataforma aporta el control, la historia, las alarmas, la simulación y la IA; un dispositivo o un servicio nuevo es un paquete encima.",
-    contact: "Hablar con el autor",
+    contact: "Contactar con el autor",
     demo: "Abrir la demo en vivo",
   },
 };

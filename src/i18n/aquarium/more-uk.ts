@@ -1,5 +1,8 @@
 import type { AqMore } from "./types";
 import { articlesUk, articlesMetaUk } from "./articles-uk";
+import { EQUIPMENT } from "./equipment";
+import { SYSTEM } from "./system";
+import { AUTONOMY } from "./autonomy";
 
 export const moreUk: AqMore = {
   calibration: {
@@ -14,8 +17,13 @@ export const moreUk: AqMore = {
   },
   articles: articlesMetaUk,
   groups: { guide: "Посібники", service: "Служби", calibration: "Калібрування", article: "Статті" },
+  equipment: EQUIPMENT.uk,
+  stubLabel: "Калькулятор - незабаром",
+  systemLabel: "Як побудована система",
 
   pages: [
+    SYSTEM.uk,
+    AUTONOMY.uk,
     ...articlesUk,
     {
       slug: "light-setup",

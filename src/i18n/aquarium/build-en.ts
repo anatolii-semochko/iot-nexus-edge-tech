@@ -79,10 +79,7 @@ export const buildEn: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           text: [
             "A line too thin eats the pump's head and is noisy; one too thick costs more and slows the water enough for dirt to settle. The diameter follows from the flow the tank needs and the length of the loop.",
           ],
-          stub: {
-            title: "Pipe size calculator",
-            text: "The flow and the loop's length and fittings in - the inner diameter that keeps the velocity and the pressure loss low, and how much of the pump's head every valve and elbow takes. The intake side is counted apart: before the pump the pressure is lowest, so the calculator checks that the filters, elbows and valves there leave the pump enough of it - and offers the next size up when they do not.",
-          },
+          calc: "pipe",
           links: [{ label: "Designing and building an automated aquarium maintenance system: approaches, problems, solutions", page: "system" }],
         },
       ],
@@ -367,10 +364,7 @@ export const buildEn: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           "The biofilter is the tank's kidney: bacteria on its media turn the ammonia of fish and decay into nitrate. It needs surface for the bacteria, oxygen with the flow and time - a filter too small for its tank clogs, slows the flow and finally stops the whole loop. Sized right, it runs for months between cleanings, and the backwash valve 6 restores its throughput in seconds.",
           "The media in layers: a coarse sponge first, then porous ceramic or sintered glass - the bacteria's home - and nothing fine at the end. Polyester floss polishes the water beautifully, but it is the layer that clogs first and stops the flow; in a loop that runs for months it is better left out, the fine dirt is the mechanical filter's and the upflow filter's job.",
         ],
-        stub: {
-          title: "Biofilter calculator",
-          text: "The tank's volume, the stocking and the feeding in - the media volume, the kind of media and the flow the filter needs.",
-        },
+        calc: "bio",
       },
       {
         title: "The upflow filter: sand or a moving bed",
@@ -412,10 +406,7 @@ export const buildEn: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           "The pump stands after the filters, which keep it clean, and before the upflow filter, the heater and the reactor, whose resistance it pushes against.",
           "The head matters more than the free-flow figure on the box: at the loop's real resistance a pump gives a fraction of it. The flow calibration measures exactly that - the real curve of this pump in this loop.",
         ],
-        stub: {
-          title: "Pump calculator",
-          text: "The tank's volume, the turnover wanted and the loop's resistance in - the pump's flow and head, and how much is left at the working point.",
-        },
+        calc: "pump",
       },
       {
         title: "The flow sensor",

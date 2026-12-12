@@ -29,7 +29,9 @@ const s = t(locale);
 const demoUrl = demoLink(locale);
 const links = siteSections(locale);
 ---
-{!docs && <div class="header-space" aria-hidden="true"></div>}
+{/* the fixed header's place in the flow - dark like the header: at a fractional browser zoom the rounding left a
+    1 px gap under the header showing the page's light background (the user, 2026-12-12) */}
+{!docs && <div class="dark header-space" aria-hidden="true"></div>}
 <Tag class:list={["dark site-header", { docs }]}>
   <nav aria-label="Main" class="wrap bar">
     <a href={localizePath("/", locale)} class="brand" aria-label="Nexus Edge"><Logo size={28} /> <span class="name">Nexus Edge</span></a>

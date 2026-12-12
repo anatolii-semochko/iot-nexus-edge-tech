@@ -62,8 +62,9 @@ export interface AqSection {
   // a picture of the site's own (an article's chart): "siesta" - components/SiestaChart.astro, "co2-volume" -
   // components/Co2VolumeChart.astro (the CO2 station's generator before the reaction)
   chart?: "siesta" | "co2-volume";
-  // an interactive calculator: "co2-station" - components/Co2StationCalc.astro
-  calc?: "co2-station";
+  // an interactive calculator: "co2-station" - components/Co2StationCalc.astro; "pipe" / "bio" / "pump" -
+  // components/AqCalc.astro (the pipe size, the biofilter, the pump)
+  calc?: "co2-station" | "pipe" | "bio" | "pump";
   // a warning box (pressure, gas - what can hurt): its title and points
   warning?: { title: string; points: string[] };
   // photos of the site's own in a row under the section (the light node's prototype, 2026-12-12): the caption, the

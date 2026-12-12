@@ -78,10 +78,7 @@ export const buildEs: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           text: [
             "Una línea demasiado fina se come la altura de la bomba y hace ruido; una demasiado gruesa es cara y deja el agua tan lenta que la suciedad se deposita. El diámetro sale del caudal que necesita el acuario y de la longitud del circuito.",
           ],
-          stub: {
-            title: "Calculadora de la sección de tubería",
-            text: "Entran el caudal, la longitud del circuito y sus accesorios; salen el diámetro interior que mantiene bajas la velocidad y la pérdida de presión, y cuánta altura de la bomba se lleva cada llave y cada codo. El lado de aspiración se calcula aparte: antes de la bomba la presión es la más baja, así que la calculadora comprueba que los filtros, codos y llaves de ese tramo le dejen a la bomba suficiente, y si no, propone la medida siguiente.",
-          },
+          calc: "pipe",
           links: [{ label: "Diseño y construcción de sistemas automatizados de mantenimiento del acuario: enfoques, problemas, soluciones", page: "system" }],
         },
       ],
@@ -367,10 +364,7 @@ export const buildEs: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           "El biofiltro es el riñón del acuario: las bacterias de su material convierten el amoníaco de los peces y de la descomposición en nitrato. Necesitan superficie, oxígeno con el caudal y tiempo; un filtro pequeño para su acuario se obstruye, frena el caudal y acaba parando todo el circuito. Bien dimensionado, funciona meses entre limpiezas, y la llave de contralavado 6 le devuelve el caudal en segundos.",
           "El material, por capas: primero una esponja gruesa, luego cerámica porosa o vidrio sinterizado - la casa de las bacterias - y nada fino al final. El perlón pule el agua de maravilla, pero es la capa que primero se obstruye y corta el caudal; en un circuito que funciona durante meses es mejor prescindir de él: la suciedad fina es cosa del filtro mecánico y del ascendente.",
         ],
-        stub: {
-          title: "Calculadora del biofiltro",
-          text: "Entran el volumen del acuario, la población y la alimentación; salen el volumen y el tipo de material y el caudal que necesita el filtro.",
-        },
+        calc: "bio",
       },
       {
         title: "El filtro ascendente: arena o lecho móvil",
@@ -412,10 +406,7 @@ export const buildEs: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           "La bomba va después de los filtros, que la mantienen limpia, y antes del filtro ascendente, el calentador y el reactor, cuya resistencia debe vencer.",
           "La altura importa más que el caudal libre de la caja: con la resistencia real del circuito, una bomba da solo una parte de esa cifra. La calibración de caudal mide justo eso, la curva real de esta bomba en este circuito.",
         ],
-        stub: {
-          title: "Calculadora de la bomba",
-          text: "Entran el volumen del acuario, la renovación deseada y la resistencia del circuito; salen el caudal y la altura de la bomba y el margen que queda en el punto de trabajo.",
-        },
+        calc: "pump",
       },
       {
         title: "El sensor de caudal",

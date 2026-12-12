@@ -761,7 +761,13 @@ card goes to the page.
   `layout` "full" - a detailed scheme above the text, sideways scroll at 720 px on a phone; "side" - a tall picture
   floated beside the text; `legend` - the scheme's numbers, named by `i18n/aquarium/equipment.ts`, the user's
   numbering of aquarium-equipment.png 1-48, 3 and 9 twice on purpose) and `AqSection.stub` - a calculator still to
-  come (`stubLabel`). A missing picture fails the build.
+  come (`stubLabel`; none left since 2026-12-12). A missing picture fails the build.
+- The aquarium calculators (2026-12-12, in place of the stubs): `AqSection.calc` "pipe" (water-path), "bio"
+  (filtration), "pump" (circulation) - `components/AqCalc.astro`, models `lib/aqCalcs.ts` (Darcy-Weisbach /
+  Swamee-Jain in PVC-U PN16, typical fittings' K, discharge <= 1.5 m/s, intake <= 1.0 m/s with an NPSH margin; TAN
+  from the feed's protein, a conservative nitrification rate and media surface, safety x2; the pump's parabola from
+  the box against the loop's k Q^2), labels `i18n/aquarium/calcs.ts` (4 languages, units included). Their sources -
+  `sources.ts` (Engineering ToolBox, SRAC 453).
 - Section anchors and the legend's links (2026-12-11): every section of an aquarium page has `id` = the slug of its
   English title (one anchor for all languages - the pages share their sections' order; a language whose section count
   differs from English fails the build). A legend name links to where that position is explained best

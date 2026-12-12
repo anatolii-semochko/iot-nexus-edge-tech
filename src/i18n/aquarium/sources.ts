@@ -38,10 +38,14 @@ export const AQ_SOURCES: Record<string, AqSource[]> = {
   circulation: [
     { label: "Aquasabi - Filtration in a plant aquarium", href: "https://aquasabi.com/aquascaping-wiki_filtration_filtration-in-a-plant-aquarium" },
     { label: "UKAPS - Why is rapid water circulation important?", href: "https://ukaps.org/forum/threads/why-is-rapid-water-circulation-important.33655" },
+    { label: "Engineering ToolBox - System curve and pump performance curve", href: "https://www.engineeringtoolbox.com/pump-system-curves-d_635.html" },
   ],
   filtration: [
     { label: "Aquasabi - Filtration in a plant aquarium", href: "https://aquasabi.com/aquascaping-wiki_filtration_filtration-in-a-plant-aquarium" },
     { label: "ScapeCrunch - The great big filter thread", href: "https://scapecrunch.com/threads/the-great-big-filter-thread.2961/page-2" },
+    { label: "Global Seafood Alliance - Unit processes in recirculating systems: biofiltration", href: "https://www.globalseafood.org/advocate/review-unit-processes-in-ras-systems/" },
+    { label: "SRAC 4502 - How to start a biofilter (nitrification)", href: "https://www.srac.msstate.edu/pdfs/Fact%20Sheets/4502%20How%20to%20Start%20a%20Biofilter.pdf" },
+    { label: "SRAC 453 - Recirculating aquaculture tank production systems: a review of current design practice", href: "https://www.srac.msstate.edu/pdfs/Fact%20Sheets/453%20Recirculating%20Aquaculture%20Tank%20Production%20Systems-%20A%20Review%20of%20Current%20Design%20Practice.pdf" },
   ],
   heating: [
     { label: "Bulk Reef Supply - Common aquarium heater mistakes", href: "https://fresh.bulkreefsupply.com/content/post/common-aquarium-heater-mistakes" },
@@ -56,6 +60,9 @@ export const AQ_SOURCES: Record<string, AqSource[]> = {
   "water-change": [
     { label: "Aquarium Computer - A deep dive into automatic water changes", href: "https://www.aquariumcomputer.com/2024/10/01/" },
     { label: "Aquarium Co-op forum - Small daily water changes", href: "https://forum.aquariumcoop.com/topic/3572-small-daily-water-changes/" },
+    { label: "Aquarium Science - Chloramines", href: "https://aquariumscience.org/index.php/5-5-2-chloramines" },
+    { label: "Aquarium Science - Activated carbon", href: "https://aquariumscience.org/7-4-2-activated-carbon/" },
+    { label: "US Water Systems - Removing chloramines: catalytic carbon and contact time", href: "https://uswatersystems.com/blogs/blog/what-is-the-best-way-to-remove-chloramines-from-wat-er" },
   ],
   co2: [
     { label: "CO2Art - 7 things you need to know about drop checkers", href: "https://support.co2art.eu/kb/articles/7-things-you-need-to-know-about-drop-checkers" },
@@ -70,6 +77,9 @@ export const AQ_SOURCES: Record<string, AqSource[]> = {
   "water-quality": [
     { label: "Bulk Reef Supply - pH probe calibration and how to care for one", href: "https://bulkreefsupply.com/content/post/md-2021-05-ph-probe-calibration-and-how-to-care-for-one" },
     { label: "Bulk Reef Supply - How often should I calibrate my probes?", href: "https://www.bulkreefsupply.com/content/post/faq-35-how-often-should-i-calibrate-my-probes" },
+    { label: "Atlas Scientific - What is electrical isolation (probes in the same water)", href: "https://atlas-scientific.com/blog/what-is-electrical-isolation/" },
+    { label: "HORIBA - Galvanic vs optical dissolved oxygen sensors", href: "https://www.horiba.com/int/water-quality/support/technical-tips/electrodes/galvanic-vs-optical-dissolved-oxygen-sensors/" },
+    { label: "Yokogawa - Optical dissolved oxygen compared with polarographic and galvanic", href: "https://yokogawa.com/ca/library/resources/faqs/what-are-the-advantages-of-optical-fluorescence-dissolved-oxygen-measurement-compared-to-the-polarographic-and-galvanic-methods" },
   ],
   "calibration-probes": [
     { label: "Bulk Reef Supply - pH probe calibration and how to care for one", href: "https://bulkreefsupply.com/content/post/md-2021-05-ph-probe-calibration-and-how-to-care-for-one" },
@@ -81,6 +91,8 @@ export const AQ_SOURCES: Record<string, AqSource[]> = {
   uv: [
     { label: "All Pond Solutions - Why does a UV sterilizer have a maximum flow rate?", href: "https://support.allpondsolutions.co.uk/support/solutions/articles/44001284257-why-does-a-uv-sterilizer-have-a-maximum-flow-rate-" },
     { label: "Chewy - UV filters for fish tanks and ponds", href: "https://www.chewy.com/education/fish/general/uv-filters-for-aquariums" },
+    { label: "CSIRO Environmental Chemistry - Photodegradation of iron(III)-EDTA", href: "https://www.publish.csiro.au/en/EN04025" },
+    { label: "UKAPS - Should I use a UV sterilizer with EI dosing?", href: "https://www.ukaps.org/forum/threads/should-i-use-a-uv-sterilizer-with-ei-dosing.50482" },
   ],
   system: [
     { label: "Pumps & Systems - Suction piping, NPSH and cavitation", href: "https://www.pumpsandsystems.com/suction-piping-npsh-cavitation" },
@@ -93,24 +105,9 @@ export const AQ_SOURCES: Record<string, AqSource[]> = {
     { label: "Bulk Reef Supply - Durso, Herbie and BeanAnimal overflows (siphon and backup drains)", href: "https://www.bulkreefsupply.com/content/post/md-2017-08-durso-herbie-bean-animal-overflow" },
     { label: "Reef Aquarium - Aquarium plumbing basics", href: "https://reefaquarium.com/2012/aquarium-plumbing-basics" },
     { label: "Pumps & Systems - Suction piping, NPSH and cavitation", href: "https://www.pumpsandsystems.com/suction-piping-npsh-cavitation" },
-  ],
-  "water-quality": [
-    { label: "Atlas Scientific - What is electrical isolation (probes in the same water)", href: "https://atlas-scientific.com/blog/what-is-electrical-isolation/" },
-    { label: "HORIBA - Galvanic vs optical dissolved oxygen sensors", href: "https://www.horiba.com/int/water-quality/support/technical-tips/electrodes/galvanic-vs-optical-dissolved-oxygen-sensors/" },
-    { label: "Yokogawa - Optical dissolved oxygen compared with polarographic and galvanic", href: "https://yokogawa.com/ca/library/resources/faqs/what-are-the-advantages-of-optical-fluorescence-dissolved-oxygen-measurement-compared-to-the-polarographic-and-galvanic-methods" },
-  ],
-  filtration: [
-    { label: "Global Seafood Alliance - Unit processes in recirculating systems: biofiltration", href: "https://www.globalseafood.org/advocate/review-unit-processes-in-ras-systems/" },
-    { label: "SRAC 4502 - How to start a biofilter (nitrification)", href: "https://www.srac.msstate.edu/pdfs/Fact%20Sheets/4502%20How%20to%20Start%20a%20Biofilter.pdf" },
-  ],
-  uv: [
-    { label: "CSIRO Environmental Chemistry - Photodegradation of iron(III)-EDTA", href: "https://www.publish.csiro.au/en/EN04025" },
-    { label: "UKAPS - Should I use a UV sterilizer with EI dosing?", href: "https://www.ukaps.org/forum/threads/should-i-use-a-uv-sterilizer-with-ei-dosing.50482" },
-  ],
-  "water-change": [
-    { label: "Aquarium Science - Chloramines", href: "https://aquariumscience.org/index.php/5-5-2-chloramines" },
-    { label: "Aquarium Science - Activated carbon", href: "https://aquariumscience.org/7-4-2-activated-carbon/" },
-    { label: "US Water Systems - Removing chloramines: catalytic carbon and contact time", href: "https://uswatersystems.com/blogs/blog/what-is-the-best-way-to-remove-chloramines-from-wat-er" },
+    { label: "Wikipedia - Darcy friction factor formulae (Swamee-Jain)", href: "https://en.wikipedia.org/wiki/Darcy_friction_factor_formulae" },
+    { label: "Engineering ToolBox - Minor loss coefficients of pipe components", href: "https://www.engineeringtoolbox.com/minor-loss-coefficients-pipes-d_626.html" },
+    { label: "Engineering ToolBox - NPSH, net positive suction head", href: "https://www.engineeringtoolbox.com/npsh-net-positive-suction-head-d_634.html" },
   ],
   "co2-system": [
     { label: "Aquarium Lesson - CO2 diffuser guide: placement, types and flow", href: "https://aquariumlesson.com/lessons/co2-diffuser-guide/" },

@@ -78,10 +78,7 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           text: [
             "Eine zu dünne Leitung frisst die Förderhöhe der Pumpe und ist laut; eine zu dicke ist teuer und lässt das Wasser so langsam fließen, dass sich Schmutz absetzt. Der Durchmesser ergibt sich aus dem Durchfluss, den das Becken braucht, und der Länge des Kreislaufs.",
           ],
-          stub: {
-            title: "Rechner für den Rohrquerschnitt",
-            text: "Aus Durchfluss, Länge des Kreislaufs und Formteilen ergeben sich der Innendurchmesser, bei dem Fließgeschwindigkeit und Druckverlust klein bleiben, und die Förderhöhe, die jeder Hahn und jeder Bogen kostet. Die Saugseite rechnet er getrennt: Vor der Pumpe ist der Druck am niedrigsten, also prüft der Rechner, ob Filter, Winkel und Hähne dort der Pumpe genug davon lassen - und schlägt sonst die nächste Nennweite vor.",
-          },
+          calc: "pipe",
           links: [{ label: "Planung und Bau automatisierter Aquarium-Wartungssysteme: Ansätze, Probleme, Lösungen", page: "system" }],
         },
       ],
@@ -368,10 +365,7 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           "Der Biofilter ist die Niere des Beckens: Bakterien auf seinem Material wandeln das Ammoniak von Fischen und Zersetzung in Nitrat um. Sie brauchen Fläche, Sauerstoff mit der Strömung und Zeit - ein für sein Becken zu kleiner Filter setzt sich zu, bremst die Strömung und stoppt am Ende den ganzen Kreislauf. Richtig bemessen läuft er monatelang zwischen den Reinigungen, und der Rückspülhahn 6 gibt ihm seinen Durchsatz in Sekunden zurück.",
           "Das Material in Schichten: zuerst grober Schaumstoff, dann poröse Keramik oder Sinterglas - das Zuhause der Bakterien - und am Ende nichts Feines. Filterwatte poliert das Wasser wunderbar, aber sie ist die Schicht, die sich zuerst zusetzt und den Durchfluss stoppt; in einem Kreislauf, der monatelang läuft, lässt man sie besser weg - feiner Schmutz ist die Aufgabe des mechanischen und des Upflow-Filters.",
         ],
-        stub: {
-          title: "Biofilter-Rechner",
-          text: "Aus Beckenvolumen, Besatz und Fütterung ergeben sich Volumen und Art des Filtermaterials und der Durchfluss, den der Filter braucht.",
-        },
+        calc: "bio",
       },
       {
         title: "Der Upflow-Filter: Sand oder Wirbelbett",
@@ -413,10 +407,7 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           "Die Pumpe sitzt nach den Filtern, die sie sauber halten, und vor Upflow-Filter, Heizer und Reaktor, gegen deren Widerstand sie drückt.",
           "Die Förderhöhe zählt mehr als der Durchfluss ohne Last auf der Verpackung: Gegen den echten Widerstand des Kreislaufs liefert eine Pumpe nur einen Bruchteil davon. Die Durchflusskalibrierung misst genau das - die echte Kurve dieser Pumpe in diesem Kreislauf.",
         ],
-        stub: {
-          title: "Pumpenrechner",
-          text: "Aus Beckenvolumen, gewünschtem Umsatz und Widerstand des Kreislaufs ergeben sich Durchfluss und Förderhöhe der Pumpe und die Reserve im Arbeitspunkt.",
-        },
+        calc: "pump",
       },
       {
         title: "Der Durchflusssensor",

@@ -11,6 +11,8 @@ import { aquarium, BUILD_SLUGS } from "../i18n/aquarium";
 import SiestaChart from "../components/SiestaChart.astro";
 import Co2VolumeChart from "../components/Co2VolumeChart.astro";
 import Co2StationCalc from "../components/Co2StationCalc.astro";
+import AqCalc from "../components/AqCalc.astro";
+import { calcLabels } from "../i18n/aquarium/calcs";
 import { CO2_STATION_LABELS } from "../i18n/aquarium/co2-station";
 import { AQ_SOURCES } from "../i18n/aquarium/sources";
 import { Image, getImage } from "astro:assets";
@@ -165,6 +167,7 @@ const headTitle = d.seoTitle
               </figure>
             )}
             {sec.calc === "co2-station" && <Co2StationCalc labels={co2Labels.calc} prices={co2Labels.prices} locale={locale} />}
+            {(sec.calc === "pipe" || sec.calc === "bio" || sec.calc === "pump") && <AqCalc kind={sec.calc} labels={calcLabels(locale)} locale={locale} />}
             {sec.stub && (
               <div class="stub">
                 <div class="stub-label">{sec.stub.label ?? a.stubLabel}</div>
@@ -198,7 +201,7 @@ const headTitle = d.seoTitle
             )}
             {sec.demo && (
               <div class="sec-demo">
-                {sec.demo.map((x) => <a class="demo-link" href={demoLink(locale, x.target)}>{x.label}</a>)}
+                {sec.demo.map((x) => <a class="btn btn-primary" href={demoLink(locale, x.target)}>{x.label}</a>)}
               </div>
             )}
             {sec.links && (
@@ -271,10 +274,8 @@ const headTitle = d.seoTitle
   .gallery-row a { display: block; }
   :global(.gallery-pic) { display: block; width: 100%; height: auto; }
   .gallery figcaption { font-size: 14px; color: var(--muted); }
+  /* the demo's links - the site's own button, as on every other page (the user, 2026-12-12) */
   .sec-demo { display: flex; flex-wrap: wrap; gap: 10px; }
-  .demo-link { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid var(--amber-on-light); border-radius: 999px; color: var(--text); font-weight: 600; font-size: 15px; text-decoration: none; background: #fffaf0; }
-  .demo-link::before { content: ""; width: 0; height: 0; border-left: 9px solid var(--amber-on-light); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
-  @media (hover: hover) { .demo-link:hover { background: #fff1d6; } }
   .sources .points { font-size: 15px; }
   .sources a { color: var(--link); text-decoration: none; overflow-wrap: anywhere; }
   @media (hover: hover) { .sources a:hover { color: var(--amber-on-light); text-decoration-color: currentColor; } }

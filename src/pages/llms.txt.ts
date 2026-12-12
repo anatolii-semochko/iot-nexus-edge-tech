@@ -17,11 +17,15 @@ export const GET: APIRoute = ({ site }) => {
     `- [A system for your equipment](${url("/your-equipment/")}): modernising old machines, upgrading working ones, adapters, one system over scattered ones, sites from scratch; example estimates (a compressor, an injection moulding machine, a boiler room) and how a project goes`,
     `- [Platform](${url("/platform/")}): ${s.platform.lead}`,
     `- [Solutions](${url("/solutions/")}): ${s.solutions.lead}`,
+    `- [Hardware](${url("/hardware/")}): ${s.solutions.hardware.lead[0]}`,
+    `- [Aquarium systems](${url("/solutions/aquarium/")}): every service of a planted tank, the physical build, the light by Wh per day, a year of autonomy`,
+    `- [Metal shop](${url("/solutions/factory/")}): a small factory on simulated equipment - the CNC line, anodizing, the oven, the chemistry, run to plan`,
     `- [Library](${url("/library/")}): ${s.library.lead}`,
     `- [Docs](${url("/docs/")}): how to work with the system`,
     `- [Live demo](${url("/demo/")}): ${s.demo.lead}`,
     `- [Why Nexus Edge](${url("/why/")}): the problem, the requirements, the options that existed and the decisions behind the platform`,
     `- [Author](${url("/author/")}): ${s.author.tagline}`,
+    `- [The author's education and awards](${url("/author/documents/")}): the systems engineer's diploma of Lviv Polytechnic, the school awards in radio electronics and informatics`,
     "",
   ].join("\n");
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

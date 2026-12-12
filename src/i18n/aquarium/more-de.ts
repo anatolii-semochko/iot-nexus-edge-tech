@@ -31,6 +31,7 @@ export const moreDe: AqMore = {
       slug: "light-setup",
       group: "guide",
       title: "Das Licht einrichten: von der Leuchte bis zu Wh pro Tag",
+      seoTitle: "Licht einrichten: von der Leuchte zu Wh pro Tag",
       short: "Die LED-Leuchte und ihre Kanäle wählen, die Grenzen der Kanäle, Spektrumprofile, Tageskurven, Tages- / Wochen- / Monats- / Jahresprofile, das tägliche Wh-Ziel.",
       lead: "Der ganze Weg des Lichts - von den LEDs über dem Becken bis zu der einen Zahl, die der Besitzer festlegt: der Lichtenergie pro Tag. Jede Ebene hat ihren eigenen Editor, jede zeigt, was sie leisten kann.",
       sections: [

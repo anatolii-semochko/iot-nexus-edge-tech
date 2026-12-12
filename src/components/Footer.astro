@@ -3,7 +3,6 @@
 import Logo from "./Logo.astro";
 import { LOCALES, LOCALE_SHORT, localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
-import { demoLink } from "../lib/demo";
 import { OWNER, LICENSE_NAME, LICENSE_URL, AUTHOR_GITHUB, AUTHOR_LINKEDIN, AUTHOR_EMAIL } from "../lib/owner";
 
 interface Props {
@@ -12,8 +11,6 @@ interface Props {
 }
 const { locale, path } = Astro.props;
 const s = t(locale);
-// the demo in this page's language (lib/demo.ts)
-const demoUrl = demoLink(locale);
 const repoUrl = import.meta.env.PUBLIC_CORE_REPO_URL;
 ---
 <footer class="dark site-footer">
@@ -26,7 +23,8 @@ const repoUrl = import.meta.env.PUBLIC_CORE_REPO_URL;
       <div class="head">{s.footer.product}</div>
       <a href={localizePath("/platform/", locale)}>{s.nav.platform}</a>
       <a href={localizePath("/solutions/", locale)}>{s.nav.solutions}</a>
-      <a href={demoUrl}>{s.nav.demo}</a>
+      <!-- the demo's own page (what it is, the ways in) - the header's button opens the demo itself -->
+      <a href={localizePath("/demo/", locale)}>{s.nav.demo}</a>
     </div>
     <div class="col">
       <div class="head">{s.footer.developers}</div>

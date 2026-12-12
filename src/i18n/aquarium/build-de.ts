@@ -90,6 +90,7 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
       slug: "co2-system",
       group: "article",
       title: "CO2 für das Pflanzenaquarium: Quellen, Dosierung, Lösung",
+      seoTitle: "CO2 für das Pflanzenaquarium: Quellen und Dosierung",
       short: "Woher das CO2 kommt, wie viel das Becken braucht und woran man es erkennt, wie das Gas ins Wasser gelangt - und die CO2-Anlage von Nexus Edge, gebaut so, dass nichts verloren geht und nichts Hände braucht.",
       lead: "Pflanzen bestehen aus Kohlenstoff, und in einem dicht bepflanzten Becken liefern Fische und Luft davon nicht genug. Zugeführtes CO2 entscheidet, ob Pflanzen nur überleben oder wachsen - und es ist der Teil des Beckens, der die meiste Aufmerksamkeit verlangt. Hier die ganze Kette - und wie sie läuft, ohne dass jemand sie überwacht.",
       sections: [
@@ -244,6 +245,7 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
       slug: "camera-and-nodes",
       group: "article",
       title: "Die KI-Kamera und die Knoten: was wo angeschlossen wird",
+      seoTitle: "KI-Kamera und Knoten: was wo angeschlossen wird",
       short: "Die Kamera, die Pflanzen und Fische beobachtet, und die Knoten, an die die 48 Positionen des Schemas angeschlossen werden - wie man den Satz für ein bestimmtes Becken wählt.",
       lead: "Die Sonden messen das Wasser; die Kamera sieht, was das Wasser mit dem lebenden Becken macht. Und jedes Gerät des Schemas hängt an einem von wenigen Knoten auf einem Bus - der Satz für ein bestimmtes Becken wird Knoten für Knoten gewählt, von der Basis aufwärts.",
       sections: [

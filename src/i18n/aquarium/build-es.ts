@@ -90,6 +90,7 @@ export const buildEs: { pages: AqDirection[]; extra: Record<string, AqSection[]>
       slug: "co2-system",
       group: "article",
       title: "CO2 para el acuario plantado: fuentes, dosificación, disolución",
+      seoTitle: "CO2 para el acuario plantado: fuentes y dosis",
       short: "De dónde sale el CO2, cuánto necesita el acuario y cómo saberlo, cómo llega el gas al agua, y el sistema de CO2 de Nexus Edge, pensado para que nada se pierda y nada necesite manos.",
       lead: "Las plantas están hechas de carbono, y en un acuario densamente plantado los peces y el aire no aportan suficiente. El CO2 añadido marca la diferencia entre plantas que sobreviven y plantas que crecen, y es la parte del acuario que más atención pide. Aquí está toda la cadena, y cómo puede funcionar sin que nadie la vigile.",
       sections: [

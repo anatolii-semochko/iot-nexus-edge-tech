@@ -94,6 +94,7 @@ const en = {
       title: "Heat stored while it's cheap",
       text: "Heat pumps, tanks and rooms are planned together: the store fills when the price is low or the sun is out, and in the expensive hours the rooms live on it.",
     },
+    factory: { tag: "Metal shop - live in the demo", title: "A small factory, run to plan", text: "The CNC line, the anodizing baths, the oven and the chemistry on one plan: the orders, the quality control, the energy and the AI's view of the shop floor." },
     aquarium: {
       tag: "Aquarium systems - live in the demo",
       title: "Light counted in Wh per day",
@@ -131,7 +132,7 @@ const en = {
     openText: "The core is open: use it, change it, ship it - also commercially. Packages you build on it may stay private.",
     author: "Nexus Edge was designed and written by Anatolii Semochko, from the first schematic to the interface: the architecture, the node firmware, the control processes, the AI.",
     demoTitle: "Open the demo",
-    demoLead: "Energy, heating and aquariums on simulated equipment. You come in with rights that show everything; you can't change anything - the demo is shared by all.",
+    demoLead: "Energy, heating, aquariums and a metal shop on simulated equipment. You come in with rights that show everything; you can't change anything - the demo is shared by all.",
   },
   platform: {
     title: "Platform",
@@ -367,7 +368,19 @@ const en = {
   demo: {
     title: "Live demo",
     lead: "A real Nexus Edge with simulated hardware. Look around freely: it is read-only and reset every night.",
-    points: ["Green energy, heating and aquariums on simulated equipment", "No sign-up: you are signed in as a demo viewer", "Every panel, chart and log is live", "Changes are not saved"],
+    points: ["Green energy, heating, aquariums and a metal shop on simulated equipment", "No sign-up: you are signed in as a demo viewer", "Every panel, chart and log is live", "Changes are not saved"],
+    // the demo page's ways in: a place of the demo (lib/demo.ts DEMO_TARGETS) and what it shows
+    placesTitle: "Where to go in",
+    places: [
+      { target: "aquariums", title: "Aquariums", text: "Three tanks - a planted aquascape with CO2 and dosing, a simple tank, a cichlid tank: services, the light by Wh per day, maintenance." },
+      { target: "energy", title: "Energy", text: "The site's power flows, the strategy against day-ahead prices and the forecast, the battery and the PV." },
+      { target: "ledger", title: "Energy Ledger", text: "Where each kilowatt-hour came from and what it cost - by day, by tenant, by unit." },
+      { target: "heating", title: "Heating", text: "Zones, the heat pump and the buffer tank, the planner that heats when the energy is cheap." },
+      { target: "factory", title: "Metal shop", text: "The CNC line, the anodizing baths, the oven and the chemistry - a small factory on simulated equipment." },
+      { target: "ai", title: "AI Assistant", text: "Ask the system about itself - its data, its processes, its documentation." },
+      { target: "processes", title: "Processes", text: "Every process with its state, settings and logs - as the engineer sees them." },
+      { target: "library", title: "Library", text: "Node types, devices and processes ready to install." },
+    ],
   },
   author: {
     title: "Author",
@@ -528,6 +541,7 @@ const es: UiStrings = {
       title: "Calor guardado mientras es barato",
       text: "Bombas de calor, depósitos y estancias se planifican juntos: el depósito se llena cuando el precio es bajo o hay sol, y en las horas caras las estancias viven de él.",
     },
+    factory: { tag: "Taller de metal - en vivo en la demo", title: "Una pequeña fábrica que sigue su plan", text: "La línea CNC, los baños de anodizado, el horno y la química en un solo plan: los pedidos, el control de calidad, la energía y la mirada de la IA sobre el taller." },
     aquarium: {
       tag: "Sistemas de acuario - en vivo en la demo",
       title: "Luz contada en Wh al día",
@@ -570,7 +584,7 @@ const es: UiStrings = {
     openText: "El núcleo es abierto: úsalo, modifícalo, distribúyelo - también comercialmente. Los paquetes que construyas sobre él pueden seguir siendo privados.",
     author: "Nexus Edge lo diseñó y escribió Anatolii Semochko, del primer esquema a la interfaz: la arquitectura, el firmware de los nodos, los procesos de control, la IA.",
     demoTitle: "Abra la demo",
-    demoLead: "Energía, calefacción y acuarios sobre equipos simulados. Entra con permisos que lo muestran todo; no podrá cambiar nada: la demo es compartida por todos.",
+    demoLead: "Energía, calefacción, acuarios y un taller de metal sobre equipos simulados. Entra con permisos que lo muestran todo; no podrá cambiar nada: la demo es compartida por todos.",
   },
   platform: {
     title: "Plataforma",
@@ -807,7 +821,19 @@ const es: UiStrings = {
   demo: {
     title: "Demo en vivo",
     lead: "Un Nexus Edge real con hardware simulado. Explora libremente: es de solo lectura y se restablece cada noche.",
-    points: ["Energía verde, calefacción y acuarios con equipos simulados", "Sin registro: entras como espectador de la demo", "Cada panel, gráfico y registro está en vivo", "Los cambios no se guardan"],
+    points: ["Energía verde, calefacción, acuarios y un taller de metal con equipos simulados", "Sin registro: entras como espectador de la demo", "Cada panel, gráfico y registro está en vivo", "Los cambios no se guardan"],
+    // the demo page's ways in: a place of the demo (lib/demo.ts DEMO_TARGETS) and what it shows
+    placesTitle: "Por dónde entrar",
+    places: [
+      { target: "aquariums", title: "Acuarios", text: "Tres acuarios - un acuario plantado con CO2 y abonado, un acuario sencillo, uno de cíclidos: servicios, la luz en Wh por día, mantenimiento." },
+      { target: "energy", title: "Energía", text: "Los flujos de energía del sitio, la estrategia frente a los precios del día siguiente y la previsión, la batería y la FV." },
+      { target: "ledger", title: "Energy Ledger", text: "De dónde salió cada kilovatio-hora y cuánto costó, por día, por inquilino, por unidad." },
+      { target: "heating", title: "Calefacción", text: "Zonas, la bomba de calor y el depósito de inercia, el planificador que calienta cuando la energía es barata." },
+      { target: "factory", title: "Taller de metal", text: "La línea CNC, los baños de anodizado, el horno y la química: una pequeña fábrica con equipos simulados." },
+      { target: "ai", title: "Asistente IA", text: "Pregunte al sistema sobre sí mismo: sus datos, sus procesos, su documentación." },
+      { target: "processes", title: "Procesos", text: "Cada proceso con su estado, ajustes y registros, como los ve el ingeniero." },
+      { target: "library", title: "Biblioteca", text: "Tipos de nodos, dispositivos y procesos listos para instalar." },
+    ],
   },
   // Author - English until the English text is reviewed
   // names, repos, tags and periods as in English; the texts translated
@@ -972,6 +998,7 @@ const de: UiStrings = {
       title: "Wärme speichern, solange sie billig ist",
       text: "Wärmepumpen, Speicher und Räume werden gemeinsam geplant: Der Speicher füllt sich, wenn der Preis niedrig ist oder die Sonne scheint, und in den teuren Stunden leben die Räume davon.",
     },
+    factory: { tag: "Metallwerkstatt - live in der Demo", title: "Eine kleine Fabrik nach Plan", text: "Die CNC-Linie, die Eloxalbäder, der Ofen und die Chemie in einem Plan: die Aufträge, die Qualitätskontrolle, die Energie und der Blick der KI auf die Halle." },
     aquarium: {
       tag: "Aquariumsysteme - live in der Demo",
       title: "Licht in Wh pro Tag gerechnet",
@@ -1009,7 +1036,7 @@ const de: UiStrings = {
     openText: "Der Kern ist offen: nutzen, ändern, ausliefern - auch kommerziell. Pakete, die Sie darauf bauen, dürfen privat bleiben.",
     author: "Nexus Edge hat Anatolii Semochko vom ersten Schaltplan bis zur Oberfläche entworfen und geschrieben: die Architektur, die Knoten-Firmware, die Steuerprozesse, die KI.",
     demoTitle: "Die Demo öffnen",
-    demoLead: "Energie, Heizung und Aquarien auf simulierter Technik. Sie kommen mit Rechten herein, die alles zeigen; ändern können Sie nichts - die Demo teilen sich alle.",
+    demoLead: "Energie, Heizung, Aquarien und eine Metallwerkstatt auf simulierter Technik. Sie kommen mit Rechten herein, die alles zeigen; ändern können Sie nichts - die Demo teilen sich alle.",
   },
   platform: {
     title: "Plattform",
@@ -1246,7 +1273,19 @@ const de: UiStrings = {
   demo: {
     title: "Live-Demo",
     lead: "Ein echtes Nexus Edge mit simulierter Hardware. Schauen Sie sich frei um: nur lesend und jede Nacht zurückgesetzt.",
-    points: ["Grüne Energie, Heizung und Aquarien mit simulierter Ausrüstung", "Ohne Registrierung: Sie sind als Demo-Betrachter angemeldet", "Jedes Panel, Diagramm und Protokoll ist live", "Änderungen werden nicht gespeichert"],
+    points: ["Grüne Energie, Heizung, Aquarien und eine Metallwerkstatt mit simulierter Ausrüstung", "Ohne Registrierung: Sie sind als Demo-Betrachter angemeldet", "Jedes Panel, Diagramm und Protokoll ist live", "Änderungen werden nicht gespeichert"],
+    // the demo page's ways in: a place of the demo (lib/demo.ts DEMO_TARGETS) and what it shows
+    placesTitle: "Wohin zuerst",
+    places: [
+      { target: "aquariums", title: "Aquarien", text: "Drei Becken - ein Pflanzenaquarium mit CO2 und Düngung, ein einfaches Becken, ein Cichlidenbecken: Dienste, Licht nach Wh pro Tag, Wartung." },
+      { target: "energy", title: "Energie", text: "Die Energieflüsse des Standorts, die Strategie gegen Day-Ahead-Preise und Prognose, Batterie und PV." },
+      { target: "ledger", title: "Energy Ledger", text: "Woher jede Kilowattstunde kam und was sie kostete - nach Tag, Mieter, Einheit." },
+      { target: "heating", title: "Heizung", text: "Zonen, Wärmepumpe und Pufferspeicher, der Planer, der heizt, wenn Energie günstig ist." },
+      { target: "factory", title: "Metallwerkstatt", text: "Die CNC-Linie, die Eloxalbäder, der Ofen und die Chemie - eine kleine Fabrik auf simulierter Ausrüstung." },
+      { target: "ai", title: "KI-Assistent", text: "Fragen Sie das System nach sich selbst - Daten, Prozesse, Dokumentation." },
+      { target: "processes", title: "Prozesse", text: "Jeder Prozess mit Zustand, Einstellungen und Protokollen - so, wie der Ingenieur sie sieht." },
+      { target: "library", title: "Bibliothek", text: "Knotentypen, Geräte und Prozesse, bereit zur Installation." },
+    ],
   },
   // Author - English until the English text is reviewed
   // names, repos, tags and periods as in English; the texts translated
@@ -1411,6 +1450,7 @@ const uk: UiStrings = {
       title: "Тепло запасається, коли воно дешеве",
       text: "Теплові помпи, баки й кімнати плануються разом: запас набирається, коли ціна низька або світить сонце, а в дорогі години кімнати живуть на ньому.",
     },
+    factory: { tag: "Металообробний цех - наживо в демо", title: "Невеликий завод, що працює за планом", text: "Лінія ЧПК, ванни анодування, піч і хімія в одному плані: замовлення, контроль якості, енергія і погляд ШІ на цех." },
     aquarium: {
       tag: "Акваріумні системи - наживо в демо",
       title: "Світло, пораховане у Wh на добу",
@@ -1453,7 +1493,7 @@ const uk: UiStrings = {
     openText: "Ядро відкрите: використовуйте, змінюйте, постачайте - також комерційно. Пакети, які ви будуєте на ньому, можуть лишатися приватними.",
     author: "Nexus Edge від першої схеми до інтерфейсу спроєктував і написав Anatolii Semochko: архітектура, прошивки вузлів, процеси керування, ШІ.",
     demoTitle: "Відкрийте демо",
-    demoLead: "Енергетика, опалення й акваріуми на симульованому обладнанні. Ви заходите з правами, з якими видно все; змінити нічого не вийде - демо спільне для всіх.",
+    demoLead: "Енергетика, опалення, акваріуми й металообробний цех на симульованому обладнанні. Ви заходите з правами, з якими видно все; змінити нічого не вийде - демо спільне для всіх.",
   },
   platform: {
     title: "Платформа",
@@ -1689,7 +1729,19 @@ const uk: UiStrings = {
   demo: {
     title: "Живе демо",
     lead: "Справжній Nexus Edge із симульованим обладнанням. Дивіться вільно: лише перегляд, скидання щоночі.",
-    points: ["Зелена енергетика, опалення й акваріуми на симульованому обладнанні", "Без реєстрації: ви увійшли як глядач демо", "Кожна панель, графік і журнал - наживо", "Зміни не зберігаються"],
+    points: ["Зелена енергетика, опалення, акваріуми й металообробний цех на симульованому обладнанні", "Без реєстрації: ви увійшли як глядач демо", "Кожна панель, графік і журнал - наживо", "Зміни не зберігаються"],
+    // the demo page's ways in: a place of the demo (lib/demo.ts DEMO_TARGETS) and what it shows
+    placesTitle: "Куди зайти",
+    places: [
+      { target: "aquariums", title: "Акваріуми", text: "Три акваріуми - травник із CO2 і добривами, простий акваріум, акваріум із цихлідами: служби, світло за Wh на добу, обслуговування." },
+      { target: "energy", title: "Енергетика", text: "Потоки енергії об'єкта, стратегія проти цін на добу наперед і прогнозу, батарея і сонячна станція." },
+      { target: "ledger", title: "Енергетичний журнал", text: "Звідки взялася кожна кіловат-година і скільки коштувала - за днями, орендарями, приміщеннями." },
+      { target: "heating", title: "Опалення", text: "Зони, тепловий насос і буферна ємність, планувальник, що гріє, коли енергія дешева." },
+      { target: "factory", title: "Металообробний цех", text: "Лінія ЧПК, ванни анодування, піч і хімія - невеликий завод на симульованому обладнанні." },
+      { target: "ai", title: "ШІ-асистент", text: "Запитайте систему про неї саму - дані, процеси, документацію." },
+      { target: "processes", title: "Процеси", text: "Кожен процес зі станом, налаштуваннями й журналами - так, як бачить інженер." },
+      { target: "library", title: "Бібліотека", text: "Типи вузлів, пристрої й процеси, готові до встановлення." },
+    ],
   },
   author: {
     title: "Автор",

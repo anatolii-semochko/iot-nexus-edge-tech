@@ -50,7 +50,7 @@ export const AQ_SOURCES: Record<string, AqSource[]> = {
   ],
   aeration: [
     { label: "JBL - Lack of oxygen in the morning", href: "https://www.jbl.de/nl/blog/detail/395/lack-of-oxygen-in-the-morning?country=nl" },
-    { label: "ANGFA (rainbowfish) - Dissolved oxygen", href: "https://rainbowfish.angfa.org.au/keeping_and_caring/dissolved_oxygen.html" },
+    { label: "UF/IFAS - Dissolved oxygen for fish production", href: "https://ask.ifas.ufl.edu/publication/FA002" },
     { label: "ThinkFish - Fish tank aeration", href: "https://www.thinkfish.co.uk/encyclopedia/aeration" },
   ],
   "water-change": [
@@ -101,7 +101,7 @@ export const AQ_SOURCES: Record<string, AqSource[]> = {
   ],
   filtration: [
     { label: "Global Seafood Alliance - Unit processes in recirculating systems: biofiltration", href: "https://www.globalseafood.org/advocate/review-unit-processes-in-ras-systems/" },
-    { label: "University of Arizona - Biofiltration and nitrification design overview", href: "https://cales.arizona.edu/azaqua/ista/ISTA7/RecircWorkshop/Workshop%20PP%20%20&%20Misc%20Papers%20Adobe%202006/7%20Biofiltration/Nitrification-Biofiltration/Biofiltration-Nitrification%20Design%20Overview.pdf" },
+    { label: "SRAC 4502 - How to start a biofilter (nitrification)", href: "https://www.srac.msstate.edu/pdfs/Fact%20Sheets/4502%20How%20to%20Start%20a%20Biofilter.pdf" },
   ],
   uv: [
     { label: "CSIRO Environmental Chemistry - Photodegradation of iron(III)-EDTA", href: "https://www.publish.csiro.au/en/EN04025" },
@@ -123,7 +123,7 @@ export const AQ_SOURCES: Record<string, AqSource[]> = {
     { label: "2Hr Aquarist - What is the expiry date (of a fertilizer)?", href: "https://2hraquarist.gorgias.help/en-US/what-is-the-expiry-date-544511" },
     { label: "UKAPS forum - How long does your CO2 cylinder last you?", href: "https://www.ukaps.org/forum/threads/how-long-does-your-co2-cylinder-last-you.33193" },
     { label: "Bulk Reef Supply - How often should I calibrate my probes?", href: "https://www.bulkreefsupply.com/content/post/faq-35-how-often-should-i-calibrate-my-probes" },
-    { label: "PetSmart - The dangers of an automatic fish feeder", href: "https://www.petsmart.ca/learning-center/fish-care/the-dangers-of-automatic-fish-feeders" },
+    { label: "Chewy - How to choose the best automatic fish feeder", href: "https://www.chewy.com/education/fish/general/how-to-choose-the-best-automatic-fish-feeders" },
   ],
   "co2-generator-station": [
     { label: "Directive 2014/68/EU (pressure equipment), Annex I - essential safety requirements", href: "https://www.legislation.gov.uk/eudr/2014/68/annexes" },

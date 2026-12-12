@@ -28,7 +28,7 @@ const pic = (img: HardwareImage) => files[`../assets/hardware/${img.key}.webp`]?
   <section class="dark page-hero">
     <div class="wrap hero-row">
       <div class="hero">
-        <div class="eyebrow">{c.eyebrow}</div>
+        <div class="eyebrow"><a class="title-link" href={localizePath("/hardware/", locale)}>{c.eyebrow}</a></div>
         <h1>{p.title}</h1>
         <p class="lead">{p.lead}</p>
       </div>

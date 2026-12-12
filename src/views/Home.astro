@@ -17,6 +17,7 @@ import { OWNER, LICENSE_URL, AUTHOR_PROFILES } from "../lib/owner";
 import energyPic from "../assets/pictures/flows-island-3d.png";
 import heatingPic from "../assets/pictures/heating-seasons-3d.png";
 import aquariumPic from "../assets/pictures/autonomy-island-3d.png";
+import factoryPic from "../assets/pictures/factory/factory-island.png";
 import systemPic from "../assets/pictures/layers-stack-3d.png";
 import slowPic from "../assets/pictures/slow-panorama-3d.png";
 import industriesPic from "../assets/pictures/home-industries-3d.png";
@@ -38,7 +39,7 @@ const shot = (name: string, theme: "light" | "dark") => `/docs-screens/${name}-$
 // where each block leads (the page without the locale prefix)
 const go = (to: string) => localizePath(to, locale);
 // the six layers - their own sections on the Platform page, in the same order and numbering
-const layerLinks = ["/platform/#node", "/platform/#gateway", "/platform/#model", "/platform/#bus", "/platform/#processes", "/platform/#people"];
+const layerLinks = ["/hardware/", "/platform/#gateway", "/platform/#model", "/platform/#bus", "/platform/#processes", "/platform/#people"];
 // the "what it is" cards' links: the capabilities, the integrations and the AI, your equipment
 const audienceLinks = [go("/capabilities/"), go("/integrations/"), go("/your-equipment/")];
 const threadLinks = ["/docs/modules/energy/ledger/", "/platform/#processes", "/platform/#model", "/docs/extending/"];
@@ -177,6 +178,13 @@ const jsonLd = [
           <h3>{h.aquarium.title}</h3>
           <p>{h.aquarium.text}</p>
         </a>
+        <!-- the metal shop - the third of the solutions' big sections (2026-12-12: the home did not show it) -->
+        <a class="card" href={go("/solutions/factory/")}>
+          <Image src={factoryPic} alt="" widths={[300, 600]} sizes="300px" class="pic small" />
+          <div class="tag">{h.factory.tag}</div>
+          <h3>{h.factory.title}</h3>
+          <p>{h.factory.text}</p>
+        </a>
       </div>
       <!-- slow processes and the other industries - one block: the article's teaser, the panorama, the list -->
       <div class="card proof slow">
@@ -266,7 +274,7 @@ const jsonLd = [
         <p class="author"><a href={localizePath("/author/", locale)}>{h.author}</a></p>
       </div>
       <div class="card demo">
-        <h2><a class="title-link" href={demoUrl}>{h.demoTitle}</a></h2>
+        <h2><a class="title-link" href={localizePath("/demo/", locale)}>{h.demoTitle}</a></h2>
         <p>{h.demoLead}</p>
         <a class="btn btn-dark" href={demoUrl}>{s.cta.demo}</a>
       </div>
@@ -348,7 +356,7 @@ const jsonLd = [
   .proof p { margin: 0; max-width: 760px; color: var(--text-on-dark); font-size: 17px; line-height: 1.6; }
   .proof-more { font-weight: 600; color: var(--text-on-dark); }
   .proof.slow .proof-title { font-family: var(--sans, inherit); font-size: clamp(26px, 3.6vw, 40px); }
-  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
   .industries { flex-direction: row; flex-wrap: wrap; gap: 32px; justify-content: space-between; }
   .industries > div { flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }

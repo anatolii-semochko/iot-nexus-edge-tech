@@ -194,6 +194,18 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   cut-out onto black was tried and dropped, the user), the diploma's series and numbers painted over) beside its text
   (uk - the documents' own words, en / de / es - the translation). A block with the diploma's thumbnail
   under the Author page's education links to it.
+- The site's navigation (2026-12-12, before the release - the link graph checked from the home page, the main
+  content's links only): every page within two clicks; `/hardware/` (`views/HardwareHub.astro`, texts
+  `i18n/hardware/hub.ts` + ui.ts `solutions.hardware`) - the hub above the boards' pages (how to choose, the
+  four boards, side by side, the prototypes on perfboard, further), the boards' and the control unit's eyebrows
+  link back to it, the home's "01 / Field" card and the Solutions page's hardware title lead to it; the home
+  shows the metal shop beside heating and the aquarium (`home.factory`); `/demo/` - the ways in (`demo.places`,
+  each a lib/demo.ts target), linked from the footer and the home's demo card (the header's button opens the demo
+  itself); the Solutions page's aquarium block links the hub's sections (`#directions`, `#build`, `#light`,
+  `#autonomy`, `#calibration`), not every page; the aquarium pages' side list splits the articles - the physical
+  build (`BUILD_SLUGS`) and the light; the services and their calibrations link each other (aquarium/index.ts
+  `SCHEME_LINKS`). `scripts/check-lang.mjs` reads the documents, the hardware hub, the control unit and the
+  factory too.
 - The pages behind the home's "What Nexus Edge is" block (2026-11-05; the
   author promoted softly, Nexus Edge first): `/why/` (`views/Why.astro`),
   `/capabilities/` (`views/Capabilities.astro`, slogan B, statuses Live /

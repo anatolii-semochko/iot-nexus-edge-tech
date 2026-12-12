@@ -65,6 +65,8 @@ const ld = pageJsonLd({
 });
 ---
 {head.map(({ tag: Tag, attrs, content }) => <Tag {...attrs} set:html={content} />)}
+{/* the root's 404 (Starlight's) never in the index - as the language versions' own (views/NotFound.astro) */}
+{route.id === "404" && <meta name="robots" content="noindex" />}
 <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 {/* the visitor's language, as on the site's pages (not on the 404 - it does not know its own address) */}
 {route.id !== "404" && <LangMemory locale={locale} />}

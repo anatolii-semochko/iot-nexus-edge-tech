@@ -2,7 +2,7 @@ import type { ControlUnitText } from "./types";
 
 export const de: ControlUnitText = {
   eyebrow: "Hardware - die Steuereinheit",
-  title: "Industrielle Zuverlässigkeit ohne industriellen Preis",
+  title: "Industrielle Zuverlässigkeit ohne Industriepreis",
   description:
     "Ein Raspberry Pi, ein 24-V-Netzteil mit Akku und eine kleine Platine, die über beide wacht: eine Steuereinheit, der Sie einen Prozess anvertrauen können - über Nächte und Wochenenden, Stromausfälle und hängende Software hinweg - für 140-325 Euro.",
   lead:

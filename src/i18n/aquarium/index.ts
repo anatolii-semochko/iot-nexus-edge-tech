@@ -58,8 +58,17 @@ const SCHEME_PARTS: Record<string, { pic: string; layout: "side" | "full"; legen
   "camera-and-nodes#the-ai-camera-48": { pic: "aq-scheme-camera", layout: "side", legend: [48], alt: { en: "Part of the scheme: the AI camera beside the probe chambers", uk: "Частина схеми: ШІ-камера поруч із камерами зондів", de: "Ausschnitt des Schemas: die KI-Kamera neben den Sondenkammern", es: "Parte del esquema: la cámara IA junto a las cámaras de sondas" } },
   "safety#water-where-it-does-not-belong": { pic: "aq-scheme-safety", layout: "side", legend: [24, 25], alt: { en: "Part of the scheme: the level sensor at the tank's rim and the leak sensor on the floor", uk: "Частина схеми: датчик рівня на краю акваріума і датчик протікання на підлозі", de: "Ausschnitt des Schemas: der Füllstandssensor am Beckenrand und der Lecksensor am Boden", es: "Parte del esquema: el sensor de nivel en el borde del acuario y el sensor de fugas en el suelo" } },
 };
-/** From a shared scheme to the services it shows (the circulation's pump and flow sensor are on the filters' scheme). */
-const SCHEME_LINKS: Record<string, string[]> = { "filtration#the-filters-on-the-scheme": ["circulation"] };
+/** Links added under sections (by the English anchor): from a shared scheme to the services it shows (the
+ * circulation's pump and flow sensor are on the filters' scheme); between a service and its calibration (the
+ * user, 2026-12-12: the calibrations were reached only from the hubs). The label - the target page's title. */
+const SCHEME_LINKS: Record<string, string[]> = {
+  "filtration#the-filters-on-the-scheme": ["circulation"],
+  "circulation#calibration": ["calibration-flow"],
+  "fertilizers#calibration": ["calibration-pumps"],
+  "maintenance#the-maintenance-list": ["calibration"],
+  "calibration-flow#what-it-gives": ["circulation"],
+  "calibration-pumps#what-it-gives": ["fertilizers"],
+};
 const anchorOf = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** The scheme's parts and the links added by the sections' English anchors (`en` - the English list, the same order). */

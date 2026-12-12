@@ -91,7 +91,7 @@ const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fe
         </div>
       </div>
       <!-- the physical build (2026-12-11): the overview and its articles, apart from the light's -->
-      <h3 class="sub"><a class="title-link" href={page("system")}>{a.systemLabel}</a></h3>
+      <h3 class="sub build-title" id="build"><a class="title-link" href={page("system")}>{a.systemLabel}</a></h3>
       <a class="card system-lead" href={page("system")}>
         <Image src={systemPic} alt={systemArticle.title} widths={[640, 1000, 1400]} sizes="(max-width: 900px) 92vw, 760px" class="system-pic" />
         <div class="system-text">
@@ -263,6 +263,7 @@ const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fe
   .arch { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; }
   .arch-text { flex: 1 1 460px; display: flex; flex-direction: column; gap: 14px; }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .build-title { scroll-margin-top: 16px; }
   .build { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
   /* the build's overview: the picture wider than the text on a wide screen, stacked on a narrow one */
   .system-lead { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 28px; align-items: center; padding: 24px 28px; border-left: 4px solid var(--amber); }

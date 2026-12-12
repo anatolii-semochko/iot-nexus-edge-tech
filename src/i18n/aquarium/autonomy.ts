@@ -10,7 +10,7 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
     slug: "autonomy",
     group: "article",
     title: "An aquarium that runs itself for a year",
-    seoTitle: "A year of aquarium autonomy: reserves, counts, safety",
+    seoTitle: "A year of aquarium autonomy: reserves and safety",
     short: "What a planted tank needs to go a year without routine: reserves sized for it, each one counted in days, what wears out on its own, and a system that fails safely.",
     lead: "The goal is a high-tech planted tank whose owner only trims the plants and now and then feeds the fish - everything else is automated for a year. Automation alone does not get there: it takes reserves sized for a year and a system that knows how much of each is left, every day.",
     sections: [
@@ -314,7 +314,7 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
     slug: "autonomy",
     group: "article",
     title: "Ein Aquarium, das ein Jahr allein läuft",
-    seoTitle: "Ein Jahr autonomes Aquarium: Vorräte, Zählung, Sicherheit",
+    seoTitle: "Ein Jahr autonomes Aquarium: Vorräte und Sicherheit",
     short: "Was ein Pflanzenaquarium für ein Jahr ohne Routine braucht: passend bemessene Vorräte, jeder in Tagen gezählt, was sich von selbst abnutzt, und ein System, das sicher ausfällt.",
     lead: "Das Ziel ist ein Hightech-Pflanzenaquarium, dessen Besitzer nur die Pflanzen schneidet und ab und zu die Fische füttert - alles andere ist für ein Jahr automatisiert. Automatik allein reicht dafür nicht: Es braucht Vorräte für ein Jahr und ein System, das jeden Tag weiß, wie viel von jedem noch da ist.",
     sections: [
@@ -466,7 +466,7 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
     slug: "autonomy",
     group: "article",
     title: "Un acuario que funciona solo durante un año",
-    seoTitle: "Un año de acuario autónomo: reservas, cuentas, seguridad",
+    seoTitle: "Un año de acuario autónomo: reservas y seguridad",
     short: "Lo que necesita un acuario plantado para pasar un año sin rutina: reservas del tamaño justo, cada una contada en días, lo que se desgasta solo y un sistema que falla de forma segura.",
     lead: "La meta es un acuario plantado de alta tecnología cuyo dueño solo poda las plantas y de vez en cuando alimenta a los peces: todo lo demás está automatizado para un año. La automatización sola no basta: hacen falta reservas para un año y un sistema que sepa cada día cuánto queda de cada una.",
     sections: [

@@ -46,6 +46,14 @@ const demoUrl = demoLink(locale);
 const shot = (name: string, theme: "light" | "dark") => `/docs-screens/${name}-${theme}.webp`;
 const aq = aquarium(locale);
 const aqSystem = aq.list.find((d) => d.slug === "system")!;
+// the aquarium hub's sections (their titles from the hub's own texts)
+const aqSections = [
+  { hash: "#directions", label: aq.directions.title },
+  { hash: "#build", label: aq.systemLabel },
+  { hash: "#light", label: aq.light.title },
+  { hash: "#autonomy", label: aq.autonomy.title },
+  { hash: "#calibration", label: aq.calibration.title },
+];
 const fa = factoryPages(locale);
 const hw = hardware(locale);
 const ind = industries(locale);
@@ -155,8 +163,9 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
           <p>{aq.light.lead}</p>
         </a>
       </div>
+      <!-- the hub's sections, not every page in one row (the user, 2026-12-12: 31 links in a row were a maze) -->
       <div class="dir-links">
-        {aq.list.map((d) => <a href={go(`/solutions/aquarium/${d.slug}/`)}>{d.title}</a>)}
+        {aqSections.map((x) => <a href={go(`/solutions/aquarium/${x.hash}`)}>{x.label}</a>)}
       </div>
       <div class="demo-links">
         <a class="btn demo-btn" href={demoLink(locale, "aquarium")}>{s.cta.demoAquarium}</a>
@@ -170,7 +179,7 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
     <div class="wrap stack">
       <div class="head">
         <div class="eyebrow">{p.hardware.eyebrow}</div>
-        <h2>{p.hardware.title}</h2>
+        <h2><a class="title-link" href={go("/hardware/")}>{p.hardware.title}</a></h2>
         {p.hardware.lead.map((x, i) => <p class={i === 0 ? "lead" : "plain"}>{x}</p>)}
       </div>
       <div class="head">

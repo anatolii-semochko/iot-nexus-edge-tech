@@ -759,6 +759,14 @@ card goes to the page.
   (media x2 for the months between cleanings, a prefilter stage, baskets 75 % full, a moving bed 50 %). The system
   page's cards: Circulation -> `circulation#choosing-the-pump` (a crop of the filters' scheme,
   `aq-scheme-circulation`), the CO2 station's card added.
+- Phones and the reading order (2026-12-13): every aquarium page ends with the previous / the next one
+  (`.pager`, `rel="prev|next"`) in the side list's order across its groups - the build, the light's articles, the
+  guide, the services, the calibrations (28 pages); a link at a page's end that repeated the pager was removed. On
+  a phone the side list comes after the article; the system page's part cards two in a row, a full scheme's
+  legend in two columns; the CO2 station calculator's scheme fits the width. The large pictures' alt texts - one
+  dictionary `i18n/picAlts.ts` (four languages; thumbnails in cards with a title beside them keep alt=""). SEO
+  before indexing: the makers' page's head title `partners.seoTitle`, the legal pages' own descriptions
+  (`views/Legal.astro`).
 - Second round (2026-11-01): the calibration pages (`calibration`,
   `calibration-probes / -flow / -bottles / -pumps / -cross-checks`), the
   light setup guide (`light-setup`, group "guide" - first in the side nav),
@@ -769,7 +777,8 @@ card goes to the page.
   show (not in the Calibration tab yet).
 - The site's own pictures on the aquarium pages (2026-12-10, the user's system article): `AqSection.figure`
   (`pic` - `src/assets/pictures/aquarium/<pic>.png`, published first to `ne-development/images/current/tech/aquarium/`;
-  `layout` "full" - a detailed scheme above the text, sideways scroll at 720 px on a phone; "side" - a tall picture
+  `layout` "full" - a detailed scheme above the text, fitting the width on a phone and a tablet too (2026-12-13; it
+  was 720 px with a sideways scroll up to a 700 px screen), a tap opening the full size; "side" - a tall picture
   floated beside the text; `legend` - the scheme's numbers, named by `i18n/aquarium/equipment.ts`, the user's
   numbering of aquarium-equipment.png 1-48, 3 and 9 twice on purpose) and `AqSection.stub` - a calculator still to
   come (`stubLabel`; none left since 2026-12-12). A missing picture fails the build.

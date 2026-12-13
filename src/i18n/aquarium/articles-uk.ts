@@ -303,7 +303,6 @@ export const articlesUk: AqDirection[] = [
         shot: { name: "aq-light-week", caption: "Тиждень «Work week & weekend»: день для кожного дня тижня" },
         links: [
           { label: "Сієста: світловий день із перервою", page: "siesta" },
-          { label: "Налаштування світла від світильника до Wh на добу", page: "light-setup" },
         ],
       },
     ],

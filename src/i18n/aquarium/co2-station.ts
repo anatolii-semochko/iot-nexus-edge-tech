@@ -453,7 +453,6 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         ],
         demo: [{ label: "Система CO2 наживо: Planted Aquascape", target: "aquarium" }],
         links: [
-          { label: "CO2 для травника: джерела, дозування, розчинення", page: "co2-system" },
           { label: "Акваріум, що рік працює сам", page: "autonomy" },
         ],
       },
@@ -669,7 +668,6 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         ],
         demo: [{ label: "The CO2 system live: Planted Aquascape", target: "aquarium" }],
         links: [
-          { label: "CO2 for the planted tank: sources, dosing, dissolving", page: "co2-system" },
           { label: "An aquarium that runs itself for a year", page: "autonomy" },
         ],
       },
@@ -885,7 +883,6 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         ],
         demo: [{ label: "Die CO2-Anlage live: Planted Aquascape", target: "aquarium" }],
         links: [
-          { label: "CO2 für das Pflanzenaquarium: Quellen, Dosierung, Lösung", page: "co2-system" },
           { label: "Ein Aquarium, das ein Jahr allein läuft", page: "autonomy" },
         ],
       },
@@ -1101,7 +1098,6 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         ],
         demo: [{ label: "El sistema de CO2 en vivo: Planted Aquascape", target: "aquarium" }],
         links: [
-          { label: "CO2 para el acuario plantado: fuentes, dosificación, disolución", page: "co2-system" },
           { label: "Un acuario que funciona solo durante un año", page: "autonomy" },
         ],
       },

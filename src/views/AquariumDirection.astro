@@ -41,12 +41,13 @@ const SIDE_GROUPS = [
 ];
 // the outside knowledge the page rests on (i18n/aquarium/sources.ts) and the block's title in this language
 const sources = AQ_SOURCES[slug] ?? [];
-// the physical build's articles read in a row (2026-12-13, the user): the previous / the next one at the article's end,
-// as the guide's pages have - in the order the aquarium page lists them (BUILD_SLUGS)
-const buildAt = BUILD_SLUGS.indexOf(slug);
-const buildPage = (i: number) => (buildAt >= 0 && i >= 0 && i < BUILD_SLUGS.length ? a.list.find((x) => x.slug === BUILD_SLUGS[i]) : undefined);
-const prevPage = buildPage(buildAt - 1);
-const nextPage = buildPage(buildAt + 1);
+// every aquarium page read in a row (2026-12-13, the user): the previous / the next one at the page's end, as the
+// guide's pages have - in the side list's order (the build, the light's articles, the guides, the services, the
+// calibrations), across its groups
+const inOrder = SIDE_GROUPS.flatMap((g) => g.pages);
+const at = inOrder.findIndex((x) => x.slug === slug);
+const prevPage = at > 0 ? inOrder[at - 1] : undefined;
+const nextPage = at >= 0 && at < inOrder.length - 1 ? inOrder[at + 1] : undefined;
 const SOURCES_TITLE: Record<string, string> = { en: "Sources", uk: "Джерела", de: "Quellen", es: "Fuentes" };
 // the head's title: the page and one word of its section (2026-12-01, SEO - the section's full name made the titles
 // 70-107 characters; it stays in the page's eyebrow)

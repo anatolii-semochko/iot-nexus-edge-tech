@@ -66,7 +66,6 @@ const SCHEME_PARTS: Record<string, { pic: string; layout: "side" | "full"; legen
  * user, 2026-12-12: the calibrations were reached only from the hubs). The label - the target page's title. */
 const SCHEME_LINKS: Record<string, string[]> = {
   "filtration#the-filters-on-the-scheme": ["circulation"],
-  "circulation#choosing-the-pump": ["filtration"],
   "circulation#calibration": ["calibration-flow"],
   "fertilizers#calibration": ["calibration-pumps"],
   "maintenance#the-maintenance-list": ["calibration"],

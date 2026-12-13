@@ -46,6 +46,8 @@ const en = {
     platformTitle: "Six layers, each with one job",
     platformLead: "The layers are isolated from each other: a new bus doesn't touch the processes, a new sensor doesn't touch the interface - and a package passes through all of them as one piece. That is what keeps a complex system simple.",
     platformAlt: "Six layers as steps: the nodes and devices, the gateway, the model, the bus and the history, the processes, the people and the AI",
+    // the home cards' pictures (2026-12-13: Bing flagged them as missing alt - they carry content)
+    picAlts: { energy: "A 3D island: a power line, a wind turbine, a solar panel, batteries and a tank round a house, the energy flowing between them", heating: "A 3D island half in winter, half in summer: a heat pump and a hot-water tank beside a house", aquarium: "A 3D island with a planted tank, its filters, CO2 cylinders and a camera on a stand", factory: "A 3D island with a metal shop: chemical drums, crates, a forklift and a compressor at the workshop" },
     layers: [
       { tag: "01 / Field", title: "Simple devices, cheap nodes", text: "STM32 and ESP32 nodes with our own firmware, on CAN and MQTT. A sensor, a relay or a pump needs no controller of its own - the node serves it." },
       { tag: "02 / Gateway", title: "Any device, one way in", text: "EdgeX Foundry and our own device-service. The outside sources come in here too: prices, weather, calendars. The next bus is a package, not a rewrite." },
@@ -493,6 +495,8 @@ const es: UiStrings = {
     platformTitle: "Seis capas, cada una con su tarea",
     platformLead: "Las capas están aisladas entre sí: un bus nuevo no toca los procesos, un sensor nuevo no toca la interfaz, y un paquete atraviesa todas como una sola pieza. Eso es lo que mantiene simple un sistema complejo.",
     platformAlt: "Seis capas en escalones: los nodos y dispositivos, la pasarela, el modelo, el bus y el historial, los procesos, las personas y la IA",
+    // the home cards' pictures (2026-12-13: Bing flagged them as missing alt - they carry content)
+    picAlts: { energy: "Una isla en 3D: una línea eléctrica, un aerogenerador, un panel solar, baterías y un depósito alrededor de una casa, con la energía fluyendo entre ellos", heating: "Una isla en 3D mitad en invierno y mitad en verano: una bomba de calor y un depósito de agua caliente junto a una casa", aquarium: "Una isla en 3D con un acuario plantado, sus filtros, botellas de CO2 y una cámara sobre un soporte", factory: "Una isla en 3D con un taller metalúrgico: bidones de química, cajas, una carretilla elevadora y un compresor" },
     layers: [
       { tag: "01 / Campo", title: "Dispositivos simples, nodos baratos", text: "Nodos STM32 y ESP32 con nuestro propio firmware, en CAN y MQTT. Un sensor, un relé o una bomba no necesitan un controlador propio: el nodo los atiende." },
       { tag: "02 / Pasarela", title: "Cualquier dispositivo, una sola entrada", text: "EdgeX Foundry y nuestro propio device-service. Por aquí entran también las fuentes externas: precios, tiempo, calendarios. El siguiente bus es un paquete, no una reescritura." },
@@ -950,6 +954,8 @@ const de: UiStrings = {
     platformTitle: "Sechs Schichten, jede mit einer Aufgabe",
     platformLead: "Die Schichten sind voneinander isoliert: Ein neuer Bus berührt die Prozesse nicht, ein neuer Sensor nicht die Oberfläche - und ein Paket geht als Ganzes durch alle hindurch. Das hält ein komplexes System einfach.",
     platformAlt: "Sechs Schichten als Stufen: Knoten und Geräte, das Gateway, das Modell, der Bus und die Historie, die Prozesse, die Menschen und die KI",
+    // the home cards' pictures (2026-12-13: Bing flagged them as missing alt - they carry content)
+    picAlts: { energy: "Eine 3D-Insel: eine Stromleitung, ein Windrad, ein Solarmodul, Batterien und ein Speicher rund um ein Haus, die Energie fließt zwischen ihnen", heating: "Eine 3D-Insel halb im Winter, halb im Sommer: eine Wärmepumpe und ein Warmwasserspeicher neben einem Haus", aquarium: "Eine 3D-Insel mit einem Pflanzenaquarium, seinen Filtern, CO2-Flaschen und einer Kamera auf einem Stativ", factory: "Eine 3D-Insel mit einer Metallwerkstatt: Chemiefässer, Kisten, ein Gabelstapler und ein Kompressor" },
     layers: [
       { tag: "01 / Feld", title: "Einfache Geräte, günstige Knoten", text: "STM32- und ESP32-Knoten mit unserer eigenen Firmware, an CAN und MQTT. Ein Sensor, ein Relais oder eine Pumpe braucht keinen eigenen Controller - der Knoten bedient sie." },
       { tag: "02 / Gateway", title: "Jedes Gerät, ein Zugang", text: "EdgeX Foundry und unser eigener device-service. Auch die externen Quellen kommen hier herein: Preise, Wetter, Kalender. Der nächste Bus ist ein Paket, kein Umbau." },
@@ -1402,6 +1408,8 @@ const uk: UiStrings = {
     platformTitle: "Система складається з шести шарів, кожен зі своєю роботою",
     platformLead: "Шари ізольовані один від одного: нова шина не зачіпає процеси, новий датчик не зачіпає інтерфейс - а пакет проходить крізь усі шари одним цілим. Саме це тримає складну систему простою.",
     platformAlt: "Шість шарів сходинками: вузли й пристрої, шлюз, модель, шина й історія, процеси, люди й ШІ",
+    // the home cards' pictures (2026-12-13: Bing flagged them as missing alt - they carry content)
+    picAlts: { energy: "3D-острів: лінія електропередачі, вітряк, сонячна панель, батареї й бак довкола будинку, енергія тече між ними", heating: "3D-острів наполовину взимку, наполовину влітку: тепловий насос і бак гарячої води біля будинку", aquarium: "3D-острів із травником, його фільтрами, балонами CO2 і камерою на штативі", factory: "3D-острів із металообробним цехом: бочки з хімією, ящики, навантажувач і компресор" },
     layers: [
       { tag: "01 / Поле", title: "Простому пристрою вистачає дешевого вузла", text: "Вузли на STM32 і ESP32 з нашою прошивкою, на CAN і MQTT. Датчику, реле чи помпі не потрібен власний контролер - їх обслуговує вузол." },
       { tag: "02 / Шлюз", title: "Будь-який пристрій заходить через один вхід", text: "EdgeX Foundry і наш власний device-service. Тут же входять зовнішні джерела: ціни, погода, календарі. Наступна шина - це пакет, а не переписування." },

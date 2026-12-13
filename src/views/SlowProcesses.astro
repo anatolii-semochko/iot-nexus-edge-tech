@@ -4,6 +4,7 @@
 // camera and the AI, the hybrid analysis, steering, what Nexus Edge brings, other slow processes.
 // Texts - src/i18n/slow/; pictures - src/assets/pictures/slow/ (the library's tech/slow-processes).
 import Site from "../layouts/Site.astro";
+import { picAlt } from "../i18n/picAlts";
 import slowPic from "../assets/pictures/slow-panorama-3d.png";
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
@@ -41,7 +42,7 @@ const platformLinks = ["/library/process-ai-analyzer/", "/library/process-ai-ana
       {c.story.map((s) => (
         <div class={`story ${s.side}`}>
           <figure class="story-pic">
-            {pic(s.picture) && <Image src={pic(s.picture)!} alt="" widths={[560, 1120]} sizes="(max-width: 900px) 92vw, 560px" class="pic" />}
+            {pic(s.picture) && <Image src={pic(s.picture)!} alt={picAlt(locale, s.picture)} widths={[560, 1120]} sizes="(max-width: 900px) 92vw, 560px" class="pic" />}
             <figcaption>{s.caption}</figcaption>
           </figure>
           <div class="story-text">
@@ -63,7 +64,7 @@ const platformLinks = ["/library/process-ai-analyzer/", "/library/process-ai-ana
             {sec.lead && <p class="lead">{sec.lead}</p>}
             {sec.text?.map((p) => <p class="plain">{p}</p>)}
           </div>
-          {pic(sec.picture) && <Image src={pic(sec.picture)!} alt="" widths={[480, 960]} sizes="(max-width: 900px) 92vw, 520px" class="pic side-pic" />}
+          {pic(sec.picture) && <Image src={pic(sec.picture)!} alt={picAlt(locale, sec.picture)} widths={[480, 960]} sizes="(max-width: 900px) 92vw, 520px" class="pic side-pic" />}
         </div>
         {sec.steps && (
           <ol class="steps">

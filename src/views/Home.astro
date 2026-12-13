@@ -1,5 +1,6 @@
 ---
 import { sizeOf } from "../lib/shotSize";
+import { picAlt } from "../i18n/picAlts";
 // The home page - design "B Blueprint" (chosen 2026-10-17), the content by
 // CONTENT_BRIEF.md (iot): the platform first; then what it makes possible -
 // green energy first, heating, the aquarium lower, other industries; the
@@ -163,24 +164,24 @@ const jsonLd = [
             <a class="btn btn-ghost" href={demoLink(locale, "energy")}>{s.cta.demoEnergy}</a>
           </div>
         </div>
-        <Image src={energyPic} alt={h.picAlts.energy} widths={[360, 720]} sizes="(max-width: 900px) 70vw, 400px" class="pic" />
+        <Image src={energyPic} alt={picAlt(locale, "flows")} widths={[360, 720]} sizes="(max-width: 900px) 70vw, 400px" class="pic" />
       </div>
       <div class="pair">
         <a class="card" href={go("/docs/modules/heating/")}>
-          <Image src={heatingPic} alt={h.picAlts.heating} widths={[300, 600]} sizes="300px" class="pic small" />
+          <Image src={heatingPic} alt={picAlt(locale, "heating")} widths={[300, 600]} sizes="300px" class="pic small" />
           <div class="tag">{h.heating.tag}</div>
           <h3>{h.heating.title}</h3>
           <p>{h.heating.text}</p>
         </a>
         <a class="card" href={go("/solutions/aquarium/")}>
-          <Image src={aquariumPic} alt={h.picAlts.aquarium} widths={[300, 600]} sizes="300px" class="pic small" />
+          <Image src={aquariumPic} alt={picAlt(locale, "autonomy")} widths={[300, 600]} sizes="300px" class="pic small" />
           <div class="tag">{h.aquarium.tag}</div>
           <h3>{h.aquarium.title}</h3>
           <p>{h.aquarium.text}</p>
         </a>
         <!-- the metal shop - the third of the solutions' big sections (2026-12-12: the home did not show it) -->
         <a class="card" href={go("/solutions/factory/")}>
-          <Image src={factoryPic} alt={h.picAlts.factory} widths={[300, 600]} sizes="300px" class="pic small" />
+          <Image src={factoryPic} alt={picAlt(locale, "factory-island")} widths={[300, 600]} sizes="300px" class="pic small" />
           <div class="tag">{h.factory.tag}</div>
           <h3>{h.factory.title}</h3>
           <p>{h.factory.text}</p>

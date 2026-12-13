@@ -1,5 +1,6 @@
 ---
 import { sizeOf } from "../lib/shotSize";
+import { picAlt } from "../i18n/picAlts";
 // Aquarium systems automation (/solutions/aquarium/, the user 2026-11-01) - the page shown to
 // aquarium-equipment makers: maximum automation with AI, the light, a year of autonomy, every
 // service with its own page, the offer to makers. No Live / Partly / Planned statuses: what the
@@ -53,7 +54,7 @@ const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fe
           <a href={makers}>{a.toc.partners}</a>
         </nav>
       </div>
-      <Image src={aquariumsPic} alt="" widths={[440, 880]} sizes="(max-width: 900px) 80vw, 440px" class="hero-pic" loading="eager" />
+      <Image src={aquariumsPic} alt={picAlt(locale, "aquariums")} widths={[440, 880]} sizes="(max-width: 900px) 80vw, 440px" class="hero-pic" loading="eager" />
     </div>
   </section>
 
@@ -85,7 +86,7 @@ const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fe
         {a.automation.ai.map((x) => <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>)}
       </div>
       <div class="arch">
-        <Image src={busPic} alt="" widths={[400, 800]} sizes="(max-width: 900px) 80vw, 400px" class="pic" />
+        <Image src={busPic} alt={picAlt(locale, "bus")} widths={[400, 800]} sizes="(max-width: 900px) 80vw, 400px" class="pic" />
         <div class="arch-text">
           <h3 class="sub"><a class="title-link" href={go("/platform/")}>{a.automation.archTitle}</a></h3>
           <ul class="points">{a.automation.arch.map((x) => <li>{x}</li>)}</ul>
@@ -175,7 +176,7 @@ const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fe
           <h2><a class="title-link" href={page("autonomy")}>{a.autonomy.title}</a></h2>
           <p class="lead">{a.autonomy.lead}</p>
         </div>
-        <Image src={autonomyPic} alt="" widths={[400, 800]} sizes="(max-width: 900px) 80vw, 420px" class="pic" />
+        <Image src={autonomyPic} alt={picAlt(locale, "autonomy")} widths={[400, 800]} sizes="(max-width: 900px) 80vw, 420px" class="pic" />
       </div>
       <div class="grid-cards">
         {a.autonomy.items.map((x) => <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>)}

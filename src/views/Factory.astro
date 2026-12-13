@@ -3,6 +3,7 @@
 // part's route, the shop live in the demo, the pages on the automation and its economics, what stays with people.
 // Texts - src/i18n/factory/pages-*.ts.
 import Site from "../layouts/Site.astro";
+import { picAlt } from "../i18n/picAlts";
 import { Image } from "astro:assets";
 import { demoLink } from "../lib/demo";
 import { localizePath, type Locale } from "../i18n/config";
@@ -34,7 +35,7 @@ const demoUrl = demoLink(locale, "factory");
           <a href="#people">{o.toc.people}</a>
         </nav>
       </div>
-      <Image src={islandPic} alt="" widths={[440, 880]} sizes="(max-width: 900px) 80vw, 440px" class="hero-pic" loading="eager" />
+      <Image src={islandPic} alt={picAlt(locale, "factory-island")} widths={[440, 880]} sizes="(max-width: 900px) 80vw, 440px" class="hero-pic" loading="eager" />
     </div>
   </section>
 

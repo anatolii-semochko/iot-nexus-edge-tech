@@ -1,5 +1,6 @@
 ---
 import { sizeOf } from "../lib/shotSize";
+import { picAlt } from "../i18n/picAlts";
 // Solutions (CONTENT_BRIEF.md 3.2, 3.6, 3.7, 4): green energy with heating
 // first, the aquarium lower - a summary of its own page (/solutions/aquarium/, 2026-11-01: no
 // statuses there), then the industries.
@@ -92,7 +93,7 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
           <h2><a class="title-link" href={go("/solutions/energy-costs/")}>{p.energy.title}</a></h2>
           <p class="lead">{p.energy.lead}</p>
         </div>
-        <Image src={flowsPic} alt="" widths={[400, 800]} sizes="(max-width: 900px) 80vw, 440px" class="pic" />
+        <Image src={flowsPic} alt={picAlt(locale, "flows")} widths={[400, 800]} sizes="(max-width: 900px) 80vw, 440px" class="pic" />
       </div>
       <div class="grid-cards groups">
         {p.energy.groups.map((g, i) => (
@@ -123,7 +124,7 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
           <h2><a class="title-link" href={go("/solutions/factory/")}>{fa.overview.title}</a></h2>
           <p class="lead">{fa.overview.lead}</p>
         </div>
-        <Image src={factoryPic} alt="" widths={[400, 800]} sizes="(max-width: 900px) 80vw, 440px" class="pic" />
+        <Image src={factoryPic} alt={picAlt(locale, "factory-island")} widths={[400, 800]} sizes="(max-width: 900px) 80vw, 440px" class="pic" />
       </div>
       <div class="cols">
         <a class="card" href={go("/solutions/factory/automation/")}>
@@ -150,7 +151,7 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
           <h2><a class="title-link" href={go("/solutions/aquarium/")}>{aq.title}</a></h2>
           <p class="lead">{aq.lead}</p>
         </div>
-        <Image src={aquariumsPic} alt="" widths={[400, 800]} sizes="(max-width: 900px) 80vw, 440px" class="pic" />
+        <Image src={aquariumsPic} alt={picAlt(locale, "aquariums")} widths={[400, 800]} sizes="(max-width: 900px) 80vw, 440px" class="pic" />
       </div>
       <div class="cols">
         <!-- the physical build's overview with its 3D picture, the light with its day chart (2026-12-11) -->

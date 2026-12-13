@@ -1,5 +1,6 @@
 ---
 import { sizeOf } from "../lib/shotSize";
+import { picAlt } from "../i18n/picAlts";
 // Platform - what Nexus Edge is made of (CONTENT_BRIEF.md 3.4, 3.8; reworked 2026-11-11): the way a
 // value travels (a diagram in markup, each step a link to its layer) and one value's journey as an
 // example; the six layers in the home page's order and numbering (01 the node ... 06 people and the AI),
@@ -50,7 +51,7 @@ const n = p.node;
           <h2>{pf.diagramTitle}</h2>
           <p class="lead">{pf.diagramLead}</p>
         </div>
-        <Image src={busPic} alt="" widths={[420, 840]} sizes="(max-width: 900px) 80vw, 480px" class="pic" />
+        <Image src={busPic} alt={picAlt(locale, "bus")} widths={[420, 840]} sizes="(max-width: 900px) 80vw, 480px" class="pic" />
       </div>
       <div class="flow">
         {pf.steps.map((c, i) => (

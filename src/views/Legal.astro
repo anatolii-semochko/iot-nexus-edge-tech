@@ -13,10 +13,18 @@ interface Props {
 const { locale, page } = Astro.props;
 const s = t(locale);
 const title = page === "impressum" ? s.footer.legal : s.footer.privacy;
+// the search result's description (2026-12-13, the SEO check before indexing: the two titles joined were 24-37
+// characters) - what the page holds, in the page's language
+const DESCRIPTIONS: Record<string, { impressum: string; privacy: string }> = {
+  en: { impressum: "Legal notice of nexus-edge.tech: who provides the site and the live demo, the contact, who is responsible for the content, links and copyright.", privacy: "Privacy policy of nexus-edge.tech and its live demo: the hosting, a site without cookies, the demo's sign-in cookie and logs, the legal basis, your rights." },
+  uk: { impressum: "Правова інформація nexus-edge.tech: хто надає сайт і живе демо, контакт, хто відповідає за зміст, посилання й авторське право.", privacy: "Політика конфіденційності nexus-edge.tech і живого демо: хостинг, сайт без cookies, cookie входу й журнали демо, правова підстава, ваші права." },
+  de: { impressum: "Impressum von nexus-edge.tech: Anbieter der Website und der Live-Demo, Kontakt, Verantwortlicher für den Inhalt, Haftung für Links, Urheberrecht.", privacy: "Datenschutzerklärung von nexus-edge.tech und der Live-Demo: Hosting, eine Website ohne Cookies, Anmelde-Cookie und Protokolle der Demo, Rechtsgrundlage, Ihre Rechte." },
+  es: { impressum: "Aviso legal de nexus-edge.tech: quién ofrece el sitio y la demo en vivo, el contacto, el responsable del contenido, enlaces y derechos de autor.", privacy: "Política de privacidad de nexus-edge.tech y su demo en vivo: el alojamiento, un sitio sin cookies, la cookie de acceso y los registros de la demo, la base legal, sus derechos." },
+};
 // German first on a German page, English first elsewhere
 const texts = [...LEGAL[page]].sort((a, b) => Number(b.lang === (locale === "de" ? "de" : "en")) - Number(a.lang === (locale === "de" ? "de" : "en")));
 ---
-<Site locale={locale} path={page === "impressum" ? "/impressum/" : "/privacy/"} title={title} description={texts.map((x) => x.title).join(" / ")}>
+<Site locale={locale} path={page === "impressum" ? "/impressum/" : "/privacy/"} title={title} description={(DESCRIPTIONS[locale] ?? DESCRIPTIONS.en)[page]}>
   <section class="dark page-hero">
     <div class="wrap">
       <h1>{title}</h1>

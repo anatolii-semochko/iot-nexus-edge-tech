@@ -583,6 +583,7 @@ export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
   ],
 
   partners: {
+    seoTitle: "For aquarium equipment makers",
     why: "Most of it is not new hardware but a new way of counting: the light as a daily dose held by measured power, every service with its supplies, its calibration and its safe failure. The same can work inside your product - here is what that looks like.",
     line: "Making pumps, lights, CO2 systems or controllers? How your equipment fits this system",
     lineLink: "For equipment makers",

@@ -1,0 +1,61 @@
+---
+// The legal pages - the legal notice (Impressum) and the privacy policy, in German and English on every
+// locale's page (lib/legal.ts); linked from the footer's bottom line.
+import Site from "../layouts/Site.astro";
+import type { Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
+import { LEGAL, type LegalPage } from "../lib/legal";
+
+interface Props {
+  locale: Locale;
+  page: LegalPage;
+}
+const { locale, page } = Astro.props;
+const s = t(locale);
+const title = page === "impressum" ? s.footer.legal : s.footer.privacy;
+// German first on a German page, English first elsewhere
+const texts = [...LEGAL[page]].sort((a, b) => Number(b.lang === (locale === "de" ? "de" : "en")) - Number(a.lang === (locale === "de" ? "de" : "en")));
+---
+<Site locale={locale} path={page === "impressum" ? "/impressum/" : "/privacy/"} title={title} description={texts.map((x) => x.title).join(" / ")}>
+  <section class="dark page-hero">
+    <div class="wrap">
+      <h1>{title}</h1>
+      <nav class="langs">{texts.map((x) => <a href={`#${x.lang}`}>{x.title}</a>)}</nav>
+    </div>
+  </section>
+  <section class="section white">
+    <div class="wrap legal">
+      {texts.map((x) => (
+        <article id={x.lang} lang={x.lang}>
+          <h2>{x.title}</h2>
+          {x.sections.map((sec) => (
+            <section>
+              <h3>{sec.title}</h3>
+              {sec.body.map((b) =>
+                typeof b === "string" ? (
+                  <p>{b}</p>
+                ) : Array.isArray(b) ? (
+                  <ul>{b.map((item) => <li>{item}</li>)}</ul>
+                ) : (
+                  <p class="address">{b.address.map((line) => <span>{line}</span>)}</p>
+                ),
+              )}
+            </section>
+          ))}
+        </article>
+      ))}
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 72px 0 56px; }
+  .page-hero .wrap { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .langs { display: flex; gap: 20px; flex-wrap: wrap; }
+  .langs a { color: var(--soft-on-dark); }
+  .legal { max-width: 820px; display: flex; flex-direction: column; gap: 56px; }
+  .legal h3 { margin: 24px 0 8px; font-size: 18px; }
+  .legal p, .legal li { line-height: 1.7; }
+  .legal ul { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .address span { display: block; }
+</style>

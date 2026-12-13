@@ -1,0 +1,203 @@
+---
+// The Factory section's automation page (/solutions/factory/automation/, 2026-11-19): a guide to moving a shop to
+// automation (2026-12-01, the user: how to approach it, why, how it is rolled out) - the approach, people and the
+// automation as one line, zone by zone (what a person did by hand, what Nexus Edge does now, with which nodes and
+// processes, where the person and the automation meet, what stays with people; the zone's own picture), the rollout
+// and the questions.
+import Site from "../layouts/Site.astro";
+import { Image } from "astro:assets";
+import { demoLink } from "../lib/demo";
+import { localizePath, type Locale } from "../i18n/config";
+import { factoryPages, FACTORY_SOURCES } from "../i18n/factory";
+import FactorySources from "../components/FactorySources.astro";
+import linePic from "../assets/pictures/factory/factory-line.png";
+import chemPic from "../assets/pictures/factory/factory-chem.png";
+import cncPic from "../assets/pictures/factory/factory-cnc.png";
+import ovenPic from "../assets/pictures/factory/factory-oven.png";
+import utilitiesPic from "../assets/pictures/factory/factory-utilities.png";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const f = factoryPages(locale);
+const a = f.automation;
+const go = (to: string) => localizePath(to, locale);
+// the questions as FAQPage structured data (2026-12-01, SEO - AI search reads it)
+const faqLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: a.faq.items.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })),
+  },
+];
+const PICS = { line: linePic, chem: chemPic, machining: cncPic, ovenQc: ovenPic, utilities: utilitiesPic } as const;
+---
+<Site locale={locale} path="/solutions/factory/automation/" title={a.title} description={a.description} ogImage={linePic} jsonLd={faqLd}>
+  <section class="dark page-hero">
+    <div class="wrap hero-text">
+      <div class="eyebrow"><a class="title-link" href={go("/solutions/factory/")}>{f.common.back}</a></div>
+      <h1>{a.title}</h1>
+      <p class="lead">{a.lead}</p>
+      <nav class="toc" aria-label={a.title}>
+        <a href="#approach">{a.toc.approach}</a>
+        <a href="#together">{a.toc.together}</a>
+        <a href="#zones">{a.toc.zones}</a>
+        <a href="#rollout">{a.toc.rollout}</a>
+        <a href="#faq">{a.toc.faq}</a>
+      </nav>
+    </div>
+  </section>
+
+  <section id="approach" class="section blueprint">
+    <div class="wrap stack">
+      <div class="head">
+        <h2>{a.approach.title}</h2>
+        <p class="plain">{a.approach.lead}</p>
+      </div>
+      <div class="grid">
+        {a.approach.steps.map((x) => (
+          <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="together" class="section top">
+    <div class="wrap stack">
+      <div class="head">
+        <h2>{a.together.title}</h2>
+        <p class="plain">{a.together.lead}</p>
+      </div>
+      <div class="grid">
+        {a.together.rules.map((x) => (
+          <div class="card now"><h3>{x.title}</h3><p>{x.text}</p></div>
+        ))}
+      </div>
+      <p class="plain narrow">{a.together.named}</p>
+      <p class="plain narrow strong">{a.together.result}</p>
+      <div class="actions"><a class="btn btn-primary" href={demoLink(locale, "factory")}>{f.common.demo}</a></div>
+    </div>
+  </section>
+
+  <section id="zones" class="section blueprint top">
+    <div class="wrap"><h2>{a.zonesTitle}</h2>
+      <nav class="toc light" aria-label={a.zonesTitle}>
+        {a.zones.map((z) => <a href={`#${z.key}`}>{z.title}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  {a.zones.map((z, i) => {
+    const pic = PICS[z.key as keyof typeof PICS];
+    return (
+      <section id={z.key} class={`section ${i % 2 === 0 ? "blueprint" : ""} top`}>
+        <div class="wrap stack">
+          <h2>{z.title}</h2>
+          {pic && <Image src={pic} alt="" widths={[600, 1100, 1600]} sizes="(max-width: 1000px) 95vw, 960px" class="zone-pic" />}
+          <div class="cols">
+            <div class="card">
+              <h3>{a.labels.before}</h3>
+              <ul class="points">{z.before.map((x) => <li>{x}</li>)}</ul>
+            </div>
+            <div class="card now">
+              <h3>{a.labels.now}</h3>
+              <ul class="points">{z.now.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          </div>
+          <div class="cols">
+            <div class="card">
+              <h3>{a.labels.how}</h3>
+              <ul class="points small">{z.how.map((x) => <li>{x}</li>)}</ul>
+            </div>
+            {z.handover.length > 0 && (
+              <div class="card handover">
+                <h3>{a.labels.handover}</h3>
+                <ul class="points small">{z.handover.map((x) => <li>{x}</li>)}</ul>
+              </div>
+            )}
+            {z.people.length > 0 && (
+              <div class="card">
+                <h3>{a.labels.people}</h3>
+                <ul class="points small">{z.people.map((x) => <li>{x}</li>)}</ul>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <section id="rollout" class="section blueprint top">
+    <div class="wrap stack">
+      <div class="head">
+        <h2>{a.rollout.title}</h2>
+        <p class="plain">{a.rollout.lead}</p>
+      </div>
+      <ol class="steps">
+        {a.rollout.steps.map((x) => (
+          <li class="card"><h3>{x.title}</h3><p>{x.text}</p></li>
+        ))}
+      </ol>
+      <div class="card">
+        <h3>{a.rollout.risksTitle}</h3>
+        <ul class="points">{a.rollout.risks.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section top">
+    <div class="wrap stack">
+      <h2>{a.faq.title}</h2>
+      <div class="faq">
+        {a.faq.items.map((x) => (
+          <details class="card"><summary>{x.q}</summary><p>{x.a}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section top">
+    <div class="wrap stack">
+      <div class="actions">
+        <a class="btn btn-primary" href={demoLink(locale, "factory")}>{f.common.demo}</a>
+        <a class="btn btn-dark" href={go("/solutions/factory/economics/")}>{f.overview.pages.economics.title}</a>
+      </div>
+      <FactorySources title={f.common.sources} items={FACTORY_SOURCES.automation} />
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 64px 0; }
+  .hero-text { display: flex; flex-direction: column; gap: 16px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .toc a { padding: 6px 14px; border: 1px solid var(--line-dark-strong); border-radius: 999px; text-decoration: none; color: var(--soft-on-dark); font-size: 15px; }
+  @media (hover: hover) { .toc a:hover { color: var(--amber); border-color: var(--amber); } }
+  .top { border-top: 1px solid var(--line); }
+  .stack { display: flex; flex-direction: column; gap: 24px; }
+  h2 { margin: 0; }
+  :global(.zone-pic) { display: block; width: 100%; max-width: 960px; height: auto; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }
+  .cols .card { padding: 24px; gap: 12px; }
+  .cols h3 { margin: 0; font-size: 18px; }
+  .now { border-left: 4px solid var(--amber); }
+  .points { margin: 0; padding-left: 20px; line-height: 1.7; color: #2b3846; }
+  .points.small { font-size: 15px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .head { display: flex; flex-direction: column; gap: 10px; max-width: 820px; }
+  .plain { margin: 0; line-height: 1.7; color: #2b3846; }
+  .narrow { max-width: 820px; }
+  .strong { font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .grid .card, .steps .card { padding: 22px; gap: 8px; }
+  .grid h3, .steps h3 { margin: 0; font-size: 17px; }
+  .grid p, .steps p, .faq p { margin: 0; line-height: 1.6; color: #2b3846; }
+  .handover { border-left: 4px solid var(--ink); }
+  .toc.light a { color: var(--text); border-color: var(--line); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .faq { display: grid; gap: 10px; max-width: 900px; }
+  .faq details { padding: 16px 20px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { margin-top: 10px; }
+</style>

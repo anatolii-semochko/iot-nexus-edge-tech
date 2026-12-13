@@ -1,0 +1,11 @@
+---
+import Hardware from "../../../views/Hardware.astro";
+import { prefixedLocales } from "../../../i18n/config";
+import { HARDWARE_PAGES, type HardwarePage } from "../../../i18n/hardware";
+
+export const getStaticPaths = () =>
+  prefixedLocales().flatMap(({ params, props }) => HARDWARE_PAGES.map((page) => ({ params: { ...params, page }, props })));
+const { locale } = Astro.props;
+const page = Astro.params.page as HardwarePage;
+---
+<Hardware locale={locale} page={page} />

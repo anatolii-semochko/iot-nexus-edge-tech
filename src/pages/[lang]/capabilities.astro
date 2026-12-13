@@ -1,0 +1,8 @@
+---
+import Capabilities from "../../views/Capabilities.astro";
+import { prefixedLocales } from "../../i18n/config";
+
+export const getStaticPaths = prefixedLocales;
+const { locale } = Astro.props;
+---
+<Capabilities locale={locale} />

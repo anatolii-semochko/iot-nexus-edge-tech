@@ -1,0 +1,247 @@
+---
+// The hardware pages (/hardware/<page>/, 2026-11-07): the pictures, what the piece of hardware is, the
+// specifications side by side, its interfaces, uses and variants, the datasheets, its job in Nexus Edge,
+// the packages that run on it (the Library), the other hardware. Texts - src/i18n/hardware/; the pictures -
+// src/assets/hardware/ (the user's, trimmed).
+import Site from "../layouts/Site.astro";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { localizePath, type Locale } from "../i18n/config";
+import { hardware, HARDWARE_PAGES, type HardwarePage } from "../i18n/hardware";
+import type { HardwareImage } from "../i18n/hardware/types";
+import { controlUnit, CONTROL_UNIT_PATH } from "../i18n/control-unit";
+
+interface Props {
+  locale: Locale;
+  page: HardwarePage;
+}
+const { locale, page } = Astro.props;
+const c = hardware(locale);
+const p = c.pages[page];
+const go = (to: string) => localizePath(to, locale);
+const others = HARDWARE_PAGES.filter((x) => x !== page);
+// the pictures by their file's name
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/hardware/*.webp", { eager: true });
+const pic = (img: HardwareImage) => files[`../assets/hardware/${img.key}.webp`]?.default;
+---
+<Site locale={locale} path={`/hardware/${page}/`} title={p.title} description={p.description} ogImage={(p.hero?.[0] ? pic(p.hero[0]) : undefined)}>
+  <section class="dark page-hero">
+    <div class="wrap hero-row">
+      <div class="hero">
+        <div class="eyebrow"><a class="title-link" href={localizePath("/hardware/", locale)}>{c.eyebrow}</a></div>
+        <h1>{p.title}</h1>
+        <p class="lead">{p.lead}</p>
+      </div>
+      {p.hero && (
+        <div class="hero-pics">
+          {p.hero.map((img) => pic(img) && (
+            <figure>
+              <Image src={pic(img)!} alt={img.alt} widths={[320, 640]} sizes="(max-width: 760px) 90vw, 320px" loading="eager" />
+              {img.caption && <figcaption>{img.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="text">
+        <h2>{p.what.title}</h2>
+        {p.what.paragraphs.map((x) => <p>{x}</p>)}
+      </div>
+      <div class="text">
+        <h2>{p.role.title}</h2>
+        <ul>{p.role.points.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  {p.specs && (
+    <section class="section white">
+      <div class="wrap stack">
+        <h2>{p.specs.title}</h2>
+        <div class="table-scroll">
+          <table class="specs">
+            <thead>
+              <tr><th></th>{p.specs.columns.map((col) => <th scope="col">{col}</th>)}</tr>
+            </thead>
+            <tbody>
+              {p.specs.rows.map((r) => (
+                <tr><th scope="row">{r.label}</th>{r.values.map((v) => <td>{v}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {p.specs.note && <p class="note">{p.specs.note}</p>}
+      </div>
+    </section>
+  )}
+
+  {p.stages && pic(p.stages.image) && (
+    <section class="section stages-section">
+      <div class="wrap stack">
+        <h2>{p.stages.title}</h2>
+        <p class="lead-text">{p.stages.text}</p>
+        <figure class="stages">
+          <Image src={pic(p.stages.image)!} alt={p.stages.image.alt} widths={[960, 1440, 1800]} sizes="(max-width: 1280px) 96vw, 1232px" />
+          {p.stages.image.caption && <figcaption>{p.stages.image.caption}</figcaption>}
+        </figure>
+      </div>
+    </section>
+  )}
+
+  {(p.sections ?? []).map((sec, i) => (
+    <section id={sec.id} class:list={["section", { white: (i + (p.specs ? 1 : 0)) % 2 === 1 }]}>
+      <div class="wrap stack">
+        <h2>{sec.title}</h2>
+        {sec.chips && <ul class="chips">{sec.chips.map((x) => <li>{x}</li>)}</ul>}
+        <div class:list={["body", { "with-pics": sec.images }]}>
+          {(sec.paragraphs || sec.points || sec.below) && (
+            <div class:list={["text", { wide: sec.wide }]}>
+              {sec.paragraphs?.map((x) => <p>{x}</p>)}
+              {sec.points && <ul>{sec.points.map((x) => <li>{x}</li>)}</ul>}
+              {sec.below?.map((img) => pic(img) && (
+                <figure class="below">
+                  <Image src={pic(img)!} alt={img.alt} widths={[760, 1280, 1600]} sizes={sec.wide ? "(max-width: 1280px) 92vw, 1232px" : "(max-width: 900px) 92vw, 760px"} />
+                  {img.caption && <figcaption>{img.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          )}
+          {sec.images && (
+            <div class="pics">
+              {sec.images.map((img) => pic(img) && (
+                <figure>
+                  <Image src={pic(img)!} alt={img.alt} widths={[480, 960]} sizes="(max-width: 760px) 90vw, 480px" />
+                  {img.caption && <figcaption>{img.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          )}
+        </div>
+        {sec.cards && (
+          <div class="grid-cards hw-cards">
+            {sec.cards.map((card) => (
+              <div class="card">
+                {card.image && pic(card.image) && (
+                  <Image src={pic(card.image)!} alt={card.image.alt} widths={[320, 640]} sizes="(max-width: 760px) 90vw, 320px" class="card-pic" />
+                )}
+                <h3>{card.title}</h3>
+                <p>{card.text}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  ))}
+
+  {p.extra && (
+    <section id={p.extra.id} class="section white">
+      <div class="wrap">
+        <div class="text">
+          <h2>{p.extra.title}</h2>
+          {p.extra.paragraphs.map((x) => <p>{x}</p>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {p.datasheets && (
+    <section class="section">
+      <div class="wrap stack">
+        <h2>{p.datasheets.title}</h2>
+        <ul class="sheets">
+          {p.datasheets.links.map((l) => <li><a href={l.href} rel="noopener" target="_blank">{l.label}</a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section white">
+    <div class="wrap stack">
+      <h2>{p.examples.title}</h2>
+      <div class="grid-cards">
+        {p.examples.items.map((x) =>
+          x.slug ? (
+            <a class="card" href={go(`/library/${x.slug}/`)}>
+              <h3>{x.name}</h3>
+              <p>{x.text}</p>
+            </a>
+          ) : (
+            <div class="card">
+              <h3>{x.name}</h3>
+              <p>{x.text}</p>
+            </div>
+          ),
+        )}
+      </div>
+      <a class="more" href={go("/library/")}>{c.library}</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack">
+      <h2>{c.others}</h2>
+      <div class="grid-cards">
+        {others.map((x) => (
+          <a class="card" href={go(`/hardware/${x}/`)}>
+            <h3>{c.pages[x].title}</h3>
+            <p>{c.pages[x].description}</p>
+          </a>
+        ))}
+        <a class="card" href={go(CONTROL_UNIT_PATH)}>
+          <h3>{controlUnit(locale).card.title}</h3>
+          <p>{controlUnit(locale).card.text}</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 48px 0; }
+  /* the sections closer together than on the product pages (the user, 2026-11-07: big gaps, twice) */
+  section.section { padding: 40px 0; }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center; }
+  .hero { flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .hero-pics { flex: 0 1 auto; display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero-pics figure { margin: 0; width: 240px; max-width: 100%; }
+  .hero-pics :global(img) { width: 100%; height: auto; border-radius: var(--radius); background: #fff; }
+  figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .dark figcaption { color: var(--muted-on-dark); }
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; }
+  .text { max-width: 760px; }
+  /* no paragraph margins at a block's edges - the section's padding and the stack's gap are the only gaps */
+  .text > :first-child { margin-top: 0; }
+  .text > :last-child { margin-bottom: 0; }
+  .text h2 + * { margin-top: 16px; }
+  .text p, .text li { line-height: 1.7; }
+  .text ul { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .stack { display: flex; flex-direction: column; gap: 20px; }
+  .body.with-pics { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 32px; align-items: start; }
+  @media (max-width: 900px) { .body.with-pics { grid-template-columns: minmax(0, 1fr); } }
+  .pics { display: flex; flex-direction: column; gap: 20px; }
+  .text.wide { max-width: none; }
+  .lead-text { margin: 0; max-width: 760px; line-height: 1.7; }
+  .stages { margin: 0; }
+  .stages :global(img) { width: 100%; height: auto; }
+  .below { margin: 20px 0 0; }
+  .below :global(img) { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); background: #fff; }
+  .pics figure { margin: 0; }
+  .pics :global(img) { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); background: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .chips li { font-family: var(--mono); font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+  .table-scroll { overflow-x: auto; }
+  .specs { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
+  .specs th, .specs td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .specs thead th { font-weight: 600; border-bottom: 2px solid var(--line); }
+  .specs tbody th { font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .note { margin: 0; font-size: 15px; color: var(--muted); }
+  .hw-cards .card-pic { width: 100%; height: 180px; object-fit: contain; background: #fff; border-radius: 8px; }
+  .sheets { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .sheets a { color: var(--link); font-weight: 600; text-decoration: none; }
+  .more { align-self: flex-start; color: var(--link); font-weight: 600; text-decoration: none; }
+</style>

@@ -10,9 +10,9 @@ The public demo of nexus-edge.tech (`demo.nexus-edge.tech`): one NE
 instance built on the aquarium project's packages (`AQUARIUM_PATH` - the
 `nexus-edge-aquarium` checkout, the first root of every `EXTRA_*_DIR`;
 this project's own `plugins/`, `migrations/`, `extra-res/` - the second).
-Visitors are signed in automatically as the read-only `demo` account
-(`DEMO_MODE=true`); the simulation is internal, nothing is exposed but
-the UI. Details - `../AGENTS.md` "The demo".
+Visitors open it as the core's read-only guest (switched on by
+`migrations/032_demo_guest.sql`); the simulation is internal, nothing is
+exposed but the UI. Details - `../AGENTS.md` "The demo".
 
 ## Quick start
 

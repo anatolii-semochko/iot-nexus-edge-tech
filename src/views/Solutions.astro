@@ -1,0 +1,326 @@
+---
+import { sizeOf } from "../lib/shotSize";
+// Solutions (CONTENT_BRIEF.md 3.2, 3.6, 3.7, 4): green energy with heating
+// first, the aquarium lower - a summary of its own page (/solutions/aquarium/, 2026-11-01: no
+// statuses there), then the industries.
+import Site from "../layouts/Site.astro";
+import { demoLink } from "../lib/demo";
+import { localizePath, type Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
+import { aquarium } from "../i18n/aquarium";
+import { factoryPages } from "../i18n/factory";
+import factoryPic from "../assets/pictures/factory/factory-island.png";
+import { hardware, HARDWARE_PAGES } from "../i18n/hardware";
+import { industries, IND_SOURCES } from "../i18n/industries";
+import type { DemoTargetKey } from "../lib/demo";
+import { Image } from "astro:assets";
+import flowsPic from "../assets/pictures/flows-island-3d.png";
+import systemPic from "../assets/pictures/aquarium/aq-system-3d.png";
+import LightDayChart from "../components/LightDayChart.astro";
+import aquariumsPic from "../assets/pictures/aquariums-island-3d.png";
+import stm32Pic from "../assets/hardware/stm32-board.webp";
+import esp32Pic from "../assets/hardware/esp32-devkit.webp";
+import rpiPic from "../assets/hardware/rpi4-board.webp";
+import controlUnitPic from "../assets/control-unit/rcb-iso.webp";
+import { controlUnit, CONTROL_UNIT_PATH } from "../i18n/control-unit";
+// the industries' pictures - in the order of the list (i18n/industries items)
+import indEnergy from "../assets/pictures/industries/ind-energy-3d.png";
+import indManufacturing from "../assets/pictures/industries/ind-manufacturing-3d.png";
+import indBuildings from "../assets/pictures/industries/ind-buildings-3d.png";
+import indCold from "../assets/pictures/industries/ind-cold-3d.png";
+import indLogistics from "../assets/pictures/industries/ind-logistics-3d.png";
+import indAgriculture from "../assets/pictures/industries/ind-agriculture-3d.png";
+import indWater from "../assets/pictures/industries/ind-water-3d.png";
+import indLabs from "../assets/pictures/industries/ind-labs-3d.png";
+import indAquarium from "../assets/pictures/industries/ind-aquarium-3d.png";
+const IND_PICS = [indEnergy, indManufacturing, indBuildings, indCold, indLogistics, indAgriculture, indWater, indLabs, indAquarium];
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale);
+const p = s.solutions;
+// the demo - its page about this, in the role that opens it, in this page's language (lib/demo.ts)
+const demoUrl = demoLink(locale);
+const shot = (name: string, theme: "light" | "dark") => `/docs-screens/${name}-${theme}.webp`;
+const aq = aquarium(locale);
+const aqSystem = aq.list.find((d) => d.slug === "system")!;
+// the aquarium hub's sections (their titles from the hub's own texts)
+const aqSections = [
+  { hash: "#directions", label: aq.directions.title },
+  { hash: "#build", label: aq.systemLabel },
+  { hash: "#light", label: aq.light.title },
+  { hash: "#autonomy", label: aq.autonomy.title },
+  { hash: "#calibration", label: aq.calibration.title },
+  // the equipment makers' own page (2026-12-13)
+  { hash: "for-makers/", label: aq.partners.lineLink },
+];
+const fa = factoryPages(locale);
+const hw = hardware(locale);
+const ind = industries(locale);
+// a link of the industries block: a site path, or `demo:<target>` - the demo on that page
+const indHref = (to: string) => (to.startsWith("demo:") ? demoLink(locale, to.slice(5) as DemoTargetKey) : go(to));
+// where each block leads - the guide's pages (by position / screenshot, the same in every language)
+const go = (to: string) => localizePath(to, locale);
+// each hardware card's small picture - one board (the user, 2026-11-09)
+const hwPics: Record<string, ImageMetadata> = { stm32: stm32Pic, esp32: esp32Pic, "raspberry-pi": rpiPic };
+const groupLinks = ["/docs/modules/energy/strategies/", "/docs/modules/energy/strategies/", "/docs/modules/heating/", "/docs/modules/energy/ledger/"];
+const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/energy/ledger/", "heating-overview": "/docs/modules/heating/", aquarium: "/docs/modules/aquarium/" };
+---
+<Site locale={locale} path="/solutions/" title={p.title} description={p.lead} ogImage={factoryPic}>
+  <section class="dark page-hero">
+    <div class="wrap">
+      <h1>{p.title}</h1>
+      <p class="lead">{p.lead}</p>
+      <nav class="toc" aria-label={p.title}>
+        <a href="#energy">{p.toc.energy}</a>
+        <a href="#factory">{fa.common.back}</a>
+        <a href="#aquarium">{p.toc.aquarium}</a>
+        <a href="#hardware">{p.toc.hardware}</a>
+        <a href="#industries">{p.toc.industries}</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- green energy and heating -->
+  <section id="energy" class="blueprint section rule">
+    <div class="wrap stack">
+      <div class="head-row">
+        <div class="head">
+          <div class="eyebrow">{p.energy.eyebrow}</div>
+          <h2><a class="title-link" href={go("/solutions/energy-costs/")}>{p.energy.title}</a></h2>
+          <p class="lead">{p.energy.lead}</p>
+        </div>
+        <Image src={flowsPic} alt="" widths={[400, 800]} sizes="(max-width: 900px) 80vw, 440px" class="pic" />
+      </div>
+      <div class="grid-cards groups">
+        {p.energy.groups.map((g, i) => (
+          <a class="card" href={go(groupLinks[i] ?? "/docs/modules/energy/")}>
+            <h3>{g.title}</h3>
+            <ul class="points small">{g.points.map((x) => <li>{x}</li>)}</ul>
+          </a>
+        ))}
+      </div>
+      <div class="shots">
+        {p.energy.shots.map((x) => <a class="shot-link" href={go(shotLinks[x.name] ?? "/docs/modules/energy/")}><img src={shot(x.name, "light")} {...sizeOf(shot(x.name, "light"))} alt={x.alt} class="shot" loading="lazy" /></a>)}
+      </div>
+      <p class="plain">{p.energy.island}</p>
+      <p class="note"><span class="badge partly">{p.status.partly}</span> {p.energy.note}</p>
+      <div class="demo-links">
+        <a class="btn demo-btn" href={demoLink(locale, "energy")}>{s.cta.demoEnergy}</a>
+        <a class="btn demo-btn" href={demoLink(locale, "heating")}>{s.cta.demoHeating}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- the factory: a summary - the whole story is its own pages (/solutions/factory/, 2026-11-19) -->
+  <section id="factory" class="section">
+    <div class="wrap stack">
+      <div class="head-row">
+        <div class="head">
+          <div class="eyebrow">{fa.common.back}</div>
+          <h2><a class="title-link" href={go("/solutions/factory/")}>{fa.overview.title}</a></h2>
+          <p class="lead">{fa.overview.lead}</p>
+        </div>
+        <Image src={factoryPic} alt="" widths={[400, 800]} sizes="(max-width: 900px) 80vw, 440px" class="pic" />
+      </div>
+      <div class="cols">
+        <a class="card" href={go("/solutions/factory/automation/")}>
+          <h3>{fa.overview.pages.automation.title}</h3>
+          <p>{fa.overview.pages.automation.text}</p>
+        </a>
+        <a class="card" href={go("/solutions/factory/economics/")}>
+          <h3>{fa.overview.pages.economics.title}</h3>
+          <p>{fa.overview.pages.economics.text}</p>
+        </a>
+      </div>
+      <div class="demo-links">
+        <a class="btn demo-btn" href={demoLink(locale, "factory")}>{fa.common.demo}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- the aquarium: a summary - the whole story is its own page (/solutions/aquarium/) -->
+  <section id="aquarium" class="section top">
+    <div class="wrap stack">
+      <div class="head-row">
+        <div class="head">
+          <div class="eyebrow">{p.aquarium.eyebrow}</div>
+          <h2><a class="title-link" href={go("/solutions/aquarium/")}>{aq.title}</a></h2>
+          <p class="lead">{aq.lead}</p>
+        </div>
+        <Image src={aquariumsPic} alt="" widths={[400, 800]} sizes="(max-width: 900px) 80vw, 440px" class="pic" />
+      </div>
+      <div class="cols">
+        <!-- the physical build's overview with its 3D picture, the light with its day chart (2026-12-11) -->
+        <a class="card aq-card" href={go("/solutions/aquarium/system/")}>
+          <Image src={systemPic} alt="" widths={[600, 1200]} sizes="(max-width: 900px) 90vw, 600px" class="aq-pic" />
+          <h3>{aqSystem.title}</h3>
+          <p>{aqSystem.lead}</p>
+        </a>
+        <a class="card aq-card" href={go("/solutions/aquarium/#light")}>
+          <LightDayChart labels={s.solutions.aquarium.chart} />
+          <h3>{aq.light.title}</h3>
+          <p>{aq.light.lead}</p>
+        </a>
+      </div>
+      <!-- the hub's sections, not every page in one row (the user, 2026-12-12: 31 links in a row were a maze) -->
+      <div class="dir-links">
+        {aqSections.map((x) => <a href={go(`/solutions/aquarium/${x.hash}`)}>{x.label}</a>)}
+      </div>
+      <div class="demo-links">
+        <a class="btn demo-btn" href={demoLink(locale, "aquarium")}>{s.cta.demoAquarium}</a>
+      </div>
+      <a class="shot-link narrow" href={go(shotLinks[p.aquarium.shot.name] ?? "/docs/modules/aquarium/")}><img src={shot(p.aquarium.shot.name, "light")} {...sizeOf(shot(p.aquarium.shot.name, "light"))} alt={p.aquarium.shot.alt} class="shot" loading="lazy" /></a>
+    </div>
+  </section>
+
+  <!-- the technical solution: what Nexus Edge runs on, how to choose it - the hardware pages -->
+  <section id="hardware" class="section top">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{p.hardware.eyebrow}</div>
+        <h2><a class="title-link" href={go("/hardware/")}>{p.hardware.title}</a></h2>
+        {p.hardware.lead.map((x, i) => <p class={i === 0 ? "lead" : "plain"}>{x}</p>)}
+      </div>
+      <div class="head">
+        <h3>{p.hardware.choose}</h3>
+        <ul class="points">{p.hardware.points.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="grid-cards hw-pick">
+        {HARDWARE_PAGES.map((x) => (
+          <a class="card" href={go(`/hardware/${x}/`)}>
+            <div class="hw-head">
+              <h3>{hw.pages[x].title}</h3>
+              {hwPics[x] && <Image src={hwPics[x]} alt="" width={240} class="hw-pic" />}
+            </div>
+            <p>{p.hardware.cards[x]}</p>
+          </a>
+        ))}
+        <a class="card" href={go(CONTROL_UNIT_PATH)}>
+          <div class="hw-head">
+            <h3>{controlUnit(locale).card.title}</h3>
+            <Image src={controlUnitPic} alt="" width={240} class="hw-pic" />
+          </div>
+          <p>{controlUnit(locale).card.text}</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- the industries -->
+  <section id="industries" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{p.industries.eyebrow}</div>
+        <h2>{p.industries.title}</h2>
+        <p class="lead">{p.industries.lead}</p>
+      </div>
+      <h3>{ind.capsTitle}</h3>
+      <p class="plain">{ind.capsLead}</p>
+      <div class="grid-cards caps">
+        {ind.caps.map((c) => (
+          <div class="card cap">
+            <h4>{c.title}</h4>
+            <p>{c.text}</p>
+            <div class="dir-links">{c.links.map((l) => <a href={indHref(l.to)}>{l.label}</a>)}</div>
+          </div>
+        ))}
+      </div>
+      <h3>{ind.listTitle}</h3>
+      <p class="plain">{ind.listLead}</p>
+      <div class="inds">
+        {ind.items.map((x, i) => (
+          <article class="card ind">
+            <figure class="ind-pic">
+              <Image src={IND_PICS[i]} alt={x.image} widths={[400, 800]} sizes="(max-width: 900px) 90vw, 420px" />
+            </figure>
+            <div class="ind-body">
+              <h4>{x.title}</h4>
+              <p class="ind-label">{ind.problem}</p>
+              <p>{x.problem}</p>
+              <p class="ind-label">{ind.does}</p>
+              <ul class="points small">{x.does.map((d) => <li>{d}</li>)}</ul>
+              <div class="dir-links">{x.links.map((l) => <a href={indHref(l.to)}>{l.label}</a>)}</div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <h3><a class="title-link" href={go("/docs/ai/")}>{p.industries.aiTitle}</a></h3>
+      <div class="roles">
+        {p.industries.ai.map((r) => <div class="role"><strong>{r.title}</strong> <span>{r.text}</span></div>)}
+      </div>
+      <a class="btn btn-dark" href={demoUrl}>{s.cta.demo}</a>
+      <section class="card sources">
+        <h4>{ind.sourcesTitle}</h4>
+        <ul class="points small">
+          {IND_SOURCES.map((x) => <li><a href={x.href} target="_blank" rel="noopener nofollow">{x.label}</a></li>)}
+        </ul>
+      </section>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 72px 0; }
+  .page-hero .wrap { display: flex; flex-direction: column; gap: 16px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .toc a { padding: 6px 14px; border: 1px solid var(--line-dark-strong); border-radius: 999px; text-decoration: none; color: var(--soft-on-dark); font-size: 15px; }
+  .rule { border-bottom: 1px solid var(--line); }
+  .top { border-top: 1px solid var(--line); }
+  .stack { display: flex; flex-direction: column; gap: 32px; }
+  .head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .head-row .head { flex: 1 1 480px; }
+  :global(.pic) { display: block; width: 100%; max-width: 440px; height: auto; border-radius: var(--radius); }
+  .head { display: flex; flex-direction: column; gap: 12px; max-width: 820px; }
+  .hw-pick { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .hw-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .hw-head h3 { margin: 0; flex: 1 1 auto; min-width: 0; }
+  /* a narrow card (between the layouts' columns) - the picture gives way to the title, never out of the card */
+  :global(.hw-pic) { flex: 0 1 auto; width: min(104px, 28%); height: auto; border-radius: 6px; }
+  .groups { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .points { margin: 0; padding-left: 20px; line-height: 1.7; color: #2b3846; }
+  .points.small { font-size: 15px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+  .plain { margin: 0; max-width: 820px; }
+  .note { margin: 0; color: var(--muted); font-size: 15px; max-width: 820px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }
+  .cols .card { padding: 28px; gap: 14px; }
+  .cols .aq-card { align-self: stretch; }
+  :global(.aq-pic) { display: block; width: 100%; height: auto; }
+  /* the day chart inside a card - no frame of its own */
+  .aq-card :global(.light-chart) { padding: 0; border: 0; border-radius: 0; background: none; }
+  .badge { flex: 0 0 auto; font-family: var(--mono); font-size: 12px; padding: 1px 8px; border-radius: 6px; border: 1px solid; }
+  .badge.partly { color: var(--amber-on-light); border-color: var(--amber-on-light); }
+  .narrow { max-width: 960px; }
+  .dir-links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .dir-links a { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--text); font-size: 15px; background: var(--surface); }
+  @media (hover: hover) { .dir-links a:hover { color: var(--amber-on-light); border-color: var(--amber-on-light); } }
+  .caps { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .cap { gap: 12px; }
+  .cap h4, .ind h4, .sources h4 { margin: 0; font-size: 18px; }
+  .cap p, .ind p { margin: 0; }
+  .cap > p { color: var(--muted); flex: 1 1 auto; }
+  .inds { display: flex; flex-direction: column; gap: 20px; }
+  .ind { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; align-items: start; padding: 24px; }
+  .ind:nth-child(even) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .ind:nth-child(even) .ind-pic { order: 2; }
+  .ind-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .ind-label { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-top: 4px !important; }
+  .ind-pic { margin: 0; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; }
+  .ind-pic img { width: 100%; height: 100%; object-fit: contain; }
+  @media (max-width: 760px) {
+    .ind { grid-template-columns: 1fr; padding: 20px; }
+    .ind:nth-child(even) { grid-template-columns: 1fr; }
+    .ind:nth-child(even) .ind-pic { order: 0; }
+  }
+  .sources { gap: 10px; }
+  .sources a { color: var(--link); text-decoration: none; overflow-wrap: anywhere; }
+  .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 24px; }
+  .role span { color: var(--muted); }
+  .btn { align-self: flex-start; }
+  .demo-links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .demo-btn { border: 1px solid var(--line); color: var(--text); background: var(--surface); font-weight: 500; }
+  @media (hover: hover) { .demo-btn:hover { border-color: var(--amber); color: var(--amber-on-light); } }
+</style>

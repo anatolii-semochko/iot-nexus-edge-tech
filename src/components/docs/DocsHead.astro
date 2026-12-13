@@ -1,0 +1,73 @@
+---
+// The docs page's head (2026-12-01) - Starlight's Head overridden: its own tags (as its Head.astro renders them;
+// a clashing title made unique), then the page's base JSON-LD
+// (lib/jsonld.ts - a TechArticle, its author, the breadcrumbs the page shows: the guide's root, the sections
+// above, the page; the same tree as DocsPageTitle.astro).
+import { getCollection } from "astro:content";
+import { localizePath, type Locale } from "../../i18n/config";
+import { pageJsonLd } from "../../lib/jsonld";
+import { metaDescription } from "../../lib/seo";
+import LangMemory from "../LangMemory.astro";
+import Stats from "../Stats.astro";
+
+const route = Astro.locals.starlightRoute;
+const site = Astro.site ?? new URL("http://localhost:4321");
+const locale = (route.locale ?? "en") as Locale;
+const prefix = route.locale ? `${route.locale}/` : "";
+const rel = route.id.startsWith(prefix) ? route.id.slice(prefix.length) : route.id;
+const all = await getCollection("docs");
+const byId = new Map(all.map((e) => [e.id, e]));
+const titleOf = (id: string) => (byId.get(`${prefix}${id}`) ?? byId.get(id))?.data.title ?? id.split("/").pop() ?? id;
+const urlOf = (id: string) => new URL(`/${prefix}${id}/`, site).href;
+const parts = rel.split("/");
+const crumbs = [{ name: "Nexus Edge", url: new URL(localizePath("/", locale), site).href }];
+for (let i = 1; i <= parts.length; i++) {
+  const id = parts.slice(0, i).join("/");
+  crumbs.push({ name: i === parts.length ? route.entry.data.title : titleOf(id), url: urlOf(id) });
+}
+const GUIDE_NAME: Record<string, string> = { en: "The Nexus Edge guide", uk: "Посібник Nexus Edge", de: "Das Nexus-Edge-Handbuch", es: "La guía de Nexus Edge" };
+// a title another page of this language has too (a module and its example, a section and its first page): the
+// section's name added to the head's title (2026-12-01, SEO - unique titles); the page's heading stays
+const sameLang = all.filter((e) => (route.locale ? e.id.startsWith(prefix) : !/^(uk|de|es)\//.test(e.id)));
+const own = route.entry.data.title;
+const clash = sameLang.some((e) => e.id !== route.id && e.data.title === own);
+const parentId = parts.length > 1 ? parts.slice(0, -1).join("/") : null;
+// the guide's start page is titled with the product's own name - "Nexus Edge | Nexus Edge" in the head; the
+// guide's name instead (2026-12-02, the SEO audit)
+const headTitle = clash && parentId ? `${own} - ${titleOf(parentId)}` : !parentId && own === "Nexus Edge" ? GUIDE_NAME[locale] ?? GUIDE_NAME.en : null;
+// the description for search results (lib/seo.ts): a long one - whole sentences up to the limit; a short one (a few
+// words in the guide) - with the guide's section it belongs to
+const GUIDE: Record<string, string> = { en: "Nexus Edge guide", uk: "Посібник Nexus Edge", de: "Nexus-Edge-Handbuch", es: "Guía de Nexus Edge" };
+const describe = (text: string) => {
+  const t = metaDescription(text);
+  if (t.length >= 60 || !parentId) return t;
+  return `${t} ${GUIDE[locale] ?? GUIDE.en}: ${titleOf(parentId)}.`;
+};
+const head = route.head.map((h) => {
+  const prop = h.attrs?.property ?? h.attrs?.name;
+  if (h.tag === "meta" && (prop === "description" || prop === "og:description" || prop === "twitter:description") && typeof h.attrs?.content === "string")
+    return { ...h, attrs: { ...h.attrs, content: describe(h.attrs.content) } };
+  if (!headTitle) return h;
+  if (h.tag === "title") return { ...h, content: (h.content ?? "").replace(own, headTitle) };
+  if (h.tag === "meta" && (prop === "og:title" || prop === "twitter:title") && typeof h.attrs?.content === "string")
+    return { ...h, attrs: { ...h.attrs, content: h.attrs.content.replace(own, headTitle) } };
+  return h;
+});
+const ld = pageJsonLd({
+  site,
+  url: urlOf(rel),
+  title: route.entry.data.title,
+  description: describe(route.entry.data.description ?? ""),
+  lang: route.lang ?? locale,
+  type: rel === "docs" ? "WebPage" : "TechArticle",
+  authorUrl: new URL(localizePath("/author/", locale), site).href,
+  crumbs,
+});
+---
+{head.map(({ tag: Tag, attrs, content }) => <Tag {...attrs} set:html={content} />)}
+{/* the root's 404 (Starlight's) never in the index - as the language versions' own (views/NotFound.astro) */}
+{route.id === "404" && <meta name="robots" content="noindex" />}
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+{/* the visitor's language, as on the site's pages (not on the 404 - it does not know its own address) */}
+{route.id !== "404" && <LangMemory locale={locale} />}
+<Stats />

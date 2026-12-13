@@ -1,0 +1,93 @@
+/* The site's design tokens and base styles - design "B Blueprint": light
+   pages on a blueprint grid, a dark hero and footer (the design canvas
+   "Nexus Edge - brand & home"; AGENTS.md section 2). IBM Plex is served
+   from this site (fontsource), no third-party font requests. */
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "./chrome.css";
+
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+/* a desktop: an anchor's heading below the fixed header (components/Header.astro) */
+@media (min-width: 761px) { html { scroll-padding-top: calc(var(--header-h) + 16px); } }
+/* a phone: below the sections' row that stays at the top */
+@media (max-width: 760px) { html { scroll-padding-top: 64px; } }
+body { margin: 0; background: var(--paper); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; }
+/* the content's links - standard blue, no underline, no arrows (the user, 2026-11-10); a link styled as a
+   pill, a card, a button or a menu item keeps its own look */
+:root { --link: var(--blue); --link-on-dark: #7db3f5; }
+main p a:not([class]), main li a:not([class]), .text-link { color: var(--link); text-decoration: none; }
+.dark p a:not([class]), .dark li a:not([class]), .dark .text-link { color: var(--link-on-dark); }
+@media (hover: hover) { a:hover { color: var(--amber-on-light); } }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+.blueprint {
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.section { padding: 96px 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber-on-light); }
+.dark .eyebrow { color: var(--cyan); }
+h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.015em; line-height: 1.1; }
+h1 { font-size: clamp(38px, 6vw, 68px); letter-spacing: -0.025em; line-height: 1.04; }
+h2 { font-size: clamp(30px, 4vw, 44px); }
+h3 { font-size: 20px; line-height: 1.25; }
+.lead { font-size: 20px; color: var(--muted); max-width: 760px; margin: 0; }
+.dark .lead { color: var(--soft-on-dark); }
+
+.btn-ghost { border: 1px solid var(--line-dark-strong); color: var(--text-on-dark); font-weight: 500; }
+.btn-dark { background: var(--ink); color: var(--amber); }
+@media (hover: hover) { .btn-dark:hover { color: var(--amber); background: #1a222c; } }
+
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { display: flex; flex-direction: column; gap: 10px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.card p { margin: 0; font-size: 15px; color: var(--muted); }
+.tag { font-family: var(--mono); font-size: 13px; color: var(--cyan-on-light); }
+.shot { display: block; width: 100%; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(14, 20, 27, 0.12); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+
+/* Clickable blocks - a whole card, a title or a screenshot leads further
+   (no "read more" texts, no underlines): the amber on hover. */
+a.card, a.block { text-decoration: none; color: inherit; }
+a.card { transition: border-color 0.15s, box-shadow 0.15s; }
+@media (hover: hover) { a.card:hover { color: inherit; border-color: var(--amber-on-light); box-shadow: 0 10px 28px rgba(14, 20, 27, 0.08); } }
+@media (hover: hover) { a.card:hover :is(h3, .step-title), a.block:hover :is(h3, .thread-title) { color: var(--amber-on-light); } }
+@media (hover: hover) { a.block:hover { color: inherit; } }
+.title-link { color: inherit; text-decoration: none; }
+@media (hover: hover) { .title-link:hover { color: var(--amber-on-light); } }
+@media (hover: hover) { .dark .title-link:hover { color: var(--amber); } }
+a.shot-link { display: block; }
+a.shot-link .shot { transition: border-color 0.15s; }
+@media (hover: hover) { a.shot-link:hover .shot { border-color: var(--amber-on-light); } }
+
+/* narrow screens: a picture narrower than its column stands in its middle (the user, 2026-11-09 - they
+   were pressed to the left): the 3D pictures, the screenshots, the photos, a figure holding one. Beside
+   text (a flex row) there is no free room - nothing moves; the wide layout untouched. */
+@media (max-width: 900px) {
+  img.pic, img.hero-pic, img.shot, img.photo, main figure {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  /* the hardware pages' boards: the block itself (as wide as its pictures) in the middle of its line */
+  .hero-pics { justify-content: center; margin-left: auto; margin-right: auto; }
+}
+/* the 3D pictures beside text stack under it up to ~1070 px (each layout at its own width, measured
+   2026-11-09: 960-1070) - a narrow desktop window too: then alone in their row, in its middle. Wider -
+   always beside their text, untouched. (A picture always alone - a card's small one, a wide one - keeps
+   its place on a desktop.) */
+@media (max-width: 1070px) {
+  img.pic:not(.small):not(.wide-pic), img.hero-pic, .layers-fig {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}

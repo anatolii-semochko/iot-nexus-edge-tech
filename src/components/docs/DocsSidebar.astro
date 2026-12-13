@@ -1,0 +1,16 @@
+---
+// The docs' sidebar (Starlight's Sidebar overridden): the theme on top - it
+// left the header, which is the site's own (DocsHeader.astro) - then
+// Starlight's tree. The search - the site's own, in the header (2026-11-09).
+import Default from "@astrojs/starlight/components/Sidebar.astro";
+import ThemeSelect from "virtual:starlight/components/ThemeSelect";
+---
+<div class="tools">
+  <div class="theme sl-hidden md:sl-flex"><ThemeSelect /></div>
+</div>
+<Default />
+
+<style>
+  .tools { display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--sl-color-hairline-shade); }
+  .theme { flex: none; }
+</style>

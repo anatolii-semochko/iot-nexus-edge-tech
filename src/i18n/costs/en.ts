@@ -1,0 +1,151 @@
+import type { CostsContent } from "./types";
+
+export const en: CostsContent = {
+  title: "Energy costs, optimised",
+  description: "An office building and an energy-hungry workshop: why solar panels and batteries alone don't cut the bill far enough, and how Nexus Edge decides every 15 minutes what to do with each kilowatt-hour.",
+  eyebrow: "Solutions / Energy",
+  lead: "An office building and an energy-hungry workshop. Solar panels, wind turbines and storage cut the bill - but the bigger saving comes from deciding, every fifteen minutes, what to do with each kilowatt-hour.",
+  toc: { story: "The story", control: "What we control", factors: "What moves the numbers", strategies: "The strategies", platform: "One process", proof: "The proof" },
+  story: [
+    {
+      picture: "before",
+      side: "right",
+      caption: "High energy costs. What now?",
+      title: "The bill",
+      text: [
+        "A company with an office building and a production workshop. The workshop eats electricity from the first shift to the last, and both buildings need heat in winter and cooling in summer.",
+        "The monthly bill keeps growing - and the owner has started reading it twice, as if the number might change.",
+      ],
+    },
+    {
+      picture: "after",
+      side: "left",
+      caption: "Decided. Bought. Installed.",
+      title: "The hardware",
+      text: [
+        "The board decides to cut the monthly energy spend with its own equipment: solar panels, wind turbines, heat pumps.",
+        "Then the sizing question. On working days the workshop takes the most, at weekends far less. In winter the buildings lose heat and need more power, in summer they need cooling, in spring and autumn the heating hardly runs at all. How big should the generation be?",
+        "The golden mean: size it for the average consumption, buy from the grid when it runs short, sell when there is a surplus - and put buffers in between. Batteries store energy when it is free or cheap and give it back when the grid is dear. Heat tanks store heat when electricity is cheap and the air outside is mild, and give it back when it is the other way round.",
+        "The generation runs, the energy is stored and used when it is needed. The bills drop noticeably, most of all in spring and autumn. Mission accomplished!",
+      ],
+    },
+    {
+      picture: "doubt",
+      side: "right",
+      small: true,
+      caption: "Or not quite?",
+      title: "Not quite",
+      text: [
+        "Logistics has an old rule: the profit is not in how many resources you have, but in how well you use them.",
+        "The panels, the turbines and the batteries are only the start. The same hardware can save a little or a lot - depending on what it does, hour by hour, with every kilowatt-hour.",
+      ],
+    },
+  ],
+  sections: [
+    {
+      id: "control",
+      eyebrow: "What we control",
+      title: "Some of it is not ours to decide. Some of it is",
+      lead: "Before any strategy, the system has to know which parts it can move and which it can only adapt to.",
+      picture: "controls",
+      columns: [
+        {
+          title: "Not in our hands",
+          tone: "fixed",
+          items: [
+            { title: "The sun and the wind", text: "Generation depends on the weather alone. We take all of it - except when the sell price turns negative or the export is capped; then it pays to curtail, and the system counts that too." },
+            { title: "The consumers", text: "People and machines take what their work needs. The system is built for them: it serves the consumption and adapts to it, never the other way round." },
+          ],
+        },
+        {
+          title: "In our hands",
+          tone: "ours",
+          items: [
+            { title: "The grid", text: "Buy as little as possible and at the cheapest prices; sell when the price is high." },
+            { title: "The batteries", text: "Filled with free energy (our own generation) or cheap energy from the grid; emptied when the grid falls short or is dear - or sold when the surplus is not needed." },
+            { title: "The heat", text: "Heat pumps and tanks make the heat when electricity is cheap and the air is warm - a heat pump gets more heat from a kilowatt-hour on a mild afternoon - and the rooms ride through the dear hours on the stored heat." },
+            { title: "The loads that can wait", text: "The heating itself, compressors, charging - part of the consumption can move in time without anyone noticing." },
+          ],
+        },
+      ],
+      quote: "The aim: by buying, selling and moving the energy through the buffers, end the period with the lowest balance on the energy account.",
+    },
+    {
+      id: "factors",
+      eyebrow: "What moves the numbers",
+      title: "What moves the numbers - and the data on each",
+      cards: [
+        { title: "The grid's prices", text: "Buy and sell prices change through the day. The next day's are known in advance; the weeks ahead - as forecasts." },
+        { title: "The weather", text: "The forecast for hours and days ahead sets how much the panels and the turbines will give - and how efficiently the heat pumps will work." },
+        { title: "The consumers", text: "Forecast by the type of day: a working day - high consumption in the working hours, low after them; a day off - only the base load and the heating." },
+        { title: "The peak", text: "For a business the highest kilowatts of the month can cost more than the kilowatt-hours themselves. Keeping the grid's peak down is a saving of its own." },
+        { title: "The wear", text: "Every battery cycle has a price. The system doesn't run the battery to win a cent." },
+      ],
+    },
+    {
+      id: "strategies",
+      eyebrow: "The strategies",
+      title: "Not «charge the battery when the sun shines»",
+      lead: "With the controls and the data in hand, the rules write themselves - and they are never one rule for every day.",
+      picture: "week",
+      points: [
+        "The working day is ending - the load is about to drop: run on our own store and generation, don't buy.",
+        "Tomorrow is a day off - don't fill the batteries this morning.",
+        "A sunny day off - a surplus: sell in the dear hours, store in the cheap ones and wait for a better price.",
+        "Tomorrow is a working day - fill the batteries and the tanks from our own generation, top them up from the grid in the cheapest slots.",
+        "A day off - the heating keeps the rooms at a safe temperature instead of a comfortable one, and brings them back before the shift starts.",
+        "A storm in the forecast - the batteries full beforehand, in case the grid goes down.",
+        "A heavy start in the workshop - the batteries take the spike, the grid's peak stays under its limit.",
+      ],
+      text: ["In Nexus Edge these are named strategies - least cost, self-sufficiency, a reserve, peak shaving, sales above a threshold - and the plan they make looks fifteen minutes ahead, every fifteen minutes."],
+    },
+    {
+      id: "platform",
+      eyebrow: "One process",
+      title: "The strategy is clear and the data is there. Who runs it?",
+      lead: "A dozen controllers, each with its own program, can't weigh a price against a forecast against a shift plan. One process that sees everything can.",
+      picture: "hub",
+      text: [
+        "Nexus Edge brings every part of the site into one place: the data from every node and device, all the control, the outside sources - prices, weather, calendars. That gives:",
+      ],
+      points: [
+        "one process that reads every current value and every forecast and sets the strategy for the energy flows, fifteen minutes ahead;",
+        "an AI with access to all of that data and to the control - within the limits a person gives it;",
+        "people on the same data through a Dashboard for each role - the owner, the operator, the accountant.",
+      ],
+      quote: "Everything the job needs, in one package. Nexus Edge was made for complex physical processes - with the AI plugged into them.",
+      cards: [
+        { title: "The AI picks the strategy", text: "Each morning it lays out the day plan for energy and heating from the situation and the forecasts; in the safe mode a person confirms it with one click." },
+        { title: "It reacts to change", text: "The end of a billing period, a new tariff, a turn in the weather, a changed setup, a failure in a component - the strategy for the next period changes with them." },
+        { title: "It works without the AI", text: "When the AI is unavailable, the automatic mode carries on with the configured strategy - still reading every input and forecast." },
+        { title: "It learns from its own history", text: "Each morning it takes the strategy that worked best on the most similar recorded days; each evening it compares the day with the best it could have been, and corrects its forecasts by what the panels really gave." },
+        { title: "It sizes the next step", text: "Thinking of more panels or a bigger battery? The recorded days answer how much a candidate size would have saved - before anything is bought." },
+        { title: "Every euro accounted", text: "The Ledger keeps the saved and the paid per day, month and year, per account - the office, the workshop, the tenants - ready to bill." },
+      ],
+    },
+  ],
+  proof: {
+    eyebrow: "The proof",
+    title: "A month in the demo: €22,636 without the system, €11,609 paid",
+    lead: "The Energy Ledger takes every day apart - from what the energy would have cost without the system to what was really paid. The demo's site - a house, an office building, a workshop and a hangar - in September:",
+    steps: { without: "Without the system", heatPumps: "Heat pumps", storage: "Heat storage", own: "Own energy", sales: "Sales", paid: "Paid" },
+    hints: {
+      without: "All the consumption bought from the grid at each slot's price, the rooms heated by direct electric heating",
+      heatPumps: "Several kWh of heat from each kWh of electricity",
+      storage: "The tanks let the heat pumps run when power is cheaper or the weather milder",
+      own: "PV, wind and the batteries covered this part of the consumption",
+      sales: "The surplus sold to the grid",
+      paid: "The grid bill less the sales",
+    },
+    saved: "less",
+    note: "The demo's figures for September; the Ledger shows every day, month and year the same way.",
+    shotAlt: "The Energy Ledger in the demo: the day plan, the day's review and the savings",
+  },
+  cta: {
+    title: "See the plan being made",
+    lead: "The demo runs the energy of a house, an office building, a workshop and a hangar on simulated equipment - with the strategies, the Ledger and the AI's day plan.",
+    energy: "The energy in the demo",
+    ledger: "The Ledger in the demo",
+    docs: "The strategies in the docs",
+  },
+};

@@ -1,0 +1,44 @@
+---
+// The language versions' "page not found" (2026-12-01, the user: the language was lost - the server's one 404 page
+// is the docs' English one): the same header and footer in the visitor's language, the ways on. Caddy serves it for
+// a missing address under /uk|de|es/ (deploy/Caddyfile); never indexed.
+import Site from "../layouts/Site.astro";
+import { localizePath, type Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale);
+const go = (to: string) => localizePath(to, locale);
+const TEXT: Record<Locale, { title: string; lead: string; home: string }> = {
+  en: { title: "Page not found", lead: "This address has no page - it may have moved. These lead on:", home: "Home" },
+  uk: { title: "Сторінку не знайдено", lead: "За цією адресою сторінки немає - можливо, її перенесено. Звідси можна піти далі:", home: "Головна" },
+  de: { title: "Seite nicht gefunden", lead: "Unter dieser Adresse gibt es keine Seite - vielleicht wurde sie verschoben. Von hier geht es weiter:", home: "Startseite" },
+  es: { title: "Página no encontrada", lead: "En esta dirección no hay ninguna página; quizá se ha movido. Desde aquí puede seguir:", home: "Inicio" },
+};
+const x = TEXT[locale];
+const links = [
+  { to: "/", label: x.home },
+  { to: "/platform/", label: s.nav.platform },
+  { to: "/solutions/", label: s.nav.solutions },
+  { to: "/library/", label: s.nav.library },
+  { to: "/docs/", label: s.nav.docs },
+];
+---
+<Site locale={locale} path="/404/" title={x.title} description={x.lead} noindex>
+  <section class="section">
+    <div class="wrap stack">
+      <h1>{x.title}</h1>
+      <p class="lead">{x.lead}</p>
+      <nav class="ways">{links.map((l) => <a class="btn btn-outline" href={go(l.to)}>{l.label}</a>)}</nav>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .stack { display: flex; flex-direction: column; gap: 20px; padding: 48px 0; }
+  h1 { margin: 0; }
+  .ways { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

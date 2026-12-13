@@ -1,0 +1,82 @@
+# The demo site's grid connection meter (nexus-edge Library node type
+# grid-meter - reference model Janitza UMG 604-PRO, Modbus TCP). Virtual:
+# the device service has no Modbus transport yet; simulated, it is driven
+# by the energy-grid process (voltages, frequency, registers) and the site
+# balance (the power). Postgres rows - migrations/009_demo_grid_connection.sql.
+deviceList:
+  - name: "grid-meter-voltage-l1"
+    profileName: "NexusEdge-Voltage"
+    description: "Grid meter - phase L1 voltage, V"
+    labels:
+      - "sensor"
+    protocols:
+      backend:
+        mode: "virtual"
+      virtual:
+        "initial.Voltage": 230
+
+  - name: "grid-meter-voltage-l2"
+    profileName: "NexusEdge-Voltage"
+    description: "Grid meter - phase L2 voltage, V"
+    labels:
+      - "sensor"
+    protocols:
+      backend:
+        mode: "virtual"
+      virtual:
+        "initial.Voltage": 230
+
+  - name: "grid-meter-voltage-l3"
+    profileName: "NexusEdge-Voltage"
+    description: "Grid meter - phase L3 voltage, V"
+    labels:
+      - "sensor"
+    protocols:
+      backend:
+        mode: "virtual"
+      virtual:
+        "initial.Voltage": 230
+
+  - name: "grid-meter-frequency"
+    profileName: "NexusEdge-Frequency"
+    description: "Grid meter - grid frequency, Hz"
+    labels:
+      - "sensor"
+    protocols:
+      backend:
+        mode: "virtual"
+      virtual:
+        "initial.Frequency": 50
+
+  - name: "grid-meter-power"
+    profileName: "NexusEdge-Power"
+    description: "Grid meter - total active power, kW (+ import / - export)"
+    labels:
+      - "sensor"
+    protocols:
+      backend:
+        mode: "virtual"
+      virtual:
+        "initial.Power": 0
+
+  - name: "grid-meter-import"
+    profileName: "NexusEdge-Energy"
+    description: "Grid meter - import register, kWh"
+    labels:
+      - "sensor"
+    protocols:
+      backend:
+        mode: "virtual"
+      virtual:
+        "initial.Energy": 0
+
+  - name: "grid-meter-export"
+    profileName: "NexusEdge-Energy"
+    description: "Grid meter - export register, kWh"
+    labels:
+      - "sensor"
+    protocols:
+      backend:
+        mode: "virtual"
+      virtual:
+        "initial.Energy": 0

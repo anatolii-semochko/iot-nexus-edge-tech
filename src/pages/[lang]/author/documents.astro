@@ -1,0 +1,8 @@
+---
+import AuthorDocuments from "../../../views/AuthorDocuments.astro";
+import { prefixedLocales } from "../../../i18n/config";
+
+export const getStaticPaths = prefixedLocales;
+const { locale } = Astro.props;
+---
+<AuthorDocuments locale={locale} />

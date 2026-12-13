@@ -3,13 +3,19 @@
 # A failed run - GitHub e-mails the account that last changed this schedule (its notification settings:
 # Actions - failed workflows). Each check is tried a few times (a deploy restarts the API for a minute).
 # The addresses - the repository's variables (Settings -> Variables), these by default. A schedule runs on
-# the default branch only; GitHub pauses it after 60 days without a commit to the repository.
+# the default branch only; GitHub pauses it after 60 days without a commit to the repository - the last step
+# re-enables it every run (on an active workflow the call resets that count; 2026-12-01).
 name: Uptime
 
 on:
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
+
+permissions:
+  # the keepalive step (the workflow's own enable call)
+  actions: write
+  contents: read
 
 jobs:
   check:
@@ -79,3 +85,10 @@ jobs:
             { echo "### Problems"; printf -- '- %s\n' "${failures[@]}"; } >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
+
+      # the 60 days' pause never reached: the workflow's own "enable" on every run (whatever the checks found)
+      - name: Keep the schedule alive
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/uptime.yml/enable" >/dev/null && echo "schedule kept alive"

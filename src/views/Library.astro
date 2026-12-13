@@ -1,0 +1,59 @@
+---
+// The Library - the public catalog of CORE packages (lib/library.ts),
+// filtered by kind with plain links (no script): ?kind is not used - each
+// kind is an anchor section, so every package is indexable on one page.
+import Site from "../layouts/Site.astro";
+import { localizePath, type Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
+import { libraryItems, type LibraryKind } from "../lib/library";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale);
+const items = libraryItems();
+const kinds: LibraryKind[] = ["node", "process", "device"];
+const groups = kinds.map((k) => ({ kind: k, items: items.filter((i) => i.kind === k) })).filter((g) => g.items.length);
+---
+<Site locale={locale} path="/library/" title={s.library.title} description={s.library.lead}>
+  <section class="dark page-hero">
+    <div class="wrap">
+      <h1>{s.library.title}</h1>
+      <p class="lead">{s.library.lead}</p>
+      <nav aria-label={s.library.title} class="kinds">
+        {groups.map((g) => <a href={`#${g.kind}`}>{s.library.kinds[g.kind]} <span>{g.items.length}</span></a>)}
+      </nav>
+    </div>
+  </section>
+  <div class="blueprint">
+    {groups.map((g) => (
+      <section id={g.kind} class="section group">
+        <div class="wrap">
+          <h2>{s.library.kinds[g.kind]}</h2>
+          <div class="grid-cards">
+            {g.items.map((i) => (
+              <a class="card link" href={localizePath(`/library/${i.slug}/`, locale)}>
+                <div class="tag">{i.kind}</div>
+                <h3>{i.name}</h3>
+                <p>{i.description}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+</Site>
+
+<style>
+  .page-hero { padding: 72px 0 56px; }
+  .page-hero .wrap { display: flex; flex-direction: column; gap: 16px; }
+  .kinds { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; }
+  .kinds a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-dark-strong); border-radius: 999px; text-decoration: none; color: var(--text-on-dark); }
+  .kinds span { font-family: var(--mono); font-size: 13px; color: var(--cyan); }
+  .group { padding: 56px 0; }
+  .group h2 { margin-bottom: 24px; }
+  .link { text-decoration: none; color: inherit; }
+  @media (hover: hover) { .link:hover { border-color: var(--amber-on-light); color: inherit; } }
+</style>

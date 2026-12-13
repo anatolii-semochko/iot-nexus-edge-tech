@@ -1,0 +1,10 @@
+---
+import LibraryItem from "../../views/LibraryItem.astro";
+import { libraryItems } from "../../lib/library";
+
+export function getStaticPaths() {
+  return libraryItems().map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+const { item } = Astro.props;
+---
+<LibraryItem locale="en" item={item} />

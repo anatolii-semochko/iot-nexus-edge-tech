@@ -1,0 +1,108 @@
+---
+// The docs page's head (iot AGENTS_TO_DO.md 2026-10-31) - Starlight's PageTitle overridden: over the
+// title the breadcrumbs (the guide's root, the sections above, the page), under it the section's pages -
+// each title a link with its short description under it; the page's own text follows (as the Nexus Edge
+// Docs page). The guide's tree - the Nexus Edge repo's docs/guide (scripts/sync-docs.mjs).
+import Default from "@astrojs/starlight/components/PageTitle.astro";
+import { getCollection } from "astro:content";
+
+const route = Astro.locals.starlightRoute;
+const locale = route.locale; // undefined - the root (English)
+const prefix = locale ? `${locale}/` : "";
+const rel = route.id.startsWith(prefix) ? route.id.slice(prefix.length) : route.id; // "docs/energy/strategies"
+const isDoc = rel === "docs" || rel.startsWith("docs/");
+
+const all = isDoc ? await getCollection("docs") : [];
+const byId = new Map(all.map((e) => [e.id, e]));
+// a page in this language, else the English one
+const entryOf = (id) => byId.get(`${prefix}${id}`) ?? byId.get(id);
+const href = (id) => `/${prefix}${id}/`;
+const parentOf = (id) => (id.includes("/") ? id.slice(0, id.lastIndexOf("/")) : null);
+
+const crumbs = [];
+if (isDoc && rel !== "docs") {
+  const parts = rel.split("/");
+  for (let i = 1; i < parts.length; i++) {
+    const id = parts.slice(0, i).join("/");
+    crumbs.push({ id, title: entryOf(id)?.data.title ?? parts[i - 1] });
+  }
+}
+const children = isDoc
+  ? all
+      .filter((e) => !e.id.match(/^(uk|de|es)\//) && parentOf(e.id) === rel)
+      .map((e) => entryOf(e.id))
+      .sort((a, b) => (a.data.sidebar?.order ?? 999) - (b.data.sidebar?.order ?? 999) || a.data.title.localeCompare(b.data.title))
+  : [];
+const idOf = (e) => (e.id.startsWith(prefix) && prefix ? e.id.slice(prefix.length) : e.id);
+---
+
+{
+  crumbs.length > 0 && (
+    <nav class="ne-crumbs" aria-label="Breadcrumb">
+      <ol>
+        {crumbs.map((c) => (
+          <li>
+            <a href={href(c.id)}>{c.title}</a>
+          </li>
+        ))}
+        <li aria-current="page">{route.entry.data.title}</li>
+      </ol>
+    </nav>
+  )
+}
+<Default />
+{
+  children.length > 0 && (
+    <div class="ne-sub">
+      {children.map((e) => (
+        <div>
+          <a href={href(idOf(e))}>{e.data.title}</a>
+          {e.data.description && <p>{e.data.description}</p>}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  .ne-crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 600;
+    font-size: var(--sl-text-sm);
+  }
+  .ne-crumbs li + li::before {
+    content: "/";
+    margin-inline-end: 0.4rem;
+    color: var(--sl-color-gray-3);
+  }
+  .ne-crumbs a {
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+  }
+  .ne-crumbs li[aria-current] {
+    color: var(--sl-color-gray-3);
+  }
+  .ne-sub {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.9rem 1.5rem;
+    margin-top: 1.25rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+  .ne-sub a {
+    font-weight: 600;
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+  }
+  .ne-sub p {
+    margin: 0.2rem 0 0;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+</style>

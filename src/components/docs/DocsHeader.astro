@@ -1,0 +1,47 @@
+---
+// The docs' header (Starlight's Header overridden): the site's own dark
+// header (components/Header.astro), so every page has the same one. The
+// search and the theme moved to the top of the sidebar (DocsSidebar.astro);
+// on narrow screens the sections are in the mobile menu
+// (DocsMobileMenuFooter.astro).
+import Header from "../Header.astro";
+import type { Locale } from "../../i18n/config";
+
+const route = Astro.locals.starlightRoute;
+const locale = (route.locale ?? "en") as Locale;
+const prefix = route.locale ? `${route.locale}/` : "";
+// the page without its locale prefix - the language switcher keeps the page
+const rel = route.id.startsWith(prefix) ? route.id.slice(prefix.length) : route.id;
+const path = rel ? `/${rel}/` : "/";
+---
+<Header locale={locale} path={path} docs />
+
+<script>
+  // the guide's headings - their ids are slugs of each language's own text, so the place on the other
+  // language's page travels as the heading's position (the pages are translations, the same structure)
+  const HEADINGS = ".sl-markdown-content h2[id], .sl-markdown-content h3[id]";
+  const POS_KEY = "ne-docs-heading";
+  // the language choice remembered as on the product pages (layouts/Site.astro)
+  document.addEventListener("click", (e) => {
+    const a = e.target instanceof Element ? e.target.closest("a[data-lang]") : null;
+    if (!a) return;
+    const all = [...document.querySelectorAll<HTMLElement>(HEADINGS)];
+    const onScreen = all.filter((el) => el.getBoundingClientRect().top <= 140).pop();
+    try {
+      localStorage.setItem("ne-lang", a.getAttribute("data-lang") ?? "");
+      if (onScreen) sessionStorage.setItem(POS_KEY, String(all.indexOf(onScreen)));
+    } catch {
+      // storage blocked - the other page opens at the top
+    }
+  });
+  // arrived from the language switcher - back to the same heading
+  try {
+    const pos = sessionStorage.getItem(POS_KEY);
+    if (pos !== null) {
+      sessionStorage.removeItem(POS_KEY);
+      document.querySelectorAll<HTMLElement>(HEADINGS)[Number(pos)]?.scrollIntoView();
+    }
+  } catch {
+    // storage blocked
+  }
+</script>

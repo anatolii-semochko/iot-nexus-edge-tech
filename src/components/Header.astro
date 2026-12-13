@@ -1,0 +1,179 @@
+---
+// The site header (dark - it sits on the dark hero): the mark, the
+// sections, the language switcher, the live demo. `path` - the current
+// page without its locale prefix (the switcher keeps the page). One header
+// for the product pages and the docs (2026-11-07): the demo's header height
+// (--header-h), on a desktop fixed at the top - the same scrolled or not (a
+// shrinking header left a gap under it); a narrow desktop - the mark without
+// the name, the flag without the code; on a phone the brand's row scrolls
+// away and the sections' row stays at the top.
+import Logo from "./Logo.astro";
+import { demoLink } from "../lib/demo";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import SiteSearch from "./SiteSearch.astro";
+import { localizePath, type Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
+import { siteSections } from "../lib/nav";
+
+interface Props {
+  locale: Locale;
+  path: string;
+  // inside the docs' header frame (Starlight's <header>): a div, the full width,
+  // the sections in the docs' mobile menu on narrow screens
+  docs?: boolean;
+}
+const { locale, path, docs = false } = Astro.props;
+const Tag = docs ? "div" : "header";
+const s = t(locale);
+// the demo - its page about this, in the role that opens it, in this page's language (lib/demo.ts)
+const demoUrl = demoLink(locale);
+const links = siteSections(locale);
+---
+{/* the fixed header's place in the flow - dark like the header: at a fractional browser zoom the rounding left a
+    1 px gap under the header showing the page's light background (the user, 2026-12-12) */}
+{!docs && <div class="dark header-space" aria-hidden="true"></div>}
+<Tag class:list={["dark site-header", { docs }]}>
+  <nav aria-label="Main" class="wrap bar">
+    <a href={localizePath("/", locale)} class="brand" aria-label="Nexus Edge"><Logo size={28} /> <span class="name">Nexus Edge</span></a>
+    <ul class="links">
+      {links.map((l) => <li><a href={localizePath(l.to, locale)} aria-current={path.startsWith(l.to) ? "page" : undefined}>{l.label}</a></li>)}
+    </ul>
+    <div class="actions">
+      <SiteSearch locale={locale} />
+      <LanguageSwitcher locale={locale} path={path} />
+      <a class="btn btn-primary" href={demoUrl} aria-label={s.nav.demo}><span class="demo-full">{s.nav.demo}</span><span class="demo-short">{s.nav.demoShort}</span></a>
+    </div>
+  </nav>
+</Tag>
+
+<script>
+  // --scrollbar - the scrollbar's width, so the docs' columns line up with the header's centered row
+  // (styles/starlight.css)
+  // --row1 - on a phone, how far the header moves up before the sections' row stays at the top: the
+  // row's own offset in the header (whatever wraps above it); --header-total - the header's height
+  const root = document.documentElement;
+  const header = document.querySelector<HTMLElement>("header.site-header");
+  const links = header?.querySelector<HTMLElement>(".links");
+  // set only on a change - a phone's toolbar fires resize while scrolling, a style write each time made the
+  // sticky header repaint
+  const set = (el: HTMLElement, name: string, value: string) => {
+    if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value);
+  };
+  const update = () => {
+    set(root, "--scrollbar", `${window.innerWidth - root.clientWidth}px`);
+    if (header && links) {
+      set(header, "--row1", `${Math.round(links.getBoundingClientRect().top - header.getBoundingClientRect().top)}px`);
+      // a phone: the space under the fixed header - its whole height
+      set(root, "--header-total", `${Math.round(header.getBoundingClientRect().height)}px`);
+    }
+  };
+  update();
+  window.addEventListener("resize", update, { passive: true });
+  // the fonts' arrival or a wrap changes the rows' heights
+  if (header) new ResizeObserver(update).observe(header);
+
+  // a page back from the browser's cache (Back) comes as it was left: the language menu open, the tapped
+  // link focused (highlighted) - the user's phone, 2026-11-07. Closed and blurred on the way back; the menu
+  // also closes after a choice and on a tap outside it.
+  const closeMenus = (except?: Element | null) =>
+    document.querySelectorAll<HTMLDetailsElement>("details.lang[open]").forEach((d) => {
+      if (d !== except) d.removeAttribute("open");
+    });
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    closeMenus();
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  });
+  document.addEventListener("click", (e) => {
+    const target = e.target instanceof Element ? e.target : null;
+    if (target?.closest("details.lang a")) closeMenus();
+    else closeMenus(target?.closest("details.lang"));
+  });
+</script>
+
+<style>
+  .site-header { border-bottom: 1px solid var(--line-dark); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 14px; padding-bottom: 14px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; text-decoration: none; color: var(--text-on-dark); }
+  .brand :global(img) { width: 28px; height: 28px; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 20px; flex-grow: 1; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  .links a { color: var(--soft-on-dark); text-decoration: none; display: inline-block; padding: 10px 0; }
+  /* a tap leaves no focus ring (the keyboard's stays) */
+  .links a:focus:not(:focus-visible) { outline: none; }
+  .links a { -webkit-tap-highlight-color: transparent; }
+  /* the underline - a 2px background line, not an inset shadow (scaled on a phone's layer, the shadow left a
+     hairline at the link's edge) */
+  .links a[aria-current="page"] { color: var(--text-on-dark); background: linear-gradient(var(--amber), var(--amber)) left bottom / 100% 2px no-repeat; }
+  .actions { display: flex; align-items: center; gap: 12px; }
+  .actions .btn { min-height: 44px; }
+  .demo-short { display: none; }
+  /* a narrow screen: "Demo" */
+  @media (max-width: 1023px) {
+    .demo-full { display: none; }
+    .demo-short { display: inline; }
+  }
+  /* in the docs: Starlight's fixed header frame holds it (its height - --sl-nav-height, styles/starlight.css) */
+  .docs { height: 100%; border-bottom: none; }
+  .docs .bar { height: 100%; padding-top: 0; padding-bottom: 0; flex-wrap: nowrap; }
+  /* below Starlight's 50rem (its sidebar from there) */
+  @media (max-width: 49.99rem) {
+    .docs .links, .docs .actions .btn { display: none; }
+    /* the frame's padding holds the menu button's room (styles/starlight.css) */
+    .docs .bar { padding-right: 0; }
+  }
+  /* a desktop: fixed at the top, one row (the space under it keeps the page below it) */
+  @media (min-width: 761px) {
+    .site-header:not(.docs) { position: fixed; top: 0; left: 0; right: 0; z-index: 100; }
+    .header-space { height: calc(var(--header-h) + 1px); }
+    .site-header:not(.docs) .bar { height: var(--header-h); padding-top: 0; padding-bottom: 0; flex-wrap: nowrap; }
+    .links, .links a { white-space: nowrap; flex-wrap: nowrap; }
+  }
+  /* a narrow desktop: the mark without the name, the flag without the code, tighter - still one row */
+  @media (min-width: 761px) and (max-width: 1023px) {
+    .bar { gap: 12px 16px; }
+    .brand .name { display: none; }
+    .links { gap: 4px 14px; font-size: 14px; }
+    .actions :global(.lang .code) { display: none; }
+    .actions .btn { padding: 0 14px; }
+  }
+  /* a phone: the sections go to a row of their own under the brand, scrolled sideways; the brand's row
+     scrolls away, the sections' row stays at the top (sticky - the header's height never changes, so no
+     gap opens under it over a dark or a light block). --row1 - the script above. */
+  @media (max-width: 760px) {
+    .header-space { display: none; }
+    /* the brand's row goes up with the page, the sections' row stays: fixed (as the docs' header) and moved
+       up by a scroll-driven animation - the scroll's own amount, up to --row1 - run by the compositor; the
+       space under it as tall as the header, so nothing opens between them. (A sticky header with a
+       negative top - repainted every frame, it shook.) Without scroll-driven animations - sticky. */
+    .site-header:not(.docs) { position: sticky; top: calc(-1 * var(--row1, 66px)); z-index: 100; will-change: transform; }
+    @supports (animation-timeline: scroll()) {
+      .header-space { display: block; height: var(--header-total, 111px); }
+      .site-header:not(.docs) {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        animation: header-up linear both;
+      }
+      /* a selector of its own - the minifier folded the timeline into the shorthand, which Chrome drops */
+      header.site-header:not(.docs) {
+        animation-timeline: scroll(root block);
+        animation-range: 0px var(--row1, 66px);
+      }
+    }
+    /* the flag only - the brand, the language and the demo fit one row */
+    .actions :global(.lang .code) { display: none; }
+    .site-header:not(.docs) .bar { padding-top: 10px; padding-bottom: 0; row-gap: 12px; }
+    .site-header:not(.docs) .brand, .site-header:not(.docs) .actions { height: 44px; }
+    .links { order: 3; flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; gap: 20px; scrollbar-width: none; }
+    /* swiped sideways - no scrollbar line under the sections */
+    .links::-webkit-scrollbar { display: none; }
+    .links a { white-space: nowrap; }
+    .actions { margin-left: auto; }
+    .actions .btn { padding: 0 14px; }
+  }
+  @keyframes header-up {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-1 * var(--row1, 66px))); }
+  }
+</style>

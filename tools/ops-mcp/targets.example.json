@@ -1,0 +1,32 @@
+{
+  "maxChars": 20000,
+  "sqlTimeoutSec": 15,
+  "targets": {
+    "local": {
+      "description": "the demo stack on this machine (nexus-edge-tech/demo)",
+      "shell": "local",
+      "containerPrefix": "nexus-edge-demo-",
+      "databases": {
+        "app": { "container": "nexus-edge-demo-postgres", "user": "demo", "database": "demo" },
+        "edgex": { "container": "nexus-edge-demo-edgex-postgres", "user": "postgres", "database": "edgex_db" }
+      },
+      "api": { "container": "nexus-edge-demo-api" },
+      "edgexKeeper": { "via": "nexus-edge-demo-api", "url": "http://edgex-core-keeper:59890" },
+      "urls": ["http://localhost:8082/", "http://localhost:4321/"]
+    },
+    "prod": {
+      "description": "the server: nexus-edge.tech and demo.nexus-edge.tech",
+      "shell": "ssh",
+      "ssh": "nexus@SERVER_IP",
+      "containerPrefix": "nexus-edge-demo-",
+      "databases": {
+        "app": { "container": "nexus-edge-demo-postgres", "user": "demo", "database": "demo" },
+        "edgex": { "container": "nexus-edge-demo-edgex-postgres", "user": "postgres", "database": "edgex_db" }
+      },
+      "api": { "container": "nexus-edge-demo-api" },
+      "edgexKeeper": { "via": "nexus-edge-demo-api", "url": "http://edgex-core-keeper:59890" },
+      "deploy": { "script": "/opt/nexus-edge/nexus-edge-tech/deploy/scripts/deploy.sh", "logDir": "/opt/nexus-edge" },
+      "urls": ["https://nexus-edge.tech/", "https://www.nexus-edge.tech/", "https://demo.nexus-edge.tech/", "https://demo.nexus-edge.tech/api/health"]
+    }
+  }
+}

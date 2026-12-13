@@ -1,0 +1,323 @@
+# EdgeX Foundry stack + device-service for Nexus Edge Demo - own
+# instance, not shared with nexus-edge's own dev stack or any other
+# target project (separate compose project/network, distinct container
+# names). Mirrors nexus-edge's own docker-compose.edgex.yml (trimmed
+# service set - see that file's header comment for the source
+# reference), reused here to keep both in sync by hand rather than
+# duplicating design decisions.
+#
+# Run together with docker-compose.yml:
+#   docker compose -f docker-compose.yml -f docker-compose.edgex.yml up
+# or: make up-all
+
+name: nexus-edge-demo
+
+# Container logs (json-file) are capped per service: max-size per file, max-file
+# files kept (.env DOCKER_LOG_MAX_SIZE / DOCKER_LOG_MAX_FILE). Unbounded, the
+# stacks' logs reached 43 GB in two weeks on a dev machine (2026-11-07).
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: ${DOCKER_LOG_MAX_SIZE:-10m}
+    max-file: ${DOCKER_LOG_MAX_FILE:-3}
+
+services:
+  edgex-postgres:
+    logging: *logging
+    container_name: nexus-edge-demo-edgex-postgres
+    hostname: edgex-postgres
+    image: postgres:16.3-alpine
+    restart: always
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /run
+    environment:
+      POSTGRES_DB: edgex_db
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - edgex-db-data:/var/lib/postgresql/data
+    networks:
+      - nexus-edge-demo-network
+
+  edgex-mqtt-broker:
+    logging: *logging
+    container_name: nexus-edge-demo-edgex-mqtt-broker
+    hostname: edgex-mqtt-broker
+    image: eclipse-mosquitto:2.0.22
+    command:
+      - /usr/sbin/mosquitto
+      - -c
+      - /mosquitto-no-auth.conf
+    restart: always
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    user: "2002:2001"
+    networks:
+      - nexus-edge-demo-network
+
+  # Device broker (AGENTS.md section 79) - MQTT for network nodes, served
+  # by device-service's MQTT transport. Separate from edgex-mqtt-broker
+  # above (EdgeX's internal bus). Published on all interfaces on purpose:
+  # nodes on the LAN connect to it. Anonymous until the platform-wide
+  # authorization task - LAN only.
+  device-mqtt-broker:
+    logging: *logging
+    container_name: nexus-edge-demo-device-mqtt-broker
+    hostname: device-mqtt-broker
+    image: eclipse-mosquitto:2.0.22
+    restart: unless-stopped
+    read_only: true
+    # The image's own "mosquitto" user - running as it skips the
+    # entrypoint's chown of /mosquitto, which fails on a read-only root.
+    user: "1883:1883"
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ./config/device-mqtt-broker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    ports:
+      - "${DEVICE_MQTT_HOST_PORT}:1883"
+    networks:
+      - nexus-edge-demo-network
+
+  edgex-core-common-config-bootstrapper:
+    logging: *logging
+    container_name: nexus-edge-demo-edgex-core-common-config-bootstrapper
+    hostname: edgex-core-common-config-bootstrapper
+    image: edgexfoundry/core-common-config-bootstrapper:4.0.2
+    command:
+      - /core-common-config-bootstrapper
+      - --registry
+      - -cp=keeper.http://edgex-core-keeper:59890
+    restart: "no"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    user: "2002:2001"
+    depends_on:
+      edgex-core-keeper:
+        condition: service_started
+        required: true
+    environment:
+      ALL_SERVICES_DATABASE_HOST: edgex-postgres
+      ALL_SERVICES_MESSAGEBUS_HOST: edgex-mqtt-broker
+      ALL_SERVICES_REGISTRY_HOST: edgex-core-keeper
+      # Service.MaxResultCount - the most results one EdgeX query returns, common to all the services (its
+      # default, 1024, cut the demo's device list short - the device-service took the rest for missing).
+      # The bootstrapper writes it into core-keeper only when the key is not there yet: on a running stack,
+      # PUT /api/v3/kvs/key/edgex/v4/core-common-config-bootstrapper/all-services/Service/MaxResultCount
+      # {"value": N}, then restart core-metadata / -data / -command and the device-service.
+      ALL_SERVICES_SERVICE_MAXRESULTCOUNT: ${EDGEX_MAX_RESULT_COUNT}
+      APP_SERVICES_CLIENTS_CORE_METADATA_HOST: edgex-core-metadata
+      DEVICE_SERVICES_CLIENTS_CORE_METADATA_HOST: edgex-core-metadata
+      EDGEX_SECURITY_SECRET_STORE: "false"
+    networks:
+      - nexus-edge-demo-network
+
+  edgex-core-keeper:
+    logging: *logging
+    container_name: nexus-edge-demo-edgex-core-keeper
+    hostname: edgex-core-keeper
+    image: edgexfoundry/core-keeper:4.0.2
+    restart: always
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    user: "2002:2001"
+    depends_on:
+      edgex-postgres:
+        condition: service_started
+        required: true
+    environment:
+      # EdgeX's own log level (.env EDGEX_LOG_LEVEL): at INFO core-command alone
+      # writes a line per command ("Using registry for URL..."). Applied when the
+      # stack is first created; on a running one - keeper key
+      # edgex/v4/<service>/Writable/LogLevel.
+      WRITABLE_LOGLEVEL: ${EDGEX_LOG_LEVEL:-WARN}
+      DATABASE_HOST: edgex-postgres
+      EDGEX_SECURITY_SECRET_STORE: "false"
+      MESSAGEBUS_AUTHMODE: none
+      MESSAGEBUS_HOST: edgex-mqtt-broker
+      MESSAGEBUS_PORT: "1883"
+      MESSAGEBUS_PROTOCOL: tcp
+      MESSAGEBUS_SECRETNAME: ""
+      MESSAGEBUS_TYPE: mqtt
+      SERVICE_HOST: edgex-core-keeper
+    networks:
+      - nexus-edge-demo-network
+
+  edgex-core-metadata:
+    logging: *logging
+    container_name: nexus-edge-demo-edgex-core-metadata
+    hostname: edgex-core-metadata
+    image: edgexfoundry/core-metadata:4.0.2
+    command:
+      - --registry
+      - -cp=keeper.http://edgex-core-keeper:59890
+    restart: always
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    user: "2002:2001"
+    depends_on:
+      edgex-core-keeper:
+        condition: service_started
+        required: true
+      edgex-postgres:
+        condition: service_started
+        required: true
+    environment:
+      # EdgeX's own log level (.env EDGEX_LOG_LEVEL): at INFO core-command alone
+      # writes a line per command ("Using registry for URL..."). Applied when the
+      # stack is first created; on a running one - keeper key
+      # edgex/v4/<service>/Writable/LogLevel.
+      WRITABLE_LOGLEVEL: ${EDGEX_LOG_LEVEL:-WARN}
+      EDGEX_SECURITY_SECRET_STORE: "false"
+      SERVICE_HOST: edgex-core-metadata
+    ports:
+      # Host-side debug port only, literal env var (NOT
+      # EDGEX_CORE_METADATA_PORT - that one is apps/api's internal
+      # connection port, always 59881 regardless of this mapping;
+      # reusing it here for the host side too was a real bug found
+      # nexus-edge-smart-house, 2026-07-28). Give this a project-unique
+      # value in .env if running several target projects side by side.
+      - "127.0.0.1:${EDGEX_METADATA_HOST_PORT}:59881"
+    networks:
+      - nexus-edge-demo-network
+
+  edgex-core-data:
+    logging: *logging
+    container_name: nexus-edge-demo-edgex-core-data
+    hostname: edgex-core-data
+    image: edgexfoundry/core-data:4.0.2
+    command:
+      - --registry
+      - -cp=keeper.http://edgex-core-keeper:59890
+    restart: always
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    user: "2002:2001"
+    depends_on:
+      edgex-core-common-config-bootstrapper:
+        condition: service_started
+        required: true
+      edgex-core-keeper:
+        condition: service_started
+        required: true
+      edgex-postgres:
+        condition: service_started
+        required: true
+    environment:
+      # EdgeX's own log level (.env EDGEX_LOG_LEVEL): at INFO core-command alone
+      # writes a line per command ("Using registry for URL..."). Applied when the
+      # stack is first created; on a running one - keeper key
+      # edgex/v4/<service>/Writable/LogLevel.
+      WRITABLE_LOGLEVEL: ${EDGEX_LOG_LEVEL:-WARN}
+      EDGEX_SECURITY_SECRET_STORE: "false"
+      SERVICE_HOST: edgex-core-data
+      # Nexus Edge keeps its own history and reads values live (core-command) or from its cache - EdgeX's
+      # stored events are never read; storing every one cost ~40 % of a core on a small server
+      # (iot PERF_PROD_2026-11-05.md). Applied by the bootstrap on a fresh stack only - on a running
+      # one: keeper key edgex/v4/core-data/Writable/PersistData = false.
+      WRITABLE_PERSISTDATA: "false"
+    networks:
+      - nexus-edge-demo-network
+
+  edgex-core-command:
+    logging: *logging
+    container_name: nexus-edge-demo-edgex-core-command
+    hostname: edgex-core-command
+    image: edgexfoundry/core-command:4.0.2
+    command:
+      - --registry
+      - -cp=keeper.http://edgex-core-keeper:59890
+    restart: always
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    user: "2002:2001"
+    depends_on:
+      edgex-core-common-config-bootstrapper:
+        condition: service_started
+        required: true
+      edgex-core-keeper:
+        condition: service_started
+        required: true
+      edgex-core-metadata:
+        condition: service_started
+        required: true
+      edgex-postgres:
+        condition: service_started
+        required: true
+    environment:
+      # EdgeX's own log level (.env EDGEX_LOG_LEVEL): at INFO core-command alone
+      # writes a line per command ("Using registry for URL..."). Applied when the
+      # stack is first created; on a running one - keeper key
+      # edgex/v4/<service>/Writable/LogLevel.
+      WRITABLE_LOGLEVEL: ${EDGEX_LOG_LEVEL:-WARN}
+      EDGEX_SECURITY_SECRET_STORE: "false"
+      EXTERNALMQTT_URL: tcp://edgex-mqtt-broker:1883
+      SERVICE_HOST: edgex-core-command
+    networks:
+      - nexus-edge-demo-network
+
+  # nexus-edge's own device-service, reused via build context (not an
+  # npm dependency - Go binaries aren't consumed that way). EXTRA_RES_DIR
+  # + the volume mount is this project's own private DNPs (extension
+  # points design, nexus-edge AGENTS_TO_DO.md 2026-07-28) - merged into
+  # res/profiles+res/devices at container start (internal/extrares),
+  # alongside nexus-edge's own baked-in Library fixtures. Empty
+  # extra-res/ at generation time is fine - a no-op until you add one.
+  device-service:
+    logging: *logging
+    container_name: nexus-edge-demo-device-service
+    build:
+      context: ${NEXUS_EDGE_SOURCE_PATH}
+      dockerfile: apps/device-service/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      edgex-core-common-config-bootstrapper:
+        condition: service_started
+        required: true
+      edgex-core-keeper:
+        condition: service_started
+        required: true
+      edgex-core-metadata:
+        condition: service_started
+        required: true
+      edgex-core-data:
+        condition: service_started
+        required: true
+      edgex-core-command:
+        condition: service_started
+        required: true
+    environment:
+      EDGEX_SECURITY_SECRET_STORE: "false"
+      SERVICE_HOST: device-service
+      # MQTT transport (network nodes, AGENTS.md section 79). Unset
+      # DEVICE_MQTT_BROKER_URL = transport not registered at all.
+      DEVICE_MQTT_BROKER_URL: tcp://device-mqtt-broker:1883
+      DEVICE_MQTT_TOPIC_ROOT: ${DEVICE_MQTT_TOPIC_ROOT}
+      DEVICE_MQTT_CLIENT_ID: ${DEVICE_MQTT_CLIENT_ID}
+      # Media devices (AGENTS.md section 81): frames are uploaded to the
+      # Devices API's Media Store; the device's value becomes the returned id.
+      DEVICE_MEDIA_UPLOAD_URL: http://api:${API_PORT}/media/edgex
+      DEVICE_MEDIA_UPLOAD_TIMEOUT_SECONDS: ${DEVICE_MEDIA_UPLOAD_TIMEOUT_SECONDS}
+      # the Devices API accepts the internal services by this token (access/guard.ts)
+      SERVICE_API_TOKEN: ${SERVICE_API_TOKEN}
+      # the EdgeX profiles / device lists: the aquarium's, then the demo's (a comma-separated list)
+      EXTRA_RES_DIR: /extra-res-aquarium,/extra-res
+    volumes:
+      - ${AQUARIUM_PATH}/extra-res:/extra-res-aquarium:ro
+      - ./extra-res:/extra-res:ro
+    networks:
+      - nexus-edge-demo-network
+
+networks:
+  nexus-edge-demo-network: {}
+
+volumes:
+  edgex-db-data:

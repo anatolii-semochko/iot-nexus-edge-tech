@@ -1,0 +1,60 @@
+---
+// The site footer (dark).
+import Logo from "./Logo.astro";
+import { LOCALES, LOCALE_SHORT, localizePath, type Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
+import { OWNER, LICENSE_NAME, LICENSE_URL, AUTHOR_GITHUB, AUTHOR_LINKEDIN, AUTHOR_EMAIL } from "../lib/owner";
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+const { locale, path } = Astro.props;
+const s = t(locale);
+const repoUrl = import.meta.env.PUBLIC_CORE_REPO_URL;
+---
+<footer class="dark site-footer">
+  <div class="wrap cols">
+    <div class="col">
+      <div class="brand"><Logo size={28} /> Nexus Edge</div>
+      <p>{s.footer.tagline}</p>
+    </div>
+    <div class="col">
+      <div class="head">{s.footer.product}</div>
+      <a href={localizePath("/platform/", locale)}>{s.nav.platform}</a>
+      <a href={localizePath("/solutions/", locale)}>{s.nav.solutions}</a>
+      <!-- the demo's own page (what it is, the ways in) - the header's button opens the demo itself -->
+      <a href={localizePath("/demo/", locale)}>{s.nav.demo}</a>
+    </div>
+    <div class="col">
+      <div class="head">{s.footer.developers}</div>
+      <a href={localizePath("/docs/", locale)}>{s.nav.docs}</a>
+      <a href={localizePath("/library/", locale)}>{s.nav.library}</a>
+      {repoUrl && <a href={repoUrl}>GitHub</a>}
+    </div>
+    <div class="col">
+      <div class="head">{s.nav.author}</div>
+      <a href={localizePath("/author/", locale)}>{OWNER}</a>
+      {AUTHOR_EMAIL && <a href={`mailto:${AUTHOR_EMAIL}`}>{AUTHOR_EMAIL}</a>}
+      {AUTHOR_LINKEDIN && <a href={AUTHOR_LINKEDIN} rel="me noopener">LinkedIn</a>}
+      {AUTHOR_GITHUB && <a href={AUTHOR_GITHUB} rel="me noopener">GitHub</a>}
+    </div>
+    <div class="col">
+      <div class="head">{s.nav.language}</div>
+      <div class="langs">{LOCALES.map((l) => <a href={localizePath(path, l)} hreflang={l} data-lang={l}>{LOCALE_SHORT[l]}</a>)}</div>
+    </div>
+  </div>
+  <div class="wrap"><div class="legal">&copy; {new Date().getFullYear()} <a href={localizePath("/author/", locale)}>{OWNER}</a> &middot; <a href={LICENSE_URL}>{LICENSE_NAME}</a> &middot; <a href={localizePath("/impressum/", locale)}>{s.footer.legal}</a> &middot; <a href={localizePath("/privacy/", locale)}>{s.footer.privacy}</a></div></div>
+</footer>
+
+<style>
+  .site-footer { color: var(--muted-on-dark); font-size: 15px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; padding-top: 48px; padding-bottom: 48px; }
+  .col { display: flex; flex-direction: column; gap: 10px; }
+  .col p { margin: 0; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text-on-dark); font-weight: 600; }
+  .head { color: var(--text-on-dark); font-weight: 600; }
+  a { color: var(--muted-on-dark); text-decoration: none; }
+  .legal { border-top: 1px solid var(--line-dark); padding-top: 20px; padding-bottom: 28px; font-size: 14px; }
+  .langs { display: flex; gap: 14px; font-family: var(--mono); }
+</style>

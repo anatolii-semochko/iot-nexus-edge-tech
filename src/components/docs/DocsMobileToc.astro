@@ -1,0 +1,58 @@
+---
+// The docs' "On this page" on a narrow screen (Starlight's MobileTableOfContents, kept as it is, wrapped -
+// the user's phone, 2026-11-07): only its button opens the list (the whole bar used to), and a find box
+// left of it - the page's text searched (lib/docsFind.ts, the desktop's column the same - DocsToc.astro).
+import Default from "@astrojs/starlight/components/MobileTableOfContents.astro";
+
+const LABEL: Record<string, string> = { en: "Find on this page", uk: "Пошук на сторінці", de: "Auf der Seite suchen", es: "Buscar en la página" };
+const PLACEHOLDER: Record<string, string> = { en: "Find", uk: "Пошук", de: "Suchen", es: "Buscar" };
+const NONE: Record<string, string> = { en: "Nothing found", uk: "Нічого не знайдено", de: "Nichts gefunden", es: "No se encontró nada" };
+const lang = (Astro.locals.starlightRoute.lang ?? "en").slice(0, 2);
+---
+{Astro.locals.starlightRoute.toc && (
+  <template id="ne-toc-filter">
+    <input class="ne-toc-filter" type="search" enterkeyhint="go" placeholder={PLACEHOLDER[lang] ?? PLACEHOLDER.en} aria-label={LABEL[lang] ?? LABEL.en} data-none={NONE[lang] ?? NONE.en} />
+  </template>
+)}
+<Default />
+
+<script>
+  import { attachFind } from "../../lib/docsFind";
+
+  const setup = () => {
+    const nav = document.querySelector<HTMLElement>("mobile-starlight-toc nav");
+    const details = nav?.querySelector<HTMLDetailsElement>("details");
+    const summary = details?.querySelector("summary");
+    const tpl = document.querySelector<HTMLTemplateElement>("#ne-toc-filter");
+    const content = document.querySelector(".sl-markdown-content");
+    if (!nav || !details || !summary || !tpl || !content || nav.querySelector(".ne-toc-filter")) return;
+    // only the button toggles - a tap on the rest of the bar (the current heading) does nothing
+    summary.addEventListener("click", (e) => {
+      if (!(e.target instanceof Element) || !e.target.closest(".toggle")) e.preventDefault();
+    });
+    const input = tpl.content.firstElementChild!.cloneNode(true) as HTMLInputElement;
+    nav.classList.add("ne-toc-bar");
+    nav.insertBefore(input, details);
+    const list = details.querySelector<HTMLElement>(".dropdown > ul");
+    if (!list) return;
+    const render = attachFind({
+      input,
+      list,
+      content,
+      onGo: () => (details.open = false),
+      onShow: () => {
+        if (!details.open) details.open = true;
+      },
+    });
+    // Starlight closes the list on a click outside it - the find box is outside: keep it open while typing
+    input.addEventListener("click", (e) => e.stopPropagation());
+    // back from the browser's cache: closed, the find box empty
+    window.addEventListener("pageshow", (e) => {
+      if (!e.persisted) return;
+      details.open = false;
+      input.value = "";
+      render();
+    });
+  };
+  setup();
+</script>

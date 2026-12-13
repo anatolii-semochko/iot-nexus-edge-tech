@@ -1,0 +1,12 @@
+{
+  "pagefind.clear_search": "Очистити",
+  "pagefind.load_more": "Показати ще",
+  "pagefind.search_label": "Пошук по документації",
+  "pagefind.filters_label": "Фільтри",
+  "pagefind.zero_results": "Нічого не знайдено для: [SEARCH_TERM]",
+  "pagefind.many_results": "Знайдено [COUNT] для: [SEARCH_TERM]",
+  "pagefind.one_result": "Знайдено [COUNT] для: [SEARCH_TERM]",
+  "pagefind.alt_search": "Нічого не знайдено для [SEARCH_TERM]. Показано результати для: [DIFFERENT_TERM]",
+  "pagefind.search_suggestion": "Нічого не знайдено для [SEARCH_TERM]. Спробуйте один із цих пошуків:",
+  "pagefind.searching": "Шукаю [SEARCH_TERM]..."
+}

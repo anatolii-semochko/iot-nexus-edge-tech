@@ -1,0 +1,70 @@
+---
+// The CO2 generator's volume before the reaction (the station article, 2026-12-12; the user's sketch
+// images/aquarium-content/co2-generator-volume.png): a generator on its own, filled for its pressure, beside
+// a station's generator filled to the brim - the shares from lib/co2Station.ts. Pure markup.
+import { charge, standalone, STATION_DEFAULTS } from "../lib/co2Station";
+import type { Co2VolumeLabels } from "../i18n/aquarium/co2-station";
+
+interface Props {
+  labels: Co2VolumeLabels;
+}
+const { labels } = Astro.props;
+
+const own = standalone(STATION_DEFAULTS.pressure).shares;
+const station = charge(1, STATION_DEFAULTS.fill).shares;
+const W = 600, H = 380, COL = 210, TOP = 20, BOT = 320;
+const pct = (x: number) => `${Math.round(x * 100)} %`;
+// the blocks from the bottom: the soda, the acid, the water, the space on top
+const blocks = (s: typeof own, top: string) => [
+  { label: labels.soda, share: s.soda, cls: "soda" },
+  { label: labels.acid, share: s.acid, cls: "acid" },
+  { label: labels.water, share: s.water, cls: "water" },
+  { label: top, share: s.empty, cls: "space" },
+];
+const column = (x: number, s: typeof own, top: string) => {
+  let y = BOT;
+  return blocks(s, top).map((b) => {
+    const h = b.share * (BOT - TOP);
+    y -= h;
+    return { ...b, x, y, h };
+  });
+};
+const X = [50, 340];
+const cols = [
+  { x: X[0], caption: labels.standalone, parts: column(X[0], own, labels.gas) },
+  { x: X[1], caption: labels.station, parts: column(X[1], station, labels.foam) },
+];
+---
+<figure class="vol-chart">
+  <figcaption>{labels.title}</figcaption>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={labels.title}>
+    {cols.map((c) => (
+      <g>
+        {c.parts.map((p) => (
+          <g>
+            <rect x={p.x} y={p.y} width={COL} height={p.h} class={p.cls} />
+            <text x={p.x + 12} y={p.y + p.h / 2 + 6} class="lbl">{p.label}</text>
+            <text x={p.x + COL - 12} y={p.y + p.h / 2 + 6} class="pct" text-anchor="end">{pct(p.share)}</text>
+          </g>
+        ))}
+        <rect x={c.x} y={TOP} width={COL} height={BOT - TOP} class="frame" />
+        <text x={c.x + COL / 2} y={BOT + 30} class="cap" text-anchor="middle">{c.caption[0]}</text>
+        <text x={c.x + COL / 2} y={BOT + 52} class="cap" text-anchor="middle">{c.caption[1]}</text>
+      </g>
+    ))}
+  </svg>
+</figure>
+
+<style>
+  .vol-chart { margin: 4px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .vol-chart figcaption { font-weight: 600; font-size: 16px; }
+  .vol-chart svg { width: 100%; max-width: 600px; height: auto; display: block; }
+  .soda { fill: #ffffff; stroke: #111; stroke-width: 1.5; }
+  .acid { fill: #fff6d5; stroke: #111; stroke-width: 1.5; }
+  .water { fill: #cfe2f3; stroke: #111; stroke-width: 1.5; }
+  .space { fill: #ffb54a; stroke: #111; stroke-width: 1.5; }
+  .frame { fill: none; stroke: #111; stroke-width: 2.5; }
+  .lbl { font-size: 15px; fill: #111; }
+  .pct { font-family: var(--mono); font-size: 15px; font-weight: 700; fill: #111; }
+  .cap { font-size: 15px; fill: var(--muted); }
+</style>

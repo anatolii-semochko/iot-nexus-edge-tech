@@ -1,0 +1,185 @@
+---
+// The aquarium articles' calculators (the user, 2026-12-12 - the stubs made real): "pipe" (the water path's pipe
+// size), "bio" (the biofilter), "pump" (the pump's working point, with its chart). The models - lib/aqCalcs.ts;
+// the labels - i18n/aquarium/calcs.ts. The fields' defaults here; the script computes and redraws.
+import type { CalcLabels } from "../i18n/aquarium/calcs";
+
+interface Props {
+  kind: "pipe" | "bio" | "pump";
+  labels: CalcLabels;
+  locale: string;
+}
+const { kind, labels, locale } = Astro.props;
+type Field = { name: string; label: string; value: number; min: number; max: number; step: number; group?: string };
+const P = labels.pipe, B = labels.bio, U = labels.pump;
+// the fields of each calculator (their defaults: a 300 l planted tank, 1000 l/h through the loop)
+const FIELDS: Record<string, Field[]> = {
+  pipe: [
+    { name: "flow", label: P.flow, value: 1000, min: 100, max: 10000, step: 50 },
+    { name: "level", label: P.level, value: 0.8, min: 0, max: 3, step: 0.1 },
+    { name: "npshr", label: P.npshr, value: 1.5, min: 0.5, max: 6, step: 0.1 },
+    { name: "in_length", label: P.length, value: 2, min: 0, max: 30, step: 0.5, group: P.intake },
+    { name: "in_elbows", label: P.elbows, value: 4, min: 0, max: 30, step: 1, group: P.intake },
+    { name: "in_bends", label: P.bends, value: 0, min: 0, max: 30, step: 1, group: P.intake },
+    { name: "in_valves", label: P.valves, value: 2, min: 0, max: 10, step: 1, group: P.intake },
+    { name: "in_devices", label: P.devices, value: 1, min: 0, max: 10, step: 0.1, group: P.intake },
+    { name: "out_length", label: P.length, value: 3, min: 0, max: 30, step: 0.5, group: P.discharge },
+    { name: "out_elbows", label: P.elbows, value: 4, min: 0, max: 30, step: 1, group: P.discharge },
+    { name: "out_bends", label: P.bends, value: 2, min: 0, max: 30, step: 1, group: P.discharge },
+    { name: "out_valves", label: P.valves, value: 2, min: 0, max: 10, step: 1, group: P.discharge },
+    { name: "out_devices", label: P.devices, value: 1, min: 0, max: 10, step: 0.1, group: P.discharge },
+  ],
+  bio: [
+    { name: "volume", label: B.volume, value: 300, min: 20, max: 5000, step: 10 },
+    { name: "feeding", label: B.feeding, value: 1, min: 0.2, max: 5, step: 0.1 },
+    { name: "protein", label: B.protein, value: 40, min: 20, max: 60, step: 1 },
+    { name: "temp", label: B.temp, value: 25, min: 15, max: 32, step: 1 },
+  ],
+  pump: [
+    { name: "volume", label: U.volume, value: 300, min: 20, max: 5000, step: 10 },
+    { name: "turnover", label: U.turnover, value: 4, min: 1, max: 15, step: 0.5 },
+    { name: "refHead", label: U.refHead, value: 3, min: 0.1, max: 20, step: 0.1 },
+    { name: "refFlow", label: U.refFlow, value: 1000, min: 100, max: 10000, step: 50 },
+    { name: "qmax", label: U.qmax, value: 3000, min: 100, max: 20000, step: 50 },
+    { name: "hmax", label: U.hmax, value: 6, min: 0.5, max: 30, step: 0.1 },
+  ],
+};
+const fields = FIELDS[kind];
+const groups = [...new Set(fields.map((f) => f.group ?? ""))];
+const note = kind === "pipe" ? P.note : kind === "bio" ? B.note : U.note;
+---
+<div class="aqcalc" data-kind={kind} data-labels={JSON.stringify(labels)} data-locale={locale}>
+  <form onsubmit="return false">
+    {groups.map((g) => (
+      <fieldset>
+        {g && <legend>{g}</legend>}
+        <div class="grid">
+          {fields.filter((f) => (f.group ?? "") === g).map((f) => (
+            <label><span>{f.label}</span><input name={f.name} type="number" min={f.min} max={f.max} step={f.step} value={f.value} /></label>
+          ))}
+          {kind === "bio" && !g && (
+            <label><span>{B.stocking}</span>
+              <select name="stocking">
+                <option value="light">{B.light}</option>
+                <option value="medium" selected>{B.medium}</option>
+                <option value="heavy">{B.heavy}</option>
+              </select>
+            </label>
+          )}
+        </div>
+      </fieldset>
+    ))}
+  </form>
+  <div class="out" data-out></div>
+  {kind === "pump" && <div class="chart" data-chart></div>}
+  <p class="note">{note}</p>
+</div>
+
+<script>
+  import { biofilter, pipeSizes, pumpPoint, pumpSvg, MEDIA } from "../lib/aqCalcs";
+
+  type L = Record<string, Record<string, string>>;
+  for (const root of document.querySelectorAll<HTMLElement>(".aqcalc")) {
+    const labels = JSON.parse(root.dataset.labels ?? "{}") as L;
+    const kind = root.dataset.kind;
+    const loc = root.dataset.locale;
+    const nf = (d: number) => new Intl.NumberFormat(loc, { maximumFractionDigits: d, minimumFractionDigits: d });
+    const u = labels.units;
+    const form = root.querySelector("form")!;
+    const out = root.querySelector<HTMLElement>("[data-out]")!;
+    const chart = root.querySelector<HTMLElement>("[data-chart]");
+    const num = (n: string) => {
+      const el = form.elements.namedItem(n) as HTMLInputElement;
+      const v = Number(el.value);
+      return Math.min(Number(el.max), Math.max(Number(el.min), Number.isFinite(v) ? v : Number(el.min)));
+    };
+    const row = (a: string, b: string, strong = false) => `<tr><th scope="row">${a}</th><td${strong ? ' class="hi"' : ""}>${b}</td></tr>`;
+    const update = () => {
+      if (kind === "pipe") {
+        const P = labels.pipe;
+        const side = (p: string) => ({ length: num(`${p}_length`), elbows: num(`${p}_elbows`), bends: num(`${p}_bends`), valves: num(`${p}_valves`), devices: num(`${p}_devices`) });
+        const r = pipeSizes({ flow: num("flow"), intake: side("in"), discharge: side("out"), level: num("level"), npshr: num("npshr") });
+        const f1 = nf(1), f2 = nf(2);
+        const parts = (s: ReturnType<typeof pipeSizes>["discharge"]["out"], ends: string) =>
+          [[P.partPipe, s.pipe], [P.partElbows, s.elbows], [P.partBends, s.bends], [P.partValves, s.valves], [ends, s.ends], [P.partDevices, s.devices]]
+            .filter(([, v]) => (v as number) > 0.005).map(([k, v]) => `${k} ${f2.format(v as number)} ${u.m}`).join(", ");
+        const up = r.intake.od > r.discharge.od ? ` - ${P.upNote}` : "";
+        out.innerHTML =
+          `<table class="res"><caption>${P.resultTitle}</caption><tbody>` +
+          row(P.dischargeRow, `${r.discharge.od} ${u.mm} (Ø ${f1.format(r.discharge.id)}), ${f2.format(r.discharge.out.v)} ${u.ms}`, true) +
+          row(P.intakeRow, `${r.intake.od} ${u.mm} (Ø ${f1.format(r.intake.id)}), ${f2.format(r.intake.inn.v)} ${u.ms}${up}`, true) +
+          row(P.loopRow, `${f2.format(r.loopHead)} ${u.m}`, true) +
+          row(`${P.whereTitle}: ${P.intakeRow.toLowerCase()}`, parts(r.intake.inn, P.partInlet)) +
+          row(`${P.whereTitle}: ${P.dischargeRow.toLowerCase()}`, parts(r.discharge.out, P.partOutlet)) +
+          `</tbody></table>` +
+          `<div class="scroll"><table class="all"><caption>${P.tableTitle}</caption><thead><tr><th>${P.pipe}</th><th>${P.inner}</th><th>${P.vel}</th><th>${P.loss}</th><th>${P.npsha}</th></tr></thead><tbody>` +
+          r.rows.map((x) => `<tr${x === r.discharge || x === r.intake ? ' class="pick"' : ""}><td>${x.od} ${u.mm}</td><td>${f1.format(x.id)} ${u.mm}</td><td>${f2.format(x.inn.v)} / ${f2.format(x.out.v)}</td><td>${f2.format(x.inn.total)} / ${f2.format(x.out.total)}</td><td>${f1.format(x.npsha)}</td></tr>`).join("") +
+          `</tbody></table></div>`;
+      } else if (kind === "bio") {
+        const B = labels.bio;
+        const stocking = (form.elements.namedItem("stocking") as HTMLSelectElement).value as "light" | "medium" | "heavy";
+        const r = biofilter({ volume: num("volume"), stocking, feeding: num("feeding"), protein: num("protein"), temp: num("temp") });
+        const f0 = nf(0), f1 = nf(1), f2 = nf(2);
+        out.innerHTML =
+          `<table class="res"><caption>${B.resultTitle}</caption><tbody>` +
+          row(B.fish, `${f0.format(r.fish)} ${u.g}`) +
+          row(B.feed, `${f1.format(r.feed)} ${u.g}`) +
+          row(B.tan, `${f2.format(r.tan)} ${u.g}`) +
+          row(B.surface, `${f2.format(r.surface)} ${u.m2}`, true) +
+          row(B.flow, `${f0.format(r.flow)} ${u.lh}`, true) +
+          `</tbody></table>` +
+          `<table class="res"><caption>${B.mediaTitle}</caption><tbody>` +
+          (Object.keys(MEDIA) as (keyof typeof MEDIA)[]).map((k) => row(B[k], `${f1.format(r.media[k])} ${u.l} · ${B.filterFrom} ${f1.format(r.filter[k])} ${u.l}`)).join("") +
+          row(B.filterRow, `${B.from} ${f1.format(r.filter.ring)} ${u.l} (${B.ring.toLowerCase()})`, true) +
+          `</tbody></table>`;
+      } else {
+        const U = labels.pump;
+        const x = { volume: num("volume"), turnover: num("turnover"), refHead: num("refHead"), refFlow: num("refFlow"), qmax: num("qmax"), hmax: num("hmax") };
+        const r = pumpPoint(x);
+        const f0 = nf(0), f1 = nf(1);
+        out.innerHTML =
+          `<table class="res"><caption>${U.resultTitle}</caption><tbody>` +
+          row(U.need, `${f0.format(r.need)} ${u.lh}`) +
+          row(U.needHead, `${f1.format(r.needHead)} ${u.m}`) +
+          row(U.point, `${f0.format(r.q)} ${u.lh}, ${f1.format(r.h)} ${u.m}`, true) +
+          row(U.share, `${f0.format(r.share * 100)} %`, true) +
+          row(U.spare, r.spare >= 0 ? `${f1.format(r.spare)} ${u.m}` : U.short, true) +
+          `</tbody></table>`;
+        if (chart) chart.innerHTML = pumpSvg(x, { flow: U.chartFlow, head: U.chartHead, pump: U.chartPump, loop: U.chartLoop, point: U.chartPoint, need: U.chartNeed }) +
+          `<div class="legend"><span class="k pump"></span>${U.chartPump}<span class="k loop"></span>${U.chartLoop}<span class="k pt"></span>${U.chartPoint}<span class="k need"></span>${U.chartNeed}</div>`;
+      }
+    };
+    form.addEventListener("input", update);
+    form.addEventListener("change", update);
+    update();
+  }
+</script>
+
+<style>
+  .aqcalc { display: flex; flex-direction: column; gap: 16px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: #fbfcfd; }
+  form { display: flex; flex-direction: column; gap: 12px; }
+  fieldset { margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: 8px; }
+  legend { padding: 0; margin-bottom: 6px; font-weight: 600; font-size: 15px; color: var(--text); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px 16px; }
+  label { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; font-size: 14px; color: var(--muted); }
+  input, select { font: inherit; font-size: 16px; color: var(--text); height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  .out { display: flex; flex-direction: column; gap: 14px; }
+  .out :global(table) { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .out :global(caption) { text-align: left; font-weight: 600; font-size: 16px; padding-bottom: 8px; }
+  .out :global(.res th) { text-align: left; font-weight: 400; color: var(--muted); padding: 7px 12px 7px 0; border-top: 1px solid var(--line); width: 46%; }
+  .out :global(.res td) { padding: 7px 0; border-top: 1px solid var(--line); }
+  .out :global(.res td.hi) { font-weight: 700; }
+  .out :global(.scroll) { overflow-x: auto; }
+  .out :global(.all) { min-width: 560px; }
+  .out :global(.all th), .out :global(.all td) { text-align: left; padding: 6px 10px 6px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .out :global(.all thead th) { color: var(--muted); font-weight: 500; border-top: none; }
+  .out :global(.all tr.pick td) { font-weight: 700; background: #fff6e0; }
+  .chart :global(svg) { display: block; width: 100%; max-width: 640px; height: auto; }
+  .chart :global(.legend) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .chart :global(.k) { display: inline-block; width: 22px; height: 0; border-top: 2.5px solid; margin-right: -8px; }
+  .chart :global(.k.pump) { border-color: #e08a00; }
+  .chart :global(.k.loop) { border-color: #1a8fb0; }
+  .chart :global(.k.pt) { width: 10px; height: 10px; border: none; border-radius: 50%; background: #16202b; }
+  .chart :global(.k.need) { border-top: 1.5px dashed #6b7785; }
+  .note { margin: 0; font-size: 13px !important; line-height: 1.5 !important; color: var(--muted) !important; }
+</style>

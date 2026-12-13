@@ -1,0 +1,51 @@
+# The heating systems' added buffer tanks (migrations/037_demo_heating_tanks.sql, 2026-10-29) - by
+# hand, small: "Buffer 7" (the hangar) and "Buffer 8" (the workshop). Virtual: simulated by
+# heating-control.
+deviceList:
+  - name: "ht-tank07-top-temp"
+    profileName: "NexusEdge-Example-Temperature"
+    description: "Buffer 7 - top-temp"
+    labels: [ "sensor" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.Temperature": 40 }
+
+  - name: "ht-tank07-middle-temp"
+    profileName: "NexusEdge-Example-Temperature"
+    description: "Buffer 7 - middle-temp"
+    labels: [ "sensor" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.Temperature": 37 }
+
+  - name: "ht-tank07-bottom-temp"
+    profileName: "NexusEdge-Example-Temperature"
+    description: "Buffer 7 - bottom-temp"
+    labels: [ "sensor" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.Temperature": 34 }
+
+  - name: "ht-tank08-top-temp"
+    profileName: "NexusEdge-Example-Temperature"
+    description: "Buffer 8 - top-temp"
+    labels: [ "sensor" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.Temperature": 40 }
+
+  - name: "ht-tank08-middle-temp"
+    profileName: "NexusEdge-Example-Temperature"
+    description: "Buffer 8 - middle-temp"
+    labels: [ "sensor" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.Temperature": 37 }
+
+  - name: "ht-tank08-bottom-temp"
+    profileName: "NexusEdge-Example-Temperature"
+    description: "Buffer 8 - bottom-temp"
+    labels: [ "sensor" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.Temperature": 34 }

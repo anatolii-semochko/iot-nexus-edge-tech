@@ -1,0 +1,134 @@
+---
+// The Factory section's main page (/solutions/factory/, 2026-11-19): the demo's metal shop - its seven zones and a
+// part's route, the shop live in the demo, the pages on the automation and its economics, what stays with people.
+// Texts - src/i18n/factory/pages-*.ts.
+import Site from "../layouts/Site.astro";
+import { Image } from "astro:assets";
+import { demoLink } from "../lib/demo";
+import { localizePath, type Locale } from "../i18n/config";
+import { factoryPages, FACTORY_SOURCES } from "../i18n/factory";
+import FactorySources from "../components/FactorySources.astro";
+import islandPic from "../assets/pictures/factory/factory-island.png";
+import shopPic from "../assets/pictures/factory/factory-shop.png";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const f = factoryPages(locale);
+const o = f.overview;
+const go = (to: string) => localizePath(to, locale);
+const demoUrl = demoLink(locale, "factory");
+---
+<Site locale={locale} path="/solutions/factory/" title={o.title} description={o.description} ogImage={islandPic}>
+  <section class="dark page-hero">
+    <div class="wrap hero-row">
+      <div class="hero-text">
+        <div class="eyebrow"><a class="title-link" href={go("/solutions/")}>{o.eyebrow}</a></div>
+        <h1>{o.title}</h1>
+        <p class="lead">{o.lead}</p>
+        <nav class="toc" aria-label={o.title}>
+          <a href="#route">{o.toc.route}</a>
+          <a href="#live">{o.toc.live}</a>
+          <a href="#pages">{o.toc.pages}</a>
+          <a href="#people">{o.toc.people}</a>
+        </nav>
+      </div>
+      <Image src={islandPic} alt="" widths={[440, 880]} sizes="(max-width: 900px) 80vw, 440px" class="hero-pic" loading="eager" />
+    </div>
+  </section>
+
+  <!-- the shop: seven zones, a part's route -->
+  <section id="route" class="blueprint section rule">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{o.route.eyebrow}</div>
+        <h2>{o.route.title}</h2>
+        <p class="lead">{o.route.lead}</p>
+      </div>
+      <Image src={shopPic} alt={o.route.picAlt} widths={[800, 1400, 2000]} sizes="(max-width: 1200px) 95vw, 1160px" class="wide-pic" />
+      <ol class="zones">
+        {o.route.zones.map((z) => (
+          <li class="card">
+            <h3>{z.title}</h3>
+            <p>{z.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="batch">{o.route.batch}</p>
+    </div>
+  </section>
+
+  <!-- live in the demo -->
+  <section id="live" class="section">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{o.live.eyebrow}</div>
+        <h2>{o.live.title}</h2>
+        {o.live.text.map((x) => <p class="plain">{x}</p>)}
+      </div>
+      <div class="actions"><a class="btn btn-primary" href={demoUrl}>{o.live.demo}</a></div>
+    </div>
+  </section>
+
+  <!-- the automation and its economics - their own pages -->
+  <section id="pages" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{o.pages.eyebrow}</div>
+        <h2>{o.pages.title}</h2>
+      </div>
+      <div class="grid-cards two">
+        <a class="card more" href={go("/solutions/factory/automation/")}>
+          <h3>{o.pages.automation.title}</h3>
+          <p>{o.pages.automation.text}</p>
+        </a>
+        <a class="card more" href={go("/solutions/factory/economics/")}>
+          <h3>{o.pages.economics.title}</h3>
+          <p>{o.pages.economics.text}</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- people -->
+  <section id="people" class="section top">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{o.people.eyebrow}</div>
+        <h2>{o.people.title}</h2>
+        <p class="lead">{o.people.lead}</p>
+      </div>
+      <ul class="checks">{o.people.points.map((x) => <li>{x}</li>)}</ul>
+      <FactorySources title={f.common.sources} items={FACTORY_SOURCES.overview} />
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 64px 0; }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
+  .hero-text { flex: 1 1 520px; display: flex; flex-direction: column; gap: 16px; }
+  :global(.hero-pic) { width: 100%; max-width: 440px; height: auto; border-radius: var(--radius); }
+  :global(.wide-pic) { display: block; width: 100%; height: auto; }
+  .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .toc a { padding: 6px 14px; border: 1px solid var(--line-dark-strong); border-radius: 999px; text-decoration: none; color: var(--soft-on-dark); font-size: 15px; }
+  @media (hover: hover) { .toc a:hover { color: var(--amber); border-color: var(--amber); } }
+  .rule { border-bottom: 1px solid var(--line); }
+  .top { border-top: 1px solid var(--line); }
+  .stack { display: flex; flex-direction: column; gap: 32px; }
+  .head { display: flex; flex-direction: column; gap: 12px; max-width: 820px; }
+  .plain { margin: 0; color: var(--muted); }
+  .zones { margin: 0; padding: 0; list-style: none; counter-reset: zone; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .zones li { counter-increment: zone; position: relative; padding-top: 44px; }
+  .zones li::before { content: counter(zone); position: absolute; top: 16px; left: 24px; font-weight: 700; color: var(--amber-on-light); }
+  .zones h3 { margin: 0; }
+  .zones p { margin: 0; }
+  .batch { margin: 0; max-width: 820px; font-size: 18px; }
+  .two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .more { border-left: 4px solid var(--amber); }
+  .checks { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 32px; font-size: 16px; line-height: 1.6; max-width: 920px; }
+  .checks li { position: relative; padding-left: 22px; }
+  .checks li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--amber); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

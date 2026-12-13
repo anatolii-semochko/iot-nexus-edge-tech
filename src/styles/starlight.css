@@ -1,0 +1,143 @@
+/* The docs (Starlight) in the site's design system - IBM Plex, the amber
+   accent, the ink / paper grounds (styles/global.css tokens). */
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "./chrome.css";
+
+:root {
+  --sl-font: "IBM Plex Sans", system-ui, sans-serif;
+  --sl-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --sl-color-accent-low: #3a2a05;
+  --sl-color-accent: #c77a00;
+  --sl-color-accent-high: #ffd58a;
+  --sl-color-black: #0a0e13;
+  /* the site's header (components/Header.astro, styles/chrome.css) */
+  --sl-nav-height: var(--header-h);
+  /* the menu button (a phone) - as tall as the language switcher next to it */
+  --sl-menu-button-size: 44px;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #ffe8bd;
+  --sl-color-accent: #9a5f00;
+  --sl-color-accent-high: #4a2e00;
+  --sl-color-white: #0e141b;
+  /* Starlight's "black" is the light ground in the light theme (the search
+     field, its dialog, the mobile "On this page") - the dark value above is
+     for the dark theme only */
+  --sl-color-black: #ffffff;
+  --sl-color-bg: #f5f7f9;
+}
+
+/* the guide's screenshots (scripts/sync-docs.mjs): the light or the dark one - by the site's theme */
+.sl-markdown-content .ne-shot {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 6px;
+}
+/* a phone's upright frame - two side by side (the light / dark one hidden by the rule below) */
+.sl-markdown-content .ne-shot-phone {
+  display: inline-block;
+  width: calc(50% - 0.75rem);
+  margin: 0 0.5rem 0.75rem 0;
+  vertical-align: top;
+}
+:root[data-theme="light"] .ne-shot-dark,
+:root[data-theme="dark"] .ne-shot-light {
+  display: none;
+}
+
+/* the site's dark header over the docs (components/docs/DocsHeader.astro):
+   Starlight's header frame without its padding and background */
+.page > .header {
+  padding: 0;
+  background: var(--ink);
+  border-bottom-color: var(--line-dark);
+}
+@media (max-width: 49.99rem) {
+  /* room for Starlight's menu button at the right edge - the language switcher 12px before it (as the
+     header's buttons on a desktop) */
+  [data-has-sidebar] .page > .header {
+    padding-inline-end: calc(var(--sl-nav-pad-x) + var(--sl-menu-button-size) + 12px);
+  }
+}
+/* Starlight's menu button on the dark header - as the language switcher */
+button.sl-menu-button,
+:root[data-theme="light"] button.sl-menu-button {
+  background-color: transparent;
+  color: var(--text-on-dark);
+  border: 1px solid var(--line-dark-strong);
+  border-radius: 8px;
+  box-shadow: none;
+  /* the icon in the middle of the larger button (--sl-menu-button-size) */
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+/* shown only where Starlight shows it (a phone) - a display of its own here would show it on a desktop too */
+@media (max-width: 49.99rem) {
+  button.sl-menu-button { display: flex; }
+}
+button.sl-menu-button svg {
+  width: 20px;
+  height: 20px;
+}
+button.sl-menu-button:has(~ :popover-open),
+:root[data-theme="light"] button.sl-menu-button:has(~ :popover-open) {
+  background-color: var(--line-dark);
+}
+
+/* The docs within the site's column (2026-11-07): the sections, the page and "On this page" between the
+   same edges as the header's row (--max, centered; --scrollbar - the script in components/Header.astro) */
+@media (min-width: 50rem) {
+  :root { --ne-gutter: max(0px, (100vw - var(--scrollbar, 0px) - var(--max)) / 2); }
+  .sidebar-pane { inset-inline-start: calc(var(--ne-gutter) + 24px - var(--sl-sidebar-pad-x)); }
+  .main-frame {
+    padding-inline-start: calc(var(--sl-content-inline-start) + var(--ne-gutter) + 24px - var(--sl-sidebar-pad-x));
+    padding-inline-end: var(--ne-gutter);
+  }
+}
+/* narrower: "On this page" gives up its width first (down to 13rem), then the page */
+@media (min-width: 72rem) {
+  :root { --ne-toc-width: clamp(13rem, 100% - var(--sl-content-width) - 3rem, var(--sl-sidebar-width)); }
+  .right-sidebar-container { width: var(--ne-toc-width); }
+  [data-has-sidebar][data-has-toc] .main-pane { width: calc(100% - var(--ne-toc-width)); }
+}
+
+/* the phone's "On this page" bar (components/docs/DocsMobileToc.astro): the filter, the button, the
+   current heading in one row; the list under the whole bar */
+mobile-starlight-toc nav.ne-toc-bar { display: flex; align-items: center; gap: 0.5rem; padding-inline-start: 1rem; }
+mobile-starlight-toc nav.ne-toc-bar details { flex: 1 1 auto; min-width: 0; }
+mobile-starlight-toc nav.ne-toc-bar summary { padding-inline-start: 0; border-bottom: 0; cursor: default; }
+mobile-starlight-toc nav.ne-toc-bar { border-bottom: 1px solid var(--sl-color-hairline-shade); }
+mobile-starlight-toc nav.ne-toc-bar .dropdown { position: absolute; inset-inline: 0; top: 100%; }
+.ne-toc-filter { flex: 0 1 8.5rem; min-width: 5.5rem; height: 2.1rem; padding: 0 0.6rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; background: var(--sl-color-black); color: var(--sl-color-white); font-size: var(--sl-text-sm); }
+.ne-toc-filter:focus { outline: none; border-color: var(--sl-color-accent); }
+.ne-toc-none { margin: 0; padding: 0.6rem 1rem; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+mobile-starlight-toc li[hidden] { display: none; }
+/* the find box's results: a section (its matches' count), then up to three snippets */
+.ne-toc-results { list-style: none; margin: 0; padding: 0.3rem 0; max-height: min(60dvh, 28rem); overflow-y: auto; overscroll-behavior: contain; }
+.ne-toc-results li { margin: 0; padding: 0.3rem 1rem; }
+.right-sidebar .ne-toc-results li { padding-inline: 0; }
+.ne-toc-results li + li { border-top: 1px solid var(--sl-color-hairline-shade); }
+.ne-toc-results a { display: block; text-decoration: none; }
+.ne-toc-section { color: var(--sl-color-white); font-weight: 600; font-size: var(--sl-text-sm); padding: 0.2rem 0; }
+.ne-toc-snippet { color: var(--sl-color-gray-2); font-size: var(--sl-text-xs); line-height: 1.4; padding: 0.25rem 0; }
+.ne-toc-snippet mark { background: var(--sl-color-accent-low); color: var(--sl-color-white); border-radius: 2px; }
+::highlight(ne-find) { background-color: color-mix(in srgb, var(--sl-color-accent) 28%, transparent); }
+::highlight(ne-find-current) { background-color: var(--sl-color-accent); color: var(--sl-color-black); }
+
+/* "Previous / Next" at the page's end: always one row of two columns (a phone stacked them - the user,
+   2026-11-09); "Next" stays in the right column when there is no "Previous"; smaller on a phone */
+.pagination-links { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.pagination-links > a[rel="next"] { grid-column: 2; }
+@media (max-width: 50rem) {
+  .pagination-links > a { padding: 0.7rem 0.75rem; gap: 0.35rem; }
+  .pagination-links .link-title { font-size: var(--sl-text-lg); }
+}
+/* Starlight's hover stuck after a tap on a phone */
+@media (hover: none) { .pagination-links > a:hover { border-color: var(--sl-color-gray-5); } }

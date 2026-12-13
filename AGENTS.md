@@ -7,18 +7,42 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
 
 ## 1. What the site is
 
-- A product site with a technical look: a home page of full-width
-  scrolling blocks (the first one dark, with Nexus Edge screenshots /
-  short videos), the platform's features, solutions built on it (the
-  aquarium first; green energy and heating as demos), a footer.
+- A product site with a technical look. The home page (content by
+  `../CONTENT_BRIEF.md`): a dark hero with the demo's screens; the
+  platform (its layers and what every system on it gets); what it makes
+  possible (green energy first, heating, the aquarium lower, other
+  industries and what comes to the demo); the learning from its own data;
+  the AI; the Library teaser (fixed packages); the open core (Apache-2.0)
+  and the demo - the only call to action. Its screens are the docs'
+  screenshots (`/docs-screens/`, synced from nexus-edge); its pictures -
+  3D renders in the Dashboard's style (`src/assets/pictures/`: the
+  Dashboard's folders plus the site's own - bus, flows, layers, autonomy;
+  since 2026-11-01 the island versions, as on the Dashboard:
+  aquariums-island, autonomy-island, bus-island, heating-seasons,
+  layers-night, flows-island (2026-11-01 - no studio ones left); the home
+  page's own (2026-11-04, ordinary transparent pictures): zoo-house (the
+  story), layers-stack (the six layers), slow-panorama (slow processes);
+  made by `../images/dashboard/v2/make_folder_renders.py`, `blender -b -P
+  make_folder_renders.py -- <scene> 1440 128`). **All the pictures'
+  decisions, templates and data are in `../images/dashboard/PICTURES.md`
+  - start every improvement or new picture from it, and keep it current.**
+  In short: the base for the folders' pictures (since 2026-11-01) is the
+  island (the platform in an open sea under a sky - autonomy, ecology,
+  economy; day or a light night); the Premises pictures' base is the
+  countryside (a meadow, a far forest, fields, an asphalt road, the town's
+  outskirts at the horizon); options on top per the picture's theme (sun,
+  clouds, moon, constellations, sea animals, snow...) as the user names
+  them; the camera and the platform's layout never change; keep the sun
+  and anything important inside the middle the Dashboard card shows.
 - Lower-level pages - the technical side of Nexus Edge (features to
   stress - from the content base, section 6).
 - **Docs** (`/docs`) - how to work with the system (help), in depth.
 - **Library** - the public catalog of DNPs (Device / Node / Process
   packages): generated from the Nexus Edge repo at build time.
 - **Demo** - links to the live panels at `demo.nexus-edge.tech` (a shared
-  read-only Nexus Edge instance with simulations, reset nightly - the
-  separate Nexus Edge Demo project).
+  read-only Nexus Edge instance with simulations - the separate Nexus Edge
+  Demo project; its database persists, the visitors' conversations are kept
+  a day).
 
 ## 2. Decisions (2026-10-17)
 
@@ -32,8 +56,42 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   every page.
 - SEO / AI search: sitemap, hreflang, JSON-LD (SoftwareApplication,
   Organization, FAQ where it fits), Open Graph / Twitter cards, `llms.txt`.
-- Hosting: the static build on Cloudflare Pages (or the demo's VPS behind
-  Caddy); DNS / proxy - Cloudflare. The demo NE - a small EU VPS, only its
+  Every page (2026-12-01) carries a base JSON-LD graph (`src/lib/jsonld.ts`):
+  WebSite, the page (WebPage; an Article for /solutions/, /hardware/, /why/;
+  a TechArticle for the guide), its author, the breadcrumbs - the site's
+  layout and the docs' `Head` override (`components/docs/DocsHead.astro`);
+  a page adds its own nodes beside it (the home, the author; the factory
+  automation page's FAQPage). The breadcrumbs name the sections above with a
+  page of their own (Solutions, Factory, Aquarium, Library). A page may pass
+  its picture (`ogImage`) - the link preview, 1200 wide JPEG, the meta tags
+  with its real size; else `/og-image.png`. The meta description - whole
+  sentences up to 160 characters (`src/lib/seo.ts`; the page's text is not
+  touched); in the guide a short one gets its section's name, and a title
+  another guide page has too gets its section's (`DocsHead.astro`).
+- English-only content (`ENGLISH_ONLY` in `src/i18n/config.ts`, 2026-12-01):
+  the Library's packages and READMEs are only in English (`lang="en"` on
+  them). Each language keeps its address and its interface (the visitor's
+  language is not lost - the user, 2026-12-01), but only the English page is
+  indexed: the language versions are canonical to it, `noindex, follow`, out
+  of the sitemap; hreflang en + x-default only, the English pages' sitemap
+  entries without alternates. `deploy/Caddyfile` redirects (301) any
+  `/en/...` to the root; a missing page under `/uk|de|es/` gets that
+  language's 404 (`views/NotFound.astro`, never indexed; the root's - the
+  docs' English one). The visitor's language (`components/LangMemory.astro`,
+  the site's layout and the docs' head): the switcher's choice is remembered
+  (localStorage `ne-lang`) and wins on every page - a link in another
+  language goes to the remembered one; a first visit to a language page takes
+  its language, to an English page - the browser's. README links to another
+  package are relative (`../<slug>/` - the page's language kept). The demo is
+  never indexed (its own X-Robots-Tag and
+  robots.txt); `deploy.sh` recreates Caddy when the Caddyfile changes.
+- Visit statistics (2026-12-01): Umami 3 on the server (`deploy/docker-compose.prod.yml` - `umami`, `umami-db`;
+  Caddy `STATS_DOMAIN`, default `stats.<SITE_DOMAIN>`, noindex); its secrets generated by `make-env.sh`; the
+  tracker (`components/Stats.astro` on the site and in the docs, the core's UI `index.html` for the demo) only
+  when `PUBLIC_UMAMI_WEBSITE_ID` / `UMAMI_DEMO_WEBSITE_ID` are set (Umami's Settings -> Websites); Do Not Track
+  respected; the privacy notice names it. Setup - `deploy/README.md` 6a.
+- Hosting: the static build on the demo's VPS behind Caddy (Contabo, EU); DNS - the
+  registrar NIC.UA (ns10-12.uadns.com, records in its cabinet - no Cloudflare). The demo NE - a small EU VPS, only its
   UI exposed.
 - Domains: `nexus-edge.tech` (site), `nexus-edge.tech/docs` (docs),
   `demo.nexus-edge.tech` (live panels).
@@ -57,14 +115,36 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
 - `/site-content` (Claude command, planned - stage E) - update the
   content from the Nexus Edge changes since the last sync, with the
   glossary and tone rules.
-- `/capture-screens` (iot `.claude/commands/`) - re-takes the screenshots
-  from the demo: `scripts/capture-screens.mjs` - every frame of
-  `scripts/screens.json` ({name, path, width, height, themes?, clickText?,
-  waitMs?, js?}) as an anonymous demo visitor (a fresh headless Chrome
-  profile, closed over CDP), into `src/assets/screens/<name>.png`
-  (`-dark` for a dark frame); `.env` `CAPTURE_DEMO_URL`,
-  `CAPTURE_CHROME_BIN`, `CAPTURE_DEBUG_PORT`. The NE UI is English only -
-  one frame serves every language. Videos - later.
+- `/capture-screens` (iot `.claude/commands/`) - re-takes the guide's screenshots (below), which are
+  the site's too (`/docs-screens/`, copied by `sync-docs.mjs`). The site's own set
+  (`scripts/capture-screens.mjs`, `src/assets/screens/`) was removed 2026-11-12 - nothing used it.
+- The core README's GIF (2026-11-12) - `scripts/capture-readme-gif.mjs`: a scripted walk (Dashboard,
+  the navigator, the energy field, heating, the AI Assistant) signed in as the guide's account, in English
+  and the light theme, into `NEXUS_EDGE_PATH/docs/readme/demo-walk.gif` (ImageMagick `CAPTURE_CONVERT_BIN`:
+  960 px, 160 colours, ~0.8 MB). The walk follows the demo's cards - change it with the demo.
+- The guide's screenshots (2026-10-31) - `scripts/capture-docs-screens.mjs`:
+  the frames of `NEXUS_EDGE_PATH/docs/guide/_screens/screens.json` ({name,
+  path, width?, height?, click?: [texts], js?, waitMs?, clip?: selector, scale?: a small clip rendered
+  larger and sharp})
+  from the demo, signed in (`CAPTURE_DOCS_USER` / `CAPTURE_DOCS_PASSWORD` -
+  the test account; the account's language set to English for the run and
+  put back), each in the light and the dark theme, as
+  `<name>-light.webp` / `-dark.webp` - one English set for every language.
+  A page writes `![caption](screen:<name>)`; sync-docs turns it into the two
+  images (shown by the theme, `starlight.css` `.ne-shot`) and copies them to
+  `public/docs-screens/` (gitignored).
+- The language switcher shows the flags (`src/assets/flags/` - the same as
+  the NE interface's, from the sevens projects).
+
+- `tools/ops-mcp/` (2026-11-04) - the operations MCP server `nexus-edge-ops`
+  (stdio, on the operator's machine): the local demo stack and the server
+  over SSH - containers' status and logs, restarts, read-only SQL, the
+  API's reads as the internal service, the EdgeX keeper, HTTP / TLS checks,
+  the link crawl of the site, deploys, the CPU picture (`ops_cpu`: cores,
+  steal, vmstat, D-state processes, containers). Typed tools, no free shell; changes
+  to the system itself - the instance's Nexus Edge MCP server. Its targets -
+  `tools/ops-mcp/targets.json` (gitignored; `targets.example.json`). The
+  tools and the setup - `tools/ops-mcp/README.md`.
 
 ## 5. Conventions
 
@@ -93,10 +173,94 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
 - `src/i18n/config.ts` - the locales, `localizePath`, `splitLocale`,
   `prefixedLocales` (the `[lang]` routes' static paths). `src/i18n/ui.ts`
   - the product pages' copy per language, one typed shape (a missing key
-  is a type error); draft copy until stage E.
+  is a type error). Home, Platform and Solutions: en and uk written
+  from `../CONTENT_BRIEF.md`; de and es translated from the
+  reviewed English (2026-10-31). Platform - the way a
+  value travels (a markup diagram), the layers with the demo's screens, the
+  stack, "where it goes next"; Solutions - energy and heating, the aquarium
+  (the light story signed by the author, `components/LightDayChart.astro` -
+  the light per day as the area under the curve, status badges Live /
+  Partly / Planned), the industries table and the AI's roles. Author
+  (`views/Author.astro`, a portfolio page): role, what was built, other
+  GitHub repos, skills, contacts; JSON-LD Person with sameAs from
+  `lib/owner.ts` (`.env` PUBLIC_AUTHOR_*); linked from the header, the
+  footer (an Author column, the copyright name) and the home's author line;
+  de and es translate its texts over `...en.author` (names, repos, tags).
+  Its e-mail - `PUBLIC_AUTHOR_EMAIL` (footer, Author, Equipment).
+  The author's documents (2026-12-12): `/author/documents/` (`views/AuthorDocuments.astro`, texts
+  `i18n/documents.ts`) - the specialist diploma with its supplement, the 1990 - 1991 radio electronics
+  and informatics awards, the music school; each the original's photo (`assets/documents/*.jpg`,
+  straightened from the user's photos and cropped to the page's own edges - the wooden table in the corners (a
+  cut-out onto black was tried and dropped, the user), the diploma's series and numbers painted over) beside its text
+  (uk - the documents' own words, en / de / es - the translation). A block with the diploma's thumbnail
+  under the Author page's education links to it.
+- The site's navigation (2026-12-12, before the release - the link graph checked from the home page, the main
+  content's links only): every page within two clicks; `/hardware/` (`views/HardwareHub.astro`, texts
+  `i18n/hardware/hub.ts` + ui.ts `solutions.hardware`) - the hub above the boards' pages (how to choose, the
+  four boards, side by side, the prototypes on perfboard, further), the boards' and the control unit's eyebrows
+  link back to it, the home's "01 / Field" card and the Solutions page's hardware title lead to it; the home
+  shows the metal shop beside heating and the aquarium (`home.factory`); `/demo/` - the ways in (`demo.places`,
+  each a lib/demo.ts target), linked from the footer and the home's demo card (the header's button opens the demo
+  itself); the Solutions page's aquarium block links the hub's sections (`#directions`, `#build`, `#light`,
+  `#autonomy`, `#calibration`), not every page; the aquarium pages' side list splits the articles - the physical
+  build (`BUILD_SLUGS`) and the light; the services and their calibrations link each other (aquarium/index.ts
+  `SCHEME_LINKS`). `scripts/check-lang.mjs` reads the documents, the hardware hub, the control unit and the
+  factory too.
+- The pages behind the home's "What Nexus Edge is" block (2026-11-05; the
+  author promoted softly, Nexus Edge first): `/why/` (`views/Why.astro`),
+  `/capabilities/` (`views/Capabilities.astro`, slogan B, statuses Live /
+  Possible / Planned), `/integrations/` (`views/Integrations.astro` - the
+  buses, the AI, external control: the object as a managed node over MCP /
+  API), `/your-equipment/` (`views/Equipment.astro`, slogan C - retrofit
+  of old equipment and objects from scratch); each with its own i18n
+  folder `src/i18n/<page>/{types,en,uk,es,de,index}.ts`; their 3D pictures
+  `capabilities-bus` / `-scale`, `integrations-hub`, `equipment-retrofit`.
+  The home (slogan A): the block's three cards lead to them, its picture
+  floats in the right column; the six-layers picture without layer marks.
+- One header everywhere: the docs render the site's dark
+  `components/Header.astro` (`docs` mode) through Starlight's Header
+  override `components/docs/DocsHeader.astro`; its tokens and classes are in
+  `styles/chrome.css`, imported by `global.css` and `starlight.css`
+  (`--sl-nav-height: var(--header-h)`, Starlight's menu button restyled -
+  44px, as the language switcher, at the right edge, 12px after it). The
+  same row everywhere (the `.wrap`, centered `--max`), `--header-h` 64px -
+  the demo's header height, scrolled or not (2026-11-07: a header shrinking
+  on scroll left a gap under it - dropped). A desktop: fixed at the top (a
+  spacer keeps the page below it), one row - 761..1023px the mark without
+  the name and the flag without the code, tighter; a phone: the brand's
+  row (the flag only) goes up with the page, the sections' row stays at the
+  top - the header fixed (as the docs') and moved up by a scroll-driven
+  animation (`animation-timeline: scroll()`, the compositor's - a sticky
+  header with a negative top shook while scrolling) by the scroll's own
+  amount up to `--row1` (the sections' row's offset), the space under it
+  `--header-total` (both measured by the script, a ResizeObserver, written
+  only on a change) - nothing opens between them over the dark / light
+  blocks; the timeline in a rule of its own (the minifier folded it into
+  the `animation` shorthand, which Chrome drops); no scroll-driven
+  animations - sticky. The sections' row swiped without a scrollbar. The demo button - "Demo"
+  (`nav.demoShort`) up to 1023px. The docs within the site's column:
+  the sidebar and the page shifted by `--ne-gutter` ((100vw - scrollbar -
+  --max) / 2; `--scrollbar` - the script in Header.astro); narrower - "On
+  this page" first (`--ne-toc-width`: 13rem .. the sidebar's width), then
+  the page. The search
+  and the theme are on top of the docs' sidebar
+  (`components/docs/DocsSidebar.astro`); on narrow screens the sections are
+  in the mobile menu (`components/docs/DocsMobileMenuFooter.astro`). The
+  sections - one list, `lib/nav.ts`.
+- `styles/starlight.css`: `--sl-color-black` is dark only in the dark
+  theme - Starlight uses it as the light ground in the light theme (the
+  search field, its dialog). Starlight's missing UI strings (the search
+  results in uk and de) - `src/content/i18n/<lang>.json`.
+- Links: no "read more" texts and no underlines - a whole card (`a.card`,
+  `a.block`), a section's title (`.title-link`) or a screenshot
+  (`a.shot-link`) leads further (`styles/global.css`). Home's cards lead to
+  the Platform's anchors (`#flow`, `#gateway`, `#model`, `#processes`,
+  `#alerts`, `#people`, `#operations` - by screenshot, the same in every
+  language), Solutions' anchors and the guide's pages; Platform's and
+  Solutions' blocks lead to the guide's pages.
 - Routes: `src/pages/<page>.astro` (en) and `src/pages/[lang]/<page>.astro`
   are one-line wrappers of `src/views/<Page>.astro` (Home, Platform,
-  Solutions, Library, LibraryItem, Demo) - one view per page for every
+  Solutions, Library, LibraryItem, Demo, Author) - one view per page for every
   language.
 - `src/layouts/Site.astro` - the head (title, description, canonical,
   hreflang + x-default, Open Graph, JSON-LD), the header, the footer, the
@@ -105,6 +269,15 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
 - `src/components/` - `Logo` (concept 01 "Nexus node"), `Header` (on a
   phone the sections scroll sideways under the brand), `LanguageSwitcher`
   (a native `<details>` menu - no script to open), `Footer`.
+- The logo in 3D (2026-11-12, replaces the two-tone one of 2026-11-01): the yellow hub, three blue
+  nodes, white connectors darkening to their ends - one image for every ground (`src/assets/logo-3d-blue.png`,
+  `Logo.astro`); rendered by `../images/dashboard/v2/make_folder_renders.py` scene `logo-single` (the model
+  `ne_logo_blue`, the pictures' connections standard - `../images/dashboard/PICTURES.md` 13). The flat one in
+  the same colours: `src/assets/logo-mark.svg` (the docs' logo) and `public/favicon.svg`; `favicon.ico`,
+  `apple-touch-icon.png` and the logo in `og-image.png` from the 3D render. The demo uses the same
+  (nexus-edge `apps/ui/src/assets/brand/mark-3d.png`). The demo's logo links back here (`HOME_URL`/`HOME_LANGS` in
+  `demo/.env`); the site's demo links stay in the same tab (the user,
+  2026-11-01).
 - `src/styles/global.css` - the design tokens (design B "Blueprint": light
   pages on a blueprint grid, dark hero / footer; IBM Plex via fontsource -
   no third-party font requests); `src/styles/starlight.css` - the docs in
@@ -114,7 +287,108 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   `node.yaml` supports / devices by role, `docs/README.md` (marked); the
   slug - the catalog id; "Source" links - `PUBLIC_CORE_REPO_URL` /
   `PUBLIC_CORE_REPO_BRANCH`. Only the public CORE.
+  A package page also shows its other documents under the README, each under
+  its anchor - `docs/wiring.md` (#doc-wiring), `firmware/README.md`
+  (#doc-firmware), `pcb/README.md` (#doc-pcb), whichever exist (2026-12-01).
+  Their relative links are rewritten (marked `walkTokens`): a rendered
+  sibling document - its anchor; the package's own png / jpg / webp / svg /
+  gif / pdf / zip / csv - `/library-files/<slug>/<path>` (copied into the
+  build by `pages/library-files/[...path].ts`, only the linked ones);
+  another package's `docs/README.md` - its page; code and folders - the
+  source repo (`tree` / `blob`).
+- The docs (`/docs`) - generated from the Nexus Edge repo's user guide
+  (`NEXUS_EDGE_PATH/docs/guide`, translations in `docs/guide/<lang>/`) by
+  `scripts/sync-docs.mjs` (npm `prebuild` / `predev`) into
+  `src/content/docs/docs/` and `src/content/docs/<lang>/docs/` (gitignored);
+  a missing translation - Starlight's English fallback; the guide is a tree
+  (a folder - a section, `order` in the front matter -> `sidebar.order`);
+  the sidebar - `src/lib/guideSidebar.mjs` (astro.config): a group per
+  section labelled by its index's title in every language, "Overview"
+  first, then by `order`.
+- The projects' guide parts (2026-11-10) - `GUIDE_PARTS` (comma-separated
+  `docs/guide` dirs, relative to the site; the deploy mounts the aquarium repo
+  and passes `/aquarium/docs/guide`): copied over the core's guide (pages,
+  translations, `_screens`); `capture-docs-screens.mjs` reads each part's
+  `_screens/screens.json` and saves its frames beside it.
+- The site's own docs pages (2026-11-01) - `docs-overlay/` (the guide's
+  tree, `<lang>/` translations), copied over the guide by sync-docs: the
+  core knows no demo, so pages about the demo live here. A link
+  `[text](demo:<query>)` becomes `PUBLIC_DEMO_URL/<query>` (no demo URL -
+  the text alone). Now: `getting-started/roles.md` - the guest (a public
+  page), the owner, the operator, the engineer, the administrator, each with
+  its demo link `?account=visitor|owner|energy|heating|engineer|admin`
+  (demo migration 033's guest roles, all read only).
+- The links into the demo (2026-11-03): only through `src/lib/demo.ts`
+  `demoLink(locale, target)` - `DEMO_TARGETS` (home, energy, ledger,
+  heating, aquarium, aquariums, weather, ai, processes, library): each the
+  demo's page (`#/<route>`), the guest role that opens it (`?account=`) and
+  what it shows (`expect`); the page's language goes along (`lang=` -
+  nexus-edge reads it). The header, the footer, the home, the author, the
+  demo page - `home` (the admin's view - everything); Solutions - energy,
+  heating, aquarium; the aquarium pages - aquariums / aquarium; the docs'
+  `demo:` marks get `lang=` from sync-docs. `npm run check:demo-links`
+  (`scripts/check-demo-links.mjs`, after a build) opens every distinct demo
+  link of `dist/` as a fresh visitor and checks the page, the guest role,
+  the language and the `expect` text - run it after changing the demo's
+  Dashboard or roles (the cards' ids are the demo's data).
 - `src/pages/robots.txt.ts`, `src/pages/llms.txt.ts` - by `SITE_URL`.
+- The hardware pages (2026-11-07): `/hardware/stm32/`, `/hardware/esp32/`, `/hardware/raspberry-pi/` (with
+  `#server`) in every locale - what it is, its job in Nexus Edge, the Library's packages on it, the other
+  hardware; texts `src/i18n/hardware/`, the view `views/Hardware.astro`. Filled 2026-11-07: the pictures
+  (`src/assets/hardware/*.webp` - the user's collection `../images/content/`, trimmed, the dirty
+  backgrounds whitened, the wires / marks painted out), a specifications table side by side (Pi 4 / Pi 5,
+  Blue Pill / Black Pill, ESP32 / ESP32-S3 - checked against the datasheets), sections (points, chips -
+  the interfaces, pictures, cards - the variants), the datasheets (raspberrypi.com, st.com, espressif.com
+  - st.com refuses bots, the link checker sees 000). The story and practice sections (twice the first
+  text), "When to choose" on STM32 / ESP32 and "Which one to choose" on the Pi; `below` / `wide` pictures
+  (the pinouts, the STM32 family chart - redrawn from `../images/content/STM32/stm32-family-source.html`
+  at DPR 2, no watermark). "How a node is made" (`stages`): a wide 3D render per page - chip, board, open
+  case (the ESP32's - the drone's lower body with its camera), at its place - from
+  `../images/dashboard/v2/make_folder_renders.py stages-<kind>`; the webp cut by the alpha bbox (4 %)
+  with the edges' alpha faded (the shadow catcher's faint pixels otherwise show a rectangle). The page's
+  sections are tighter than the product pages' (40px; no paragraph margins at a block's edges).
+  `/platform/#node` - "The node and its firmware" (layer 0, right after the value's way): six parts (reads,
+  acts, stays safe, talks over a bus, firmware, a twin) - two paragraphs and component chips each, facts
+  from the nodes' firmware (AHT20 / BMP280 / DS18B20, PCA9685 + INA226, the watchdog's 2 s); a 3D
+  diorama per part (`make_folder_renders.py node-<id>`, `src/assets/platform/node-<id>.webp`, cut and
+  faded like the stages), the three hardware cards under them (`ui.ts` `platform.node`).
+  The rest of `/platform/` (2026-11-11) - its texts in `src/i18n/platform/` (`types.ts`, uk the original,
+  en / de / es, `sources.ts`): the value's way with every step a link (devices -> /your-equipment/, nodes
+  #node, buses #node-bus, gateway #gateway, the bus #bus; the readers - #processes #model #people,
+  /integrations/#ai), one value's journey (25.8 C in an aquarium), the layers #gateway #model #bus
+  #processes #people in the home's order and numbers (the home's `layerLinks` lead to the same anchors),
+  #operations with the stack box (containers by groups, outside / people) instead of a screenshot, Sources.
+  `/solutions/#hardware` - "What Nexus Edge runs on": the two layers, how to choose, the three pages
+  (`ui.ts` `solutions.hardware`).
+  Links inside a translated text - `lib/linkText.ts` `linkParts`: `[words](/site/path/)` (localized) or
+  `[words](demo:<DEMO_TARGETS key>)` (the demo's page in its role); the home's facts use it.
+- The control unit article (2026-12-01): `/hardware/control-unit/` - an industrial-grade controller on a budget
+  (a Raspberry Pi, a 24 V supply with a battery, the Raspberry Control Board and its cross-supervising control
+  node, the parts' prices, the perfboard prototype). Its own view `views/ControlUnit.astro` and texts
+  `src/i18n/control-unit/` (en, uk, de, es), `sources.ts`; the pictures
+  `src/assets/control-unit/` (the board's KiCad renders from the core's node docs, the prototype photos, the
+  supply and battery cleaned of the sellers' marks), the pulse video `public/media/control-unit/` (a 1 s
+  WebM / MP4 loop at the LED's real 1 Hz, autoplay muted). Linked from `/solutions/#hardware` (a fourth
+  card) and the hardware pages' "other hardware".
+- The legal pages (2026-11-07): `/impressum/` (the legal notice) and `/privacy/` (the privacy policy) in every
+  locale, the text in German and English (the German first on `/de/`) - `src/lib/legal.ts`, the view
+  `views/Legal.astro`; the provider's data in `lib/owner.ts` (`AUTHOR_LEGAL_FORM`, `AUTHOR_LEGAL_ADDRESS`, the
+  e-mail - `PUBLIC_AUTHOR_EMAIL`); linked from the footer's bottom line. The privacy text states the facts of
+  deploy/ (Caddy without an access log, the demo's session cookie and container logs, the AI provider, the
+  backups' 14 days) - change it with them.
+- The uptime check (2026-11-07, `.github/workflows/uptime.yml`): every 30 minutes from GitHub - the site, the
+  demo's panel, `/api/health`, the processes' newest heartbeat (a guest session), the TLS certificates
+  (>= 14 days); a failed run - GitHub's e-mail to the account that last changed the schedule. It runs from
+  the default branch (`main`); the addresses - repository variables `UPTIME_*`.
+- The link preview and the icons (2026-11-07): `public/og-image.png` (1200 x 630 - the logo, the name, the
+  layers picture; its source in `ne-development/images/current/tech/og/`), `favicon.ico` (16 / 32 / 48) and
+  `apple-touch-icon.png` (180) from the 3D logo; `og:image` / `twitter:image` in `layouts/Site.astro` and in
+  Starlight's `head` (astro.config.mjs) - absolute, by `SITE_URL`.
+- Search engines (2026-10-31): closed unless `PUBLIC_SEARCH_INDEXING=on`
+  (`src/lib/indexing.ts`) - `robots.txt` Disallow, a robots `noindex` meta
+  on every page (Starlight's too, `astro.config.mjs` `head`), no sitemap
+  link; in production `deploy.env` `SEARCH_INDEXING` sets it and Caddy's
+  `X-Robots-Tag` (the site and the demo). No password.
 - `src/assets/screens/` - real NE screens (optimized by astro:assets),
   from the demo (`/capture-screens`): `dashboard`, `aquarium-panel`,
   `ai-assistant` (a showcase conversation).
@@ -137,12 +411,136 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   ("demo"); the UI image copies the aquarium's plugins, then the demo's
   (`apps/ui/Dockerfile`, a second named build context).
 - Stack `nexus-edge-demo` (UI 8082, API 3123 - `.env`), `make up-all`.
-- `DEMO_MODE=true`: every visitor - the read-only `demo` account with an
-  anonymous visitor id; the admin signs in at `/#/login`. The AI for
-  visitors (`DEMO_AI_ENABLED`) - reading tools only, a shared daily budget
-  (`DEMO_AI_DAILY_TOKENS`); the visitors' conversations are removed nightly
-  (`DEMO_RESET_AT`); logs kept `LOG_RETENTION_DAYS`, raw samples
-  `SAMPLES_RETENTION_DAYS`.
+- The UI with live reload (2026-11-09): `make ui-dev` (`scripts/ui-dev.sh`) - Vite's dev server over
+  nexus-edge's `apps/ui` on `UI_DEV_PORT` (8092), the aquarium's and the demo's plugins linked into
+  `.ui-dev/plugins` (as the Dockerfile copies them), `/api` and `/ws` through the running stack's UI
+  (`UI_PORT`). A change in apps/ui, devices/ or a plugin shows at once - rebuild the `ui` image only to
+  ship. nexus-edge's `vite.config.mjs` reads `UI_PLUGINS_DIR`, `UI_DEV_PROXY`, `UI_DEV_PORT`.
+- The navigator's tab before a person chose one (2026-12-01): `NAVIGATOR_DEFAULT_TABS` in `demo/.env`
+  (the `VITE_NAVIGATOR_DEFAULT_TABS` build arg) - comma-separated by priority, each a building's title,
+  `tree` or `zones`; the first one the person has, else the tree (the demo: the owner's house first). A tab
+  the person clicked is kept (`chosen` in `nexusedge.navigator`) and wins. The demo's UI theme - `dark`
+  (`DEFAULT_THEME`, the core's AGENTS.md).
+- The Dashboard navigator (2026-11-09, `plugins/demo-navigator`, `demo.navigator`, migration 047 - under
+  the root's cards, for every role): one component, three modes kept in the browser - a tree with a
+  part-of-a-word filter and the 5 recent cards, the zones as strips, a map of the buildings' storeys
+  (`maps.js`: a building by its titles in the tree, its storeys top first). A storey is a picture of its
+  block (iot `images/dashboard/v2` `storey_block()`, scenes `storey-*`) with its hot spots - the rooms'
+  floors and the aquariums projected by the same render into a JSON beside it; a hover names a room, a click
+  opens its card (an aquarium - its room's `aquarium.dashboard` card). Status dots - the worst of a card's
+  own process and everything under it (`useProcessesLiveState`). A new storey: a `storey-*` scene with
+  `rooms=` in its cells' order, the webp + JSON into `ui/assets/`, a line in `maps.js`. A card opens
+  through the app's router (`useAppNavigate` from core `src/navigation.js`, 2026-11-11), not
+  `location.hash` - every card gets a history entry of its own, so Back returns to the place left.
+- The header's and the footer's name - `PROJECT_NAME=Nexus Edge` (demo `.env`, `.env.example`).
+- The roles (`migrations/033_demo_roles.sql`, objects by names): Energy
+  operator, Heating operator (their plants operated, the Ledger and the
+  weather viewed), Aquarium keeper, Owner (everything viewed, no
+  simulation), Engineer (everything configured, the simulation, library,
+  backups), Administrator (built in). The guest's package - view only, each
+  with a link name for the site: Guest - Visitor (`visitor`: the weather and
+  the aquariums only - the visitors' start), Energy operator (`energy`),
+  Heating operator (`heating`), Owner (`owner`), Engineer (`engineer` - with
+  the simulation), Administrator (`admin` - everything viewed, the Users and
+  the Service pages too - a visitor sees the functions; a real system gives
+  no one these on view). `035_demo_roles_by_process.sql` (2026-10-28): the
+  operators by their processes (a process's row covers the installations it
+  uses - nexus-edge `access/usage.ts`; the heating operator 63 rows -> 6);
+  three more roles and their guest's versions - Lease manager (the Ledger
+  operated, the field and the weather viewed; `lease`), Tenant (Unit 2.01 -
+  the room operated, its meter viewed; `tenant`), Dispatcher (everything
+  viewed, the messages; `dispatcher`); Service on view for the guest's
+  engineer. Their pages (`034_demo_role_pages.sql`):
+  the operators - Dashboard, AI Assistant, Docs, messages; the keeper and
+  the owner - also Library; the engineer - all; the guest's - no messages,
+  the Visitor - the Dashboard only (no menu), the guest's engineer / admin -
+  every page. `045_demo_staff.sql` (2026-11-06): the Service technician -
+  every installation viewed, operated, configured (maintenance,
+  calibrations, tests), no simulation, no Service section, no Simulator page;
+  its guest's version (`service`); a fictional staff - one person per
+  people's role (j.weber energy, l.hoffmann heating, m.schneider aquariums,
+  t.becker owner, d.wagner engineer, m.klein service technician - the
+  maintenance process acts for him, s.fischer lease, e.yilmaz tenant, k.wolf
+  dispatcher); they cannot sign in (a hash bcrypt never matches - the admin
+  may set a password in Users). The guest's administrator sees Users
+  without e-mails (nexus-edge: the guest never gets them).
+- The service visits (`046_demo_maintenance.sql`, `plugins/demo-maintenance/`
+  - the demo's own process kind, 2026-11-06): "Service visits" (System
+  group) acts for m.klein (nexus-edge "Acts as" - his rights, his name on
+  what it records) - Monday and Thursday from 09:00 Europe/Berlin (config
+  `visits`), every simulated aquarium: the due water tests (the model's KH /
+  NO3 / NH4 / pH at the kits' resolution; GH / NO2 / PO4 / Fe - the last
+  test's value or `unmodeled`), the due probe calibrations, the UV lamp /
+  cartridges / CO2 cylinder / bio-filter / fertilizer bottles due before
+  the next visit (or in a warning), the circulation flow's calibration when
+  the control warns it isn't (the control's sweep, after the bio-filter;
+  2026-11-07), a new dosing module's calibration (the
+  bottles' levels a portion at a time - the next portion once the dosing
+  process has recorded the last point, `levelCal.pending` all 0, 2026-11-13 -
+  then the pumps, then fertilizer). A probe calibration is recorded as the
+  wizard records it (`calibrationData`: each point the probe's reading with a
+  small drift and the reference, slope / offset; demo 057 converted the
+  earlier bare values). The
+  physical part - the aquarium's simulation actions, then the dashboard's
+  command. The tests and the calibrations - what runs out before the
+  next visit (the aquarium's `services.testIntervals` /
+  `calibrationIntervals`), so no reminder waits for a visit. Realistic: `lateShare` of the visits a day late, `leaveShare` of
+  the items (never an error) left to the next visit - by the date, the same
+  on a restart. A visit - a queue of steps a few a tick (`stepsPerTick`),
+  the waits between ticks. Metrics: `lastVisit` (done / left / failed),
+  `nextVisit`, `running`; "Acts as" not set - a warning. At the end of a
+  visit he looks through the notifications (`readNotifications`,
+  2026-11-07): the resolved ones he sees marked read (his name in Logs),
+  the active stay unread - the header's counters show what came since the
+  last visit; the simulations' are not his (nexus-edge: quiet without
+  simulation.view). A local test account `claude-test`
+  (Administrator) - its password in `demo/.env` (TEST_USER_*; local only).
+- The Dashboard's overviews (`036_demo_dashboard_overviews.sql`,
+  2026-10-29; nexus-edge migration 100 - the cards' three kinds): the
+  earlier seeds' block cards ('component' then) converted to avatars (on a
+  new database they come in after the core's conversion); an "Overview"
+  component under the Energy folder's blocks (`energyField.overview` - the
+  Energy Field) and under the Heating folder's (`heatingControl.overview` -
+  every heating system together, a mockup).
+- The heating systems' storage balanced (`037_demo_heating_tanks.sql`,
+  2026-10-29): 30..50 l of buffer per kW of the heat pumps keeps their
+  cycles long - "Buffer 7" (800 l) in the hangar, "Buffer 8" (800 l) in the
+  workshop, in each system's storage group; a new simulated tank starts at
+  its neighbours' average (heating-control); their EdgeX devices -
+  `extra-res/devices/heating-tanks-devices.yaml` (by hand; the estate's
+  file is generated by `scripts/gen-estate.py`).
+- The heating planner (`038_demo_heating_planner.sql`, 2026-10-29; nexus-edge
+  heating-planner P1): "Heating Planner" on the Energy Ledger for every
+  heating system; each heating follows it (`plannerProcessId`), the Ledger
+  takes its planned electricity (`heatingPlannerProcessId`); the defaults
+  (0.5 K comfort margin, 60 % modulation).
+- The heating plan's card (`039_demo_heating_plan_card.sql`, 2026-10-29): the
+  `heatingPlanner.plan` avatar "Plan" after the systems in the Heating folder;
+  every role with a heating's row views the planner too.
+- The plan's strategies (`040_demo_heating_planner_control.sql`, 2026-10-29): a
+  role that operates a heating (control) controls the planner too - it
+  switches the plan's strategy.
+- The heating planner's AI (`041_demo_heating_plan_ai.sql`, 2026-10-29): its
+  assistant (Config / Control: Confirm) and its Heating Plan from 06:30
+  every 2 hours (after the Ledger's Day Plan); its Summary on the plan's page.
+- The overviews untitled (`042_demo_overviews_untitled.sql`, 2026-10-30): the
+  Energy and the Heating folders' overview cards - their frame's `title` off.
+- The weather's scene on the width (`043_demo_weather_scene_width.sql`,
+  2026-10-30): the Weather cards open on the visible width (the scene is a
+  page to scroll), not shrunk into the height.
+- The System pages on the width (`044_demo_system_pages_width.sql`,
+  2026-11-01): the nodes' list opens on the visible width, as the
+  processes and the logs - edge to edge, no frame (nexus-edge `dc-page`).
+- The visitors - the core's guest (2026-10-27; nexus-edge AGENTS.md "The
+  guest"; no `DEMO_*` any more), switched on by
+  `migrations/032_demo_guest.sql`: every visitor - a guest session of their
+  own (read only - the guest role); the admin signs in at `/#/login` or the
+  menu's "Sign in". The AI for visitors - reading tools only, 50 000 tokens
+  a day for all (the guest account's limit); their conversations public
+  (every visitor reads all, continues their own), kept a day, off-topic
+  ones dropped; logs kept `LOG_RETENTION_DAYS`, raw samples
+  `SAMPLES_RETENTION_DAYS`. A site link may open a role of the guest -
+  `?account=<the role's link name>` (Users -> Roles; none set yet).
 - `migrations/` (after the aquarium's; by names / `seed_key`, never ids):
   `001_demo_fleet` - three aquariums kept (Planted Tank, Community Tank,
   Betta Bowl), the rest of the aquarium's fleet and its control node
@@ -171,14 +569,93 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   "Energy Field" (Auto, reserve 20 %), the grid limits 250 / 300 kW -
   generated by `scripts/gen-energy-field.py` (the layout at its top; edit
   there, never the outputs); `011_demo_energy_card` - the Dashboard card
-  "Energy" (the scene, the "summary" picture) after the main light.
+  "Energy" (the scene, the "summary" picture) after the main light;
+  `012_demo_wind_turbines` - the four turbines become Northern Power
+  NPS 100C-24 (95 kW, hub 37 m - the ANTARIS were next to nothing beside
+  the PV), the grid export limit 450 kW (the same nodes and devices);
+  `013_demo_heating` - heating / cooling: 15 nodes (4 heat pumps - Vaillant
+  aroTHERM plus 12 kW, in "Hangar Main Group" 3 / "Hangar Additional" 1; 2
+  buffer tanks 800 l "Technical room"; 9 fan coils - Daikin FWT, "Offices"
+  5 / "Workshop and meeting rooms" 4), 91 devices
+  (`extra-res/devices/heating-devices.yaml`), the heating-control process
+  "Heating" (auto) and the Energy Field's `loadProcessIds` - generated by
+  `scripts/gen-heating.py`; `014_demo_heating_card` - the Dashboard card
+  "Heating" after "Energy"; `015_demo_node_details` - the units' models
+  (the turbines NPS 100C-24) and positions on the map around the site
+  (Kassel's industrial park, the fields by it; the fan coils indoors - no
+  map); `016_demo_heating_rooms` - each room its own heat loss, capacity
+  and gains (the meeting room and the lab 22 C); `017_demo_energy_ledger` -
+  the energy-ledger process "Energy Ledger" (field, grid, heating) and its
+  Dashboard card after "Heating"; `018_demo_field_follows_plan` - the
+  field's Auto follows the ledger's plan; `019_demo_ledger_strategies` -
+  the strategy "least cost", selection "propose", the peak limit 170 kW;
+  the heating follows the ledger's signal; `020_demo_ledger_daily_report` -
+  the AI assistant on the energy / heating instances (the default
+  connection, Config / Control - Confirm), the ledger's Daily Report every
+  day at 07:00 (the stack's TZ), Field 1 PV 07 "soiled" (simulated, 78 %)
+  for the report to find; `021_demo_aquariums_renamed` - Planted Tank ->
+  "Planted Aquascape" 800 l (the lobby), Community Tank -> "Cichlid Tank"
+  450 l (the meeting room), Betta Bowl -> "Calm Tank" 250 l (the break
+  room) - the nodes, processes, cards, the equipment sized to the volume;
+  `022_demo_dashboard_tree` - the Dashboard as a tree: by subject (Energy -
+  the scene, the ledger, the weather; Heating; Aquariums) and by place
+  (Premises: Office building - the light, the heating, the three
+  aquariums; Hangar - the heating; Field - the energy, the weather), a unit
+  reached either way (a card per place, the same process); System with the
+  resource monitor; `023_demo_premises` (generated by
+  `scripts/gen-premises.py`) - the buildings are icons leading to their
+  rooms (Office building: Lobby, Office rooms 21-25, Meeting room, Workshop
+  office, Lab, Break room; Hangar: Hangar hall, Technical room - the
+  heating plant), a room shows its climate (`heatingControl.room`), its
+  electricity (`energyField.meter` - 12 power-meter nodes, the field's
+  sub-meters, `extra-res/devices/premises-meter-devices.yaml`), its
+  aquarium and light; the weather card at the root; `024_demo_buildings`
+  (`scripts/gen-buildings.py`) - a heating system per building ("Office
+  building heating", "Hangar heating" with four hall heaters), a meter per
+  building (the rooms' meters summed, `of`).
+- The estate (2026-10-23): `025_demo_estate` (`scripts/gen-estate.py`) -
+  the owner's four buildings, each its own heating system and meter: the
+  owner's house (private - "House heating": heat pump 08, buffer 4, a fan
+  coil per heated room on two floors; one meter; the planted tank with the
+  main light in the kitchen-living room, the calm tank in the study), the
+  office building (floor 1 - Reception with the cichlid tank, Facility
+  staff, Accounting, Technical department - one meter; floors 2-3 - Unit
+  2.01-3.06 let, each its meter and fan coil; heat pumps 04-07, buffers
+  2-3), the commercial workshop ("Workshop heating": heat pumps 09-13,
+  buffers 5-6, six hall heaters; one meter), the hangar (its heaters "Hall
+  heater 1-4"); the halls' heaters - the Kampmann TOP model; the office
+  building's former rooms' nodes renamed into the new rooms (history
+  kept); the Dashboard - Heating a card per system, Premises a building ->
+  floors -> rooms. `026_demo_cost_accounts` (the same script) - the
+  ledger's cost accounts: the house private, floor 1 / the workshop / the
+  hangar business, each unit a tenant (its meter and its fan coil's heat -
+  what to re-bill). `027_demo_planted_light` - the planted tank's light
+  powerful: seven 60 W channels, 1800 Wh a day. `028_demo_cichlid_light`
+  (`scripts/gen-cichlid-light.py`; the aquarium's migration 045 - every
+  light its own library) - the cichlid tank's own 3-channel light (White,
+  Blue, Red - 40 W, no plant; 700 Wh a day): its light node (the tank's
+  child) and panel, their devices
+  (`extra-res/devices/cichlid-light-devices.yaml`), "Cichlid Tank Light"
+  and its simulation, its library (Default, Daylight, Sunrise, Sunset,
+  Moonlight; the curve and the day profile "Cichlid Day"), its card in the
+  reception; `029_demo_cichlid_curve` - its curve halved (peak 50 W - the
+  Daylight white share within its 40 W channel, no conflict).
+- Later (after the first release and the hosting - the user, 2026-10-23):
+  the workshop's business - powder coating with sheet-metal work: a
+  compressor room (two screw compressors, one with a VFD, a 2-3 m3
+  receiver as the pressure store, leak tests), the compressors' heat
+  recovered into a tank (the hall, the pretreatment bath), the curing oven
+  (180-200 C, pre-heated by tariff / PV), the spray booth's ventilation
+  (VFD by mode), peak shaving; as new processes.
+- The demo shows its units as if real to visitors - the guest role has no
+  `simulation.view` (no simulation tint / badges); the admin sees them.
 - The AI: `.env` `OPENAI_API_KEY` / `OPENAI_MODEL` - imported as the default
   connection at the api's start while there is none (kept in `.env`, so a
   recreated database gets it again).
-- The showcase conversations - real ones: the admin signs in (`/#/login`,
-  or the visitor's menu "Sign in"), talks to the assistants and marks a
-  conversation with the star ("Show in demo"); visitors read them, start
-  their own. They live in the database, not in migrations - on a new
+- The showcase conversations - real ones, shared: the admin signs in
+  (`/#/login`, or the visitor's menu "Sign in"), talks to the assistants and
+  shares a conversation with the star (core `ai.share`); visitors read them,
+  start their own. They live in the database, not in migrations - on a new
   database (the VPS) made again the same way. Now: "Installation status",
   "Planted Tank health", "Today's light plan".
 - The demo database is disposable: recreating its volume
@@ -186,6 +663,37 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   first start a few `POST /series/declare` 500s - the orchestrator ticks the
   aquarium's seeded processes before `001` removes them; they stop by
   themselves.
+- The Energy Ledger's past (2026-10-25): `make seed-ledger-history`
+  (`DAYS` 90) - once on a running stack (a new database too): the days
+  before the recorded ones simulated with the platform's own models
+  (`scripts/seed-ledger-history.ts` + its input query): Kassel's season,
+  clouds / wind / temperature following day to day, Hesse's holidays as
+  days off, the prices' and the consumption's shapes from the demo's own
+  samples, the forecast's errors, the batteries planned by the ledger's
+  optimiser and run on the real day; each day's record (marked `seeded`),
+  its samples and its review - the Journal, the reviews and the similar
+  days get their history; each seeded day's cost accounts scaled from a
+  recorded day of its kind (the Tenants view). Recorded days are never
+  touched; deterministic per date; `RESEED=1` makes the seeded days again.
+- The demo's past, all of it (2026-11-06): `make seed-demo-history` (the
+  Ledger's above, then `scripts/seed-demo-history.ts` + its input query) -
+  DAYS (90) before the first recorded aquarium sample: every aquarium-control
+  series played from its own recorded day (a 15-minute time-of-day profile,
+  its spread, a slow day-to-day wander; a few-valued one - a day's quantile,
+  so a heater / the UV keep a schedule; logged on change - only changes),
+  the fertilizer bottles and the filter cartridges as a sawtooth (used at
+  the configured rate, refilled / replaced on a visit), the counters and
+  the dosing pumps not played; the service visits' tests and calibrations
+  (plugins/demo-maintenance's calendar and rules - its exports; the values
+  from the played series / the simulation's water), by m.klein. Raw samples
+  on the grid, then the hourly / daily aggregates refreshed over the window
+  (older than `SAMPLES_RETENTION_DAYS` only they stay). Once - the marker
+  `system_settings` 'demo.history' (the window); `RESEED=1` - the window
+  made again. On the server - `deploy/scripts/seed-history.sh` (both seeds
+  in a node container, no Node on the host; ops MCP `ops_seed_history`), run
+  after a deploy: an aquarium model older than 2026-11-06 would take the
+  seeded tests as the water now. Migrations `030` (the holidays' calendar DE-HE), `031` (the AI's
+  Day Plan from 06:00 every 2 hours).
 
 ## 9. Status
 
@@ -197,3 +705,187 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   aquariums, the light on its daily profile, the AI with three showcase
   conversations; the screenshots taken from it (A4). Next: the deploy (A5),
   videos.
+
+## Production deployment (2026-10-21)
+
+`deploy/` - one server (any KVM VPS with Ubuntu 24.04; chosen 2026-11-01 - Contabo Cloud VPS 4, 12 months) runs the site and
+the demo behind Caddy (HTTPS, automatic certificates; the only thing on the
+host's ports): `docker-compose.prod.yml` (the demo compose's production
+override - no host ports, restart unless-stopped, the caddy service),
+`Caddyfile` (the site's static build, `www` redirect, the demo -> `ui:80`),
+`deploy.env.example` (repositories, branches, domains, backups),
+`scripts/server-setup.sh` (once, root: updates, ufw, fail2ban, swap,
+Docker with log rotation, the `nexus` user, the GitHub deploy key),
+`scripts/make-env.sh` (`demo/.env` - secrets generated, production
+values; on an existing `.env` it appends the settings `.env.example` gained),
+`scripts/deploy.sh` (each deployment: the three repositories to their
+branches - re-run as its new version when the sync changed it, the site
+built in a node container with `.env.example` and the server's `.env`
+(the public values), the stack built and started; the api and the
+orchestrator restarted when the deploy changed what they mount - the
+aquarium's / the demo's plugins, migrations, resources - the images don't
+change with them, 2026-11-06), `scripts/backup.sh` (nightly: the demo's database and media, 14
+days). The steps - `deploy/README.md`. Per server in `demo/.env` (2026-11-06,
+the server's load - iot `PERF_PROD_2026-11-05.md`): `ORCHESTRATOR_TICK_CONCURRENCY`,
+`API_NODE_OPTIONS` / `ORCHESTRATOR_NODE_OPTIONS` (the GC's young generation);
+EdgeX core-data stores no events (`WRITABLE_PERSISTDATA=false`).
+
+
+## The aquarium pages (2026-11-01)
+
+`/solutions/aquarium/` (`views/Aquarium.astro`) and one page per service
+`/solutions/aquarium/<slug>/` (`views/AquariumDirection.astro`; 12 slugs:
+circulation, filtration, heating, aeration, water-change, co2, fertilizers,
+water-quality, uv, light, safety, maintenance) - a showcase for
+aquarium-equipment makers (the user). Sections: maximum automation with the
+AI (modules, functions, AI, how it is built), the light (the article -
+`components/LightStory.astro`, its text still `ui.ts`
+solutions.aquarium.story / chart / how), a year of autonomy, the services,
+the offer to makers. **No Live / Partly / Planned statuses** here or in the
+light texts (the user): the site tells what the system provides and
+develops; concepts are named as concepts. Texts: `src/i18n/aquarium/`
+(`types.ts`, `en.ts`, `uk.ts`; es / de fall back to English until
+translated - `index.ts`), facts from nexus-edge-aquarium AGENTS.md.
+Solutions' aquarium section is a summary linking there; Home's aquarium
+card goes to the page.
+- The release's shape (2026-12-13, the user): the light section leads with the innovation - three theses
+  (`aquarium.light.theses`) beside `LightDayChart`, then every light article; the long story is its own page
+  `/solutions/aquarium/light-dose/` (`views/AquariumLightDose.astro`, `LightStory bare` - the page's head shows the
+  title). The offer to makers is its own page `/solutions/aquarium/for-makers/` (`views/AquariumMakers.astro`, the
+  strict dark style; each offer's title a `title-link` to where that part is shown - `OFFER_LINKS` by position;
+  `partners.why` / `line` / `lineLink`): the aquarium page keeps one line to it (`#partners`), Solutions, the
+  hardware hub and the light page's "Why this light is different" link there; the dark makers band under every
+  article page is gone (the articles are for everyone). The biofilter calculator gives the filter's working volume
+  (media x2 for the months between cleanings, a prefilter stage, baskets 75 % full, a moving bed 50 %). The system
+  page's cards: Circulation -> `circulation#choosing-the-pump` (a crop of the filters' scheme,
+  `aq-scheme-circulation`), the CO2 station's card added.
+- Second round (2026-11-01): the calibration pages (`calibration`,
+  `calibration-probes / -flow / -bottles / -pumps / -cross-checks`), the
+  light setup guide (`light-setup`, group "guide" - first in the side nav),
+  "In the interface" / "Setting it up" sections with the demo's popups on
+  the service pages. Texts: `src/i18n/aquarium/more-en.ts`, `more-uk.ts`
+  (`AqMore`: pages + `extra` sections by slug, merged by `index.ts`). The
+  cross-checks with external instruments are a concept the user asked to
+  show (not in the Calibration tab yet).
+- The site's own pictures on the aquarium pages (2026-12-10, the user's system article): `AqSection.figure`
+  (`pic` - `src/assets/pictures/aquarium/<pic>.png`, published first to `ne-development/images/current/tech/aquarium/`;
+  `layout` "full" - a detailed scheme above the text, sideways scroll at 720 px on a phone; "side" - a tall picture
+  floated beside the text; `legend` - the scheme's numbers, named by `i18n/aquarium/equipment.ts`, the user's
+  numbering of aquarium-equipment.png 1-48, 3 and 9 twice on purpose) and `AqSection.stub` - a calculator still to
+  come (`stubLabel`; none left since 2026-12-12). A missing picture fails the build.
+- The aquarium calculators (2026-12-12, in place of the stubs): `AqSection.calc` "pipe" (water-path), "bio"
+  (filtration), "pump" (circulation) - `components/AqCalc.astro`, models `lib/aqCalcs.ts` (Darcy-Weisbach /
+  Swamee-Jain in PVC-U PN16, typical fittings' K, discharge <= 1.5 m/s, intake <= 1.0 m/s with an NPSH margin; TAN
+  from the feed's protein, a conservative nitrification rate and media surface, safety x2; the pump's parabola from
+  the box against the loop's k Q^2), labels `i18n/aquarium/calcs.ts` (4 languages, units included). Their sources -
+  `sources.ts` (Engineering ToolBox, SRAC 453).
+- Section anchors and the legend's links (2026-12-11): every section of an aquarium page has `id` = the slug of its
+  English title (one anchor for all languages - the pages share their sections' order; a language whose section count
+  differs from English fails the build). A legend name links to where that position is explained best
+  (`EQUIPMENT_LINKS` in `equipment.ts`, "<page>#<anchor>"; a link to a missing page / section fails the build); the
+  number is bold black, the name a link. Renaming an English section title changes its anchor - update the map.
+- `AqDirection.seoTitle` (2026-12-11): the head's / og title for a page whose own title is too long for the search
+  results (the system page's "Designing and building ...: approaches, problems, solutions" - ~100 characters); used
+  as is, " - Nexus Edge" added, under 65 with it. The H1 keeps the full title.
+- The aquarium main page (2026-12-11): the physical build's pages (`BUILD_SLUGS` in `i18n/aquarium/index.ts` - the
+  system overview, the year of autonomy, the `build-*` pages) are their own block "How the system is built" at the
+  end of #automation: the overview as a wide card with its 3D render (`aq-system-3d.png`, picture wider than the
+  text), the others as cards; the light section lists only the other articles. Card grids stretch (equal heights).
+  The Solutions page's aquarium block: the overview with the 3D render and the light with `LightDayChart`.
+- The year-of-autonomy article (`i18n/aquarium/autonomy.ts`, slug `autonomy`, 2026-12-11) - the main page's
+  #autonomy block grown into a page; its figures are parts of the scheme (`aq-autonomy-*.png`, crops of
+  `aquarium-equipment.png`) and the site's islands. A figure's `pic` may name a shared `pictures/*.png` too
+  (AquariumDirection's PICS; the aquarium folder wins on the same name).
+- The CO2 generation station article (`i18n/aquarium/co2-station.ts`, slug `co2-generator-station`, 2026-12-12; the
+  user's notes `ne-development/content-notices/CO2 generator.txt`) - placed after `co2-system` (index.ts `withAfter`),
+  in `BUILD_SLUGS`. The model behind every number of its text, its volume chart (`components/Co2VolumeChart.astro`)
+  and its calculator (`components/Co2StationCalc.astro`, the scheme drawn as an SVG string so the server's first
+  render and the browser share it) is `lib/co2Station.ts`: real-gas CO2 density (virial), the reaction unit with a
+  15 % acid excess, the storage filled session by session without a compressor (each session ends at the storage's
+  pressure; what stays in the generators is lost on venting). AqSection gained `warning` (a red box), `calc`,
+  `demo` (links into the live demo - `lib/demo.ts` targets, `calmTank` / `cichlidTank` added) and the `co2-volume`
+  chart; AqFigure gained `items` - a picture's own numbering whose entries lead to sections of the same page
+  (checked at build). A tall `full` figure is capped at 560 px.
+  AqSection `gallery` - cut-out photos in a row with a caption (the light node's prototype on the light page's
+  "Equipment and connection", `light-node-prototype-*.png`).
+- The equipment overview `/solutions/aquarium/system/` (2026-12-10; `i18n/aquarium/system.ts`, all four languages,
+  first of the articles; the main page's first hero link `systemLabel`): the scheme with the legend 1-48, the order
+  of the processes, the layout's rules (branches from the top, the drain 6 from below, no air locks), the optional
+  parts, links to the service pages by number ranges.
+- Stage 3 of the system article (2026-12-10; `i18n/aquarium/build-en.ts`, English first): new articles `water-path`,
+  `co2-system`, `camera-and-nodes` (right after `system`) and sections added to the service pages (`extra` - water-quality,
+  filtration, uv, circulation, heating, water-change, safety, fertilizers, aeration, co2, light), joined by `withBuild`
+  in `index.ts`. A page not yet written in a language is the English one in its place (`withEnglishPages`) - the
+  addresses and links the same everywhere; the other languages - stage 5. `AqStub.label` - a box that is not a calculator.
+- Stage 5 (2026-12-10): `build-uk.ts` / `build-de.ts` / `build-es.ts` - the same pages and sections, uk / de written as
+  originals; `withEnglishPages` stays as a guard only. A figure with words (the drop checkers) has a picture per language
+  (`aq-co2-checkers-<lang>`, labels added by `images/dashboard/v2/aq_checker_labels.sh`).
+- The popups' screenshots - the guide's set (`../nexus-edge/docs/guide/
+  _screens/screens.json`, frames `aq-*`, taken by
+  `scripts/capture-docs-screens.mjs` as the test account, synced by
+  `sync-docs.mjs`). The capture script's frames may have `steps` (click /
+  js / wait in order - the Service popup opens by its icon button, then a
+  tab) and `clipLast` (crop to the topmost popup). The demo has no
+  week / month / year light profiles yet - no frames for those tabs.
+- The home hero's side screens (2026-11-01, the user's images/first-left.png /
+  first-right.png): `hero-energy` (the energy field's generation, scrolled
+  to "The plant today") and `hero-aquarium` (Planted Aquascape) - 1080 wide,
+  3:4, the sidebar closed (the frame's step clicks `.header-toggler`), dark.
+
+## The Factory pages and the demo's metal shop (2026-11-18 - 11-20)
+
+**The site:** `/solutions/factory/` (`views/Factory.astro` - the shop's seven zones and a part's route, live in
+the demo, the people), `/solutions/factory/automation/` (`views/FactoryAutomation.astro` - zone by zone: by hand /
+with Nexus Edge / with what / stays with people, each zone's picture), `/solutions/factory/economics/`
+(`views/FactoryEconomics.astro` - the method, the demo shop's month, the investment, the payback, three shops,
+`components/FactoryCalculator.astro`). Texts `src/i18n/factory/pages-{en,uk,de,es}.ts` (uk / de written as
+originals), the calculator's labels `{en,uk,de,es}.ts`, the Sources `sources.ts` (`components/FactorySources.astro`).
+Every figure - `src/data/factory-economics.ts` (operations with their minutes by hand and left, `perMonth`;
+investment items `CAPEX` per bath / line / machine / site; `compute` - freed hours, their money, the useful share
+`usefulSharePct` (default 80 %), the payback; three `PRESETS`) - the pages' tables and texts (`{name}` filled) and
+the calculator count with the same. Pictures `src/assets/pictures/factory/` (published to the iot library
+`ne-development/images/current/site/solutions/factory/`). The factory's block on `/solutions/`; the demo link
+`lib/demo.ts` `factory` (Factory/Metal shop, the visitor).
+
+**The demo's seed:** `demo/scripts/gen-factory.py` generates migrations 062-067, 070 and 073 (the line, the oven, QC,
+the utilities, the machining, the summary, the chemistry and wastewater) and `extra-res/devices/factory-devices.yaml`;
+an applied migration is never edited - the generator keeps 065's old pH resource name ("Ph", renamed by 069) and
+066 to its own nodes (`MACH_NODES`). Hand-written: 061 (the Factory folder and card), 068 / 071 (the guests see
+the shop's processes), 069 (the pH resource `PH`), 072 (the dosing seen often - narrow bands, slow pumps).
+073 (generated) - the shop's energy: its meter `pm-metal-shop` (a sub-meter of the site's Energy Field with the
+metal-shop process as its load, `loadProcessIds`), the Energy Ledger's account "Metal shop" and its peak limit
+170 -> 280 kW, the line's baths by the price (`price.energyProcessId`).
+Hand-written later: 075-077 (the CNC tray, the line's crew, the packer - the processes' links), 078 (2026-11-29:
+the shop round the clock - three shifts, seven days: the machining's, the utilities' and the chemistry's `shift`
+0-24 every day, the bar stock every `deliveryEveryMin` 120; visitors never find the shop standing), 079
+(2026-11-30: the showcase's pace - CNC cycles 15-40 s, setups 30 s, baths 5 s with `coatingScale` 540, drying
+20 s, QC 30 s, bars of 5 parts, the stock every 10 min, the chemicals 10 min after their order, the processes
+stepping every 1-2 s), 080 (the baths by their kind: chemical 10 s, rinses 3 s, `coatingScale` 270), 081 (the
+oven's fault after 1 min off its band - `recoverMin`), 082 (2026-12-01: two bars in the line at once - chemical 35 s,
+rinses 15 s, `coatingScale` 77; the single hoist needs ~29.4 s to serve the other bar, the model admits the second
+from 28 / 11 s, 20 % spared). Local tests:
+`demo/factory-fast.sh on|off|status` - every factory process with short times (its configs saved and written back).
+
+## The site search (2026-11-09)
+
+- One box in the header for the whole site, the docs included (`components/SiteSearch.astro`; Starlight's
+  Pagefind off - `pagefind: false`): a wide screen (1200 px+) - the field left of the language, Ctrl+K /
+  Cmd+K to it; narrower - a magnifier opening the field over the header's row (the docs' menu button hidden
+  meanwhile). Results under it, grouped by the header's sections, a snippet each with the found words
+  marked, at most 12 and 2 sections of one page; the arrows, Enter, Esc.
+- The index: MiniSearch, built after every `astro build` by the integration `scripts/search-index.mjs` -
+  each language's pages cut into sections (a heading and its text; the text before the h1, menus and the
+  docs' section-pages list left out) into `dist/search/<lang>.json` (~200 KB gzipped), loaded on the box's
+  first use. A section's link - its heading's id, else a text fragment (`#:~:text=`). Options in one place
+  for both sides (`lib/searchOptions.ts`): title x3, heading x2, a word's start, a typo forgiven in words of
+  4+ letters, every word required.
+
+## The texts check (2026-11-09)
+
+`npm run check:lang [-- uk|de]` (`scripts/check-lang.mjs`) - every Ukrainian and German string of the site
+(src/i18n, the English fallbacks skipped) and of the guide (docs/guide/<lang>/) sent to a local LanguageTool
+(docker `erikvl87/languagetool`, `127.0.0.1:LANGUAGETOOL_PORT`, never an outside service) in batches (~30 s);
+a report only, rule by rule, into `ne-development/content-notices/languagetool-report.md`. The site's own style
+(a plain hyphen as the dash, straight quotes) and its terms are not reported. Start the container once:
+`docker run -d --name ne-languagetool --restart unless-stopped -p 127.0.0.1:8095:8010 erikvl87/languagetool`.
+

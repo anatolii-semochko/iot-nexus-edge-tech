@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# Deploys (or updates) the site and the demo on the server, as the deploy
+# user:  /opt/nexus-edge/nexus-edge-tech/deploy/scripts/deploy.sh
+# (the first time - from a fresh clone of nexus-edge-tech). Each run: the
+# three repositories to their deploy branches, demo/.env created once
+# (make-env.sh), the static site built, the demo stack built and started
+# with the production override (Caddy in front), unused images pruned.
+# The databases and their migrations are the stack's own - nothing here
+# touches the data.
+set -euo pipefail
+DEPLOY_ENV=${DEPLOY_ENV:-/opt/nexus-edge/deploy.env}
+# shellcheck disable=SC1090
+# exported - the compose files read BACKUP_* (the API lists the backups, read only)
+set -a
+. "$DEPLOY_ENV"
+set +a
+
+sync_repo() { # url branch dir
+  if [ -d "$3/.git" ]; then
+    git -C "$3" fetch --prune origin
+    git -C "$3" checkout -q "$2"
+    git -C "$3" reset -q --hard "origin/$2"
+  else
+    git clone -q --branch "$2" "$1" "$3"
+  fi
+  echo "$(basename "$3"): $(git -C "$3" log -1 --format='%h %s')"
+}
+# this script is in nexus-edge-tech: if syncing it changed the script, the rest runs as the new
+# version (bash reads a running script as it goes - the old one would finish the deploy)
+SELF_BEFORE=$(sha256sum "$0" | cut -d' ' -f1)
+# what the stack mounts from the checkouts (the aquarium's plugins / migrations / resources, the demo's) - the
+# images don't change with them, so the containers using them are restarted below when they changed
+head_of() { git -C "$1" rev-parse -q --verify HEAD 2>/dev/null || echo none; }
+export MOUNTED_BEFORE=${MOUNTED_BEFORE:-"$(head_of "$BASE_DIR/nexus-edge-aquarium") $(head_of "$BASE_DIR/nexus-edge-tech")"}
+sync_repo "$CORE_REPO" "$CORE_BRANCH" "$BASE_DIR/nexus-edge"
+sync_repo "$AQUARIUM_REPO" "$AQUARIUM_BRANCH" "$BASE_DIR/nexus-edge-aquarium"
+sync_repo "$TECH_REPO" "$TECH_BRANCH" "$BASE_DIR/nexus-edge-tech"
+if [ -z "${DEPLOY_REEXEC:-}" ] && [ "$(sha256sum "$0" | cut -d' ' -f1)" != "$SELF_BEFORE" ]; then
+  echo "deploy.sh changed - running the new version"
+  exec env DEPLOY_REEXEC=1 bash "$0" "$@"
+fi
+
+TECH="$BASE_DIR/nexus-edge-tech"
+"$TECH/deploy/scripts/make-env.sh" "$DEPLOY_ENV"
+if ! grep -q '^OPENAI_API_KEY=.\+' "$TECH/demo/.env"; then
+  echo "NOTE: OPENAI_API_KEY is empty in $TECH/demo/.env - the AI assistants stay off until it is set"
+fi
+
+# the site - the static Astro build (in a container: no Node on the host). Its public values (the
+# author's profiles and e-mail, the core's repository) - .env.example, a server's own .env over them; the
+# -e values below win over both.
+# the guide pages' dates for the sitemap (each file's last commit) - here, the build container has no git
+LASTMOD="$TECH/.guide-lastmod.json"
+( cd "$BASE_DIR/nexus-edge" && git ls-files 'docs/guide/*.md' | while read -r f; do
+    printf '%s\t%s\n' "$f" "$(git log -1 --format=%cI -- "$f")"
+  done ) | python3 -c 'import sys, json; print(json.dumps(dict(l.rstrip("\n").split("\t", 1) for l in sys.stdin if "\t" in l)))' > "$LASTMOD" \
+  || echo "NOTE: the guide dates not read - the sitemap without lastmod"
+SITE_ENV=(--env-file "$TECH/.env.example")
+if [ -f "$TECH/.env" ]; then SITE_ENV+=(--env-file "$TECH/.env"); fi
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp "${SITE_ENV[@]}" \
+  -e SITE_URL="https://$SITE_DOMAIN" -e PUBLIC_DEMO_URL="https://$DEMO_DOMAIN/" -e NEXUS_EDGE_PATH=/nexus-edge \
+  -e GUIDE_LASTMOD_FILE=/site/.guide-lastmod.json -e GUIDE_PARTS=/aquarium/docs/guide -e PUBLIC_SEARCH_INDEXING="${SEARCH_INDEXING:-off}" \
+  -e PUBLIC_UMAMI_SRC="https://${STATS_DOMAIN:-stats.$SITE_DOMAIN}/script.js" \
+  -v "$TECH:/site" -v "$BASE_DIR/nexus-edge:/nexus-edge:ro" -v "$BASE_DIR/nexus-edge-aquarium:/aquarium:ro" -w /site node:22-alpine \
+  sh -c "npm ci --no-audit --no-fund && npm run build"
+
+# the demo stack behind Caddy
+cd "$TECH/demo"
+# the X-Robots-Tag Caddy sends on the site and the demo (SEARCH_INDEXING)
+if [ "${SEARCH_INDEXING:-off}" = "on" ]; then ROBOTS_TAG="all"; else ROBOTS_TAG="noindex, nofollow"; fi
+# the visits' statistics (Umami): its address and its tracker for the demo's UI build
+STATS_DOMAIN=${STATS_DOMAIN:-stats.$SITE_DOMAIN}
+UMAMI_SRC="https://$STATS_DOMAIN/script.js"
+export SITE_DOMAIN DEMO_DOMAIN STATS_DOMAIN ACME_EMAIL ROBOTS_TAG UMAMI_SRC
+COMPOSE=(docker compose -f docker-compose.yml -f docker-compose.edgex.yml -f ../deploy/docker-compose.prod.yml)
+"${COMPOSE[@]}" build
+"${COMPOSE[@]}" up -d
+read -r AQUARIUM_BEFORE TECH_BEFORE <<<"$MOUNTED_BEFORE"
+changed() { [ "$2" = none ] || ! git -C "$1" diff --quiet "$2" HEAD -- "${@:3}"; }
+if changed "$BASE_DIR/nexus-edge-aquarium" "$AQUARIUM_BEFORE" plugins migrations extra-res ||
+  changed "$TECH" "$TECH_BEFORE" demo/plugins demo/migrations demo/extra-res; then
+  echo "the mounted plugins / migrations / resources changed - the api and the orchestrator restarted"
+  "${COMPOSE[@]}" restart api orchestrator
+fi
+# the Caddyfile is a mounted file - a new one (a pull replaces the file) needs Caddy recreated (2026-12-01)
+if changed "$TECH" "$TECH_BEFORE" deploy/Caddyfile; then
+  echo "the Caddyfile changed - Caddy recreated"
+  "${COMPOSE[@]}" up -d --force-recreate --no-deps caddy
+fi
+docker image prune -f >/dev/null
+"${COMPOSE[@]}" ps --format 'table {{.Name}}\t{{.Status}}'
+echo "Deployed: https://$SITE_DOMAIN  https://$DEMO_DOMAIN"

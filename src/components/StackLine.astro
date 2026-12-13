@@ -1,0 +1,19 @@
+---
+// One outside line of the Platform page's stack box (2026-12-01): "label: item, item" - each item a link to its page
+// when it has one (`to` without the locale), plain text else.
+import { localizePath, type Locale } from "../i18n/config";
+import type { SbLine } from "../i18n/platform/types";
+
+interface Props {
+  line: SbLine;
+  locale: Locale;
+}
+const { line, locale } = Astro.props;
+---
+{line.label}: {line.items.map((it, k) => (
+  <>{k > 0 && ", "}{it.to ? <a href={localizePath(it.to, locale)}>{it.text}</a> : it.text}</>
+))}
+<style>
+  a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  @media (hover: hover) { a:hover { color: var(--amber-on-light); text-decoration-color: currentColor; } }
+</style>

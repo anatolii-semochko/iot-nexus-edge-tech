@@ -1,0 +1,121 @@
+[
+  {
+    "name": "demo-navigator",
+    "path": "/dashboard",
+    "waitMs": 3500,
+    "steps": [
+      {
+        "js": "(()=>{const n=document.querySelector('.demo-navigator');n&&n.scrollIntoView();const b=n&&[...n.querySelectorAll('.nav-link')].find(x=>/Owner/.test(x.textContent));b&&b.click()})()"
+      },
+      {
+        "wait": 2000
+      }
+    ],
+    "clip": ".demo-navigator"
+  },
+  {
+    "name": "demo-navigator-zones",
+    "path": "/dashboard",
+    "waitMs": 3500,
+    "steps": [
+      {
+        "js": "(()=>{const n=document.querySelector('.demo-navigator');n&&n.scrollIntoView();const b=[...n.querySelectorAll('.nav-link')].find(x=>/Zones|Зони/.test(x.textContent));b&&b.click()})()"
+      },
+      {
+        "wait": 1200
+      }
+    ],
+    "clip": ".demo-navigator"
+  },
+  {
+    "name": "phone-aquarium",
+    "phone": true,
+    "path": "/dashboard/1",
+    "waitMs": 4000,
+    "steps": [
+      {
+        "wait": 2500
+      },
+      {
+        "js": "document.querySelector('button[aria-label^=\"Fit the width\"]')?.click()"
+      },
+      {
+        "wait": 2500
+      }
+    ]
+  },
+  {
+    "name": "phone-energy",
+    "phone": true,
+    "path": "/dashboard/16",
+    "waitMs": 4000
+  },
+  {
+    "name": "phone-heating",
+    "phone": true,
+    "path": "/dashboard/214",
+    "waitMs": 4000,
+    "steps": [
+      {
+        "wait": 2500
+      },
+      {
+        "js": "(()=>{const s=document.querySelector('.app-scroll');const e=document.querySelector('section[aria-label=\"The heat pumps\"]');if(s&&e)s.scrollBy(0,e.getBoundingClientRect().top-s.getBoundingClientRect().top-8)})()"
+      }
+    ]
+  },
+  {
+    "name": "phone-popup",
+    "phone": true,
+    "path": "/dashboard/16",
+    "steps": [
+      {
+        "wait": 2000
+      },
+      {
+        "js": "document.querySelector('button.eo-gridb')?.click()"
+      },
+      {
+        "wait": 3000
+      }
+    ]
+  },
+  {
+    "name": "phone-factory",
+    "phone": true,
+    "path": "/dashboard/320",
+    "width": 844,
+    "height": 390,
+    "waitMs": 3000,
+    "steps": [
+      {
+        "wait": 2500
+      },
+      {
+        "js": "(()=>{const s=document.querySelector('.app-scroll');const el=[...document.querySelectorAll('main svg, .app-scroll svg')].map(e=>[e,e.getBoundingClientRect()]).sort((x,y)=>y[1].width*y[1].height-x[1].width*x[1].height)[0];if(s&&el)s.scrollBy(0,el[1].top-s.getBoundingClientRect().top-8)})()"
+      }
+    ]
+  },
+  {
+    "name": "ex-heating-office",
+    "path": "/dashboard/214",
+    "waitMs": 4000
+  },
+  {
+    "name": "ex-heating-room",
+    "path": "/dashboard/248",
+    "waitMs": 4000,
+    "width": 1000,
+    "height": 600
+  },
+  {
+    "name": "ex-heating-reception",
+    "path": "/dashboard/247",
+    "waitMs": 5000
+  },
+  {
+    "name": "ex-heating-plan",
+    "path": "/dashboard/316",
+    "waitMs": 5000
+  }
+]

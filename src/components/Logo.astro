@@ -1,0 +1,28 @@
+---
+// The mark - logo concept 01 "Nexus node" (chosen 2026-10-17): one hub joining devices, processes and
+// people; in 3D - the yellow hub, three blue nodes, white connectors darkening to their ends (2026-11-12,
+// iot images/dashboard/v2/make_folder_renders.py scene `logo-single`) - one image on a light and a dark
+// ground alike; loaded at once - it is in the header, over the fold (2026-12-01, SEO). logo-mark.svg - the same in flat colours (the docs' logo, the favicon).
+import { Image } from "astro:assets";
+import mark from "../assets/logo-3d-blue.png";
+
+interface Props {
+  size?: number;
+  label?: string;
+}
+const { size = 28, label } = Astro.props;
+---
+<Image
+  src={mark}
+  width={size}
+  height={size}
+  densities={[1, 2, 3]}
+  alt={label ?? ""}
+  aria-hidden={label ? undefined : "true"}
+  class="logo"
+  loading="eager"
+/>
+
+<style>
+  .logo { display: inline-block; vertical-align: middle; flex: none; }
+</style>

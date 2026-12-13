@@ -1,0 +1,312 @@
+---
+// The control unit article (/hardware/control-unit/, 2026-12-01): an industrial-grade controller on a
+// budget - what sets a professional system apart, what a stopped night costs, the four steps, why a
+// Raspberry Pi, the uninterruptible 24 V, the cross-supervising watchdog, the control board and its
+// parts, the perfboard prototype with its pulse (a 1 s video loop at the real blink rate), the whole
+// unit's price, further reading, Sources. Texts - src/i18n/control-unit/; the pictures -
+// src/assets/control-unit/; the video - public/media/control-unit/.
+import Site from "../layouts/Site.astro";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { localizePath, type Locale } from "../i18n/config";
+import { controlUnit, CONTROL_UNIT_PATH, CU_SOURCES } from "../i18n/control-unit";
+import type { CuImage } from "../i18n/control-unit/types";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const p = controlUnit(locale);
+const go = (to: string) => localizePath(to, locale);
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/control-unit/*.webp", { eager: true });
+const pic = (img: CuImage) => files[`../assets/control-unit/${img.key}.webp`]?.default;
+const media = "/media/control-unit";
+---
+<Site locale={locale} path={CONTROL_UNIT_PATH} title={p.title} description={p.description} ogImage={files["../assets/control-unit/rcb-iso.webp"]?.default}>
+  <section class="dark page-hero">
+    <div class="wrap hero-row">
+      <div class="hero">
+        <div class="eyebrow"><a class="title-link" href={localizePath("/hardware/", locale)}>{p.eyebrow}</a></div>
+        <h1>{p.title}</h1>
+        <p class="lead">{p.lead}</p>
+      </div>
+      {pic(p.heroImage) && (
+        <figure class="hero-pic">
+          <Image src={pic(p.heroImage)!} alt={p.heroImage.alt} widths={[480, 960]} sizes="(max-width: 760px) 90vw, 480px" loading="eager" />
+          {p.heroImage.caption && <figcaption>{p.heroImage.caption}</figcaption>}
+        </figure>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack">
+      <h2>{p.traits.title}</h2>
+      <p class="lead-text">{p.traits.intro}</p>
+      <div class="grid-cards">
+        {p.traits.cards.map((c) => <div class="card"><h3>{c.title}</h3><p>{c.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap">
+      <div class="text">
+        <h2>{p.cost.title}</h2>
+        {p.cost.paragraphs.map((x) => <p>{x}</p>)}
+        <ul>{p.cost.examples.map((x) => <li>{x}</li>)}</ul>
+        <p>{p.cost.gap}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack">
+      <h2>{p.recipe.title}</h2>
+      <div class="grid-cards steps">
+        {p.recipe.steps.map((s) => (
+          <div class="card">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            {s.chips && <ul class="chips">{s.chips.map((x) => <li>{x}</li>)}</ul>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap stack">
+      <div class="text">
+        <h2>{p.pi.title}</h2>
+        {p.pi.paragraphs.map((x) => <p>{x}</p>)}
+      </div>
+      <div class="facts">
+        {p.pi.facts.map((f) => <div class="fact"><div class="fact-value">{f.title}</div><p>{f.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack">
+      <h2>{p.power.title}</h2>
+      <div class="body with-pics power-body">
+        <div class="text">
+          {p.power.paragraphs.map((x) => <p>{x}</p>)}
+          <ul>{p.power.points.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div class="pics two">
+          {p.power.images.map((img) => pic(img) && (
+            <figure>
+              <Image src={pic(img)!} alt={img.alt} widths={[320, 640]} sizes="(max-width: 900px) 45vw, 360px" />
+              {img.caption && <figcaption>{img.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      </div>
+      <table class="prices">
+        <tbody>{p.power.prices.map((r) => <tr><td>{r.item}</td><td class="price">{r.price}</td></tr>)}</tbody>
+      </table>
+      <p class="note">{p.power.note}</p>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap stack">
+      <h2>{p.watchdog.title}</h2>
+      <div class="grid-cards two-col">
+        {p.watchdog.questions.map((q) => <div class="card"><h3>{q.title}</h3><p>{q.text}</p></div>)}
+      </div>
+      <h3 class="sub">{p.watchdog.answerTitle}</h3>
+      {p.watchdog.answer.map((x) => <p class="lead-text">{x}</p>)}
+      <div class="cross">
+        <div class="card side side-ne">
+          <h3>{p.watchdog.sides[1].title}</h3>
+          <ul>{p.watchdog.sides[1].points.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div class="cross-arrows" aria-hidden="true">
+          <span>{p.watchdog.arrows[0]}</span>
+          <span>{p.watchdog.arrows[1]}</span>
+        </div>
+        <div class="card side side-node">
+          <h3>{p.watchdog.sides[0].title}</h3>
+          <ul>{p.watchdog.sides[0].points.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </div>
+      <div class="split">
+        <div>
+          <h3 class="sub">{p.watchdog.chainTitle}</h3>
+          <ol class="chain">{p.watchdog.chain.map((x) => <li>{x}</li>)}</ol>
+        </div>
+        <div>
+          <h3 class="sub">{p.watchdog.escalationTitle}</h3>
+          <table class="prices escalation">
+            <tbody>{p.watchdog.escalation.map((e) => <tr><th scope="row">{e.when}</th><td>{e.what}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack">
+      <h2>{p.board.title}</h2>
+      <p class="lead-text">{p.board.intro}</p>
+      <div class="grid-cards features">
+        {p.board.features.map((f) => <div class="card"><h3>{f.title}</h3><p>{f.text}</p></div>)}
+      </div>
+      <div class="renders">
+        {p.board.images.map((img) => pic(img) && (
+          <figure>
+            <Image src={pic(img)!} alt={img.alt} widths={[300, 600]} sizes="(max-width: 760px) 30vw, 300px" />
+            {img.caption && <figcaption>{img.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+      <h3 class="sub">{p.board.pricesTitle}</h3>
+      <table class="prices">
+        <tbody>
+          {p.board.prices.map((r) => <tr><td>{r.item}</td><td class="price">{r.price}</td></tr>)}
+          <tr class="sum"><td>{p.board.pricesTotal.item}</td><td class="price">{p.board.pricesTotal.price}</td></tr>
+        </tbody>
+      </table>
+      <p class="note">{p.board.pricesNote}</p>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap stack">
+      <div class="text">
+        <h2>{p.prototype.title}</h2>
+        {p.prototype.paragraphs.map((x) => <p>{x}</p>)}
+      </div>
+      <div class="proto-pics">
+        {p.prototype.images.map((img) => pic(img) && (
+          <figure class="wide-pic">
+            <Image src={pic(img)!} alt={img.alt} widths={[640, 960, 1300]} sizes="(max-width: 900px) 96vw, 608px" />
+            {img.caption && <figcaption>{img.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+      <figure class="wide-pic">
+        <video autoplay muted loop playsinline preload="metadata" poster={`${media}/pulse-poster.webp`} aria-label={p.prototype.video.alt} width="1200" height="1048">
+          <source src={`${media}/pulse.webm`} type="video/webm" />
+          <source src={`${media}/pulse.mp4`} type="video/mp4" />
+        </video>
+        <figcaption>{p.prototype.video.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack">
+      <h2>{p.total.title}</h2>
+      <table class="prices total">
+        <tbody>
+          {p.total.rows.map((r) => <tr><td>{r.item}</td><td class="price">{r.price}</td></tr>)}
+          <tr class="sum"><td>{p.total.sum.item}</td><td class="price">{p.total.sum.price}</td></tr>
+        </tbody>
+      </table>
+      {p.total.paragraphs.map((x) => <p class="lead-text">{x}</p>)}
+    </div>
+  </section>
+
+  <section id="files" class="section white">
+    <div class="wrap stack">
+      <h2>{p.files.title}</h2>
+      <p class="lead-text">{p.files.intro}</p>
+      <div class="grid-cards files">
+        {p.files.links.map((l) => {
+          const file = l.href.startsWith("/library-files/");
+          return (
+            <a class="card" href={file ? l.href : go(l.href)} download={file && !l.href.endsWith(".pdf") ? "" : undefined} target={file && l.href.endsWith(".pdf") ? "_blank" : undefined}>
+              <h3>{l.label}</h3>
+              <p>{l.text}</p>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack">
+      <h2>{p.more.title}</h2>
+      <div class="grid-cards">
+        {p.more.links.map((l) => <a class="card" href={go(l.href)}><h3>{l.label}</h3><p>{l.text}</p></a>)}
+      </div>
+      <section class="card sources">
+        <h4>{p.sourcesTitle}</h4>
+        <ul>{CU_SOURCES.map((s) => <li><a href={s.href} target="_blank" rel="noopener nofollow">{s.label}</a></li>)}</ul>
+      </section>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 48px 0; }
+  section.section { padding: 40px 0; }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center; }
+  .hero { flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .hero-pic { flex: 0 1 480px; margin: 0; }
+  .hero-pic :global(img) { width: 100%; height: auto; border-radius: var(--radius); background: #fff; }
+  figure { margin: 0; }
+  figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .dark figcaption { color: var(--muted-on-dark); }
+  .stack { display: flex; flex-direction: column; gap: 20px; }
+  .text { max-width: 760px; }
+  .text > :first-child { margin-top: 0; }
+  .text > :last-child { margin-bottom: 0; }
+  .text h2 + * { margin-top: 16px; }
+  .text p, .text li, .card li { line-height: 1.7; }
+  .text ul, .card ul { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; margin: 0; }
+  .lead-text { margin: 0; max-width: 760px; line-height: 1.7; }
+  h3.sub { margin: 8px 0 0; font-size: 20px; }
+  .two-col { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0 !important; list-style: none; flex-direction: row !important; }
+  .chips li { font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); line-height: 1.4; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .fact { border-left: 3px solid var(--amber, #f5a524); padding: 4px 0 4px 14px; }
+  .fact-value { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; }
+  .fact p { margin: 4px 0 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .body.with-pics { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 32px; align-items: start; }
+  @media (max-width: 900px) { .body.with-pics { grid-template-columns: minmax(0, 1fr); } }
+  .body.with-pics.power-body { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
+  .pics.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  @media (max-width: 900px) { .body.with-pics.power-body { grid-template-columns: minmax(0, 1fr); } .pics.two { grid-template-columns: 1fr 1fr; align-items: end; } }
+  .proto-pics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: center; }
+  @media (max-width: 900px) { .proto-pics { grid-template-columns: minmax(0, 1fr); } }
+  .pics :global(img) { width: 100%; height: auto; border-radius: var(--radius); background: #fff; }
+  .prices { width: 100%; max-width: 760px; border-collapse: collapse; font-size: 15px; }
+  .prices td, .prices th { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); }
+  .prices .price { text-align: right; white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; padding-right: 0; }
+  .prices tr.sum td { border-top: 2px solid var(--line); border-bottom: none; font-weight: 700; }
+  .prices.total tr.sum td { font-size: 20px; }
+  .escalation th { white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; width: 1%; padding-right: 18px; }
+  .note { margin: 0; font-size: 14px; color: var(--muted); }
+  .cross { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: center; }
+  .cross .side { align-self: stretch; }
+  .cross-arrows { display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-family: var(--mono); color: var(--muted); text-align: center; white-space: nowrap; }
+  .cross-arrows span { background: var(--surface); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line); }
+  @media (max-width: 760px) {
+    .cross { grid-template-columns: minmax(0, 1fr); }
+    .cross-arrows { flex-direction: row; justify-content: center; }
+  }
+  .features { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  @media (min-width: 1000px) { .features { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .side-node { border-top: 3px solid #1b9e3e; }
+  .side-ne { border-top: 3px solid var(--link); }
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 48px; }
+  .chain { margin: 12px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; line-height: 1.6; }
+  .renders { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); gap: 20px; justify-content: start; }
+  .renders :global(img) { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); background: #fff; }
+  .wide-pic :global(img), .wide-pic video { display: block; width: 100%; height: auto; }
+  /* the prototype photos are cut out (transparent background) - no box; the video keeps its rounded frame */
+  .wide-pic video { border-radius: var(--radius); background: #fff; }
+  .files { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  @media (min-width: 1000px) { .files { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .sources { margin-top: 12px; gap: 10px; }
+  .sources h4 { margin: 0; font-size: 18px; }
+  .sources ul { margin: 0; padding-left: 20px; line-height: 1.8; }
+  .sources a { color: var(--link); text-decoration: none; overflow-wrap: anywhere; }
+</style>

@@ -1,0 +1,173 @@
+---
+// Integrations and AI (/integrations/, content-notices "Титульна сторінка", step 12): the outside services,
+// the site's other systems, the people, the AI assistant from installation to servicing, MCP. Every claim
+// carries its status (live / possible / planned). Texts - src/i18n/integrations/.
+import Site from "../layouts/Site.astro";
+import { Image } from "astro:assets";
+import { localizePath, type Locale } from "../i18n/config";
+import { integrations } from "../i18n/integrations";
+import type { CapStatus } from "../i18n/capabilities";
+import { demoLink } from "../lib/demo";
+import servicesPic from "../assets/pictures/integrations-hub-3d.png";
+import aiPic from "../assets/pictures/home-industries-3d.png";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = integrations(locale);
+const go = (to: string) => localizePath(to, locale);
+const STATUSES: CapStatus[] = ["live", "possible", "planned"];
+---
+<Site locale={locale} path="/integrations/" title={c.title} description={c.description} ogImage={servicesPic}>
+  <section class="dark page-hero">
+    <div class="wrap hero">
+      <div class="eyebrow">{c.eyebrow}</div>
+      <h1>{c.slogan}</h1>
+      <p class="lead">{c.lead}</p>
+      <ul class="legend">{STATUSES.map((s) => <li><span class={`badge ${s}`}>{c.status[s]}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="wrap split">
+      <div class="split-text">
+        <div class="eyebrow">{c.services.eyebrow}</div>
+        <h2>{c.services.title}</h2>
+        <p class="lead">{c.services.lead}</p>
+        <ul class="claims">{c.services.items.map((x) => <li><span class={`badge ${x.status}`}>{c.status[x.status]}</span><span>{x.text}</span></li>)}</ul>
+      </div>
+      <Image src={servicesPic} alt={c.services.alt} widths={[440, 880]} sizes="(max-width: 900px) 90vw, 460px" class="pic side-pic" />
+    </div>
+  </section>
+
+  <section id="systems" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{c.systems.eyebrow}</div>
+        <h2>{c.systems.title}</h2>
+        <p class="lead">{c.systems.lead}</p>
+      </div>
+      <ul class="claims wide">{c.systems.items.map((x) => <li><span class={`badge ${x.status}`}>{c.status[x.status]}</span><span>{x.text}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section id="external" class="section top">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{c.external.eyebrow}</div>
+        <h2>{c.external.title}</h2>
+        <p class="lead">{c.external.lead}</p>
+      </div>
+      <ul class="claims wide">{c.external.items.map((x) => <li><span class={`badge ${x.status}`}>{c.status[x.status]}</span><span>{x.text}</span></li>)}</ul>
+      <a class="more-link" href="#mcp">MCP</a>
+    </div>
+  </section>
+
+  <section id="people" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{c.people.eyebrow}</div>
+        <h2>{c.people.title}</h2>
+        <p class="lead">{c.people.lead}</p>
+      </div>
+      <ul class="claims wide">{c.people.items.map((x) => <li><span class={`badge ${x.status}`}>{c.status[x.status]}</span><span>{x.text}</span></li>)}</ul>
+      <a class="more-link" href={go("/docs/getting-started/roles/")}>{c.people.more}</a>
+    </div>
+  </section>
+
+  <section id="ai" class="section top">
+    <div class="wrap stack">
+      <div class="split">
+        <div class="split-text">
+          <div class="eyebrow">{c.ai.eyebrow}</div>
+          <h2><a class="title-link" href={go("/docs/ai/")}>{c.ai.title}</a></h2>
+          <p class="lead">{c.ai.lead}</p>
+          <ul class="claims">{c.ai.limits.map((x) => <li><span class={`badge ${x.status}`}>{c.status[x.status]}</span><span>{x.text}</span></li>)}</ul>
+          <a class="more-link" href={go("/docs/ai/")}>{c.ai.more}</a>
+        </div>
+        <Image src={aiPic} alt={c.ai.alt} widths={[440, 880]} sizes="(max-width: 900px) 90vw, 460px" class="pic side-pic" />
+      </div>
+      <div class="grid-cards stages">
+        {c.ai.stages.map((x) => <div class="card"><div class="tag">{x.tag}</div><h3>{x.title}</h3><p>{x.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="mcp" class="blueprint section top">
+    <div class="wrap">
+      <div class="mcp">
+        <div class="eyebrow">{c.mcp.eyebrow}</div>
+        <h2>{c.mcp.title}</h2>
+        <p class="lead">{c.mcp.text}</p>
+        <ul class="points">{c.mcp.points.map((p) => <li>{p}</li>)}</ul>
+        <a class="more-link" href={go("/docs/ai/connections/")}>{c.mcp.more}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark section cta">
+    <div class="wrap cta-row">
+      <div class="cta-text">
+        <h2>{c.cta.title}</h2>
+        <p class="lead">{c.cta.lead}</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href={demoLink(locale)}>{c.cta.demo}</a>
+        <a class="btn btn-ghost" href={go("/capabilities/")}>{c.cta.capabilities}</a>
+      </div>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 64px 0; }
+  .hero { display: flex; flex-direction: column; gap: 16px; }
+  .hero h1 { max-width: 900px; }
+  .hero .lead { max-width: 820px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .top { border-top: 1px solid var(--line); }
+  .stack { display: flex; flex-direction: column; gap: 32px; }
+  .head { display: flex; flex-direction: column; gap: 12px; max-width: 780px; }
+  .head h2, .split-text h2 { margin: 0; }
+  .split { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  .split.flip { flex-direction: row-reverse; }
+  .split-text { flex: 1 1 460px; max-width: 700px; display: flex; flex-direction: column; gap: 14px; }
+  :global(.pic) { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+  :global(.side-pic) { flex: 0 1 460px; max-width: 460px; position: sticky; top: 24px; }
+  @media (max-width: 900px) { :global(.side-pic) { position: static; } }
+  .claims { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .claims.wide { max-width: 860px; }
+  .claims li { display: flex; gap: 12px; align-items: baseline; line-height: 1.6; color: #2b3846; }
+  .badge { flex: 0 0 auto; min-width: 74px; text-align: center; font-family: var(--mono); font-size: 12px; padding: 1px 8px; border-radius: 6px; border: 1px solid; }
+  .badge.live { color: var(--cyan-on-light); border-color: var(--cyan-on-light); }
+  .badge.possible { color: var(--amber-on-light); border-color: var(--amber-on-light); }
+  .badge.planned { color: var(--muted); border-color: var(--muted); }
+  .legend .badge.live { color: var(--cyan); border-color: var(--cyan); }
+  .legend .badge.possible { color: var(--amber); border-color: var(--amber); }
+  .legend .badge.planned { color: var(--muted-on-dark); border-color: var(--muted-on-dark); }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  @media (max-width: 760px) { .pair { grid-template-columns: 1fr; } }
+  .points { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; line-height: 1.6; }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .three { grid-template-columns: 1fr; } }
+  .link { text-decoration: none; color: inherit; }
+  @media (hover: hover) { .link:hover { border-color: var(--amber-on-light); color: inherit; } }
+  .link p { -webkit-line-clamp: unset; overflow: visible; display: block; flex: 1; }
+  .more { font-weight: 600; color: var(--link); text-decoration: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn-outline { border: 1px solid var(--line); color: var(--text); background: var(--surface); }
+  .cta { padding: 56px 0; }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .cta-text { display: flex; flex-direction: column; gap: 10px; max-width: 680px; }
+  .cta-text h2 { margin: 0; }
+  .btn-ghost { border: 1px solid rgba(255, 255, 255, 0.55); color: var(--text-on-dark); }
+  .stages { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 1100px) { .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .stages { grid-template-columns: 1fr; } }
+  .stages .card p { -webkit-line-clamp: unset; overflow: visible; display: block; }
+  .more-link { font-weight: 600; color: var(--link); text-decoration: none; }
+  .mcp { display: flex; flex-direction: column; gap: 14px; max-width: 860px; padding: 28px 32px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: var(--radius); }
+  .mcp h2, .mcp p { margin: 0; }
+  @media (max-width: 600px) { .mcp { padding: 22px 18px; } }
+</style>

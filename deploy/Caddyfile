@@ -1,0 +1,75 @@
+# The production entry (deploy/docker-compose.prod.yml's caddy service):
+# HTTPS with automatic certificates (Let's Encrypt) for the site and the
+# demo; the demo's UI container (nginx) serves the panel and proxies /api
+# and /ws to the stack itself - Caddy only terminates TLS in front of it.
+{
+	email {$ACME_EMAIL}
+}
+
+(security) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		# 2026-12-01 (the security review): never framed, no powerful browser features, an own browsing context
+		X-Frame-Options "DENY"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), serial=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		-Server
+	}
+}
+
+# The site - the static Astro build
+{$SITE_DOMAIN} {
+	import security
+	# deploy.env SEARCH_INDEXING: off - "noindex, nofollow" (closed to search engines), on - "all"
+	header X-Robots-Tag "{$ROBOTS_TAG}"
+	# the static site loads only its own files (and the visit statistics' tracker): everything else refused
+	header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://{$STATS_DOMAIN}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://{$STATS_DOMAIN}; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+	# English lives at the root: an /en/ address goes there (2026-12-01)
+	redir /en / permanent
+	@en path_regexp en ^/en(/.*)$
+	redir @en {re.en.1} permanent
+	root * /srv/site
+	encode zstd gzip
+	try_files {path} {path}/index.html {path}.html
+	file_server
+	handle_errors {
+		# a language version's missing page - its own 404 in that language (the root's - the docs' English one)
+		@lang404 path_regexp lang404 ^/(uk|de|es)/
+		rewrite @lang404 /{re.lang404.1}/404/index.html
+		rewrite * /404.html
+		file_server
+	}
+}
+
+www.{$SITE_DOMAIN} {
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}
+
+# The live demo - the panel and its API / live feed (WebSocket) through the UI container
+{$DEMO_DOMAIN} {
+	import security
+	# the demo is never indexed, whatever the site's SEARCH_INDEXING (2026-12-01): an app behind a sign-in
+	header X-Robots-Tag "noindex, nofollow"
+	# the app's full policy (2026-12-02, tested behind a local Caddy with violation reports over every section -
+	# none): its own scripts and the early inline ones (index.html - the theme, the stats' loader), the stats'
+	# tracker; its live feed (WebSocket) on its own host; images incl. data: (inlined) and blob: (uploads previewed)
+	header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://{$STATS_DOMAIN}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' wss://{http.request.host} https://{$STATS_DOMAIN}; worker-src 'self' blob:; manifest-src 'self'; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+	handle /robots.txt {
+		respond "User-agent: *
+Disallow: /
+" 200
+	}
+	encode zstd gzip
+	reverse_proxy ui:80
+}
+
+# The visits' statistics (Umami, 2026-12-01) - its dashboard behind its own sign-in, the tracker script and the
+# events the site's and the demo's pages send; never indexed
+{$STATS_DOMAIN} {
+	import security
+	header X-Robots-Tag "noindex, nofollow"
+	encode zstd gzip
+	reverse_proxy umami:3000
+}

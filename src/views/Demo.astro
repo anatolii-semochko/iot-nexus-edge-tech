@@ -1,0 +1,48 @@
+---
+// The live demo - what it is, and the ways in: each place of the demo opened in the role that shows it
+// (2026-12-12: the page had no way in from the site - linked from the footer and the home's demo card now).
+import Site from "../layouts/Site.astro";
+import { demoLink, type DemoTargetKey } from "../lib/demo";
+import type { Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale);
+// the demo - its page about this, in the role that opens it, in this page's language (lib/demo.ts)
+const demoUrl = demoLink(locale);
+---
+<Site locale={locale} path="/demo/" title={s.demo.title} description={s.demo.lead}>
+  <section class="dark page-hero">
+    <div class="wrap">
+      <h1>{s.demo.title}</h1>
+      <p class="lead">{s.demo.lead}</p>
+      <ul>{s.demo.points.map((p) => <li>{p}</li>)}</ul>
+      <a class="btn btn-primary" href={demoUrl}>{s.cta.demo}</a>
+    </div>
+  </section>
+  <section class="section blueprint">
+    <div class="wrap stack">
+      <h2>{s.demo.placesTitle}</h2>
+      <div class="grid-cards places">
+        {s.demo.places.map((x) => (
+          <a class="card place" href={demoLink(locale, x.target as DemoTargetKey)}>
+            <h3>{x.title}</h3>
+            <p>{x.text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 96px 0; }
+  .page-hero .wrap { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+  .stack { display: flex; flex-direction: column; gap: 24px; }
+  .places { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .place h3 { margin: 0; }
+  ul { margin: 0; padding-left: 20px; color: var(--soft-on-dark); line-height: 1.9; }
+</style>

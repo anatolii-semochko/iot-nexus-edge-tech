@@ -1,0 +1,123 @@
+---
+// The product pages' layout (the docs are Starlight's): the head with SEO
+// (title, description, canonical, hreflang for every language + x-default,
+// Open Graph, JSON-LD), the header, the page, the footer. `path` - the page
+// without its locale prefix.
+import "../styles/global.css";
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import LangMemory from "../components/LangMemory.astro";
+import Stats from "../components/Stats.astro";
+import { DEFAULT_LOCALE, localesOf, localizePath, type Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
+import { searchIndexing } from "../lib/indexing";
+import { pageJsonLd, siteTypeOf } from "../lib/jsonld";
+import { metaDescription } from "../lib/seo";
+import { factoryPages } from "../i18n/factory";
+import { aquarium } from "../i18n/aquarium";
+
+interface Props {
+  locale: Locale;
+  path: string;
+  title?: string;
+  description?: string;
+  jsonLd?: Record<string, unknown>[];
+  // the link preview's picture (2026-12-01, SEO): the page's own (1200 wide); else the site's og-image
+  ogImage?: ImageMetadata;
+  // never indexed (the language versions' 404)
+  noindex?: boolean;
+  // the title as it is, without " - Nexus Edge" (the author's own page - a person, not the product; 2026-12-01)
+  bareTitle?: boolean;
+}
+const { locale, path, title, description, jsonLd = [], ogImage, noindex = false, bareTitle = false } = Astro.props;
+const s = t(locale);
+const site = Astro.site ?? new URL("http://localhost:4321");
+const fullTitle = title ? (bareTitle ? title : `${title} - Nexus Edge`) : `Nexus Edge - ${s.meta.tagline}`;
+// the head's description - whole sentences up to the search results' length (lib/seo.ts)
+const desc = metaDescription(description ?? s.meta.description);
+// a page not written in this language (the Library, an untranslated page - i18n/coverage.mjs): the English one
+// is canonical, this version not indexed; hreflang names only the languages it is written in
+const written = localesOf(path);
+const ownText = written.includes(locale);
+const canonical = new URL(localizePath(path, ownText ? locale : DEFAULT_LOCALE), site).href;
+const noindexHere = noindex || !ownText;
+const ogLocale: Record<Locale, string> = { en: "en_US", es: "es_ES", de: "de_DE", uk: "uk_UA" };
+// the link preview's picture: the page's own as a JPEG 1200 wide (social sites take it best; its own proportions -
+// the meta tags give its real size), else the site's
+const ogW = ogImage ? Math.min(1200, ogImage.width) : 1200;
+const ogH = ogImage ? Math.round((ogImage.height * ogW) / ogImage.width) : 630;
+const og = ogImage ? await getImage({ src: ogImage, width: ogW, format: "jpeg", quality: 82 }) : null;
+const ogImageUrl = new URL(og ? og.src : "/og-image.png", site).href;
+// the sections above the page in the breadcrumbs (the ones with a page of their own; 2026-12-01)
+const SECTION_NAMES: Record<string, string> = {
+  "/solutions/": s.nav.solutions,
+  "/solutions/factory/": factoryPages(locale).common.back,
+  "/solutions/aquarium/": aquarium(locale).directions.back,
+  "/library/": s.nav.library,
+};
+const sectionCrumbs = path
+  .split("/")
+  .filter(Boolean)
+  .slice(0, -1)
+  .map((_, i, parts) => `/${parts.slice(0, i + 1).join("/")}/`)
+  .filter((p) => SECTION_NAMES[p])
+  .map((p) => ({ name: SECTION_NAMES[p], url: new URL(localizePath(p, locale), site).href }));
+// the base structured data of every page (lib/jsonld.ts): the site, the page, its author, home -> the page
+const homeUrl = new URL(localizePath("/", locale), site).href;
+const baseLd = pageJsonLd({
+  site,
+  url: canonical,
+  title: title ?? fullTitle,
+  description: desc,
+  lang: locale,
+  type: siteTypeOf(path),
+  authorUrl: new URL(localizePath("/author/", locale), site).href,
+  image: ogImageUrl,
+  crumbs: path === "/" ? [] : [{ name: "Nexus Edge", url: homeUrl }, ...sectionCrumbs, { name: title ?? fullTitle, url: canonical }],
+});
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {!noindex && written.map((l) => <link rel="alternate" hreflang={l} href={new URL(localizePath(path, l), site).href} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(localizePath(path, DEFAULT_LOCALE), site).href} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {searchIndexing ? <link rel="sitemap" href="/sitemap-index.xml" /> : <meta name="robots" content="noindex, nofollow" />}
+    {searchIndexing && noindexHere && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nexus Edge" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content={String(ogW)} />
+    <meta property="og:image:height" content={String(ogH)} />
+    <meta property="og:image:alt" content={og ? (title ?? fullTitle) : "Nexus Edge - open edge automation platform"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImageUrl} />
+    {[baseLd, ...jsonLd].map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    <LangMemory locale={locale} />
+    <Stats />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header locale={locale} path={path} />
+    <main id="main"><slot /></main>
+    <Footer locale={locale} path={path} />
+  </body>
+</html>
+
+<style is:global>
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 20; padding: 10px 14px; background: var(--amber); color: var(--ink); border-radius: 6px; }
+  .skip:focus { left: 8px; }
+</style>

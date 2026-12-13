@@ -1,0 +1,315 @@
+---
+import { sizeOf } from "../lib/shotSize";
+// One service of the aquarium (/solutions/aquarium/<slug>/) - what it does, equipment,
+// installation, configuration, calibration, maintenance, protection (src/i18n/aquarium/).
+import Site from "../layouts/Site.astro";
+import aquariumsPic from "../assets/pictures/aquariums-island-3d.png";
+import { demoLink } from "../lib/demo";
+import { slow } from "../i18n/slow";
+import { localizePath, type Locale } from "../i18n/config";
+import { aquarium, BUILD_SLUGS } from "../i18n/aquarium";
+import SiestaChart from "../components/SiestaChart.astro";
+import Co2VolumeChart from "../components/Co2VolumeChart.astro";
+import Co2StationCalc from "../components/Co2StationCalc.astro";
+import AqCalc from "../components/AqCalc.astro";
+import { calcLabels } from "../i18n/aquarium/calcs";
+import { CO2_STATION_LABELS } from "../i18n/aquarium/co2-station";
+import { AQ_SOURCES } from "../i18n/aquarium/sources";
+import { Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import type { AqSection } from "../i18n/aquarium/types";
+import { EQUIPMENT_LINKS } from "../i18n/aquarium/equipment";
+
+interface Props {
+  locale: Locale;
+  slug: string;
+}
+const { locale, slug } = Astro.props;
+const a = aquarium(locale);
+const d = a.list.find((x) => x.slug === slug)!;
+const go = (to: string) => localizePath(to, locale);
+const page = (s: string) => go(`/solutions/aquarium/${s}/`);
+const GROUPS = ["article", "guide", "service", "calibration"] as const;
+// the side list's groups - the articles split (the user, 2026-12-12: one list of nine mixed two subjects): the
+// physical build (BUILD_SLUGS, in their order) and the light's articles, then the guides, services, calibrations
+const ofGroup = (g: string) => a.list.filter((x) => (x.group ?? "service") === g);
+const buildPages = BUILD_SLUGS.map((s) => a.list.find((x) => x.slug === s)).filter((x) => x !== undefined);
+const SIDE_GROUPS = [
+  { title: a.systemLabel, pages: buildPages },
+  { title: a.articles.title, pages: ofGroup("article").filter((x) => !BUILD_SLUGS.includes(x.slug)) },
+  ...GROUPS.filter((g) => g !== "article").map((g) => ({ title: a.groups[g], pages: ofGroup(g) })),
+];
+// the outside knowledge the page rests on (i18n/aquarium/sources.ts) and the block's title in this language
+const sources = AQ_SOURCES[slug] ?? [];
+const SOURCES_TITLE: Record<string, string> = { en: "Sources", uk: "Джерела", de: "Quellen", es: "Fuentes" };
+// the head's title: the page and one word of its section (2026-12-01, SEO - the section's full name made the titles
+// 70-107 characters; it stays in the page's eyebrow)
+const AQ_WORD: Record<Locale, string> = { en: "Aquarium", uk: "Акваріум", de: "Aquarium", es: "Acuario" };
+// the services whose results come slowly - a link to the slow-processes page
+const SLOW_PAGES = ["co2", "fertilizers", "light", "water-quality"];
+// the demo's popups - the guide's screenshots (light theme, like the rest of the site)
+const shot = (name: string) => `/docs-screens/${name}-light.webp`;
+// the site's own aquarium pictures (the user's schemes, the library's illustrations) by name; the site's
+// shared pictures (pictures/*.png - the islands) too, the aquarium's own winning on the same name
+const byName = (mods: Record<string, { default: ImageMetadata }>) =>
+  Object.entries(mods).map(([path, mod]) => [path.split("/").pop()!.replace(/\.png$/, ""), mod.default] as const);
+const PICS = Object.fromEntries([
+  ...byName(import.meta.glob<{ default: ImageMetadata }>("../assets/pictures/*.png", { eager: true })),
+  ...byName(import.meta.glob<{ default: ImageMetadata }>("../assets/pictures/aquarium/*.png", { eager: true })),
+]);
+// a picture's "open full size" link: a webp up to 1800 px, not the original PNG (up to 2 MB - the release's audit)
+const fullOf = async (m: ImageMetadata) => (await getImage({ src: m, width: Math.min(m.width, 1800), format: "webp" })).src;
+const FULL: Record<string, string> = Object.fromEntries(await Promise.all(
+  [...new Set(d.sections.flatMap((x) => [x.figure?.pic, ...(x.gallery?.pics.map((g) => g.pic) ?? [])]).filter((x): x is string => !!x && !!PICS[x]))]
+    .map(async (n) => [n, await fullOf(PICS[n])] as const),
+));
+const pic = (sec: AqSection) => {
+  const p = sec.figure && PICS[sec.figure.pic];
+  if (sec.figure && !p) throw new Error(`aquarium picture not found: ${sec.figure.pic}`);
+  return p;
+};
+// the sections' anchors: the English title's slug, one for every language (the pages share their sections' order)
+const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const EN_PAGES = aquarium("en").list;
+const anchorsOf = (s: string) => (EN_PAGES.find((x) => x.slug === s)?.sections ?? []).map((x) => slugify(x.title));
+const anchors = anchorsOf(slug);
+if (anchors.length !== d.sections.length) throw new Error(`aquarium ${slug} (${locale}): sections differ from English`);
+// a scheme position's link (EQUIPMENT_LINKS) - checked: its page and section must exist
+const posLink = (n: number) => {
+  const to = EQUIPMENT_LINKS[n];
+  if (!to) return undefined;
+  const [p, h] = to.split("#");
+  if (!anchorsOf(p).includes(h)) throw new Error(`aquarium position ${n}: no section ${to}`);
+  return `${page(p)}#${h}`;
+};
+// the head's title with the section's word - unless that makes it longer than the search results show (65 with
+// " - Nexus Edge"; 2026-12-02, the SEO audit): then the article's own title alone
+// a card's link: a page or "page#anchor" - the section checked
+const cardLink = (to: string) => {
+  const [p, h] = to.split("#");
+  if (h && !anchorsOf(p).includes(h)) throw new Error(`aquarium ${slug}: a card to a missing section ${to}`);
+  return h ? `${page(p)}#${h}` : page(p);
+};
+// a picture's own numbered legend (AqFigure.items) - its links checked: the section must exist on this page
+const itemLink = (to?: string) => {
+  if (!to) return undefined;
+  if (!anchors.includes(to)) throw new Error(`aquarium ${slug}: no section #${to} for a legend item`);
+  return `#${to}`;
+};
+// the CO2 station's chart and calculator labels in this language
+const co2Labels = CO2_STATION_LABELS[locale] ?? CO2_STATION_LABELS.en;
+const headTitle = d.seoTitle
+  ?? (`${d.title} - ${AQ_WORD[locale]} - Nexus Edge`.length <= 65 ? `${d.title} - ${AQ_WORD[locale]}` : d.title);
+---
+<Site locale={locale} path={`/solutions/aquarium/${slug}/`} title={headTitle} description={d.lead} ogImage={aquariumsPic}>
+  <section class="dark page-hero">
+    <div class="wrap hero">
+      <div class="eyebrow"><a class="title-link" href={go("/solutions/aquarium/")}>{a.directions.back}</a></div>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.lead}</p>
+    </div>
+  </section>
+
+  <section class="blueprint section">
+    <div class="wrap layout">
+      <div class="body">
+        {d.sections.map((sec, i) => (
+          <section class="card part" id={anchors[i]}>
+            <h2>{sec.title}</h2>
+            {sec.chart === "siesta" && <SiestaChart labels={a.articles.siestaChart} />}
+            {sec.chart === "co2-volume" && <Co2VolumeChart labels={co2Labels.volume} />}
+            {sec.figure && (
+              <figure class={`fig fig-${sec.figure.layout}${pic(sec)!.height > pic(sec)!.width ? " fig-portrait" : ""}`}>
+                <a href={FULL[sec.figure.pic]} target="_blank" rel="noopener">
+                  <Image src={pic(sec)!} alt={sec.figure.alt} widths={sec.figure.layout === "full" ? [640, 1000, 1600] : [300, 600]}
+                    sizes={sec.figure.layout === "full" ? "(max-width: 1000px) 92vw, 820px" : "(max-width: 700px) 70vw, 300px"} class="fig-pic" />
+                </a>
+                {sec.figure.caption && <figcaption>{sec.figure.caption}</figcaption>}
+                {sec.figure.legend && (
+                  <ol class="legend">
+                    {sec.figure.legend.map((n) => {
+                      const to = posLink(n);
+                      return <li><span class="num">{n}</span>{to ? <a href={to}>{a.equipment[n]}</a> : a.equipment[n]}</li>;
+                    })}
+                  </ol>
+                )}
+                {sec.figure.items && (
+                  <ol class="legend">
+                    {sec.figure.items.map((x) => {
+                      const to = itemLink(x.to);
+                      return <li><span class="num">{x.n}</span>{to ? <a href={to}>{x.label}</a> : x.label}</li>;
+                    })}
+                  </ol>
+                )}
+              </figure>
+            )}
+            {sec.text?.map((x) => <p>{x}</p>)}
+            {sec.steps && <ol class="steps">{sec.steps.map((x) => <li>{x}</li>)}</ol>}
+            {sec.points && <ul class="points">{sec.points.map((x) => <li>{x}</li>)}</ul>}
+            {sec.warning && (
+              <div class="warning" role="note">
+                <strong>{sec.warning.title}</strong>
+                <ul>{sec.warning.points.map((x) => <li>{x}</li>)}</ul>
+              </div>
+            )}
+            {sec.gallery && (
+              <figure class="gallery">
+                <div class="gallery-row">
+                  {sec.gallery.pics.map((g) => (
+                    <a href={FULL[g.pic]} target="_blank" rel="noopener">
+                      <Image src={PICS[g.pic]} alt={g.alt} widths={[300, 600, 900]} sizes="(max-width: 700px) 90vw, 280px" class="gallery-pic" />
+                    </a>
+                  ))}
+                </div>
+                <figcaption>{sec.gallery.caption}</figcaption>
+              </figure>
+            )}
+            {sec.calc === "co2-station" && <Co2StationCalc labels={co2Labels.calc} prices={co2Labels.prices} locale={locale} />}
+            {(sec.calc === "pipe" || sec.calc === "bio" || sec.calc === "pump") && <AqCalc kind={sec.calc} labels={calcLabels(locale)} locale={locale} />}
+            {sec.stub && (
+              <div class="stub">
+                <div class="stub-label">{sec.stub.label ?? a.stubLabel}</div>
+                <strong>{sec.stub.title}</strong>
+                <p>{sec.stub.text}</p>
+              </div>
+            )}
+            {sec.shot && (
+              <figure class="shot-fig">
+                <a href={shot(sec.shot.name)} target="_blank" rel="noopener"><img src={shot(sec.shot.name)} {...sizeOf(shot(sec.shot.name))} alt={sec.shot.caption} class="shot" loading="lazy" /></a>
+                <figcaption>{sec.shot.caption}</figcaption>
+              </figure>
+            )}
+            {sec.shots?.map((x) => (
+              <figure class="shot-fig">
+                <a href={shot(x.name)} target="_blank" rel="noopener"><img src={shot(x.name)} {...sizeOf(shot(x.name))} alt={x.caption} class="shot" loading="lazy" /></a>
+                <figcaption>{x.caption}</figcaption>
+              </figure>
+            ))}
+            {sec.cards && (
+              <ul class="part-cards">
+                {sec.cards.map((c) => (
+                  <li>
+                    <a href={cardLink(c.page)}>
+                      <Image src={PICS[c.pic]} alt="" widths={[240, 480]} sizes="(max-width: 700px) 45vw, 200px" class="part-card-pic" />
+                      <span>{c.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {sec.demo && (
+              <div class="sec-demo">
+                {sec.demo.map((x) => <a class="btn btn-primary" href={demoLink(locale, x.target)}>{x.label}</a>)}
+              </div>
+            )}
+            {sec.links && (
+              <div class="sec-links">
+                {sec.links.map((l) => <a href={l.page ? page(l.page) : go(l.to ?? "/")}>{l.label}</a>)}
+              </div>
+            )}
+          </section>
+        ))}
+        {sources.length > 0 && (
+          <section class="card part sources">
+            <h2>{SOURCES_TITLE[locale] ?? SOURCES_TITLE.en}</h2>
+            <ul class="points">
+              {sources.map((x) => <li><a href={x.href} target="_blank" rel="noopener nofollow">{x.label}</a></li>)}
+            </ul>
+          </section>
+        )}
+        {d.docs && <p class="guide"><a class="title-link" href={go(d.docs)}>{a.directions.guide}</a></p>}
+        {SLOW_PAGES.includes(slug) && <p class="guide"><a class="title-link" href={go("/solutions/slow-processes/")}>{slow(locale).title}</a></p>}
+      </div>
+      <nav class="side" aria-label={a.directions.others}>
+        {SIDE_GROUPS.map((g) => (
+          <div class="side-group">
+            <div class="side-title">{g.title}</div>
+            <ul>
+              {g.pages.map((x) => (
+                <li><a href={page(x.slug)} aria-current={x.slug === slug ? "page" : undefined}>{x.title}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 56px 0; }
+  .hero { display: flex; flex-direction: column; gap: 14px; }
+  .hero .lead { max-width: 820px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .side { order: -1; } }
+  .body { display: flex; flex-direction: column; gap: 16px; }
+  .part { padding: 28px; gap: 12px; }
+  @media (max-width: 600px) { .part { padding: 22px 18px; } }
+  .part h2 { font-size: 22px; margin: 0; }
+  .part p { margin: 0; font-size: 16px; line-height: 1.7; color: #2b3846; }
+  .points { margin: 0; padding-left: 20px; line-height: 1.7; color: #2b3846; display: flex; flex-direction: column; gap: 6px; }
+  .steps { margin: 0; padding-left: 22px; line-height: 1.7; color: #2b3846; display: flex; flex-direction: column; gap: 8px; }
+  .steps li::marker { font-family: var(--mono); color: var(--amber-on-light); font-weight: 600; }
+  .sources h2 { font-size: 18px; }
+  .warning { display: flex; flex-direction: column; gap: 8px; padding: 16px 20px; border: 1px solid #e0a39a; border-left: 4px solid #c0392b; border-radius: 8px; background: #fdf3f1; }
+  .warning strong { color: #9b2c1f; font-size: 16px; }
+  .warning ul { margin: 0; padding-left: 20px; line-height: 1.65; color: #2b3846; display: flex; flex-direction: column; gap: 4px; }
+  .gallery { margin: 4px 0 0; display: flex; flex-direction: column; gap: 8px; }
+  .gallery-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; align-items: center; }
+  .gallery-row a { display: block; }
+  :global(.gallery-pic) { display: block; width: 100%; height: auto; }
+  .gallery figcaption { font-size: 14px; color: var(--muted); }
+  /* the demo's links - the site's own button, as on every other page (the user, 2026-12-12) */
+  .sec-demo { display: flex; flex-wrap: wrap; gap: 10px; }
+  .sources .points { font-size: 15px; }
+  .sources a { color: var(--link); text-decoration: none; overflow-wrap: anywhere; }
+  @media (hover: hover) { .sources a:hover { color: var(--amber-on-light); text-decoration-color: currentColor; } }
+  .sec-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .sec-links a { font-weight: 600; color: var(--link); text-decoration: none; }
+  .shot-fig { margin: 8px 0 0; display: flex; flex-direction: column; gap: 8px; }
+  .shot-fig a { display: block; }
+  .shot-fig .shot { display: block; width: auto; max-width: 100%; height: auto; box-shadow: none; border: 1px solid var(--line); border-radius: 8px; }
+  .shot-fig figcaption { font-size: 14px; color: var(--muted); }
+  /* the site's own pictures: "full" - a detailed scheme across the card; "side" - a tall one beside the text
+     (floated right of the paragraphs that follow it; the card is a block for the float to work) */
+  .part:has(.fig-side) { display: block; }
+  .part:has(.fig-side) > * + * { margin-top: 12px; }
+  .part:has(.fig-side)::after { content: ""; display: block; clear: both; }
+  .fig { margin: 4px 0 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; max-width: 100%; }
+  .fig a { display: block; }
+  /* a tall drawing across the card would be taller than the screen (the CO2 station's, 2026-12-12) */
+  .fig-full.fig-portrait { max-width: 560px; }
+  .fig-pic { display: block; width: 100%; height: auto; }
+  .fig-side { float: right; width: min(300px, 40%); margin: 4px 0 12px 24px; }
+  @media (max-width: 700px) { .fig-side { float: none; width: min(300px, 80%); margin: 4px auto 12px; } }
+  /* a detailed scheme stays readable on a phone - it scrolls sideways at a width its numbers can be read */
+  @media (max-width: 700px) { .fig-full a { overflow-x: auto; } .fig-full .fig-pic { width: 720px; max-width: none; } }
+  .fig figcaption { font-size: 14px; color: var(--muted); }
+  /* the numbers read down the columns, like a drawing's parts list */
+  .legend { margin: 0; padding: 0; list-style: none; columns: 3 220px; column-gap: 20px; font-size: 14px; color: #2b3846; }
+  .fig-side .legend { columns: 1; }
+  .legend li { display: flex; gap: 8px; align-items: baseline; break-inside: avoid; padding: 2px 0; }
+  .legend .num { font-family: var(--mono); font-weight: 700; color: var(--text); min-width: 2ch; text-align: right; }
+  .legend a { color: var(--link); text-decoration: none; }
+  @media (hover: hover) { .legend a:hover { text-decoration: underline; } }
+  .part { scroll-margin-top: 16px; }
+  .stub { border: 1px dashed var(--line); border-radius: 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; background: var(--surface); }
+  .stub-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .stub p { font-size: 15px; }
+  .part-cards { margin: 4px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+  .part-cards a { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 8px 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); font-weight: 600; font-size: 15px; line-height: 1.35; text-decoration: none; transition: border-color 0.15s, box-shadow 0.15s; }
+  .part-card-pic { display: block; width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: contain; background: #fff; border-radius: 4px; }
+  @media (hover: hover) { .part-cards a:hover { border-color: var(--amber-on-light); box-shadow: 0 8px 22px rgba(14, 20, 27, 0.08); } }
+  .guide { margin: 0; font-weight: 600; }
+  .guide .title-link { color: var(--link); }
+  .side { position: sticky; top: 24px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  @media (max-width: 900px) { .side { position: static; } }
+  .side-group + .side-group { margin-top: 16px; }
+  .side-title { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .side ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  @media (max-width: 900px) { .side ul { flex-direction: row; flex-wrap: wrap; gap: 6px 14px; } }
+  .side a { display: block; padding: 5px 0; color: var(--text); text-decoration: none; font-size: 15px; }
+  @media (hover: hover) { .side a:hover { color: var(--amber-on-light); } }
+  .side a[aria-current="page"] { color: var(--amber-on-light); font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

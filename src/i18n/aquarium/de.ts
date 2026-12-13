@@ -583,6 +583,7 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
   ],
 
   partners: {
+    seoTitle: "Für Hersteller von Aquarientechnik",
     why: "Das meiste daran ist keine neue Hardware, sondern eine neue Art zu zählen: das Licht als Tagesdosis, gehalten von gemessener Leistung; jeder Dienst mit seinen Vorräten, seiner Kalibrierung und seinem sicheren Ausfall. Dasselbe kann in Ihrem Produkt arbeiten - so sieht das aus.",
     line: "Sie bauen Pumpen, Leuchten, CO2-Anlagen oder Steuerungen? So passen Ihre Geräte in dieses System",
     lineLink: "Für Gerätehersteller",

@@ -134,7 +134,8 @@ export interface AqContent {
   systemLabel: string;
   // the equipment makers' own page (/solutions/aquarium/for-makers/, 2026-12-13): `why` - the new idea behind it,
   // `line` / `lineLink` - the one line other pages lead there with
-  partners: { eyebrow: string; title: string; lead: string; offers: AqCard[]; closing: string; contact: string; demo: string; why: string; line: string; lineLink: string; description: string };
+  // seoTitle - the head's title (the page's heading is longer than a search result shows)
+  partners: { seoTitle: string; eyebrow: string; title: string; lead: string; offers: AqCard[]; closing: string; contact: string; demo: string; why: string; line: string; lineLink: string; description: string };
 }
 
 // The second round (2026-11-01): the calibration pages, the light setup guide, the processes with

@@ -583,6 +583,7 @@ export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
   ],
 
   partners: {
+    seoTitle: "Para fabricantes de equipos de acuario",
     why: "Casi nada de esto es hardware nuevo, sino una forma nueva de contar: la luz como dosis diaria sostenida por la potencia medida; cada servicio con sus reservas, su calibración y su fallo seguro. Lo mismo puede funcionar dentro de su producto; así es como se ve.",
     line: "¿Fabrica bombas, luminarias, sistemas de CO2 o controladores? Así encaja su equipo en este sistema",
     lineLink: "Para fabricantes de equipos",

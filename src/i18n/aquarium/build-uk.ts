@@ -529,6 +529,8 @@ export const buildUk: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           { label: "Темплейти світла: спектри, криві, сезони", page: "light-templates" },
           { label: "Сієста: світловий день з перервою", page: "siesta" },
           { label: "Дощ замість компресора - і блискавка", page: "rain" },
+          { label: "Wh на добу: світло як доза", to: "/solutions/aquarium/light-dose/" },
+          { label: "Виробникам світильників: те саме у вашому продукті", to: "/solutions/aquarium/for-makers/" },
         ],
       },
     ],

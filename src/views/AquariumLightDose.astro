@@ -1,0 +1,37 @@
+---
+// "Wh a day: the light as a dose" (/solutions/aquarium/light-dose/, 2026-12-13, the user): the long light story that
+// opened the aquarium page's light section - a page of its own among the light articles; the section shows the idea
+// in three theses now.
+import Site from "../layouts/Site.astro";
+import LightStory from "../components/LightStory.astro";
+import { localizePath, type Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
+import { aquarium } from "../i18n/aquarium";
+import aquariumsPic from "../assets/pictures/aquariums-island-3d.png";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const story = t(locale).solutions.aquarium.story;
+const a = aquarium(locale);
+const go = (to: string) => localizePath(to, locale);
+---
+<Site locale={locale} path="/solutions/aquarium/light-dose/" title={story.title} description={story.lead} ogImage={aquariumsPic}>
+  <section class="dark page-hero">
+    <div class="wrap"><div class="head">
+      <div class="eyebrow"><a class="title-link" href={go("/solutions/aquarium/#light")}>{a.title}</a> / {a.light.eyebrow}</div>
+      <h1>{story.title}</h1>
+      <p class="lead">{story.lead}</p>
+    </div></div>
+  </section>
+  <section class="blueprint section">
+    <div class="wrap"><LightStory locale={locale} bare /></div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 56px 0; }
+  .head { display: flex; flex-direction: column; gap: 14px; max-width: 900px; }
+  .head h1 { margin: 0; }
+</style>

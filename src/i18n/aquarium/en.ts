@@ -64,6 +64,13 @@ export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
   },
 
   light: {
+    theses: [
+      { title: "Energy, not percent", text: "The target is one number - Wh a day. The curve, the spectrum and the season only spread that dose over the day; change any of them and the plants still get the same light." },
+      { title: "Independent of the light fixture", text: "Every channel's power is measured and held in a closed loop: no LED curves, no driver tables, no calibration - a channel's maximum power is all the system needs." },
+      { title: "The light leads the rest", text: "CO2 opens before the light comes, fertilizers are dosed before photosynthesis - by the light's real day, not by a clock set apart from it." },
+    ],
+    storyShort: "Fifty years of counting the wrong thing - and the turn: set the day's light as a dose and count everything else from it.",
+    articlesMore: "Every light article",
     eyebrow: "Innovation in the light",
     title: "The light, counted the right way",
     lead: "The light is the main input of a planted tank - and the one nobody measured. Nexus Edge sets the day's light energy as a number and keeps it exactly, whatever the curve, the spectrum or the season.",
@@ -576,6 +583,10 @@ export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
   ],
 
   partners: {
+    why: "Most of it is not new hardware but a new way of counting: the light as a daily dose held by measured power, every service with its supplies, its calibration and its safe failure. The same can work inside your product - here is what that looks like.",
+    line: "Making pumps, lights, CO2 systems or controllers? How your equipment fits this system",
+    lineLink: "For equipment makers",
+    description: "For aquarium equipment makers: your devices as Library packages, a controller for your product line, a virtual model before the hardware, AI around your product, the light as Wh a day.",
     eyebrow: "For equipment makers",
     title: "Your equipment - in a system that runs the whole tank",
     lead: "Pumps, heaters, lights, CO2 systems, dosers, controllers, probes - each solves its part of the tank. Nexus Edge makes them one system: one dashboard, one set of rules, one history, AI on top.",

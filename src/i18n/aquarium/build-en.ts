@@ -530,6 +530,8 @@ export const buildEn: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           { label: "Light templates: spectra, curves, seasons", page: "light-templates" },
           { label: "Siesta: a light day with a break", page: "siesta" },
           { label: "Rain instead of an air pump - and lightning", page: "rain" },
+          { label: "Wh a day: the light as a dose", to: "/solutions/aquarium/light-dose/" },
+          { label: "For light makers: the same inside your product", to: "/solutions/aquarium/for-makers/" },
         ],
       },
     ],

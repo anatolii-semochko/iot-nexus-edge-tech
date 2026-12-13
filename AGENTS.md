@@ -748,6 +748,17 @@ develops; concepts are named as concepts. Texts: `src/i18n/aquarium/`
 translated - `index.ts`), facts from nexus-edge-aquarium AGENTS.md.
 Solutions' aquarium section is a summary linking there; Home's aquarium
 card goes to the page.
+- The release's shape (2026-12-13, the user): the light section leads with the innovation - three theses
+  (`aquarium.light.theses`) beside `LightDayChart`, then every light article; the long story is its own page
+  `/solutions/aquarium/light-dose/` (`views/AquariumLightDose.astro`, `LightStory bare` - the page's head shows the
+  title). The offer to makers is its own page `/solutions/aquarium/for-makers/` (`views/AquariumMakers.astro`, the
+  strict dark style; each offer's title a `title-link` to where that part is shown - `OFFER_LINKS` by position;
+  `partners.why` / `line` / `lineLink`): the aquarium page keeps one line to it (`#partners`), Solutions, the
+  hardware hub and the light page's "Why this light is different" link there; the dark makers band under every
+  article page is gone (the articles are for everyone). The biofilter calculator gives the filter's working volume
+  (media x2 for the months between cleanings, a prefilter stage, baskets 75 % full, a moving bed 50 %). The system
+  page's cards: Circulation -> `circulation#choosing-the-pump` (a crop of the filters' scheme,
+  `aq-scheme-circulation`), the CO2 station's card added.
 - Second round (2026-11-01): the calibration pages (`calibration`,
   `calibration-probes / -flow / -bottles / -pumps / -cross-checks`), the
   light setup guide (`light-setup`, group "guide" - first in the side nav),

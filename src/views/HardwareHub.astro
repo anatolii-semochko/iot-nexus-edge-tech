@@ -1,4 +1,5 @@
 ---
+import { aquarium } from "../i18n/aquarium";
 // The hardware hub (/hardware/, the user 2026-12-12): above the boards' own pages - the two layers and how to
 // choose (ui.ts solutions.hardware), the four boards as cards, side by side, the prototypes on perfboard, the
 // ways on. Its texts - i18n/hardware/hub.ts.
@@ -29,6 +30,7 @@ const cu = controlUnit(locale);
 const pics = { stm32: stm32Pic, esp32: esp32Pic, "raspberry-pi": rpiPic };
 const protoLinks = [CONTROL_UNIT_PATH, "/solutions/aquarium/light/#equipment-and-connection"];
 const moreLinks = ["/your-equipment/", "/library/", "/platform/#node"];
+const makers = aquarium(locale).partners;
 ---
 <Site locale={locale} path={HARDWARE_HUB_PATH} title={p.title} description={p.lead[0]} ogImage={controlUnitPic}>
   <section class="dark page-hero">
@@ -104,6 +106,11 @@ const moreLinks = ["/your-equipment/", "/library/", "/platform/#node"];
             <p>{x.text}</p>
           </a>
         ))}
+        <!-- the equipment makers' page (2026-12-13) -->
+        <a class="card" href={go("/solutions/aquarium/for-makers/")}>
+          <h3>{makers.lineLink}</h3>
+          <p>{makers.line}</p>
+        </a>
       </div>
     </div>
   </section>

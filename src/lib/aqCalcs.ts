@@ -98,6 +98,13 @@ const O2_PER_TAN = 4.57;
 const O2_DROP = 2;
 // the filter's turnover of the tank, per hour (an aquarist's figure for a canister)
 const FILTER_TURNOVER = 3;
+// the filter's working volume from the media (the user, 2026-12-13 - the figure to choose a filter by): the media
+// doubled (it clogs and loses surface over the months between cleanings), a coarse prefilter stage of 30 % of that
+// (not before a sponge - it is its own prefilter), the baskets filled to 75 % (the pipes, the headspace); the
+// moving-bed media fills only half of its chamber - it has to move
+const MEDIA_MARGIN = 2;
+const PREFILTER_SHARE = 0.3;
+const FILL: Record<string, number> = { sponge: 0.75, bioballs: 0.75, ring: 0.75, glass: 0.75, k1: 0.5 };
 
 export interface BioInput {
   volume: number; // l
@@ -116,7 +123,10 @@ export const biofilter = (x: BioInput) => {
   const media = Object.fromEntries(Object.entries(MEDIA).map(([k, ssa]) => [k, surface / ssa])) as Record<keyof typeof MEDIA, number>;
   const o2Flow = ((tan * O2_PER_TAN) / 24 / (O2_DROP / 1000)); // l/h
   const flow = Math.max(o2Flow, x.volume * FILTER_TURNOVER);
-  return { fish, feed, tan, surface, media, o2Flow, flow };
+  const filter = Object.fromEntries(
+    Object.entries(media).map(([k, l]) => [k, (l * MEDIA_MARGIN * (k === "sponge" ? 1 : 1 + PREFILTER_SHARE)) / FILL[k]]),
+  ) as Record<keyof typeof MEDIA, number>;
+  return { fish, feed, tan, surface, media, filter, o2Flow, flow };
 };
 
 // --- the pump ---

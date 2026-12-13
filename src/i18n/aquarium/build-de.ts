@@ -531,6 +531,8 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           { label: "Lichtvorlagen: Spektren, Kurven, Jahreszeiten", page: "light-templates" },
           { label: "Siesta: ein Lichttag mit Pause", page: "siesta" },
           { label: "Regen statt Luftpumpe - und Blitze", page: "rain" },
+          { label: "Wh pro Tag: das Licht als Dosis", to: "/solutions/aquarium/light-dose/" },
+          { label: "Für Leuchtenhersteller: dasselbe in Ihrem Produkt", to: "/solutions/aquarium/for-makers/" },
         ],
       },
     ],

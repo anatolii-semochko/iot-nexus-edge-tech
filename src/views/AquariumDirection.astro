@@ -29,8 +29,6 @@ const a = aquarium(locale);
 const d = a.list.find((x) => x.slug === slug)!;
 const go = (to: string) => localizePath(to, locale);
 const page = (s: string) => go(`/solutions/aquarium/${s}/`);
-// the demo - its page about this, in the role that opens it, in this page's language (lib/demo.ts)
-const demoUrl = demoLink(locale, "aquarium");
 const GROUPS = ["article", "guide", "service", "calibration"] as const;
 // the side list's groups - the articles split (the user, 2026-12-12: one list of nine mixed two subjects): the
 // physical build (BUILD_SLUGS, in their order) and the light's articles, then the guides, services, calibrations
@@ -236,19 +234,6 @@ const headTitle = d.seoTitle
       </nav>
     </div>
   </section>
-
-  <section class="dark section cta">
-    <div class="wrap cta-row">
-      <div class="cta-text">
-        <div class="eyebrow">{a.partners.eyebrow}</div>
-        <h2><a class="title-link" href={go("/solutions/aquarium/#partners")}>{a.partners.title}</a></h2>
-      </div>
-      <div class="actions">
-        <a class="btn btn-primary" href={go("/author/")}>{a.partners.contact}</a>
-        <a class="btn btn-ghost" href={demoUrl}>{a.partners.demo}</a>
-      </div>
-    </div>
-  </section>
 </Site>
 
 <style>
@@ -326,9 +311,5 @@ const headTitle = d.seoTitle
   .side a { display: block; padding: 5px 0; color: var(--text); text-decoration: none; font-size: 15px; }
   @media (hover: hover) { .side a:hover { color: var(--amber-on-light); } }
   .side a[aria-current="page"] { color: var(--amber-on-light); font-weight: 600; }
-  .cta { padding: 56px 0; }
-  .cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
-  .cta-text { display: flex; flex-direction: column; gap: 10px; max-width: 680px; }
-  .cta-text h2 { margin: 0; font-size: clamp(22px, 2.6vw, 30px); }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 </style>

@@ -64,6 +64,13 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
   },
 
   light: {
+    theses: [
+      { title: "Energie statt Prozent", text: "Das Ziel ist eine Zahl - Wh pro Tag. Kurve, Spektrum und Jahreszeit verteilen diese Dosis nur über den Tag; ändern Sie eines davon, bekommen die Pflanzen trotzdem dasselbe Licht." },
+      { title: "Unabhängig von der Leuchte", text: "Die Leistung jedes Kanals wird gemessen und im geschlossenen Regelkreis gehalten: keine LED-Kennlinien, keine Treibertabellen, keine Kalibrierung - das System braucht nur die Höchstleistung des Kanals." },
+      { title: "Das Licht führt den Rest", text: "CO2 öffnet, bevor das Licht kommt, Dünger wird vor der Photosynthese dosiert - nach dem echten Lichttag, nicht nach einer getrennt gestellten Uhr." },
+    ],
+    storyShort: "Seit fünfzig Jahren zählen Aquarianer das Falsche. Die Wende: das Tageslicht als Dosis festlegen und alles andere davon ableiten.",
+    articlesMore: "Alle Artikel zum Licht",
     eyebrow: "Innovation beim Licht",
     title: "Das Licht, richtig gezählt",
     lead: "Das Licht ist die wichtigste Zufuhr eines Pflanzenaquariums - und die, die niemand gemessen hat. Nexus Edge legt die Lichtenergie des Tages als Zahl fest und hält sie genau, was immer die Kurve, das Spektrum oder die Jahreszeit ist.",
@@ -576,6 +583,10 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
   ],
 
   partners: {
+    why: "Das meiste daran ist keine neue Hardware, sondern eine neue Art zu zählen: das Licht als Tagesdosis, gehalten von gemessener Leistung; jeder Dienst mit seinen Vorräten, seiner Kalibrierung und seinem sicheren Ausfall. Dasselbe kann in Ihrem Produkt arbeiten - so sieht das aus.",
+    line: "Sie bauen Pumpen, Leuchten, CO2-Anlagen oder Steuerungen? So passen Ihre Geräte in dieses System",
+    lineLink: "Für Gerätehersteller",
+    description: "Für Hersteller von Aquarientechnik: Ihre Geräte als Pakete der Bibliothek, eine Steuerung für Ihre Produktlinie, ein virtuelles Modell vor der Hardware, KI rund um Ihr Produkt, das Licht in Wh pro Tag.",
     eyebrow: "Für Gerätehersteller",
     title: "Ihre Geräte - in einem System, das das ganze Becken führt",
     lead: "Pumpen, Heizer, Leuchten, CO2-Anlagen, Dosierer, Steuerungen, Sonden - jedes löst seinen Teil des Beckens. Nexus Edge macht daraus ein System: ein Dashboard, ein Regelwerk, eine Geschichte, KI darüber.",

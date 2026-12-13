@@ -1,0 +1,65 @@
+---
+// For aquarium equipment makers (/solutions/aquarium/for-makers/, 2026-12-13, the user): the offer that stood as a
+// block on the aquarium page and under every article - a page of its own for that audience, in the same strict
+// dark style. Each offer's title leads to where that part is shown (by position, the same in every language).
+import Site from "../layouts/Site.astro";
+import { demoLink } from "../lib/demo";
+import { localizePath, type Locale } from "../i18n/config";
+import { aquarium } from "../i18n/aquarium";
+import aquariumsPic from "../assets/pictures/aquariums-island-3d.png";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const a = aquarium(locale);
+const p = a.partners;
+const go = (to: string) => localizePath(to, locale);
+const OFFER_LINKS = [
+  "/docs/extending/",
+  "/hardware/",
+  "/docs/platform/devices/simulator/",
+  "/docs/ai/",
+  "/solutions/aquarium/light/#why-this-light-is-different",
+  "/solutions/aquarium/#directions",
+];
+---
+<Site locale={locale} path="/solutions/aquarium/for-makers/" title={p.title} description={p.description} ogImage={aquariumsPic}>
+  <section class="dark page-hero">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow"><a class="title-link" href={go("/solutions/aquarium/")}>{a.title}</a> / {p.eyebrow}</div>
+        <h1>{p.title}</h1>
+        <p class="lead">{p.lead}</p>
+        <p class="why">{p.why}</p>
+      </div>
+      <div class="grid-cards offers">
+        {p.offers.map((x, i) => (
+          <div class="offer">
+            <h2>{OFFER_LINKS[i] ? <a class="title-link" href={go(OFFER_LINKS[i])}>{x.title}</a> : x.title}</h2>
+            <p>{x.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="closing">{p.closing}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={go("/author/")}>{p.contact}</a>
+        <a class="btn btn-ghost" href={demoLink(locale, "aquariums")}>{p.demo}</a>
+      </div>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 64px 0 72px; }
+  .stack { display: flex; flex-direction: column; gap: 36px; }
+  .head { display: flex; flex-direction: column; gap: 14px; max-width: 860px; }
+  .head h1 { margin: 0; }
+  .why { margin: 0; font-size: 17px; line-height: 1.65; color: var(--soft-on-dark); }
+  .offers { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px 32px; }
+  .offer { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 2px solid var(--amber); }
+  .offer h2 { font-size: 19px; margin: 0; }
+  .offer p { margin: 0; color: var(--soft-on-dark); font-size: 15px; line-height: 1.6; }
+  .closing { margin: 0; font-size: 20px; max-width: 820px; color: var(--text-on-dark); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

@@ -64,6 +64,13 @@ export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
   },
 
   light: {
+    theses: [
+      { title: "Energía, no porcentaje", text: "El objetivo es un número: Wh al día. La curva, el espectro y la estación solo reparten esa dosis a lo largo del día; cambie cualquiera de ellos y las plantas recibirán la misma luz." },
+      { title: "Independiente de la luminaria", text: "La potencia de cada canal se mide y se mantiene en lazo cerrado: sin curvas de LED, sin tablas de drivers, sin calibración; al sistema le basta la potencia máxima del canal." },
+      { title: "La luz guía lo demás", text: "El CO2 se abre antes de que llegue la luz y los abonos se dosifican antes de la fotosíntesis, según el día real de la luz y no según un reloj aparte." },
+    ],
+    storyShort: "Cincuenta años contando lo que no es. El giro: fijar la luz del día como una dosis y calcular todo lo demás a partir de ella.",
+    articlesMore: "Todos los artículos sobre la luz",
     eyebrow: "Innovación en la luz",
     title: "La luz, contada como es debido",
     lead: "La luz es la entrada principal de un acuario plantado - y la que nadie medía. Nexus Edge fija la energía luminosa del día como un número y la mantiene exacta, sea cual sea la curva, el espectro o la estación.",
@@ -576,6 +583,10 @@ export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
   ],
 
   partners: {
+    why: "Casi nada de esto es hardware nuevo, sino una forma nueva de contar: la luz como dosis diaria sostenida por la potencia medida; cada servicio con sus reservas, su calibración y su fallo seguro. Lo mismo puede funcionar dentro de su producto; así es como se ve.",
+    line: "¿Fabrica bombas, luminarias, sistemas de CO2 o controladores? Así encaja su equipo en este sistema",
+    lineLink: "Para fabricantes de equipos",
+    description: "Para fabricantes de equipos de acuario: sus dispositivos como paquetes de la Biblioteca, un controlador para su línea, un modelo virtual antes del hardware, IA alrededor de su producto, la luz en Wh al día.",
     eyebrow: "Para fabricantes de equipos",
     title: "Su equipo - en un sistema que gobierna todo el acuario",
     lead: "Bombas, calentadores, luminarias, sistemas de CO2, dosificadores, controladores, sondas - cada uno resuelve su parte del acuario. Nexus Edge los convierte en un sistema: un panel, un conjunto de reglas, una historia, la IA encima.",

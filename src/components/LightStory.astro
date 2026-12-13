@@ -7,14 +7,16 @@ import type { Locale } from "../i18n/config";
 
 interface Props {
   locale: Locale;
+  // on its own page the page's head shows the title and the lead (2026-12-13)
+  bare?: boolean;
 }
 const a = t(Astro.props.locale).solutions.aquarium;
 ---
 <div class="story-row">
   <article class="story">
-    <div class="kicker">{a.story.kicker}</div>
-    <h3>{a.story.title}</h3>
-    <p class="story-lead">{a.story.lead}</p>
+    {!Astro.props.bare && <div class="kicker">{a.story.kicker}</div>}
+    {!Astro.props.bare && <h3>{a.story.title}</h3>}
+    {!Astro.props.bare && <p class="story-lead">{a.story.lead}</p>}
     {a.story.sections.map((sec) => (
       <section class="story-sec">
         <h4>{sec.title}</h4>

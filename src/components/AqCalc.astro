@@ -129,7 +129,8 @@ const note = kind === "pipe" ? P.note : kind === "bio" ? B.note : U.note;
           row(B.flow, `${f0.format(r.flow)} ${u.lh}`, true) +
           `</tbody></table>` +
           `<table class="res"><caption>${B.mediaTitle}</caption><tbody>` +
-          (Object.keys(MEDIA) as (keyof typeof MEDIA)[]).map((k) => row(B[k], `${f1.format(r.media[k])} ${u.l}`)).join("") +
+          (Object.keys(MEDIA) as (keyof typeof MEDIA)[]).map((k) => row(B[k], `${f1.format(r.media[k])} ${u.l} · ${B.filterFrom} ${f1.format(r.filter[k])} ${u.l}`)).join("") +
+          row(B.filterRow, `${B.from} ${f1.format(r.filter.ring)} ${u.l} (${B.ring.toLowerCase()})`, true) +
           `</tbody></table>`;
       } else {
         const U = labels.pump;

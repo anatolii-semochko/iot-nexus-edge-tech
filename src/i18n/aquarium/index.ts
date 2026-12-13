@@ -52,6 +52,9 @@ const withAfter = (c: AqContent, after: string, page: AqDirection): AqContent =>
 /** The scheme's parts on the pages that had none (the user, 2026-12-12: the system page's cards lead to a page's
  * scheme): by the section's English anchor - the picture (a crop of aquarium-equipment.png), its legend, its alt. */
 const SCHEME_PARTS: Record<string, { pic: string; layout: "side" | "full"; legend: number[]; alt: Record<"en" | "uk" | "de" | "es", string> }> = {
+  // the circulation's pump and flow sensor - a crop of the filters' scheme (filtration.png; the user, 2026-12-13: the
+  // system page's Circulation card led to the same place as Filtration)
+  "circulation#choosing-the-pump": { pic: "aq-scheme-circulation", layout: "side", legend: [12, 13], alt: { en: "Part of the filters' scheme: the pump after the biofilter and the flow sensor after it", uk: "Частина схеми фільтрів: помпа після біофільтра і датчик потоку за нею", de: "Ausschnitt des Filterschemas: die Pumpe nach dem Biofilter und der Durchflusssensor dahinter", es: "Parte del esquema de filtros: la bomba tras el biofiltro y el sensor de caudal tras ella" } },
   "heating#on-the-scheme": { pic: "aq-scheme-heating", layout: "side", legend: [26], alt: { en: "Part of the scheme: the flow heater in the return line", uk: "Частина схеми: проточний нагрівач у лінії повернення", de: "Ausschnitt des Schemas: der Durchlaufheizer im Rücklauf", es: "Parte del esquema: el calentador en línea en el retorno" } },
   "aeration#rain-and-air-on-the-scheme": { pic: "aq-scheme-aeration", layout: "side", legend: [43, 44, 45, 46], alt: { en: "Part of the scheme: the rain bar and its pump, the air pump and the bottom air stone", uk: "Частина схеми: дощова трубка та її помпа, компресор і донний розпилювач", de: "Ausschnitt des Schemas: die Regenleiste und ihre Pumpe, die Luftpumpe und der Bodenausströmer", es: "Parte del esquema: la barra de lluvia y su bomba, la bomba de aire y el difusor de fondo" } },
   "light#equipment-and-connection": { pic: "aq-scheme-light", layout: "full", legend: [47], alt: { en: "Part of the scheme: the light over the tank", uk: "Частина схеми: світильник над акваріумом", de: "Ausschnitt des Schemas: die Leuchte über dem Becken", es: "Parte del esquema: la luminaria sobre el acuario" } },
@@ -63,6 +66,7 @@ const SCHEME_PARTS: Record<string, { pic: string; layout: "side" | "full"; legen
  * user, 2026-12-12: the calibrations were reached only from the hubs). The label - the target page's title. */
 const SCHEME_LINKS: Record<string, string[]> = {
   "filtration#the-filters-on-the-scheme": ["circulation"],
+  "circulation#choosing-the-pump": ["filtration"],
   "circulation#calibration": ["calibration-flow"],
   "fertilizers#calibration": ["calibration-pumps"],
   "maintenance#the-maintenance-list": ["calibration"],

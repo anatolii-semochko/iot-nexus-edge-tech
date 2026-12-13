@@ -13,6 +13,7 @@ export interface BioLabels {
   volume: string; stocking: string; light: string; medium: string; heavy: string; feeding: string; protein: string; temp: string;
   resultTitle: string; fish: string; feed: string; tan: string; surface: string; mediaTitle: string;
   sponge: string; bioballs: string; ring: string; glass: string; k1: string; flow: string; note: string;
+  filterFrom: string; from: string; filterRow: string;
 }
 export interface PumpLabels {
   volume: string; turnover: string; refHead: string; refFlow: string; qmax: string; hmax: string;
@@ -38,9 +39,9 @@ const EN: CalcLabels = {
     volume: "Tank volume, l", stocking: "Stocking", light: "light", medium: "medium", heavy: "heavy", feeding: "Daily feed, % of the fish's mass",
     protein: "Protein in the feed, %", temp: "Water temperature, °C",
     resultTitle: "Result", fish: "Fish", feed: "Feed a day", tan: "Ammonia (TAN) a day", surface: "Surface the bacteria need",
-    mediaTitle: "Media volume by kind", sponge: "Coarse sponge", bioballs: "Bio-balls", ring: "Porous ceramic rings", glass: "Sintered glass", k1: "Moving-bed media (K1)",
+    mediaTitle: "Media and the filter by kind", filterFrom: "filter from", from: "from", filterRow: "The filter's working volume to choose by", sponge: "Coarse sponge", bioballs: "Bio-balls", ring: "Porous ceramic rings", glass: "Sintered glass", k1: "Moving-bed media (K1)",
     flow: "Flow through the filter",
-    note: "The ammonia from the feed's protein, the nitrification a biofilm keeps up at an aquarium's low ammonia (0.25 g TAN per m² a day at 25 °C) and a safety factor of 2; the media's effective surface is a conservative figure, not the maker's. The flow - three turnovers of the tank an hour, never below what the bacteria's oxygen needs. Plants take up part of the ammonia - a planted tank has a margin on top.",
+    note: "The ammonia from the feed's protein, the nitrification a biofilm keeps up at an aquarium's low ammonia (0.25 g TAN per m² a day at 25 °C) and a safety factor of 2; the media's effective surface is a conservative figure, not the maker's. The flow - three turnovers of the tank an hour, never below what the bacteria's oxygen needs. The filter's working volume: the media doubled for the months between cleanings, a coarse prefilter stage, the baskets filled to 75 % (a moving bed - to half). Plants take up part of the ammonia - a planted tank has a margin on top.",
   },
   pump: {
     volume: "Tank volume, l", turnover: "Turnovers an hour", refHead: "The loop's head, m", refFlow: "at the flow, l/h",
@@ -69,9 +70,9 @@ const UK: CalcLabels = {
     volume: "Об'єм акваріума, л", stocking: "Населеність", light: "мала", medium: "середня", heavy: "висока", feeding: "Корм за добу, % маси риб",
     protein: "Білок у кормі, %", temp: "Температура води, °C",
     resultTitle: "Результат", fish: "Риби", feed: "Корм за добу", tan: "Амоній (TAN) за добу", surface: "Площа для бактерій",
-    mediaTitle: "Об'єм наповнювача за видом", sponge: "Груба губка", bioballs: "Біокульки", ring: "Пористі керамічні кільця", glass: "Спечене скло", k1: "Наповнювач рухомого шару (K1)",
+    mediaTitle: "Наповнювач і фільтр за видом", filterFrom: "фільтр від", from: "від", filterRow: "Робочий об'єм фільтра для вибору", sponge: "Груба губка", bioballs: "Біокульки", ring: "Пористі керамічні кільця", glass: "Спечене скло", k1: "Наповнювач рухомого шару (K1)",
     flow: "Потік через фільтр",
-    note: "Амоній - з білка корму; нітрифікація, яку біоплівка тримає за низького амонію акваріума (0,25 г TAN на м² за добу при 25 °C), і коефіцієнт запасу 2; робоча площа наповнювача - обережна, не з реклами виробника. Потік - три обміни акваріума за годину, але не менше, ніж потрібно бактеріям кисню. Рослини забирають частину амонію - травник має ще й цей запас.",
+    note: "Амоній - з білка корму; нітрифікація, яку біоплівка тримає за низького амонію акваріума (0,25 г TAN на м² за добу при 25 °C), і коефіцієнт запасу 2; робоча площа наповнювача - обережна, не з реклами виробника. Потік - три обміни акваріума за годину, але не менше, ніж потрібно бактеріям кисню. Робочий об'єм фільтра: наповнювач подвоєно на місяці між чистками, плюс ступінь грубої механіки, кошики заповнені на 75 % (рухомий шар - наполовину). Рослини забирають частину амонію - травник має ще й цей запас.",
   },
   pump: {
     volume: "Об'єм акваріума, л", turnover: "Обмінів за годину", refHead: "Напір контуру, м", refFlow: "за потоку, л/год",
@@ -100,9 +101,9 @@ const DE: CalcLabels = {
     volume: "Beckenvolumen, l", stocking: "Besatz", light: "gering", medium: "mittel", heavy: "hoch", feeding: "Futter pro Tag, % der Fischmasse",
     protein: "Protein im Futter, %", temp: "Wassertemperatur, °C",
     resultTitle: "Ergebnis", fish: "Fische", feed: "Futter pro Tag", tan: "Ammonium (TAN) pro Tag", surface: "Fläche für die Bakterien",
-    mediaTitle: "Filtermaterial nach Art", sponge: "Grober Schwamm", bioballs: "Bio-Bälle", ring: "Poröse Keramikringe", glass: "Sinterglas", k1: "Fließbettmedium (K1)",
+    mediaTitle: "Filtermaterial und Filter nach Art", filterFrom: "Filter ab", from: "ab", filterRow: "Arbeitsvolumen des Filters zur Auswahl", sponge: "Grober Schwamm", bioballs: "Bio-Bälle", ring: "Poröse Keramikringe", glass: "Sinterglas", k1: "Fließbettmedium (K1)",
     flow: "Durchfluss durch den Filter",
-    note: "Das Ammonium aus dem Protein des Futters, die Nitrifikation, die ein Biofilm bei der geringen Ammoniumkonzentration eines Aquariums schafft (0,25 g TAN pro m² und Tag bei 25 °C), und ein Sicherheitsfaktor von 2; die wirksame Fläche des Materials ist vorsichtig angesetzt, nicht die Herstellerangabe. Der Durchfluss - drei Umwälzungen des Beckens pro Stunde, nie unter dem, was die Bakterien an Sauerstoff brauchen. Pflanzen nehmen einen Teil des Ammoniums auf - ein Pflanzenbecken hat obendrein Reserve.",
+    note: "Das Ammonium aus dem Protein des Futters, die Nitrifikation, die ein Biofilm bei der geringen Ammoniumkonzentration eines Aquariums schafft (0,25 g TAN pro m² und Tag bei 25 °C), und ein Sicherheitsfaktor von 2; die wirksame Fläche des Materials ist vorsichtig angesetzt, nicht die Herstellerangabe. Der Durchfluss - drei Umwälzungen des Beckens pro Stunde, nie unter dem, was die Bakterien an Sauerstoff brauchen. Das Arbeitsvolumen des Filters: das Material verdoppelt für die Monate zwischen zwei Reinigungen, dazu eine grobe Vorfilterstufe, die Körbe zu 75 % gefüllt (ein Fließbett nur zur Hälfte). Pflanzen nehmen einen Teil des Ammoniums auf - ein Pflanzenbecken hat obendrein Reserve.",
   },
   pump: {
     volume: "Beckenvolumen, l", turnover: "Umwälzungen pro Stunde", refHead: "Förderhöhe des Kreislaufs, m", refFlow: "bei Durchfluss, l/h",
@@ -131,9 +132,9 @@ const ES: CalcLabels = {
     volume: "Volumen del acuario, l", stocking: "Población", light: "baja", medium: "media", heavy: "alta", feeding: "Comida al día, % de la masa de los peces",
     protein: "Proteína en la comida, %", temp: "Temperatura del agua, °C",
     resultTitle: "Resultado", fish: "Peces", feed: "Comida al día", tan: "Amonio (TAN) al día", surface: "Superficie para las bacterias",
-    mediaTitle: "Volumen de material por tipo", sponge: "Esponja gruesa", bioballs: "Bio-bolas", ring: "Anillos cerámicos porosos", glass: "Vidrio sinterizado", k1: "Material de lecho móvil (K1)",
+    mediaTitle: "Material y filtro por tipo", filterFrom: "filtro desde", from: "desde", filterRow: "Volumen útil del filtro para elegirlo", sponge: "Esponja gruesa", bioballs: "Bio-bolas", ring: "Anillos cerámicos porosos", glass: "Vidrio sinterizado", k1: "Material de lecho móvil (K1)",
     flow: "Caudal por el filtro",
-    note: "El amonio de la proteína de la comida, la nitrificación que mantiene una biopelícula con el amonio bajo de un acuario (0,25 g TAN por m² al día a 25 °C) y un factor de seguridad de 2; la superficie eficaz del material es una cifra prudente, no la del fabricante. El caudal: tres renovaciones del acuario por hora, nunca por debajo del oxígeno que necesitan las bacterias. Las plantas absorben parte del amonio: un acuario plantado tiene además ese margen.",
+    note: "El amonio de la proteína de la comida, la nitrificación que mantiene una biopelícula con el amonio bajo de un acuario (0,25 g TAN por m² al día a 25 °C) y un factor de seguridad de 2; la superficie eficaz del material es una cifra prudente, no la del fabricante. El caudal: tres renovaciones del acuario por hora, nunca por debajo del oxígeno que necesitan las bacterias. El volumen útil del filtro: el material duplicado para los meses entre limpiezas, una etapa de prefiltrado grueso y las cestas llenas al 75 % (el lecho móvil, a la mitad). Las plantas absorben parte del amonio: un acuario plantado tiene además ese margen.",
   },
   pump: {
     volume: "Volumen del acuario, l", turnover: "Renovaciones por hora", refHead: "Altura del circuito, m", refFlow: "con el caudal, l/h",

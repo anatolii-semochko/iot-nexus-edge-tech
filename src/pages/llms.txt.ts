@@ -19,6 +19,8 @@ export const GET: APIRoute = ({ site }) => {
     `- [Solutions](${url("/solutions/")}): ${s.solutions.lead}`,
     `- [Hardware](${url("/hardware/")}): ${s.solutions.hardware.lead[0]}`,
     `- [Aquarium systems](${url("/solutions/aquarium/")}): every service of a planted tank, the physical build, the light by Wh per day, a year of autonomy`,
+    `- [Wh a day: the light as a dose](${url("/solutions/aquarium/light-dose/")}): why aquarium light is counted as a daily energy dose, independent of the fixture`,
+    `- [For aquarium equipment makers](${url("/solutions/aquarium/for-makers/")}): devices as Library packages, a controller for a product line, simulation before hardware, AI, the light as Wh a day`,
     `- [Metal shop](${url("/solutions/factory/")}): a small factory on simulated equipment - the CNC line, anodizing, the oven, the chemistry, run to plan`,
     `- [Library](${url("/library/")}): ${s.library.lead}`,
     `- [Docs](${url("/docs/")}): how to work with the system`,

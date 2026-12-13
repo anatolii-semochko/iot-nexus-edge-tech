@@ -530,6 +530,8 @@ export const buildEs: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           { label: "Plantillas de luz: espectros, curvas, estaciones", page: "light-templates" },
           { label: "Siesta: un día de luz con pausa", page: "siesta" },
           { label: "Lluvia en lugar de bomba de aire, y relámpagos", page: "rain" },
+          { label: "Wh al día: la luz como dosis", to: "/solutions/aquarium/light-dose/" },
+          { label: "Para fabricantes de luminarias: lo mismo en su producto", to: "/solutions/aquarium/for-makers/" },
         ],
       },
     ],

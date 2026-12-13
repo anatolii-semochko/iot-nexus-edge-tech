@@ -1,5 +1,6 @@
 ---
 import { aquarium } from "../i18n/aquarium";
+import { picAlt } from "../i18n/picAlts";
 // The hardware hub (/hardware/, the user 2026-12-12): above the boards' own pages - the two layers and how to
 // choose (ui.ts solutions.hardware), the four boards as cards, side by side, the prototypes on perfboard, the
 // ways on. Its texts - i18n/hardware/hub.ts.
@@ -40,7 +41,7 @@ const makers = aquarium(locale).partners;
         <h1>{p.title}</h1>
         {p.lead.map((x, i) => <p class={i === 0 ? "lead" : "plain"}>{x}</p>)}
       </div>
-      <Image src={busPic} alt="" widths={[360, 720]} sizes="(max-width: 900px) 70vw, 380px" class="hero-pic" loading="eager" />
+      <Image src={busPic} alt={picAlt(locale, "bus")} widths={[360, 720]} sizes="(max-width: 900px) 70vw, 380px" class="hero-pic" loading="eager" />
     </div>
   </section>
 

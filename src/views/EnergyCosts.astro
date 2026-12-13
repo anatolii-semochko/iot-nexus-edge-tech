@@ -1,5 +1,6 @@
 ---
 import { sizeOf } from "../lib/shotSize";
+import { picAlt } from "../i18n/picAlts";
 // Energy costs, optimised (/solutions/energy-costs/, the user 2026-11-03 - content-notices "Page Оптимізація
 // Витрат"): the owner's story in pictures (picture | text blocks), what can and can't be controlled, the
 // factors, the strategies, one process with the AI, the proof - a month's bridge from the demo's Ledger.
@@ -59,7 +60,7 @@ const savedPct = Math.round((1 - B.paid / B.without) * 100);
       {c.story.map((s) => (
         <div class={`story ${s.side} ${s.small ? "small" : ""}`}>
           <figure class="story-pic">
-            {pic(s.picture) && <Image src={pic(s.picture)!} alt="" widths={s.small ? [320, 640] : [560, 1120]} sizes={s.small ? "320px" : "(max-width: 900px) 92vw, 560px"} class="pic" />}
+            {pic(s.picture) && <Image src={pic(s.picture)!} alt={picAlt(locale, s.picture)} widths={s.small ? [320, 640] : [560, 1120]} sizes={s.small ? "320px" : "(max-width: 900px) 92vw, 560px"} class="pic" />}
             <figcaption>{s.caption}</figcaption>
           </figure>
           <div class="story-text">
@@ -81,7 +82,7 @@ const savedPct = Math.round((1 - B.paid / B.without) * 100);
             {sec.lead && <p class="lead">{sec.lead}</p>}
             {sec.text?.map((p) => <p class="plain">{p}</p>)}
           </div>
-          {sec.picture && pic(sec.picture) && <Image src={pic(sec.picture)!} alt="" widths={[440, 880]} sizes="(max-width: 900px) 92vw, 480px" class="pic side-pic" />}
+          {sec.picture && pic(sec.picture) && <Image src={pic(sec.picture)!} alt={picAlt(locale, sec.picture)} widths={[440, 880]} sizes="(max-width: 900px) 92vw, 480px" class="pic side-pic" />}
         </div>
         {sec.columns && (
           <div class="columns">

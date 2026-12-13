@@ -5,6 +5,7 @@
 // processes, where the person and the automation meet, what stays with people; the zone's own picture), the rollout
 // and the questions.
 import Site from "../layouts/Site.astro";
+import { picAlt } from "../i18n/picAlts";
 import { Image } from "astro:assets";
 import { demoLink } from "../lib/demo";
 import { localizePath, type Locale } from "../i18n/config";
@@ -94,7 +95,7 @@ const PICS = { line: linePic, chem: chemPic, machining: cncPic, ovenQc: ovenPic,
       <section id={z.key} class={`section ${i % 2 === 0 ? "blueprint" : ""} top`}>
         <div class="wrap stack">
           <h2>{z.title}</h2>
-          {pic && <Image src={pic} alt="" widths={[600, 1100, 1600]} sizes="(max-width: 1000px) 95vw, 960px" class="zone-pic" />}
+          {pic && <Image src={pic} alt={picAlt(locale, `zone-${z.key}`)} widths={[600, 1100, 1600]} sizes="(max-width: 1000px) 95vw, 960px" class="zone-pic" />}
           <div class="cols">
             <div class="card">
               <h3>{a.labels.before}</h3>

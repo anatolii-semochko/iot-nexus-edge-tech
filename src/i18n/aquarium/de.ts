@@ -114,6 +114,8 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
     back: "Automatisierung von Aquariensystemen",
     others: "Andere Dienste",
     guide: "Im Benutzerhandbuch",
+    prev: "Zurück",
+    next: "Weiter",
   },
 
   list: [

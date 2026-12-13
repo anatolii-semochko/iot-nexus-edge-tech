@@ -152,7 +152,6 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
           "That is the whole idea: not a tank without care, but a tank whose care is planned. The scheme of the whole system and the order of its parts are in the overview; each service has its own page.",
         ],
         links: [
-          { label: "Designing and building an automated aquarium maintenance system", page: "system" },
           { label: "Every service of the tank", to: "/solutions/aquarium/#directions" },
         ],
       },
@@ -304,7 +303,6 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
           "У цьому вся ідея: не акваріум без догляду, а акваріум, догляд за яким сплановано. Схема всієї системи й порядок її частин - в оглядовій статті; кожна служба має свою сторінку.",
         ],
         links: [
-          { label: "Проєктування й побудова автоматизованих систем обслуговування акваріума", page: "system" },
           { label: "Кожна служба акваріума", to: "/solutions/aquarium/#directions" },
         ],
       },
@@ -456,7 +454,6 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
           "Darin liegt die ganze Idee: kein Becken ohne Pflege, sondern ein Becken, dessen Pflege geplant ist. Das Schema des ganzen Systems und die Reihenfolge seiner Teile stehen in der Übersicht; jeder Dienst hat seine eigene Seite.",
         ],
         links: [
-          { label: "Planung und Bau automatisierter Aquarium-Wartungssysteme", page: "system" },
           { label: "Jeder Dienst des Beckens", to: "/solutions/aquarium/#directions" },
         ],
       },
@@ -608,7 +605,6 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
           "Esa es toda la idea: no un acuario sin cuidados, sino un acuario cuyos cuidados están planificados. El esquema de todo el sistema y el orden de sus partes están en la vista general; cada servicio tiene su propia página.",
         ],
         links: [
-          { label: "Diseño y construcción de sistemas automatizados de mantenimiento del acuario", page: "system" },
           { label: "Cada servicio del acuario", to: "/solutions/aquarium/#directions" },
         ],
       },

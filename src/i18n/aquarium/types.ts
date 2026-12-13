@@ -120,7 +120,8 @@ export interface AqContent {
   // the light's section (2026-12-13, the user - the innovation in front): three theses, the Wh-a-day article's card
   light: { eyebrow: string; title: string; lead: string; moreTitle: string; more: string[]; theses: AqCard[]; storyShort: string; articlesMore: string };
   autonomy: { eyebrow: string; title: string; lead: string; items: AqCard[]; ownerTitle: string; owner: string[] };
-  directions: { eyebrow: string; title: string; lead: string; back: string; others: string; guide: string };
+  // prev / next - the build articles' pager (2026-12-13)
+  directions: { eyebrow: string; title: string; lead: string; back: string; others: string; guide: string; prev: string; next: string };
   calibration: { eyebrow: string; title: string; lead: string };
   guides: { eyebrow: string; title: string; lead: string };
   articles: { eyebrow: string; title: string; lead: string; siestaChart: SiestaChartLabels };

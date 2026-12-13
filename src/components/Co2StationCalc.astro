@@ -118,6 +118,7 @@ const R = STATION_RANGES;
   .calc-results :global(th) { text-align: left; font-weight: 400; color: var(--muted); padding: 7px 12px 7px 0; border-top: 1px solid var(--line); width: 46%; }
   .calc-results :global(td) { font-weight: 700; padding: 7px 0; border-top: 1px solid var(--line); }
   .calc-scheme { overflow-x: auto; }
-  .calc-scheme :global(svg) { display: block; width: 100%; min-width: 640px; height: auto; }
+  /* fits the width on a phone too (2026-12-13, the user: no sideways scrolling) */
+  .calc-scheme :global(svg) { display: block; width: 100%; height: auto; }
   .calc-note { margin: 0; font-size: 13px !important; line-height: 1.5 !important; color: var(--muted) !important; }
 </style>

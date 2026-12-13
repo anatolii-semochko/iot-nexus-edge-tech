@@ -303,7 +303,6 @@ export const articlesEs: AqDirection[] = [
         shot: { name: "aq-light-week", caption: "La semana \"Semana laboral y fin de semana\": un día para cada día de la semana" },
         links: [
           { label: "Siesta: un día de luz con una pausa", page: "siesta" },
-          { label: "Configurar la luz: de la luminaria a los Wh al día", page: "light-setup" },
         ],
       },
     ],

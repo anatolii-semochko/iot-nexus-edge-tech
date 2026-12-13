@@ -113,6 +113,8 @@ export const uk: Omit<AqContent, "calibration" | "guides" | "groups"> = {
     back: "Автоматизація акваріумних систем",
     others: "Інші служби",
     guide: "У посібнику користувача",
+    prev: "Попередня",
+    next: "Наступна",
   },
 
   list: [

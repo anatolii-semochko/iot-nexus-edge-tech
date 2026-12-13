@@ -336,13 +336,20 @@ const jsonLd = [
   .feature-text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px; }
   .feature :global(.pic) { flex: 0 1 400px; }
   .big { font-size: clamp(24px, 3vw, 32px); }
-  .proof { background: var(--blue); color: var(--text-on-dark); border-color: var(--blue); padding: 32px; gap: 12px; }
+  /* the proof blocks (2026-12-13, the user): a blue gradient, lighter at its end, instead of the flat bright blue
+     (two screens of it read heavy), the links white on their own small tiles and buttons (light blue on blue was
+     barely seen) */
+  .proof { background: linear-gradient(135deg, #1d4a86 0%, #2560b0 55%, #3478cc 100%); color: var(--text-on-dark); border-color: #2560b0; padding: 32px; gap: 12px; }
   .proof a { color: var(--link-on-dark); text-decoration: none; }
+  .proof h3 a.title-link { color: var(--text-on-dark); }
+  .proof a.btn-ghost { color: var(--text-on-dark); }
   @media (hover: hover) { .proof .title-link:hover, .proof a:hover { color: var(--amber); } }
   .proof h3 { color: var(--text-on-dark); }
   .proof .figure-note { font-size: 15px; color: var(--soft-on-dark); }
-  .proof-points { margin: 0; padding-left: 20px; line-height: 1.9; font-size: 16px; }
-  .proof-points a { text-decoration: none; }
+  .proof-points { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.4; }
+  .proof-points a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.28); color: var(--text-on-dark); font-weight: 500; text-decoration: none; }
+  .proof-points a::after, .proof a.proof-more::after, .proof .industries h3 a.title-link::after { content: "\2192"; color: var(--amber); font-weight: 700; }
+  @media (hover: hover) { .proof-points a:hover { background: rgba(255, 255, 255, 0.18); } }
   .proof-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
   .proof .btn-primary { color: var(--ink); }
   .btn-ghost { border: 1px solid rgba(255, 255, 255, 0.55); color: var(--text-on-dark); }
@@ -355,7 +362,8 @@ const jsonLd = [
   .proof .tag { color: var(--amber); }
   .proof-title, .proof a.proof-title { font-family: var(--mono); font-size: clamp(30px, 5vw, 52px); font-weight: 700; color: var(--amber); letter-spacing: -0.01em; text-decoration: none; }
   .proof p { margin: 0; max-width: 760px; color: var(--text-on-dark); font-size: 17px; line-height: 1.6; }
-  .proof-more { font-weight: 600; color: var(--text-on-dark); }
+  .proof a.proof-more { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 9px 16px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.55); font-weight: 600; color: var(--text-on-dark); }
+  .proof .industries h3 a.title-link::after { content: " \2192"; }
   .proof.slow .proof-title { font-family: var(--sans, inherit); font-size: clamp(26px, 3.6vw, 40px); }
   .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
   .industries { flex-direction: row; flex-wrap: wrap; gap: 32px; justify-content: space-between; }

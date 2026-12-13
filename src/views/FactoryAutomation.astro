@@ -14,7 +14,8 @@ import FactorySources from "../components/FactorySources.astro";
 import linePic from "../assets/pictures/factory/factory-line.png";
 import chemPic from "../assets/pictures/factory/factory-chem.png";
 import cncPic from "../assets/pictures/factory/factory-cnc.png";
-import ovenPic from "../assets/pictures/factory/factory-oven.png";
+// the oven stands at the line's end now (the line's picture) - the zone's own picture is the QC and packing
+import ovenPic from "../assets/pictures/factory/factory-qc.png";
 import utilitiesPic from "../assets/pictures/factory/factory-utilities.png";
 
 interface Props {
@@ -178,7 +179,9 @@ const PICS = { line: linePic, chem: chemPic, machining: cncPic, ovenQc: ovenPic,
   .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 24px; }
   h2 { margin: 0; }
-  :global(.zone-pic) { display: block; width: 100%; max-width: 960px; height: auto; }
+  /* the zones' renders of the current shop (2026-12-13) - some nearly square: a height cap, the picture centred, its
+     proportions kept */
+  :global(.zone-pic) { display: block; width: auto; max-width: min(100%, 960px); max-height: 440px; height: auto; margin: 0 auto; }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }
   .cols .card { padding: 24px; gap: 12px; }
   .cols h3 { margin: 0; font-size: 18px; }

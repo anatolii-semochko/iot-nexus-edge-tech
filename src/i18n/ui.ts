@@ -88,7 +88,7 @@ const en = {
       ],
       more: "How the costs are cut",
     },
-    slow: { eyebrow: "Slow processes, steered", title: "The mistake shows three weeks later", text: "A planted tank, beehives, a vertical farm, a paint line: what you do today shows when it is too late to fix. A camera, computer vision, the AI and a plan for weeks ahead turn a slow process into one you can steer.", more: "How slow processes are steered", alt: "A planted tank, beehives, a vertical farm and a paint line along a ribbon of weeks, a camera over each" },
+    slow: { eyebrow: "Slow processes, steered", title: "Results take weeks - control runs ahead", text: "A planted tank, beehives, a vertical farm, a paint line: what you do today shows only weeks later. A camera, computer vision, the AI and a plan for weeks ahead see a drift today - while it is still easy to correct.", more: "How slow processes are steered", alt: "A planted tank, beehives, a vertical farm and a paint line along a ribbon of weeks, a camera over each" },
     heating: {
       tag: "Heating - live in the demo",
       title: "Heat stored while it's cheap",
@@ -535,7 +535,7 @@ const es: UiStrings = {
       ],
       more: "Cómo se recortan los costes",
     },
-    slow: { eyebrow: "Procesos lentos, bajo control", title: "El error se ve tres semanas después", text: "Un acuario plantado, colmenas, una granja vertical, una línea de pintura: lo que se hace hoy se ve cuando ya es tarde para corregirlo. Una cámara, la visión artificial, la IA y un plan a semanas vista convierten un proceso lento en uno que se puede dirigir.", more: "Cómo se dirigen los procesos lentos", alt: "Un acuario plantado, colmenas, una granja vertical y una línea de pintura a lo largo de una cinta de semanas, una cámara sobre cada uno" },
+    slow: { eyebrow: "Procesos lentos, bajo control", title: "Resultados en semanas, control anticipado", text: "Un acuario plantado, colmenas, una granja vertical, una línea de pintura: lo que se hace hoy se ve semanas después. Una cámara, la visión artificial, la IA y un plan a semanas vista detectan la desviación hoy, cuando todavía es fácil corregirla.", more: "Cómo se dirigen los procesos lentos", alt: "Un acuario plantado, colmenas, una granja vertical y una línea de pintura a lo largo de una cinta de semanas, una cámara sobre cada uno" },
     heating: {
       tag: "Calefacción - en vivo en la demo",
       title: "Calor guardado mientras es barato",
@@ -992,7 +992,7 @@ const de: UiStrings = {
       ],
       more: "Wie die Kosten sinken",
     },
-    slow: { eyebrow: "Langsame Prozesse, gesteuert", title: "Der Fehler zeigt sich drei Wochen später", text: "Ein bepflanztes Aquarium, Bienenstöcke, eine vertikale Farm, eine Lackierlinie: Was man heute tut, zeigt sich, wenn es zu spät ist. Eine Kamera, Bildverarbeitung, die KI und ein Plan für Wochen machen einen langsamen Prozess steuerbar.", more: "Wie langsame Prozesse gesteuert werden", alt: "Ein bepflanztes Aquarium, Bienenstöcke, eine vertikale Farm und eine Lackierlinie entlang eines Wochenbands, über jedem eine Kamera" },
+    slow: { eyebrow: "Langsame Prozesse, gesteuert", title: "Ergebnis in Wochen - Steuerung vorausschauend", text: "Ein bepflanztes Aquarium, Bienenstöcke, eine vertikale Farm, eine Lackierlinie: Was man heute tut, zeigt sich erst Wochen später. Eine Kamera, Bildverarbeitung, die KI und ein Plan für Wochen erkennen eine Abweichung schon heute - solange sie sich noch leicht korrigieren lässt.", more: "Wie langsame Prozesse gesteuert werden", alt: "Ein bepflanztes Aquarium, Bienenstöcke, eine vertikale Farm und eine Lackierlinie entlang eines Wochenbands, über jedem eine Kamera" },
     heating: {
       tag: "Heizung - live in der Demo",
       title: "Wärme speichern, solange sie billig ist",
@@ -1444,7 +1444,7 @@ const uk: UiStrings = {
       ],
       more: "Як зменшуються витрати",
     },
-    slow: { eyebrow: "Керування повільними процесами", title: "Помилка, зроблена сьогодні, помітна лише через три тижні", text: "Травник, вулики, вертикальна ферма, лінія фарбування: результат сьогоднішньої роботи видно тоді, коли виправляти вже пізно. Камера, комп'ютерний зір, ШІ й план на тижні вперед роблять повільний процес керованим.", more: "Як керувати повільними процесами", alt: "Травник, вулики, вертикальна ферма й лінія фарбування вздовж стрічки тижнів, над кожним - камера" },
+    slow: { eyebrow: "Керування повільними процесами", title: "Результат - через тижні, керування - на випередження", text: "Травник, вулики, вертикальна ферма, лінія фарбування: результат сьогоднішньої роботи видно лише за тижні. Камера, комп'ютерний зір, ШІ й план на тижні вперед помічають відхилення вже сьогодні - поки його легко виправити.", more: "Як керувати повільними процесами", alt: "Травник, вулики, вертикальна ферма й лінія фарбування вздовж стрічки тижнів, над кожним - камера" },
     heating: {
       tag: "Опалення - наживо в демо",
       title: "Тепло запасається, коли воно дешеве",

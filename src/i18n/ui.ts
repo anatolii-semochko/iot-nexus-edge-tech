@@ -437,7 +437,7 @@ const en = {
     recommendationsTitle: "Recommendations",
     // a summary in our own words, not quotes: the recommendations' text stays where their authors published it
     recommendations: {
-      text: "Two recommendations on LinkedIn - from the Programme Director and from his direct manager at Platinium Group: dependable on call and under pressure, quick to help users with operational issues, steady growth over the years.",
+      text: "Recommended on LinkedIn by the Programme Director and by his direct manager at Platinium Group: dependable on call and under pressure, quick to help users with operational issues, steady growth over the years.",
       link: "Read them on LinkedIn",
     },
     languagesTitle: "Languages",
@@ -898,7 +898,7 @@ const es: UiStrings = {
     education: { ...en.author.education, school: "Universidad Nacional Politécnica de Leópolis", degree: "Sistemas y redes informáticos e inteligentes; título de especialista (nivel de máster), ingeniero de sistemas", text: "Todo empezó con los sistemas de control automatizado - y a ellos vuelve Nexus Edge, ahora con el edge y la IA." },
     recommendationsTitle: "Recomendaciones",
     recommendations: {
-      text: "Dos recomendaciones en LinkedIn - del director de programa y de su responsable directo en Platinium Group: fiable en las guardias y bajo presión, rápido cuando los usuarios necesitan ayuda, con un crecimiento constante a lo largo de los años.",
+      text: "En LinkedIn lo recomiendan el director de programa y su responsable directo en Platinium Group: fiable en las guardias y bajo presión, rápido cuando los usuarios necesitan ayuda, con un crecimiento constante a lo largo de los años.",
       link: "Leerlas en LinkedIn",
     },
     languagesTitle: "Idiomas",
@@ -1352,7 +1352,7 @@ const de: UiStrings = {
     education: { ...en.author.education, school: "Nationale Polytechnische Universität Lwiw", degree: "Computer- und intelligente Systeme und Netze; Spezialistenabschluss (Master-Niveau), Systemingenieur", text: "Mit automatisierten Steuerungssystemen fing alles an - und zu ihnen kehrt Nexus Edge zurück, jetzt mit Edge und KI." },
     recommendationsTitle: "Empfehlungen",
     recommendations: {
-      text: "Zwei Empfehlungen auf LinkedIn - vom Programmdirektor und von seinem direkten Vorgesetzten bei Platinium Group: verlässlich in der Rufbereitschaft und unter Druck, schnell zur Stelle, wenn Nutzer Hilfe brauchen, über die Jahre stetig gewachsen.",
+      text: "Auf LinkedIn empfehlen ihn der Programmdirektor und sein direkter Vorgesetzter bei Platinium Group: verlässlich in der Rufbereitschaft und unter Druck, schnell zur Stelle, wenn Nutzer Hilfe brauchen, über die Jahre stetig gewachsen.",
       link: "Auf LinkedIn lesen",
     },
     languagesTitle: "Sprachen",
@@ -1801,7 +1801,7 @@ const uk: UiStrings = {
     education: { school: "Національний університет «Львівська політехніка»", period: "1991 - 1996", degree: "Комп'ютерні та інтелектуальні системи та мережі; диплом спеціаліста (рівень магістра), інженер-системотехнік", text: "З автоматизованих систем керування все почалося - і до них Nexus Edge повертається, тепер з edge і ШІ." },
     recommendationsTitle: "Рекомендації",
     recommendations: {
-      text: "Дві рекомендації на LinkedIn - від директора програми й безпосереднього керівника в Platinium Group: на нього можна покластися на чергуваннях і під тиском, він швидко допомагає користувачам із проблемами в роботі, і за роки помітно виріс.",
+      text: "На LinkedIn його рекомендують директор програми й безпосередній керівник у Platinium Group: на нього можна покластися на чергуваннях і під тиском, він швидко допомагає користувачам із проблемами в роботі, і за роки помітно виріс.",
       link: "Читати на LinkedIn",
     },
     languagesTitle: "Мови",

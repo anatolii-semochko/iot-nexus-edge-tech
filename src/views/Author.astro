@@ -1,7 +1,7 @@
 ---
 // The author's page - the person behind Nexus Edge (a portfolio page): the
 // role he looks for, what he built in Nexus Edge, the experience, the
-// recommendations, his other public repositories, the skills, the
+// recommendations (a summary and the link to them on LinkedIn), his other public repositories, the skills, the
 // education and languages, the links (GitHub, LinkedIn - .env
 // PUBLIC_AUTHOR_*; the live demo). JSON-LD Person with sameAs.
 import Site from "../layouts/Site.astro";
@@ -13,6 +13,8 @@ import { t } from "../i18n/ui";
 import { authorDocs } from "../i18n/documents";
 import diplomaPic from "../assets/documents/diploma.jpg";
 import { AUTHOR_GITHUB, AUTHOR_LINKEDIN, AUTHOR_EMAIL, AUTHOR_PROFILES, AUTHOR_ADDRESS, AUTHOR_SCHOOL } from "../lib/owner";
+// the profile's recommendations section (LinkedIn's own path under the profile URL)
+const recommendationsUrl = AUTHOR_LINKEDIN ? `${AUTHOR_LINKEDIN.replace(/\/+$/, "")}/details/recommendations/` : null;
 
 interface Props {
   locale: Locale;
@@ -104,15 +106,10 @@ const jsonLd = [
   <section class="blueprint section rule">
     <div class="wrap stack">
       <h2>{a.recommendationsTitle}</h2>
-      <div class="grid-cards quotes">
-        {a.recommendations.map((x) => (
-          <figure class="card quote">
-            <blockquote lang="en">{x.quote}</blockquote>
-            <figcaption>{x.role}</figcaption>
-          </figure>
-        ))}
+      <div class="card recs">
+        <p>{a.recommendations.text}</p>
+        {recommendationsUrl && <a class="btn btn-dark" href={recommendationsUrl} rel="noopener" target="_blank">{a.recommendations.link}</a>}
       </div>
-      <div class="note">{a.recommendationsNote}</div>
     </div>
   </section>
 
@@ -219,13 +216,8 @@ const jsonLd = [
   .job h3, .edu h3 { margin: 0; }
   .job p, .edu p { margin: 0; }
   .org { font-size: 15px; color: var(--muted); }
-  .quotes { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-  .quote { margin: 0; gap: 14px; }
-  .quote blockquote { margin: 0; font-size: 17px; line-height: 1.55; }
-  .quote blockquote::before { content: "\201C"; }
-  .quote blockquote::after { content: "\201D"; }
-  .quote figcaption { font-size: 14px; font-weight: 500; color: var(--muted); }
-  .note { font-size: 13px; color: var(--muted); }
+  .recs { gap: 14px; align-items: flex-start; max-width: 820px; }
+  .recs p { margin: 0; font-size: 17px; line-height: 1.55; }
   .edu { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; padding-top: 16px; border-top: 1px solid var(--line); }
   .edu > div { display: flex; flex-direction: column; gap: 8px; }
   .plain { margin: 0; padding-left: 18px; }

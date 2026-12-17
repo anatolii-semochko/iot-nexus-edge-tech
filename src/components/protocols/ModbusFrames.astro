@@ -1,0 +1,68 @@
+---
+// The Modbus RTU and TCP frames side by side (the Modbus page's "frames" figure):
+// the common core (function + data = the PDU, at most 253 bytes) in the same colour in both;
+// the numbers in the cells are bytes (the row note says so: "max 256 bytes").
+import type { FrameLabels } from "../../i18n/protocols/types";
+
+interface Props {
+  labels: FrameLabels;
+  alt: string;
+}
+const { labels: l, alt } = Astro.props;
+// [label, bytes, kind] - kind: "pdu" (the shared core), "wrap" (the transport's own)
+const rtu: [string, string, string][] = [[l.address, "1", "wrap"], [l.fn, "1", "pdu"], [l.data, "0-252", "pdu"], [l.crc, "2", "wrap"]];
+const tcp: [string, string, string][] = [[l.mbap, "7", "wrap"], [l.fn, "1", "pdu"], [l.data, "0-252", "pdu"]];
+const widths = { 1: 120, 2: 110, 7: 210, "0-252": 300 } as Record<string, number>;
+const row = (cells: [string, string, string][], x0: number) => {
+  let x = x0;
+  return cells.map(([label, bytes, kind]) => {
+    const w = widths[bytes];
+    const cell = { x, w, label, bytes, kind };
+    x += w;
+    return cell;
+  });
+};
+const rtuCells = row(rtu, 120);
+const tcpCells = row(tcp, 120);
+---
+<figure class="pframes">
+  <svg viewBox="0 0 900 300" role="img" aria-label={alt} xmlns="http://www.w3.org/2000/svg">
+    <text x="0" y="40" class="name">{l.rtu}</text>
+    <text x="0" y="62" class="note">{l.max} 256 {l.bytes}</text>
+    <rect x="60" y="30" width="56" height="56" class="gap" />
+    <text x="88" y="104" class="tiny" text-anchor="middle">{l.silence}</text>
+    {rtuCells.map((c) => (
+      <g>
+        <rect x={c.x} y="30" width={c.w - 4} height="56" class={c.kind} rx="6" />
+        <text x={c.x + (c.w - 4) / 2} y="56" text-anchor="middle" class="cell">{c.label}</text>
+        <text x={c.x + (c.w - 4) / 2} y="76" text-anchor="middle" class="bytes">{c.bytes}</text>
+      </g>
+    ))}
+    <rect x={rtuCells[rtuCells.length - 1].x + rtuCells[rtuCells.length - 1].w} y="30" width="56" height="56" class="gap" />
+    <text x="0" y="190" class="name">{l.tcp}</text>
+    <text x="0" y="212" class="note">{l.max} 260 {l.bytes}</text>
+    {tcpCells.map((c) => (
+      <g>
+        <rect x={c.x} y="180" width={c.w - 4} height="56" class={c.kind} rx="6" />
+        <text x={c.x + (c.w - 4) / 2} y="206" text-anchor="middle" class="cell">{c.label}</text>
+        <text x={c.x + (c.w - 4) / 2} y="226" text-anchor="middle" class="bytes">{c.bytes}</text>
+      </g>
+    ))}
+    <text x={tcpCells[0].x + 103} y="262" text-anchor="middle" class="tiny">2 + 2 + 2 + 1</text>
+    <text x={tcpCells[0].x + 103} y="280" text-anchor="middle" class="tiny">Transaction / Protocol / Length / Unit ID</text>
+  </svg>
+</figure>
+
+<style>
+  .pframes { margin: 0; max-width: 900px; }
+  /* a phone: the figure keeps a readable size and scrolls sideways */
+  .pframes { overflow-x: auto; }
+  .pframes svg { width: 100%; min-width: 680px; height: auto; display: block; }
+  .name { font: 600 17px var(--sans); fill: var(--text); }
+  .note, .tiny { font: 12px var(--mono); fill: var(--muted); }
+  .cell { font: 600 15px var(--sans); fill: var(--text); }
+  .bytes { font: 12px var(--mono); fill: var(--muted); }
+  .pdu { fill: color-mix(in srgb, var(--cyan-on-light) 16%, transparent); stroke: var(--cyan-on-light); stroke-width: 1.5; }
+  .wrap { fill: color-mix(in srgb, var(--amber-on-light) 14%, transparent); stroke: var(--amber-on-light); stroke-width: 1.5; }
+  .gap { fill: none; stroke: var(--line); stroke-dasharray: 4 4; }
+</style>

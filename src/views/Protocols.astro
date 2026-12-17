@@ -1,0 +1,84 @@
+---
+// Buses and protocols (/protocols/, 2026-12-17 - the Modbus plan's stage 1f): the physical layer and the
+// protocol as two choices, what Nexus Edge speaks today and next (each marked live / possible / planned),
+// links to the protocols' own pages. Texts - src/i18n/protocols/.
+import Site from "../layouts/Site.astro";
+import FactorySources from "../components/FactorySources.astro";
+import { localizePath, type Locale } from "../i18n/config";
+import { protocols } from "../i18n/protocols";
+import type { CapStatus } from "../i18n/capabilities";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = protocols(locale).hub;
+const go = (to: string) => localizePath(to, locale);
+const STATUSES: CapStatus[] = ["live", "possible", "planned"];
+---
+<Site locale={locale} path="/protocols/" title={c.title} description={c.description}>
+  <section class="dark page-hero">
+    <div class="wrap hero">
+      <div class="eyebrow">{c.eyebrow}</div>
+      <h1>{c.slogan}</h1>
+      <p class="lead">{c.lead}</p>
+      <ul class="legend">{STATUSES.map((s) => <li><span class={`badge ${s}`}>{c.status[s]}</span></li>)}</ul>
+    </div>
+  </section>
+  <section id="layers" class="section">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{c.layers.eyebrow}</div>
+        <h2>{c.layers.title}</h2>
+        <p class="lead">{c.layers.lead}</p>
+      </div>
+      <div class="grid-cards three">
+        {c.layers.items.map((x) => <div class="card"><h3>{x.name}</h3><p>{x.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <section id="list" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{c.list.eyebrow}</div>
+        <h2>{c.list.title}</h2>
+        <p class="lead">{c.list.lead}</p>
+      </div>
+      <ul class="claims wide">
+        {c.list.items.map((x) => (
+          <li>
+            <span class={`badge ${x.status}`}>{c.status[x.status]}</span>
+            <span><strong>{x.name}</strong> - {x.text}{x.to && <> <a class="more" href={go(x.to)}>{c.list.more}</a></>}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="section top">
+    <div class="wrap"><FactorySources title={c.sourcesTitle} items={c.sources} /></div>
+  </section>
+</Site>
+<style>
+  .page-hero { padding: 64px 0; }
+  .hero { display: flex; flex-direction: column; gap: 16px; }
+  .hero h1 { max-width: 900px; }
+  .hero .lead { max-width: 820px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .top { border-top: 1px solid var(--line); }
+  .stack { display: flex; flex-direction: column; gap: 32px; }
+  .head { display: flex; flex-direction: column; gap: 12px; max-width: 780px; }
+  .head h2 { margin: 0; }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .three { grid-template-columns: 1fr; } }
+  .claims { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .claims.wide { max-width: 880px; }
+  .claims li { display: flex; gap: 12px; align-items: baseline; line-height: 1.6; color: #2b3846; }
+  .badge { flex: 0 0 auto; min-width: 74px; text-align: center; font-family: var(--mono); font-size: 12px; padding: 1px 8px; border-radius: 6px; border: 1px solid; }
+  .badge.live { color: var(--cyan-on-light); border-color: var(--cyan-on-light); }
+  .badge.possible { color: var(--amber-on-light); border-color: var(--amber-on-light); }
+  .badge.planned { color: var(--muted); border-color: var(--muted); }
+  .legend .badge.live { color: var(--cyan); border-color: var(--cyan); }
+  .legend .badge.possible { color: var(--amber); border-color: var(--amber); }
+  .legend .badge.planned { color: var(--muted-on-dark); border-color: var(--muted-on-dark); }
+  .more { font-weight: 600; color: var(--link); text-decoration: none; white-space: nowrap; }
+</style>

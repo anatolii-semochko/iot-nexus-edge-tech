@@ -15,7 +15,8 @@ export const de: CapabilitiesContent = {
     items: [
       { status: "live", text: "CAN mit STM32-Knoten - der Bus des Aquarienprojekts; eigener Device-Service und eigene Firmware." },
       { status: "live", text: "MQTT mit ESP32-Netzwerkknoten - kabelgebunden oder drahtlos, im selben Modell." },
-      { status: "possible", text: "Modbus RTU / TCP, RS-485, BACnet, SNMP, OPC UA, GPIO, REST - ein neuer Transport im Device-Service oder ein fertiger EdgeX-Service. Die Energiebibliothek modelliert bereits Modbus-Zähler und -Wechselrichter." },
+      { status: "live", text: "Modbus RTU / TCP über RS-485 und Ethernet - Zähler, Wechselrichter, Steuerungen; der Netzzähler der Demo läuft darüber." },
+      { status: "possible", text: "BACnet, SNMP, OPC UA, GPIO, REST - ein neuer Transport im Device-Service oder ein fertiger EdgeX-Service." },
       { status: "live", text: "Keine Herstellerbindung: ein Gerät wird durch ein Paket beschrieben - sein Modell, seine Logik, seine Oberfläche, seine Dokumentation und seine KI-Werkzeuge." },
       { status: "live", text: "Jedes Gerät ist echt oder simuliert - ein digitaler Zwilling, live umgeschaltet: Eine Anlage läuft, bevor ihre Hardware da ist." },
       { status: "live", text: "Von einem Aquarium bis zu einer Energieanlage mit Solarfeldern, Windrädern und Batterien - beides in der Live-Demo." },

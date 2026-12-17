@@ -15,7 +15,8 @@ export const es: CapabilitiesContent = {
     items: [
       { status: "live", text: "CAN con nodos STM32 - el bus del proyecto de acuarios; device-service y firmware propios." },
       { status: "live", text: "MQTT con nodos de red ESP32 - con cable o inalámbrico, sobre el mismo modelo." },
-      { status: "possible", text: "Modbus RTU / TCP, RS-485, BACnet, SNMP, OPC UA, GPIO, REST - un transporte nuevo en el device-service o un servicio EdgeX ya hecho. La biblioteca de energía ya modela contadores e inversores Modbus." },
+      { status: "live", text: "Modbus RTU / TCP por RS-485 y Ethernet: contadores, inversores, controladores; el contador de red de la demo funciona con él." },
+      { status: "possible", text: "BACnet, SNMP, OPC UA, GPIO, REST - un transporte nuevo en el device-service o un servicio EdgeX ya hecho." },
       { status: "live", text: "Sin atarse a un fabricante: un dispositivo se describe con un paquete - su modelo, su lógica, su interfaz, su documentación y sus herramientas de IA." },
       { status: "live", text: "Cada dispositivo es real o simulado - un gemelo digital que se cambia en vivo: un sitio funciona antes de que llegue su hardware." },
       { status: "live", text: "Desde un acuario hasta un sitio energético con campos solares, aerogeneradores y baterías - ambos en la demo en vivo." },

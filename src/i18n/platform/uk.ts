@@ -98,7 +98,7 @@ export const uk: PlatformContent = {
       alt: "Події наживо: значення, команди й повідомлення в мить, коли стаються",
       picture: { name: "bus", alt: "Кільце подій: по ньому біжать значення й команди; процес, база історії, журнали й екран слухають його, а вузол на шині його наповнює" },
       links: [
-        { label: "Події наживо", to: "/docs/platform/logs/live-events/" },
+        { label: "Зв'язок", to: "/docs/platform/devices/communication/" },
         { label: "Журнали", to: "/docs/platform/logs/logs/" },
       ],
     },

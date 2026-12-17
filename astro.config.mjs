@@ -57,6 +57,11 @@ const guideLastmod = (url) => {
 
 export default defineConfig({
   site,
+  // pages moved in the user guide - the old addresses (bookmarks, search engines) land on the new ones
+  // (2026-12-17: Live Events became the Communication page's Events tab, under Devices)
+  redirects: Object.fromEntries(
+    ["", "/uk", "/de", "/es"].map((p) => [`${p}/docs/platform/logs/live-events/`, `${p}/docs/platform/devices/communication/`]),
+  ),
   integrations: [
     // Starlight owns the site's i18n (en at the root, es / de / uk prefixed)
     starlight({

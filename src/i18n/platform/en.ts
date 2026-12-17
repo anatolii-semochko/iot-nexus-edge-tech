@@ -98,7 +98,7 @@ export const en: PlatformContent = {
       alt: "Live events: values, commands and messages the moment they happen",
       picture: { name: "bus", alt: "The ring of events: values and commands travel round it; a process, the history's database, the logs and a screen listen to it, a node on the bus feeds it" },
       links: [
-        { label: "Live events", to: "/docs/platform/logs/live-events/" },
+        { label: "Communication", to: "/docs/platform/devices/communication/" },
         { label: "Logs", to: "/docs/platform/logs/logs/" },
       ],
     },

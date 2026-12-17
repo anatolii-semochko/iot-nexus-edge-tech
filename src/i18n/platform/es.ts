@@ -98,7 +98,7 @@ export const es: PlatformContent = {
       alt: "Eventos en vivo: valores, órdenes y mensajes en el momento en que ocurren",
       picture: { name: "bus", alt: "El anillo de eventos: los valores y las órdenes circulan por él; un proceso, la base del historial, los registros y una pantalla lo escuchan, y un nodo del bus lo alimenta" },
       links: [
-        { label: "Eventos en vivo", to: "/docs/platform/logs/live-events/" },
+        { label: "Comunicación", to: "/docs/platform/devices/communication/" },
         { label: "Registros", to: "/docs/platform/logs/logs/" },
       ],
     },

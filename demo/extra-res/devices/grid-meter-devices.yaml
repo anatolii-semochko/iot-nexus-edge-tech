@@ -1,82 +1,133 @@
 # The demo site's grid connection meter (nexus-edge Library node type
-# grid-meter - reference model Janitza UMG 604-PRO, Modbus TCP). Virtual:
-# the device service has no Modbus transport yet; simulated, it is driven
-# by the energy-grid process (voltages, frequency, registers) and the site
-# balance (the power). Postgres rows - migrations/009_demo_grid_connection.sql.
+# grid-meter - reference model Janitza UMG 604-PRO, Modbus TCP) - on the real
+# bus since 2026-12-17 (iot AGENTS_TO_DO, the Modbus plan's stage 1c): physical
+# devices of the Modbus transport, reading the Modbus simulator (service
+# modbus-sim, unit id 1) at the register map of nexus-edge
+# devices/nodes/grid-meter/node.yaml. The node stays simulated - its world is:
+# the energy-grid process writes the voltages, the frequency and the registers,
+# the Energy Field the site's balance, all through the same bus (the API's
+# simulate-over-the-bus path) - and the values come back over it.
+# New EdgeX names (-modbus): the virtual ones of before stay registered on an
+# existing stack, unused. Postgres rows - migrations/009 and 086.
 deviceList:
-  - name: "grid-meter-voltage-l1"
+  - name: "grid-meter-voltage-l1-modbus"
     profileName: "NexusEdge-Voltage"
     description: "Grid meter - phase L1 voltage, V"
     labels:
       - "sensor"
     protocols:
       backend:
-        mode: "virtual"
-      virtual:
-        "initial.Voltage": 230
+        mode: "physical"
+      transport:
+        type: "modbus"
+        mode: "tcp"
+        host: "modbus-sim"
+        unitId: "1"
+        table: "holding"
+        register: "19000"
+        rawType: "float32"
 
-  - name: "grid-meter-voltage-l2"
+  - name: "grid-meter-voltage-l2-modbus"
     profileName: "NexusEdge-Voltage"
     description: "Grid meter - phase L2 voltage, V"
     labels:
       - "sensor"
     protocols:
       backend:
-        mode: "virtual"
-      virtual:
-        "initial.Voltage": 230
+        mode: "physical"
+      transport:
+        type: "modbus"
+        mode: "tcp"
+        host: "modbus-sim"
+        unitId: "1"
+        table: "holding"
+        register: "19002"
+        rawType: "float32"
 
-  - name: "grid-meter-voltage-l3"
+  - name: "grid-meter-voltage-l3-modbus"
     profileName: "NexusEdge-Voltage"
     description: "Grid meter - phase L3 voltage, V"
     labels:
       - "sensor"
     protocols:
       backend:
-        mode: "virtual"
-      virtual:
-        "initial.Voltage": 230
+        mode: "physical"
+      transport:
+        type: "modbus"
+        mode: "tcp"
+        host: "modbus-sim"
+        unitId: "1"
+        table: "holding"
+        register: "19004"
+        rawType: "float32"
 
-  - name: "grid-meter-frequency"
+  - name: "grid-meter-frequency-modbus"
     profileName: "NexusEdge-Frequency"
-    description: "Grid meter - grid frequency, Hz"
+    description: "Grid meter - frequency, Hz"
     labels:
       - "sensor"
     protocols:
       backend:
-        mode: "virtual"
-      virtual:
-        "initial.Frequency": 50
+        mode: "physical"
+      transport:
+        type: "modbus"
+        mode: "tcp"
+        host: "modbus-sim"
+        unitId: "1"
+        table: "holding"
+        register: "19050"
+        rawType: "float32"
 
-  - name: "grid-meter-power"
+  - name: "grid-meter-power-modbus"
     profileName: "NexusEdge-Power"
     description: "Grid meter - total active power, kW (+ import / - export)"
     labels:
       - "sensor"
     protocols:
       backend:
-        mode: "virtual"
-      virtual:
-        "initial.Power": 0
+        mode: "physical"
+      transport:
+        type: "modbus"
+        mode: "tcp"
+        host: "modbus-sim"
+        unitId: "1"
+        table: "holding"
+        register: "19026"
+        rawType: "float32"
+        scale: "0.001"
 
-  - name: "grid-meter-import"
+  - name: "grid-meter-import-modbus"
     profileName: "NexusEdge-Energy"
     description: "Grid meter - import register, kWh"
     labels:
       - "sensor"
     protocols:
       backend:
-        mode: "virtual"
-      virtual:
-        "initial.Energy": 0
+        mode: "physical"
+      transport:
+        type: "modbus"
+        mode: "tcp"
+        host: "modbus-sim"
+        unitId: "1"
+        table: "holding"
+        register: "19068"
+        rawType: "float32"
+        scale: "0.001"
 
-  - name: "grid-meter-export"
+  - name: "grid-meter-export-modbus"
     profileName: "NexusEdge-Energy"
     description: "Grid meter - export register, kWh"
     labels:
       - "sensor"
     protocols:
       backend:
-        mode: "virtual"
-      virtual:
-        "initial.Energy": 0
+        mode: "physical"
+      transport:
+        type: "modbus"
+        mode: "tcp"
+        host: "modbus-sim"
+        unitId: "1"
+        table: "holding"
+        register: "19076"
+        rawType: "float32"
+        scale: "0.001"

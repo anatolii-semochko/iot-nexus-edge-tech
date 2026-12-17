@@ -15,7 +15,8 @@ export const en: CapabilitiesContent = {
     items: [
       { status: "live", text: "CAN with STM32 nodes - the bus of the aquarium project; our own device-service and firmware." },
       { status: "live", text: "MQTT with ESP32 network nodes - wired or wireless, on the same model." },
-      { status: "possible", text: "Modbus RTU / TCP, RS-485, BACnet, SNMP, OPC UA, GPIO, REST - a new transport in the device-service or a ready EdgeX service. The energy library already models Modbus meters and inverters." },
+      { status: "live", text: "Modbus RTU / TCP over RS-485 and Ethernet - meters, inverters, controllers; the demo's grid meter runs on it." },
+      { status: "possible", text: "BACnet, SNMP, OPC UA, GPIO, REST - a new transport in the device-service or a ready EdgeX service." },
       { status: "live", text: "No vendor lock-in: a device is described by a package - its model, logic, interface, documentation and AI tools." },
       { status: "live", text: "Every device is real or simulated - a digital twin, switched live: a site runs before its hardware arrives." },
       { status: "live", text: "From one aquarium to an energy site with solar fields, wind turbines and batteries - both in the live demo." },

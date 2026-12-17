@@ -308,6 +308,9 @@ services:
       DEVICE_MEDIA_UPLOAD_TIMEOUT_SECONDS: ${DEVICE_MEDIA_UPLOAD_TIMEOUT_SECONDS}
       # the Devices API accepts the internal services by this token (access/guard.ts)
       SERVICE_API_TOKEN: ${SERVICE_API_TOKEN}
+      # Modbus transport (TCP / RTU client) - empty = the service's fallbacks
+      MODBUS_TIMEOUT_MS: ${MODBUS_TIMEOUT_MS:-}
+      MODBUS_RETRIES: ${MODBUS_RETRIES:-}
       # the EdgeX profiles / device lists: the aquarium's, then the demo's (a comma-separated list)
       EXTRA_RES_DIR: /extra-res-aquarium,/extra-res
     volumes:
@@ -316,8 +319,31 @@ services:
     networks:
       - nexus-edge-demo-network
 
+  # The Modbus simulator (nexus-edge device-service cmd/modbus-sim): the plant
+  # behind the bus for the simulated Modbus devices (the grid meter - unit id 1,
+  # extra-res/devices/grid-meter-devices.yaml). Reached only inside the network.
+  modbus-sim:
+    logging: *logging
+    container_name: nexus-edge-demo-modbus-sim
+    build:
+      context: ${NEXUS_EDGE_SOURCE_PATH}
+      dockerfile: apps/device-service/Dockerfile
+      target: modbus-sim
+    restart: unless-stopped
+    environment:
+      MODBUS_SIM_LISTEN: tcp://0.0.0.0:502
+      MODBUS_SIM_MAX_CLIENTS: ${MODBUS_SIM_MAX_CLIENTS:-8}
+      MODBUS_SIM_IDLE_SECONDS: ${MODBUS_SIM_IDLE_SECONDS:-300}
+      MODBUS_SIM_STATE_FILE: /data/registers.json
+      MODBUS_SIM_SAVE_SECONDS: ${MODBUS_SIM_SAVE_SECONDS:-60}
+    volumes:
+      - modbus-sim-data:/data
+    networks:
+      - nexus-edge-demo-network
+
 networks:
   nexus-edge-demo-network: {}
 
 volumes:
   edgex-db-data:
+  modbus-sim-data:

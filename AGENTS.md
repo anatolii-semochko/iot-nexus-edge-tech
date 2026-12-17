@@ -898,3 +898,17 @@ a report only, rule by rule, into `ne-development/content-notices/languagetool-r
 (a plain hyphen as the dash, straight quotes) and its terms are not reported. Start the container once:
 `docker run -d --name ne-languagetool --restart unless-stopped -p 127.0.0.1:8095:8010 erikvl87/languagetool`.
 
+
+## The grid meter on the Modbus bus (2026-12-17)
+
+The demo's first device on a real bus protocol (iot AGENTS_TO_DO 2026-12-17, the Modbus plan's stage 1c): the
+grid meter's seven devices (`extra-res/devices/grid-meter-devices.yaml`, migration 086) are physical devices of
+nexus-edge's Modbus transport, reading service `modbus-sim` (nexus-edge `apps/device-service/cmd/modbus-sim`,
+Dockerfile target `modbus-sim`; unit id 1, Janitza's 19000 float block - nexus-edge
+`devices/nodes/grid-meter/node.yaml`). The node stays simulated: its world is - energy-grid writes the voltages,
+the frequency and the registers, the Energy Field the site's balance - and the API's simulate-over-the-bus path
+sends each value out over Modbus and publishes what the bus answers. No simulated twin (it would take the values
+off the bus). The simulator keeps its registers in volume `modbus-sim-data` (`/data/registers.json`); a fresh one
+starts the import / export registers from 0, as a replaced meter (energy-grid counts only their growth). Env:
+`MODBUS_TIMEOUT_MS`, `MODBUS_RETRIES`, `MODBUS_SIM_MAX_CLIENTS`, `MODBUS_SIM_IDLE_SECONDS`,
+`MODBUS_SIM_SAVE_SECONDS` (compose defaults). Needs nexus-edge with the Modbus transport (its feature/modbus).

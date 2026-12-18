@@ -7,7 +7,7 @@ export const es: EquipmentContent = {
   eyebrow: "Su equipo",
   slogan: "Máquinas viejas y nuevas. Sitios simples y complejos. Un solo sistema de control.",
   lead: "Una prensa sin automatización, un compresor con temporizador, una línea donde cada máquina tiene su controlador y nadie ve el conjunto. Sustituirlas es la respuesta cara. Darles un solo sistema de control suele ser la mejor.",
-  status: { live: "Funciona", possible: "Posible", planned: "Previsto" },
+  status: { live: "Implementado", possible: "Posible", planned: "Previsto" },
   kinds: {
     eyebrow: "Lo que hacemos",
     title: "Cinco tipos de trabajo",

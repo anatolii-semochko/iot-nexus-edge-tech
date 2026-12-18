@@ -7,7 +7,7 @@ export const en: CapabilitiesContent = {
   eyebrow: "Capabilities",
   slogan: "From a relay to a production line. From a sensor to the AI. One control system.",
   lead: "One platform for physical devices of any kind - simple or complex, cheap or industrial, new or old. Every claim below is marked: what runs today, what the architecture already allows, what is planned.",
-  status: { live: "Live", possible: "Possible", planned: "Planned" },
+  status: { live: "Implemented", possible: "Possible", planned: "Planned" },
   universal: {
     eyebrow: "Any bus, any equipment",
     title: "No limits by bus or vendor",
@@ -16,7 +16,8 @@ export const en: CapabilitiesContent = {
       { status: "live", text: "CAN with STM32 nodes - the bus of the aquarium project; our own device-service and firmware." },
       { status: "live", text: "MQTT with ESP32 network nodes - wired or wireless, on the same model." },
       { status: "live", text: "Modbus RTU / TCP over RS-485 and Ethernet - meters, inverters, controllers; the demo's grid meter runs on it." },
-      { status: "possible", text: "BACnet, SNMP, OPC UA, GPIO, REST - a new transport in the device-service or a ready EdgeX service." },
+      { status: "live", text: "Seen from outside: a Modbus TCP server, a Sparkplug B edge node and an OPC UA server - for a SCADA, an MES or a Unified Namespace, with the same rights and interlocks as a person." },
+      { status: "possible", text: "BACnet, SNMP, GPIO, REST - a new transport in the device-service or a ready EdgeX service." },
       { status: "live", text: "No vendor lock-in: a device is described by a package - its model, logic, interface, documentation and AI tools." },
       { status: "live", text: "Every device is real or simulated - a digital twin, switched live: a site runs before its hardware arrives." },
       { status: "live", text: "From one aquarium to an energy site with solar fields, wind turbines and batteries - both in the live demo." },

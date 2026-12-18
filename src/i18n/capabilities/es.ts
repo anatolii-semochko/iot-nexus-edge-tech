@@ -7,7 +7,7 @@ export const es: CapabilitiesContent = {
   eyebrow: "Capacidades",
   slogan: "Del relé a la línea de producción. Del sensor a la IA. Un solo sistema de control.",
   lead: "Una plataforma para dispositivos físicos de cualquier tipo - simples o complejos, baratos o industriales, nuevos o viejos. Cada afirmación lleva su marca: lo que funciona hoy, lo que la arquitectura ya permite, lo que está previsto.",
-  status: { live: "Funciona", possible: "Posible", planned: "Previsto" },
+  status: { live: "Implementado", possible: "Posible", planned: "Previsto" },
   universal: {
     eyebrow: "Cualquier bus, cualquier equipo",
     title: "Sin límites de bus ni de fabricante",
@@ -16,7 +16,8 @@ export const es: CapabilitiesContent = {
       { status: "live", text: "CAN con nodos STM32 - el bus del proyecto de acuarios; device-service y firmware propios." },
       { status: "live", text: "MQTT con nodos de red ESP32 - con cable o inalámbrico, sobre el mismo modelo." },
       { status: "live", text: "Modbus RTU / TCP por RS-485 y Ethernet: contadores, inversores, controladores; el contador de red de la demo funciona con él." },
-      { status: "possible", text: "BACnet, SNMP, OPC UA, GPIO, REST - un transporte nuevo en el device-service o un servicio EdgeX ya hecho." },
+      { status: "live", text: "Vista desde fuera: un servidor Modbus TCP, un nodo Sparkplug B y un servidor OPC UA - para un SCADA, un MES o un Unified Namespace, con los mismos permisos y enclavamientos que una persona." },
+      { status: "possible", text: "BACnet, SNMP, GPIO, REST - un transporte nuevo en el device-service o un servicio EdgeX ya hecho." },
       { status: "live", text: "Sin atarse a un fabricante: un dispositivo se describe con un paquete - su modelo, su lógica, su interfaz, su documentación y sus herramientas de IA." },
       { status: "live", text: "Cada dispositivo es real o simulado - un gemelo digital que se cambia en vivo: un sitio funciona antes de que llegue su hardware." },
       { status: "live", text: "Desde un acuario hasta un sitio energético con campos solares, aerogeneradores y baterías - ambos en la demo en vivo." },

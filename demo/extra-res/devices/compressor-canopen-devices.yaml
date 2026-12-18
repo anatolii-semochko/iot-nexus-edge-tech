@@ -1,0 +1,31 @@
+# The demo's air compressor on CANopen (2026-12-18, iot AGENTS_TO_DO - the CANopen step): its devices are physical
+# devices of the CANopen transport at a simulated CANopen node (service canopen-sim, node 5) on the software CAN bus
+# (service can-hub) - SDO on the manufacturer objects: 0x2001 pressure (INTEGER16, 0.01 bar), 0x2002 power
+# (INTEGER16, 0.01 kW), 0x2003 the motor's relay (BOOLEAN). The node stays simulated - its world is: the
+# simulation writes the pressure and the power over the bus as the compressor's own controller would hold them, the
+# shop's utilities process switches the relay; the values come back over the bus. New EdgeX names (-canopen).
+# Postgres rows - migrations/0xx (the factory) and 091.
+deviceList:
+  - name: "fs-compressor-pressure-canopen"
+    profileName: "NexusEdge-Pressure"
+    description: "Air compressor - pressure (CANopen node 5, 0x2001), bar"
+    labels: [ "sensor" ]
+    protocols:
+      backend: { mode: "physical" }
+      transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "5", index: "0x2001", dataType: "int16", scale: "0.01" }
+
+  - name: "fs-compressor-power-canopen"
+    profileName: "NexusEdge-Power"
+    description: "Air compressor - power (CANopen node 5, 0x2002), kW"
+    labels: [ "sensor" ]
+    protocols:
+      backend: { mode: "physical" }
+      transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "5", index: "0x2002", dataType: "int16", scale: "0.01" }
+
+  - name: "fs-compressor-relay-canopen"
+    profileName: "NexusEdge-Relay"
+    description: "Air compressor - the motor's relay (CANopen node 5, 0x2003)"
+    labels: [ "actuator" ]
+    protocols:
+      backend: { mode: "physical" }
+      transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "5", index: "0x2003", dataType: "bool" }

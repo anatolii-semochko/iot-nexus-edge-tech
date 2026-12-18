@@ -222,7 +222,7 @@ const en = {
   solutions: {
     title: "Solutions",
     lead: "What runs on Nexus Edge today - green energy with heating, and aquariums - and what the same platform gives other industries.",
-    status: { live: "Live", partly: "Partly", planned: "Planned" },
+    status: { live: "Implemented", partly: "Partly", planned: "Planned" },
     toc: { energy: "Energy and heating", aquarium: "Aquarium system automation", hardware: "Hardware", industries: "Industries" },
     energy: {
       eyebrow: "Green energy and heating",
@@ -675,7 +675,7 @@ const es: UiStrings = {
   solutions: {
     title: "Soluciones",
     lead: "Lo que funciona hoy en Nexus Edge - energía verde con calefacción, y acuarios - y lo que la misma plataforma ofrece a otras industrias.",
-    status: { live: "Funciona", partly: "En parte", planned: "Previsto" },
+    status: { live: "Implementado", partly: "En parte", planned: "Previsto" },
     toc: { energy: "Energía y calefacción", aquarium: "Automatización de sistemas de acuario", hardware: "Hardware", industries: "Industrias" },
     energy: {
       eyebrow: "Energía verde y calefacción",
@@ -1129,7 +1129,7 @@ const de: UiStrings = {
   solutions: {
     title: "Lösungen",
     lead: "Auf Nexus Edge laufen heute grüne Energie samt Heizung und Aquarien. Hier steht, wie das funktioniert und was dieselbe Plattform anderen Branchen bieten kann.",
-    status: { live: "Läuft", partly: "Teilweise", planned: "Geplant" },
+    status: { live: "Umgesetzt", partly: "Teilweise", planned: "Geplant" },
     toc: { energy: "Energie und Heizung", aquarium: "Automatisierung von Aquariensystemen", hardware: "Hardware", industries: "Branchen" },
     energy: {
       eyebrow: "Grüne Energie und Heizung",
@@ -1587,7 +1587,7 @@ const uk: UiStrings = {
   solutions: {
     title: "Рішення",
     lead: "На Nexus Edge уже працюють зелена енергетика разом з опаленням і акваріуми. Тут - як саме, і що та сама платформа може дати іншим галузям.",
-    status: { live: "Працює", partly: "Частково", planned: "Заплановано" },
+    status: { live: "Реалізовано", partly: "Частково", planned: "Заплановано" },
     toc: { energy: "Енергетика й опалення", aquarium: "Автоматизація акваріумних систем", hardware: "Обладнання", industries: "Галузі" },
     energy: {
       eyebrow: "Зелена енергетика й опалення",

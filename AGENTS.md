@@ -912,3 +912,75 @@ off the bus). The simulator keeps its registers in volume `modbus-sim-data` (`/d
 starts the import / export registers from 0, as a replaced meter (energy-grid counts only their growth). Env:
 `MODBUS_TIMEOUT_MS`, `MODBUS_RETRIES`, `MODBUS_SIM_MAX_CLIENTS`, `MODBUS_SIM_IDLE_SECONDS`,
 `MODBUS_SIM_SAVE_SECONDS` (compose defaults). Needs nexus-edge with the Modbus transport (its feature/modbus).
+
+## The demo as a Modbus device (2026-12-18)
+
+- The `interface-service` container (the core's apps/interface-service, demo/docker-compose.yml) serves migration
+  087's `SCADA (Modbus TCP)` process (System group, kind modbus-server, acts as m.klein): unit id 1, float32 big
+  word order in holding registers - the grid meter (0 power kW, 2 / 4 / 6 voltages, 8 frequency, 10 / 12 import /
+  export kWh), the drying oven (20 temperature, 22 power), the air compressor (30 pressure, 32 power); discrete
+  input 0 - the oven's heater; coil 0 - the compressor's relay (writable tag, writes off).
+- Published on `MODBUS_SERVER_BIND` (127.0.0.1) : `MODBUS_SERVER_HOST_PORT` (5020) - the server's own machine only;
+  never on the public address of the prod VPS.
+- Sparkplug B (migration 088): the `Unified Namespace (Sparkplug B)` process (System, kind sparkplug-b, acts as
+  m.klein) - edge node `spBv1.0/NexusEdgeDemo/*/MetalShop` on the demo's device broker (compose default
+  `SPARKPLUG_BROKER_URL=tcp://device-mqtt-broker:1883`, client id `nexus-edge-demo-<process id>`): devices
+  GridMeter (Power, Voltage/L1-L3, Frequency, Energy/Import, Energy/Export), DryingOven (Temperature, Power,
+  Heater), AirCompressor (Pressure, Power, Relay - writable, commands off). The broker's host port
+  (DEVICE_MQTT_HOST_PORT) is published on the host - on prod keep it closed to the outside (as now).
+- OPC UA (migration 089): the `SCADA (OPC UA)` process (System, kind opcua-server, acts as m.klein) - the folder
+  Objects / NexusEdge / MetalShop of `opc.tcp://localhost:4840` (OPCUA_SERVER_BIND 127.0.0.1, security None):
+  GridMeter (Power kW, Voltage/L1-L3, Frequency, Energy/Import, Energy/Export), DryingOven (Temperature, Power,
+  Heater), AirCompressor (Pressure, Power, Relay - writable, writes off).
+
+## The oven's PLC (2026-12-18, the Modbus plan's stage 4)
+
+- Service `oven-plc` (demo/docker-compose.edgex.yml, `demo/openplc/`): OpenPLC Runtime v3 built from its official
+  sources at a pinned commit (`OPENPLC_COMMIT`, the upstream Dockerfile's steps on debian:trixie-20251020 - the
+  first build ~10 min, a ~1 GB image) with `oven_control.st` compiled in (`setup.py` - the program active, RUN on
+  start, Modbus 502, DNP3 / EtherNet-IP / S7 off; `start.sh` - the image's program and settings forced over a kept
+  anonymous volume). Not published: Modbus inside the network only, the web editor (8080, the upstream default
+  login) unreachable from outside.
+- The program (100 ms task): `%MW0` temperature (the probe - the simulation writes it), `%MW1` set point (Nexus
+  Edge), `%MW2` band (0 - 40), `%MW3` trip (0 - 1000 = 100 C) - all 0.1 C; `%QX0.0` heater, `%QX0.1` trip (latched
+  at the trip, released a band below), `%QW0` the scans' counter.
+- Migration 090 + extra-res `oven-plc-devices.yaml`: the oven's temperature / heater physical at `oven-plc` (EdgeX
+  names `-plc`; the heater read-only), new `Drying oven set point` (setpoint) and `Drying oven PLC trip` (switch);
+  the drying-oven process `oven.control: "plc"`. Checked: the set point written (820), the heater switched by the
+  PLC, the temperature over the bus each step; the program checked alone (band, hold, trip, release).
+
+## Buses and protocols (/protocols/, 2026-12-17 - 12-18)
+
+- The hub `src/views/Protocols.astro` and one view for every protocol's page `src/views/ProtocolPage.astro` (prop
+  `page`: modbus, mqtt, opcua; pages `src/pages/[lang]/protocols/<page>.astro`): hero, sections (paragraphs,
+  points, an optional figure), "In Nexus Edge" (claims live / possible / planned - the statuses' list is one grid:
+  the badge column as wide as its widest badge), the Sources block. Texts `src/i18n/protocols/<lang>.ts` (types
+  `ProtocolPage`, `ModbusPage`), the links `sources.ts`.
+- Figures (inline SVG, their words by locale, min-width 680px - a phone scrolls them): `ModbusFrames`, `Rs485Bus`,
+  `SparkplugFlow` (node / broker / host lifelines - CONNECT with the Will, births, data, a command, the lost
+  connection and the broker's NDEATH), `OpcuaTree` (the address space and a client's services). A page's 3D picture
+  - `pictures` in the view (modbus: `src/assets/pictures/protocols/proto-modbus.webp`).
+- The facts were checked against the specifications (the Sources): Modbus (modbus.org, TI SLLA272), MQTT 5.0 / 3.1.1
+  (OASIS), IANA ports, Sparkplug (eclipse-sparkplug spec, Tahu proto), OPC UA Parts 1 / 3 / 4 / 6 (OPC Foundation
+  reference), OpenPLC. Not stated (not found in the sources read): IEC 62541, OPC UA security policy names,
+  companion specifications; for CAN - the error-counter thresholds and a length / bit-rate table (iot AGENTS_TO_DO
+  2026-12-18 keeps the checked CAN facts for its page).
+
+## CANopen in the demo (2026-12-18)
+
+- Services `can-hub` (the software CAN bus, `tcp://can-hub:7000`, inside the network only) and `canopen-sim` (node 5
+  - the air compressor's controller; also the bus's NMT master) - demo/docker-compose.edgex.yml, the core's
+  device-service image targets.
+- Migration 091 + extra-res `compressor-canopen-devices.yaml`: the compressor's pressure (0x2001, INTEGER16 x 0.01
+  bar), power (0x2002, INTEGER16 x 0.01 kW) and relay (0x2003, BOOLEAN) - physical CANopen devices at node 5 (EdgeX
+  names `-canopen`); the `PLC link (CANopen)` process (canopen-device, node 32): the grid meter, the oven, the
+  compressor as manufacturer objects, TPDO1 = the grid power (REAL32) + the oven's temperature (INTEGER16 x 0.1),
+  writes off, acting as m.klein; its EDS on Communication -> Interfaces.
+
+## The demo's buses named (2026-12-18)
+
+- Migration 092: bus records (the core's table `buses`) for the demo's links - "Grid meter line"
+  (`tcp://modbus-sim:502`) and "Oven PLC" (`tcp://oven-plc:502`) with a 500 ms timeout and one retry, "Shop CAN
+  bus" (`tcp://can-hub:7000`), "Device broker" (`tcp://device-mqtt-broker:1883`) - names and descriptions on
+  Communication -> Buses; no device changed (a record is named by its link).
+- demo/docker-compose.edgex.yml: the device-service's `BUS_SETTINGS_URL` / `BUS_SETTINGS_REFRESH_MS`.

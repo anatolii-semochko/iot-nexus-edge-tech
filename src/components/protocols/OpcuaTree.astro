@@ -1,0 +1,75 @@
+---
+// OPC UA (the OPC UA page's "opcua" figure): a part of the server's address space - the Objects folder, the
+// namespace's folders, a variable with its type, unit and node id - and a client using its services on it.
+import type { OpcuaLabels } from "../../i18n/protocols/types";
+
+interface Props {
+  labels: OpcuaLabels;
+  alt: string;
+}
+const { labels: l, alt } = Astro.props;
+// [depth, name, kind, extra]
+const rows: [number, string, "folder" | "variable", string][] = [
+  [0, "Objects", "folder", ""],
+  [1, "NexusEdge", "folder", ""],
+  [2, "MetalShop", "folder", ""],
+  [3, "GridMeter", "folder", ""],
+  [4, "Power", "variable", "Double, kW - ns=1;s=p68/GridMeter/Power"],
+  [4, "Voltage", "folder", ""],
+  [3, "DryingOven", "folder", ""],
+  [4, "Temperature", "variable", "Double, C"],
+];
+const y0 = 92;
+const dy = 34;
+const services = [l.browse, l.read, l.subscribe, l.write];
+---
+<figure class="popc">
+  <svg viewBox="0 0 900 390" role="img" aria-label={alt} xmlns="http://www.w3.org/2000/svg">
+    <rect x="20" y="20" width="600" height="350" rx="10" class="server" />
+    <text x="40" y="52" class="label">{l.server}</text>
+    {rows.map(([d, name, kind, extra], i) => (
+      <g>
+        {d > 0 && <path d={`M ${48 + (d - 1) * 34} ${y0 + i * dy - 26} V ${y0 + i * dy - 5} H ${40 + d * 34}`} class="ref" />}
+        {kind === "folder" ? (
+          <rect x={40 + d * 34} y={y0 + i * dy - 14} width="18" height="14" rx="2" class="folder" />
+        ) : (
+          <circle cx={49 + d * 34} cy={y0 + i * dy - 7} r="7" class="variable" />
+        )}
+        <text x={66 + d * 34} y={y0 + i * dy - 2} class={kind === "variable" ? "name var" : "name"}>{name}</text>
+        {extra && <text x={66 + d * 34 + name.length * 9 + 14} y={y0 + i * dy - 2} class="tiny">{extra}</text>}
+      </g>
+    ))}
+    <!-- the legend -->
+    <rect x="40" y="346" width="18" height="14" rx="2" class="folder" />
+    <text x="66" y="358" class="tiny">{l.folder}</text>
+    <circle cx="249" cy="353" r="7" class="variable" />
+    <text x="264" y="358" class="tiny">{l.variable}</text>
+    <!-- the client and its services -->
+    <rect x="690" y="120" width="190" height="150" rx="10" class="client" />
+    <text x="785" y="152" text-anchor="middle" class="label">{l.client}</text>
+    {services.map((s, i) => (
+      <g>
+        <line x1="690" y1={176 + i * 24} x2="626" y2={176 + i * 24} class="call" />
+        <text x="705" y={181 + i * 24} class="note">{s}</text>
+      </g>
+    ))}
+  </svg>
+</figure>
+
+<style>
+  .popc { margin: 0; width: 100%; max-width: 900px; min-width: 0; box-sizing: border-box; }
+  /* a phone: the figure keeps a readable size and scrolls sideways */
+  .popc { overflow-x: auto; }
+  .popc svg { width: 100%; min-width: 680px; height: auto; display: block; }
+  .server { fill: color-mix(in srgb, var(--amber-on-light) 8%, transparent); stroke: var(--amber-on-light); stroke-width: 1.5; }
+  .client { fill: color-mix(in srgb, var(--cyan-on-light) 10%, transparent); stroke: var(--cyan-on-light); stroke-width: 1.5; }
+  .label { font: 600 15px var(--sans); fill: var(--text); }
+  .name { font: 14px var(--mono); fill: var(--text); }
+  .name.var { font-weight: 600; }
+  .note { font: 13px var(--sans); fill: var(--text); }
+  .tiny { font: 12px var(--mono); fill: var(--muted); }
+  .ref { stroke: var(--muted); stroke-width: 1.2; fill: none; }
+  .folder { fill: color-mix(in srgb, var(--amber-on-light) 35%, transparent); stroke: var(--amber-on-light); }
+  .variable { fill: color-mix(in srgb, var(--cyan-on-light) 35%, transparent); stroke: var(--cyan-on-light); }
+  .call { stroke: var(--cyan-on-light); stroke-width: 2; }
+</style>

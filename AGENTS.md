@@ -976,3 +976,11 @@ starts the import / export registers from 0, as a replaced meter (energy-grid co
   names `-canopen`); the `PLC link (CANopen)` process (canopen-device, node 32): the grid meter, the oven, the
   compressor as manufacturer objects, TPDO1 = the grid power (REAL32) + the oven's temperature (INTEGER16 x 0.1),
   writes off, acting as m.klein; its EDS on Communication -> Interfaces.
+
+## The demo's buses named (2026-12-18)
+
+- Migration 092: bus records (the core's table `buses`) for the demo's links - "Grid meter line"
+  (`tcp://modbus-sim:502`) and "Oven PLC" (`tcp://oven-plc:502`) with a 500 ms timeout and one retry, "Shop CAN
+  bus" (`tcp://can-hub:7000`), "Device broker" (`tcp://device-mqtt-broker:1883`) - names and descriptions on
+  Communication -> Buses; no device changed (a record is named by its link).
+- demo/docker-compose.edgex.yml: the device-service's `BUS_SETTINGS_URL` / `BUS_SETTINGS_REFRESH_MS`.

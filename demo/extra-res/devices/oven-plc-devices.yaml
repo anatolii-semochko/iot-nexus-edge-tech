@@ -1,0 +1,39 @@
+# The demo's drying oven on its own PLC (2026-12-18, iot AGENTS_TO_DO - the Modbus plan's stage 4): the oven's
+# devices are physical devices of the Modbus transport at the OpenPLC runtime (service oven-plc, unit 1) - the
+# register map of nexus-edge devices/nodes/drying-oven/node.yaml (`modbus.registers`, the reference program
+# demo/openplc/oven_control.st). The node stays simulated - its world (the chamber's physics) is: the drying-oven
+# process writes the temperature over the bus as the probe would; the PLC switches the heater and trips on
+# over-temperature; Nexus Edge writes the set point and reads the heater and the trip. New EdgeX names (-plc): the
+# virtual ones of before stay registered on an existing stack, unused. Postgres rows - migrations/063 and 090.
+deviceList:
+  - name: "fs-oven-temperature-plc"
+    profileName: "NexusEdge-Example-Temperature"
+    description: "Drying oven - temperature (the PLC's probe register), C"
+    labels: [ "sensor" ]
+    protocols:
+      backend: { mode: "physical" }
+      transport: { type: "modbus", mode: "tcp", host: "oven-plc", unitId: "1", table: "holding", register: "1024", rawType: "int16", scale: "0.1" }
+
+  - name: "fs-oven-setpoint-plc"
+    profileName: "NexusEdge-Setpoint"
+    description: "Drying oven - the PLC's set point, C"
+    labels: [ "actuator" ]
+    protocols:
+      backend: { mode: "physical" }
+      transport: { type: "modbus", mode: "tcp", host: "oven-plc", unitId: "1", table: "holding", register: "1025", rawType: "int16", scale: "0.1" }
+
+  - name: "fs-oven-heater-plc"
+    profileName: "NexusEdge-Example-Heater"
+    description: "Drying oven - heater (switched by the PLC)"
+    labels: [ "actuator" ]
+    protocols:
+      backend: { mode: "physical" }
+      transport: { type: "modbus", mode: "tcp", host: "oven-plc", unitId: "1", table: "coil", register: "0" }
+
+  - name: "fs-oven-trip-plc"
+    profileName: "NexusEdge-Example-Switch"
+    description: "Drying oven - the PLC's over-temperature trip"
+    labels: [ "sensor" ]
+    protocols:
+      backend: { mode: "physical" }
+      transport: { type: "modbus", mode: "tcp", host: "oven-plc", unitId: "1", table: "coil", register: "1" }

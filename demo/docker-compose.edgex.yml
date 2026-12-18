@@ -311,6 +311,7 @@ services:
       # Modbus transport (TCP / RTU client) - empty = the service's fallbacks
       MODBUS_TIMEOUT_MS: ${MODBUS_TIMEOUT_MS:-}
       MODBUS_RETRIES: ${MODBUS_RETRIES:-}
+      BUS_MONITOR_FRAMES: ${BUS_MONITOR_FRAMES:-}
       # the EdgeX profiles / device lists: the aquarium's, then the demo's (a comma-separated list)
       EXTRA_RES_DIR: /extra-res-aquarium,/extra-res
     volumes:
@@ -338,6 +339,19 @@ services:
       MODBUS_SIM_SAVE_SECONDS: ${MODBUS_SIM_SAVE_SECONDS:-60}
     volumes:
       - modbus-sim-data:/data
+    networks:
+      - nexus-edge-demo-network
+
+  # The drying oven's own PLC (2026-12-18, the Modbus plan's stage 4): OpenPLC Runtime v3 (an IEC 61131-3 soft
+  # PLC) built from its official sources with the oven's Structured Text program (openplc/oven_control.st) -
+  # the two-point control and the over-temperature trip. Its Modbus TCP slave (502) is reached only inside the
+  # network (the device-service's Modbus transport); its web editor (8080) is not published.
+  oven-plc:
+    logging: *logging
+    container_name: nexus-edge-demo-oven-plc
+    build:
+      context: ./openplc
+    restart: unless-stopped
     networks:
       - nexus-edge-demo-network
 

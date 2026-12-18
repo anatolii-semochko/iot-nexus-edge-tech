@@ -312,6 +312,8 @@ services:
       MODBUS_TIMEOUT_MS: ${MODBUS_TIMEOUT_MS:-}
       MODBUS_RETRIES: ${MODBUS_RETRIES:-}
       BUS_MONITOR_FRAMES: ${BUS_MONITOR_FRAMES:-}
+      CANOPEN_SDO_TIMEOUT_MS: ${CANOPEN_SDO_TIMEOUT_MS:-}
+      CANOPEN_NMT_START: ${CANOPEN_NMT_START:-}
       # the EdgeX profiles / device lists: the aquarium's, then the demo's (a comma-separated list)
       EXTRA_RES_DIR: /extra-res-aquarium,/extra-res
     volumes:
@@ -339,6 +341,44 @@ services:
       MODBUS_SIM_SAVE_SECONDS: ${MODBUS_SIM_SAVE_SECONDS:-60}
     volumes:
       - modbus-sim-data:/data
+    networks:
+      - nexus-edge-demo-network
+
+  # The software CAN bus (2026-12-18, the CANopen step; the device-service's cmd/can-hub): a CAN bus for a stack
+  # without a CAN interface or the right to create a virtual one - the transports name it "tcp://can-hub:7000".
+  # Reached inside the network only.
+  can-hub:
+    logging: *logging
+    container_name: nexus-edge-demo-can-hub
+    build:
+      context: ${NEXUS_EDGE_SOURCE_PATH}
+      dockerfile: apps/device-service/Dockerfile
+      target: can-hub
+    restart: unless-stopped
+    environment:
+      CAN_HUB_LISTEN: :7000
+      CAN_HUB_MAX_CLIENTS: ${CAN_HUB_MAX_CLIENTS:-16}
+    networks:
+      - nexus-edge-demo-network
+
+  # Simulated CANopen nodes on that bus (the device-service's cmd/canopen-sim): node 5 - the air compressor's
+  # controller (extra-res/devices/compressor-canopen-devices.yaml).
+  canopen-sim:
+    logging: *logging
+    container_name: nexus-edge-demo-canopen-sim
+    build:
+      context: ${NEXUS_EDGE_SOURCE_PATH}
+      dockerfile: apps/device-service/Dockerfile
+      target: canopen-sim
+    restart: unless-stopped
+    environment:
+      CANOPEN_SIM_BUS: tcp://can-hub:7000
+      CANOPEN_SIM_NODES: "5"
+      CANOPEN_SIM_HEARTBEAT_MS: ${CANOPEN_SIM_HEARTBEAT_MS:-1000}
+      # it is also the bus's NMT master (as the PLC of a machine): it starts every node that boots
+      CANOPEN_SIM_NMT_MASTER: "true"
+    depends_on:
+      - can-hub
     networks:
       - nexus-edge-demo-network
 

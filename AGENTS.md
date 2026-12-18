@@ -965,3 +965,14 @@ starts the import / export registers from 0, as a replaced meter (energy-grid co
   reference), OpenPLC. Not stated (not found in the sources read): IEC 62541, OPC UA security policy names,
   companion specifications; for CAN - the error-counter thresholds and a length / bit-rate table (iot AGENTS_TO_DO
   2026-12-18 keeps the checked CAN facts for its page).
+
+## CANopen in the demo (2026-12-18)
+
+- Services `can-hub` (the software CAN bus, `tcp://can-hub:7000`, inside the network only) and `canopen-sim` (node 5
+  - the air compressor's controller; also the bus's NMT master) - demo/docker-compose.edgex.yml, the core's
+  device-service image targets.
+- Migration 091 + extra-res `compressor-canopen-devices.yaml`: the compressor's pressure (0x2001, INTEGER16 x 0.01
+  bar), power (0x2002, INTEGER16 x 0.01 kW) and relay (0x2003, BOOLEAN) - physical CANopen devices at node 5 (EdgeX
+  names `-canopen`); the `PLC link (CANopen)` process (canopen-device, node 32): the grid meter, the oven, the
+  compressor as manufacturer objects, TPDO1 = the grid power (REAL32) + the oven's temperature (INTEGER16 x 0.1),
+  writes off, acting as m.klein; its EDS on Communication -> Interfaces.

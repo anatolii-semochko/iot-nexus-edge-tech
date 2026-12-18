@@ -4,6 +4,7 @@
 // links to the protocols' own pages. Texts - src/i18n/protocols/.
 import Site from "../layouts/Site.astro";
 import FactorySources from "../components/FactorySources.astro";
+import IsaLevels from "../components/protocols/IsaLevels.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { protocols } from "../i18n/protocols";
 import type { CapStatus } from "../i18n/capabilities";
@@ -35,6 +36,17 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
       <div class="grid-cards three">
         {c.layers.items.map((x) => <div class="card"><h3>{x.name}</h3><p>{x.text}</p></div>)}
       </div>
+    </div>
+  </section>
+  <section id="levels" class="section top">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{c.levels.eyebrow}</div>
+        <h2>{c.levels.title}</h2>
+        <p class="lead">{c.levels.lead}</p>
+      </div>
+      <IsaLevels labels={c.levels.labels} alt={c.levels.alt} />
+      <p class="note">{c.levels.note}</p>
     </div>
   </section>
   <section id="list" class="blueprint section top">
@@ -70,9 +82,12 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   .head h2 { margin: 0; }
   .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 900px) { .three { grid-template-columns: 1fr; } }
-  .claims { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .claims { margin: 6px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px 14px; }
   .claims.wide { max-width: 880px; }
-  .claims li { display: flex; gap: 12px; align-items: baseline; line-height: 1.6; color: #2b3846; }
+  /* one grid for the whole list: the status column is as wide as its widest badge,
+     so every text starts at the same x (badges differ in length per language) */
+  .claims li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; line-height: 1.6; color: #2b3846; }
+  .claims .badge { justify-self: stretch; }
   .badge { flex: 0 0 auto; min-width: 74px; text-align: center; font-family: var(--mono); font-size: 12px; padding: 1px 8px; border-radius: 6px; border: 1px solid; }
   .badge.live { color: var(--cyan-on-light); border-color: var(--cyan-on-light); }
   .badge.possible { color: var(--amber-on-light); border-color: var(--amber-on-light); }
@@ -80,5 +95,6 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   .legend .badge.live { color: var(--cyan); border-color: var(--cyan); }
   .legend .badge.possible { color: var(--amber); border-color: var(--amber); }
   .legend .badge.planned { color: var(--muted-on-dark); border-color: var(--muted-on-dark); }
+  .note { margin: 0; max-width: 880px; color: var(--muted); font-size: 14px; line-height: 1.6; }
   .more { font-weight: 600; color: var(--link); text-decoration: none; white-space: nowrap; }
 </style>

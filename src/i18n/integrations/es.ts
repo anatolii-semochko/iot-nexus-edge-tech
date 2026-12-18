@@ -40,7 +40,7 @@ export const es: IntegrationsContent = {
       { status: "live", text: "MCP: un agente de IA externo lee el sitio y propone o aplica cambios - configuración, órdenes, instalación - con el nivel de acceso que el sitio le dio." },
       { status: "live", text: "La API REST: las mismas acciones que la interfaz, con los permisos de un usuario." },
       { status: "live", text: "Las reglas de seguridad se quedan en el sitio: una orden externa que rompería una se rechaza allí, la envíe quien la envíe." },
-      { status: "possible", text: "Valores y eventos enviados hacia arriba por MQTT o a OPC UA / SCADA mediante los servicios de exportación de EdgeX." },
+      { status: "live", text: "Valores hacia arriba, a un SCADA, un MES o un Unified Namespace - como servidor Modbus TCP, nodo Sparkplug B y servidor OPC UA; una escritura desde fuera es el comando de una persona." },
       { status: "planned", text: "Una API pública y versionada para construir sobre muchos sitios." },
     ],
   },

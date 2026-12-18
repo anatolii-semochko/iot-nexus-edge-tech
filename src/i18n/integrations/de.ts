@@ -40,7 +40,7 @@ export const de: IntegrationsContent = {
       { status: "live", text: "MCP: Ein externer KI-Agent liest die Anlage und schlägt Änderungen vor oder wendet sie an - Konfiguration, Befehle, Installation - mit der Zugriffsstufe, die die Anlage ihm gegeben hat." },
       { status: "live", text: "Die REST-API: dieselben Aktionen wie die Oberfläche, mit den Rechten eines Benutzers." },
       { status: "live", text: "Die Sicherheitsregeln bleiben lokal: ein externer Befehl, der eine verletzen würde, wird vor Ort abgewiesen - egal, wer ihn sendet." },
-      { status: "possible", text: "Werte und Ereignisse nach oben über MQTT oder an OPC UA / SCADA über die Export-Services von EdgeX." },
+      { status: "live", text: "Werte nach oben an ein SCADA, ein MES oder einen Unified Namespace - als Modbus-TCP-Server, Sparkplug-B-Edge-Node und OPC-UA-Server; ein Schreibzugriff von außen ist der Befehl einer Person." },
       { status: "planned", text: "Eine öffentliche, versionierte API für Systeme über vielen Anlagen." },
     ],
   },

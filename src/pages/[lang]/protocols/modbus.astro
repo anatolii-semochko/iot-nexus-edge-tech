@@ -1,8 +1,8 @@
 ---
-import ProtocolModbus from "../../../views/ProtocolModbus.astro";
+import ProtocolPage from "../../../views/ProtocolPage.astro";
 import { prefixedLocales } from "../../../i18n/config";
 
 export const getStaticPaths = prefixedLocales;
 const { locale } = Astro.props;
 ---
-<ProtocolModbus locale={locale} />
+<ProtocolPage locale={locale} page="modbus" />

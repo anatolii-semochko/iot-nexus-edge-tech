@@ -40,7 +40,7 @@ export const en: IntegrationsContent = {
       { status: "live", text: "MCP: an outside AI agent reads the site and proposes or applies changes - configuration, commands, installation - at the access level the site gave it." },
       { status: "live", text: "The REST API: the same actions as the interface, under a user's rights." },
       { status: "live", text: "The safety rules stay local: an outside command that would break one is rejected on site, whoever sent it." },
-      { status: "possible", text: "Values and events pushed upward over MQTT or to OPC UA / SCADA through EdgeX's export services." },
+      { status: "live", text: "Values pushed upward to a SCADA, an MES or a Unified Namespace - as a Modbus TCP server, a Sparkplug B edge node and an OPC UA server; a write from outside is a person's command." },
       { status: "planned", text: "A public, versioned API for building over many sites." },
     ],
   },

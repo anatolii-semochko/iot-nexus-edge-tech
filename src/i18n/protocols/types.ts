@@ -15,9 +15,20 @@ export interface ProtocolsHub {
   lead: string;
   status: Record<CapStatus, string>;
   layers: { eyebrow: string; title: string; lead: string; items: { name: string; text: string }[] };
+  /** ISA-95's levels (the hub's map): each level - its name, what runs there, the protocols that connect it. */
+  levels: { eyebrow: string; title: string; lead: string; alt: string; labels: IsaLabels; note: string };
   list: { eyebrow: string; title: string; lead: string; more: string; items: { name: string; status: CapStatus; text: string; to?: string }[] };
   sourcesTitle: string;
   sources: FSource[];
+}
+
+/** The ISA-95 map's words: a row per level (4 - the top), the columns' heads, the Nexus Edge bracket. */
+export interface IsaLabels {
+  level: string;
+  what: string;
+  protocols: string;
+  nexus: string;
+  rows: { name: string; what: string; protocols: string }[];
 }
 
 /** A figure's labels (the SVG's own words, by locale). */
@@ -43,24 +54,64 @@ export interface BusLabels {
   ground: string;
 }
 
-/** The Modbus page (/protocols/modbus/). */
-export interface ModbusPage {
+/** The MQTT / Sparkplug B figure's words: the three parties and the messages between them. */
+export interface SparkplugLabels {
+  node: string;
+  broker: string;
+  host: string;
+  connect: string;
+  birth: string;
+  data: string;
+  command: string;
+  lost: string;
+  death: string;
+  topic: string;
+}
+
+/** The OPC UA figure's words: the address space's node classes and a client's services. */
+export interface OpcuaLabels {
+  server: string;
+  client: string;
+  folder: string;
+  variable: string;
+  browse: string;
+  read: string;
+  subscribe: string;
+  write: string;
+}
+
+export type FigureKey = "frames" | "bus" | "sparkplug" | "opcua";
+
+/** A protocol's page (/protocols/<page>/): its sections, its figures' words, what Nexus Edge does with it. */
+export interface ProtocolPage {
   title: string;
   description: string;
   eyebrow: string;
   h1: string;
   lead: string;
+  /** The alt text of the page's 3D picture, where it has one (proto-<page>). */
+  pictureAlt?: string;
   back: string;
   status: Record<CapStatus, string>;
-  sections: { id: string; eyebrow: string; title: string; paragraphs: string[]; points?: string[]; figure?: "frames" | "bus"; alt?: string }[];
-  frames: FrameLabels;
-  bus: BusLabels;
+  sections: { id: string; eyebrow: string; title: string; paragraphs: string[]; points?: string[]; figure?: FigureKey; alt?: string }[];
+  frames?: FrameLabels;
+  bus?: BusLabels;
+  sparkplug?: SparkplugLabels;
+  opcua?: OpcuaLabels;
   nexus: { eyebrow: string; title: string; lead: string; items: { status: CapStatus; text: string }[]; links: ProtocolLink[] };
   sourcesTitle: string;
   sources: FSource[];
 }
 
+/** The Modbus page (/protocols/modbus/). */
+export type ModbusPage = ProtocolPage & { pictureAlt: string; frames: FrameLabels; bus: BusLabels };
+
+/** The pages under /protocols/ (the hub's own content aside). */
+export type ProtocolPageKey = "modbus" | "mqtt" | "opcua";
+
 export interface ProtocolsContent {
   hub: ProtocolsHub;
   modbus: ModbusPage;
+  mqtt: ProtocolPage;
+  opcua: ProtocolPage;
 }

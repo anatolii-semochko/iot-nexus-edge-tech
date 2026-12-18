@@ -350,7 +350,8 @@ services:
 
   # The software CAN bus (2026-12-18, the CANopen step; the device-service's cmd/can-hub): a CAN bus for a stack
   # without a CAN interface or the right to create a virtual one - the transports name it "tcp://can-hub:7000".
-  # Reached inside the network only.
+  # Published on CAN_HUB_BIND (127.0.0.1 - this machine only) : CAN_HUB_HOST_PORT - for a bus tool on the host
+  # (a bridge to a vcan interface, study/06); the frames are the 16 bytes of a SocketCAN can_frame.
   can-hub:
     logging: *logging
     container_name: nexus-edge-demo-can-hub
@@ -362,6 +363,8 @@ services:
     environment:
       CAN_HUB_LISTEN: :7000
       CAN_HUB_MAX_CLIENTS: ${CAN_HUB_MAX_CLIENTS:-16}
+    ports:
+      - "${CAN_HUB_BIND:-127.0.0.1}:${CAN_HUB_HOST_PORT:-7000}:7000"
     networks:
       - nexus-edge-demo-network
 

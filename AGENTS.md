@@ -968,7 +968,8 @@ starts the import / export registers from 0, as a replaced meter (energy-grid co
 
 ## CANopen in the demo (2026-12-18)
 
-- Services `can-hub` (the software CAN bus, `tcp://can-hub:7000`, inside the network only) and `canopen-sim` (node 5
+- Services `can-hub` (the software CAN bus, `tcp://can-hub:7000`; published on `CAN_HUB_BIND`:`CAN_HUB_HOST_PORT` -
+  127.0.0.1:7000, this machine only - for a bus tool on the host, iot `study/can_hub_bridge.py`) and `canopen-sim` (node 5
   - the air compressor's controller; also the bus's NMT master) - demo/docker-compose.edgex.yml, the core's
   device-service image targets.
 - Migration 091 + extra-res `compressor-canopen-devices.yaml`: the compressor's pressure (0x2001, INTEGER16 x 0.01

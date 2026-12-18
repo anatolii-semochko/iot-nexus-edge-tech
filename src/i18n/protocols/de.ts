@@ -52,7 +52,7 @@ export const de: ProtocolsContent = {
         { name: "Modbus-TCP-Server", status: "live", text: "Nexus Edge als Gerät für ein fremdes SCADA oder eine SPS: ausgewählte Werte und Befehle als Register.", to: "/protocols/modbus/" },
         { name: "MQTT Sparkplug B", status: "live", text: "Die Werte der Anlage gehen als Sparkplug-Edge-Node in einen Unified Namespace: Anmeldung, Daten bei Änderung, die Abmeldung als Will.", to: "/protocols/mqtt/" },
         { name: "OPC-UA-Server", status: "live", text: "Die Anlage als OPC-UA-Adressraum zum Durchsuchen, Lesen, Abonnieren und Schreiben - für ein SCADA oder ein MES.", to: "/protocols/opcua/" },
-        { name: "Eine SPS unter Nexus Edge", status: "live", text: "Der Trockenofen der Demo läuft auf einer echten Soft-SPS nach IEC 61131-3 (OpenPLC): die SPS hält den Regelkreis, Nexus Edge ist die SCADA-Ebene darüber.", to: "/protocols/opcua/#plc" },
+        { name: "Eine SPS unter Nexus Edge", status: "live", text: "Der Trockenofen der Demo läuft auf einer echten Soft-SPS nach IEC 61131-3 (OpenPLC): Die SPS hält den Regelkreis, Nexus Edge ist die SCADA-Ebene darüber.", to: "/protocols/opcua/#plc" },
         { name: "CANopen", status: "live", text: "In beide Richtungen: CANopen-Geräte von Maschinen per SDO gelesen und geschrieben, und Nexus Edge selbst als CANopen-Knoten mit seiner EDS - für eine SPS oder den Master einer Maschine.", to: "/protocols/can/#canopen" },
         { name: "NMEA 2000", status: "planned", text: "Nexus Edge als Knoten am CAN-Bus einer Yacht." },
         { name: "BACnet, KNX, M-Bus", status: "possible", text: "Gebäude und Wärmezähler - ein Transport derselben Art wie Modbus." },
@@ -109,7 +109,7 @@ export const de: ProtocolsContent = {
         points: [
           "Eine Linie, kein Stern: Das Paar läuft von Gerät zu Gerät, Stichleitungen bleiben kurz.",
           "Ein Abschlusswiderstand an jedem Ende der Linie - die Modbus-Spezifikation für die serielle Leitung nennt 150 Ohm oder 120 Ohm in Reihe mit 1 nF, wenn die Leitung vorgespannt ist.",
-          "Vorspannung (Polarisierung der Leitung) nur an einer Stelle, meist am Master: ein Widerstandspaar von 450-650 Ohm, das die ruhende Leitung in einem definierten Zustand hält.",
+          "Vorspannung (Polarisierung der Leitung) nur an einer Stelle, meist am Master: ein Widerstandspaar von 450 bis 650 Ohm, das die ruhende Leitung in einem definierten Zustand hält.",
           "Ein gemeinsamer Bezug - die 0-V-Ader - zwischen allen Geräten.",
           "Bis zu 32 Geräte ohne Repeater, Adressen 1-247 (0 - ein Broadcast-Schreibbefehl); bis zu 1000 m bei 9600 Bit/s mit AWG26 oder dicker.",
           "Überall dieselbe Baudrate, Parität und Stoppbits. Die Spezifikation verlangt 9600 und 19200 Bit/s, als Vorgabe gerade Parität und ohne Parität zwei Stoppbits - viele Geräte kommen mit 8N1, also jedes prüfen.",
@@ -286,7 +286,7 @@ export const de: ProtocolsContent = {
           "Jeder Knoten hat eine NodeId - einen Namensraum-Index und eine Kennung (Zahl, Zeichenkette, GUID). Der Index ist nur eine Position in der Namensraumtabelle des Servers und kann sich ändern; die URI des Namensraums nicht - deshalb sucht ein Client den Index über die URI.",
         ],
         figure: "opcua",
-        alt: "Ein Teil des Adressraums eines OPC-UA-Servers: Objects, NexusEdge, MetalShop, GridMeter mit der Variable Power (Double, kW, ihre Node-ID) und Voltage, DryingOven mit Temperature; rechts ein Client, der durchsucht, liest, abonniert und schreibt",
+        alt: "Ein Teil des Adressraums eines OPC-UA-Servers: Objects, NexusEdge, MetalShop, GridMeter mit der Variable Power (Double, kW, ihre NodeId) und Voltage, DryingOven mit Temperature; rechts ein Client, der durchsucht, liest, abonniert und schreibt",
       },
       {
         id: "services",

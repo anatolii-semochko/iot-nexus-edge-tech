@@ -6,8 +6,8 @@ export const es: IntegrationsContent = {
     "Cómo Nexus Edge conecta un sitio con el mundo que lo rodea: el tiempo y los precios de la energía, los propios sistemas del negocio, un Dashboard para cada rol, un asistente de IA desde la instalación hasta el mantenimiento y MCP para cualquier agente de IA.",
   eyebrow: "Integraciones e IA",
   slogan: "El sitio, el mundo que lo rodea y la IA. Un solo sistema de control.",
-  lead: "Un sitio no funciona en el vacío: el tiempo, los precios, las cuentas, las personas y sus roles deciden lo que debe hacer el equipo. Nexus Edge los reúne en el mismo sistema donde están los dispositivos. Cada afirmación lleva su marca: funciona, posible o previsto.",
-  status: { live: "Funciona", possible: "Posible", planned: "Previsto" },
+  lead: "Un sitio no funciona en el vacío: el tiempo, los precios, las cuentas, las personas y sus roles deciden lo que debe hacer el equipo. Nexus Edge los reúne en el mismo sistema donde están los dispositivos. Cada afirmación lleva su marca: implementado, posible o previsto.",
+  status: { live: "Implementado", possible: "Posible", planned: "Previsto" },
   services: {
     eyebrow: "Servicios externos",
     title: "El mundo alrededor del sitio, leído una vez para todos los sistemas",

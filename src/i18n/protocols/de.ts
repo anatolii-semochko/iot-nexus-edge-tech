@@ -8,8 +8,8 @@ export const de: ProtocolsContent = {
       "Wie Geräte mit Nexus Edge sprechen: die physischen Busse (RS-485, CAN, Ethernet) und die Protokolle darüber - Modbus, CAN, MQTT. Was heute läuft und was als Nächstes kommt.",
     eyebrow: "Busse und Protokolle",
     slogan: "Die Leitung, die Sprache - und was Nexus Edge davon spricht.",
-    lead: "Ein Zähler, ein Wechselrichter oder eine Steuerung nützt erst, wenn das System mit ihm sprechen kann. Dafür braucht es zweierlei: eine physische Verbindung - ein Adernpaar, ein Kabel, Funk - und ein Protokoll, also die Sprache, die darüber gesprochen wird. Hier erklären wir beides und zeigen, was Nexus Edge heute kann und was geplant ist. Jede Aussage ist markiert: aktiv, möglich oder geplant.",
-    status: { live: "Aktiv", possible: "Möglich", planned: "Geplant" },
+    lead: "Ein Zähler, ein Wechselrichter oder eine Steuerung nützt erst, wenn das System mit ihm sprechen kann. Dafür braucht es zweierlei: eine physische Verbindung - ein Adernpaar, ein Kabel, Funk - und ein Protokoll, also die Sprache, die darüber gesprochen wird. Hier erklären wir beides und zeigen, was Nexus Edge heute kann und was geplant ist. Jede Aussage ist markiert: umgesetzt, möglich oder geplant.",
+    status: { live: "Umgesetzt", possible: "Möglich", planned: "Geplant" },
     layers: {
       eyebrow: "Zwei Ebenen",
       title: "Der Bus ist die Straße, das Protokoll die Sprache",
@@ -42,9 +42,8 @@ export const de: ProtocolsContent = {
     },
     list: {
       eyebrow: "Was Nexus Edge spricht",
-      title: "Heute und als Nächstes",
+      title: "Was schon läuft und was in Arbeit ist",
       lead: "Zu den Geräten (Nexus Edge fragt) und von außen (ein SCADA, ein MES oder ein Unified Namespace fragt Nexus Edge).",
-      more: "Mehr dazu",
       items: [
         { name: "Modbus RTU / TCP", status: "live", text: "Zähler, Wechselrichter, Umrichter und Steuerungen - Nexus Edge als Client über RS-485 und Ethernet. Der Netzzähler der Demo läuft darüber.", to: "/protocols/modbus/" },
         { name: "CAN (Nexus-Edge-Knoten)", status: "live", text: "Die eigenen Knoten der Plattform (STM32) an einem CAN-Bus - Lichttreiber, die Steuerplatine, Sensoren.", to: "/protocols/can/" },
@@ -70,7 +69,7 @@ export const de: ProtocolsContent = {
     lead: "Modbus ist die verbreitetste Sprache industrieller Geräte: Energiezähler, Solarwechselrichter, Umrichter, Wärmepumpen, Steuerungen. Modicon hat es 1979 veröffentlicht, heute pflegt es die Modbus Organization. Die Idee ist einfach: Ein Client schickt eine Anfrage, ein Server antwortet darauf. An den Details - Adressen, Wortreihenfolge, Verdrahtung - verlieren Projekte Tage.",
     pictureAlt: "Ein Nexus-Edge-Schrank als Modbus-Client: Ein blaues RS-485-Paar läuft am Boden von Gerät zu Gerät - Energiezähler, Umrichter mit Motor, Wärmepumpe -, an jedem Ende ein Abschlusswiderstand; eine Anfrage geht hinaus, eine Antwort kommt zurück; ein Solarwechselrichter hängt am Ethernet (Modbus TCP)",
     back: "Busse und Protokolle",
-    status: { live: "Aktiv", possible: "Möglich", planned: "Geplant" },
+    status: { live: "Umgesetzt", possible: "Möglich", planned: "Geplant" },
     sections: [
       {
         id: "model",
@@ -185,7 +184,7 @@ export const de: ProtocolsContent = {
     lead: "MQTT trägt Werte durchs Netz, ohne dass die Beteiligten einander kennen: Ein Client veröffentlicht in ein Topic, der Broker reicht die Nachricht an jeden weiter, der es abonniert hat. Leicht genug für einen Sensor im WLAN, schlicht genug für die Daten einer ganzen Anlage - und genau da liegt die Lücke: MQTT sagt nichts darüber, was eine Nachricht bedeutet. Für die Industrie schließt Sparkplug B diese Lücke.",
     pictureAlt: "Der MQTT-Broker in der Mitte - ein weißer Puck unter einem leuchtenden Ring; der Nexus-Edge-Schrank veröffentlicht über einen bernsteinfarbenen Bogen mit Nachrichten, ein Wetterknoten im WLAN sendet seine Messwerte, und türkise Bögen tragen sie weiter zu einem SCADA-Bildschirm und einem Telefon",
     back: "Busse und Protokolle",
-    status: { live: "Aktiv", possible: "Möglich", planned: "Geplant" },
+    status: { live: "Umgesetzt", possible: "Möglich", planned: "Geplant" },
     sections: [
       {
         id: "model",
@@ -275,7 +274,7 @@ export const de: ProtocolsContent = {
     lead: "OPC UA gibt keine nackten Register heraus: Ein Server zeigt seine Anlage als Adressraum - Ordner, Objekte, Variablen mit Typen und Beschreibungen -, den ein Client wie einen Dateibaum durchsucht, liest, abonniert und beschreibt. Es ist die gemeinsame Sprache zwischen Maschinen, SCADA und MES, von Anfang an plattformunabhängig.",
     pictureAlt: "Eine SPS unter Nexus Edge: der Trockenofen an seiner SPS, die SPS über ein blaues Modbus-Kabel am Nexus-Edge-Schrank, ein SCADA-Bildschirm am Ethernet, darüber der OPC-UA-Adressraum als kleiner Baum aus Ordnern und Variablen",
     back: "Busse und Protokolle",
-    status: { live: "Aktiv", possible: "Möglich", planned: "Geplant" },
+    status: { live: "Umgesetzt", possible: "Möglich", planned: "Geplant" },
     sections: [
       {
         id: "model",
@@ -358,7 +357,7 @@ export const de: ProtocolsContent = {
     h1: "CAN: die wichtigste Nachricht bekommt den Bus",
     lead: "CAN wurde für die Verkabelung eines Autos gemacht: viele Steuergeräte an einem Adernpaar, kein Master, jeder Knoten hört jeden Frame. Bosch stellte es 1986 vor; aus dem Auto wanderte es in Maschinen, Aufzüge und Sonderfahrzeuge. CANopen, seit 1994 von CAN in Automation veröffentlicht, ergänzt, was ein Automatisierungsnetz braucht: ein adressierbares Verzeichnis der Werte jedes Geräts, schnelle Prozessdaten, einen Netzwerkzustandsautomaten.",
     back: "Busse und Protokolle",
-    status: { live: "Aktiv", possible: "Möglich", planned: "Geplant" },
+    status: { live: "Umgesetzt", possible: "Möglich", planned: "Geplant" },
     sections: [
       {
         id: "frame",

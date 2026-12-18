@@ -8,8 +8,8 @@ export const es: ProtocolsContent = {
       "Cómo habla el equipo con Nexus Edge: los buses físicos (RS-485, CAN, Ethernet) y los protocolos que van por ellos - Modbus, CAN, MQTT -, qué funciona hoy y qué viene después.",
     eyebrow: "Buses y protocolos",
     slogan: "El cable, el idioma y lo que de ello habla Nexus Edge.",
-    lead: "Un contador, un inversor o un controlador solo sirve cuando el sistema sabe hablar con él. Para eso hacen falta dos cosas: un enlace físico - un par de hilos, un cable, la radio - y un protocolo, el idioma que se habla por él. Aquí explicamos los dos y mostramos lo que Nexus Edge hace hoy y lo que está previsto. Cada afirmación lleva su marca: activo, posible o previsto.",
-    status: { live: "Activo", possible: "Posible", planned: "Previsto" },
+    lead: "Un contador, un inversor o un controlador solo sirve cuando el sistema sabe hablar con él. Para eso hacen falta dos cosas: un enlace físico - un par de hilos, un cable, la radio - y un protocolo, el idioma que se habla por él. Aquí explicamos los dos y mostramos lo que Nexus Edge hace hoy y lo que está previsto. Cada afirmación lleva su marca: implementado, posible o previsto.",
+    status: { live: "Implementado", possible: "Posible", planned: "Previsto" },
     layers: {
       eyebrow: "Dos niveles",
       title: "El bus es la carretera, el protocolo es el idioma",
@@ -42,9 +42,8 @@ export const es: ProtocolsContent = {
     },
     list: {
       eyebrow: "Lo que habla Nexus Edge",
-      title: "Hoy y después",
+      title: "Lo que ya funciona y lo que está en desarrollo",
       lead: "Hacia los equipos (pregunta Nexus Edge) y desde fuera (un SCADA, un MES o un Unified Namespace pregunta a Nexus Edge).",
-      more: "Más información",
       items: [
         { name: "Modbus RTU / TCP", status: "live", text: "Contadores, inversores, variadores y controladores: Nexus Edge como cliente por RS-485 y Ethernet. El contador de red de la demo funciona con él.", to: "/protocols/modbus/" },
         { name: "CAN (nodos de Nexus Edge)", status: "live", text: "Los nodos propios de la plataforma (STM32) en un bus CAN: drivers de luz, la placa de control, sensores.", to: "/protocols/can/" },
@@ -70,7 +69,7 @@ export const es: ProtocolsContent = {
     lead: "Modbus es el idioma más extendido de los equipos industriales: contadores de energía, inversores solares, variadores, bombas de calor, controladores. Lo publicó Modicon en 1979 y hoy lo mantiene la Modbus Organization. La idea es sencilla: un cliente envía una petición y un servidor la responde. En los detalles - las direcciones, el orden de palabras, el cableado - los proyectos pierden días.",
     pictureAlt: "Un armario de Nexus Edge como cliente Modbus: un par RS-485 azul recorre el suelo de equipo en equipo - un contador de energía, un variador con su motor, una bomba de calor - con una terminación en cada extremo; una petición sale y una respuesta vuelve; un inversor solar se conecta por Ethernet (Modbus TCP)",
     back: "Buses y protocolos",
-    status: { live: "Activo", possible: "Posible", planned: "Previsto" },
+    status: { live: "Implementado", possible: "Posible", planned: "Previsto" },
     sections: [
       {
         id: "model",
@@ -185,7 +184,7 @@ export const es: ProtocolsContent = {
     lead: "MQTT lleva valores por la red sin que las partes se conozcan: un cliente publica en un topic y el broker lo entrega a cada cliente suscrito a él. Es lo bastante ligero para un sensor en Wi-Fi y lo bastante sencillo para los datos de toda una instalación - y ahí está su hueco: MQTT no dice nada de lo que significa un mensaje. En la industria, ese hueco lo llena Sparkplug B.",
     pictureAlt: "El broker MQTT en el centro - un disco blanco bajo un anillo luminoso; el armario de Nexus Edge publica en él por un arco ámbar con mensajes, un nodo meteorológico por Wi-Fi envía sus lecturas, y unos arcos turquesa las llevan a una pantalla SCADA y a un teléfono",
     back: "Buses y protocolos",
-    status: { live: "Activo", possible: "Posible", planned: "Previsto" },
+    status: { live: "Implementado", possible: "Posible", planned: "Previsto" },
     sections: [
       {
         id: "model",
@@ -275,7 +274,7 @@ export const es: ProtocolsContent = {
     lead: "OPC UA no entrega registros sueltos: un servidor muestra su planta como un espacio de direcciones - carpetas, objetos, variables con tipos y descripciones - que un cliente recorre como un árbol de archivos, lee, al que se suscribe y en el que escribe. Es la lengua común entre máquinas, SCADA y MES, independiente de la plataforma desde el principio.",
     pictureAlt: "Un PLC bajo Nexus Edge: el horno de secado conectado a su PLC, el PLC por un cable Modbus azul al armario de Nexus Edge, una pantalla SCADA por Ethernet y, encima, el espacio de direcciones OPC UA como un pequeño árbol de carpetas y variables",
     back: "Buses y protocolos",
-    status: { live: "Activo", possible: "Posible", planned: "Previsto" },
+    status: { live: "Implementado", possible: "Posible", planned: "Previsto" },
     sections: [
       {
         id: "model",
@@ -358,7 +357,7 @@ export const es: ProtocolsContent = {
     h1: "CAN: el bus es para el mensaje más importante",
     lead: "CAN nació para el cableado de un coche: muchos controladores en un solo par de hilos, sin maestro, cada nodo oye cada trama. Bosch lo presentó en 1986; del coche pasó a las máquinas, los ascensores y los vehículos especiales. CANopen, que CAN in Automation publica desde 1994, añade lo que necesita una red de automatización: un diccionario direccionable con los valores de cada equipo, datos de proceso rápidos y una máquina de estados de la red.",
     back: "Buses y protocolos",
-    status: { live: "Activo", possible: "Posible", planned: "Previsto" },
+    status: { live: "Implementado", possible: "Posible", planned: "Previsto" },
     sections: [
       {
         id: "frame",

@@ -56,13 +56,18 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         <h2>{c.list.title}</h2>
         <p class="lead">{c.list.lead}</p>
       </div>
-      <ul class="claims wide">
-        {c.list.items.map((x) => (
-          <li>
-            <span class={`badge ${x.status}`}>{c.status[x.status]}</span>
-            <span><strong>{x.name}</strong> - {x.text}{x.to && <> <a class="more" href={go(x.to)}>{c.list.more}</a></>}</span>
-          </li>
-        ))}
+      {/* each protocol a wide row; one with its own page - the whole row is the link */}
+      <ul class="rows">
+        {c.list.items.map((x) => {
+          const body = (
+            <>
+              <span class={`badge ${x.status}`}>{c.status[x.status]}</span>
+              <span><strong>{x.name}</strong> - {x.text}</span>
+              <span class="go" aria-hidden="true">{x.to ? "\u2192" : ""}</span>
+            </>
+          );
+          return <li>{x.to ? <a class="row link" href={go(x.to)}>{body}</a> : <div class="row">{body}</div>}</li>;
+        })}
       </ul>
     </div>
   </section>
@@ -96,5 +101,24 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   .legend .badge.possible { color: var(--amber); border-color: var(--amber); }
   .legend .badge.planned { color: var(--muted-on-dark); border-color: var(--muted-on-dark); }
   .note { margin: 0; max-width: 880px; color: var(--muted); font-size: 14px; line-height: 1.6; }
-  .more { font-weight: 600; color: var(--link); text-decoration: none; white-space: nowrap; }
+  /* the "What Nexus Edge speaks" rows: one grid for the list (the badges' column as wide as the widest),
+     each row a block; a row with a page is a link as a whole - the border and the arrow mark it, the arrow
+     moves on hover (transform only) */
+  .rows { margin: 6px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: max-content minmax(0, 1fr) 16px; gap: 10px 14px; max-width: 920px; }
+  .rows li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+  .rows .row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); line-height: 1.6; color: #2b3846; text-decoration: none; }
+  .rows .badge { justify-self: stretch; }
+  .rows .link { border-color: color-mix(in srgb, var(--link) 35%, var(--line)); }
+  .rows .link:hover, .rows .link:focus-visible { border-color: var(--link); }
+  .rows .link strong { color: var(--link); }
+  .rows .go { color: var(--link); font-weight: 600; justify-self: end; transition: transform 0.15s ease; }
+  .rows .link:hover .go { transform: translateX(3px); }
+  /* a phone: the status over the text, the text the row's whole width */
+  @media (max-width: 600px) {
+    .rows { grid-template-columns: minmax(0, 1fr) 16px; column-gap: 10px; }
+    .rows .row { padding: 10px 12px; row-gap: 4px; }
+    .rows .badge { grid-column: 1; grid-row: 1; justify-self: start; }
+    .rows .row > span:nth-child(2) { grid-column: 1; grid-row: 2; }
+    .rows .go { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  }
 </style>

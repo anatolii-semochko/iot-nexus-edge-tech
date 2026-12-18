@@ -7,7 +7,7 @@ export const de: EquipmentContent = {
   eyebrow: "Ihre Ausrüstung",
   slogan: "Alte Maschinen und neue. Einfache Anlagen und komplexe. Ein Steuerungssystem.",
   lead: "Eine Presse ohne Automatik, ein Kompressor mit Zeitschaltuhr, eine Linie, in der jede Maschine ihren eigenen Controller hat und niemand das Ganze sieht. Sie zu ersetzen ist die teure Antwort. Ihnen ein Steuerungssystem zu geben, meist die bessere.",
-  status: { live: "Läuft", possible: "Möglich", planned: "Geplant" },
+  status: { live: "Umgesetzt", possible: "Möglich", planned: "Geplant" },
   kinds: {
     eyebrow: "Was wir tun",
     title: "Fünf Arten von Arbeit",

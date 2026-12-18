@@ -17,7 +17,7 @@ export interface ProtocolsHub {
   layers: { eyebrow: string; title: string; lead: string; items: { name: string; text: string }[] };
   /** ISA-95's levels (the hub's map): each level - its name, what runs there, the protocols that connect it. */
   levels: { eyebrow: string; title: string; lead: string; alt: string; labels: IsaLabels; note: string };
-  list: { eyebrow: string; title: string; lead: string; more: string; items: { name: string; status: CapStatus; text: string; to?: string }[] };
+  list: { eyebrow: string; title: string; lead: string; items: { name: string; status: CapStatus; text: string; to?: string }[] };
   sourcesTitle: string;
   sources: FSource[];
 }

@@ -6,8 +6,8 @@ export const de: IntegrationsContent = {
     "Wie Nexus Edge eine Anlage mit der Welt ringsum verbindet: Wetter und Energiepreise, die eigenen Systeme des Betriebs, ein Dashboard für jede Rolle, ein KI-Assistent von der Installation bis zur Wartung und MCP für jeden KI-Agenten.",
   eyebrow: "Integrationen und KI",
   slogan: "Die Anlage, die Welt ringsum und die KI. Ein Steuerungssystem.",
-  lead: "Eine Anlage läuft nicht im luftleeren Raum: Wetter, Preise, Konten, Menschen und ihre Rollen entscheiden, was die Ausrüstung tun soll. Nexus Edge holt sie in dasselbe System, in dem die Geräte sind. Jede Aussage unten ist markiert: läuft, möglich oder geplant.",
-  status: { live: "Läuft", possible: "Möglich", planned: "Geplant" },
+  lead: "Eine Anlage läuft nicht im luftleeren Raum: Wetter, Preise, Konten, Menschen und ihre Rollen entscheiden, was die Ausrüstung tun soll. Nexus Edge holt sie in dasselbe System, in dem die Geräte sind. Jede Aussage unten ist markiert: umgesetzt, möglich oder geplant.",
+  status: { live: "Umgesetzt", possible: "Möglich", planned: "Geplant" },
   services: {
     eyebrow: "Externe Dienste",
     title: "Die Welt um die Anlage, einmal gelesen für jedes System",

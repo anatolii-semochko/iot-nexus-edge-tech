@@ -6,8 +6,8 @@ export const en: IntegrationsContent = {
     "How Nexus Edge connects a site to the world around it: weather and energy prices, the business's own systems, a Dashboard for every role, an AI assistant from installation to servicing, and MCP for any AI agent.",
   eyebrow: "Integrations and AI",
   slogan: "The site, the world around it and the AI. One control system.",
-  lead: "A site doesn't run in a vacuum: the weather, the prices, the accounts, the people and their roles all decide what the equipment should do. Nexus Edge brings them into the same system the devices are in. Every claim below is marked: live, possible or planned.",
-  status: { live: "Live", possible: "Possible", planned: "Planned" },
+  lead: "A site doesn't run in a vacuum: the weather, the prices, the accounts, the people and their roles all decide what the equipment should do. Nexus Edge brings them into the same system the devices are in. Every claim below is marked: implemented, possible or planned.",
+  status: { live: "Implemented", possible: "Possible", planned: "Planned" },
   services: {
     eyebrow: "Outside services",
     title: "The world around the site, read once for every system",

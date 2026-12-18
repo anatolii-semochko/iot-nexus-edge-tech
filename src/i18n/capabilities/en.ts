@@ -7,7 +7,7 @@ export const en: CapabilitiesContent = {
   eyebrow: "Capabilities",
   slogan: "From a relay to a production line. From a sensor to the AI. One control system.",
   lead: "One platform for physical devices of any kind - simple or complex, cheap or industrial, new or old. Every claim below is marked: what runs today, what the architecture already allows, what is planned.",
-  status: { live: "Live", possible: "Possible", planned: "Planned" },
+  status: { live: "Implemented", possible: "Possible", planned: "Planned" },
   universal: {
     eyebrow: "Any bus, any equipment",
     title: "No limits by bus or vendor",

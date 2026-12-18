@@ -7,7 +7,7 @@ export const de: CapabilitiesContent = {
   eyebrow: "Fähigkeiten",
   slogan: "Vom Relais bis zur Fertigungslinie. Vom Sensor bis zur KI. Ein Steuerungssystem.",
   lead: "Eine Plattform für physische Geräte jeder Art - einfach oder komplex, günstig oder industriell, neu oder alt. Jede Aussage unten ist markiert: was heute läuft, was die Architektur schon erlaubt, was geplant ist.",
-  status: { live: "Läuft", possible: "Möglich", planned: "Geplant" },
+  status: { live: "Umgesetzt", possible: "Möglich", planned: "Geplant" },
   universal: {
     eyebrow: "Jeder Bus, jede Ausrüstung",
     title: "Keine Grenzen bei Bus oder Hersteller",

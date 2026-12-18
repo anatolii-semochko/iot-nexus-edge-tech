@@ -7,7 +7,7 @@ export const en: EquipmentContent = {
   eyebrow: "Your equipment",
   slogan: "Old machines and new. Simple sites and complex. One control system.",
   lead: "A press without automation, a compressor with a timer, a line where every machine has its own controller and nobody sees the whole. Replacing them is the expensive answer. Giving them one control system is usually the better one.",
-  status: { live: "Live", possible: "Possible", planned: "Planned" },
+  status: { live: "Implemented", possible: "Possible", planned: "Planned" },
   kinds: {
     eyebrow: "What we do",
     title: "Five kinds of work",

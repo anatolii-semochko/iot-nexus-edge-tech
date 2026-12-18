@@ -8,8 +8,8 @@ export const en: ProtocolsContent = {
       "How equipment talks to Nexus Edge: the physical buses (RS-485, CAN, Ethernet) and the protocols over them - Modbus, CAN, MQTT - what works today and what comes next.",
     eyebrow: "Buses and protocols",
     slogan: "The wire, the language, and what Nexus Edge speaks.",
-    lead: "A meter, an inverter or a controller is useful only once the system can talk to it. Talking takes two things: a physical link - a pair of wires, a cable, a radio - and a protocol, the language spoken over it. This section explains both, with what Nexus Edge does today and what is planned. Every claim is marked: live, possible or planned.",
-    status: { live: "Live", possible: "Possible", planned: "Planned" },
+    lead: "A meter, an inverter or a controller is useful only once the system can talk to it. Talking takes two things: a physical link - a pair of wires, a cable, a radio - and a protocol, the language spoken over it. This section explains both, with what Nexus Edge does today and what is planned. Every claim is marked: implemented, possible or planned.",
+    status: { live: "Implemented", possible: "Possible", planned: "Planned" },
     layers: {
       eyebrow: "Two layers",
       title: "The bus is the road, the protocol is the language",
@@ -42,9 +42,8 @@ export const en: ProtocolsContent = {
     },
     list: {
       eyebrow: "What Nexus Edge speaks",
-      title: "Today and next",
+      title: "What works today and what is in progress",
       lead: "To the equipment (Nexus Edge asks) and from outside (a SCADA, an MES or a Unified Namespace asks Nexus Edge).",
-      more: "Read more",
       items: [
         { name: "Modbus RTU / TCP", status: "live", text: "Meters, inverters, drives and controllers - Nexus Edge as a client over RS-485 and Ethernet. The demo's grid meter runs on it.", to: "/protocols/modbus/" },
         { name: "CAN (Nexus Edge nodes)", status: "live", text: "The platform's own nodes (STM32) on a CAN bus - light drivers, the control board, sensors.", to: "/protocols/can/" },
@@ -70,7 +69,7 @@ export const en: ProtocolsContent = {
     lead: "Modbus is the most widespread language of industrial equipment: energy meters, solar inverters, drives, heat pumps, controllers. It was published by Modicon in 1979 and is kept today by the Modbus Organization. Its idea is simple: a client sends a request, a server sends the response. Its details - addresses, word order, wiring - are where projects lose days.",
     pictureAlt: "A Nexus Edge cabinet as the Modbus client: one blue RS-485 pair runs along the floor from device to device - an energy meter, a drive with its motor, a heat pump - with a terminator at each end; a request goes out, an answer comes back; a solar inverter is connected over Ethernet (Modbus TCP)",
     back: "Buses and protocols",
-    status: { live: "Live", possible: "Possible", planned: "Planned" },
+    status: { live: "Implemented", possible: "Possible", planned: "Planned" },
     sections: [
       {
         id: "model",
@@ -185,7 +184,7 @@ export const en: ProtocolsContent = {
     lead: "MQTT carries values over a network without the parties knowing each other: a client publishes to a topic, the broker hands it to every client subscribed to it. It is light enough for a sensor on Wi-Fi and plain enough for a whole site's data - which is also its gap: MQTT says nothing about what a payload means. Sparkplug B fills that gap for industry.",
     pictureAlt: "The MQTT broker in the middle - a white puck under a glowing ring; the Nexus Edge cabinet publishes to it along an amber arc with messages, a weather node on Wi-Fi sends its readings, and teal arcs carry them on to a SCADA screen and a phone",
     back: "Buses and protocols",
-    status: { live: "Live", possible: "Possible", planned: "Planned" },
+    status: { live: "Implemented", possible: "Possible", planned: "Planned" },
     sections: [
       {
         id: "model",
@@ -275,7 +274,7 @@ export const en: ProtocolsContent = {
     lead: "OPC UA does not hand out bare registers: a server shows its plant as an address space - folders, objects, variables with types and descriptions - that a client browses like a file tree, reads, subscribes to and writes. It is the common language between machines, SCADA and MES, platform-independent by design.",
     pictureAlt: "A PLC under Nexus Edge: the drying oven wired to its PLC, the PLC on a blue Modbus cable to the Nexus Edge cabinet, a SCADA screen on Ethernet, and over them the OPC UA address space as a small tree of folders and variables",
     back: "Buses and protocols",
-    status: { live: "Live", possible: "Possible", planned: "Planned" },
+    status: { live: "Implemented", possible: "Possible", planned: "Planned" },
     sections: [
       {
         id: "model",
@@ -358,7 +357,7 @@ export const en: ProtocolsContent = {
     h1: "CAN: the most important message wins the bus",
     lead: "CAN was made for a car's wiring: many controllers on one pair of wires, no master, every node hearing every frame. Bosch introduced it in 1986; it went from cars into machines, lifts and special-purpose vehicles. CANopen, published by CAN in Automation since 1994, adds what an automation network needs on top: an addressable dictionary of every device's values, fast process data, a network state machine.",
     back: "Buses and protocols",
-    status: { live: "Live", possible: "Possible", planned: "Planned" },
+    status: { live: "Implemented", possible: "Possible", planned: "Planned" },
     sections: [
       {
         id: "frame",

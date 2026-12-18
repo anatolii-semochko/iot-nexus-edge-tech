@@ -7,7 +7,7 @@ export const es: CapabilitiesContent = {
   eyebrow: "Capacidades",
   slogan: "Del relé a la línea de producción. Del sensor a la IA. Un solo sistema de control.",
   lead: "Una plataforma para dispositivos físicos de cualquier tipo - simples o complejos, baratos o industriales, nuevos o viejos. Cada afirmación lleva su marca: lo que funciona hoy, lo que la arquitectura ya permite, lo que está previsto.",
-  status: { live: "Funciona", possible: "Posible", planned: "Previsto" },
+  status: { live: "Implementado", possible: "Posible", planned: "Previsto" },
   universal: {
     eyebrow: "Cualquier bus, cualquier equipo",
     title: "Sin límites de bus ni de fabricante",

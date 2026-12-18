@@ -1,0 +1,8 @@
+---
+import ProtocolPage from "../../../views/ProtocolPage.astro";
+import { prefixedLocales } from "../../../i18n/config";
+
+export const getStaticPaths = prefixedLocales;
+const { locale } = Astro.props;
+---
+<ProtocolPage locale={locale} page="can" />

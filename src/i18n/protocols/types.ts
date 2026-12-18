@@ -80,7 +80,26 @@ export interface OpcuaLabels {
   write: string;
 }
 
-export type FigureKey = "frames" | "bus" | "sparkplug" | "opcua";
+/** The CAN frame figure's words. */
+export interface CanFrameLabels {
+  identifier: string;
+  data: string;
+  arbitration: string;
+  bits: string;
+  note: string;
+}
+
+/** The CAN bus figure's words. */
+export interface CanBusLabels {
+  gateway: string;
+  node: string;
+  drive: string;
+  io: string;
+  pair: string;
+  levels: string;
+}
+
+export type FigureKey = "frames" | "bus" | "sparkplug" | "opcua" | "canframe" | "canbus";
 
 /** A protocol's page (/protocols/<page>/): its sections, its figures' words, what Nexus Edge does with it. */
 export interface ProtocolPage {
@@ -98,6 +117,8 @@ export interface ProtocolPage {
   bus?: BusLabels;
   sparkplug?: SparkplugLabels;
   opcua?: OpcuaLabels;
+  canframe?: CanFrameLabels;
+  canbus?: CanBusLabels;
   nexus: { eyebrow: string; title: string; lead: string; items: { status: CapStatus; text: string }[]; links: ProtocolLink[] };
   sourcesTitle: string;
   sources: FSource[];
@@ -107,11 +128,12 @@ export interface ProtocolPage {
 export type ModbusPage = ProtocolPage & { pictureAlt: string; frames: FrameLabels; bus: BusLabels };
 
 /** The pages under /protocols/ (the hub's own content aside). */
-export type ProtocolPageKey = "modbus" | "mqtt" | "opcua";
+export type ProtocolPageKey = "modbus" | "mqtt" | "opcua" | "can";
 
 export interface ProtocolsContent {
   hub: ProtocolsHub;
   modbus: ModbusPage;
   mqtt: ProtocolPage;
   opcua: ProtocolPage;
+  can: ProtocolPage;
 }

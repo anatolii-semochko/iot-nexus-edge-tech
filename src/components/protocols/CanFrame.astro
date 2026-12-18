@@ -1,0 +1,64 @@
+---
+// A classic CAN data frame (the CAN page's "canframe" figure): its fields with their length in bits - the
+// arbitration field (the identifier and RTR) marked, as it decides which node keeps the bus. Base format (11-bit
+// identifier); the numbers are bits (TI SLOA101, the Sources block).
+import type { CanFrameLabels } from "../../i18n/protocols/types";
+
+interface Props {
+  labels: CanFrameLabels;
+  alt: string;
+}
+const { labels: l, alt } = Astro.props;
+// [label, bits, kind] - kind: "arb" (arbitration), "data", "ctl"
+const fields: [string, string, string][] = [
+  ["SOF", "1", "ctl"],
+  [l.identifier, "11", "arb"],
+  ["RTR", "1", "arb"],
+  ["IDE", "1", "ctl"],
+  ["r0", "1", "ctl"],
+  ["DLC", "4", "ctl"],
+  [l.data, "0-64", "data"],
+  ["CRC", "15 + 1", "ctl"],
+  ["ACK", "2", "ctl"],
+  ["EOF", "7", "ctl"],
+];
+const widths: Record<string, number> = { "1": 46, "11": 120, "4": 60, "0-64": 170, "15 + 1": 100, "2": 54, "7": 64 };
+let x = 20;
+const cells = fields.map(([label, bits, kind]) => {
+  const w = widths[bits];
+  const c = { x, w, label, bits, kind };
+  x += w;
+  return c;
+});
+const arb = cells.filter((c) => c.kind === "arb");
+---
+<figure class="pcanf">
+  <svg viewBox="0 0 900 190" role="img" aria-label={alt} xmlns="http://www.w3.org/2000/svg">
+    <text x="20" y="30" class="note">{l.arbitration}</text>
+    <path d={`M ${arb[0].x} 40 H ${arb[arb.length - 1].x + arb[arb.length - 1].w - 4}`} class="brace" />
+    {cells.map((c) => (
+      <g>
+        <rect x={c.x} y="50" width={c.w - 4} height="64" rx="6" class={c.kind} />
+        <text x={c.x + (c.w - 4) / 2} y="80" text-anchor="middle" class="cell">{c.label}</text>
+        <text x={c.x + (c.w - 4) / 2} y="102" text-anchor="middle" class="bits">{c.bits}</text>
+      </g>
+    ))}
+    <text x="20" y="146" class="tiny">{l.bits}</text>
+    <text x="20" y="170" class="tiny">{l.note}</text>
+  </svg>
+</figure>
+
+<style>
+  .pcanf { margin: 0; max-width: 900px; }
+  /* a phone: the figure keeps a readable size and scrolls sideways */
+  .pcanf { overflow-x: auto; }
+  .pcanf svg { width: 100%; min-width: 680px; height: auto; display: block; }
+  .arb { fill: color-mix(in srgb, var(--amber-on-light) 16%, transparent); stroke: var(--amber-on-light); stroke-width: 1.5; }
+  .data { fill: color-mix(in srgb, var(--cyan-on-light) 16%, transparent); stroke: var(--cyan-on-light); stroke-width: 1.5; }
+  .ctl { fill: color-mix(in srgb, var(--muted) 10%, transparent); stroke: var(--line); stroke-width: 1.5; }
+  .cell { font: 600 13px var(--sans); fill: var(--text); }
+  .bits { font: 12px var(--mono); fill: var(--muted); }
+  .note { font: 13px var(--sans); fill: var(--amber-on-light); }
+  .tiny { font: 12px var(--sans); fill: var(--muted); }
+  .brace { stroke: var(--amber-on-light); stroke-width: 2; fill: none; }
+</style>

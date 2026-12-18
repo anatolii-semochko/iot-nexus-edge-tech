@@ -10,6 +10,8 @@ import ModbusFrames from "../components/protocols/ModbusFrames.astro";
 import Rs485Bus from "../components/protocols/Rs485Bus.astro";
 import SparkplugFlow from "../components/protocols/SparkplugFlow.astro";
 import OpcuaTree from "../components/protocols/OpcuaTree.astro";
+import CanFrame from "../components/protocols/CanFrame.astro";
+import CanBus from "../components/protocols/CanBus.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { protocols } from "../i18n/protocols";
 import type { ProtocolPage, ProtocolPageKey } from "../i18n/protocols/types";
@@ -49,6 +51,8 @@ const go = (to: string) => localizePath(to, locale);
         {s.figure === "bus" && c.bus && <Rs485Bus labels={c.bus} alt={s.alt ?? ""} />}
         {s.figure === "sparkplug" && c.sparkplug && <SparkplugFlow labels={c.sparkplug} alt={s.alt ?? ""} />}
         {s.figure === "opcua" && c.opcua && <OpcuaTree labels={c.opcua} alt={s.alt ?? ""} />}
+        {s.figure === "canframe" && c.canframe && <CanFrame labels={c.canframe} alt={s.alt ?? ""} />}
+        {s.figure === "canbus" && c.canbus && <CanBus labels={c.canbus} alt={s.alt ?? ""} />}
         {s.points && <ul class="points">{s.points.map((p) => <li>{p}</li>)}</ul>}
       </div>
     </section>

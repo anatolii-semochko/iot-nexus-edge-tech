@@ -1,0 +1,40 @@
+---
+// A node under SCADA (the "stack" figure): three bands - the systems above with their clients, Nexus Edge with its
+// interface maps, the site's own buses below; the protocols on the lines between. Labels: above, opcuaClient,
+// spHost, mbMaster, ne, maps, actsAs, below, opcua, sparkplug, modbus.
+import "./fig.css";
+import type { FigureLabels } from "../../i18n/architectures/types";
+
+interface Props {
+  labels: FigureLabels;
+  alt: string;
+}
+const { labels: l, alt } = Astro.props;
+const clients = [
+  { x: 170, name: l.opcuaClient, proto: l.opcua },
+  { x: 450, name: l.spHost, proto: l.sparkplug },
+  { x: 730, name: l.mbMaster, proto: l.modbus },
+];
+---
+<figure class="afig">
+  <svg viewBox="0 0 900 420" role="img" aria-label={alt} xmlns="http://www.w3.org/2000/svg">
+    <rect x="16" y="14" width="868" height="110" rx="12" class="box zone" />
+    <text x="36" y="40" class="head">{l.above}</text>
+    {clients.map((c) => (
+      <g>
+        <rect x={c.x - 105} y="56" width="210" height="48" rx="8" class="box out" />
+        <text x={c.x} y="85" text-anchor="middle" class="note">{c.name}</text>
+        <line x1={c.x} y1="104" x2={c.x} y2="186" class="wire" />
+        <rect x={c.x - 56} y="132" width="112" height="24" rx="12" fill="var(--surface)" stroke="var(--line)" />
+        <text x={c.x} y="149" text-anchor="middle" class="tiny">{c.proto}</text>
+      </g>
+    ))}
+    <rect x="60" y="186" width="780" height="100" rx="12" class="box ne" />
+    <text x="450" y="218" text-anchor="middle" class="label">{l.ne}</text>
+    <text x="450" y="244" text-anchor="middle" class="sub">{l.maps}</text>
+    <text x="450" y="266" text-anchor="middle" class="sub">{l.actsAs}</text>
+    {[200, 330, 450, 570, 700].map((x) => <line x1={x} y1="286" x2={x} y2="340" class="wire ne" />)}
+    <rect x="16" y="340" width="868" height="64" rx="12" class="box zone" />
+    <text x="450" y="378" text-anchor="middle" class="note">{l.below}</text>
+  </svg>
+</figure>

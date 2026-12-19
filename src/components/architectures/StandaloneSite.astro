@@ -1,0 +1,55 @@
+---
+// The standalone site (the "site" figure): the site's border as a dashed frame; inside - the Nexus Edge machine,
+// the local network's phone and screen, the three kinds of buses below; outside - the internet, on a dashed line.
+// Labels: site, machine, machineSub, lan, phone, screen, can, modbus, wifi, internet, forecast, prices, cloudAi,
+// optional.
+import "./fig.css";
+import type { FigureLabels } from "../../i18n/architectures/types";
+
+interface Props {
+  labels: FigureLabels;
+  alt: string;
+}
+const { labels: l, alt } = Astro.props;
+const buses = [
+  { x: 200, name: l.can },
+  { x: 370, name: l.modbus },
+  { x: 540, name: l.wifi },
+];
+---
+<figure class="afig">
+  <svg viewBox="0 0 900 400" role="img" aria-label={alt} xmlns="http://www.w3.org/2000/svg">
+    <rect x="16" y="16" width="640" height="368" rx="18" class="frame" />
+    <text x="36" y="44" class="head">{l.site}</text>
+    <!-- the machine -->
+    <rect x="240" y="70" width="260" height="74" rx="10" class="box ne" />
+    <text x="370" y="102" text-anchor="middle" class="label">{l.machine}</text>
+    <text x="370" y="124" text-anchor="middle" class="sub">{l.machineSub}</text>
+    <!-- the local network: a phone and a screen -->
+    <rect x="44" y="80" width="130" height="40" rx="8" class="box" />
+    <text x="109" y="105" text-anchor="middle" class="note">{l.phone}</text>
+    <rect x="44" y="136" width="130" height="40" rx="8" class="box" />
+    <text x="109" y="161" text-anchor="middle" class="note">{l.screen}</text>
+    <line x1="174" y1="100" x2="240" y2="100" class="wire" />
+    <line x1="174" y1="156" x2="207" y2="156" class="wire" />
+    <line x1="207" y1="156" x2="207" y2="100" class="wire" />
+    <text x="109" y="200" text-anchor="middle" class="tiny">{l.lan}</text>
+    <!-- the buses below -->
+    {buses.map((b) => (
+      <g>
+        <line x1="370" y1="144" x2={b.x} y2="290" class="wire ne" />
+        <rect x={b.x - 78} y="290" width="156" height="58" rx="8" class="box" />
+        <text x={b.x} y="324" text-anchor="middle" class="note">{b.name}</text>
+        {[-40, 0, 40].map((dx) => <circle cx={b.x + dx} cy="368" r="5" class="dot" />)}
+      </g>
+    ))}
+    <!-- outside: the internet, optional -->
+    <rect x="700" y="60" width="180" height="150" rx="14" class="box out" />
+    <text x="790" y="90" text-anchor="middle" class="label">{l.internet}</text>
+    <text x="790" y="120" text-anchor="middle" class="sub">{l.forecast}</text>
+    <text x="790" y="144" text-anchor="middle" class="sub">{l.prices}</text>
+    <text x="790" y="168" text-anchor="middle" class="sub">{l.cloudAi}</text>
+    <line x1="500" y1="96" x2="700" y2="120" class="wire opt" />
+    <text x="600" y="92" text-anchor="middle" class="tiny">{l.optional}</text>
+  </svg>
+</figure>

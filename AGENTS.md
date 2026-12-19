@@ -985,3 +985,33 @@ starts the import / export registers from 0, as a replaced meter (energy-grid co
   bus" (`tcp://can-hub:7000`), "Device broker" (`tcp://device-mqtt-broker:1883`) - names and descriptions on
   Communication -> Buses; no device changed (a record is named by its link).
 - demo/docker-compose.edgex.yml: the device-service's `BUS_SETTINGS_URL` / `BUS_SETTINGS_REFRESH_MS`.
+
+## Architectures (/architectures/, 2026-12-19)
+
+- Where Nexus Edge stands in a system. The hub `src/views/Architectures.astro`: hero, the 3D picture, the roles as wide
+  rows with a small scheme each (`components/architectures/RoleGlyph.astro`; a row with a page is a link as a whole,
+  `roles.soon` - "Page in preparation" for a row without `to`; since stage 2 every role has its page), four sizes of a system (cards to the pages / anchors), the
+  Network and security block-link, Sources. One view for the pages `src/views/ArchitecturePage.astro` (prop `page`:
+  standalone, controller, supervised, gateway, multisite, network-security; `src/pages/[lang]/architectures/<page>.astro`): hero with the
+  page's contents (its sections' anchors as chips), the 3D picture, sections (paragraphs, points, an optional figure,
+  `see` - cross-links to the other pages' anchors), "In Nexus Edge" claims, Sources.
+- The anchors are a contract: network-security `#zones #ports #rights #outside-writes #remote #encryption #backups`,
+  standalone `#inside #internet #failure #backups`, controller `#star #levels #command #scale`, supervised
+  `#interfaces #writes #gone #also`, gateway `#bridge #uns #maps #timing`, multisite `#each #broker #scada #agent
+  #limits` - the other pages and the hub link to them; renaming one means fixing its links.
+- Texts `src/i18n/architectures/<lang>.ts` (stage 2's gateway and multisite in `more-<lang>.ts`, spread in; types `ArchHub`, `ArchPage`; English the source, uk / de / es written as
+  originals), the links `sources.ts` (ISA-95, IEC 62443, NIST SP 800-82r3, OPC UA Part 2, Mosquitto, Docker's firewall
+  note, WireGuard, Ollama + the protocols' ones). The hub's `home` - the home page's block-link (Home.astro, after the
+  platform's threads). The footer and llms.txt link the hub; the header's nav does not (six items already).
+- Figures (inline SVG, one look - `components/architectures/fig.css`, min-width 680px, a phone scrolls them; their
+  words in the page's `figures`): `StandaloneSite` (site), `ControllerStar` (star), `CommandPath` (command - the
+  controller's and the supervised page's words differ), `SupervisedStack` (stack), `NetworkZones` (zones),
+  `GatewayBridge` (bridge), `SitesNetwork` (sites).
+- Honest limits stated on the pages (check before changing them): OPC UA server - security None, anonymous; the
+  device broker - anonymous, no TLS, LAN only; Modbus TCP - no security; interfaces' ports on 127.0.0.1 by default
+  (Docker publishes around the host firewall); no NE-to-NE federation (multisite "possible" via a shared broker /
+  SCADA; no shared users / configuration / Dashboard over sites); the Sparkplug client configures no TLS (sites over
+  the internet - via a VPN); interfaces refresh exported values once a second (`INTERFACE_VALUES_REFRESH_MS`) - a
+  gateway for supervision, not for interlocks; a host value with a fallback - not a map setting; offline updates -
+  planned.
+- Pictures `src/assets/pictures/architectures/arch-*.webp` (iot images/dashboard PICTURES.md section 18).

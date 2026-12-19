@@ -1,0 +1,66 @@
+---
+// The network's zones (the "zones" figure): four columns left to right - the internet, the DMZ, the site's network,
+// the control zone - and the only conduits between them. Labels: internet, dmz, proxy, vpn, site, ui, scada, ifaces,
+// control, broker, buses, https, tunnel, opc, local.
+import "./fig.css";
+import type { FigureLabels } from "../../i18n/architectures/types";
+
+interface Props {
+  labels: FigureLabels;
+  alt: string;
+}
+const { labels: l, alt } = Astro.props;
+const zones = [
+  { x: 16, name: l.internet },
+  { x: 238, name: l.dmz },
+  { x: 460, name: l.site },
+  { x: 682, name: l.control },
+];
+// a box inside a zone: [x, y, label, kind]
+const boxes: [number, number, string, string][] = [
+  [268, 90, l.proxy, ""],
+  [268, 250, l.vpn, ""],
+  [490, 90, l.ui, " ne"],
+  [490, 190, l.ifaces, " ne"],
+  [490, 290, l.scada, " out"],
+  [712, 120, l.broker, ""],
+  [712, 250, l.buses, ""],
+];
+const BW = 162;
+const BH = 48;
+---
+<figure class="afig">
+  <svg viewBox="0 0 900 380" role="img" aria-label={alt} xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="zn-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrow" /></marker>
+    </defs>
+    {zones.map((z, i) => (
+      <g>
+        <rect x={z.x} y="14" width="202" height="352" rx="12" class={i === 0 ? "box out" : "box zone"} />
+        <text x={z.x + 101} y="44" text-anchor="middle" class="head">{z.name}</text>
+      </g>
+    ))}
+    <!-- the conduits -->
+    <line x1="150" y1="114" x2="264" y2="114" class="wire" marker-end="url(#zn-arrow)" />
+    <text x="150" y="104" class="tiny">{l.https}</text>
+    <line x1="150" y1="274" x2="264" y2="274" class="wire" marker-end="url(#zn-arrow)" />
+    <text x="150" y="264" class="tiny">{l.tunnel}</text>
+    <line x1="430" y1="114" x2="486" y2="114" class="wire" marker-end="url(#zn-arrow)" />
+    <line x1="430" y1="274" x2="458" y2="274" class="wire" />
+    <line x1="458" y1="274" x2="458" y2="128" class="wire" />
+    <line x1="571" y1="290" x2="571" y2="242" class="wire" marker-end="url(#zn-arrow)" />
+    {l.opc.split(" - ").map((t, i) => <text x="578" y={262 + i * 14} class="tiny">{t}</text>)}
+    <text x="571" y="178" text-anchor="middle" class="tiny">{l.local}</text>
+    <line x1="652" y1="114" x2="708" y2="144" class="wire ne" marker-end="url(#zn-arrow)" />
+    <line x1="652" y1="214" x2="708" y2="268" class="wire ne" marker-end="url(#zn-arrow)" />
+    {boxes.map(([x, y, name, kind]) => (
+      <g>
+        <rect x={x} y={y} width={BW} height={BH} rx="8" class={`box${kind}`} />
+        <text x={x + BW / 2} y={y + 29} text-anchor="middle" class="note">{name}</text>
+      </g>
+    ))}
+    <!-- the internet: a person far away -->
+    <circle cx="80" cy="114" r="9" class="dot" />
+    <circle cx="80" cy="274" r="9" class="dot" />
+  </svg>
+</figure>

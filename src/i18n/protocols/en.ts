@@ -7,8 +7,8 @@ export const en: ProtocolsContent = {
     description:
       "How equipment talks to Nexus Edge: the physical buses (RS-485, CAN, Ethernet) and the protocols over them - Modbus, CAN, MQTT - what works today and what comes next.",
     eyebrow: "Buses and protocols",
-    slogan: "The wire, the language, and what Nexus Edge speaks.",
-    lead: "A meter, an inverter or a controller is useful only once the system can talk to it. Talking takes two things: a physical link - a pair of wires, a cable, a radio - and a protocol, the language spoken over it. This section explains both, with what Nexus Edge does today and what is planned. Every claim is marked: implemented, possible or planned.",
+    slogan: "How Nexus Edge communicates with equipment and with other systems.",
+    lead: "To run a meter, an inverter or a controller, the system has to communicate with it. That takes two things: a physical connection - a pair of wires, a cable or radio - and a protocol, the shared rules by which devices exchange data. This page explains how that works, which buses and protocols Nexus Edge uses to interact with equipment and with other systems - a SCADA, an MES, a PLC - and what is done and what is still in progress. Every claim is marked: implemented, possible or planned.",
     status: { live: "Implemented", possible: "Possible", planned: "Planned" },
     layers: {
       eyebrow: "Two layers",

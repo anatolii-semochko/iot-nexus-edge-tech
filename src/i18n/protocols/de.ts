@@ -7,8 +7,8 @@ export const de: ProtocolsContent = {
     description:
       "Wie Geräte mit Nexus Edge sprechen: die physischen Busse (RS-485, CAN, Ethernet) und die Protokolle darüber - Modbus, CAN, MQTT. Was heute läuft und was als Nächstes kommt.",
     eyebrow: "Busse und Protokolle",
-    slogan: "Die Leitung, die Sprache - und was Nexus Edge davon spricht.",
-    lead: "Ein Zähler, ein Wechselrichter oder eine Steuerung nützt erst, wenn das System mit ihm sprechen kann. Dafür braucht es zweierlei: eine physische Verbindung - ein Adernpaar, ein Kabel, Funk - und ein Protokoll, also die Sprache, die darüber gesprochen wird. Hier erklären wir beides und zeigen, was Nexus Edge heute kann und was geplant ist. Jede Aussage ist markiert: umgesetzt, möglich oder geplant.",
+    slogan: "Wie Nexus Edge mit Geräten und anderen Systemen kommuniziert.",
+    lead: "Um einen Zähler, einen Wechselrichter oder eine Steuerung zu führen, muss das System mit ihm kommunizieren. Dafür braucht es zweierlei: eine physische Verbindung - ein Adernpaar, ein Kabel oder Funk - und ein Protokoll, also die gemeinsamen Regeln, nach denen Geräte Daten austauschen. Diese Seite erklärt, wie das funktioniert, über welche Busse und Protokolle Nexus Edge mit Geräten und mit anderen Systemen - einem SCADA, einem MES, einer SPS - zusammenarbeitet und was umgesetzt ist und was noch entsteht. Jede Aussage ist markiert: umgesetzt, möglich oder geplant.",
     status: { live: "Umgesetzt", possible: "Möglich", planned: "Geplant" },
     layers: {
       eyebrow: "Zwei Ebenen",

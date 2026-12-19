@@ -1,0 +1,47 @@
+---
+// A command's path (the "command" figure; the controller's and the supervised page's words differ): five steps left
+// to right, each but the first can refuse (a red branch down), every attempt goes to the log (the bar under them).
+// Labels: who, whoSub, rights, rightsSub, rules, rulesSub, transport, transportSub, device, deviceSub, refused, log.
+import "./fig.css";
+import type { FigureLabels } from "../../i18n/architectures/types";
+
+interface Props {
+  labels: FigureLabels;
+  alt: string;
+}
+const { labels: l, alt } = Astro.props;
+const steps = [
+  { name: l.who, sub: l.whoSub },
+  { name: l.rights, sub: l.rightsSub },
+  { name: l.rules, sub: l.rulesSub },
+  { name: l.transport, sub: l.transportSub },
+  { name: l.device, sub: l.deviceSub },
+];
+const W = 150;
+const x = (i: number) => 20 + i * 176;
+---
+<figure class="afig">
+  <svg viewBox="0 0 900 300" role="img" aria-label={alt} xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="cmd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrow" /></marker>
+      <marker id="cmd-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrow no" /></marker>
+    </defs>
+    {steps.map((s, i) => (
+      <g>
+        <rect x={x(i)} y="40" width={W} height="72" rx="10" class={`box${i === 0 ? " ne" : ""}`} />
+        <text x={x(i) + W / 2} y="72" text-anchor="middle" class="label">{s.name}</text>
+        <text x={x(i) + W / 2} y="94" text-anchor="middle" class="sub">{s.sub}</text>
+        {i < steps.length - 1 && <line x1={x(i) + W + 2} y1="76" x2={x(i + 1) - 4} y2="76" class="wire" marker-end="url(#cmd-arrow)" />}
+        {i > 0 && i < steps.length - 1 && (
+          <g>
+            <line x1={x(i) + W / 2} y1="114" x2={x(i) + W / 2} y2="158" class="wire no" marker-end="url(#cmd-no)" />
+            <text x={x(i) + W / 2} y="176" text-anchor="middle" class="refused">{l.refused}</text>
+          </g>
+        )}
+        <line x1={x(i) + (i === 0 || i === steps.length - 1 ? W / 2 : 18)} y1="112" x2={x(i) + (i === 0 || i === steps.length - 1 ? W / 2 : 18)} y2="226" class="wire log" />
+      </g>
+    ))}
+    <rect x="20" y="226" width="854" height="42" rx="8" class="box zone" />
+    <text x="447" y="252" text-anchor="middle" class="note">{l.log}</text>
+  </svg>
+</figure>

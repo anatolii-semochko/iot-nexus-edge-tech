@@ -1,0 +1,8 @@
+---
+import ArchitecturePage from "../../../views/ArchitecturePage.astro";
+import { prefixedLocales } from "../../../i18n/config";
+
+export const getStaticPaths = prefixedLocales;
+const { locale } = Astro.props;
+---
+<ArchitecturePage locale={locale} page="supervised" />

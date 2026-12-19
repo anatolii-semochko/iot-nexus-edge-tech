@@ -1,0 +1,126 @@
+---
+// A page of the Architectures section (/architectures/<page>/, 2026-12-19): the page's contents (its sections'
+// anchors - the other pages link to them), the sections with their figures and their cross-links, what Nexus Edge
+// does about it (each claim implemented / possible / planned), the Sources block. Texts - src/i18n/architectures/.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Site from "../layouts/Site.astro";
+import FactorySources from "../components/FactorySources.astro";
+import StandaloneSite from "../components/architectures/StandaloneSite.astro";
+import ControllerStar from "../components/architectures/ControllerStar.astro";
+import CommandPath from "../components/architectures/CommandPath.astro";
+import SupervisedStack from "../components/architectures/SupervisedStack.astro";
+import NetworkZones from "../components/architectures/NetworkZones.astro";
+import GatewayBridge from "../components/architectures/GatewayBridge.astro";
+import SitesNetwork from "../components/architectures/SitesNetwork.astro";
+import { localizePath, type Locale } from "../i18n/config";
+import { architectures } from "../i18n/architectures";
+import type { ArchPage, ArchPageKey } from "../i18n/architectures/types";
+import standalonePic from "../assets/pictures/architectures/arch-standalone.webp";
+import controllerPic from "../assets/pictures/architectures/arch-controller.webp";
+import supervisedPic from "../assets/pictures/architectures/arch-supervised.webp";
+import securityPic from "../assets/pictures/architectures/arch-security.webp";
+import gatewayPic from "../assets/pictures/architectures/arch-gateway.webp";
+import multisitePic from "../assets/pictures/architectures/arch-multisite.webp";
+
+interface Props {
+  locale: Locale;
+  page: ArchPageKey;
+}
+const { locale, page } = Astro.props;
+const c: ArchPage = architectures(locale)[page];
+const pictures: Record<ArchPageKey, ImageMetadata> = {
+  standalone: standalonePic,
+  controller: controllerPic,
+  supervised: supervisedPic,
+  gateway: gatewayPic,
+  multisite: multisitePic,
+  "network-security": securityPic,
+};
+const go = (to: string) => localizePath(to, locale);
+const f = c.figures;
+---
+<Site locale={locale} path={`/architectures/${page}/`} title={c.title} description={c.description}>
+  <section class="dark page-hero">
+    <div class="wrap hero">
+      <a class="back" href={go("/architectures/")}>&larr; {c.back}</a>
+      <div class="eyebrow">{c.eyebrow}</div>
+      <h1>{c.h1}</h1>
+      <p class="lead">{c.lead}</p>
+      <nav class="toc" aria-label={c.contents}>
+        <span class="toc-head">{c.contents}</span>
+        {c.sections.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
+      </nav>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap"><Image src={pictures[page]} alt={c.pictureAlt} widths={[720, 1080, 1440, 1800]} sizes="(max-width: 1200px) 94vw, 1100px" class="pic" /></div>
+  </section>
+  {c.sections.map((s, i) => (
+    <section id={s.id} class={`section top${i % 2 ? "" : " blueprint"}`}>
+      <div class="wrap stack">
+        <div class="head">
+          <div class="eyebrow">{s.eyebrow}</div>
+          <h2>{s.title}</h2>
+          {s.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+        {s.figure === "site" && f.site && <StandaloneSite labels={f.site} alt={s.alt ?? ""} />}
+        {s.figure === "star" && f.star && <ControllerStar labels={f.star} alt={s.alt ?? ""} />}
+        {s.figure === "command" && f.command && <CommandPath labels={f.command} alt={s.alt ?? ""} />}
+        {s.figure === "stack" && f.stack && <SupervisedStack labels={f.stack} alt={s.alt ?? ""} />}
+        {s.figure === "zones" && f.zones && <NetworkZones labels={f.zones} alt={s.alt ?? ""} />}
+        {s.figure === "bridge" && f.bridge && <GatewayBridge labels={f.bridge} alt={s.alt ?? ""} />}
+        {s.figure === "sites" && f.sites && <SitesNetwork labels={f.sites} alt={s.alt ?? ""} />}
+        {s.points && <ul class="points">{s.points.map((p) => <li>{p}</li>)}</ul>}
+        {s.see && <div class="see">{s.see.map((l) => <a href={go(l.to)}>{l.label} &rarr;</a>)}</div>}
+      </div>
+    </section>
+  ))}
+  <section id="nexus-edge" class="section top">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{c.nexus.eyebrow}</div>
+        <h2>{c.nexus.title}</h2>
+        <p class="lead">{c.nexus.lead}</p>
+      </div>
+      <ul class="claims">{c.nexus.items.map((x) => <li><span class={`badge ${x.status}`}>{c.status[x.status]}</span><span>{x.text}</span></li>)}</ul>
+      <div class="links">{c.nexus.links.map((l) => <a class="more" href={go(l.to)}>{l.label}</a>)}</div>
+    </div>
+  </section>
+  <section class="section top">
+    <div class="wrap"><FactorySources title={c.sourcesTitle} items={c.sources} /></div>
+  </section>
+</Site>
+<style>
+  .page-hero { padding: 56px 0; }
+  .hero { display: flex; flex-direction: column; gap: 14px; }
+  .hero h1 { max-width: 900px; }
+  .hero .lead { max-width: 820px; }
+  .back { color: var(--muted-on-dark); text-decoration: none; font-size: 14px; }
+  @media (hover: hover) { .back:hover { color: var(--amber); } }
+  /* the page's contents: its sections' anchors as a row of chips */
+  .toc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 6px; max-width: 900px; }
+  .toc-head { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-on-dark); margin-right: 4px; }
+  .toc a { font-size: 14px; color: var(--soft-on-dark); text-decoration: none; padding: 3px 10px; border: 1px solid var(--line-dark-strong); border-radius: 999px; }
+  @media (hover: hover) { .toc a:hover { color: var(--amber); border-color: var(--amber); } }
+  .pic { display: block; width: 100%; max-width: 1100px; height: auto; margin: 0 auto; }
+  .top { border-top: 1px solid var(--line); }
+  section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+  .stack { display: flex; flex-direction: column; gap: 24px; }
+  .head { display: flex; flex-direction: column; gap: 12px; max-width: 800px; }
+  .head h2, .head p { margin: 0; }
+  .head p { line-height: 1.65; }
+  .points { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; line-height: 1.6; max-width: 860px; overflow-wrap: anywhere; }
+  .see { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+  .see a { font-weight: 600; font-size: 15px; color: var(--link); text-decoration: none; }
+  .claims { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px 14px; max-width: 880px; }
+  /* one grid for the whole list: the status column is as wide as its widest badge */
+  .claims li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; line-height: 1.6; color: #2b3846; }
+  .claims .badge { justify-self: stretch; }
+  .badge { flex: 0 0 auto; min-width: 74px; text-align: center; font-family: var(--mono); font-size: 12px; padding: 1px 8px; border-radius: 6px; border: 1px solid; }
+  .badge.live { color: var(--cyan-on-light); border-color: var(--cyan-on-light); }
+  .badge.possible { color: var(--amber-on-light); border-color: var(--amber-on-light); }
+  .badge.planned { color: var(--muted); border-color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 20px; }
+  .more { font-weight: 600; color: var(--link); text-decoration: none; }
+</style>

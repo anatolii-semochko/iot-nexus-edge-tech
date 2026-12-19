@@ -9,7 +9,7 @@ const en = {
     description:
       "Nexus Edge - an open, edge-first automation platform: devices on real buses, orchestrated processes, live dashboards, simulation and an AI assistant with an MCP server.",
   },
-  nav: { platform: "Platform", protocols: "Protocols", solutions: "Solutions", library: "Library", docs: "Docs", author: "Author", demo: "Live demo", demoShort: "Demo", language: "Language" },
+  nav: { platform: "Platform", protocols: "Protocols", architectures: "Architectures", solutions: "Solutions", library: "Library", docs: "Docs", author: "Author", demo: "Live demo", demoShort: "Demo", language: "Language" },
   cta: { demo: "Open the live demo", docs: "Read the docs", library: "Browse the library", more: "Learn more", demoEnergy: "The energy in the demo", demoHeating: "The heating in the demo", demoAquarium: "The aquarium in the demo" },
   home: {
     eyebrow: "Open automation platform",
@@ -456,7 +456,7 @@ const es: UiStrings = {
     description:
       "Nexus Edge - una plataforma de automatización abierta y edge-first: dispositivos en buses reales, procesos orquestados, paneles en vivo, simulación y un asistente de IA con servidor MCP.",
   },
-  nav: { platform: "Plataforma", protocols: "Protocolos", solutions: "Soluciones", library: "Biblioteca", docs: "Documentación", author: "Autor", demo: "Demo en vivo", demoShort: "Demo", language: "Idioma" },
+  nav: { platform: "Plataforma", protocols: "Protocolos", architectures: "Arquitecturas", solutions: "Soluciones", library: "Biblioteca", docs: "Documentación", author: "Autor", demo: "Demo en vivo", demoShort: "Demo", language: "Idioma" },
   cta: { demo: "Abrir la demo en vivo", docs: "Leer la documentación", library: "Explorar la biblioteca", more: "Más información", demoEnergy: "La energía en la demo", demoHeating: "La calefacción en la demo", demoAquarium: "El acuario en la demo" },
   home: {
     eyebrow: "Plataforma de automatización abierta",
@@ -915,7 +915,7 @@ const de: UiStrings = {
     description:
       "Nexus Edge - eine offene, Edge-first Automatisierungsplattform: Geräte an echten Bussen, orchestrierte Prozesse, Live-Dashboards, Simulation und ein KI-Assistent mit MCP-Server.",
   },
-  nav: { platform: "Plattform", protocols: "Protokolle", solutions: "Lösungen", library: "Bibliothek", docs: "Dokumentation", author: "Autor", demo: "Live-Demo", demoShort: "Demo", language: "Sprache" },
+  nav: { platform: "Plattform", protocols: "Protokolle", architectures: "Architekturen", solutions: "Lösungen", library: "Bibliothek", docs: "Dokumentation", author: "Autor", demo: "Live-Demo", demoShort: "Demo", language: "Sprache" },
   cta: { demo: "Live-Demo öffnen", docs: "Dokumentation lesen", library: "Bibliothek ansehen", more: "Mehr erfahren", demoEnergy: "Die Energie in der Demo", demoHeating: "Die Heizung in der Demo", demoAquarium: "Das Aquarium in der Demo" },
   home: {
     eyebrow: "Offene Automatisierungsplattform",
@@ -1369,7 +1369,7 @@ const uk: UiStrings = {
     description:
       "Nexus Edge - відкрита edge-first платформа автоматизації: пристрої на реальних шинах, оркестровані процеси, живі панелі, симуляція та ШІ-асистент із MCP-сервером.",
   },
-  nav: { platform: "Платформа", protocols: "Протоколи", solutions: "Рішення", library: "Бібліотека", docs: "Документація", author: "Автор", demo: "Живе демо", demoShort: "Демо", language: "Мова" },
+  nav: { platform: "Платформа", protocols: "Протоколи", architectures: "Архітектури", solutions: "Рішення", library: "Бібліотека", docs: "Документація", author: "Автор", demo: "Живе демо", demoShort: "Демо", language: "Мова" },
   cta: { demo: "Відкрити живе демо", docs: "Читати документацію", library: "Переглянути бібліотеку", more: "Детальніше", demoEnergy: "Енергетика в демо", demoHeating: "Опалення в демо", demoAquarium: "Акваріум у демо" },
   home: {
     eyebrow: "Відкрита платформа автоматизації",

@@ -1,0 +1,44 @@
+---
+// The gateway (the "bridge" figure): the ways in at the left, Nexus Edge's device model in the middle, the ways out at
+// the right - every way in feeds every way out through the model. Labels: inTitle, outTitle, modbus, can, canopen,
+// mqtt, model, modelSub1, modelSub2, opcua, sparkplug, modbusOut, canopenOut.
+import "./fig.css";
+import type { FigureLabels } from "../../i18n/architectures/types";
+
+interface Props {
+  labels: FigureLabels;
+  alt: string;
+}
+const { labels: l, alt } = Astro.props;
+const ys = [70, 150, 230, 310];
+const ins = [l.modbus, l.can, l.canopen, l.mqtt];
+const outs = [l.opcua, l.sparkplug, l.modbusOut, l.canopenOut];
+const M = { x: 340, y: 110, w: 220, h: 200 };
+---
+<figure class="afig">
+  <svg viewBox="0 0 900 360" role="img" aria-label={alt} xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="gw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrow" /></marker>
+    </defs>
+    <text x="110" y="30" text-anchor="middle" class="head">{l.inTitle}</text>
+    <text x="790" y="30" text-anchor="middle" class="head">{l.outTitle}</text>
+    {ins.map((name, i) => (
+      <g>
+        <rect x="20" y={ys[i] - 24} width="180" height="48" rx="8" class="box" />
+        <text x="110" y={ys[i] + 5} text-anchor="middle" class="note">{name}</text>
+        <line x1="200" y1={ys[i]} x2={M.x - 4} y2={M.y + 40 + i * 40} class="wire" marker-end="url(#gw-arrow)" />
+      </g>
+    ))}
+    {outs.map((name, i) => (
+      <g>
+        <line x1={M.x + M.w} y1={M.y + 40 + i * 40} x2="696" y2={ys[i]} class="wire ne" marker-end="url(#gw-arrow)" />
+        <rect x="700" y={ys[i] - 24} width="180" height="48" rx="8" class="box out" />
+        <text x="790" y={ys[i] + 5} text-anchor="middle" class="note">{name}</text>
+      </g>
+    ))}
+    <rect x={M.x} y={M.y} width={M.w} height={M.h} rx="14" class="box ne" />
+    <text x={M.x + M.w / 2} y={M.y + 80} text-anchor="middle" class="label">{l.model}</text>
+    <text x={M.x + M.w / 2} y={M.y + 110} text-anchor="middle" class="sub">{l.modelSub1}</text>
+    <text x={M.x + M.w / 2} y={M.y + 132} text-anchor="middle" class="sub">{l.modelSub2}</text>
+  </svg>
+</figure>

@@ -1,0 +1,41 @@
+---
+// A network of sites (the "sites" figure): three sites at the bottom, each a Nexus Edge over its own buses; above
+// them a shared broker (a Unified Namespace) the sites publish to through their own conduit (a VPN), a SCADA over the
+// broker, and an AI agent reaching each site's MCP server. Labels: above, scada, agent, broker, site, ne, buses,
+// sparkplug, mcp, vpn.
+import "./fig.css";
+import type { FigureLabels } from "../../i18n/architectures/types";
+
+interface Props {
+  labels: FigureLabels;
+  alt: string;
+}
+const { labels: l, alt } = Astro.props;
+const xs = [160, 450, 740];
+---
+<figure class="afig">
+  <svg viewBox="0 0 900 420" role="img" aria-label={alt} xmlns="http://www.w3.org/2000/svg">
+    <text x="20" y="34" class="head">{l.above}</text>
+    <rect x="120" y="50" width="280" height="48" rx="8" class="box out" />
+    <text x="260" y="79" text-anchor="middle" class="note">{l.scada}</text>
+    <rect x="560" y="50" width="240" height="48" rx="8" class="box out" />
+    <text x="680" y="79" text-anchor="middle" class="note">{l.agent}</text>
+    <line x1="260" y1="98" x2="260" y2="140" class="wire" />
+    <rect x="120" y="140" width="420" height="52" rx="26" class="box" />
+    <text x="330" y="171" text-anchor="middle" class="label">{l.broker}</text>
+    {xs.map((x, i) => (
+      <g>
+        <!-- Sparkplug B up to the broker -->
+        <line x1={x - 30} y1="290" x2={Math.min(Math.max(x - 30, 160), 500)} y2="192" class="wire ne" />
+        <!-- the agent's MCP to each site -->
+        <line x1="680" y1="98" x2={x + 40} y2="290" class="wire opt" />
+        <rect x={x - 120} y="290" width="240" height="70" rx="10" class="box ne" />
+        <text x={x} y="318" text-anchor="middle" class="label">{l.site} {i + 1} - {l.ne}</text>
+        <text x={x} y="342" text-anchor="middle" class="sub">{l.buses}</text>
+        {[-60, 0, 60].map((dx) => <circle cx={x + dx} cy="384" r="5" class="dot" />)}
+      </g>
+    ))}
+    <text x="18" y="222" class="tiny">{l.sparkplug} - {l.vpn}</text>
+    <text x="702" y="134" class="tiny">{l.mcp}</text>
+  </svg>
+</figure>

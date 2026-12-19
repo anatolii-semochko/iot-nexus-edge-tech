@@ -7,8 +7,8 @@ export const es: ProtocolsContent = {
     description:
       "Cómo habla el equipo con Nexus Edge: los buses físicos (RS-485, CAN, Ethernet) y los protocolos que van por ellos - Modbus, CAN, MQTT -, qué funciona hoy y qué viene después.",
     eyebrow: "Buses y protocolos",
-    slogan: "El cable, el idioma y lo que de ello habla Nexus Edge.",
-    lead: "Un contador, un inversor o un controlador solo sirve cuando el sistema sabe hablar con él. Para eso hacen falta dos cosas: un enlace físico - un par de hilos, un cable, la radio - y un protocolo, el idioma que se habla por él. Aquí explicamos los dos y mostramos lo que Nexus Edge hace hoy y lo que está previsto. Cada afirmación lleva su marca: implementado, posible o previsto.",
+    slogan: "Cómo se comunica Nexus Edge con los equipos y con otros sistemas.",
+    lead: "Para gobernar un contador, un inversor o un controlador, el sistema tiene que comunicarse con él. Para eso hacen falta dos cosas: una conexión física - un par de hilos, un cable o la radio - y un protocolo, las reglas comunes con las que los dispositivos intercambian datos. Esta página explica cómo funciona, con qué buses y protocolos interactúa Nexus Edge con los equipos y con otros sistemas - un SCADA, un MES, un PLC - y qué está hecho y qué sigue en curso. Cada afirmación lleva su marca: implementado, posible o previsto.",
     status: { live: "Implementado", possible: "Posible", planned: "Previsto" },
     layers: {
       eyebrow: "Dos niveles",

@@ -5,6 +5,8 @@ export type CapStatus = "live" | "possible" | "planned";
 export interface CapItem {
   status: CapStatus;
   text: string;
+  // the page that tells more (without the locale) - the whole claim is its link
+  to?: string;
 }
 
 export interface CapSection {

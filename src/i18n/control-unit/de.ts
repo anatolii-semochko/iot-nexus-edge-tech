@@ -137,7 +137,7 @@ export const de: ControlUnitText = {
       { title: "Versorgung und Verbrauch", text: "Zwei INA226-Messer: am 24-V-Eingang, der auch den Bus speist, und an den 5 V des Raspberry Pi - jeweils Spannung, Strom und Leistung." },
       { title: "Das Klima im Gehäuse", text: "Ein AHT20-Sensor misst Temperatur und Luftfeuchte im Gehäuse; Nexus Edge warnt, wenn einer der Werte seinen Bereich verlässt." },
       { title: "Der Nexus-Edge-Kern", text: "Der Knoten prüft den Puls des Kerns auf dem physischen Bus - und damit Linux, den Kern, den CAN-Treiber und den Bus." },
-      { title: "Gegenseitige Überwachung", text: "Ein Nexus-Edge-Prozess achtet auf den Herzschlag des Knotens - das Steuersystem und sein Watchdog prüfen einander." },
+      { title: "Gegenseitige Überwachung", text: "Der Gerätedienst von Nexus Edge überwacht den Heartbeat-Frame des Knotens (wie ein Heartbeat-Consumer bei CANopen), der Knoten den Puls - das Steuersystem und sein Watchdog prüfen einander." },
       { title: "Licht und Ton", text: "Grüne, gelbe und rote LEDs und ein Summer zeigen den Zustand des Systems und den Puls des Kerns; eine Mute-Taste; Schalter, die den Summer und den automatischen Neustart abschalten." },
       { title: "Aktive Kühlung", text: "Ein Nexus-Edge-Prozess regelt den Lüfter des Raspberry Pi nach dessen Temperaturkurve (einstellbar). Geht die Steuerung verloren, dreht der Knoten den Lüfter auf die höchste Drehzahl." },
     ],

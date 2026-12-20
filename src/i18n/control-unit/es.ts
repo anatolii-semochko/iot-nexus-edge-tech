@@ -137,7 +137,7 @@ export const es: ControlUnitText = {
       { title: "Alimentación y consumo", text: "Dos medidores INA226: la entrada de 24 V, que también alimenta el bus, y los 5 V de la Raspberry Pi; de cada uno, tensión, corriente y potencia." },
       { title: "El clima en la caja", text: "Un sensor AHT20 mide la temperatura y la humedad dentro de la caja; Nexus Edge avisa cuando alguna sale de su rango." },
       { title: "El núcleo de Nexus Edge", text: "El nodo comprueba el pulso del núcleo en el bus físico y, con él, Linux, el núcleo, el driver CAN y el bus." },
-      { title: "Supervisión cruzada", text: "Un proceso de Nexus Edge sigue el latido del nodo: el sistema de control y su watchdog se comprueban mutuamente." },
+      { title: "Supervisión cruzada", text: "El servicio de dispositivos de Nexus Edge vigila la trama de latido del nodo (como un consumidor de heartbeat en CANopen) y el nodo vigila el pulso: el sistema de control y su watchdog se comprueban mutuamente." },
       { title: "Luz y sonido", text: "LED verde, amarillo y rojo y un zumbador muestran el estado del sistema y el pulso del núcleo; un botón Mute; interruptores para desactivar el zumbador y el reinicio automático." },
       { title: "Refrigeración activa", text: "Un proceso de Nexus Edge regula el ventilador de la Raspberry Pi según su curva de temperatura (configurable). Si se pierde el control, el nodo lleva el ventilador a su velocidad máxima." },
     ],

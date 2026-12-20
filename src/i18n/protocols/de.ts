@@ -165,6 +165,7 @@ export const de: ProtocolsContent = {
         { status: "live", text: "Der Verkehr jeder Leitung auf der Seite Kommunikation: Anfragen, Antworten, Zeitüberschreitungen, Ausnahmen, die Geräte daran." },
         { status: "live", text: "Der Netzzähler der Demo läuft über echtes Modbus TCP gegen einen Simulator: Die Simulation schreibt die Register des Zählers, Nexus Edge liest sie zurück." },
         { status: "live", text: "Ein Modbus-TCP-Server: Nexus Edge als Gerät für ein SCADA oder eine SPS - ausgewählte Werte in den Registern einer Exportkarte, ein Schreibzugriff von außen als Befehl einer Person, mit ihren Rechten und den Verriegelungen; Schreibzugriffe aus, bis sie erlaubt sind." },
+        { status: "live", text: "Ein Gerät, das nicht mehr antwortet, ist nach 3 fehlgeschlagenen Anfragen in EdgeX DOWN und wird alle 10 s erneut gefragt; der Modbus-TCP-Server beantwortet seine Register mit der Exception 0B (Gateway-Zielgerät antwortet nicht) - nicht mit einem veralteten Wert." },
         { status: "live", text: "Den Trockenofen der Demo regelt eine SPS (OpenPLC): Nexus Edge schreibt seinen Sollwert und liest Heizung und Übertemperatur-Abschaltung über Modbus TCP." },
       ],
       links: [
@@ -173,7 +174,7 @@ export const de: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Quellen",
-    sources: [SOURCES.modbusSpecs, SOURCES.modbusApp, SOURCES.modbusSerial, SOURCES.modbusTcp, SOURCES.tiRs485, SOURCES.modbusLib, SOURCES.openplc],
+    sources: [SOURCES.modbusSpecs, SOURCES.modbusApp, SOURCES.modbusSerial, SOURCES.modbusTcp, SOURCES.tiRs485, SOURCES.modbusLib, SOURCES.openplc, SOURCES.edgexDevice],
   },
   mqtt: {
     title: "MQTT und Sparkplug B",
@@ -253,6 +254,7 @@ export const de: ProtocolsContent = {
       items: [
         { status: "live", text: "Netzwerkknoten (eine Kamera, eine Wetterstation) am Gerätebroker der Plattform: Jeder veröffentlicht seinen Zustand und empfängt Befehle auf einem set-Topic; Befehle werden nie gespeichert (retained)." },
         { status: "live", text: "Sparkplug-B-Edge-Node: Ein Prozess nennt Gruppe und Knoten und die Gerätewerte, die er als Metriken veröffentlicht - am Knoten oder an seinen Sparkplug-Geräten; Anmeldung, Daten bei Änderung, NDEATH als Will, bdSeq, seq, Aliase, die Rebirth-Anforderung eines Hosts." },
+        { status: "live", text: "Der Last Will eines Netzwerkknotens unter <root>/<node>/status (offline / online) setzt seine Geräte auf DOWN oder UP; für einen Host ist ein Gerät, das nicht antwortet, eine Null-Metrik, und ein Sparkplug-Gerät, dessen Metriken alle schweigen, ein DDEATH - dann ein DBIRTH, sobald eine antwortet." },
         { status: "live", text: "Ein Befehl des Hosts (NCMD / DCMD) an eine beschreibbare Metrik ist der Befehl einer Person: die Rechte der Person, für die der Prozess handelt, das Befehlsprotokoll, die Verriegelungen. Befehle sind aus, bis die Karte sie erlaubt." },
         { status: "live", text: "Die Seite Kommunikation zeigt die Verbindung zum Broker, jede Nachricht im Frame-Monitor und die Befehle von außen mit ihrem Ergebnis." },
         { status: "possible", text: "Die Host-Seite: andere Sparkplug-Edge-Nodes als Geräte von Nexus Edge lesen." },
@@ -263,7 +265,7 @@ export const de: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Quellen",
-    sources: [SOURCES.mqtt5, SOURCES.mqtt311, SOURCES.ianaPorts, SOURCES.sparkplug, SOURCES.sparkplugSpec, SOURCES.tahuProto],
+    sources: [SOURCES.mqtt5, SOURCES.mqtt311, SOURCES.ianaPorts, SOURCES.sparkplug, SOURCES.sparkplugSpec, SOURCES.tahuProto, SOURCES.edgexDevice],
   },
   opcua: {
     title: "OPC UA",
@@ -338,6 +340,7 @@ export const de: ProtocolsContent = {
         { status: "live", text: "Ein Write ist der Befehl einer Person: die Rechte der Person, für die der Prozess handelt, das Befehlsprotokoll, die Verriegelungen; Ablehnungen kommen als Bad_NotWritable, Bad_TypeMismatch, Bad_UserAccessDenied, Bad_OutOfRange oder Bad_InvalidState zurück. Schreibzugriffe sind aus, bis die Karte sie erlaubt." },
         { status: "live", text: "Der Ofen der Demo: eine echte Soft-SPS (OpenPLC, IEC 61131-3) hält Regelkreis und Abschaltung; Nexus Edge ist die SCADA-Ebene über Modbus TCP." },
         { status: "live", text: "Die Seite Kommunikation listet die Ordner des Servers, die Anfragen und die Schreibzugriffe von außen mit ihrem Status." },
+        { status: "live", text: "Ein Gerät, das nicht antwortet: Seine Variablen liefern Bad_CommunicationError, und das Abonnement erfährt es - kein veralteter Wert mit Good." },
         { status: "planned", text: "Verschlüsselte Kanäle (Sign, SignAndEncrypt) und Benutzeranmeldung - heute bietet der Server None mit anonymen Sitzungen, sein Port bleibt also auf dem Rechner oder in einem vertrauenswürdigen Netz." },
         { status: "possible", text: "Ein Client-Transport: die Variablen des eigenen OPC-UA-Servers einer SPS als Geräte von Nexus Edge lesen." },
       ],
@@ -443,6 +446,7 @@ export const de: ProtocolsContent = {
         { status: "live", text: "Die eigenen Knoten der Plattform am CAN (SocketCAN): ein Wert je Identifier und Byte-Offset, die Kanäle eines Knotens über ein Präfix; Lichttreiber, die Steuerplatine, Sensoren." },
         { status: "live", text: "Jeder Frame im Frame-Monitor (Kommunikation -> Frames) mit den Geräten, die er trägt; Verkehr und Fehler jeder Schnittstelle auf dem Reiter Busse." },
         { status: "live", text: "CANopen-Geräte gelesen und geschrieben als Geräte von Nexus Edge: ein Objekt je Gerät (Knoten, Index, Subindex, Typ, Skalierung) über SDO, der Knoten per NMT gestartet; PDO-Werte über ihre COB-ID gelesen." },
+        { status: "live", text: "Der Heartbeat nach CiA 301: Schweigt ein Knoten länger als die Consumer-Zeit, sind seine Geräte in EdgeX DOWN; ein Boot-up- oder Pre-Operational-Heartbeat - der Knoten wird wieder gestartet (NMT-Master am Bus ist Nexus Edge). Die eigenen Knoten der Plattform werden genauso an ihrem Heartbeat-Frame überwacht." },
         { status: "live", text: "Nexus Edge als CANopen-Knoten: ausgewählte Werte als Objekte seines Verzeichnisses, ein TPDO, NMT und Heartbeat, eine EDS-Datei zum Import; ein Schreibzugriff des Masters ist der Befehl der Person, für die der Prozess handelt, aus, bis er erlaubt ist." },
         { status: "live", text: "Ein Software-CAN-Bus für einen Stack ohne CAN-Schnittstelle: darüber läuft der Kompressor der Demo auf CANopen." },
         { status: "planned", text: "NMEA 2000 - die 29-Bit-Identifier von J1939 und die PGNs des Boots." },
@@ -454,6 +458,6 @@ export const de: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Quellen",
-    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory],
+    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory, SOURCES.edgexDevice],
   },
 };

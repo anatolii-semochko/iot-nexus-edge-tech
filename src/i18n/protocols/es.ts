@@ -165,6 +165,7 @@ export const es: ProtocolsContent = {
         { status: "live", text: "El tráfico de cada enlace en la página Comunicación: peticiones, respuestas, tiempos agotados, excepciones y los dispositivos que atiende." },
         { status: "live", text: "El contador de red de la demo funciona con Modbus TCP real contra un simulador: la simulación escribe los registros del contador y Nexus Edge los vuelve a leer." },
         { status: "live", text: "Un servidor Modbus TCP: Nexus Edge como dispositivo para un SCADA o un PLC - los valores elegidos en los registros de un mapa de exportación, una escritura desde fuera como el comando de una persona, con sus permisos y los enclavamientos; las escrituras desactivadas hasta que se permitan." },
+        { status: "live", text: "Un dispositivo que deja de responder queda DOWN en EdgeX tras 3 peticiones fallidas y se le vuelve a consultar cada 10 s; el servidor Modbus TCP responde a sus registros con la excepción 0B (el dispositivo de destino de la pasarela no responde), no con un valor viejo." },
         { status: "live", text: "El horno de secado de la demo lo controla un PLC (OpenPLC): Nexus Edge escribe su consigna y lee la resistencia y el disparo por sobretemperatura por Modbus TCP." },
       ],
       links: [
@@ -173,7 +174,7 @@ export const es: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Fuentes",
-    sources: [SOURCES.modbusSpecs, SOURCES.modbusApp, SOURCES.modbusSerial, SOURCES.modbusTcp, SOURCES.tiRs485, SOURCES.modbusLib, SOURCES.openplc],
+    sources: [SOURCES.modbusSpecs, SOURCES.modbusApp, SOURCES.modbusSerial, SOURCES.modbusTcp, SOURCES.tiRs485, SOURCES.modbusLib, SOURCES.openplc, SOURCES.edgexDevice],
   },
   mqtt: {
     title: "MQTT y Sparkplug B",
@@ -253,6 +254,7 @@ export const es: ProtocolsContent = {
       items: [
         { status: "live", text: "Nodos de red (una cámara, una estación meteorológica) en el broker de dispositivos de la plataforma: cada uno publica su estado y recibe sus comandos en un topic set; los comandos nunca se retienen." },
         { status: "live", text: "Nodo Sparkplug B: un proceso indica su grupo y su nodo y los valores de dispositivos que publica como métricas - en el propio nodo o en sus dispositivos Sparkplug; anuncios, datos por cambio, NDEATH como Will, bdSeq, seq, alias, la petición de rebirth de un host." },
+        { status: "live", text: "El último mensaje (Last Will) de un nodo de red en <root>/<node>/status (offline / online) deja sus dispositivos en DOWN o UP; para un host, un dispositivo que no responde es una métrica null, y un dispositivo Sparkplug cuyas métricas callan todas, un DDEATH y luego un DBIRTH cuando una responde." },
         { status: "live", text: "Un comando del host (NCMD / DCMD) a una métrica escribible es el comando de una persona: los permisos de la persona en cuyo nombre actúa el proceso, el registro de comandos, los enclavamientos. Los comandos están desactivados hasta que el mapa los permite." },
         { status: "live", text: "La página Comunicación muestra el enlace con el broker, cada mensaje en el monitor de tramas y los comandos desde fuera con su resultado." },
         { status: "possible", text: "El lado del host: leer otros nodos Sparkplug como dispositivos de Nexus Edge." },
@@ -263,7 +265,7 @@ export const es: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Fuentes",
-    sources: [SOURCES.mqtt5, SOURCES.mqtt311, SOURCES.ianaPorts, SOURCES.sparkplug, SOURCES.sparkplugSpec, SOURCES.tahuProto],
+    sources: [SOURCES.mqtt5, SOURCES.mqtt311, SOURCES.ianaPorts, SOURCES.sparkplug, SOURCES.sparkplugSpec, SOURCES.tahuProto, SOURCES.edgexDevice],
   },
   opcua: {
     title: "OPC UA",
@@ -338,6 +340,7 @@ export const es: ProtocolsContent = {
         { status: "live", text: "Un Write es el comando de una persona: los permisos de la persona en cuyo nombre actúa el proceso, el registro de comandos, los enclavamientos; los rechazos vuelven como Bad_NotWritable, Bad_TypeMismatch, Bad_UserAccessDenied, Bad_OutOfRange o Bad_InvalidState. Las escrituras están desactivadas hasta que el mapa las permite." },
         { status: "live", text: "El horno de la demo: un soft PLC real (OpenPLC, IEC 61131-3) mantiene el lazo y el disparo; Nexus Edge es el nivel SCADA por Modbus TCP." },
         { status: "live", text: "La página Comunicación muestra las carpetas del servidor, las peticiones y las escrituras desde fuera con su estado." },
+        { status: "live", text: "Un dispositivo que no responde: sus variables devuelven Bad_CommunicationError y la suscripción se entera; no un valor viejo marcado como Good." },
         { status: "planned", text: "Canales cifrados (Sign, SignAndEncrypt) e inicio de sesión de usuarios - hoy el servidor ofrece None con sesiones anónimas, así que su puerto se queda en la máquina o en una red de confianza." },
         { status: "possible", text: "Un transporte cliente: leer las variables del propio servidor OPC UA de un PLC como dispositivos de Nexus Edge." },
       ],
@@ -443,6 +446,7 @@ export const es: ProtocolsContent = {
         { status: "live", text: "Los nodos propios de la plataforma en CAN (SocketCAN): un valor por identificador y desplazamiento en bytes, los canales de un nodo por un prefijo; drivers de luz, la placa de control, sensores." },
         { status: "live", text: "Cada trama en el monitor de tramas (Comunicación -> Tramas) con los dispositivos que lleva; el tráfico y los errores de cada interfaz en la pestaña Buses." },
         { status: "live", text: "Equipos CANopen leídos y escritos como dispositivos de Nexus Edge: un objeto por dispositivo (nodo, índice, subíndice, tipo, escala) por SDO, el nodo arrancado con NMT; los valores de los PDO, leídos por su COB-ID." },
+        { status: "live", text: "El latido según CiA 301: un nodo que calla más que su tiempo de consumidor deja sus dispositivos DOWN en EdgeX; con un latido boot-up o pre-operational, el nodo se pone en marcha otra vez (el maestro NMT del bus es Nexus Edge). Los nodos propios de la plataforma se vigilan igual, por su trama de latido." },
         { status: "live", text: "Nexus Edge como nodo CANopen: los valores elegidos como objetos de su diccionario, un TPDO, NMT y su heartbeat, un archivo EDS para importar; una escritura del maestro es el comando de la persona en cuyo nombre actúa el proceso, desactivada hasta que se permita." },
         { status: "live", text: "Un bus CAN software para un stack sin interfaz CAN: por él funciona en CANopen el compresor de la demo." },
         { status: "planned", text: "NMEA 2000 - los identificadores de 29 bits de J1939 y los PGN del barco." },
@@ -454,6 +458,6 @@ export const es: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Fuentes",
-    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory],
+    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory, SOURCES.edgexDevice],
   },
 };

@@ -101,7 +101,7 @@ export const de: ArchitecturesContent = {
           "Über einer autarken Anlage steht niemand, der einen Ausfall bemerken würde - also muss sie ihn selbst bemerken. Beobachtet wird in beide Richtungen: Nexus Edge sieht, wenn ein Knoten nicht mehr antwortet, und ein Knoten sieht, wenn Nexus Edge stehen bleibt - und handelt selbst.",
         ],
         points: [
-          "Der Herzschlag eines Knotens: ein Zähler, den die Firmware jede Sekunde sendet; ein verstummter Knoten wird in der Oberfläche zur Warnung.",
+          "Der Herzschlag eines Knotens: ein Frame, den seine Firmware jede Sekunde wiederholt; der Gerätedienst überwacht ihn wie ein Heartbeat-Consumer bei CANopen - schweigt er länger als 3 s, sind die Geräte des Knotens in EdgeX DOWN und der Knoten in der Oberfläche ein Fehler.",
           "Der Puls von Nexus Edge: ein Wert, der in jedem Takt an die Watchdog-Platine der Steuereinheit geschrieben wird; bleibt er aus, schaltet die Firmware der Platine selbst die LED ein, lässt den Summer ertönen und versucht einen Neustart - egal, was mit dem Rechner passiert ist.",
           "Die Sicherheitsregeln sitzen im System, nicht im Bildschirm: Eine verbotene Kombination von Zuständen (Heizung und Kühlung zugleich) wird abgelehnt, egal wer sie verlangt.",
           "Ein Regelkreis, der nie stehen bleiben darf - ein Ofen, der Brenner eines Kessels - behält seinen eigenen Regler; Nexus Edge gibt ihm die Vorgaben und überwacht ihn.",

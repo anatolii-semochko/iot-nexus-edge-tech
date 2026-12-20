@@ -165,6 +165,7 @@ export const uk: ProtocolsContent = {
         { status: "live", text: "Обмін кожної лінії видно на сторінці «Зв'язок»: запити, відповіді, тайм-аути, винятки, пристрої на ній." },
         { status: "live", text: "Лічильник мережі в демо працює через справжній Modbus TCP із симулятором: симуляція пише регістри лічильника, а Nexus Edge читає їх назад." },
         { status: "live", text: "Сервер Modbus TCP: Nexus Edge як пристрій для SCADA чи PLC - вибрані значення в регістрах карти експорту, запис ззовні - як команда людини, з її правами й блокуваннями; записи вимкнені, доки їх не дозволять." },
+        { status: "live", text: "Пристрій, що перестав відповідати, після 3 невдалих запитів стає в EdgeX DOWN, і його знову питають раз на 10 с; сервер Modbus TCP відповідає на його регістри винятком 0B (цільовий пристрій шлюзу не відповідає), а не застарілим значенням." },
         { status: "live", text: "Сушильною піччю демо керує PLC (OpenPLC): Nexus Edge пише її уставку й читає нагрівач та аварію від перегріву через Modbus TCP." },
       ],
       links: [
@@ -173,7 +174,7 @@ export const uk: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Джерела",
-    sources: [SOURCES.modbusSpecs, SOURCES.modbusApp, SOURCES.modbusSerial, SOURCES.modbusTcp, SOURCES.tiRs485, SOURCES.modbusLib, SOURCES.openplc],
+    sources: [SOURCES.modbusSpecs, SOURCES.modbusApp, SOURCES.modbusSerial, SOURCES.modbusTcp, SOURCES.tiRs485, SOURCES.modbusLib, SOURCES.openplc, SOURCES.edgexDevice],
   },
   mqtt: {
     title: "MQTT і Sparkplug B",
@@ -253,6 +254,7 @@ export const uk: ProtocolsContent = {
       items: [
         { status: "live", text: "Мережеві вузли (камера, метеостанція) на брокері пристроїв платформи: кожен публікує свій стан і отримує команди в топіку set; команди ніколи не зберігаються (retained)." },
         { status: "live", text: "Вузол Sparkplug B: процес задає групу й вузол і значення пристроїв, які публікує як метрики, - у самого вузла чи в його пристроях Sparkplug; оголошення, дані при зміні, NDEATH як Will, bdSeq, seq, псевдоніми метрик, запит хоста на rebirth." },
+        { status: "live", text: "Заповіт мережевого вузла в <root>/<node>/status (offline / online) переводить його пристрої в DOWN чи UP; для хоста пристрій, що не відповідає, - це метрика null, а пристрій Sparkplug, у якого замовкли всі метрики, - DDEATH, а потім DBIRTH, щойно одна відповість." },
         { status: "live", text: "Команда хоста (NCMD / DCMD) записуваній метриці - це команда людини: права особи, від імені якої діє процес, журнал команд, блокування. Команди вимкнені, доки карта їх не дозволить." },
         { status: "live", text: "На сторінці «Зв'язок» видно з'єднання з брокером, кожне повідомлення в моніторі кадрів і команди ззовні з результатом." },
         { status: "possible", text: "Бік хоста: читати інші вузли Sparkplug як пристрої Nexus Edge." },
@@ -263,7 +265,7 @@ export const uk: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Джерела",
-    sources: [SOURCES.mqtt5, SOURCES.mqtt311, SOURCES.ianaPorts, SOURCES.sparkplug, SOURCES.sparkplugSpec, SOURCES.tahuProto],
+    sources: [SOURCES.mqtt5, SOURCES.mqtt311, SOURCES.ianaPorts, SOURCES.sparkplug, SOURCES.sparkplugSpec, SOURCES.tahuProto, SOURCES.edgexDevice],
   },
   opcua: {
     title: "OPC UA",
@@ -338,6 +340,7 @@ export const uk: ProtocolsContent = {
         { status: "live", text: "Write - це команда людини: права особи, від імені якої діє процес, журнал команд, блокування; відмови повертаються як Bad_NotWritable, Bad_TypeMismatch, Bad_UserAccessDenied, Bad_OutOfRange чи Bad_InvalidState. Записи вимкнені, доки карта їх не дозволить." },
         { status: "live", text: "Піч у демо: справжній soft-PLC (OpenPLC, IEC 61131-3) тримає контур і аварію; Nexus Edge - рівень SCADA через Modbus TCP." },
         { status: "live", text: "На сторінці «Зв'язок» видно папки сервера, запити й записи ззовні з їхнім статусом." },
+        { status: "live", text: "Пристрій, що не відповідає: його змінні читаються з Bad_CommunicationError, і підписка про це дізнається, - а не застаріле значення з позначкою Good." },
         { status: "planned", text: "Зашифровані канали (Sign, SignAndEncrypt) і вхід користувача - зараз сервер пропонує None з анонімними сесіями, тож його порт лишається на цьому комп'ютері чи в довіреній мережі." },
         { status: "possible", text: "Клієнтський транспорт: читати змінні власного сервера OPC UA у PLC як пристрої Nexus Edge." },
       ],
@@ -443,6 +446,7 @@ export const uk: ProtocolsContent = {
         { status: "live", text: "Власні вузли платформи на CAN (SocketCAN): значення - за ідентифікатором і зміщенням у байтах, канали вузла - за префіксом; драйвери світла, плата керування, датчики." },
         { status: "live", text: "Кожен кадр у моніторі кадрів («Зв'язок» -> «Кадри») з пристроями, яких він стосується; обмін і помилки кожного інтерфейсу - на вкладці «Шини»." },
         { status: "live", text: "Пристрої CANopen читаються й пишуться як пристрої Nexus Edge: об'єкт на пристрій (вузол, індекс, субіндекс, тип, масштаб) через SDO, вузол запускається через NMT; значення з PDO читаються за їхнім COB-ID." },
+        { status: "live", text: "Heartbeat за CiA 301: вузол мовчить довше за час споживача - його пристрої в EdgeX DOWN; heartbeat boot-up чи pre-operational - вузол запускається знову (майстер NMT на шині - Nexus Edge). Власні вузли платформи стережуть так само - за їхнім кадром heartbeat." },
         { status: "live", text: "Nexus Edge як вузол CANopen: вибрані значення - об'єкти його словника, TPDO, NMT і heartbeat, файл EDS для імпорту; запис майстра - команда людини, від імені якої діє процес, вимкнений, доки його не дозволять." },
         { status: "live", text: "Програмна шина CAN для стека без інтерфейсу CAN: через неї на CANopen працює компресор демо." },
         { status: "planned", text: "NMEA 2000 - 29-бітні ідентифікатори J1939 і PGN судна." },
@@ -454,6 +458,6 @@ export const uk: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Джерела",
-    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory],
+    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory, SOURCES.edgexDevice],
   },
 };

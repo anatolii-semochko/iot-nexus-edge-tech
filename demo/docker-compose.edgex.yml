@@ -385,8 +385,9 @@ services:
       CANOPEN_SIM_BUS: tcp://can-hub:7000
       CANOPEN_SIM_NODES: "5"
       CANOPEN_SIM_HEARTBEAT_MS: ${CANOPEN_SIM_HEARTBEAT_MS:-1000}
-      # it is also the bus's NMT master (as the PLC of a machine): it starts every node that boots
-      CANOPEN_SIM_NMT_MASTER: "true"
+      # not the bus's NMT master: CiA 301 has one, and it is Nexus Edge's device-service (CANOPEN_NMT_START) -
+      # it starts a node whose heartbeat reports boot-up / pre-operational (iot PLAN_LIVENESS.md)
+      CANOPEN_SIM_NMT_MASTER: "false"
     depends_on:
       - can-hub
     networks:

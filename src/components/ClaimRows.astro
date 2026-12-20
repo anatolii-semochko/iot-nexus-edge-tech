@@ -1,0 +1,58 @@
+---
+// A list of claims, each marked live / possible / planned (2026-12-20 - the Capabilities, Equipment and
+// Integrations pages, as the protocols hub's rows): one grid for the list - the badges' column as wide as
+// the widest badge, so a longer status word ("Реалізовано") never shifts its text - each claim a block; a
+// claim with a page (`to`, without the locale - localized here) is a link as a whole, the border and the
+// arrow mark it, the arrow moves on hover (transform only).
+import { localizePath, type Locale } from "../i18n/config";
+import type { CapStatus } from "../i18n/capabilities";
+
+interface Props {
+  items: { status: CapStatus; text: string; to?: string }[];
+  status: Record<CapStatus, string>;
+  locale: Locale;
+  // the list as wide as a page's text block, not the narrow column beside a picture
+  wide?: boolean;
+  // the text as shown (a placeholder filled)
+  fill?: (text: string) => string;
+}
+
+const { items, status, locale, wide = false, fill = (x: string) => x } = Astro.props;
+const go = (to: string) => localizePath(to, locale);
+---
+
+<ul class:list={["rows", { wide }]}>
+  {items.map((x) => {
+    const body = (
+      <>
+        <span class={`badge ${x.status}`}>{status[x.status]}</span>
+        <span>{fill(x.text)}</span>
+        <span class="go" aria-hidden="true">{x.to ? "→" : ""}</span>
+      </>
+    );
+    return <li>{x.to ? <a class="row link" href={go(x.to)}>{body}</a> : <div class="row">{body}</div>}</li>;
+  })}
+</ul>
+
+<style>
+  .rows { margin: 6px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: max-content minmax(0, 1fr) 16px; gap: 10px 14px; }
+  .rows.wide { max-width: 920px; }
+  .rows li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+  .rows .row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); line-height: 1.6; color: #2b3846; text-decoration: none; }
+  .badge { justify-self: stretch; text-align: center; font-family: var(--mono); font-size: 12px; padding: 1px 8px; border-radius: 6px; border: 1px solid; }
+  .badge.live { color: var(--cyan-on-light); border-color: var(--cyan-on-light); }
+  .badge.possible { color: var(--amber-on-light); border-color: var(--amber-on-light); }
+  .badge.planned { color: var(--muted); border-color: var(--muted); }
+  .rows .link { border-color: color-mix(in srgb, var(--link) 35%, var(--line)); }
+  .rows .link:hover, .rows .link:focus-visible { border-color: var(--link); }
+  .rows .go { color: var(--link); font-weight: 600; justify-self: end; transition: transform 0.15s ease; }
+  .rows .link:hover .go { transform: translateX(3px); }
+  /* a phone: the status over the text, the text the row's whole width */
+  @media (max-width: 600px) {
+    .rows { grid-template-columns: minmax(0, 1fr) 16px; column-gap: 10px; }
+    .rows .row { padding: 10px 12px; row-gap: 4px; }
+    .rows .badge { grid-column: 1; grid-row: 1; justify-self: start; }
+    .rows .row > span:nth-child(2) { grid-column: 1; grid-row: 2; }
+    .rows .go { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  }
+</style>

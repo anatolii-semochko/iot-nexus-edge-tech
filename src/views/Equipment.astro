@@ -3,6 +3,7 @@
 // of work (modernise, upgrade, adapt, unite, build), new vs modernised, an example estimate, how it works,
 // how a project goes, what already runs, the contact. Texts - src/i18n/equipment/.
 import Site from "../layouts/Site.astro";
+import ClaimRows from "../components/ClaimRows.astro";
 import { Image } from "astro:assets";
 import { localizePath, type Locale } from "../i18n/config";
 import { equipment } from "../i18n/equipment";
@@ -105,7 +106,7 @@ const SOURCES_TITLE: Record<string, string> = { en: "Sources", uk: "Джерел
           </>
         ))}
       </div>
-      <ul class="claims wide">{c.how.gets.map((x) => <li><span class={`badge ${x.status}`}>{c.status[x.status]}</span><span>{x.text}</span></li>)}</ul>
+      <ClaimRows items={c.how.gets} status={c.status} locale={locale} wide />
     </div>
   </section>
 
@@ -200,9 +201,6 @@ const SOURCES_TITLE: Record<string, string> = { en: "Sources", uk: "Джерел
   .chain { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: center; }
   .arrow { font-size: 28px; color: var(--amber-on-light); }
   @media (max-width: 900px) { .chain { grid-template-columns: 1fr; } .arrow { transform: rotate(90deg); justify-self: center; } }
-  .claims { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
-  .claims.wide { max-width: 860px; }
-  .claims li { display: flex; gap: 12px; align-items: baseline; line-height: 1.6; color: #2b3846; }
   .badge { flex: 0 0 auto; min-width: 74px; text-align: center; font-family: var(--mono); font-size: 12px; padding: 1px 8px; border-radius: 6px; border: 1px solid; }
   .badge.live { color: var(--cyan-on-light); border-color: var(--cyan-on-light); }
   .badge.possible { color: var(--amber-on-light); border-color: var(--amber-on-light); }

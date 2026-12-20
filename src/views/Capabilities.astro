@@ -3,6 +3,7 @@
 // any bus and equipment, the price and the scale, reliability, extension, complex made simple. Every claim
 // carries its status (live / possible / planned). Texts - src/i18n/capabilities/.
 import Site from "../layouts/Site.astro";
+import ClaimRows from "../components/ClaimRows.astro";
 import { Image } from "astro:assets";
 import { localizePath, type Locale } from "../i18n/config";
 import { capabilities, type CapStatus } from "../i18n/capabilities";
@@ -39,7 +40,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         <div class="eyebrow">{c.universal.eyebrow}</div>
         <h2>{c.universal.title}</h2>
         <p class="lead">{c.universal.lead}</p>
-        <ul class="claims">{c.universal.items.map((x) => <li><span class={`badge ${x.status}`}>{c.status[x.status]}</span><span>{x.text}</span></li>)}</ul>
+        <ClaimRows items={c.universal.items} status={c.status} locale={locale} />
       </div>
       <Image src={busPic} alt={c.universal.alt} widths={[440, 880]} sizes="(max-width: 900px) 90vw, 460px" class="pic side-pic" />
     </div>
@@ -71,7 +72,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         <div class="eyebrow">{c.reliability.eyebrow}</div>
         <h2>{c.reliability.title}</h2>
         <p class="lead">{c.reliability.lead}</p>
-        <ul class="claims">{c.reliability.items.map((x) => <li><span class={`badge ${x.status}`}>{c.status[x.status]}</span><span>{x.text}</span></li>)}</ul>
+        <ClaimRows items={c.reliability.items} status={c.status} locale={locale} />
       </div>
       <Image src={autonomyPic} alt={c.reliability.alt} widths={[440, 880]} sizes="(max-width: 900px) 90vw, 460px" class="pic side-pic" />
     </div>
@@ -84,7 +85,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         <h2>{c.extend.title}</h2>
         <p class="lead">{c.extend.lead}</p>
       </div>
-      <ul class="claims wide">{c.extend.items.map((x) => <li><span class={`badge ${x.status}`}>{c.status[x.status]}</span><span>{fill(x.text)}</span></li>)}</ul>
+      <ClaimRows items={c.extend.items} status={c.status} locale={locale} wide fill={fill} />
       <div class="actions">
         {repoUrl && <a class="btn btn-primary" href={repoUrl}>{c.extend.repo}</a>}
         <a class="btn btn-outline" href={go("/library/")}>{c.extend.library}</a>
@@ -138,9 +139,6 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   :global(.side-pic) { flex: 0 1 460px; max-width: 460px; position: sticky; top: 24px; }
   @media (max-width: 900px) { :global(.side-pic) { position: static; } }
   :global(.wide-pic) { max-width: 900px; margin: -8px auto; }
-  .claims { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
-  .claims.wide { max-width: 860px; }
-  .claims li { display: flex; gap: 12px; align-items: baseline; line-height: 1.6; color: #2b3846; }
   .badge { flex: 0 0 auto; min-width: 74px; text-align: center; font-family: var(--mono); font-size: 12px; padding: 1px 8px; border-radius: 6px; border: 1px solid; }
   .badge.live { color: var(--cyan-on-light); border-color: var(--cyan-on-light); }
   .badge.possible { color: var(--amber-on-light); border-color: var(--amber-on-light); }

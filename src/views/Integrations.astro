@@ -3,6 +3,7 @@
 // the site's other systems, the people, the AI assistant from installation to servicing, MCP. Every claim
 // carries its status (live / possible / planned). Texts - src/i18n/integrations/.
 import Site from "../layouts/Site.astro";
+import ClaimRows from "../components/ClaimRows.astro";
 import { Image } from "astro:assets";
 import { localizePath, type Locale } from "../i18n/config";
 import { integrations } from "../i18n/integrations";
@@ -35,7 +36,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         <div class="eyebrow">{c.services.eyebrow}</div>
         <h2>{c.services.title}</h2>
         <p class="lead">{c.services.lead}</p>
-        <ul class="claims">{c.services.items.map((x) => <li><span class={`badge ${x.status}`}>{c.status[x.status]}</span><span>{x.text}</span></li>)}</ul>
+        <ClaimRows items={c.services.items} status={c.status} locale={locale} />
       </div>
       <Image src={servicesPic} alt={c.services.alt} widths={[440, 880]} sizes="(max-width: 900px) 90vw, 460px" class="pic side-pic" />
     </div>
@@ -48,7 +49,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         <h2>{c.systems.title}</h2>
         <p class="lead">{c.systems.lead}</p>
       </div>
-      <ul class="claims wide">{c.systems.items.map((x) => <li><span class={`badge ${x.status}`}>{c.status[x.status]}</span><span>{x.text}</span></li>)}</ul>
+      <ClaimRows items={c.systems.items} status={c.status} locale={locale} wide />
     </div>
   </section>
 
@@ -59,7 +60,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         <h2>{c.external.title}</h2>
         <p class="lead">{c.external.lead}</p>
       </div>
-      <ul class="claims wide">{c.external.items.map((x) => <li><span class={`badge ${x.status}`}>{c.status[x.status]}</span><span>{x.text}</span></li>)}</ul>
+      <ClaimRows items={c.external.items} status={c.status} locale={locale} wide />
       <a class="more-link" href="#mcp">MCP</a>
     </div>
   </section>
@@ -71,7 +72,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         <h2>{c.people.title}</h2>
         <p class="lead">{c.people.lead}</p>
       </div>
-      <ul class="claims wide">{c.people.items.map((x) => <li><span class={`badge ${x.status}`}>{c.status[x.status]}</span><span>{x.text}</span></li>)}</ul>
+      <ClaimRows items={c.people.items} status={c.status} locale={locale} wide />
       <a class="more-link" href={go("/docs/getting-started/roles/")}>{c.people.more}</a>
     </div>
   </section>
@@ -83,7 +84,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
           <div class="eyebrow">{c.ai.eyebrow}</div>
           <h2><a class="title-link" href={go("/docs/ai/")}>{c.ai.title}</a></h2>
           <p class="lead">{c.ai.lead}</p>
-          <ul class="claims">{c.ai.limits.map((x) => <li><span class={`badge ${x.status}`}>{c.status[x.status]}</span><span>{x.text}</span></li>)}</ul>
+          <ClaimRows items={c.ai.limits} status={c.status} locale={locale} />
           <a class="more-link" href={go("/docs/ai/")}>{c.ai.more}</a>
         </div>
         <Image src={aiPic} alt={c.ai.alt} widths={[440, 880]} sizes="(max-width: 900px) 90vw, 460px" class="pic side-pic" />
@@ -136,9 +137,6 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   :global(.pic) { display: block; width: 100%; height: auto; border-radius: var(--radius); }
   :global(.side-pic) { flex: 0 1 460px; max-width: 460px; position: sticky; top: 24px; }
   @media (max-width: 900px) { :global(.side-pic) { position: static; } }
-  .claims { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
-  .claims.wide { max-width: 860px; }
-  .claims li { display: flex; gap: 12px; align-items: baseline; line-height: 1.6; color: #2b3846; }
   .badge { flex: 0 0 auto; min-width: 74px; text-align: center; font-family: var(--mono); font-size: 12px; padding: 1px 8px; border-radius: 6px; border: 1px solid; }
   .badge.live { color: var(--cyan-on-light); border-color: var(--cyan-on-light); }
   .badge.possible { color: var(--amber-on-light); border-color: var(--amber-on-light); }

@@ -165,6 +165,7 @@ export const en: ProtocolsContent = {
         { status: "live", text: "Every link's traffic on the Communication page: requests, answers, timeouts, exceptions, the devices on it." },
         { status: "live", text: "The demo's grid meter runs over real Modbus TCP against a simulator: the simulation writes the meter's registers, Nexus Edge reads them back." },
         { status: "live", text: "A Modbus TCP server: Nexus Edge as a device for a SCADA or a PLC - chosen values at the registers of an export map, a write from outside as the command of a person, with their rights and the interlocks; writes are off until allowed." },
+        { status: "live", text: "A device that stops answering is DOWN in EdgeX after 3 failed requests and is asked again every 10 s; the Modbus TCP server answers its registers with exception 0B (gateway target device failed to respond) - not with a stale value." },
         { status: "live", text: "The demo's drying oven is controlled by a PLC (OpenPLC): Nexus Edge writes its set point and reads its heater and over-temperature trip over Modbus TCP." },
       ],
       links: [
@@ -173,7 +174,7 @@ export const en: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Sources",
-    sources: [SOURCES.modbusSpecs, SOURCES.modbusApp, SOURCES.modbusSerial, SOURCES.modbusTcp, SOURCES.tiRs485, SOURCES.modbusLib, SOURCES.openplc],
+    sources: [SOURCES.modbusSpecs, SOURCES.modbusApp, SOURCES.modbusSerial, SOURCES.modbusTcp, SOURCES.tiRs485, SOURCES.modbusLib, SOURCES.openplc, SOURCES.edgexDevice],
   },
   mqtt: {
     title: "MQTT and Sparkplug B",
@@ -253,6 +254,7 @@ export const en: ProtocolsContent = {
       items: [
         { status: "live", text: "Network nodes (a camera, a weather station) on the platform's device broker: each publishes its state, takes its commands on a set topic; commands are never retained." },
         { status: "live", text: "Sparkplug B edge node: a process names its group and node, and the device values it publishes as metrics - under the node or its Sparkplug devices; births, data by exception, NDEATH as the Will, bdSeq, seq, aliases, a host's rebirth request." },
+        { status: "live", text: "A network node's Last Will on <root>/<node>/status (offline / online) puts its devices DOWN or UP; to a host, a device that does not answer is a null metric, and a Sparkplug device whose metrics all go silent - a DDEATH, then a DBIRTH when one answers." },
         { status: "live", text: "A host's command (NCMD / DCMD) to a writable metric is a person's command: the rights of the person the process acts for, the command log, the interlocks. Commands are off until the map allows them." },
         { status: "live", text: "The Communication page shows the broker link, every message in the frame monitor and the commands from outside with their result." },
         { status: "possible", text: "The host side: reading other Sparkplug edge nodes as devices of Nexus Edge." },
@@ -263,7 +265,7 @@ export const en: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Sources",
-    sources: [SOURCES.mqtt5, SOURCES.mqtt311, SOURCES.ianaPorts, SOURCES.sparkplug, SOURCES.sparkplugSpec, SOURCES.tahuProto],
+    sources: [SOURCES.mqtt5, SOURCES.mqtt311, SOURCES.ianaPorts, SOURCES.sparkplug, SOURCES.sparkplugSpec, SOURCES.tahuProto, SOURCES.edgexDevice],
   },
   opcua: {
     title: "OPC UA",
@@ -338,6 +340,7 @@ export const en: ProtocolsContent = {
         { status: "live", text: "A Write is a person's command: the rights of the person the process acts for, the command log, the interlocks; refusals come back as Bad_NotWritable, Bad_TypeMismatch, Bad_UserAccessDenied, Bad_OutOfRange or Bad_InvalidState. Writes are off until the map allows them." },
         { status: "live", text: "The demo's oven: a real soft PLC (OpenPLC, IEC 61131-3) holds the loop and the trip; Nexus Edge is the SCADA level over Modbus TCP." },
         { status: "live", text: "The Communication page lists the server's folders, requests and the writes from outside with their status." },
+        { status: "live", text: "A device that does not answer: its variables read Bad_CommunicationError, and a subscription is told - not a stale value marked Good." },
         { status: "planned", text: "Encrypted channels (Sign, SignAndEncrypt) and user sign-in - today the server offers None with anonymous sessions, so its port stays on the machine or a trusted network." },
         { status: "possible", text: "A client transport: reading the variables of a PLC's own OPC UA server as Nexus Edge devices." },
       ],
@@ -443,6 +446,7 @@ export const en: ProtocolsContent = {
         { status: "live", text: "The platform's own nodes on CAN (SocketCAN): a value per identifier and byte offset, a node's channels selected by a prefix; light drivers, the control board, sensors." },
         { status: "live", text: "Every frame in the frame monitor (Communication -> Frames) with the devices it carries; each interface's traffic and errors on the Buses tab." },
         { status: "live", text: "CANopen devices read and written as Nexus Edge devices: an object per device (node, index, subindex, type, scale) over SDO, the node started with NMT; PDO values read by their COB-ID." },
+        { status: "live", text: "The heartbeat consumed as CiA 301 has it: a node silent longer than its consumer time - its devices DOWN in EdgeX; a boot-up or pre-operational heartbeat - the node is started again (Nexus Edge is the bus's NMT master). The platform's own nodes are watched the same way, by their heartbeat frame." },
         { status: "live", text: "Nexus Edge as a CANopen node: chosen values as objects of its dictionary, a TPDO, NMT and its heartbeat, an EDS file to import; a master's write is the command of the person the process acts for, off until allowed." },
         { status: "live", text: "A software CAN bus for a stack without a CAN interface: the demo's compressor runs on CANopen through it." },
         { status: "planned", text: "NMEA 2000 - the 29-bit identifiers of J1939 and the boat's PGNs." },
@@ -454,6 +458,6 @@ export const en: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Sources",
-    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory],
+    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory, SOURCES.edgexDevice],
   },
 };

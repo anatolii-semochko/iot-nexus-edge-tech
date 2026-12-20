@@ -312,6 +312,9 @@ services:
       MODBUS_TIMEOUT_MS: ${MODBUS_TIMEOUT_MS:-}
       MODBUS_RETRIES: ${MODBUS_RETRIES:-}
       BUS_MONITOR_FRAMES: ${BUS_MONITOR_FRAMES:-}
+      # a device DOWN after N failed requests, retried every N s (EdgeX OperatingState)
+      DEVICE_ALLOWEDFAILS: ${DEVICE_ALLOWED_FAILS:-3}
+      DEVICE_DEVICEDOWNTIMEOUT: ${DEVICE_DOWN_TIMEOUT_S:-10}
       # the bus records (Communication -> Buses): their settings over the devices' own,
       # read from the Devices API with SERVICE_API_TOKEN
       BUS_SETTINGS_URL: http://api:${API_PORT}/buses/settings
@@ -382,8 +385,9 @@ services:
       CANOPEN_SIM_BUS: tcp://can-hub:7000
       CANOPEN_SIM_NODES: "5"
       CANOPEN_SIM_HEARTBEAT_MS: ${CANOPEN_SIM_HEARTBEAT_MS:-1000}
-      # it is also the bus's NMT master (as the PLC of a machine): it starts every node that boots
-      CANOPEN_SIM_NMT_MASTER: "true"
+      # not the bus's NMT master: CiA 301 has one, and it is Nexus Edge's device-service (CANOPEN_NMT_START) -
+      # it starts a node whose heartbeat reports boot-up / pre-operational (iot PLAN_LIVENESS.md)
+      CANOPEN_SIM_NMT_MASTER: "false"
     depends_on:
       - can-hub
     networks:

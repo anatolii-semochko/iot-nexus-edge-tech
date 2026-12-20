@@ -101,7 +101,7 @@ export const es: ArchitecturesContent = {
           "Sobre una instalación autónoma no hay nadie que note un fallo, así que tiene que notarlo ella misma. Se vigila en los dos sentidos: Nexus Edge ve cuándo un nodo deja de responder, y un nodo ve cuándo se detiene Nexus Edge - y actúa por su cuenta.",
         ],
         points: [
-          "El latido de un nodo: un contador que su firmware envía cada segundo; un nodo que se calla se convierte en un aviso en la interfaz.",
+          "El latido de un nodo: una trama que su firmware repite cada segundo; el servicio de dispositivos la vigila como lo hace un consumidor de heartbeat en CANopen: si calla más de 3 s, los dispositivos del nodo quedan DOWN en EdgeX y el nodo, en error en la interfaz.",
           "El pulso de Nexus Edge: un valor que se escribe en cada ciclo en la placa de vigilancia de la unidad de control; cuando deja de llegar, el propio firmware de la placa enciende el LED, hace sonar el zumbador e intenta un reinicio, pase lo que pase con el ordenador.",
           "Las reglas de seguridad están en el sistema, no en la pantalla: una combinación de estados prohibida (calefactor y enfriador a la vez) se rechaza, la pida quien la pida.",
           "Un lazo que nunca debe detenerse - un horno, el quemador de una caldera - conserva su propio controlador; Nexus Edge le fija el modo y lo vigila.",

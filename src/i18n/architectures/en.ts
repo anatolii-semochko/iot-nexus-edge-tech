@@ -101,7 +101,7 @@ export const en: ArchitecturesContent = {
           "A standalone site has nobody above it to notice a failure, so it has to notice its own. Two directions are watched: Nexus Edge sees when a node stops answering, and a node sees when Nexus Edge stops - and acts on its own.",
         ],
         points: [
-          "A node's heartbeat: a counter the node's firmware sends every second; a node that falls silent becomes a warning in the interface.",
+          "A node's heartbeat: a frame the node's firmware repeats every second; the device service watches it as CANopen's heartbeat consumer does - silent longer than 3 s, and the node's devices are DOWN in EdgeX, the node an error in the interface.",
           "Nexus Edge's pulse: a value written to the control unit's watchdog board on every tick; when it stops, the board's own firmware lights the LED, sounds the buzzer and tries a reset - whatever happened to the computer.",
           "The safety rules sit in the system, not in the screen: a forbidden combination of states (a heater and a cooler at once) is refused, whoever asks for it.",
           "A loop that must never stop - an oven, a boiler's burner - keeps its own controller; Nexus Edge sets it and watches it.",

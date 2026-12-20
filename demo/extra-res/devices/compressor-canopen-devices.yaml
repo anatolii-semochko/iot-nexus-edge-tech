@@ -4,7 +4,8 @@
 # (INTEGER16, 0.01 kW), 0x2003 the motor's relay (BOOLEAN). The node stays simulated - its world is: the
 # simulation writes the pressure and the power over the bus as the compressor's own controller would hold them, the
 # shop's utilities process switches the relay; the values come back over the bus. New EdgeX names (-canopen).
-# Postgres rows - migrations/0xx (the factory) and 091.
+# Postgres rows - migrations/0xx (the factory) and 091. heartbeatTimeoutMs - CiA 301's consumer heartbeat time: the
+# node's heartbeat (0x705, every CANOPEN_SIM_HEARTBEAT_MS - 1 s) silent longer -> the devices DOWN (PLAN_LIVENESS.md).
 deviceList:
   - name: "fs-compressor-pressure-canopen"
     profileName: "NexusEdge-Pressure"
@@ -12,7 +13,7 @@ deviceList:
     labels: [ "sensor" ]
     protocols:
       backend: { mode: "physical" }
-      transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "5", index: "0x2001", dataType: "int16", scale: "0.01" }
+      transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "5", heartbeatTimeoutMs: "3000", index: "0x2001", dataType: "int16", scale: "0.01" }
 
   - name: "fs-compressor-power-canopen"
     profileName: "NexusEdge-Power"
@@ -20,7 +21,7 @@ deviceList:
     labels: [ "sensor" ]
     protocols:
       backend: { mode: "physical" }
-      transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "5", index: "0x2002", dataType: "int16", scale: "0.01" }
+      transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "5", heartbeatTimeoutMs: "3000", index: "0x2002", dataType: "int16", scale: "0.01" }
 
   - name: "fs-compressor-relay-canopen"
     profileName: "NexusEdge-Relay"
@@ -28,4 +29,4 @@ deviceList:
     labels: [ "actuator" ]
     protocols:
       backend: { mode: "physical" }
-      transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "5", index: "0x2003", dataType: "bool" }
+      transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "5", heartbeatTimeoutMs: "3000", index: "0x2003", dataType: "bool" }

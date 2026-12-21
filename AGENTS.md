@@ -903,15 +903,12 @@ a report only, rule by rule, into `ne-development/content-notices/languagetool-r
 
 The demo's first device on a real bus protocol (iot AGENTS_TO_DO 2026-12-17, the Modbus plan's stage 1c): the
 grid meter's seven devices (`extra-res/devices/grid-meter-devices.yaml`, migration 086) are physical devices of
-nexus-edge's Modbus transport, reading service `modbus-sim` (nexus-edge `apps/device-service/cmd/modbus-sim`,
-Dockerfile target `modbus-sim`; unit id 1, Janitza's 19000 float block - nexus-edge
+nexus-edge's Modbus transport, reading the device emulator's `grid-meter` line (since 2026-12-21 - modbus-sim is
+gone; see "The device emulator" below; unit id 1, Janitza's 19000 float block - nexus-edge
 `devices/nodes/grid-meter/node.yaml`). The node stays simulated: its world is - energy-grid writes the voltages,
-the frequency and the registers, the Energy Field the site's balance - and the API's simulate-over-the-bus path
-sends each value out over Modbus and publishes what the bus answers. No simulated twin (it would take the values
-off the bus). The simulator keeps its registers in volume `modbus-sim-data` (`/data/registers.json`); a fresh one
-starts the import / export registers from 0, as a replaced meter (energy-grid counts only their growth). Env:
-`MODBUS_TIMEOUT_MS`, `MODBUS_RETRIES`, `MODBUS_SIM_MAX_CLIENTS`, `MODBUS_SIM_IDLE_SECONDS`,
-`MODBUS_SIM_SAVE_SECONDS` (compose defaults). Needs nexus-edge with the Modbus transport (its feature/modbus).
+the frequency and the registers, the Energy Field the site's balance - and the values reach the meter over the
+emulator's field side; Nexus Edge only reads it over Modbus. No simulated twin. Env: `MODBUS_TIMEOUT_MS`,
+`MODBUS_RETRIES`.
 
 ## The demo as a Modbus device (2026-12-18)
 
@@ -941,7 +938,10 @@ starts the import / export registers from 0, as a replaced meter (energy-grid co
   start, Modbus 502, DNP3 / EtherNet-IP / S7 off; `start.sh` - the image's program and settings forced over a kept
   anonymous volume). Not published: Modbus inside the network only, the web editor (8080, the upstream default
   login) unreachable from outside.
-- The program (100 ms task): `%MW0` temperature (the probe - the simulation writes it), `%MW1` set point (Nexus
+- The program (100 ms task): `%IW100` the chamber's probe (since 2026-12-21 - its remote analog input module, the
+  emulator's `oven-io` line, polled as OpenPLC's slave device - `setup.py` writes `Slave_dev` and the runtime's
+  `mbconfig.cfg`, `start.sh` resolves `PROBE_IO_HOST`: libmodbus takes addresses only), `%MW0` temperature (the
+  probe's reading kept for Nexus Edge), `%MW1` set point (Nexus
   Edge), `%MW2` band (0 - 40), `%MW3` trip (0 - 1000 = 100 C) - all 0.1 C; `%QX0.0` heater, `%QX0.1` trip (latched
   at the trip, released a band below), `%QW0` the scans' counter.
 - Migration 090 + extra-res `oven-plc-devices.yaml`: the oven's temperature / heater physical at `oven-plc` (EdgeX
@@ -969,9 +969,9 @@ starts the import / export registers from 0, as a replaced meter (energy-grid co
 ## CANopen in the demo (2026-12-18)
 
 - Services `can-hub` (the software CAN bus, `tcp://can-hub:7000`; published on `CAN_HUB_BIND`:`CAN_HUB_HOST_PORT` -
-  127.0.0.1:7000, this machine only - for a bus tool on the host, iot `study/can_hub_bridge.py`) and `canopen-sim` (node 5
-  - the air compressor's controller; also the bus's NMT master) - demo/docker-compose.edgex.yml, the core's
-  device-service image targets.
+  127.0.0.1:7000, this machine only - for a bus tool on the host, iot `study/can_hub_bridge.py`); the compressor's
+  controller (node 5) - the device emulator's `shop-can` line since 2026-12-21 (canopen-sim is gone; Nexus Edge is
+  the bus's NMT master).
 - Migration 091 + extra-res `compressor-canopen-devices.yaml`: the compressor's pressure (0x2001, INTEGER16 x 0.01
   bar), power (0x2002, INTEGER16 x 0.01 kW) and relay (0x2003, BOOLEAN) - physical CANopen devices at node 5 (EdgeX
   names `-canopen`); the `PLC link (CANopen)` process (canopen-device, node 32): the grid meter, the oven, the
@@ -981,7 +981,7 @@ starts the import / export registers from 0, as a replaced meter (energy-grid co
 ## The demo's buses named (2026-12-18)
 
 - Migration 092: bus records (the core's table `buses`) for the demo's links - "Grid meter line"
-  (`tcp://modbus-sim:502`) and "Oven PLC" (`tcp://oven-plc:502`) with a 500 ms timeout and one retry, "Shop CAN
+  (`tcp://modbus-sim:502` - `tcp://device-emulator:502` since migration 103) and "Oven PLC" (`tcp://oven-plc:502`) with a 500 ms timeout and one retry, "Shop CAN
   bus" (`tcp://can-hub:7000`), "Device broker" (`tcp://device-mqtt-broker:1883`) - names and descriptions on
   Communication -> Buses; no device changed (a record is named by its link).
 - demo/docker-compose.edgex.yml: the device-service's `BUS_SETTINGS_URL` / `BUS_SETTINGS_REFRESH_MS`.
@@ -1015,3 +1015,29 @@ starts the import / export registers from 0, as a replaced meter (energy-grid co
   gateway for supervision, not for interlocks; a host value with a fallback - not a map setting; offline updates -
   planned.
 - Pictures `src/assets/pictures/architectures/arch-*.webp` (iot images/dashboard PICTURES.md section 18).
+
+## The device emulator (2026-12-21, iot PLAN_SIMULATION.md)
+
+- Service `device-emulator` (demo/docker-compose.edgex.yml; the core's device-service image, target
+  `device-emulator` - nexus-edge AGENTS.md "Device emulator"): the lines in `config/device-emulator/lines.yaml` -
+  `grid-meter` (Modbus TCP 502, unit 1, the Library's grid-meter), `premises-meters` (RS-485 - RTU over TCP 5021,
+  the twelve rooms' Janitza UMG 96-PA, unit ids 1-12 - `scripts/gen-premises-rs485.py` generates
+  `extra-res/devices/premises-meter-rs485-devices.yaml` and prints the units), `shop-can` (CANopen node 5 on
+  can-hub, the Library's air-compressor; node 10 - the aquarium's light, its node type from the aquarium
+  checkout mounted as the second library - `EMULATOR_LIBRARY`), `oven-io` (Modbus TCP 5022, the oven probe's analog
+  input module), `device-broker` (MQTT - the AI camera, `${DEVICE_MQTT_TOPIC_ROOT}`).
+  Field side `:8090`, values kept in volume `device-emulator-data`. The grid meter's line -
+  `tcp://device-emulator:502` (migration 103 - its devices' registrations -emu; the alias modbus-sim is gone). Env: `EMULATOR_MODBUS_MAX_CLIENTS`,
+  `EMULATOR_MODBUS_IDLE_SECONDS`, `EMULATOR_SAVE_SECONDS`, `EMULATOR_SILENT_HOLD_MS` (compose defaults).
+- Migrations 097 (the grid meter line's `emulator`), 098 (the rooms' meters on RS-485 - their rows, bus type
+  modbus-rtu, the line's record; their energy registers started from 0, as replaced meters), 099 (the shop CAN
+  bus's `emulator`, the compressor's bus type canopen), 100 (the oven's probe - device `fs-oven-probe-io`, the
+  process's `oven.devices.probe`, the "Oven I/O" record), 101 (the AI camera on the emulator - its twins gone, the
+  broker's `emulator`; an uploaded frame takes the camera's real path), 102 (the Planted Aquascape's light as
+  CANopen node 10 - `extra-res/devices/aquarium-light-canopen-devices.yaml`, the measured powers from TPDO1 / 2,
+  the set points over SDO; its rows found by node and type - the aquarium's migration 051 may have renamed them).
+- No simulated twin is left in the demo (nexus-edge 2026-12-21 - a node is simulated through emulated lines; all
+  154 nodes may be).
+- Communication -> Buses: the emulated buses' addresses - a device made silent or answering an exception / an SDO
+  abort from there (devices.simulate).
+

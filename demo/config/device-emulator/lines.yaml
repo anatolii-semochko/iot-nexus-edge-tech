@@ -1,0 +1,88 @@
+# The demo's device emulator (nexus-edge device-service cmd/device-emulator; iot
+# PLAN_SIMULATION.md, 2026-12-21): the devices standing in for the real ones on
+# their real protocols, built from the node types' descriptions. A line's field
+# side - http://device-emulator:8090/lines/<name> - is its bus record's emulator
+# (migration 097).
+lines:
+  # The premises' grid meter (Library node type grid-meter - Janitza UMG 604-PRO's
+  # register map): Modbus TCP, unit id 1 - extra-res/devices/grid-meter-devices.yaml.
+  - name: grid-meter
+    modbus:
+      listen: tcp://0.0.0.0:502
+      units:
+        - unit: 1
+          nodeType: grid-meter
+  # The rooms' electricity meters (Library node type power-meter - Janitza UMG
+  # 96-PA's register map) on one RS-485 line behind a serial device server: RTU
+  # frames over TCP, unit id per room - extra-res/devices/premises-meter-rs485-
+  # devices.yaml (scripts/gen-premises-rs485.py prints these units).
+  - name: premises-meters
+    modbus:
+      listen: rtuovertcp://0.0.0.0:5021
+      units:
+        - unit: 1   # Lobby meter
+          nodeType: power-meter
+        - unit: 2   # Office room 21 meter
+          nodeType: power-meter
+        - unit: 3   # Office room 22 meter
+          nodeType: power-meter
+        - unit: 4   # Office room 23 meter
+          nodeType: power-meter
+        - unit: 5   # Office room 24 meter
+          nodeType: power-meter
+        - unit: 6   # Office room 25 meter
+          nodeType: power-meter
+        - unit: 7   # Meeting room meter
+          nodeType: power-meter
+        - unit: 8   # Workshop office meter
+          nodeType: power-meter
+        - unit: 9   # Lab meter
+          nodeType: power-meter
+        - unit: 10   # Break room meter
+          nodeType: power-meter
+        - unit: 11   # Hangar hall meter
+          nodeType: power-meter
+        - unit: 12   # Technical room meter
+          nodeType: power-meter
+  # The CAN bus's emulated nodes. The air compressor's controller (Library node type air-compressor - its
+  # objects 0x2001 pressure, 0x2002 power, 0x2003 relay) - CANopen node 5 on the
+  # software CAN bus, its heartbeat every second (the device-service is the
+  # bus's NMT master - CiA 301 has one) - extra-res/devices/compressor-canopen-devices.yaml.
+  - name: shop-can
+    canopen:
+      bus: tcp://can-hub:7000
+      heartbeatMs: 1000
+      nmtMaster: false
+      nodes:
+        - node: 5
+          nodeType: air-compressor
+        # the aquarium's light (Planted Aquascape) - the aquarium project's node type
+        # (its objects, its TPDOs: the measured powers every 500 ms) -
+        # extra-res/devices/aquarium-light-canopen-devices.yaml
+        - node: 10
+          nodeType: aquarium-light-control
+  # The drying oven's probe on a remote analog input module (Modbus TCP, unit 1,
+  # input register 0 - 0.1 C as INT): the oven's PLC polls it (OpenPLC's slave
+  # device -> %IW100), as a real PLC reads its remote I/O; Nexus Edge reads the
+  # temperature from the PLC - extra-res/devices/oven-io-devices.yaml.
+  - name: oven-io
+    modbus:
+      listen: tcp://0.0.0.0:5022
+      units:
+        - unit: 1
+          registers:
+            temperature: { table: input, register: 0, rawType: int16, scale: 0.1 }
+  # The AI camera (Library node type ai-camera) on the device broker: its own MQTT
+  # client with the Last Will "offline" - a frame uploaded on the camera's Devices
+  # page goes to it and it publishes the frame as the real camera does; the
+  # analysis result Nexus Edge sets comes back as its state.
+  - name: device-broker
+    mqtt:
+      broker: tcp://device-mqtt-broker:1883
+      root: ${DEVICE_MQTT_TOPIC_ROOT}
+      nodes:
+        - node: ai-camera-01
+          devices:
+            - name: image-caster
+            - name: result-receiver
+              retained: true

@@ -334,8 +334,7 @@ services:
   # config/device-emulator/lines.yaml (the grid meter - Modbus TCP; the rooms' meters - RS-485; the compressor's
   # controller - CANopen node 5 on can-hub). Its field side (EMULATOR_HTTP_LISTEN)
   # - the simulation's values, sent by the device-service for a bus record's `emulator` - and the Modbus port are
-  # reached only inside the network. Alias modbus-sim: the grid meter's EdgeX devices name that host (EdgeX keeps a
-  # device's protocols from its first registration) - until the line moves with the plan's stage 5.
+  # reached only inside the network.
   device-emulator:
     logging: *logging
     container_name: nexus-edge-demo-device-emulator
@@ -364,9 +363,7 @@ services:
       - can-hub
       - device-mqtt-broker
     networks:
-      nexus-edge-demo-network:
-        aliases:
-          - modbus-sim
+      - nexus-edge-demo-network
 
   # The software CAN bus (2026-12-18, the CANopen step; the device-service's cmd/can-hub): a CAN bus for a stack
   # without a CAN interface or the right to create a virtual one - the transports name it "tcp://can-hub:7000".

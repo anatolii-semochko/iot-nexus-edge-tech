@@ -981,7 +981,7 @@ emulator's field side; Nexus Edge only reads it over Modbus. No simulated twin. 
 ## The demo's buses named (2026-12-18)
 
 - Migration 092: bus records (the core's table `buses`) for the demo's links - "Grid meter line"
-  (`tcp://modbus-sim:502`) and "Oven PLC" (`tcp://oven-plc:502`) with a 500 ms timeout and one retry, "Shop CAN
+  (`tcp://modbus-sim:502` - `tcp://device-emulator:502` since migration 103) and "Oven PLC" (`tcp://oven-plc:502`) with a 500 ms timeout and one retry, "Shop CAN
   bus" (`tcp://can-hub:7000`), "Device broker" (`tcp://device-mqtt-broker:1883`) - names and descriptions on
   Communication -> Buses; no device changed (a record is named by its link).
 - demo/docker-compose.edgex.yml: the device-service's `BUS_SETTINGS_URL` / `BUS_SETTINGS_REFRESH_MS`.
@@ -1026,8 +1026,8 @@ emulator's field side; Nexus Edge only reads it over Modbus. No simulated twin. 
   can-hub, the Library's air-compressor; node 10 - the aquarium's light, its node type from the aquarium
   checkout mounted as the second library - `EMULATOR_LIBRARY`), `oven-io` (Modbus TCP 5022, the oven probe's analog
   input module), `device-broker` (MQTT - the AI camera, `${DEVICE_MQTT_TOPIC_ROOT}`).
-  Field side `:8090`, values kept in volume `device-emulator-data`. Network alias `modbus-sim` - the grid meter's
-  EdgeX devices name that host (until the plan's stage 5 moves the line). Env: `EMULATOR_MODBUS_MAX_CLIENTS`,
+  Field side `:8090`, values kept in volume `device-emulator-data`. The grid meter's line -
+  `tcp://device-emulator:502` (migration 103 - its devices' registrations -emu; the alias modbus-sim is gone). Env: `EMULATOR_MODBUS_MAX_CLIENTS`,
   `EMULATOR_MODBUS_IDLE_SECONDS`, `EMULATOR_SAVE_SECONDS`, `EMULATOR_SILENT_HOLD_MS` (compose defaults).
 - Migrations 097 (the grid meter line's `emulator`), 098 (the rooms' meters on RS-485 - their rows, bus type
   modbus-rtu, the line's record; their energy registers started from 0, as replaced meters), 099 (the shop CAN

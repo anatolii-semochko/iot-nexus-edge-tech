@@ -329,27 +329,44 @@ services:
     networks:
       - nexus-edge-demo-network
 
-  # The Modbus simulator (nexus-edge device-service cmd/modbus-sim): the plant
-  # behind the bus for the simulated Modbus devices (the grid meter - unit id 1,
-  # extra-res/devices/grid-meter-devices.yaml). Reached only inside the network.
-  modbus-sim:
+  # The device emulator (nexus-edge device-service cmd/device-emulator; iot PLAN_SIMULATION.md): the devices
+  # standing in for the real ones on their real protocols, from the node types' descriptions - the lines in
+  # config/device-emulator/lines.yaml (the grid meter - Modbus TCP; the rooms' meters - RS-485; the compressor's
+  # controller - CANopen node 5 on can-hub). Its field side (EMULATOR_HTTP_LISTEN)
+  # - the simulation's values, sent by the device-service for a bus record's `emulator` - and the Modbus port are
+  # reached only inside the network. Alias modbus-sim: the grid meter's EdgeX devices name that host (EdgeX keeps a
+  # device's protocols from its first registration) - until the line moves with the plan's stage 5.
+  device-emulator:
     logging: *logging
-    container_name: nexus-edge-demo-modbus-sim
+    container_name: nexus-edge-demo-device-emulator
     build:
       context: ${NEXUS_EDGE_SOURCE_PATH}
       dockerfile: apps/device-service/Dockerfile
-      target: modbus-sim
+      target: device-emulator
     restart: unless-stopped
     environment:
-      MODBUS_SIM_LISTEN: tcp://0.0.0.0:502
-      MODBUS_SIM_MAX_CLIENTS: ${MODBUS_SIM_MAX_CLIENTS:-8}
-      MODBUS_SIM_IDLE_SECONDS: ${MODBUS_SIM_IDLE_SECONDS:-300}
-      MODBUS_SIM_STATE_FILE: /data/registers.json
-      MODBUS_SIM_SAVE_SECONDS: ${MODBUS_SIM_SAVE_SECONDS:-60}
+      EMULATOR_CONFIG: /config/lines.yaml
+      EMULATOR_LIBRARY: /library/nodes:/library/aquarium
+      EMULATOR_HTTP_LISTEN: :8090
+      EMULATOR_STATE_DIR: /data
+      EMULATOR_SAVE_SECONDS: ${EMULATOR_SAVE_SECONDS:-60}
+      EMULATOR_MODBUS_MAX_CLIENTS: ${EMULATOR_MODBUS_MAX_CLIENTS:-8}
+      EMULATOR_MODBUS_IDLE_SECONDS: ${EMULATOR_MODBUS_IDLE_SECONDS:-300}
+      EMULATOR_SILENT_HOLD_MS: ${EMULATOR_SILENT_HOLD_MS:-30000}
+      # lines.yaml's ${DEVICE_MQTT_TOPIC_ROOT} - the device broker's topic root, the device-service's own
+      DEVICE_MQTT_TOPIC_ROOT: ${DEVICE_MQTT_TOPIC_ROOT}
     volumes:
-      - modbus-sim-data:/data
+      - ./config/device-emulator:/config:ro
+      - device-emulator-data:/data
+      # the aquarium project's node types (the light) beside the core's in the image
+      - ${AQUARIUM_PATH}/plugins/nodes:/library/aquarium:ro
+    depends_on:
+      - can-hub
+      - device-mqtt-broker
     networks:
-      - nexus-edge-demo-network
+      nexus-edge-demo-network:
+        aliases:
+          - modbus-sim
 
   # The software CAN bus (2026-12-18, the CANopen step; the device-service's cmd/can-hub): a CAN bus for a stack
   # without a CAN interface or the right to create a virtual one - the transports name it "tcp://can-hub:7000".
@@ -371,28 +388,6 @@ services:
     networks:
       - nexus-edge-demo-network
 
-  # Simulated CANopen nodes on that bus (the device-service's cmd/canopen-sim): node 5 - the air compressor's
-  # controller (extra-res/devices/compressor-canopen-devices.yaml).
-  canopen-sim:
-    logging: *logging
-    container_name: nexus-edge-demo-canopen-sim
-    build:
-      context: ${NEXUS_EDGE_SOURCE_PATH}
-      dockerfile: apps/device-service/Dockerfile
-      target: canopen-sim
-    restart: unless-stopped
-    environment:
-      CANOPEN_SIM_BUS: tcp://can-hub:7000
-      CANOPEN_SIM_NODES: "5"
-      CANOPEN_SIM_HEARTBEAT_MS: ${CANOPEN_SIM_HEARTBEAT_MS:-1000}
-      # not the bus's NMT master: CiA 301 has one, and it is Nexus Edge's device-service (CANOPEN_NMT_START) -
-      # it starts a node whose heartbeat reports boot-up / pre-operational (iot PLAN_LIVENESS.md)
-      CANOPEN_SIM_NMT_MASTER: "false"
-    depends_on:
-      - can-hub
-    networks:
-      - nexus-edge-demo-network
-
   # The drying oven's own PLC (2026-12-18, the Modbus plan's stage 4): OpenPLC Runtime v3 (an IEC 61131-3 soft
   # PLC) built from its official sources with the oven's Structured Text program (openplc/oven_control.st) -
   # the two-point control and the over-temperature trip. Its Modbus TCP slave (502) is reached only inside the
@@ -403,6 +398,11 @@ services:
     build:
       context: ./openplc
     restart: unless-stopped
+    environment:
+      # the chamber probe's remote I/O module - the device emulator's oven-io line (port 5022, setup.py)
+      PROBE_IO_HOST: device-emulator
+    depends_on:
+      - device-emulator
     networks:
       - nexus-edge-demo-network
 
@@ -411,4 +411,4 @@ networks:
 
 volumes:
   edgex-db-data:
-  modbus-sim-data:
+  device-emulator-data:

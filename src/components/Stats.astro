@@ -2,7 +2,50 @@
 // The visits' statistics (Umami on our own server, 2026-12-01): its tracker on every page of the site and the
 // docs - no cookies, no IP address kept (the privacy notice). Only when both PUBLIC_UMAMI_SRC and
 // PUBLIC_UMAMI_WEBSITE_ID are set (deploy.sh / the server's .env); else nothing.
+//
+// Two click events (2026-12-22), counted the same anonymous way as the page views - one delegated listener,
+// so every link of a kind counts, the ones added later too:
+//   demo-open  a link into the demo: from (this page's path), place (header / main / footer), target (the
+//              demo's page, its hash route)
+//   outbound   a link to the core's repository, the author's GitHub / LinkedIn, the e-mail, or any other GitHub
+//              page: to (repo / author-github / linkedin / email / github), from
+// Nothing of the visitor goes with them - only which link was taken and where it was.
 const src = import.meta.env.PUBLIC_UMAMI_SRC as string | undefined;
 const id = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID as string | undefined;
+const links = {
+  demo: ((import.meta.env.PUBLIC_DEMO_URL as string | undefined) ?? "").replace(/\/$/, ""),
+  repo: ((import.meta.env.PUBLIC_CORE_REPO_URL as string | undefined) ?? "").replace(/\/$/, ""),
+  authorGithub: ((import.meta.env.PUBLIC_AUTHOR_GITHUB_URL as string | undefined) ?? "").replace(/\/$/, ""),
+  linkedin: ((import.meta.env.PUBLIC_AUTHOR_LINKEDIN_URL as string | undefined) ?? "").replace(/\/$/, ""),
+};
 ---
 {src && id && <script is:inline defer src={src} data-website-id={id} data-do-not-track="true" />}
+{src && id && (
+  <script is:inline define:vars={{ links }}>
+    (() => {
+      const under = (href, base) => !!base && (href === base || href.startsWith(base + "/") || href.startsWith(base + "?") || href.startsWith(base + "#"));
+      const placeOf = (a) => (a.closest("header") ? "header" : a.closest("footer") ? "footer" : "main");
+      const eventOf = (a) => {
+        const href = a.href;
+        const from = location.pathname;
+        if (under(href, links.demo)) {
+          const hash = new URL(href).hash.replace(/^#/, "");
+          return ["demo-open", { from, place: placeOf(a), target: hash || "/" }];
+        }
+        let to = "";
+        if (href.startsWith("mailto:")) to = "email";
+        else if (under(href, links.repo)) to = "repo";
+        else if (under(href, links.authorGithub)) to = "author-github";
+        else if (under(href, links.linkedin)) to = "linkedin";
+        else if (/^https:\/\/(www\.)?github\.com\//.test(href)) to = "github";
+        return to ? ["outbound", { to, from }] : null;
+      };
+      document.addEventListener("click", (ev) => {
+        const a = ev.target instanceof Element ? ev.target.closest("a[href]") : null;
+        const e = a && eventOf(a);
+        // no tracker (blocked, Do Not Track) - nothing is sent
+        if (e && window.umami && typeof window.umami.track === "function") window.umami.track(e[0], e[1]);
+      }, { capture: true });
+    })();
+  </script>
+)}

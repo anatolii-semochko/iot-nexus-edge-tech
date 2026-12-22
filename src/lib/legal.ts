@@ -79,7 +79,7 @@ export const LEGAL: Record<LegalPage, LegalText[]> = {
           title: "Website (nexus-edge.tech)",
           body: [
             "Die Website ist statisch: keine Cookies, keine Inhalte von Drittanbietern; die Schriften werden vom eigenen Server geladen. Der Webserver führt kein Zugriffsprotokoll. Die gewählte Sprache (und in der Dokumentation die helle / dunkle Darstellung) merkt sich nur Ihr Browser (Local Storage).",
-            "Besuchsstatistik: Umami auf dem eigenen Server (stats.nexus-edge.tech) zählt Seitenaufrufe - Seite, Zeitpunkt, die Seite, von der Sie kamen, Browser, System, Gerätetyp, Bildschirmgröße, Sprache und das aus der IP-Adresse abgeleitete Land. Ohne Cookies; die IP-Adresse wird nicht gespeichert (sie geht nur in eine täglich wechselnde, nicht umkehrbare Kennung ein), keine Weitergabe an Dritte; eine \"Do Not Track\"-Einstellung Ihres Browsers wird beachtet.",
+            "Besuchsstatistik: Umami auf dem eigenen Server (stats.nexus-edge.tech) zählt Seitenaufrufe - Seite, Zeitpunkt, die Seite, von der Sie kamen, Browser, System, Gerätetyp, Bildschirmgröße, Sprache sowie Land, Region und Stadt, die aus der IP-Adresse abgeleitet werden. Außerdem zählt sie Klicks auf Links zur Demo, zum Code-Repository, zu den Profilen des Autors und zur E-Mail-Adresse: welcher Link, auf welcher Seite. Ohne Cookies; die IP-Adresse wird nicht gespeichert (sie geht nur in eine täglich wechselnde, nicht umkehrbare Kennung ein), keine Weitergabe an Dritte; eine \"Do Not Track\"-Einstellung Ihres Browsers wird beachtet.",
           ],
         },
         {
@@ -121,7 +121,7 @@ export const LEGAL: Record<LegalPage, LegalText[]> = {
           title: "The site (nexus-edge.tech)",
           body: [
             "The site is static: no cookies, no third-party content; the fonts come from this server. The web server keeps no access log. The language you chose (and in the docs the light / dark theme) is remembered by your browser only (local storage).",
-            "Visit statistics: Umami on our own server (stats.nexus-edge.tech) counts the page views - the page, the time, the page you came from, the browser, the system, the device type, the screen size, the language and the country derived from the IP address. No cookies; the IP address is not stored (it only goes into a daily changing, irreversible identifier), nothing is passed on; your browser's \"Do Not Track\" setting is respected.",
+            "Visit statistics: Umami on our own server (stats.nexus-edge.tech) counts the page views - the page, the time, the page you came from, the browser, the system, the device type, the screen size, the language, and the country, region and city derived from the IP address. It also counts clicks on links to the demo, the code repository, the author's profiles and the e-mail address: which link, on which page. No cookies; the IP address is not stored (it only goes into a daily changing, irreversible identifier), nothing is passed on; your browser's \"Do Not Track\" setting is respected.",
           ],
         },
         {

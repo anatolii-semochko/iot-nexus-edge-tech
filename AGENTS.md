@@ -381,7 +381,11 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   (>= 14 days); a failed run - GitHub's e-mail to the account that last changed the schedule. It runs from
   the default branch (`main`); the addresses - repository variables `UPTIME_*`.
 - The link preview and the icons (2026-11-07): `public/og-image.png` (1200 x 630 - the logo, the name, the
-  layers picture; its source in `ne-development/images/current/tech/og/`), `favicon.ico` (16 / 32 / 48) and
+  layers picture; since 2026-12-22 the stairs of `layers-stack-3d.png` larger, filling the right half; its
+  source in `ne-development/images/current/tech/og/`, the earlier one in `prev-versions/tech/og/`).
+  `public/og-demo.png` - the demo's link preview picture (the live demo card); the demo's UI build names it
+  (`LINK_PREVIEW_*` in `demo/.env`, the URL and the image set by `deploy.sh` from the domains; the core's
+  `vite.config.mjs` `linkPreview` writes the og / twitter tags), `favicon.ico` (16 / 32 / 48) and
   `apple-touch-icon.png` (180) from the 3D logo; `og:image` / `twitter:image` in `layouts/Site.astro` and in
   Starlight's `head` (astro.config.mjs) - absolute, by `SITE_URL`.
 - Search engines (2026-10-31): closed unless `PUBLIC_SEARCH_INDEXING=on`

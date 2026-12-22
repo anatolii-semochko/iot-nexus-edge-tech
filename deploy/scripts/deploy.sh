@@ -71,7 +71,10 @@ if [ "${SEARCH_INDEXING:-off}" = "on" ]; then ROBOTS_TAG="all"; else ROBOTS_TAG=
 # the visits' statistics (Umami): its address and its tracker for the demo's UI build
 STATS_DOMAIN=${STATS_DOMAIN:-stats.$SITE_DOMAIN}
 UMAMI_SRC="https://$STATS_DOMAIN/script.js"
-export SITE_DOMAIN DEMO_DOMAIN STATS_DOMAIN ACME_EMAIL ROBOTS_TAG UMAMI_SRC
+# the demo's link preview (Open Graph tags in its UI build): its own address and the picture the site serves
+LINK_PREVIEW_URL="https://$DEMO_DOMAIN/"
+LINK_PREVIEW_IMAGE="https://$SITE_DOMAIN/og-demo.png"
+export SITE_DOMAIN DEMO_DOMAIN STATS_DOMAIN ACME_EMAIL ROBOTS_TAG UMAMI_SRC LINK_PREVIEW_URL LINK_PREVIEW_IMAGE
 COMPOSE=(docker compose -f docker-compose.yml -f docker-compose.edgex.yml -f ../deploy/docker-compose.prod.yml)
 "${COMPOSE[@]}" build
 # Services the compose files no longer have - removed by name before the stack comes up (never --remove-orphans:

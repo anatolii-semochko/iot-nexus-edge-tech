@@ -35,7 +35,9 @@ services:
       - /run
     environment:
       POSTGRES_DB: edgex_db
-      POSTGRES_PASSWORD: postgres
+      # EDGEX_DB_PASSWORD (.env) - EdgeX's own services in its non-secure mode (no secret store) connect with
+      # their built-in credentials, so it stays EdgeX's default; the database is on the stack's network only
+      POSTGRES_PASSWORD: ${EDGEX_DB_PASSWORD}
     volumes:
       - edgex-db-data:/var/lib/postgresql/data
     networks:

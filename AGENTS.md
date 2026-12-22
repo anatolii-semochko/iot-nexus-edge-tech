@@ -90,9 +90,9 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   tracker (`components/Stats.astro` on the site and in the docs, the core's UI `index.html` for the demo) only
   when `PUBLIC_UMAMI_WEBSITE_ID` / `UMAMI_DEMO_WEBSITE_ID` are set (Umami's Settings -> Websites); Do Not Track
   respected; the privacy notice names it. Setup - `deploy/README.md` 6a.
-- Hosting: the static build on the demo's VPS behind Caddy (Contabo, EU); DNS - the
-  registrar NIC.UA (ns10-12.uadns.com, records in its cabinet - no Cloudflare). The demo NE - a small EU VPS, only its
-  UI exposed.
+- Hosting: the static build on the demo's VPS behind Caddy (a KVM VPS in the EU - the provider is named in the
+  privacy notice, `src/lib/legal.ts`); DNS - A / AAAA records at the domain's registrar (no proxy). Only the
+  demo's UI is exposed.
 - Domains: `nexus-edge.tech` (site), `nexus-edge.tech/docs` (docs),
   `demo.nexus-edge.tech` (live panels).
 
@@ -712,7 +712,7 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
 
 ## Production deployment (2026-10-21)
 
-`deploy/` - one server (any KVM VPS with Ubuntu 24.04; chosen 2026-11-01 - Contabo Cloud VPS 4, 12 months) runs the site and
+`deploy/` - one server (any KVM VPS with Ubuntu 24.04; 4 vCPU / 8 GB, chosen 2026-11-01) runs the site and
 the demo behind Caddy (HTTPS, automatic certificates; the only thing on the
 host's ports): `docker-compose.prod.yml` (the demo compose's production
 override - no host ports, restart unless-stopped, the caddy service),

@@ -1,7 +1,7 @@
 # Production deployment - nexus-edge.tech and its demo
 
 One server - any KVM VPS with Ubuntu 24.04, 4 vCPU, 8 GB RAM, 40+ GB disk
-(chosen 2026-11-01: Contabo Cloud VPS 4, EU; iot AGENTS_TO_DO.md) runs both: the static site and the demo stack
+(in the EU - the privacy notice names the provider) runs both: the static site and the demo stack
 (nexus-edge + the aquarium + the demo - the same compose files as on the
 laptop) behind Caddy - HTTPS with automatic certificates, the only thing
 published on the host (80 / 443). The processes run continuously; the
@@ -19,11 +19,11 @@ Ledger's journal, the learning and the AI's daily report accumulate.
 
 ## 1. The server and the names
 
-1. Order the VPS (Contabo: Cloud VPS 4, region European Union, image
-   Ubuntu 24.04, your SSH public key under "Login & password"). Note its
+1. Order the VPS (a region in the European Union, image Ubuntu 24.04,
+   your SSH public key for root login). Note its
    IPv4 (and IPv6 - only if `ip -6 addr` on the server shows a global
    address). The stack needs ~1 GB RAM running; the 8 GB are for the builds.
-2. DNS of `nexus-edge.tech` (at the registrar - NIC.UA, ns10-12.uadns.com; or Cloudflare in "DNS only"
+2. DNS of `nexus-edge.tech` (at the registrar's DNS, or Cloudflare in "DNS only"
    mode): A records (AAAA if there is IPv6) for `@`, `www`, `demo` -> the
    server. Caddy gets the certificates once they resolve.
 

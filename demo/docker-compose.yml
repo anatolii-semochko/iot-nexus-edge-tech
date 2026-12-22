@@ -242,6 +242,10 @@ services:
         VITE_UMAMI_WEBSITE_ID: ${UMAMI_DEMO_WEBSITE_ID:-}
         VITE_HOME_URL: ${HOME_URL:-}
         VITE_HOME_LANGS: ${HOME_LANGS:-}
+        VITE_LINK_PREVIEW_TITLE: ${LINK_PREVIEW_TITLE:-}
+        VITE_LINK_PREVIEW_DESCRIPTION: ${LINK_PREVIEW_DESCRIPTION:-}
+        VITE_LINK_PREVIEW_URL: ${LINK_PREVIEW_URL:-}
+        VITE_LINK_PREVIEW_IMAGE: ${LINK_PREVIEW_IMAGE:-}
     container_name: nexus-edge-demo-ui
     restart: unless-stopped
     env_file: .env

@@ -14,7 +14,7 @@ BASE_DIR=/opt/nexus-edge
 
 apt-get update
 DEBIAN_FRONTEND=noninteractive apt-get -y upgrade
-DEBIAN_FRONTEND=noninteractive apt-get -y install ca-certificates curl git ufw fail2ban unattended-upgrades
+DEBIAN_FRONTEND=noninteractive apt-get -y install ca-certificates curl git rsync ufw fail2ban unattended-upgrades
 dpkg-reconfigure -f noninteractive unattended-upgrades
 
 # firewall: SSH, HTTP, HTTPS (HTTP/3 too)

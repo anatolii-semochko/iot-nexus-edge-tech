@@ -10,6 +10,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import LangMemory from "../components/LangMemory.astro";
 import Stats from "../components/Stats.astro";
+import { OG_IMAGE_PATH } from "../lib/ogImage.mjs";
 import { DEFAULT_LOCALE, localesOf, localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import { searchIndexing } from "../lib/indexing";
@@ -49,7 +50,7 @@ const ogLocale: Record<Locale, string> = { en: "en_US", es: "es_ES", de: "de_DE"
 const ogW = ogImage ? Math.min(1200, ogImage.width) : 1200;
 const ogH = ogImage ? Math.round((ogImage.height * ogW) / ogImage.width) : 630;
 const og = ogImage ? await getImage({ src: ogImage, width: ogW, format: "jpeg", quality: 82 }) : null;
-const ogImageUrl = new URL(og ? og.src : "/og-image.png", site).href;
+const ogImageUrl = new URL(og ? og.src : OG_IMAGE_PATH, site).href;
 // the sections above the page in the breadcrumbs (the ones with a page of their own; 2026-12-01)
 const SECTION_NAMES: Record<string, string> = {
   "/solutions/": s.nav.solutions,

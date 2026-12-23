@@ -8,6 +8,7 @@ import { loadEnv } from "vite";
 import path from "node:path";
 import { guideSidebar } from "./src/lib/guideSidebar.mjs";
 import { writtenIn } from "./src/i18n/coverage.mjs";
+import { OG_IMAGE_PATH } from "./src/lib/ogImage.mjs";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 
@@ -57,6 +58,9 @@ const guideLastmod = (url) => {
 
 export default defineConfig({
   site,
+  // the build's folder: dist by default; the server's deploy builds into another one (SITE_OUT_DIR) and then
+  // syncs it into dist, which Caddy serves - no page missing while the site builds (2026-12-22)
+  outDir: process.env.SITE_OUT_DIR || "./dist",
   // pages moved in the user guide - the old addresses (bookmarks, search engines) land on the new ones
   // (2026-12-17: Live Events became the Communication page's Events tab, under Devices)
   redirects: Object.fromEntries(
@@ -90,10 +94,10 @@ export default defineConfig({
       head: [
         { tag: "link", attrs: { rel: "icon", href: "/favicon.ico", sizes: "48x48" } },
         { tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } },
-        { tag: "meta", attrs: { property: "og:image", content: new URL("/og-image.png", site).href } },
+        { tag: "meta", attrs: { property: "og:image", content: new URL(OG_IMAGE_PATH, site).href } },
         { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
         { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
-        { tag: "meta", attrs: { name: "twitter:image", content: new URL("/og-image.png", site).href } },
+        { tag: "meta", attrs: { name: "twitter:image", content: new URL(OG_IMAGE_PATH, site).href } },
         ...(searchIndexing ? [] : [{ tag: "meta", attrs: { name: "robots", content: "noindex, nofollow" } }]),
       ],
       social: process.env.PUBLIC_CORE_REPO_URL ? [{ icon: "github", label: "GitHub", href: process.env.PUBLIC_CORE_REPO_URL }] : [],

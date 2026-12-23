@@ -56,8 +56,20 @@ www.{$SITE_DOMAIN} {
 	# none): its own scripts and the early inline ones (index.html - the theme, the stats' loader), the stats'
 	# tracker; its live feed (WebSocket) on its own host; images incl. data: (inlined) and blob: (uploads previewed)
 	header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://{$STATS_DOMAIN}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' wss://{http.request.host} https://{$STATS_DOMAIN}; worker-src 'self' blob:; manifest-src 'self'; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+	# closed to crawlers, but open to the link preview bots (2026-12-23): LinkedIn and the others read robots.txt
+	# before they read the og tags - with "Disallow: /" a shared demo link had no preview; X-Robots-Tag above still
+	# keeps it out of the search results
 	handle /robots.txt {
-		respond "User-agent: *
+		respond "User-agent: LinkedInBot
+User-agent: facebookexternalhit
+User-agent: Twitterbot
+User-agent: Slackbot
+User-agent: TelegramBot
+User-agent: WhatsApp
+User-agent: Discordbot
+Allow: /
+
+User-agent: *
 Disallow: /
 " 200
 	}

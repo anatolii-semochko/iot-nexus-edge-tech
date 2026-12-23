@@ -386,6 +386,8 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
 - The link preview and the icons (2026-11-07): `public/og-image.png` (1200 x 630 - the logo, the name, the
   layers picture; since 2026-12-22 the stairs of `layers-stack-3d.png` larger (stretched up a little, no sparkle), filling the right half, the subtitle on one line; its
   source in `ne-development/images/current/tech/og/`, the earlier one in `prev-versions/tech/og/`).
+  Its address in the meta tags carries a version (`src/lib/ogImage.mjs`, `?v=<date>`): the social sites cache a
+  picture by its address, so a new `og-image.png` needs a new version there (2026-12-23).
   `public/og-demo.png` - the demo's link preview picture (the live demo card); the demo's UI build names it
   (`LINK_PREVIEW_*` in `demo/.env`, the URL and the image set by `deploy.sh` from the domains; the core's
   `vite.config.mjs` `linkPreview` writes the og / twitter tags), `favicon.ico` (16 / 32 / 48) and

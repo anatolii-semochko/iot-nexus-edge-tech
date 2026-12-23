@@ -23,7 +23,8 @@ ve, qué páginas, cuántos tokens de IA al día para todos los visitantes. Cada
 navegador tiene su propia sesión de invitado; las elecciones del visitante
 (idioma, tema) quedan en su navegador; el invitado no cambia nada.
 
-El visitante de la demo ve el tiempo y los acuarios - solo el Panel, sin menú.
+El visitante de la demo ve la energía, la calefacción, el taller de mecanizado, los
+acuarios y el tiempo - solo el Panel, sin menú.
 
 **[Abrir la demo como invitado](demo:?account=visitor)**
 

@@ -23,8 +23,8 @@ sieht, welche Seiten, wie viele KI-Tokens am Tag für alle Besucher. Jeder
 Browser hat seine eigene Gastsitzung; die Wahl des Besuchers (Sprache, Thema)
 bleibt in seinem Browser; der Gast ändert nichts.
 
-Der Besucher der Demo sieht das Wetter und die Aquarien - nur das Dashboard,
-ohne Menü.
+Der Besucher der Demo sieht die Energie, die Heizung, die Metallbearbeitung, die
+Aquarien und das Wetter - nur das Dashboard, ohne Menü.
 
 **[Demo als Gast öffnen](demo:?account=visitor)**
 

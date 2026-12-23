@@ -449,8 +449,9 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   weather viewed), Aquarium keeper, Owner (everything viewed, no
   simulation), Engineer (everything configured, the simulation, library,
   backups), Administrator (built in). The guest's package - view only, each
-  with a link name for the site: Guest - Visitor (`visitor`: the weather and
-  the aquariums only - the visitors' start), Energy operator (`energy`),
+  with a link name for the site: Guest - Visitor (`visitor`: the energy, the
+  heating, the metal shop, the aquariums and the weather, the Dashboard only - the visitors' start; the
+  energy and the heating since 2026-12-23, demo migration 104), Energy operator (`energy`),
   Heating operator (`heating`), Owner (`owner`), Engineer (`engineer` - with
   the simulation), Administrator (`admin` - everything viewed, the Users and
   the Service pages too - a visitor sees the functions; a real system gives

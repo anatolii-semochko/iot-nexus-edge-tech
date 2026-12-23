@@ -24,8 +24,8 @@ pages, how many AI tokens a day for all the visitors. Each browser has its own
 guest session; the visitor's choices (the language, the theme) stay in their
 browser; the guest changes nothing. A site may link into a chosen guest role.
 
-The demo's visitor sees the weather and the aquariums - the Dashboard only,
-with no menu.
+The demo's visitor sees the energy, the heating, the metal shop, the aquariums
+and the weather - the Dashboard only, with no menu.
 
 **[Open the demo as a guest](demo:?account=visitor)**
 

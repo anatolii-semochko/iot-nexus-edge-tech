@@ -727,7 +727,7 @@ Docker with log rotation, the `nexus` user, the GitHub deploy key),
 values; on an existing `.env` it appends the settings `.env.example` gained),
 `scripts/deploy.sh` (each deployment: the three repositories to their
 branches - re-run as its new version when the sync changed it, the site
-built in a node container with `.env.example` and the server's `.env`
+built in a node container with `.env.example` and the server's `.env` - into `dist-next/` (`SITE_OUT_DIR`), then synced into the served `dist/` (rsync: the assets, then the pages, the old files deleted last - no page missing while the site builds; 2026-12-22)
 (the public values), the stack built and started; the api and the
 orchestrator restarted when the deploy changed what they mount - the
 aquarium's / the demo's plugins, migrations, resources - the images don't

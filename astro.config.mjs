@@ -57,6 +57,9 @@ const guideLastmod = (url) => {
 
 export default defineConfig({
   site,
+  // the build's folder: dist by default; the server's deploy builds into another one (SITE_OUT_DIR) and then
+  // syncs it into dist, which Caddy serves - no page missing while the site builds (2026-12-22)
+  outDir: process.env.SITE_OUT_DIR || "./dist",
   // pages moved in the user guide - the old addresses (bookmarks, search engines) land on the new ones
   // (2026-12-17: Live Events became the Communication page's Events tab, under Devices)
   redirects: Object.fromEntries(

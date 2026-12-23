@@ -61,8 +61,22 @@ docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp "${SITE_ENV[@]}" \
   -e SITE_URL="https://$SITE_DOMAIN" -e PUBLIC_DEMO_URL="https://$DEMO_DOMAIN/" -e NEXUS_EDGE_PATH=/nexus-edge \
   -e GUIDE_LASTMOD_FILE=/site/.guide-lastmod.json -e GUIDE_PARTS=/aquarium/docs/guide -e PUBLIC_SEARCH_INDEXING="${SEARCH_INDEXING:-off}" \
   -e PUBLIC_UMAMI_SRC="https://${STATS_DOMAIN:-stats.$SITE_DOMAIN}/script.js" \
+  -e SITE_OUT_DIR=./dist-next \
   -v "$TECH:/site" -v "$BASE_DIR/nexus-edge:/nexus-edge:ro" -v "$BASE_DIR/nexus-edge-aquarium:/aquarium:ro" -w /site node:22-alpine \
-  sh -c "npm ci --no-audit --no-fund && npm run build"
+  sh -c "rm -rf dist-next && npm ci --no-audit --no-fund && npm run build"
+# the new build into dist (Caddy serves it, a bind mount - so its contents are synced, the folder itself kept):
+# the assets first, then the pages - each file replaced at once (rsync writes a temporary file and renames
+# it), the old ones deleted last; a page is never missing while the site changes (2026-12-22). A failed
+# build above stops the script (set -e) and the site stays as it was.
+mkdir -p "$TECH/dist"
+if command -v rsync >/dev/null; then
+  rsync -a --exclude='*.html' "$TECH/dist-next/" "$TECH/dist/"
+  rsync -a --delete-delay "$TECH/dist-next/" "$TECH/dist/"
+else
+  echo "NOTE: rsync missing (deploy/scripts/server-setup.sh installs it) - the site copied over"
+  cp -a "$TECH/dist-next/." "$TECH/dist/"
+fi
+rm -rf "$TECH/dist-next"
 
 # the demo stack behind Caddy
 cd "$TECH/demo"

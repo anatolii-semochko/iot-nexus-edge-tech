@@ -400,6 +400,12 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   on every page (Starlight's too, `astro.config.mjs` `head`), no sitemap
   link; in production `deploy.env` `SEARCH_INDEXING` sets it and Caddy's
   `X-Robots-Tag` (the site and the demo). No password.
+- IndexNow (2026-12-24): with `SEARCH_INDEXING=on` and `deploy.env` `INDEXNOW_KEY` set, `deploy.sh` writes
+  the key file (`/<key>.txt`) into the build and, once the new build is live, `deploy/scripts/indexnow.py`
+  sends the sitemap's new and changed pages (a page's HTML hashed without the `/_astro/` asset names) to
+  `INDEXNOW_ENDPOINT` (api.indexnow.org - Bing, Yandex, Seznam, Naver share it); the hashes of the last
+  accepted submit - `$BASE_DIR/indexnow-state.json` (the first run sends every page). A failed submit is a
+  NOTE, never a failed deploy. Google does not take IndexNow - its sitemap is submitted in Search Console.
 - `src/assets/screens/` - real NE screens (optimized by astro:assets),
   from the demo (`/capture-screens`): `dashboard`, `aquarium-panel`,
   `ai-assistant` (a showcase conversation).

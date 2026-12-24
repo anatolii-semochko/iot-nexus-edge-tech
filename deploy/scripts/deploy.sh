@@ -68,6 +68,12 @@ docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp "${SITE_ENV[@]}" \
 # the assets first, then the pages - each file replaced at once (rsync writes a temporary file and renames
 # it), the old ones deleted last; a page is never missing while the site changes (2026-12-22). A failed
 # build above stops the script (set -e) and the site stays as it was.
+# IndexNow's key file (the engines check it to trust the submit below) - into the build, so the sync keeps it
+INDEXNOW=off
+if [ "${SEARCH_INDEXING:-off}" = "on" ] && [ -n "${INDEXNOW_KEY:-}" ]; then
+  printf '%s' "$INDEXNOW_KEY" > "$TECH/dist-next/$INDEXNOW_KEY.txt"
+  INDEXNOW=on
+fi
 mkdir -p "$TECH/dist"
 if command -v rsync >/dev/null; then
   rsync -a --exclude='*.html' "$TECH/dist-next/" "$TECH/dist/"
@@ -77,6 +83,13 @@ else
   cp -a "$TECH/dist-next/." "$TECH/dist/"
 fi
 rm -rf "$TECH/dist-next"
+# the new and changed pages to the IndexNow engines (Bing, Yandex, Seznam...) - now that they are live; a
+# failure never stops the deploy (the pages go again next time)
+if [ "$INDEXNOW" = on ]; then
+  python3 "$TECH/deploy/scripts/indexnow.py" "$TECH/dist" "$BASE_DIR/indexnow-state.json" \
+    "https://$SITE_DOMAIN" "$INDEXNOW_KEY" "${INDEXNOW_ENDPOINT:-https://api.indexnow.org/indexnow}" \
+    || echo "NOTE: IndexNow submit failed - the site is deployed"
+fi
 
 # the demo stack behind Caddy
 cd "$TECH/demo"

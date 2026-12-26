@@ -14,8 +14,8 @@ the person what it needs, ahead.
 ## How it is built
 
 An aquarium is a **node tree**: the tank's controller and the modules on it,
-each with its own process (the aquarium package - a private one, built on the
-same core):
+each with its own process ([the aquarium package](https://github.com/anatolii-semochko/iot-nexus-edge-aquarium), built on the same
+core):
 
 | Tank | Its processes |
 |---|---|

@@ -99,8 +99,8 @@ Deploying is described in `deploy/README.md`: the site stays closed to search en
 - its migrations: the site, the roles, the guests and a simulated factory;
 - the EdgeX device lists.
 
-Building it needs the aquarium package's repository (`AQUARIUM_PATH`), which is private; the live result is
-open to anyone. Details are in `demo/README.md`.
+Building it needs the aquarium package's repository beside this one (`AQUARIUM_PATH`):
+[iot-nexus-edge-aquarium](https://github.com/anatolii-semochko/iot-nexus-edge-aquarium). Details are in `demo/README.md`.
 
 ## Repository map
 

@@ -134,6 +134,28 @@ export const uk: ProtocolsContent = {
         ],
       },
     ],
+    equipment: {
+      eyebrow: "Обладнання",
+      title: "Хто говорить Modbus у справжній шафі",
+      lead: "П'ять типових пристроїв, від лічильника до PLC. Чотири з них стоять за нашим демо: його лічильники відповідають за картами регістрів саме цих моделей.",
+      demoLabel: "У демо",
+      photoLabel: "Фото",
+      makerLabel: "Сторінка виробника",
+      libraryLabel: "У Бібліотеці",
+      items: [
+        { key: "umg604", kind: "Аналізатор мережі на вводі", text: "Віддає напруги, частоту, потужність та енергію вводу через Modbus TCP, порт 502. Водночас це шлюз: до пристроїв RTU на його порту RS-485 можна дістатися через Ethernet. Лічильник вводу в демо відповідає його регістрами." },
+        { key: "umg96", kind: "Аналізатор енергії на дверцята щита", text: "Класичний випадок для однієї лінії RS-485: по лічильнику на кімнату чи фідер, у кожного своя адреса. Лічильники приміщень у демо стоять саме на такій лінії і мають карту регістрів цієї моделі." },
+        { key: "tripower", kind: "Трифазний сонячний інвертор, 10 кВт", text: "Підтримує власний профіль Modbus від SMA і SunSpec. З заводу інтерфейс вимкнено: спершу його вмикають, а порт 502 тримають за брандмауером. За цією моделлю зроблено блоки PV у демо; їхні значення поки симулюються, без шини." },
+        { key: "mgate", kind: "Шлюз між RS-485 та Ethernet", text: "Перетворює послідовну лінію, де до 31 пристрою, на Modbus TCP. Простий сервер послідовних портів лише передає кадри RTU через TCP: так під'єднано лічильники приміщень у демо, і клієнта тоді налаштовують на RTU over TCP. Для нових проєктів Moxa радить наступника, MB3170-G2." },
+        { key: "openplc", kind: "PLC з відкритим кодом", text: "Виконує програми IEC 61131-3 на звичайних комп'ютерах. У демо він керує сушильною піччю: програма вгорі тримає температуру, а Nexus Edge пише уставку й читає стан через Modbus TCP." },
+      ],
+      shot: {
+        name: "communication-buses",
+        to: "/docs/platform/devices/communication/",
+        alt: "Сторінка Communication у демо: шини, їхні адреси, стан, лічильники запитів і відповідей, кількість пристроїв",
+        caption: "Те саме обладнання з боку Nexus Edge - сторінка Communication у демо: лічильники приміщень на RS-485, лічильник вводу і PLC печі, для кожної лінії видно час відповіді й помилки. Позначка «Emulated» стоїть там, де замість заліза відповідає емулятор пристроїв.",
+      },
+    },
     frames: {
       rtu: "Modbus RTU",
       tcp: "Modbus TCP",
@@ -175,7 +197,7 @@ export const uk: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Джерела",
-    sources: [SOURCES.modbusSpecs, SOURCES.modbusApp, SOURCES.modbusSerial, SOURCES.modbusTcp, SOURCES.tiRs485, SOURCES.modbusLib, SOURCES.openplc, SOURCES.edgexDevice],
+    sources: [SOURCES.modbusSpecs, SOURCES.modbusApp, SOURCES.modbusSerial, SOURCES.modbusTcp, SOURCES.tiRs485, SOURCES.modbusLib, SOURCES.openplc, SOURCES.edgexDevice, SOURCES.umg604, SOURCES.umg96, SOURCES.tripower, SOURCES.mgate, SOURCES.autonomy],
   },
   mqtt: {
     title: "MQTT і Sparkplug B",

@@ -134,6 +134,28 @@ export const de: ProtocolsContent = {
         ],
       },
     ],
+    equipment: {
+      eyebrow: "Geräte",
+      title: "Wer im echten Schaltschrank Modbus spricht",
+      lead: "Fünf typische Geräte, vom Zähler bis zur SPS. Vier davon stehen hinter der Demo: Ihre Zähler antworten mit den Registertabellen genau dieser Modelle.",
+      demoLabel: "In der Demo",
+      photoLabel: "Foto",
+      makerLabel: "Seite des Herstellers",
+      libraryLabel: "In der Bibliothek",
+      items: [
+        { key: "umg604", kind: "Netzanalysator am Netzanschluss", text: "Liefert Spannungen, Frequenz, Leistung und Energie des Anschlusses über Modbus TCP, Port 502. Zugleich ist er ein Gateway: RTU-Geräte an seinem RS-485-Port sind über sein Ethernet erreichbar. Der Netzzähler der Demo antwortet mit seinen Registern." },
+        { key: "umg96", kind: "Energieanalysator für die Schaltschranktür", text: "Der klassische Fall für eine RS-485-Leitung: ein Zähler pro Raum oder Abgang, jeder mit eigener Adresse. Die Raumzähler der Demo hängen an so einer Leitung und folgen der Registertabelle dieses Modells." },
+        { key: "tripower", kind: "Dreiphasiger Solarwechselrichter, 10 kW", text: "Spricht das Modbus-Profil von SMA und SunSpec. Ab Werk ist die Schnittstelle aus: erst einschalten und Port 502 hinter einer Firewall halten. Die PV-Blöcke der Demo sind ihm nachgebildet; ihre Werte werden vorerst simuliert, ohne Bus." },
+        { key: "mgate", kind: "Gateway zwischen RS-485 und Ethernet", text: "Macht aus einer seriellen Leitung mit bis zu 31 Geräten Modbus TCP. Ein einfacher serieller Geräteserver reicht RTU-Frames nur über TCP durch - so sind die Raumzähler der Demo angebunden, und der Client muss auf RTU over TCP stehen. Für neue Projekte empfiehlt Moxa den Nachfolger MB3170-G2." },
+        { key: "openplc", kind: "Quelloffene SPS", text: "Führt Programme nach IEC 61131-3 auf gewöhnlichen Rechnern aus. In der Demo regelt sie den Trockenofen: Das Programm oben hält die Temperatur, Nexus Edge schreibt den Sollwert und liest den Zustand über Modbus TCP." },
+      ],
+      shot: {
+        name: "communication-buses",
+        to: "/docs/platform/devices/communication/",
+        alt: "Die Seite Communication der Demo: die Busse mit Adresse, Zustand, Zählern für Anfragen und Antworten und der Zahl der Geräte",
+        caption: "Dieselben Geräte aus Sicht von Nexus Edge - die Seite Communication der Demo: die Raumzähler an RS-485, der Netzzähler und die SPS des Ofens, jede Verbindung mit Antwortzeit und Fehlern. „Emulated“ steht dort, wo statt der Hardware der Geräteemulator antwortet.",
+      },
+    },
     frames: {
       rtu: "Modbus RTU",
       tcp: "Modbus TCP",
@@ -175,7 +197,7 @@ export const de: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Quellen",
-    sources: [SOURCES.modbusSpecs, SOURCES.modbusApp, SOURCES.modbusSerial, SOURCES.modbusTcp, SOURCES.tiRs485, SOURCES.modbusLib, SOURCES.openplc, SOURCES.edgexDevice],
+    sources: [SOURCES.modbusSpecs, SOURCES.modbusApp, SOURCES.modbusSerial, SOURCES.modbusTcp, SOURCES.tiRs485, SOURCES.modbusLib, SOURCES.openplc, SOURCES.edgexDevice, SOURCES.umg604, SOURCES.umg96, SOURCES.tripower, SOURCES.mgate, SOURCES.autonomy],
   },
   mqtt: {
     title: "MQTT und Sparkplug B",

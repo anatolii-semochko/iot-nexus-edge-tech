@@ -134,6 +134,28 @@ export const en: ProtocolsContent = {
         ],
       },
     ],
+    equipment: {
+      eyebrow: "Equipment",
+      title: "What speaks Modbus in a real cabinet",
+      lead: "Five typical devices, from the meter to the PLC. Four of them stand behind the demo: its meters answer with the register maps of these very models.",
+      demoLabel: "In the demo",
+      photoLabel: "Photo",
+      makerLabel: "Maker's page",
+      libraryLabel: "In the Library",
+      items: [
+        { key: "umg604", kind: "Power analyser at the grid connection", text: "Voltages, frequency, power and energy of the site's supply over Modbus TCP, port 502. It is also a gateway: RTU devices on its RS-485 port are reached through its Ethernet. The demo's grid meter answers with its registers." },
+        { key: "umg96", kind: "Energy analyser for a panel door", text: "The classic case for one RS-485 line: a meter per room or per feeder, each with its own unit id. The demo's room meters stand on such a line and follow this model's register map." },
+        { key: "tripower", kind: "Three-phase solar inverter, 10 kW", text: "Speaks SMA's own Modbus profile and SunSpec. The interface is off by default: enable it first, and keep port 502 behind a firewall. The demo's PV blocks are modelled on it; their values are simulated for now, without a bus." },
+        { key: "mgate", kind: "Gateway between RS-485 and Ethernet", text: "Turns a serial line of up to 31 devices into Modbus TCP. A plain serial server only passes RTU frames through TCP - that is how the demo's room meters are connected, and the client must be set to RTU over TCP. For new projects Moxa recommends the successor, MB3170-G2." },
+        { key: "openplc", kind: "Open-source PLC", text: "Runs IEC 61131-3 programs on ordinary computers. In the demo it controls the drying oven: the program above holds the temperature, Nexus Edge writes the set point and reads the state over Modbus TCP." },
+      ],
+      shot: {
+        name: "communication-buses",
+        to: "/docs/platform/devices/communication/",
+        alt: "The Communication page of the demo: the buses with their links, state, counters of requests and answers, and the number of devices",
+        caption: "The same equipment from Nexus Edge's side - the demo's Communication page: the room meters on RS-485, the grid meter and the oven's PLC, each link with its answer time and errors. \"Emulated\" marks the lines where the device emulator answers in place of the hardware.",
+      },
+    },
     frames: {
       rtu: "Modbus RTU",
       tcp: "Modbus TCP",
@@ -175,7 +197,7 @@ export const en: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Sources",
-    sources: [SOURCES.modbusSpecs, SOURCES.modbusApp, SOURCES.modbusSerial, SOURCES.modbusTcp, SOURCES.tiRs485, SOURCES.modbusLib, SOURCES.openplc, SOURCES.edgexDevice],
+    sources: [SOURCES.modbusSpecs, SOURCES.modbusApp, SOURCES.modbusSerial, SOURCES.modbusTcp, SOURCES.tiRs485, SOURCES.modbusLib, SOURCES.openplc, SOURCES.edgexDevice, SOURCES.umg604, SOURCES.umg96, SOURCES.tripower, SOURCES.mgate, SOURCES.autonomy],
   },
   mqtt: {
     title: "MQTT and Sparkplug B",

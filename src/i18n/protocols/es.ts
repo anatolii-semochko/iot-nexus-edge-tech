@@ -134,6 +134,28 @@ export const es: ProtocolsContent = {
         ],
       },
     ],
+    equipment: {
+      eyebrow: "Equipos",
+      title: "Quién habla Modbus en un armario real",
+      lead: "Cinco equipos típicos, del contador al PLC. Cuatro de ellos están detrás de la demo: sus contadores responden con los mapas de registros de estos mismos modelos.",
+      demoLabel: "En la demo",
+      photoLabel: "Foto",
+      makerLabel: "Página del fabricante",
+      libraryLabel: "En la Biblioteca",
+      items: [
+        { key: "umg604", kind: "Analizador de red en la acometida", text: "Entrega las tensiones, la frecuencia, la potencia y la energía de la acometida por Modbus TCP, puerto 502. También es una pasarela: a los equipos RTU de su puerto RS-485 se llega por su Ethernet. El contador de red de la demo responde con sus registros." },
+        { key: "umg96", kind: "Analizador de energía para la puerta del cuadro", text: "El caso clásico de una línea RS-485: un contador por sala o por salida, cada uno con su dirección. Los contadores de las salas de la demo están en una línea así y siguen el mapa de registros de este modelo." },
+        { key: "tripower", kind: "Inversor solar trifásico, 10 kW", text: "Habla el perfil Modbus propio de SMA y SunSpec. La interfaz viene desactivada de fábrica: primero hay que activarla y dejar el puerto 502 detrás de un cortafuegos. Los bloques fotovoltaicos de la demo siguen este modelo; de momento sus valores se simulan, sin bus." },
+        { key: "mgate", kind: "Pasarela entre RS-485 y Ethernet", text: "Convierte una línea serie de hasta 31 equipos en Modbus TCP. Un servidor serie sencillo solo pasa las tramas RTU por TCP: así se conectan los contadores de las salas de la demo, y el cliente debe configurarse como RTU over TCP. Para proyectos nuevos Moxa recomienda su sucesor, el MB3170-G2." },
+        { key: "openplc", kind: "PLC de código abierto", text: "Ejecuta programas IEC 61131-3 en ordenadores corrientes. En la demo controla el horno de secado: el programa de arriba mantiene la temperatura, y Nexus Edge escribe la consigna y lee el estado por Modbus TCP." },
+      ],
+      shot: {
+        name: "communication-buses",
+        to: "/docs/platform/devices/communication/",
+        alt: "La página Communication de la demo: los buses con su dirección, estado, contadores de peticiones y respuestas y número de equipos",
+        caption: "Los mismos equipos vistos desde Nexus Edge - la página Communication de la demo: los contadores de las salas en RS-485, el contador de red y el PLC del horno, cada enlace con su tiempo de respuesta y sus errores. «Emulated» marca las líneas en las que responde el emulador de equipos en lugar del hardware.",
+      },
+    },
     frames: {
       rtu: "Modbus RTU",
       tcp: "Modbus TCP",
@@ -175,7 +197,7 @@ export const es: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Fuentes",
-    sources: [SOURCES.modbusSpecs, SOURCES.modbusApp, SOURCES.modbusSerial, SOURCES.modbusTcp, SOURCES.tiRs485, SOURCES.modbusLib, SOURCES.openplc, SOURCES.edgexDevice],
+    sources: [SOURCES.modbusSpecs, SOURCES.modbusApp, SOURCES.modbusSerial, SOURCES.modbusTcp, SOURCES.tiRs485, SOURCES.modbusLib, SOURCES.openplc, SOURCES.edgexDevice, SOURCES.umg604, SOURCES.umg96, SOURCES.tripower, SOURCES.mgate, SOURCES.autonomy],
   },
   mqtt: {
     title: "MQTT y Sparkplug B",

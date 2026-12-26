@@ -447,6 +447,28 @@ export const es: ProtocolsContent = {
         ],
       },
     ],
+    equipment: {
+      eyebrow: "Equipos",
+      title: "Qué hay en un bus CAN",
+      lead: "Nuestra propia placa, una herramienta para escuchar el bus y un controlador industrial: tres equipos que se encuentran en un solo par de hilos.",
+      demoLabel: "En la demo",
+      photoLabel: "Foto",
+      makerLabel: "Página del fabricante",
+      libraryLabel: "En la Biblioteca",
+      ownLabel: "Nuestra placa",
+      ownLinkLabel: "La historia de la placa",
+      items: [
+        { key: "controlNode", kind: "Raspberry Pi con interfaz CAN y nodo de control", text: "Dos nodos de un mismo bus en una placa: la Raspberry Pi habla CAN a través del controlador MCP2515, y la Blue Pill (STM32) de al lado tiene su propio CAN; cada uno lleva su transceptor, el chip que maneja el par de hilos. El bus va a 500 kbit/s y el nodo habla CANopen. En la foto, el primer ejemplar, montado en una placa perforada." },
+        { key: "pcanUsb", kind: "Adaptador USB para ver el bus", text: "Lo primero que se saca cuando el bus calla: muestra cada trama en el ordenador y envía tramas de prueba, de 5 kbit/s a 1 Mbit/s. En Linux el controlador ya viene en el núcleo, y el adaptador aparece como una interfaz CAN normal (SocketCAN). Hay una versión con aislamiento galvánico: junto a variadores compensa." },
+        { key: "wago837", kind: "Controlador CANopen con módulos de E/S", text: "Un PLC pequeño y un nodo CANopen en uno: hasta 64 módulos de E/S a su lado, un programa IEC 61131-3 dentro, 32 PDO en cada sentido y el node-ID en interruptores DIP. Un maestro lo configura con su archivo EDS y lo arranca con NMT, como se explica en la sección de CANopen." },
+      ],
+      shot: {
+        name: "communication-emulator",
+        to: "/docs/platform/devices/communication/",
+        alt: "La página Communication de la demo: el bus CAN desplegado con sus dos nodos - el controlador del compresor y la luz del acuario - y sus dispositivos",
+        caption: "Un bus CAN visto desde Nexus Edge - la página Communication de la demo: el nodo 5 es el controlador del compresor de aire y el nodo 10, la luz del acuario, ambos con CANopen. Aquí los interpreta el emulador de equipos, y a cada uno se le puede ordenar que deje de responder para ver cómo reacciona la instalación.",
+      },
+    },
     canframe: {
       identifier: "Identificador",
       data: "Datos",
@@ -482,6 +504,6 @@ export const es: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Fuentes",
-    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory, SOURCES.edgexDevice],
+    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory, SOURCES.edgexDevice, SOURCES.pcanUsb, SOURCES.peakLinux, SOURCES.wago837],
   },
 };

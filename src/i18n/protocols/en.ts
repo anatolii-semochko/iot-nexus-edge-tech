@@ -447,6 +447,28 @@ export const en: ProtocolsContent = {
         ],
       },
     ],
+    equipment: {
+      eyebrow: "Equipment",
+      title: "What stands on a CAN bus",
+      lead: "Our own board, a tool to listen to the bus and an industrial controller - three devices that meet on one pair of wires.",
+      demoLabel: "In the demo",
+      photoLabel: "Photo",
+      makerLabel: "Maker's page",
+      libraryLabel: "In the Library",
+      ownLabel: "Our board",
+      ownLinkLabel: "The board's story",
+      items: [
+        { key: "controlNode", kind: "Raspberry Pi with a CAN interface and a control node", text: "Two nodes of one bus on one board: the Raspberry Pi speaks CAN through an MCP2515 controller, the Blue Pill (STM32) beside it has CAN of its own; each has a transceiver, the chip that drives the pair. The bus runs at 500 kbit/s, and the node is a CANopen one. In the photo - the first unit, built on a perfboard." },
+        { key: "pcanUsb", kind: "USB adapter for watching the bus", text: "The first tool to take out when a bus is silent: it shows every frame on a computer and sends test ones, 5 kbit/s to 1 Mbit/s. In Linux its driver is part of the kernel, and the adapter appears as an ordinary CAN interface (SocketCAN). There is a version with galvanic isolation - worth it next to drives." },
+        { key: "wago837", kind: "CANopen controller with I/O modules", text: "A small PLC and a CANopen node in one: up to 64 I/O modules on its side, an IEC 61131-3 program inside, 32 PDOs each way, the node-ID on DIP switches. A master configures it from its EDS file and starts it with NMT, as in the section on CANopen." },
+      ],
+      shot: {
+        name: "communication-emulator",
+        to: "/docs/platform/devices/communication/",
+        alt: "The Communication page of the demo: the CAN bus opened, with its two nodes - the air compressor's controller and the aquarium light - and their devices",
+        caption: "A CAN bus from Nexus Edge's side - the demo's Communication page: node 5 is the air compressor's controller, node 10 the aquarium light, both CANopen. The device emulator plays them here, and each can be told to stop answering, to see how the installation takes it.",
+      },
+    },
     canframe: {
       identifier: "Identifier",
       data: "Data",
@@ -482,6 +504,6 @@ export const en: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Sources",
-    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory, SOURCES.edgexDevice],
+    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory, SOURCES.edgexDevice, SOURCES.pcanUsb, SOURCES.peakLinux, SOURCES.wago837],
   },
 };

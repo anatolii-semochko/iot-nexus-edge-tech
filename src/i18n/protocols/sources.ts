@@ -46,4 +46,7 @@ export const SOURCES = {
   tripower: { title: "SMA - Sunny Tripower 8.0 / 10.0, operating manual (the Modbus interface)", url: "https://files.sma.de/downloads/STP8-10-3AV-40-BE-en-18.pdf" },
   mgate: { title: "Moxa - MGate MB3170 / MB3270 series", url: "https://www.moxa.com/en/products/industrial-edge-connectivity/protocol-gateways/modbus-tcp-gateways/mgate-mb3170-mb3270-series" },
   autonomy: { title: "Autonomy - OpenPLC, the licences", url: "https://autonomylogic.com/licensing" },
+  pcanUsb: { title: "PEAK-System - PCAN-USB", url: "https://www.peak-system.com/products/hardware/external-pc-interfaces/pcan-usb/" },
+  peakLinux: { title: "PEAK-System - the CAN drivers in the Linux kernel (SocketCAN, peak_usb)", url: "https://www.peak-system.com/fileadmin/media/linux/can-implementation.php" },
+  wago837: { title: "WAGO - 750-837, data sheet (a distributor's copy)", url: "https://s3.amazonaws.com/shopforautomation.com/WAGO_DATASHEET/750-837.pdf" },
 } satisfies Record<string, FSource>;

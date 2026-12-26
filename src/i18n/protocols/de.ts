@@ -447,6 +447,28 @@ export const de: ProtocolsContent = {
         ],
       },
     ],
+    equipment: {
+      eyebrow: "Geräte",
+      title: "Was an einem CAN-Bus hängt",
+      lead: "Unsere eigene Platine, ein Werkzeug zum Mithören und eine industrielle Steuerung - drei Geräte, die sich an einem Adernpaar treffen.",
+      demoLabel: "In der Demo",
+      photoLabel: "Foto",
+      makerLabel: "Seite des Herstellers",
+      libraryLabel: "In der Bibliothek",
+      ownLabel: "Unsere Platine",
+      ownLinkLabel: "Die Geschichte der Platine",
+      items: [
+        { key: "controlNode", kind: "Raspberry Pi mit CAN-Schnittstelle und Kontrollknoten", text: "Zwei Knoten eines Busses auf einer Platine: Der Raspberry Pi spricht CAN über den Controller MCP2515, der Blue Pill (STM32) daneben hat CAN an Bord; jeder hat seinen Transceiver, den Baustein, der das Adernpaar treibt. Der Bus läuft mit 500 kbit/s, der Knoten spricht CANopen. Im Foto das erste Exemplar, auf einer Lochrasterplatine aufgebaut." },
+        { key: "pcanUsb", kind: "USB-Adapter zum Mithören am Bus", text: "Das erste Werkzeug, wenn der Bus schweigt: Es zeigt jeden Frame am Rechner und sendet Testframes, von 5 kbit/s bis 1 Mbit/s. Unter Linux steckt der Treiber schon im Kernel, der Adapter erscheint als gewöhnliche CAN-Schnittstelle (SocketCAN). Es gibt ihn auch galvanisch getrennt - neben Umrichtern lohnt sich das." },
+        { key: "wago837", kind: "CANopen-Controller mit I/O-Modulen", text: "Eine kleine SPS und ein CANopen-Knoten in einem: bis zu 64 I/O-Module an der Seite, ein Programm nach IEC 61131-3 im Inneren, 32 PDOs je Richtung, die Node-ID per DIP-Schalter. Ein Master konfiguriert ihn mit der EDS-Datei und startet ihn per NMT, wie im Abschnitt zu CANopen beschrieben." },
+      ],
+      shot: {
+        name: "communication-emulator",
+        to: "/docs/platform/devices/communication/",
+        alt: "Die Seite Communication der Demo: der aufgeklappte CAN-Bus mit zwei Knoten - der Steuerung des Kompressors und dem Aquarienlicht - und ihren Geräten",
+        caption: "Ein CAN-Bus aus Sicht von Nexus Edge - die Seite Communication der Demo: Knoten 5 ist die Steuerung des Druckluftkompressors, Knoten 10 das Aquarienlicht, beide mit CANopen. Hier spielt sie der Geräteemulator, und jeder lässt sich stumm schalten, um zu sehen, wie die Anlage darauf reagiert.",
+      },
+    },
     canframe: {
       identifier: "Identifier",
       data: "Daten",
@@ -482,6 +504,6 @@ export const de: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Quellen",
-    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory, SOURCES.edgexDevice],
+    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory, SOURCES.edgexDevice, SOURCES.pcanUsb, SOURCES.peakLinux, SOURCES.wago837],
   },
 };

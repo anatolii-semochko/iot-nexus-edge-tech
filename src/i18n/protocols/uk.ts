@@ -447,6 +447,28 @@ export const uk: ProtocolsContent = {
         ],
       },
     ],
+    equipment: {
+      eyebrow: "Обладнання",
+      title: "Що стоїть на шині CAN",
+      lead: "Наша власна плата, інструмент, щоб послухати шину, і промисловий контролер - три пристрої, які зустрічаються на одній парі дротів.",
+      demoLabel: "У демо",
+      photoLabel: "Фото",
+      makerLabel: "Сторінка виробника",
+      libraryLabel: "У Бібліотеці",
+      ownLabel: "Наша плата",
+      ownLinkLabel: "Історія плати",
+      items: [
+        { key: "controlNode", kind: "Raspberry Pi з інтерфейсом CAN і вузлом контролю", text: "Два вузли однієї шини на одній платі: Raspberry Pi виходить на CAN через контролер MCP2515, а Blue Pill (STM32) поруч має власний CAN; у кожного свій трансивер - мікросхема, яка керує парою дротів. Шина працює на 500 кбіт/с, а вузол говорить CANopen. На фото - перший екземпляр, зібраний на макетній платі." },
+        { key: "pcanUsb", kind: "USB-адаптер, щоб бачити шину", text: "Перше, що дістають, коли шина мовчить: адаптер показує на комп'ютері кожен кадр і надсилає тестові, від 5 кбіт/с до 1 Мбіт/с. У Linux його драйвер уже є в ядрі, тож адаптер з'являється як звичайний інтерфейс CAN (SocketCAN). Є версія з гальванічною розв'язкою: поруч із приводами вона виправдана." },
+        { key: "wago837", kind: "Контролер CANopen з модулями вводу-виводу", text: "Невеликий PLC і вузол CANopen в одному корпусі: збоку до 64 модулів вводу-виводу, всередині програма IEC 61131-3, по 32 PDO в кожен бік, node-ID задають DIP-перемикачами. Майстер налаштовує його за файлом EDS і запускає командою NMT, як описано в розділі про CANopen." },
+      ],
+      shot: {
+        name: "communication-emulator",
+        to: "/docs/platform/devices/communication/",
+        alt: "Сторінка Communication у демо: розгорнута шина CAN з двома вузлами - контролером компресора і світлом акваріума - та їхніми пристроями",
+        caption: "Шина CAN з боку Nexus Edge - сторінка Communication у демо: вузол 5 - контролер повітряного компресора, вузол 10 - світло акваріума, обидва на CANopen. Тут їх грає емулятор пристроїв, і кожному можна наказати замовкнути, щоб побачити, як на це відреагує система.",
+      },
+    },
     canframe: {
       identifier: "Ідентифікатор",
       data: "Дані",
@@ -482,6 +504,6 @@ export const uk: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Джерела",
-    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory, SOURCES.edgexDevice],
+    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory, SOURCES.edgexDevice, SOURCES.pcanUsb, SOURCES.peakLinux, SOURCES.wago837],
   },
 };

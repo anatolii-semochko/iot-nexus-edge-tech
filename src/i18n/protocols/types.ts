@@ -102,7 +102,7 @@ export interface CanBusLabels {
 export type FigureKey = "frames" | "bus" | "sparkplug" | "opcua" | "canframe" | "canbus";
 
 /** A model of the typical equipment (data/protocol-equipment.ts). */
-export type EquipmentKey = "umg604" | "umg96" | "tripower" | "mgate" | "openplc";
+export type EquipmentKey = "umg604" | "umg96" | "tripower" | "mgate" | "openplc" | "controlNode" | "pcanUsb" | "wago837";
 
 /** The page's typical equipment: the cards' words by model, a screenshot of the demo under them. */
 export interface EquipmentBlock {
@@ -113,6 +113,9 @@ export interface EquipmentBlock {
   photoLabel: string;
   makerLabel: string;
   libraryLabel: string;
+  /** The badge and the link of our own hardware, where the page shows it. */
+  ownLabel?: string;
+  ownLinkLabel?: string;
   items: { key: EquipmentKey; kind: string; text: string }[];
   /** `name` - the guide's screenshot (/docs-screens/<name>-light.webp), `to` - where a click leads. */
   shot?: { name: string; to: string; alt: string; caption: string };

@@ -7,7 +7,7 @@ Version 2.0 (LICENSE).
 The site's content is NOT covered by that license - all rights reserved,
 Copyright 2026 Anatolii Semochko: the texts (src/i18n, src/content,
 docs-overlay, content-drafts, src/lib/legal.ts), the pictures, renders,
-screenshots and media (public/, src/assets/, the picture data in
+screenshots and media (public/, src/assets/, .github/readme/, the picture data in
 demo/migrations) and the Nexus Edge name and logo. They may be quoted with
 a link to https://nexus-edge.tech; any other use needs written permission.
 

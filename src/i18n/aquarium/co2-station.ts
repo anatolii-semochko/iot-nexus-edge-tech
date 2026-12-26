@@ -246,6 +246,15 @@ const scheme = (alt: string, caption: string, names: string[]): AqFigure => ({
   layout: "full",
   items: names.map((label, i) => ({ n: i + 1, label, to: TO[i + 1] })),
 });
+// the extended station's drawing (the user, 2026-12-26): groups of generators and cylinders and the refill from a
+// liquid CO2 cylinder - its legend lists only the refill's positions 17-21 (1-16 are the scheme's above)
+const extended = (alt: string, caption: string, names: string[]): AqFigure => ({
+  pic: "co2-station-extended",
+  alt,
+  caption,
+  layout: "full",
+  items: names.map((label, i) => ({ n: i + 17, label })),
+});
 
 export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
   uk: {
@@ -367,20 +376,38 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         ],
       },
       {
-        title: "Засипка до краю",
-        figure: { pic: "co2-station-multi", alt: "Станція з групою з трьох генераторів і чотирьох балонів для зберігання, позиції від 1 до 16", caption: "Група генераторів і група балонів: нумерація та сама, позиції 1-4 і 6 повторюються в кожному", layout: "full" },
+        title: "Розширена станція",
+        figure: extended("Креслення розширеної станції: три генератори, чотири балони для зберігання й заправка з балона зрідженого CO2, позиції від 1 до 21", "Розширена станція: позиції 1-4 і 6 повторюються на кожному генераторі й балоні, 1-16 - як на кресленні вище; заправка з балона - 17-21. Автор: Анатолій Семочко", ["Балон зі зрідженим CO2", "Редуктор із регулятором низького тиску", "Манометр високого тиску (балон 17)", "Манометр низького тиску (після редуктора)", "Зворотний клапан заправки з балона"]),
+        text: [
+          "Станцію нарощують, не перебудовуючи: схема та сама, позиції лише повторюються. Кожен генератор групи має власні вентилі 2 і 3 та зворотний клапан 4 і під'єднаний до спільного контуру генерації, кожен балон - власний вентиль 6 на спільній лінії сховища. Більше балонів - більший запас; більше або більші генератори - менше сесій до повних балонів. Скільки чого потрібно для вашого акваріума, рахує калькулятор унизу сторінки.",
+          "До розширеної станції можна додати й друге джерело газу - балон зі зрідженим CO2 17. Його під'єднують через редуктор 18 до контуру генерації, туди ж, куди надходить газ від генераторів, тож далі газ проходить осушення, зворотний клапан 14 і потрапляє в балони 5. Манометр 19 показує тиск у балоні 17, манометр 20 - тиск після редуктора, а зворотний клапан 21 не випускає газ станції назад, коли балон 17 від'єднують.",
+          "Регулятор редуктора 18 виставляють на робочий тиск системи - 25 бар. Газ перетікає, доки балони 5 не наберуть цього тиску, а тоді редуктор закривається сам, і станція більше не приймає газу: стежити за заправкою не треба. Обмеження одне: газ виходить із балона 17, лише поки тиск у ньому вищий за 25 бар. Доки в балоні є рідина, тиск тримається близько 57 бар (за 20 °C); коли рідина закінчиться, тиск падає, і газ нижче 25 бар лишається в балоні 17 - у балоні на 10 кг це близько 0,7 кг.",
+          "Навіщо це, якщо генератори й так дають газ на рік? Якщо до заправки далеко, але кілька разів на рік туди можна дістатися, один балон 17 швидко наповнює сховище без жодної сесії генераторів: 10 кг зрідженого CO2 наповнюють чотири порожні балони по 50 л майже повністю. Позичений чи обмінний балон після переливання можна одразу повернути. Генератори й балон 17 поєднують як завгодно - сховище однаково приймає газ від обох.",
+        ],
+        warning: {
+          title: "Заправка з балона",
+          points: [
+            "Редуктор 18 - для CO2 і розрахований на повний тиск балона на вході (за 20 °C це 57 бар, у спеку - більше), з вихідним тиском, який виставляється до 25 бар. Ніколи не під'єднуйте балон 17 до станції без редуктора.",
+            "Якщо редуктор відмовить і пропустить повний тиск балона, систему захищає запобіжний клапан 11 - у розширеній станції він так само обов'язковий.",
+            "Балон 17 стоїть вертикально, вентилем угору: редуктор має отримувати газ, а не рідину.",
+            "Вентиль балона відкривайте повільно. Газ розширюється й охолоджує редуктор, тож велику заправку краще робити з перервами.",
+          ],
+        },
+      },
+      {
+        title: "Засипка до максимуму",
         text: [
           "Генератор сам по собі заповнюють реагентами лише на ~40 %, бо решта його об'єму - сховище для газу. У станції газ іде в балони в міру того, як утворюється, тому генератор можна засипати майже повністю - на 70-80 % об'єму, лишаючи зверху місце для піни. На 75 % генератор на 5 л вміщує близько 0,72 кг соди, 0,69 кг кислоти та 2,2 л води й дає близько 375 г CO2 замість ~215 г за звичайним рецептом. Кожна засипка дає майже вдвічі більше газу.",
           "Без компресора газ перетікає в балони, лише поки в генераторі тиск вищий, тож реакція закінчується, коли тиск генератора зрівнюється з тиском балонів. Те, що лишилося в генераторі, - газ над розчином і CO2, розчинений у ньому, - іде в повітря, коли генератор скидають. Велика різниця об'ємів генератора й балонів тут не допомагає: скільки газу лишиться, залежить лише від того, наскільки балони вже повні.",
-          "Для станції на кресленні вище - три генератори по 5 л на 75 % і чотири балони по 50 л до 25 бар - перша сесія доносить у балони ~91 % газу, остання ~55 %; від порожніх балонів до повних - близько 12 сесій. Звичайний рецепт «на 25 бар» тут майже марний: що ближче балони до 25 бар, то менше газу встигає перетекти, і сесій знадобилося б понад сотню. Засипка до краю - не дрібне покращення, а умова, без якої станція не працює.",
+          "Для станції на кресленні вище - три генератори по 5 л на 75 % і чотири балони по 50 л до 25 бар - перша сесія доносить у балони ~91 % газу, остання ~55 %; від порожніх балонів до повних - близько 12 сесій. Звичайний рецепт «на 25 бар» тут майже марний: що ближче балони до 25 бар, то менше газу встигає перетекти, і сесій знадобилося б понад сотню. Засипка до максимуму - не дрібне покращення, а умова, без якої станція не працює.",
         ],
         warning: {
-          title: "Засипка до краю безпечна лише в станції",
+          title: "Засипка до максимуму безпечна лише в станції",
           points: [
             "Генератор, засипаний на 70-80 %, сам по собі набрав би тиск у рази більший за свій паспортний. Безпечним його робить лише відкритий шлях газу в балони й запобіжні клапани.",
             "Вентиль 2 відкритий до того, як закрито головку засипаного генератора, і не закривається, доки реакція не скінчилася. Ніколи не лишайте засипаний генератор закритим окремо від системи.",
             "Перед кожною сесією перевірте запобіжний клапан у головці генератора - за інструкцією виробника: чистий, без засохлого цитрату, рухається вільно. Це останній захист, якщо шлях у балони перекриється.",
-            "Ніколи не використовуйте генератор, засипаний до краю, поза станцією - лише за рецептом виробника.",
+            "Ніколи не використовуйте генератор, засипаний до максимуму, поза станцією - лише за рецептом виробника.",
           ],
         },
       },
@@ -395,14 +422,17 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
           "Обслуговування генератора: розчин цитрату натрію безпечний, його зливають у каналізацію; генератор промивають, оглядають ущільнення й запобіжний клапан.",
           "Вологозбірник: вентилем 9 зливають зібрану рідину - повільно, у відро чи банку, бо контур генерації під тиском і рідина виходить разом із газом.",
           "Фільтр 12 та осушувач міняють або регенерують, коли вони насичуються.",
+          "Заправка з балона 17 (за потреби): регулятор 18 - на 25 бар, вентиль балона відкрити повільно; коли манометр 15 дійде до 25 бар, газ перестане йти - вентиль балона закрити, балон від'єднати.",
         ],
       },
       {
         title: "Що дає станція",
+        text: ["Станція не потребує значних вкладень, а розв'язує одразу цілу низку проблем систем CO2:"],
         points: [
           "Запас газу на місяці й на рік: він росте з кількістю балонів.",
           "Газ виробляють порціями, а засипати можна в зручний час - кількома сесіями поспіль, а не за чужим графіком.",
           "Більше генераторів - менше сесій: одна сесія заправляє всю групу.",
+          "Друге джерело газу: балон зрідженого CO2 наповнює сховище за один раз, без сесій генераторів.",
           "Дозаправлення без зупинки: подача CO2 не переривається ні на хвилину, навіть коли газ у генераторах закінчився, а власник ще не засипав нові.",
           "Сухий газ після триступеневого сепаратора вологи: бережуться балони, редуктор і клапан.",
           "Тиск у сховищі - 25 бар, більш ніж удвічі нижче, ніж 57 бар у балоні зрідженого CO2.",
@@ -438,7 +468,7 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
           points: [
             "CO2 важчий за повітря і без запаху. 10 кг запасу - це близько 5 м³ газу: у невеликому приміщенні повний витік дає концентрацію, що за хвилини забирає свідомість. Провітрюване приміщення, а ще краще - датчик CO2 у ньому.",
             "Жодна частина системи не працює вище за свій паспортний тиск; запобіжні клапани - у головках генераторів і клапан 11 - перевірені й налаштовані під найслабшу частину.",
-            "Засипаний генератор ніколи не стоїть закритим окремо від системи; засипку до краю - лише в станції.",
+            "Засипаний генератор ніколи не стоїть закритим окремо від системи; засипку до максимуму - лише в станції.",
             "Дози реагентів понад рецепт виробника генератора поза станцією - заборонені.",
             "Балони - з чинною датою переогляду; з'єднання перевірені мильним розчином на робочому тиску.",
             "Скидання тиску й злив вологозбірника - повільно, в окулярах, від себе.",
@@ -582,8 +612,26 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         ],
       },
       {
+        title: "The extended station",
+        figure: extended("Drawing of the extended station: three generators, four storage cylinders and the transfer from a liquid CO2 cylinder, positions 1 to 21", "The extended station: positions 1-4 and 6 repeat on each generator and cylinder, 1-16 as in the drawing above; the transfer from a cylinder - 17-21. Author: Anatolii Semochko", ["Liquid CO2 cylinder", "Regulator with a low-pressure adjuster", "High-pressure gauge (cylinder 17)", "Low-pressure gauge (after the regulator)", "Transfer check valve"]),
+        text: [
+          "The station grows without being rebuilt: the scheme stays the same, the positions just repeat. Each generator of a group has its own valves 2 and 3 and check valve 4 and joins the common generation circuit; each cylinder has its own valve 6 on the common storage line. More cylinders - a bigger reserve; more or bigger generators - fewer sessions to full cylinders. How much of each your tank needs, the calculator at the bottom of the page works out.",
+          "The extended station can take a second gas source too - liquid CO2 cylinder 17. It joins the generation circuit through regulator 18, where the generators' gas comes in, so its gas then passes the drying and check valve 14 and reaches cylinders 5. Gauge 19 shows the pressure in cylinder 17, gauge 20 the pressure after the regulator, and check valve 21 keeps the station's gas from flowing back when cylinder 17 is disconnected.",
+          "Regulator 18 is set to the system's working pressure - 25 bar. The gas flows until cylinders 5 reach that pressure, then the regulator closes by itself and the station takes no more gas: nobody has to watch the transfer. There is one limit: the gas leaves cylinder 17 only while its pressure is above 25 bar. As long as there is liquid in it, the pressure stays around 57 bar (at 20 °C); once the liquid is gone, the pressure falls, and the gas below 25 bar stays in cylinder 17 - about 0.7 kg in a 10 kg cylinder.",
+          "Why bother, if the generators already give a year of gas? If the filling station is far away but reachable a few times a year, one cylinder 17 fills the storage quickly without a single generator session: 10 kg of liquid CO2 fill four empty 50 l cylinders almost completely. A borrowed or exchange cylinder can go back right after the transfer. The generators and cylinder 17 combine any way you like - the storage takes gas from both alike.",
+        ],
+        warning: {
+          title: "Transferring from a cylinder",
+          points: [
+            "Regulator 18 is made for CO2 and rated for the cylinder's full pressure at its inlet (57 bar at 20 °C, more in the heat), with an outlet pressure adjustable up to 25 bar. Never connect cylinder 17 to the station without a regulator.",
+            "If the regulator fails and lets the cylinder's full pressure through, relief valve 11 protects the system - in the extended station it is just as mandatory.",
+            "Cylinder 17 stands upright, valve up: the regulator must get gas, not liquid.",
+            "Open the cylinder's valve slowly. The expanding gas cools the regulator, so a big transfer is better done with breaks.",
+          ],
+        },
+      },
+      {
         title: "Filling the generator to the brim",
-        figure: { pic: "co2-station-multi", alt: "The station with a group of three generators and four storage cylinders, positions 1 to 16", caption: "A group of generators and a group of cylinders: the same numbering, positions 1-4 and 6 repeat on each", layout: "full" },
         text: [
           "A generator on its own is filled with reagents only to ~40 %, because the rest of its volume is the gas store. In the station the gas goes to the cylinders as it forms, so the generator can be filled almost completely - to 70-80 % of its volume, leaving room on top for the foam. At 75 % a 5 l generator holds about 0.72 kg of soda, 0.69 kg of acid and 2.2 l of water and gives about 375 g of CO2 instead of ~215 g by the usual recipe. Each charge gives almost twice the gas.",
           "Without a compressor the gas flows into the cylinders only while the generator's pressure is higher, so the reaction ends when the generator's pressure equals the cylinders'. What is left in the generator - the gas above the solution and the CO2 dissolved in it - goes into the air when the generator is vented. The big difference between the generator's and the cylinders' volumes does not help here: how much gas stays depends only on how full the cylinders already are.",
@@ -610,14 +658,17 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
           "Generator care: the sodium citrate solution is harmless and goes down the drain; the generator is rinsed, its seals and relief valve inspected.",
           "Moisture trap: drain the collected liquid with valve 9 - slowly, into a container, as the generation circuit is under pressure and the liquid comes out with gas.",
           "Filter 12 and the desiccant are replaced or regenerated when saturated.",
+          "Transfer from cylinder 17 (when needed): regulator 18 at 25 bar, open the cylinder's valve slowly; when gauge 15 reaches 25 bar the gas stops - close the cylinder's valve and disconnect the cylinder.",
         ],
       },
       {
         title: "What the station gives",
+        text: ["The station needs no big investment, yet it solves a whole set of problems of CO2 systems at once:"],
         points: [
           "A gas reserve for months and for a year: it grows with the number of cylinders.",
           "The gas is made in portions, and the refills happen when it suits you - several sessions in a row, not on someone else's schedule.",
           "More generators - fewer sessions: one session refills the whole group.",
+          "A second gas source: a liquid CO2 cylinder fills the storage in one go, without generator sessions.",
           "Refilling without stopping: the CO2 supply never pauses, even when the generators are spent and the owner has not refilled them yet.",
           "Dry gas after the three-stage moisture separator: the cylinders, the regulator and the valve are spared.",
           "The storage pressure is 25 bar, less than half the 57 bar of a liquid CO2 cylinder.",
@@ -797,8 +848,26 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         ],
       },
       {
+        title: "Die erweiterte Station",
+        figure: extended("Zeichnung der erweiterten Station: drei Generatoren, vier Speicherflaschen und das Umfüllen aus einer Flüssig-CO2-Flasche, Positionen 1 bis 21", "Die erweiterte Station: Die Positionen 1-4 und 6 wiederholen sich an jedem Generator und jeder Flasche, 1-16 wie in der Zeichnung oben; das Umfüllen aus einer Flasche - 17-21. Autor: Anatolii Semochko", ["Flüssig-CO2-Flasche", "Druckminderer mit Niederdruckregler", "Hochdruckmanometer (Flasche 17)", "Niederdruckmanometer (nach dem Druckminderer)", "Rückschlagventil (Umfüllen)"]),
+        text: [
+          "Die Station wächst, ohne umgebaut zu werden: Das Schema bleibt gleich, die Positionen wiederholen sich nur. Jeder Generator der Gruppe hat eigene Ventile 2 und 3 und ein eigenes Rückschlagventil 4 und hängt am gemeinsamen Erzeugerkreis, jede Flasche hat ihr Ventil 6 an der gemeinsamen Speicherleitung. Mehr Flaschen - mehr Vorrat; mehr oder größere Generatoren - weniger Sitzungen bis zu vollen Flaschen. Wie viel wovon Ihr Becken braucht, rechnet der Rechner unten auf der Seite aus.",
+          "Die erweiterte Station nimmt auch eine zweite Gasquelle auf - die Flüssig-CO2-Flasche 17. Sie hängt über den Druckminderer 18 am Erzeugerkreis, dort, wo auch das Gas der Generatoren ankommt; ihr Gas durchläuft also die Trocknung und das Rückschlagventil 14 und gelangt in die Flaschen 5. Das Manometer 19 zeigt den Druck in der Flasche 17, das Manometer 20 den Druck nach dem Druckminderer, und das Rückschlagventil 21 lässt kein Gas der Station zurückströmen, wenn die Flasche 17 abgenommen wird.",
+          "Der Regler des Druckminderers 18 wird auf den Arbeitsdruck des Systems eingestellt - 25 bar. Das Gas strömt, bis die Flaschen 5 diesen Druck erreichen; dann schließt der Druckminderer von selbst, und die Station nimmt kein Gas mehr an - das Umfüllen muss niemand überwachen. Eine Grenze gibt es: Das Gas verlässt die Flasche 17 nur, solange ihr Druck über 25 bar liegt. Solange sie Flüssigkeit enthält, hält sich der Druck bei etwa 57 bar (bei 20 °C); ist die Flüssigkeit verbraucht, fällt der Druck, und das Gas unter 25 bar bleibt in der Flasche 17 - bei einer 10-kg-Flasche etwa 0,7 kg.",
+          "Wozu das, wenn die Generatoren ohnehin Gas für ein Jahr liefern? Liegt die Füllstation weit weg, ist aber ein paarmal im Jahr erreichbar, füllt eine Flasche 17 den Speicher schnell und ganz ohne Generatorsitzung: 10 kg Flüssig-CO2 füllen vier leere 50-l-Flaschen fast vollständig. Eine geliehene oder getauschte Flasche geht gleich nach dem Umfüllen zurück. Generatoren und Flasche 17 lassen sich beliebig kombinieren - der Speicher nimmt das Gas von beiden gleichermaßen auf.",
+        ],
+        warning: {
+          title: "Umfüllen aus der Flasche",
+          points: [
+            "Der Druckminderer 18 ist für CO2 gebaut und für den vollen Flaschendruck am Eingang ausgelegt (57 bar bei 20 °C, bei Hitze mehr), mit einem bis 25 bar einstellbaren Ausgangsdruck. Schließen Sie die Flasche 17 nie ohne Druckminderer an die Station an.",
+            "Versagt der Druckminderer und lässt den vollen Flaschendruck durch, schützt das Sicherheitsventil 11 das System - in der erweiterten Station ist es ebenso Pflicht.",
+            "Die Flasche 17 steht aufrecht, Ventil oben: Der Druckminderer soll Gas bekommen, keine Flüssigkeit.",
+            "Öffnen Sie das Flaschenventil langsam. Das Gas dehnt sich aus und kühlt den Druckminderer; größere Mengen füllt man daher besser mit Pausen um.",
+          ],
+        },
+      },
+      {
         title: "Den Generator randvoll befüllen",
-        figure: { pic: "co2-station-multi", alt: "Die Station mit einer Gruppe aus drei Generatoren und vier Speicherflaschen, Positionen 1 bis 16", caption: "Eine Gruppe Generatoren und eine Gruppe Flaschen: dieselbe Nummerierung, die Positionen 1-4 und 6 wiederholen sich an jedem", layout: "full" },
         text: [
           "Ein Generator für sich wird nur zu ~40 % mit Reagenzien gefüllt, weil der Rest seines Volumens der Gasspeicher ist. In der Station geht das Gas in die Flaschen, sobald es entsteht, also lässt sich der Generator fast ganz befüllen - zu 70-80 % seines Volumens, mit Platz oben für den Schaum. Bei 75 % fasst ein 5-l-Generator etwa 0,72 kg Natron, 0,69 kg Säure und 2,2 l Wasser und liefert etwa 375 g CO2 statt ~215 g nach dem üblichen Rezept. Jede Füllung liefert fast doppelt so viel Gas.",
           "Ohne Kompressor strömt das Gas nur in die Flaschen, solange der Druck im Generator höher ist; die Reaktion endet also, wenn sich der Druck des Generators dem der Flaschen angleicht. Was im Generator bleibt - das Gas über der Lösung und das darin gelöste CO2 -, geht beim Entlüften in die Luft. Der große Unterschied zwischen dem Volumen des Generators und dem der Flaschen hilft dabei nicht: Wie viel Gas bleibt, hängt nur davon ab, wie voll die Flaschen schon sind.",
@@ -825,14 +894,17 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
           "Pflege des Generators: Die Natriumcitratlösung ist unbedenklich und kommt in den Abfluss; der Generator wird ausgespült, Dichtungen und Sicherheitsventil werden geprüft.",
           "Feuchtigkeitsabscheider: Mit Ventil 9 die gesammelte Flüssigkeit ablassen - langsam, in ein Gefäß, denn der Erzeugerkreis steht unter Druck und die Flüssigkeit kommt mit Gas heraus.",
           "Filter 12 und Trockenmittel werden ersetzt oder regeneriert, wenn sie gesättigt sind.",
+          "Umfüllen aus der Flasche 17 (bei Bedarf): Druckminderer 18 auf 25 bar, das Flaschenventil langsam öffnen; erreicht das Manometer 15 die 25 bar, strömt kein Gas mehr - Flaschenventil schließen, Flasche abnehmen.",
         ],
       },
       {
         title: "Was die Station bringt",
+        text: ["Die Station verlangt keine großen Investitionen, löst aber eine ganze Reihe von Problemen der CO2-Anlagen auf einmal:"],
         points: [
           "Einen Gasvorrat für Monate und für ein Jahr: Er wächst mit der Zahl der Flaschen.",
           "Das Gas entsteht portionsweise, befüllt wird, wann es passt - mehrere Sitzungen hintereinander, nicht nach fremdem Takt.",
           "Mehr Generatoren - weniger Sitzungen: Eine Sitzung füllt die ganze Gruppe.",
+          "Eine zweite Gasquelle: Eine Flüssig-CO2-Flasche füllt den Speicher in einem Zug, ohne Generatorsitzungen.",
           "Nachfüllen ohne Stillstand: Die CO2-Versorgung pausiert nie, auch nicht, wenn die Generatoren erschöpft sind und der Besitzer noch nicht nachgefüllt hat.",
           "Trockenes Gas nach dem dreistufigen Feuchtigkeitsabscheider: Flaschen, Druckminderer und Ventil werden geschont.",
           "Der Speicherdruck liegt bei 25 bar, weniger als die Hälfte der 57 bar einer Flüssig-CO2-Flasche.",
@@ -1012,8 +1084,26 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         ],
       },
       {
+        title: "La estación ampliada",
+        figure: extended("Plano de la estación ampliada: tres generadores, cuatro botellas de almacenamiento y el llenado desde una botella de CO2 líquido, posiciones 1 a 21", "La estación ampliada: las posiciones 1-4 y 6 se repiten en cada generador y cada botella, 1-16 como en el plano de arriba; el llenado desde una botella, 17-21. Autor: Anatolii Semochko", ["Botella de CO2 líquido", "Regulador con ajuste de baja presión", "Manómetro de alta presión (botella 17)", "Manómetro de baja presión (tras el regulador)", "Válvula antirretorno del llenado"]),
+        text: [
+          "La estación crece sin rehacerla: el esquema es el mismo y las posiciones solo se repiten. Cada generador del grupo tiene sus propias válvulas 2 y 3 y su antirretorno 4 y se une al circuito de generación común; cada botella, su válvula 6 en la línea común del almacenamiento. Más botellas, más reserva; más generadores o más grandes, menos sesiones hasta llenar las botellas. Cuánto de cada cosa necesita su acuario lo calcula la calculadora al final de la página.",
+          "La estación ampliada admite también una segunda fuente de gas: la botella de CO2 líquido 17. Se une al circuito de generación a través del regulador 18, en el mismo punto al que llega el gas de los generadores, así que su gas pasa luego por el secado y por la válvula antirretorno 14 y llega a las botellas 5. El manómetro 19 muestra la presión de la botella 17; el 20, la presión tras el regulador, y la válvula antirretorno 21 impide que el gas de la estación vuelva atrás cuando se desconecta la botella 17.",
+          "El regulador 18 se ajusta a la presión de trabajo del sistema: 25 bar. El gas pasa hasta que las botellas 5 alcanzan esa presión; entonces el regulador se cierra solo y la estación deja de admitir gas, así que nadie tiene que vigilar el llenado. Hay un límite: el gas sale de la botella 17 solo mientras su presión supera los 25 bar. Mientras queda líquido, la presión se mantiene en unos 57 bar (a 20 °C); cuando el líquido se acaba, la presión baja y el gas por debajo de 25 bar se queda en la botella 17: unos 0,7 kg en una botella de 10 kg.",
+          "¿Para qué, si los generadores ya dan gas para un año? Si la recarga queda lejos pero se puede llegar unas cuantas veces al año, una botella 17 llena el almacenamiento rápido y sin una sola sesión de generadores: 10 kg de CO2 líquido llenan casi por completo cuatro botellas vacías de 50 l. Una botella prestada o de intercambio puede devolverse justo después del trasvase. Los generadores y la botella 17 se combinan como se quiera: el almacenamiento admite el gas de ambos por igual.",
+        ],
+        warning: {
+          title: "Llenar desde una botella",
+          points: [
+            "El regulador 18 es para CO2 y soporta en la entrada la presión plena de la botella (57 bar a 20 °C, más con calor), con una salida ajustable hasta 25 bar. Nunca conecte la botella 17 a la estación sin regulador.",
+            "Si el regulador falla y deja pasar la presión plena de la botella, protege el sistema la válvula de seguridad 11: en la estación ampliada es igual de obligatoria.",
+            "La botella 17 va de pie, con la válvula arriba: el regulador debe recibir gas, no líquido.",
+            "Abra la válvula de la botella despacio. El gas, al expandirse, enfría el regulador, así que un llenado grande conviene hacerlo con pausas.",
+          ],
+        },
+      },
+      {
         title: "Llenar el generador hasta arriba",
-        figure: { pic: "co2-station-multi", alt: "La estación con un grupo de tres generadores y cuatro botellas de almacenamiento, posiciones 1 a 16", caption: "Un grupo de generadores y un grupo de botellas: la misma numeración, las posiciones 1-4 y 6 se repiten en cada uno", layout: "full" },
         text: [
           "Un generador por sí solo se llena de reactivos solo al ~40 %, porque el resto de su volumen es el almacén del gas. En la estación el gas va a las botellas a medida que se forma, así que el generador puede llenarse casi del todo, al 70-80 % de su volumen, dejando arriba sitio para la espuma. Al 75 %, un generador de 5 l lleva unos 0,72 kg de bicarbonato, 0,69 kg de ácido y 2,2 l de agua y da unos 375 g de CO2 en lugar de ~215 g con la receta habitual. Cada carga da casi el doble de gas.",
           "Sin compresor, el gas pasa a las botellas solo mientras la presión del generador es mayor, así que la reacción termina cuando la presión del generador se iguala con la de las botellas. Lo que queda en el generador, el gas sobre la disolución y el CO2 disuelto en ella, sale al aire al purgarlo. La gran diferencia entre el volumen del generador y el de las botellas no ayuda aquí: cuánto gas queda depende solo de lo llenas que ya estén las botellas.",
@@ -1040,14 +1130,17 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
           "Cuidado del generador: la disolución de citrato de sodio es inocua y va al desagüe; el generador se enjuaga y se revisan sus juntas y su válvula de seguridad.",
           "Colector de humedad: vaciar el líquido recogido con la válvula 9, despacio y en un recipiente, porque el circuito de generación está a presión y el líquido sale con gas.",
           "El filtro 12 y el desecante se cambian o se regeneran cuando se saturan.",
+          "Llenado desde la botella 17 (cuando haga falta): el regulador 18 a 25 bar y la válvula de la botella abierta despacio; cuando el manómetro 15 llega a 25 bar, el gas deja de pasar: cerrar la válvula de la botella y desconectarla.",
         ],
       },
       {
         title: "Lo que da la estación",
+        text: ["La estación no exige una gran inversión, pero resuelve de una vez toda una serie de problemas de los sistemas de CO2:"],
         points: [
           "Una reserva de gas para meses y para un año: crece con el número de botellas.",
           "El gas se produce por partes, y se recarga cuando convenga: varias sesiones seguidas, no al ritmo de otro.",
           "Más generadores, menos sesiones: una sesión recarga todo el grupo.",
+          "Una segunda fuente de gas: una botella de CO2 líquido llena el almacenamiento de una vez, sin sesiones de generadores.",
           "Recargar sin parar: el suministro de CO2 nunca se detiene, aunque los generadores se hayan agotado y el dueño aún no los haya recargado.",
           "Gas seco tras el separador de humedad de tres etapas: se cuidan las botellas, el regulador y la válvula.",
           "La presión del almacenamiento es de 25 bar, menos de la mitad de los 57 bar de una botella de CO2 líquido.",

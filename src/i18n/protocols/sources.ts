@@ -41,4 +41,9 @@ export const SOURCES = {
   ciaVendor: { title: "CiA - CANopen vendor-ID", url: "https://www.can-cia.org/services/canopen-vendor-id" },
   ciaCoHistory: { title: "CiA - CANopen history", url: "https://www.can-cia.org/can-knowledge/canopen-history" },
   openplc: { title: "OpenPLC Runtime v3 - the demo oven's soft PLC (IEC 61131-3)", url: "https://github.com/thiagoralves/OpenPLC_v3" },
+  umg604: { title: "Janitza - UMG 604-PRO, technical details", url: "https://www.janitza.com/en/products/umg-604-pro/technical-details" },
+  umg96: { title: "Janitza - UMG 96-PA, technical details", url: "https://www.janitza.com/en/products/umg-96-pa/technical-details" },
+  tripower: { title: "SMA - Sunny Tripower 8.0 / 10.0, operating manual (the Modbus interface)", url: "https://files.sma.de/downloads/STP8-10-3AV-40-BE-en-18.pdf" },
+  mgate: { title: "Moxa - MGate MB3170 / MB3270 series", url: "https://www.moxa.com/en/products/industrial-edge-connectivity/protocol-gateways/modbus-tcp-gateways/mgate-mb3170-mb3270-series" },
+  autonomy: { title: "Autonomy - OpenPLC, the licences", url: "https://autonomylogic.com/licensing" },
 } satisfies Record<string, FSource>;

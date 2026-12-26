@@ -101,6 +101,23 @@ export interface CanBusLabels {
 
 export type FigureKey = "frames" | "bus" | "sparkplug" | "opcua" | "canframe" | "canbus";
 
+/** A model of the typical equipment (data/protocol-equipment.ts). */
+export type EquipmentKey = "umg604" | "umg96" | "tripower" | "mgate" | "openplc";
+
+/** The page's typical equipment: the cards' words by model, a screenshot of the demo under them. */
+export interface EquipmentBlock {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  demoLabel: string;
+  photoLabel: string;
+  makerLabel: string;
+  libraryLabel: string;
+  items: { key: EquipmentKey; kind: string; text: string }[];
+  /** `name` - the guide's screenshot (/docs-screens/<name>-light.webp), `to` - where a click leads. */
+  shot?: { name: string; to: string; alt: string; caption: string };
+}
+
 /** A protocol's page (/protocols/<page>/): its sections, its figures' words, what Nexus Edge does with it. */
 export interface ProtocolPage {
   title: string;
@@ -113,6 +130,7 @@ export interface ProtocolPage {
   back: string;
   status: Record<CapStatus, string>;
   sections: { id: string; eyebrow: string; title: string; paragraphs: string[]; points?: string[]; figure?: FigureKey; alt?: string }[];
+  equipment?: EquipmentBlock;
   frames?: FrameLabels;
   bus?: BusLabels;
   sparkplug?: SparkplugLabels;

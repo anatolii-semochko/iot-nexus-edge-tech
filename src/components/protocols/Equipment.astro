@@ -1,0 +1,96 @@
+---
+// A protocol page's typical equipment: a card per model - the photo (with its credit) or a figure of our own, what
+// it is and speaks, the "In the demo" badge, the links - and a screenshot of the demo under them.
+import { Image } from "astro:assets";
+import { EQUIPMENT } from "../../data/protocol-equipment";
+import { localizePath, type Locale } from "../../i18n/config";
+import type { EquipmentBlock } from "../../i18n/protocols/types";
+import { sizeOf } from "../../lib/shotSize";
+
+interface Props {
+  locale: Locale;
+  block: EquipmentBlock;
+}
+const { locale, block: b } = Astro.props;
+const cards = b.items.map((x) => ({ ...x, ...EQUIPMENT[x.key] }));
+const shot = b.shot && `/docs-screens/${b.shot.name}-light.webp`;
+// the demo oven's program, the two-point control (demo/openplc/oven_control.st)
+const ST = `IF trip OR setp <= 0 THEN
+  heater := FALSE;
+ELSIF temp < setp - band / 2 THEN
+  heater := TRUE;
+ELSIF temp >= setp + band / 2 THEN
+  heater := FALSE;
+END_IF;`;
+---
+<ul class="eq">
+  {cards.map((x) => (
+    <li class="card">
+      <div class={`tile${x.photo ? "" : " own"}`}>
+        {x.photo && <Image src={x.photo} alt={`${x.name} - ${x.kind}`} widths={[400, 800]} sizes="(max-width: 700px) 90vw, 400px" />}
+        {x.figure === "plc" && <pre translate="no" aria-label={x.kind}>{ST}</pre>}
+        {x.figure === "gateway" && (
+          <svg viewBox="0 0 400 300" role="img" aria-label={x.kind}>
+            <g fill="none" stroke="#2168c3" stroke-width="3">
+              <path d="M20 118 H150 M20 134 H150" />
+              <path d="M58 118 V196 M66 134 V196 M112 118 V196 M120 134 V196" />
+            </g>
+            <g fill="#fff" stroke="#4a5a6b" stroke-width="2">
+              <rect x="40" y="196" width="44" height="44" rx="5" />
+              <rect x="94" y="196" width="44" height="44" rx="5" />
+              <rect x="150" y="62" width="100" height="150" rx="9" />
+              <rect x="176" y="156" width="48" height="36" rx="3" />
+            </g>
+            <g fill="#0e8a82"><circle cx="172" cy="86" r="5" /><circle cx="172" cy="104" r="5" /><circle cx="172" cy="122" r="5" /></g>
+            <path d="M224 174 H380" stroke="#c77a00" stroke-width="5" fill="none" />
+            <g font-family="var(--mono)" font-size="15" fill="#0e141b">
+              <text x="20" y="102">RS-485</text><text x="272" y="160">Ethernet</text>
+              <text x="20" y="270">Modbus RTU</text><text x="272" y="200">Modbus TCP</text>
+            </g>
+          </svg>
+        )}
+      </div>
+      <div class="meta">
+        <small class="credit">{x.photo ? `${b.photoLabel}: ${x.maker}` : x.maker}</small>
+        {x.demo && <span class="demo">{b.demoLabel}</span>}
+      </div>
+      <div class="kind">{x.kind}</div>
+      <h3 translate="no">{x.name}</h3>
+      <div class="speaks" translate="no">{x.speaks.map((s) => <span>{s}</span>)}</div>
+      <p>{x.text}</p>
+      <div class="to">
+        <a href={x.url} target="_blank" rel="noopener nofollow">{b.makerLabel}</a>
+        {x.library && <a href={localizePath(`/library/${x.library}/`, locale)}>{b.libraryLabel}</a>}
+      </div>
+    </li>
+  ))}
+</ul>
+{shot && b.shot && (
+  <figure>
+    <a class="shot-link" href={localizePath(b.shot.to, locale)}><img src={shot} {...sizeOf(shot)} alt={b.shot.alt} class="shot" loading="lazy" /></a>
+    <figcaption>{b.shot.caption}</figcaption>
+  </figure>
+)}
+
+<style>
+  .eq { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 20px; }
+  .eq .card { padding: 0 0 20px; overflow: hidden; gap: 8px; }
+  .eq .card > :not(.tile) { margin-inline: 20px; }
+  .tile { aspect-ratio: 4 / 3; background: #e7e7e7; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+  .tile.own { background: var(--paper); display: grid; align-items: center; }
+  .tile img, .tile svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tile pre { margin: 0; padding: 16px 20px; font-family: var(--mono); font-size: 13px; line-height: 1.6; overflow-x: auto; color: var(--text); }
+  .meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 26px; }
+  .demo { flex: 0 0 auto; font-family: var(--mono); font-size: 12px; padding: 2px 9px; border-radius: 6px; background: var(--surface); color: var(--cyan-on-light); border: 1px solid var(--cyan-on-light); }
+  .credit { font-size: 12px; color: var(--muted); }
+  .kind { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .eq h3 { margin-block: 0; font-size: 19px; }
+  .speaks { display: flex; flex-wrap: wrap; gap: 6px; }
+  .speaks span { font-family: var(--mono); font-size: 12px; padding: 1px 8px; border-radius: 6px; background: var(--paper); border: 1px solid var(--line); }
+  .eq p { line-height: 1.6; }
+  .to { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: auto; padding-top: 6px; font-size: 14px; }
+  .to a { color: var(--link); text-decoration: none; font-weight: 600; }
+  @media (hover: hover) { .to a:hover { color: var(--amber-on-light); } }
+  figure { margin: 12px 0 0; max-width: 1100px; width: 100%; align-self: center; }
+  figcaption { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+</style>

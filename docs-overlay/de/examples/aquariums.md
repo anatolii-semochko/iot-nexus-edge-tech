@@ -13,7 +13,7 @@ läuft das Becken monatelang selbst und sagt dem Menschen vorher, was es braucht
 ## Wie es aufgebaut ist
 
 Ein Aquarium ist ein **Knotenbaum**: die Steuerung des Beckens und die Module
-daran, jedes mit seinem eigenen Prozess (das Aquarium-Paket - ein privates, auf
+daran, jedes mit seinem eigenen Prozess ([das Aquarium-Paket](https://github.com/anatolii-semochko/iot-nexus-edge-aquarium), auf
 demselben Kern gebaut):
 
 | Becken | Seine Prozesse |

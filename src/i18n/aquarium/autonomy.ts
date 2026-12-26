@@ -91,7 +91,7 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
       },
       {
         title: "A year of CO2 from a generation station",
-        figure: { pic: "co2-station-multi", alt: "The CO2 generation station: three generators and four storage cylinders", caption: "The station: the generators make the gas, the cylinders store it", layout: "full" },
+        figure: { pic: "co2-station-extended", alt: "The CO2 generation station: three generators, four storage cylinders and a liquid CO2 cylinder for refilling from outside", caption: "The station: the generators make the gas, the cylinders store it; a liquid CO2 cylinder (left) can top them up from outside", layout: "full" },
         text: [
           "Where there is no liquid CO2 refill nearby, a generation station gives a year of gas: citric acid and baking soda generators fill a group of cylinders, and the cylinders store the gas. Four 50 l cylinders at 25 bar hold about 10 kg of CO2 - as much as a 13 l liquid cylinder, and about a year for a mid-sized planted tank.",
           "For a year of autonomy that means three things. The generators are refilled on a few days a year, when it suits you, and the supply never pauses. The cylinders hold gas, not liquid, so their pressure shows directly how much is left - and Nexus Edge counts the reserve's days from a pressure sensor. And the reagents - baking soda and citric acid - are cheap and sold everywhere: a full fill costs a few dozen euros.",
@@ -242,7 +242,7 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
       },
       {
         title: "Рік CO2 від станції генерації",
-        figure: { pic: "co2-station-multi", alt: "Станція генерації CO2: три генератори й чотири балони для зберігання", caption: "Станція: генератори виробляють газ, балони його зберігають", layout: "full" },
+        figure: { pic: "co2-station-extended", alt: "Станція генерації CO2: три генератори, чотири балони для зберігання й балон зрідженого CO2 для заправки ззовні", caption: "Станція: генератори виробляють газ, балони його зберігають; балон зрідженого CO2 (ліворуч) може дозаправити їх ззовні", layout: "full" },
         text: [
           "Де поруч немає заправки зрідженого CO2, рік газу дає станція генерації: генератори на лимонній кислоті й соді наповнюють групу балонів, а балони зберігають газ. Чотири балони по 50 л за 25 бар тримають близько 10 кг CO2 - стільки ж, скільки 13-літровий балон зрідженого газу, і для травника середнього розміру це близько року.",
           "Для року автономності це означає три речі. Генератори засипають кілька днів на рік, у зручний час, і подача не переривається ні на хвилину. У балонах газ, а не рідина, тож тиск прямо показує, скільки лишилося, - і Nexus Edge рахує дні запасу з датчика тиску. А реактиви - харчова сода й лимонна кислота - дешеві й продаються будь-де: повне заповнення коштує кілька десятків євро.",
@@ -393,7 +393,7 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
       },
       {
         title: "Ein Jahr CO2 aus der Erzeugungsstation",
-        figure: { pic: "co2-station-multi", alt: "Die CO2-Erzeugungsstation: drei Generatoren und vier Speicherflaschen", caption: "Die Station: Die Generatoren erzeugen das Gas, die Flaschen speichern es", layout: "full" },
+        figure: { pic: "co2-station-extended", alt: "Die CO2-Erzeugungsstation: drei Generatoren, vier Speicherflaschen und eine Flüssig-CO2-Flasche zum Befüllen von außen", caption: "Die Station: Die Generatoren erzeugen das Gas, die Flaschen speichern es; eine Flüssig-CO2-Flasche (links) kann sie von außen auffüllen", layout: "full" },
         text: [
           "Wo es keine Füllstation für flüssiges CO2 in der Nähe gibt, liefert eine Erzeugungsstation Gas für ein Jahr: Generatoren mit Zitronensäure und Natron füllen eine Gruppe von Flaschen, die Flaschen speichern das Gas. Vier 50-l-Flaschen bei 25 bar fassen rund 10 kg CO2 - so viel wie eine 13-l-Flüssig-CO2-Flasche und für ein mittelgroßes Pflanzenbecken etwa ein Jahr.",
           "Für ein Jahr Autonomie heißt das dreierlei. Die Generatoren werden an wenigen Tagen im Jahr befüllt, wann es passt, und die Versorgung pausiert nie. In den Flaschen ist Gas, keine Flüssigkeit, ihr Druck zeigt also direkt, wie viel übrig ist - und Nexus Edge zählt die Resttage des Vorrats an einem Drucksensor. Und die Reagenzien - Natron und Zitronensäure - sind günstig und überall erhältlich: Eine volle Füllung kostet einige Dutzend Euro.",
@@ -544,7 +544,7 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
       },
       {
         title: "Un año de CO2 de una estación de generación",
-        figure: { pic: "co2-station-multi", alt: "La estación de generación de CO2: tres generadores y cuatro botellas de almacenamiento", caption: "La estación: los generadores producen el gas y las botellas lo guardan", layout: "full" },
+        figure: { pic: "co2-station-extended", alt: "La estación de generación de CO2: tres generadores, cuatro botellas de almacenamiento y una botella de CO2 líquido para llenarlas desde fuera", caption: "La estación: los generadores producen el gas y las botellas lo guardan; una botella de CO2 líquido (a la izquierda) puede completarlas desde fuera", layout: "full" },
         text: [
           "Donde no hay cerca una recarga de CO2 líquido, una estación de generación da gas para un año: generadores de ácido cítrico y bicarbonato llenan un grupo de botellas, y las botellas guardan el gas. Cuatro botellas de 50 l a 25 bar guardan unos 10 kg de CO2, lo mismo que una botella de CO2 líquido de 13 l, y cerca de un año para un acuario plantado mediano.",
           "Para un año de autonomía eso significa tres cosas. Los generadores se recargan unos pocos días al año, cuando convenga, y el suministro nunca se detiene. Las botellas guardan gas, no líquido, así que su presión muestra directamente cuánto queda, y Nexus Edge cuenta los días de reserva con un sensor de presión. Y los reactivos, bicarbonato y ácido cítrico, son baratos y se venden en todas partes: un llenado completo cuesta unas decenas de euros.",

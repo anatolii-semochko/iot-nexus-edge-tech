@@ -258,6 +258,25 @@ export const es: ProtocolsContent = {
         ],
       },
     ],
+    equipment: {
+      eyebrow: "Equipos",
+      title: "Quién habla a través del broker",
+      lead: "Un sensor, un broker y un host: los tres papeles de un sistema MQTT, cada uno con un producto típico.",
+      demoLabel: "En la demo",
+      photoLabel: "Foto",
+      makerLabel: "Página del fabricante",
+      libraryLabel: "En la Biblioteca",
+      items: [
+        { key: "shelly3em", kind: "Contador de energía trifásico con Wi-Fi", text: "Un contador con pinzas para tres fases, hasta 63 A, que habla MQTT por sí mismo: se enciende, se le da la dirección del broker y publica en sus propios topics. En el topic online pone true mientras está conectado y false cuando se cae: es el Last Will de la sección anterior, en acción." },
+        { key: "mosquitto", kind: "El broker", text: "Un broker pequeño y de código abierto para MQTT 5.0, 3.1.1 y 3.1, de una Raspberry Pi a un servidor. Por él pasan los dispositivos de la demo y sus mensajes Sparkplug B. Nada más instalarlo conviene decidir dos cosas: quién puede conectarse y TLS en cada enlace que sale del armario." },
+        { key: "ignition", kind: "SCADA como host Sparkplug B", text: "Con el módulo MQTT Engine, Ignition se convierte en el host: se suscribe a los topics de Sparkplug y construye sus tags a partir de los mensajes BIRTH, sin que nadie los escriba a mano. Con él comprobamos el nodo de Nexus Edge." },
+      ],
+      shot: {
+        image: "ignitionSparkplug",
+        alt: "El árbol de tags de Ignition: MQTT Engine, Edge Nodes, NexusEdgeDemo, MetalShop con AirCompressor, DryingOven y GridMeter; debajo, sus valores en vivo con calidad Good",
+        caption: "Nuestra demo en Ignition 8.3: el grupo NexusEdgeDemo, el nodo MetalShop y sus tres equipos aparecieron solos a partir de los mensajes BIRTH, y los valores llegan por DDATA. Ignition se conectó más tarde, se había perdido los BIRTH y los pidió de nuevo con el comando Rebirth.",
+      },
+    },
     sparkplug: {
       node: "Nodo (Nexus Edge)",
       broker: "Broker MQTT",
@@ -289,7 +308,7 @@ export const es: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Fuentes",
-    sources: [SOURCES.mqtt5, SOURCES.mqtt311, SOURCES.ianaPorts, SOURCES.sparkplug, SOURCES.sparkplugSpec, SOURCES.tahuProto, SOURCES.edgexDevice],
+    sources: [SOURCES.mqtt5, SOURCES.mqtt311, SOURCES.ianaPorts, SOURCES.sparkplug, SOURCES.sparkplugSpec, SOURCES.tahuProto, SOURCES.edgexDevice, SOURCES.shelly3em, SOURCES.shellyMqtt, SOURCES.mosquitto, SOURCES.ignition, SOURCES.mqttEngine],
   },
   opcua: {
     title: "OPC UA",
@@ -345,6 +364,25 @@ export const es: ProtocolsContent = {
         ],
       },
     ],
+    equipment: {
+      eyebrow: "Equipos",
+      title: "Servidores y clientes que se encontrará",
+      lead: "Un PLC con servidor propio, un cliente para asomarse a cualquier servidor y un SCADA que vive de ambos.",
+      demoLabel: "En la demo",
+      photoLabel: "Foto",
+      makerLabel: "Página del fabricante",
+      libraryLabel: "En la Biblioteca",
+      items: [
+        { key: "s71500", kind: "PLC con su propio servidor OPC UA", text: "El PLC clásico de las plantas europeas ofrece sus datos por OPC UA desde el firmware V2.0: el servidor se activa en las propiedades de la CPU en TIA Portal y necesita una licencia runtime. Así la máquina no necesita al lado un ordenador OPC aparte." },
+        { key: "uaexpert", kind: "Cliente para asomarse a un servidor", text: "Lo primero que se abre ante un servidor desconocido: recorrer el árbol, arrastrar una variable a la lista y mirar su valor, su estado y su hora. Gratuito para Windows y Linux, tras registrarse. Si aquí el valor es correcto y en su SCADA no, la culpa no es del servidor." },
+        { key: "ignitionUa", kind: "SCADA como cliente OPC UA", text: "Se le da la dirección del servidor y del árbol se eligen los tags. A la demo lo conectamos sin cifrado (None) y con sesión anónima: en un solo ordenador está bien, en la red de una planta no." },
+      ],
+      shot: {
+        image: "ignitionOpcua",
+        alt: "El OPC Quick Client de Ignition conectado a Nexus Edge: el árbol MetalShop - AirCompressor, DryingOven, GridMeter - y siete variables suscritas con su valor, calidad y hora",
+        caption: "El servidor OPC UA de Nexus Edge en Ignition 8.3 (OPC Quick Client): arriba, el árbol del taller de la demo; abajo, una suscripción a siete variables. Los 84,4 °C del horno los mantiene su PLC, que Nexus Edge lee por Modbus.",
+      },
+    },
     opcua: {
       server: "Servidor OPC UA (Nexus Edge)",
       client: "Cliente (SCADA, MES)",
@@ -374,7 +412,7 @@ export const es: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Fuentes",
-    sources: [SOURCES.opcua, SOURCES.opcuaPart1, SOURCES.opcuaPart3, SOURCES.opcuaPart4, SOURCES.opcuaPart6, SOURCES.ianaPorts, SOURCES.gopcua, SOURCES.openplc],
+    sources: [SOURCES.opcua, SOURCES.opcuaPart1, SOURCES.opcuaPart3, SOURCES.opcuaPart4, SOURCES.opcuaPart6, SOURCES.ianaPorts, SOURCES.gopcua, SOURCES.openplc, SOURCES.s71500, SOURCES.s71500opc, SOURCES.uaexpert, SOURCES.ignition],
   },
   can: {
     title: "CAN y CANopen",
@@ -447,6 +485,28 @@ export const es: ProtocolsContent = {
         ],
       },
     ],
+    equipment: {
+      eyebrow: "Equipos",
+      title: "Qué hay en un bus CAN",
+      lead: "Nuestra propia placa, una herramienta para escuchar el bus y un controlador industrial: tres equipos que se encuentran en un solo par de hilos.",
+      demoLabel: "En la demo",
+      photoLabel: "Foto",
+      makerLabel: "Página del fabricante",
+      libraryLabel: "En la Biblioteca",
+      ownLabel: "Nuestra placa",
+      ownLinkLabel: "La historia de la placa",
+      items: [
+        { key: "controlNode", kind: "Raspberry Pi con interfaz CAN y nodo de control", text: "Dos nodos de un mismo bus en una placa: la Raspberry Pi habla CAN a través del controlador MCP2515, y la Blue Pill (STM32) de al lado tiene su propio CAN; cada uno lleva su transceptor, el chip que maneja el par de hilos. El bus va a 500 kbit/s y el nodo habla CANopen. En la foto, el primer ejemplar, montado en una placa perforada." },
+        { key: "pcanUsb", kind: "Adaptador USB para ver el bus", text: "Lo primero que se saca cuando el bus calla: muestra cada trama en el ordenador y envía tramas de prueba, de 5 kbit/s a 1 Mbit/s. En Linux el controlador ya viene en el núcleo, y el adaptador aparece como una interfaz CAN normal (SocketCAN). Hay una versión con aislamiento galvánico: junto a variadores compensa." },
+        { key: "wago837", kind: "Controlador CANopen con módulos de E/S", text: "Un PLC pequeño y un nodo CANopen en uno: hasta 64 módulos de E/S a su lado, un programa IEC 61131-3 dentro, 32 PDO en cada sentido y el node-ID en interruptores DIP. Un maestro lo configura con su archivo EDS y lo arranca con NMT, como se explica en la sección de CANopen." },
+      ],
+      shot: {
+        name: "communication-emulator",
+        to: "/docs/platform/devices/communication/",
+        alt: "La página Communication de la demo: el bus CAN desplegado con sus dos nodos - el controlador del compresor y la luz del acuario - y sus dispositivos",
+        caption: "Un bus CAN visto desde Nexus Edge - la página Communication de la demo: el nodo 5 es el controlador del compresor de aire y el nodo 10, la luz del acuario, ambos con CANopen. Aquí los interpreta el emulador de equipos, y a cada uno se le puede ordenar que deje de responder para ver cómo reacciona la instalación.",
+      },
+    },
     canframe: {
       identifier: "Identificador",
       data: "Datos",
@@ -482,6 +542,6 @@ export const es: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Fuentes",
-    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory, SOURCES.edgexDevice],
+    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory, SOURCES.edgexDevice, SOURCES.pcanUsb, SOURCES.peakLinux, SOURCES.wago837],
   },
 };

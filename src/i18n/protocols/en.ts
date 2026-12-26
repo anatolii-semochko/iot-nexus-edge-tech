@@ -258,6 +258,25 @@ export const en: ProtocolsContent = {
         ],
       },
     ],
+    equipment: {
+      eyebrow: "Equipment",
+      title: "Who talks through the broker",
+      lead: "A sensor, a broker and a host: the three roles of an MQTT system, each with a typical product.",
+      demoLabel: "In the demo",
+      photoLabel: "Photo",
+      makerLabel: "Maker's page",
+      libraryLabel: "In the Library",
+      items: [
+        { key: "shelly3em", kind: "Three-phase energy meter on Wi-Fi", text: "A meter with clamps for the three phases, up to 63 A, and MQTT of its own: switch it on, give it the broker's address, and it publishes to its own topics. Its online topic says true while it is connected and false by its Last Will when it drops off - the Will from the section above, at work." },
+        { key: "mosquitto", kind: "The broker", text: "A small open-source broker for MQTT 5.0, 3.1.1 and 3.1, from a Raspberry Pi to a server. The demo's devices and its Sparkplug B messages go through one. Out of the box think of two things: who may connect, and TLS on every link that leaves the cabinet." },
+        { key: "ignition", kind: "SCADA as a Sparkplug B host", text: "With the MQTT Engine module Ignition becomes the host: it subscribes to the Sparkplug topics and builds its tags from the birth messages - nobody types them in. We checked Nexus Edge's edge node against it." },
+      ],
+      shot: {
+        image: "ignitionSparkplug",
+        alt: "Ignition's tag tree: MQTT Engine, Edge Nodes, NexusEdgeDemo, MetalShop with AirCompressor, DryingOven and GridMeter; below - their live values with good quality",
+        caption: "Our demo in Ignition 8.3: the group NexusEdgeDemo, the node MetalShop and its three devices came from the birth messages by themselves, the values follow by DDATA. Connecting late, Ignition had missed the births and asked for them again - with the rebirth command.",
+      },
+    },
     sparkplug: {
       node: "Edge node (Nexus Edge)",
       broker: "MQTT broker",
@@ -289,7 +308,7 @@ export const en: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Sources",
-    sources: [SOURCES.mqtt5, SOURCES.mqtt311, SOURCES.ianaPorts, SOURCES.sparkplug, SOURCES.sparkplugSpec, SOURCES.tahuProto, SOURCES.edgexDevice],
+    sources: [SOURCES.mqtt5, SOURCES.mqtt311, SOURCES.ianaPorts, SOURCES.sparkplug, SOURCES.sparkplugSpec, SOURCES.tahuProto, SOURCES.edgexDevice, SOURCES.shelly3em, SOURCES.shellyMqtt, SOURCES.mosquitto, SOURCES.ignition, SOURCES.mqttEngine],
   },
   opcua: {
     title: "OPC UA",
@@ -345,6 +364,25 @@ export const en: ProtocolsContent = {
         ],
       },
     ],
+    equipment: {
+      eyebrow: "Equipment",
+      title: "Servers and clients you will meet",
+      lead: "A PLC with a server inside, a client to look into any server, and a SCADA that lives on both.",
+      demoLabel: "In the demo",
+      photoLabel: "Photo",
+      makerLabel: "Maker's page",
+      libraryLabel: "In the Library",
+      items: [
+        { key: "s71500", kind: "PLC with an OPC UA server of its own", text: "The classic PLC of a European plant can offer its data over OPC UA itself, from firmware V2.0: the server is switched on in the CPU's properties in TIA Portal and needs a runtime licence. The machine then needs no separate OPC computer beside it." },
+        { key: "uaexpert", kind: "Client for looking into a server", text: "The first thing to open when a server is new to you: browse the tree, drop a variable into the list and watch its value, status and time. Free for Windows and Linux, after a registration. If a value is right here and wrong in your SCADA, the server isn't to blame." },
+        { key: "ignitionUa", kind: "SCADA as an OPC UA client", text: "Give it a server's address, and the tree is there to pick tags from. We connected it to the demo with security None and an anonymous session - fine on one machine, not on a plant's network." },
+      ],
+      shot: {
+        image: "ignitionOpcua",
+        alt: "Ignition's OPC Quick Client connected to Nexus Edge: the tree MetalShop - AirCompressor, DryingOven, GridMeter - and seven subscribed variables with their values, quality and time",
+        caption: "Nexus Edge's OPC UA server in Ignition 8.3 (OPC Quick Client): the tree of the demo's metal shop above, a subscription to seven variables below. The oven at 84.4 °C is held by its PLC, which Nexus Edge reads over Modbus.",
+      },
+    },
     opcua: {
       server: "OPC UA server (Nexus Edge)",
       client: "Client (SCADA, MES)",
@@ -374,7 +412,7 @@ export const en: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Sources",
-    sources: [SOURCES.opcua, SOURCES.opcuaPart1, SOURCES.opcuaPart3, SOURCES.opcuaPart4, SOURCES.opcuaPart6, SOURCES.ianaPorts, SOURCES.gopcua, SOURCES.openplc],
+    sources: [SOURCES.opcua, SOURCES.opcuaPart1, SOURCES.opcuaPart3, SOURCES.opcuaPart4, SOURCES.opcuaPart6, SOURCES.ianaPorts, SOURCES.gopcua, SOURCES.openplc, SOURCES.s71500, SOURCES.s71500opc, SOURCES.uaexpert, SOURCES.ignition],
   },
   can: {
     title: "CAN and CANopen",
@@ -447,6 +485,28 @@ export const en: ProtocolsContent = {
         ],
       },
     ],
+    equipment: {
+      eyebrow: "Equipment",
+      title: "What stands on a CAN bus",
+      lead: "Our own board, a tool to listen to the bus and an industrial controller - three devices that meet on one pair of wires.",
+      demoLabel: "In the demo",
+      photoLabel: "Photo",
+      makerLabel: "Maker's page",
+      libraryLabel: "In the Library",
+      ownLabel: "Our board",
+      ownLinkLabel: "The board's story",
+      items: [
+        { key: "controlNode", kind: "Raspberry Pi with a CAN interface and a control node", text: "Two nodes of one bus on one board: the Raspberry Pi speaks CAN through an MCP2515 controller, the Blue Pill (STM32) beside it has CAN of its own; each has a transceiver, the chip that drives the pair. The bus runs at 500 kbit/s, and the node is a CANopen one. In the photo - the first unit, built on a perfboard." },
+        { key: "pcanUsb", kind: "USB adapter for watching the bus", text: "The first tool to take out when a bus is silent: it shows every frame on a computer and sends test ones, 5 kbit/s to 1 Mbit/s. In Linux its driver is part of the kernel, and the adapter appears as an ordinary CAN interface (SocketCAN). There is a version with galvanic isolation - worth it next to drives." },
+        { key: "wago837", kind: "CANopen controller with I/O modules", text: "A small PLC and a CANopen node in one: up to 64 I/O modules on its side, an IEC 61131-3 program inside, 32 PDOs each way, the node-ID on DIP switches. A master configures it from its EDS file and starts it with NMT, as in the section on CANopen." },
+      ],
+      shot: {
+        name: "communication-emulator",
+        to: "/docs/platform/devices/communication/",
+        alt: "The Communication page of the demo: the CAN bus opened, with its two nodes - the air compressor's controller and the aquarium light - and their devices",
+        caption: "A CAN bus from Nexus Edge's side - the demo's Communication page: node 5 is the air compressor's controller, node 10 the aquarium light, both CANopen. The device emulator plays them here, and each can be told to stop answering, to see how the installation takes it.",
+      },
+    },
     canframe: {
       identifier: "Identifier",
       data: "Data",
@@ -482,6 +542,6 @@ export const en: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Sources",
-    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory, SOURCES.edgexDevice],
+    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory, SOURCES.edgexDevice, SOURCES.pcanUsb, SOURCES.peakLinux, SOURCES.wago837],
   },
 };

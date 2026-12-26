@@ -2,7 +2,7 @@
 // A protocol page's typical equipment: a card per model - the photo (with its credit) or a figure of our own, what
 // it is and speaks, the "In the demo" badge, the links - and a screenshot of the demo under them.
 import { Image } from "astro:assets";
-import { EQUIPMENT } from "../../data/protocol-equipment";
+import { EQUIPMENT, SHOTS } from "../../data/protocol-equipment";
 import { localizePath, type Locale } from "../../i18n/config";
 import type { EquipmentBlock } from "../../i18n/protocols/types";
 import { sizeOf } from "../../lib/shotSize";
@@ -13,7 +13,8 @@ interface Props {
 }
 const { locale, block: b } = Astro.props;
 const cards = b.items.map((x) => ({ ...x, ...EQUIPMENT[x.key] }));
-const shot = b.shot && `/docs-screens/${b.shot.name}-light.webp`;
+const shot = b.shot?.name && `/docs-screens/${b.shot.name}-light.webp`;
+const image = b.shot?.image && SHOTS[b.shot.image];
 // the demo oven's program, the two-point control (demo/openplc/oven_control.st)
 const ST = `IF trip OR setp <= 0 THEN
   heater := FALSE;
@@ -29,6 +30,76 @@ END_IF;`;
       <div class={`tile${x.photo ? "" : " own"}`}>
         {x.photo && <Image src={x.photo} alt={`${x.name} - ${x.kind}`} widths={[400, 800]} sizes="(max-width: 700px) 90vw, 400px" />}
         {x.figure === "plc" && <pre translate="no" aria-label={x.kind}>{ST}</pre>}
+        {x.figure === "adapter" && (
+          <svg viewBox="0 0 400 300" role="img" aria-label={x.kind}>
+            <g fill="none" stroke="#2168c3" stroke-width="3">
+              <path d="M40 214 H360 M40 230 H360" />
+              <path d="M262 214 V160 M270 230 V160" />
+              <path d="M112 214 V246 M120 230 V246 M172 214 V246 M180 230 V246" />
+            </g>
+            <g fill="#fff" stroke="#4a5a6b" stroke-width="2">
+              <rect x="32" y="208" width="14" height="28" rx="3" />
+              <rect x="354" y="208" width="14" height="28" rx="3" />
+              <rect x="96" y="246" width="40" height="32" rx="5" />
+              <rect x="156" y="246" width="40" height="32" rx="5" />
+              <rect x="222" y="104" width="88" height="56" rx="8" />
+              <rect x="44" y="58" width="116" height="76" rx="6" />
+              <path d="M30 134 H174 L164 146 H40 Z" />
+            </g>
+            <path d="M160 116 H222" stroke="#c77a00" stroke-width="5" fill="none" />
+            <circle cx="238" cy="120" r="5" fill="#0e8a82" />
+            <g font-family="var(--mono)" font-size="15" fill="#0e141b">
+              <text x="58" y="88">1A0  [8]</text><text x="58" y="110">701  [1]</text>
+              <text x="176" y="102">USB</text><text x="250" y="142">CAN</text>
+              <text x="282" y="200">CAN_H / L</text><text x="30" y="200">120 Ω</text>
+            </g>
+          </svg>
+        )}
+        {x.figure === "scada" && (
+          <svg viewBox="0 0 400 300" role="img" aria-label={x.kind}>
+            <g fill="#fff" stroke="#4a5a6b" stroke-width="2"><rect x="60" y="44" width="280" height="172" rx="9" /><path d="M170 216 V244 M230 216 V244 M140 246 H260" /></g>
+            <g fill="none" stroke="#d5dce4" stroke-width="2"><path d="M196 62 V198 M212 160 H324" /></g>
+            <path d="M212 142 L236 120 L258 130 L282 92 L304 104 L324 82" fill="none" stroke="#c77a00" stroke-width="4" />
+            <g font-family="var(--mono)" font-size="15" fill="#0e141b"><text x="76" y="80">MetalShop</text><text x="90" y="106">GridMeter</text><text x="90" y="132">Oven</text><text x="90" y="158">Compressor</text><text x="212" y="186">84.4 °C</text></g>
+            <g fill="#0e8a82"><circle cx="82" cy="101" r="4" /><circle cx="82" cy="127" r="4" /><circle cx="82" cy="153" r="4" /></g>
+          </svg>
+        )}
+        {x.figure === "broker" && (
+          <svg viewBox="0 0 400 300" role="img" aria-label={x.kind}>
+            <g fill="none" stroke="#2168c3" stroke-width="3"><path d="M106 82 L164 128 M106 218 L164 172" /></g>
+            <g fill="none" stroke="#c77a00" stroke-width="3"><path d="M236 128 L294 82 M240 150 H294 M236 172 L294 218" /></g>
+            <g fill="#fff" stroke="#4a5a6b" stroke-width="2"><circle cx="200" cy="150" r="46" /><rect x="40" y="60" width="66" height="44" rx="7" /><rect x="40" y="196" width="66" height="44" rx="7" /><rect x="294" y="60" width="66" height="44" rx="7" /><rect x="294" y="128" width="66" height="44" rx="7" /><rect x="294" y="196" width="66" height="44" rx="7" /></g>
+            <g font-family="var(--mono)" font-size="15" fill="#0e141b" text-anchor="middle"><text x="200" y="155">broker</text><text x="73" y="87">pub</text><text x="73" y="223">pub</text><text x="327" y="87">sub</text><text x="327" y="155">sub</text><text x="327" y="223">sub</text><text x="200" y="278">site/oven/temperature</text></g>
+          </svg>
+        )}
+        {x.figure === "wifi" && (
+          <svg viewBox="0 0 400 300" role="img" aria-label={x.kind}>
+            <g fill="none" stroke="#2168c3" stroke-width="3"><path d="M60 40 V230 M84 40 V230 M108 40 V230" /></g>
+            <g fill="none" stroke="#c77a00" stroke-width="5"><circle cx="60" cy="190" r="14" /><circle cx="84" cy="154" r="14" /><circle cx="108" cy="118" r="14" /></g>
+            <g fill="none" stroke="#4a5a6b" stroke-width="2"><path d="M74 190 H190 M98 154 H190 M122 118 H190" /></g>
+            <g fill="#fff" stroke="#4a5a6b" stroke-width="2"><rect x="190" y="92" width="84" height="122" rx="9" /></g>
+            <g fill="none" stroke="#0e8a82" stroke-width="4" stroke-linecap="round"><path d="M296 132 Q312 153 296 174 M314 116 Q340 153 314 190 M332 100 Q368 153 332 206" /></g>
+            <g font-family="var(--mono)" font-size="15" fill="#0e141b"><text x="50" y="30">L1 L2 L3</text><text x="214" y="158">3 x A</text><text x="190" y="256">.../status/em:0</text></g>
+          </svg>
+        )}
+        {x.figure === "tree" && (
+          <svg viewBox="0 0 400 300" role="img" aria-label={x.kind}>
+            <g fill="#fff" stroke="#4a5a6b" stroke-width="2"><rect x="34" y="60" width="116" height="180" rx="9" /><rect x="50" y="78" width="84" height="54" rx="4" /></g>
+            <g fill="#0e8a82"><circle cx="60" cy="156" r="5" /><circle cx="60" cy="176" r="5" /></g>
+            <path d="M150 110 H196" stroke="#c77a00" stroke-width="5" fill="none" />
+            <g fill="none" stroke="#2168c3" stroke-width="3"><path d="M212 92 V212 M212 128 H232 M244 136 V212 M244 170 H262 M244 212 H262" /></g>
+            <g font-family="var(--mono)" font-size="15" fill="#0e141b"><text x="72" y="110">RUN</text><text x="64" y="222">PLC</text><text x="200" y="84">Objects</text><text x="238" y="133">Machine</text><text x="268" y="175">Speed</text><text x="268" y="217">State</text></g>
+          </svg>
+        )}
+        {x.figure === "client" && (
+          <svg viewBox="0 0 400 300" role="img" aria-label={x.kind}>
+            <g fill="#fff" stroke="#4a5a6b" stroke-width="2"><rect x="40" y="44" width="320" height="200" rx="9" /></g>
+            <g fill="none" stroke="#d5dce4" stroke-width="2"><path d="M40 72 H360 M160 72 V244 M160 104 H360" /></g>
+            <g fill="#4a5a6b"><circle cx="58" cy="58" r="4" /><circle cx="74" cy="58" r="4" /></g>
+            <g font-family="var(--mono)" font-size="15" fill="#0e141b" style="font-size:13px"><text x="54" y="98">Objects</text><text x="68" y="122">GridMeter</text><text x="82" y="146">Power</text><text x="172" y="93">Value</text><text x="242" y="93">Status</text><text x="172" y="130">84.42</text><text x="172" y="156">50.00</text><text x="172" y="182">false</text></g>
+            <g font-family="var(--mono)" font-size="13" fill="#0e8a82"><text x="242" y="130">Good</text><text x="242" y="156">Good</text><text x="242" y="182">Good</text></g>
+          </svg>
+        )}
         {x.figure === "gateway" && (
           <svg viewBox="0 0 400 300" role="img" aria-label={x.kind}>
             <g fill="none" stroke="#2168c3" stroke-width="3">
@@ -53,13 +124,14 @@ END_IF;`;
       <div class="meta">
         <small class="credit">{x.photo ? `${b.photoLabel}: ${x.maker}` : x.maker}</small>
         {x.demo && <span class="demo">{b.demoLabel}</span>}
+        {x.own && <span class="demo own-hw">{b.ownLabel}</span>}
       </div>
       <div class="kind">{x.kind}</div>
       <h3 translate="no">{x.name}</h3>
       <div class="speaks" translate="no">{x.speaks.map((s) => <span>{s}</span>)}</div>
       <p>{x.text}</p>
       <div class="to">
-        <a href={x.url} target="_blank" rel="noopener nofollow">{b.makerLabel}</a>
+        {x.own ? <a href={localizePath(x.url, locale)}>{b.ownLinkLabel}</a> : <a href={x.url} target="_blank" rel="noopener nofollow">{b.makerLabel}</a>}
         {x.library && <a href={localizePath(`/library/${x.library}/`, locale)}>{b.libraryLabel}</a>}
       </div>
     </li>
@@ -67,7 +139,13 @@ END_IF;`;
 </ul>
 {shot && b.shot && (
   <figure>
-    <a class="shot-link" href={localizePath(b.shot.to, locale)}><img src={shot} {...sizeOf(shot)} alt={b.shot.alt} class="shot" loading="lazy" /></a>
+    <a class="shot-link" href={localizePath(b.shot.to ?? "/protocols/", locale)}><img src={shot} {...sizeOf(shot)} alt={b.shot.alt} class="shot" loading="lazy" /></a>
+    <figcaption>{b.shot.caption}</figcaption>
+  </figure>
+)}
+{image && b.shot && (
+  <figure>
+    <a class="shot-link" href={image.src} target="_blank" rel="noopener"><Image src={image} alt={b.shot.alt} widths={[600, 900, 1190]} sizes="(max-width: 1200px) 94vw, 1100px" class="shot" /></a>
     <figcaption>{b.shot.caption}</figcaption>
   </figure>
 )}
@@ -82,6 +160,7 @@ END_IF;`;
   .tile pre { margin: 0; padding: 16px 20px; font-family: var(--mono); font-size: 13px; line-height: 1.6; overflow-x: auto; color: var(--text); }
   .meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 26px; }
   .demo { flex: 0 0 auto; font-family: var(--mono); font-size: 12px; padding: 2px 9px; border-radius: 6px; background: var(--surface); color: var(--cyan-on-light); border: 1px solid var(--cyan-on-light); }
+  .demo.own-hw { color: var(--amber-on-light); border-color: var(--amber-on-light); }
   .credit { font-size: 12px; color: var(--muted); }
   .kind { font-size: 14px; color: var(--muted); margin-top: 4px; }
   .eq h3 { margin-block: 0; font-size: 19px; }

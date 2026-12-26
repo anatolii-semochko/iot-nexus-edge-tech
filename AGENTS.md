@@ -978,10 +978,14 @@ emulator's field side; Nexus Edge only reads it over Modbus. No simulated twin. 
   `SparkplugFlow` (node / broker / host lifelines - CONNECT with the Will, births, data, a command, the lost
   connection and the broker's NDEATH), `OpcuaTree` (the address space and a client's services). A page's 3D picture
   - `pictures` in the view (modbus: `src/assets/pictures/protocols/proto-modbus.webp`).
-- Typical equipment (2026-12-26; modbus so far): the block `equipment` of a page, `components/protocols/Equipment.astro`
+- Typical equipment (2026-12-26; all four pages): the block `equipment` of a page, `components/protocols/Equipment.astro`
   - cards by model (`src/data/protocol-equipment.ts`: maker, links, photo; the words by locale) and a guide screenshot
   under them. A photo (`src/assets/equipment/`, 960 x 720 on one grey) carries the maker's credit; where the maker's
-  terms forbid it (Moxa, terms of use 2025-07-28) - a figure of our own. "In the demo" - the model behind a demo device.
+  terms forbid it (Moxa, terms of use 2025-07-28; PEAK, its imprint; Siemens, its terms) - a figure of our own. "In the demo" - the model behind a demo device;
+  `own` - our own hardware (its badge, a link to its page). `shot.image` - Ignition 8.3's OPC Quick Client with the
+  demo's values (iot `study/ignition`; `SHOTS`): the Sparkplug tags - "Expose Tag Providers" on for the shot, the OPC UA
+  tree - a read-only connection to `localhost:4840` through a port forward beside the gateway (the server answers only
+  under `OPCUA_ADVERTISE_HOSTS`).
 - The facts were checked against the specifications (the Sources): Modbus (modbus.org, TI SLLA272), MQTT 5.0 / 3.1.1
   (OASIS), IANA ports, Sparkplug (eclipse-sparkplug spec, Tahu proto), OPC UA Parts 1 / 3 / 4 / 6 (OPC Foundation
   reference), OpenPLC. Not stated (not found in the sources read): IEC 62541, OPC UA security policy names,

@@ -258,6 +258,25 @@ export const uk: ProtocolsContent = {
         ],
       },
     ],
+    equipment: {
+      eyebrow: "Обладнання",
+      title: "Хто говорить через брокера",
+      lead: "Датчик, брокер і хост: три ролі в системі MQTT, і для кожної - типовий продукт.",
+      demoLabel: "У демо",
+      photoLabel: "Фото",
+      makerLabel: "Сторінка виробника",
+      libraryLabel: "У Бібліотеці",
+      items: [
+        { key: "shelly3em", kind: "Трифазний лічильник енергії на Wi-Fi", text: "Лічильник із кліщами на три фази, до 63 А, який сам уміє MQTT: увімкніть його, вкажіть адресу брокера, і він публікує у власні топіки. У топіку online стоїть true, поки він на зв'язку, і false, коли зв'язок обірвався: це той самий Last Will з розділу вище, тільки в роботі." },
+        { key: "mosquitto", kind: "Брокер", text: "Невеликий брокер з відкритим кодом для MQTT 5.0, 3.1.1 і 3.1: працює і на Raspberry Pi, і на сервері. Через нього йдуть пристрої демо та його повідомлення Sparkplug B. Одразу після встановлення вирішіть дві речі: хто може під'єднатися і чи є TLS на кожному з'єднанні, що виходить за межі шафи." },
+        { key: "ignition", kind: "SCADA як хост Sparkplug B", text: "З модулем MQTT Engine Ignition стає хостом: підписується на топіки Sparkplug і сам будує теги з повідомлень BIRTH, ніхто не вводить їх руками. На ньому ми перевіряли вузол Nexus Edge." },
+      ],
+      shot: {
+        image: "ignitionSparkplug",
+        alt: "Дерево тегів Ignition: MQTT Engine, Edge Nodes, NexusEdgeDemo, MetalShop з AirCompressor, DryingOven і GridMeter; нижче - їхні живі значення з якістю Good",
+        caption: "Наше демо в Ignition 8.3: група NexusEdgeDemo, вузол MetalShop і три його пристрої з'явилися самі з повідомлень BIRTH, а значення оновлює DDATA. Ignition під'єднався пізніше й BIRTH пропустив, тому попросив їх знову - командою Rebirth.",
+      },
+    },
     sparkplug: {
       node: "Вузол (Nexus Edge)",
       broker: "Брокер MQTT",
@@ -289,7 +308,7 @@ export const uk: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Джерела",
-    sources: [SOURCES.mqtt5, SOURCES.mqtt311, SOURCES.ianaPorts, SOURCES.sparkplug, SOURCES.sparkplugSpec, SOURCES.tahuProto, SOURCES.edgexDevice],
+    sources: [SOURCES.mqtt5, SOURCES.mqtt311, SOURCES.ianaPorts, SOURCES.sparkplug, SOURCES.sparkplugSpec, SOURCES.tahuProto, SOURCES.edgexDevice, SOURCES.shelly3em, SOURCES.shellyMqtt, SOURCES.mosquitto, SOURCES.ignition, SOURCES.mqttEngine],
   },
   opcua: {
     title: "OPC UA",
@@ -345,6 +364,25 @@ export const uk: ProtocolsContent = {
         ],
       },
     ],
+    equipment: {
+      eyebrow: "Обладнання",
+      title: "Сервери й клієнти, які вам трапляться",
+      lead: "PLC із вбудованим сервером, клієнт, щоб зазирнути в будь-який сервер, і SCADA, яка працює з обома.",
+      demoLabel: "У демо",
+      photoLabel: "Фото",
+      makerLabel: "Сторінка виробника",
+      libraryLabel: "У Бібліотеці",
+      items: [
+        { key: "s71500", kind: "PLC із власним сервером OPC UA", text: "Класичний PLC європейського заводу сам віддає дані через OPC UA, починаючи з прошивки V2.0: сервер вмикають у властивостях CPU в TIA Portal, і для нього потрібна runtime-ліцензія. Окремий комп'ютер з OPC поруч із машиною тоді не потрібен." },
+        { key: "uaexpert", kind: "Клієнт, щоб зазирнути в сервер", text: "Перше, що варто відкрити, коли сервер вам незнайомий: пройдіться деревом, перетягніть змінну до списку і дивіться на значення, статус і час. Безкоштовний для Windows і Linux, після реєстрації. Якщо тут значення правильне, а у вашій SCADA ні, то сервер не винен." },
+        { key: "ignitionUa", kind: "SCADA як клієнт OPC UA", text: "Вкажіть адресу сервера - і з дерева можна вибирати теги. До демо ми під'єднали її без шифрування (None) і анонімно: на одному комп'ютері це нормально, у мережі заводу - ні." },
+      ],
+      shot: {
+        image: "ignitionOpcua",
+        alt: "OPC Quick Client в Ignition, під'єднаний до Nexus Edge: дерево MetalShop - AirCompressor, DryingOven, GridMeter - і сім змінних у підписці зі значеннями, якістю й часом",
+        caption: "Сервер OPC UA Nexus Edge в Ignition 8.3 (OPC Quick Client): угорі дерево цеху з демо, внизу підписка на сім змінних. 84,4 °C у печі тримає її PLC, який Nexus Edge читає через Modbus.",
+      },
+    },
     opcua: {
       server: "Сервер OPC UA (Nexus Edge)",
       client: "Клієнт (SCADA, MES)",
@@ -374,7 +412,7 @@ export const uk: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Джерела",
-    sources: [SOURCES.opcua, SOURCES.opcuaPart1, SOURCES.opcuaPart3, SOURCES.opcuaPart4, SOURCES.opcuaPart6, SOURCES.ianaPorts, SOURCES.gopcua, SOURCES.openplc],
+    sources: [SOURCES.opcua, SOURCES.opcuaPart1, SOURCES.opcuaPart3, SOURCES.opcuaPart4, SOURCES.opcuaPart6, SOURCES.ianaPorts, SOURCES.gopcua, SOURCES.openplc, SOURCES.s71500, SOURCES.s71500opc, SOURCES.uaexpert, SOURCES.ignition],
   },
   can: {
     title: "CAN і CANopen",
@@ -447,6 +485,28 @@ export const uk: ProtocolsContent = {
         ],
       },
     ],
+    equipment: {
+      eyebrow: "Обладнання",
+      title: "Що стоїть на шині CAN",
+      lead: "Наша власна плата, інструмент, щоб послухати шину, і промисловий контролер - три пристрої, які зустрічаються на одній парі дротів.",
+      demoLabel: "У демо",
+      photoLabel: "Фото",
+      makerLabel: "Сторінка виробника",
+      libraryLabel: "У Бібліотеці",
+      ownLabel: "Наша плата",
+      ownLinkLabel: "Історія плати",
+      items: [
+        { key: "controlNode", kind: "Raspberry Pi з інтерфейсом CAN і вузлом контролю", text: "Два вузли однієї шини на одній платі: Raspberry Pi виходить на CAN через контролер MCP2515, а Blue Pill (STM32) поруч має власний CAN; у кожного свій трансивер - мікросхема, яка керує парою дротів. Шина працює на 500 кбіт/с, а вузол говорить CANopen. На фото - перший екземпляр, зібраний на макетній платі." },
+        { key: "pcanUsb", kind: "USB-адаптер, щоб бачити шину", text: "Перше, що дістають, коли шина мовчить: адаптер показує на комп'ютері кожен кадр і надсилає тестові, від 5 кбіт/с до 1 Мбіт/с. У Linux його драйвер уже є в ядрі, тож адаптер з'являється як звичайний інтерфейс CAN (SocketCAN). Є версія з гальванічною розв'язкою: поруч із приводами вона виправдана." },
+        { key: "wago837", kind: "Контролер CANopen з модулями вводу-виводу", text: "Невеликий PLC і вузол CANopen в одному корпусі: збоку до 64 модулів вводу-виводу, всередині програма IEC 61131-3, по 32 PDO в кожен бік, node-ID задають DIP-перемикачами. Майстер налаштовує його за файлом EDS і запускає командою NMT, як описано в розділі про CANopen." },
+      ],
+      shot: {
+        name: "communication-emulator",
+        to: "/docs/platform/devices/communication/",
+        alt: "Сторінка Communication у демо: розгорнута шина CAN з двома вузлами - контролером компресора і світлом акваріума - та їхніми пристроями",
+        caption: "Шина CAN з боку Nexus Edge - сторінка Communication у демо: вузол 5 - контролер повітряного компресора, вузол 10 - світло акваріума, обидва на CANopen. Тут їх грає емулятор пристроїв, і кожному можна наказати замовкнути, щоб побачити, як на це відреагує система.",
+      },
+    },
     canframe: {
       identifier: "Ідентифікатор",
       data: "Дані",
@@ -482,6 +542,6 @@ export const uk: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Джерела",
-    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory, SOURCES.edgexDevice],
+    sources: [SOURCES.tiCan, SOURCES.tiHvd230, SOURCES.ciaHistory, SOURCES.ciaHs, SOURCES.ciaFd, SOURCES.ciaCanopen, SOURCES.ciaArch, SOURCES.ciaSdo, SOURCES.ciaPdo, SOURCES.ciaNmt, SOURCES.ciaErr, SOURCES.ciaEds, SOURCES.ciaProfiles, SOURCES.ciaVendor, SOURCES.ciaCoHistory, SOURCES.edgexDevice, SOURCES.pcanUsb, SOURCES.peakLinux, SOURCES.wago837],
   },
 };

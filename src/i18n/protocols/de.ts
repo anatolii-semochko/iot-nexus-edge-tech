@@ -258,6 +258,25 @@ export const de: ProtocolsContent = {
         ],
       },
     ],
+    equipment: {
+      eyebrow: "Geräte",
+      title: "Wer über den Broker spricht",
+      lead: "Ein Sensor, ein Broker und ein Host: die drei Rollen in einem MQTT-System, jede mit einem typischen Produkt.",
+      demoLabel: "In der Demo",
+      photoLabel: "Foto",
+      makerLabel: "Seite des Herstellers",
+      libraryLabel: "In der Bibliothek",
+      items: [
+        { key: "shelly3em", kind: "Dreiphasiger Energiezähler mit WLAN", text: "Ein Zähler mit Stromwandlern für drei Phasen, bis 63 A, der MQTT selbst beherrscht: einschalten, die Adresse des Brokers eintragen, und er veröffentlicht in seinen eigenen Topics. Im Topic online steht true, solange er verbunden ist, und false, wenn er abreißt - der Last Will aus dem Abschnitt oben bei der Arbeit." },
+        { key: "mosquitto", kind: "Der Broker", text: "Ein kleiner quelloffener Broker für MQTT 5.0, 3.1.1 und 3.1, vom Raspberry Pi bis zum Server. Über ihn laufen die Geräte der Demo und ihre Sparkplug-B-Nachrichten. Zwei Dinge gehören gleich nach der Installation geklärt: wer sich verbinden darf, und TLS auf jeder Verbindung, die den Schaltschrank verlässt." },
+        { key: "ignition", kind: "SCADA als Sparkplug-B-Host", text: "Mit dem Modul MQTT Engine wird Ignition zum Host: Es abonniert die Sparkplug-Topics und baut seine Tags aus den Birth-Nachrichten selbst auf, niemand tippt sie ein. An ihm haben wir den Edge Node von Nexus Edge geprüft." },
+      ],
+      shot: {
+        image: "ignitionSparkplug",
+        alt: "Der Tag-Baum von Ignition: MQTT Engine, Edge Nodes, NexusEdgeDemo, MetalShop mit AirCompressor, DryingOven und GridMeter; darunter ihre Live-Werte mit Qualität Good",
+        caption: "Unsere Demo in Ignition 8.3: Die Gruppe NexusEdgeDemo, der Knoten MetalShop und seine drei Geräte sind von selbst aus den Birth-Nachrichten entstanden, die Werte folgen per DDATA. Ignition kam später dazu, hatte die Births verpasst und forderte sie mit dem Rebirth-Befehl neu an.",
+      },
+    },
     sparkplug: {
       node: "Edge Node (Nexus Edge)",
       broker: "MQTT-Broker",
@@ -289,7 +308,7 @@ export const de: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Quellen",
-    sources: [SOURCES.mqtt5, SOURCES.mqtt311, SOURCES.ianaPorts, SOURCES.sparkplug, SOURCES.sparkplugSpec, SOURCES.tahuProto, SOURCES.edgexDevice],
+    sources: [SOURCES.mqtt5, SOURCES.mqtt311, SOURCES.ianaPorts, SOURCES.sparkplug, SOURCES.sparkplugSpec, SOURCES.tahuProto, SOURCES.edgexDevice, SOURCES.shelly3em, SOURCES.shellyMqtt, SOURCES.mosquitto, SOURCES.ignition, SOURCES.mqttEngine],
   },
   opcua: {
     title: "OPC UA",
@@ -345,6 +364,25 @@ export const de: ProtocolsContent = {
         ],
       },
     ],
+    equipment: {
+      eyebrow: "Geräte",
+      title: "Server und Clients, die Ihnen begegnen",
+      lead: "Eine SPS mit eingebautem Server, ein Client für den Blick in jeden Server und ein SCADA-System, das von beidem lebt.",
+      demoLabel: "In der Demo",
+      photoLabel: "Foto",
+      makerLabel: "Seite des Herstellers",
+      libraryLabel: "In der Bibliothek",
+      items: [
+        { key: "s71500", kind: "SPS mit eigenem OPC-UA-Server", text: "Die klassische SPS europäischer Werke bietet ihre Daten ab Firmware V2.0 selbst über OPC UA an: Der Server wird in den Eigenschaften der CPU im TIA Portal eingeschaltet und braucht eine Runtime-Lizenz. Ein eigener OPC-Rechner neben der Maschine entfällt damit." },
+        { key: "uaexpert", kind: "Client für den Blick in einen Server", text: "Das Erste, was man bei einem unbekannten Server öffnet: durch den Baum gehen, eine Variable in die Liste ziehen und Wert, Status und Zeit beobachten. Kostenlos für Windows und Linux, nach einer Registrierung. Stimmt der Wert hier und im SCADA nicht, liegt es nicht am Server." },
+        { key: "ignitionUa", kind: "SCADA als OPC-UA-Client", text: "Die Adresse des Servers eintragen, und aus dem Baum lassen sich Tags wählen. Mit der Demo haben wir es ohne Verschlüsselung (None) und anonym verbunden - auf einem Rechner in Ordnung, im Werksnetz nicht." },
+      ],
+      shot: {
+        image: "ignitionOpcua",
+        alt: "Der OPC Quick Client von Ignition, verbunden mit Nexus Edge: der Baum MetalShop - AirCompressor, DryingOven, GridMeter - und sieben abonnierte Variablen mit Wert, Qualität und Zeit",
+        caption: "Der OPC-UA-Server von Nexus Edge in Ignition 8.3 (OPC Quick Client): oben der Baum der Metallwerkstatt aus der Demo, unten ein Abonnement auf sieben Variablen. Die 84,4 °C im Ofen hält seine SPS, die Nexus Edge über Modbus liest.",
+      },
+    },
     opcua: {
       server: "OPC-UA-Server (Nexus Edge)",
       client: "Client (SCADA, MES)",
@@ -374,7 +412,7 @@ export const de: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Quellen",
-    sources: [SOURCES.opcua, SOURCES.opcuaPart1, SOURCES.opcuaPart3, SOURCES.opcuaPart4, SOURCES.opcuaPart6, SOURCES.ianaPorts, SOURCES.gopcua, SOURCES.openplc],
+    sources: [SOURCES.opcua, SOURCES.opcuaPart1, SOURCES.opcuaPart3, SOURCES.opcuaPart4, SOURCES.opcuaPart6, SOURCES.ianaPorts, SOURCES.gopcua, SOURCES.openplc, SOURCES.s71500, SOURCES.s71500opc, SOURCES.uaexpert, SOURCES.ignition],
   },
   can: {
     title: "CAN und CANopen",

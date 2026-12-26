@@ -49,4 +49,12 @@ export const SOURCES = {
   pcanUsb: { title: "PEAK-System - PCAN-USB", url: "https://www.peak-system.com/products/hardware/external-pc-interfaces/pcan-usb/" },
   peakLinux: { title: "PEAK-System - the CAN drivers in the Linux kernel (SocketCAN, peak_usb)", url: "https://www.peak-system.com/fileadmin/media/linux/can-implementation.php" },
   wago837: { title: "WAGO - 750-837, data sheet (a distributor's copy)", url: "https://s3.amazonaws.com/shopforautomation.com/WAGO_DATASHEET/750-837.pdf" },
+  ignition: { title: "Inductive Automation - Ignition", url: "https://inductiveautomation.com/ignition/" },
+  mqttEngine: { title: "Cirrus Link - MQTT modules for Ignition, the documentation", url: "https://docs.chariot.io/x/AwAHD" },
+  mosquitto: { title: "Eclipse Mosquitto", url: "https://mosquitto.org/" },
+  shellyMqtt: { title: "Shelly - the devices' API: MQTT", url: "https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Mqtt/" },
+  shelly3em: { title: "Shelly - Shelly 3EM Gen3", url: "https://shelly-api-docs.shelly.cloud/gen2/Devices/Gen3/Shelly3EMG3" },
+  s71500: { title: "Siemens - SIMATIC S7-1500", url: "https://www.siemens.com/en-us/products/simatic/s7-1500/" },
+  s71500opc: { title: "Siemens - the OPC UA server on the S7-1500 (in Italian)", url: "https://assets.new.siemens.com/siemens/assets/api/uuid:faeecc9e-29ff-409c-8d7c-3c1fecce6ba5/opc-ua-server-su-s7-1500-it-1910.pdf" },
+  uaexpert: { title: "OPC Foundation - UaExpert, the product's page", url: "https://opcfoundation.org/products/view/uaexpert" },
 } satisfies Record<string, FSource>;

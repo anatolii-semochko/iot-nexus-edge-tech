@@ -102,7 +102,7 @@ export interface CanBusLabels {
 export type FigureKey = "frames" | "bus" | "sparkplug" | "opcua" | "canframe" | "canbus";
 
 /** A model of the typical equipment (data/protocol-equipment.ts). */
-export type EquipmentKey = "umg604" | "umg96" | "tripower" | "mgate" | "openplc" | "controlNode" | "pcanUsb" | "wago837";
+export type EquipmentKey = "umg604" | "umg96" | "tripower" | "mgate" | "openplc" | "controlNode" | "pcanUsb" | "wago837" | "ignition" | "mosquitto" | "shelly3em" | "s71500" | "uaexpert" | "ignitionUa";
 
 /** The page's typical equipment: the cards' words by model, a screenshot of the demo under them. */
 export interface EquipmentBlock {
@@ -117,8 +117,9 @@ export interface EquipmentBlock {
   ownLabel?: string;
   ownLinkLabel?: string;
   items: { key: EquipmentKey; kind: string; text: string }[];
-  /** `name` - the guide's screenshot (/docs-screens/<name>-light.webp), `to` - where a click leads. */
-  shot?: { name: string; to: string; alt: string; caption: string };
+  /** `name` - the guide's screenshot (/docs-screens/<name>-light.webp), `to` - where a click leads; or `image` - a
+      picture of our own (data/protocol-equipment.ts SHOTS), opened in full by a click. */
+  shot?: { name?: string; to?: string; image?: "ignitionSparkplug" | "ignitionOpcua"; alt: string; caption: string };
 }
 
 /** A protocol's page (/protocols/<page>/): its sections, its figures' words, what Nexus Edge does with it. */

@@ -3,7 +3,10 @@
 import Logo from "./Logo.astro";
 import { LOCALES, LOCALE_SHORT, localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
+import { companies } from "../i18n/companies";
 import { OWNER, LICENSE_NAME, LICENSE_URL, AUTHOR_GITHUB, AUTHOR_LINKEDIN, AUTHOR_EMAIL } from "../lib/owner";
+
+import { equipment } from "../i18n/equipment";
 
 interface Props {
   locale: Locale;
@@ -11,6 +14,7 @@ interface Props {
 }
 const { locale, path } = Astro.props;
 const s = t(locale);
+const co = companies(locale);
 const repoUrl = import.meta.env.PUBLIC_CORE_REPO_URL;
 ---
 <footer class="dark site-footer">
@@ -27,6 +31,12 @@ const repoUrl = import.meta.env.PUBLIC_CORE_REPO_URL;
       <a href={localizePath("/solutions/", locale)}>{s.nav.solutions}</a>
       <!-- the demo's own page (what it is, the ways in) - the header's button opens the demo itself -->
       <a href={localizePath("/demo/", locale)}>{s.nav.demo}</a>
+    </div>
+    <div class="col">
+      <div class="head">{co.title}</div>
+      <a href={localizePath("/solutions/aquarium/for-makers/", locale)}>{co.makers.short}</a>
+      <a href={localizePath("/your-equipment/for-renovators/", locale)}>{co.renovators.short}</a>
+      <a href={localizePath("/your-equipment/", locale)}>{equipment(locale).eyebrow}</a>
     </div>
     <div class="col">
       <div class="head">{s.footer.developers}</div>
@@ -51,7 +61,8 @@ const repoUrl = import.meta.env.PUBLIC_CORE_REPO_URL;
 
 <style>
   .site-footer { color: var(--muted-on-dark); font-size: 15px; }
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; padding-top: 48px; padding-bottom: 48px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 32px 24px; padding-top: 48px; padding-bottom: 48px; }
+  @media (min-width: 1100px) { .cols { grid-template-columns: 1.15fr 0.75fr 1.25fr 0.85fr 1.35fr 0.75fr; } }
   .col { display: flex; flex-direction: column; gap: 10px; }
   .col p { margin: 0; }
   .brand { display: flex; align-items: center; gap: 10px; color: var(--text-on-dark); font-weight: 600; }

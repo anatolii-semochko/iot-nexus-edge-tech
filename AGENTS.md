@@ -776,9 +776,9 @@ card goes to the page.
 - The release's shape (2026-12-13, the user): the light section leads with the innovation - three theses
   (`aquarium.light.theses`) beside `LightDayChart`, then every light article; the long story is its own page
   `/solutions/aquarium/light-dose/` (`views/AquariumLightDose.astro`, `LightStory bare` - the page's head shows the
-  title). The offer to makers is its own page `/solutions/aquarium/for-makers/` (`views/AquariumMakers.astro`, the
-  strict dark style; each offer's title a `title-link` to where that part is shown - `OFFER_LINKS` by position;
-  `partners.why` / `line` / `lineLink`): the aquarium page keeps one line to it (`#partners`), Solutions, the
+  title). The makers' page `/solutions/aquarium/for-makers/` - "The two audience pages"
+  below (`partners` keeps its head and the links' words);
+  the aquarium page keeps one line to it (`#partners`), Solutions, the
   hardware hub and the light page's "Why this light is different" link there; the dark makers band under every
   article page is gone (the articles are for everyone). The biofilter calculator gives the filter's working volume
   (media x2 for the months between cleanings, a prefilter stage, baskets 75 % full, a moving bed 50 %). The system
@@ -866,6 +866,30 @@ card goes to the page.
   to "The plant today") and `hero-aquarium` (Planted Aquascape) - 1080 wide,
   3:4, the sidebar closed (the frame's step clicks `.header-toggler`), dark.
 
+## The two audience pages and their presentations (2026-12-27 - 12-28)
+
+The offer to companies as two pages, each also a PDF:
+
+- `/solutions/aquarium/for-makers/` - aquarium equipment makers (`components/MakersPage.astro`, texts
+  `i18n/aquarium/makers/`): a feature in a device, shared control, a modular line, AI, the build's scheme, status.
+- `/your-equipment/for-renovators/` - companies that restore used machines and sell them
+  (`components/RenovatorsPage.astro`, texts `i18n/renovators/`; the example - a 15 kW screw compressor, its prices as on
+  `/your-equipment/`): the gain, the kit, three levels, machines, AI, the pilot, safety with Regulation (EU) 2023/1230.
+- Both say what is live, a prototype, simulated or not there yet - keep it true. Section anchors are linked from
+  letters and the PDFs - don't rename them.
+- `components/ArchitectureScheme.astro` - the installations with their nodes and devices on lines (`floors`:
+  the aquarium's by default, `lib/renovatorFloors.ts`).
+- `lib/deckLinks.ts` - every link of a page by position; the slides use the same list (a link changed - reprint).
+- **The PDFs**: `src/pages/slides/[lang]/[deck].astro` (dev server only, no such pages in the build) with
+  `SlidesMakers` / `SlidesRenovators` and `styles/slides.css` - the pages' own texts on 1920 x 1080 slides.
+  `npm run presentations [-- uk ...]` prints them to `public/presentations/` (`PRESENTATIONS_DEV_URL`,
+  `CAPTURE_CHROME_BIN`). Run it after any change of these texts, pictures or links and commit the PDFs.
+  `DownloadDeck.astro` shows the button with the file's size.
+- Linked from: the footer (`i18n/companies.ts`), Hardware, small cards low on Home (`CompanyCards.astro` - not at its
+  top and not on Solutions, the user: the platform comes first), `/your-equipment/` and the aquarium pages.
+- `/solutions/aquarium/light-dose/` goes on after the article: how the software and the light node do it, where to
+  start (`LightDoseWays.astro`, `i18n/aquarium/dose.ts`).
+
 ## The Factory pages and the demo's metal shop (2026-11-18 - 11-20)
 
 **The site:** `/solutions/factory/` (`views/Factory.astro` - the shop's seven zones and a part's route, live in
@@ -916,7 +940,7 @@ from 28 / 11 s, 20 % spared). Local tests:
 
 ## The texts check (2026-11-09)
 
-`npm run check:lang [-- uk|de]` (`scripts/check-lang.mjs`) - every Ukrainian and German string of the site
+`npm run check:lang [-- uk|de] [<part> ...]` (`scripts/check-lang.mjs`; with parts - only those, to the console) - every Ukrainian and German string of the site
 (src/i18n, the English fallbacks skipped) and of the guide (docs/guide/<lang>/) sent to a local LanguageTool
 (docker `erikvl87/languagetool`, `127.0.0.1:LANGUAGETOOL_PORT`, never an outside service) in batches (~30 s);
 a report only, rule by rule, into `ne-development/content-notices/languagetool-report.md`. The site's own style

@@ -5,7 +5,8 @@
 // changed; the report (rule by rule, the text, the suggestion) goes to the iot materials library
 // (ne-development/content-notices/languagetool-report.md) and a summary to the console.
 //
-//   npm run check:lang [-- uk|de]
+//   npm run check:lang [-- uk|de] [<part> ...]     only these parts (MODULES below, or a guide page's name) - the
+//                                                 findings go to the console, the report stays
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,6 +21,7 @@ const GUIDE = path.resolve(ROOT, env.NEXUS_EDGE_PATH ?? "../nexus-edge", "docs/g
 const REPORT = path.resolve(ROOT, "../ne-development/content-notices/languagetool-report.md");
 const LANGS = process.argv.slice(2).filter((a) => ["uk", "de"].includes(a));
 const langs = LANGS.length ? LANGS : ["uk", "de"];
+const PARTS = process.argv.slice(2).filter((a) => !["uk", "de"].includes(a));
 // LanguageTool's language codes
 const CODE = { uk: "uk", de: "de-DE" };
 // the site's own style, not mistakes: a plain hyphen as the dash, straight quotes / apostrophes, the
@@ -58,6 +60,10 @@ const MODULES = [
   ["aq-calcs", "/src/i18n/aquarium/calcs.ts", "calcLabels"],
   ["protocols", "/src/i18n/protocols/index.ts", "protocols"],
   ["architectures", "/src/i18n/architectures/index.ts", "architectures"],
+  ["makers", "/src/i18n/aquarium/makers/index.ts", "makersPage"],
+  ["light-dose", "/src/i18n/aquarium/dose.ts", "lightDose"],
+  ["renovators", "/src/i18n/renovators/index.ts", "renovators"],
+  ["companies", "/src/i18n/companies.ts", "companies"],
 ];
 const texts = Object.fromEntries(langs.map((l) => [l, []]));
 for (const [name, file, fn] of MODULES) {
@@ -111,7 +117,8 @@ const check = async (lang, text) => {
 const BATCH = 8000;
 const found = [];
 for (const lang of langs) {
-  const unique = [...new Map(texts[lang].map((x) => [x.text, x])).values()];
+  const chosen = PARTS.length ? texts[lang].filter((x) => PARTS.some((p) => x.where.startsWith(`${p}: `) || x.where.endsWith(`/${p}.md`))) : texts[lang];
+  const unique = [...new Map(chosen.map((x) => [x.text, x])).values()];
   let i = 0;
   while (i < unique.length) {
     const batch = [];
@@ -134,6 +141,10 @@ for (const lang of langs) {
   console.log(`${lang}: ${unique.length} texts checked`);
 }
 
+if (PARTS.length) {
+  for (const f of found) console.log(`${f.lang} ${f.rule}: ${f.bad} -> ${f.fix.join(" / ") || "?"} - ${f.where}: ${f.context.replace(/\n/g, " ")}`);
+  process.exit(0);
+}
 const byRule = new Map();
 for (const f of found) byRule.set(`${f.lang} ${f.rule}`, [...(byRule.get(`${f.lang} ${f.rule}`) ?? []), f]);
 const lines = [`# LanguageTool - the site's uk / de texts`, ``, `${new Date().toISOString().slice(0, 10)}: ${found.length} findings (\`npm run check:lang\`). A report only - nothing changed.`, ``];

@@ -7,6 +7,9 @@ import LightStory from "../components/LightStory.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import { aquarium } from "../i18n/aquarium";
+import { lightDose } from "../i18n/aquarium/dose";
+import LightDoseWays from "../components/LightDoseWays.astro";
+import { demoLink } from "../lib/demo";
 import aquariumsPic from "../assets/pictures/aquariums-island-3d.png";
 
 interface Props {
@@ -15,6 +18,7 @@ interface Props {
 const { locale } = Astro.props;
 const story = t(locale).solutions.aquarium.story;
 const a = aquarium(locale);
+const ways = lightDose(locale);
 const go = (to: string) => localizePath(to, locale);
 ---
 <Site locale={locale} path="/solutions/aquarium/light-dose/" title={story.title} description={story.lead} ogImage={aquariumsPic}>
@@ -23,15 +27,21 @@ const go = (to: string) => localizePath(to, locale);
       <div class="eyebrow"><a class="title-link" href={go("/solutions/aquarium/#light")}>{a.title}</a> / {a.light.eyebrow}</div>
       <h1>{story.title}</h1>
       <p class="lead">{story.lead}</p>
+      <div class="actions">
+          <a class="btn btn-primary" href="#solution">{ways.jump}</a>
+          <a class="btn btn-ghost" href={demoLink(locale, "aquarium")}>{ways.demo}</a>
+        </div>
     </div></div>
   </section>
   <section class="blueprint section">
     <div class="wrap"><LightStory locale={locale} bare /></div>
   </section>
+  <LightDoseWays locale={locale} c={ways} />
 </Site>
 
 <style>
   .page-hero { padding: 56px 0; }
-  .head { display: flex; flex-direction: column; gap: 14px; max-width: 900px; }
+  .head { display: flex; flex-direction: column; gap: 14px; }
   .head h1 { margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
 </style>

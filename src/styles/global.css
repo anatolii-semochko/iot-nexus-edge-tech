@@ -39,7 +39,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.015em; line-height:
 h1 { font-size: clamp(38px, 6vw, 68px); letter-spacing: -0.025em; line-height: 1.04; }
 h2 { font-size: clamp(30px, 4vw, 44px); }
 h3 { font-size: 20px; line-height: 1.25; }
-.lead { font-size: 20px; color: var(--muted); max-width: 760px; margin: 0; }
+.lead { font-size: 20px; color: var(--muted); margin: 0; }
 .dark .lead { color: var(--soft-on-dark); }
 
 .btn-ghost { border: 1px solid var(--line-dark-strong); color: var(--text-on-dark); font-weight: 500; }

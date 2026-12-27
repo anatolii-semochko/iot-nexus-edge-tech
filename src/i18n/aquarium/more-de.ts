@@ -62,21 +62,21 @@ export const moreDe: AqMore = {
           text: [
             "Ein Spektrumprofil (eine Vorlage) ist der Anteil jedes Kanals plus die Leistung, mit der es gefahren wird - Sonniger Tag, Bedeckt, Sonnenaufgang, Mondlicht, Tropensonne... Die Tabelle zeigt für jedes Profil die Leistung (gesamt / Pflanzen), die Energie pro Tag und den Max Total - die größte Tagesenergie, auf die es skaliert werden kann, bevor ein Kanal an seine Grenze stößt und sich das Spektrum verschieben würde.",
           ],
-          shot: { name: "aq-light-spectrum", caption: "Main Light - Spectrum Profiles: der Anteil jedes Kanals, Leistung, Wh pro Tag, Max Total" },
+          shot: { name: "aq-light-spectrum", caption: "Main Light - Spectrum Profiles: der Editor „Partly Cloudy“ geöffnet - Anteil und Leistung jedes Kanals" },
         },
         {
           title: "4. Tageskurven",
           text: [
             "Eine Tageskurve ist die Form des Tages: die Leistung in jedem Schritt (30 oder 60 Minuten) von der Dämmerung bis zur Nacht - ein langer Sommertag, ein kurzer Wintertag, ein Wachstumstag, ein natürlicher Tag mit Mittagsspitze. Smooth macht aus den Stufen eine glatte Linie, Step lässt sie, wie sie sind. Jede Kurve zeigt ihre Spitze, ihre Energie und ihren Max Total.",
           ],
-          shot: { name: "aq-light-curves", caption: "Main Light - Day Curves: die Form des Tages mit Spitze, Energie und Max Total" },
+          shot: { name: "aq-light-curves", caption: "Main Light - Day Curves: der Editor „High Light“ geöffnet - die Leistung bei jedem Schritt des Tages" },
         },
         {
           title: "5. Tagesprofile - und die Jahreszeiten",
           text: [
             "Ein Tagesprofil verbindet beides: die Abschnitte des Tages, jeder mit seinem Spektrumprofil und seiner Kurve - ein Sonnenaufgang in warmem Licht, ein Tag im vollen Spektrum, ein Abend, eine Mondnacht. Wochenprofile legen fest, welches Tagesprofil jeder Wochentag bekommt, Monatsprofile welche Woche, Jahresprofile welcher Monat - so folgen die Jahreszeiten, ohne dass jemand die Einstellungen anfasst. Jede Leuchte führt ihre eigene Bibliothek.",
           ],
-          shot: { name: "aq-light-day", caption: "Main Light - Day: Tagesprofile mit Energie und Max Total" },
+          shot: { name: "aq-light-day", caption: "Main Light - Day: der Editor „Summer Day“ geöffnet - die Tagesabschnitte, das Spektrum und die Kurve" },
         },
         {
           title: "6. Das Ziel: Wh pro Tag",
@@ -250,7 +250,7 @@ export const moreDe: AqMore = {
             "Der Inhalt jeder Flasche in ml; die verbleibenden Tage nach der Tagesmenge; eine Reservewarnung",
             "Die tägliche Prüfung: der Abfall des Füllstands seit der letzten Nachfüllung gegen die dosierten ml - über 5 % eine Warnung, über 10 % ein Fehler",
             "Eine Nachfüllung wird von selbst erkannt - der Füllstand springt nach oben",
-            "Live geprüft: Eine Tabelle mit 5 Punkten las 1996 ml in einer 2000-ml-Flasche",
+            "In der Simulation geprüft: Eine Tabelle mit 5 Punkten las 1996 ml in einer 2000-ml-Flasche",
           ],
         },
       ],
@@ -277,7 +277,7 @@ export const moreDe: AqMore = {
           title: "Was es bringt",
           points: [
             "Jede Dosis ist ein zeitbegrenztes Fenster: die ml der Tagesmenge geteilt durch die echte Förderrate der Pumpe",
-            "Auf 1 % genau gemessen, an fünf Kanälen gleichzeitig",
+            "In der Simulation auf 1 % genau gemessen, an fünf Kanälen gleichzeitig",
             "Kalibrierpumpen zählt nie als dosiert",
           ],
         },

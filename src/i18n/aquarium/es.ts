@@ -200,6 +200,51 @@ export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
           ],
         },
         {
+          title: "Cómo se mide la colmatación",
+          figure: {
+            pic: "aq-filter-clogging",
+            alt: "La misma potencia de bomba, 60 %: un filtro limpio deja pasar 1400 L/h, uno colmatado 980 L/h; en la pantalla entre ambos, la curva de la bomba y un punto un 30 % por debajo",
+            caption: "La misma potencia, 60 %. El filtro limpio deja pasar 1400 L/h, el colmatado 980: un 30 % por debajo de la curva",
+            layout: "full",
+          },
+          text: [
+            "No hace falta un sensor de colmatación aparte, basta con un caudalímetro. El sistema conoce la curva de la bomba: cuántos litros por hora da a cada porcentaje de potencia con el filtro limpio. La suciedad frena el agua y, con la misma potencia, pasa menos caudal. El porcentaje que falta hasta la curva es lo que está colmatado el filtro.",
+          ],
+          parts: [
+            {
+              title: "De dónde sale la curva",
+              points: [
+                "La calibración se inicia desde el panel con el filtro limpio. La bomba sube poco a poco de 0 a 100 %, en 3 minutos por defecto, y el sistema registra el caudal.",
+                "Cada recorrido del agua tiene su propia curva: solo el biofiltro, o el biofiltro junto con los filtros opcionales.",
+                "Después la bomba trabaja como siempre: mantiene el caudal objetivo y añade algo de potencia a medida que el filtro se colmata. La colmatación se calcula todo el tiempo, sin parar nada.",
+              ],
+              link: { label: "Calibración del caudal", page: "calibration-flow" },
+            },
+            {
+              title: "Qué no se confunde con la colmatación",
+              points: [
+                "La bomba funciona pero casi no se mueve agua: está atascada o el circuito está cerrado. Es un error, no una colmatación del 100 %.",
+                "El valor cambia un 15 % o más en pocos minutos: alguien ha girado una válvula y el agua va por otro recorrido. La suciedad no se acumula tan rápido.",
+              ],
+            },
+            {
+              title: "Cuándo limpiar",
+              points: [
+                "Con los últimos 30 días desde la limpieza anterior, el sistema ve a qué ritmo crece la colmatación, y la lista de mantenimiento muestra los días que quedan.",
+                "Si no se alcanza el caudal objetivo ni a plena potencia, aparece un aviso.",
+              ],
+              link: { label: "La lista de mantenimiento", page: "maintenance#the-maintenance-list" },
+            },
+            {
+              title: "Un biofiltro del tamaño adecuado",
+              text: [
+                "Un biofiltro con volumen suficiente se estabiliza al cabo de un tiempo: las bacterias descomponen la materia orgánica tan rápido como llega, y a partir de ahí apenas se colmata. En la gráfica es una línea plana. Si la colmatación sigue creciendo mes tras mes, lo más probable es que el filtro sea pequeño para el acuario o que le llegue suciedad gruesa.",
+              ],
+              link: { label: "La calculadora del biofiltro", page: "filtration#the-biological-filter" },
+            },
+          ],
+        },
+        {
           title: "Mantenimiento",
           points: [
             "\"Filtro limpiado\" se registra con su fecha; después se puede recalibrar la curva de caudal",
@@ -349,6 +394,26 @@ export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
             "Un nodo CO2 Control: una sonda de pH con su temperatura, un manómetro, un contador de burbujas, una válvula de CO2",
             "Botellas de gas (la presión baja con lo que queda) o CO2 líquido (la presión de vapor se mantiene hasta que se acaba el líquido - el gas usado se cuenta por las burbujas)",
           ],
+          cards: [
+            {
+              label: "La cámara de sondas",
+              text: "Todas las sondas en una cámara de la línea principal: el agua a su alrededor está tranquila y ninguna cuelga en el acuario",
+              page: "water-quality#the-probe-chamber",
+              pic: "aq-probe-chamber",
+            },
+            {
+              label: "El sistema de CO2",
+              text: "Un reactor que disuelve el gas, expulsa solo los gases extraños y no pierde nada durante el mantenimiento",
+              page: "co2-system#the-co2-system-of-nexus-edge",
+              pic: "co2-circulating-mode",
+            },
+            {
+              label: "La estación generadora de CO2",
+              text: "En las botellas hay gas, no líquido: la presión baja por igual con cada gramo, así que el manómetro siempre muestra cuánto queda",
+              page: "co2-generator-station#the-storage",
+              pic: "co2-station-scheme",
+            },
+          ],
         },
         {
           title: "Vigilancia de la línea",
@@ -398,11 +463,49 @@ export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
         },
         {
           title: "Calibración",
-          points: [
-            "Niveles de las botellas - primero las botellas vacías, luego una porción fija vertida paso a paso; una tabla no lineal por botella (una tabla de 5 puntos leyó 1996 de 2000 ml)",
-            "Bombas - botellas llenas vaciadas a impulsos; el caudal = el volumen de la botella / el tiempo de bombeo (medido con un 1 % de error)",
-            "Varios canales a la vez en una pasada; el bombeo de calibración nunca cuenta como dosificado",
+          figure: {
+            pic: "aq-fert-calibration",
+            alt: "La calibración en cuatro pasos: una botella vacía, agua en porciones medidas, la bomba saca el agua, una botella con abono",
+            caption: "Botella vacía - agua en porciones medidas - la bomba la saca hasta el fondo - el abono está dentro y el sistema trabaja",
+            layout: "full",
+          },
+          text: [
+            "Para dosificar con precisión, el sistema tiene que saber dos cosas: cuánto líquido hay en cada botella y cuánto da cada bomba por segundo. Las mide él mismo, con agua corriente.",
           ],
+          parts: [
+            {
+              title: "Lo que no hace falta",
+              points: [
+                "Equipo adicional: basta un vaso medidor",
+                "Tocar la mecánica: las bombas, los tubos y los sensores se quedan en su sitio, no se desconecta nada",
+                "Parar el acuario: la circulación, la filtración y los demás servicios siguen; solo espera la dosificación",
+                "Conocimientos especiales: la interfaz guía cada paso y el asistente de IA responde a las preguntas",
+              ],
+            },
+            {
+              title: "Cómo se hace",
+              steps: [
+                "Vacíe una botella - una, varias o todas a la vez - e inicie la calibración. El sistema recuerda el nivel vacío.",
+                "Vierta una porción medida de agua corriente y pulse el botón. El sistema espera a que el nivel se calme y guarda el punto.",
+                "Repita hasta llenar la botella y termine: el sensor de nivel queda calibrado.",
+                "Inicie la calibración de la bomba. La botella ya está llena, no hay nada que preparar.",
+                "La bomba saca el agua por porciones hasta que el sensor indica que la botella está vacía. El volumen dividido por el tiempo de marcha es el caudal de la bomba.",
+                "Eche el abono: el sistema vuelve al trabajo normal.",
+              ],
+            },
+            {
+              title: "Qué porción elegir",
+              text: [
+                "El número de rellenos es el volumen de la botella dividido por la porción. Con una botella de 2 l y porciones de 100-200 ml salen 10-20 rellenos, y suele bastar. Cuantos más puntos, mejor conoce el sistema la forma de la botella.",
+              ],
+              points: [
+                "La porción debe caber un número entero de veces en la botella",
+                "Una porción demasiado pequeña no ayuda: el sensor tiene que notar que el nivel ha subido",
+                "El agua de las botellas acaba en el acuario: cinco botellas de 2 l son 10 l. Use agua que sirva para un cambio",
+              ],
+            },
+          ],
+          links: [{ label: "Niveles de las botellas: la calibración en la interfaz", page: "calibration-bottles" }],
         },
         {
           title: "Equipo",
@@ -481,7 +584,7 @@ export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
           title: "Lo que hace",
           points: [
             "El objetivo son Wh al día; una tabla por minuto y por canal mantiene el espectro y la forma de la curva y acierta exactamente los Wh del día",
-            "Cada canal limitado al máximo de su lámpara; cuando la lámpara no da el objetivo, el panel muestra la diferencia",
+            "Cuando la luminaria no da el objetivo, el panel muestra la diferencia en vez de ocultarla",
             "Transiciones suaves en cada cambio; la prueba rápida reproduce el día en minutos",
           ],
         },
@@ -505,8 +608,45 @@ export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
         },
         {
           title: "Protección",
-          points: [
-            "La potencia medida de cada canal frente a la ordenada, con una tolerancia y un tiempo de gracia - una tira de LED averiada se nota sola",
+          text: [
+            "La luz tiene cuatro niveles de protección. Los dos primeros funcionan en el propio nodo y no dependen ni del servidor ni de la red.",
+          ],
+          parts: [
+            {
+              title: "1. El límite de potencia del canal",
+              text: [
+                "La potencia máxima de cada canal se fija en la interfaz y se guarda en la memoria del nodo, incluso sin corriente. Llegue la orden que llegue, el nodo no supera el límite y avisa de que el canal está limitado. Un canal sin límite no se enciende.",
+              ],
+              link: { label: "Dónde se fija el límite del canal", page: "light-setup#2-the-channels-in-the-system" },
+            },
+            {
+              title: "2. Control constante en el nodo",
+              text: [
+                "La misma realimentación que mantiene los vatios fijados vigila también las averías. El nodo mide la corriente de cada canal más de diez veces por segundo.",
+              ],
+              points: [
+                "La potencia supera el límite: el nodo la baja al momento y, si no basta, apaga el canal",
+                "Una tira de LED cortada o un sensor que no responde: el canal se apaga",
+                "El canal está apagado, pero pasa corriente: el nodo avisa de un driver averiado",
+                "Un canal apagado por una avería no vuelve solo hasta que se borra el error o se reinicia el nodo",
+              ],
+              link: { label: "El nodo, los drivers y los sensores de potencia", page: "light#equipment-and-connection" },
+            },
+            {
+              title: "3. La conexión del nodo con el sistema",
+              text: [
+                "Cada segundo el nodo confirma que funciona. Si calla unos segundos, el sistema avisa de que el nodo no responde. Si se cuelga el programa del propio nodo, un temporizador de vigilancia lo reinicia; durante el reinicio la luz está apagada.",
+                "Si falta el sistema pero el nodo funciona, el nodo mantiene la última potencia fijada, y los dos primeros niveles de protección siguen activos.",
+              ],
+              link: { label: "Cómo avisa el sistema de una avería", page: "safety#signaling" },
+            },
+            {
+              title: "4. La comprobación en el sistema",
+              text: [
+                "El proceso de luz compara los vatios medidos con los fijados. Si a un canal le falta más que la tolerancia y durante más del tiempo fijado, aparece un error con las dos cifras. Así se ve una tira de LED averiada, un driver defectuoso o un mal contacto.",
+              ],
+              link: { label: "Niveles de los mensajes", page: "safety#message-levels" },
+            },
           ],
         },
       ],
@@ -586,23 +726,9 @@ export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
 
   partners: {
     seoTitle: "Para fabricantes de equipos de acuario",
-    why: "Casi nada de esto es hardware nuevo, sino una forma nueva de contar: la luz como dosis diaria sostenida por la potencia medida; cada servicio con sus reservas, su calibración y su fallo seguro. Lo mismo puede funcionar dentro de su producto; así es como se ve.",
+    description: "Para fabricantes de luminarias, bombas, dosificadores y controladores de acuario: una función nueva en su dispositivo, control común, una gama modular, IA.",
+    eyebrow: "Para fabricantes de equipos",
     line: "¿Fabrica bombas, luminarias, sistemas de CO2 o controladores? Así encaja su equipo en este sistema",
     lineLink: "Para fabricantes de equipos",
-    description: "Para fabricantes de equipos de acuario: sus dispositivos como paquetes de la Biblioteca, un controlador para su línea, un modelo virtual antes del hardware, IA alrededor de su producto, la luz en Wh al día.",
-    eyebrow: "Para fabricantes de equipos",
-    title: "Su equipo - en un sistema que gobierna todo el acuario",
-    lead: "Bombas, calentadores, luminarias, sistemas de CO2, dosificadores, controladores, sondas - cada uno resuelve su parte del acuario. Nexus Edge los convierte en un sistema: un panel, un conjunto de reglas, una historia, la IA encima.",
-    offers: [
-      { title: "Integración de sus dispositivos", text: "Su dispositivo se convierte en un paquete de la Biblioteca: su nodo, sus roles, sus ajustes, su calibración y su vista en la escena del acuario - por CAN, Modbus, MQTT u otro bus." },
-      { title: "Un controlador para su gama", text: "El sistema como cerebro de su gama de productos - una instalación con su marca, sus dispositivos preconfigurados, la flota de sus clientes en un solo panel." },
-      { title: "Simulación antes del hardware", text: "Un modelo virtual de su dispositivo funciona en el sistema desde el primer día - el control, las reglas de seguridad y la interfaz ajustados antes de fabricar una placa." },
-      { title: "IA alrededor de su producto", text: "Un asistente que conoce su equipo por su documentación: explica, revisa el acuario según horario, propone ajustes." },
-      { title: "Luz por Wh al día", text: "El enfoque para su luminaria: la energía del día como objetivo, el espectro y las estaciones mantenidos, la potencia de cada canal medida." },
-      { title: "Nuevas direcciones", text: "Comederos, reactores, enfriadores, ósmosis, reposición, equipos marinos y de estanque - los servicios, horarios, reservas y reglas están listos para ellos." },
-    ],
-    closing: "Todo lo que pidan el mercado o la afición se puede construir aquí. La plataforma aporta el control, la historia, las alarmas, la simulación y la IA; un dispositivo o un servicio nuevo es un paquete encima.",
-    contact: "Contactar con el autor",
-    demo: "Abrir la demo en vivo",
   },
 };

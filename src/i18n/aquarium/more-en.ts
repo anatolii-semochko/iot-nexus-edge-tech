@@ -61,21 +61,21 @@ export const moreEn: AqMore = {
           text: [
             "A spectrum profile (template) is the share of each channel plus the power it is drawn at - Sunny Day, Overcast, Sunrise, Moonlight, Tropical Sun... The table shows each profile's power (all / plant), its energy per day and its Max Total - the largest daily energy it can be scaled to before a channel hits its ceiling and the spectrum would shift.",
           ],
-          shot: { name: "aq-light-spectrum", caption: "Main Light - Spectrum Profiles: the share of each channel, power, Wh per day, Max Total" },
+          shot: { name: "aq-light-spectrum", caption: "Main Light - Spectrum Profiles: the “Partly Cloudy” editor open - each channel's share and power" },
         },
         {
           title: "4. Day curves",
           text: [
             "A day curve is the shape of the day: the power at each step (30 or 60 minutes) from dawn to night - a long summer day, a short winter one, a plant-growth day, a natural day with a midday peak. Smooth turns the steps into a smooth line; Step keeps them as they are. Each curve shows its peak, its energy and its Max Total.",
           ],
-          shot: { name: "aq-light-curves", caption: "Main Light - Day Curves: the shape of the day with its peak, energy and Max Total" },
+          shot: { name: "aq-light-curves", caption: "Main Light - Day Curves: the “High Light” editor open - the power at every step of the day" },
         },
         {
           title: "5. Day profiles - and the seasons",
           text: [
             "A day profile joins them: the periods of the day, each with its spectrum profile and its curve - a sunrise in warm light, a day in full spectrum, an evening, a moonlit night. Week profiles say which day profile each weekday gets, month profiles which week, year profiles which month - so the seasons follow without anyone touching the settings. Every light keeps its own library.",
           ],
-          shot: { name: "aq-light-day", caption: "Main Light - Day: day profiles with their energy and Max Total" },
+          shot: { name: "aq-light-day", caption: "Main Light - Day: the “Summer Day” editor open - the day's periods, the spectrum and the curve" },
         },
         {
           title: "6. The target: Wh per day",
@@ -249,7 +249,7 @@ export const moreEn: AqMore = {
             "Each bottle's content in ml; days left by the daily norm; a reserve warning",
             "The daily check: the level's drop since the last refill against the ml dosed - beyond 5 % a warning, beyond 10 % an error",
             "A refill is recognized by itself - the level jumps up",
-            "Checked live: a 5-point table read 1996 ml in a 2000 ml bottle",
+            "Checked in simulation: a 5-point table read 1996 ml in a 2000 ml bottle",
           ],
         },
       ],
@@ -276,7 +276,7 @@ export const moreEn: AqMore = {
           title: "What it gives",
           points: [
             "Each dose is one timed window: the ml of the norm divided by the pump's real rate",
-            "Measured within 1 % of the truth on five channels at once",
+            "In simulation, measured within 1 % of the truth on five channels at once",
             "Calibration pumping is never counted as dosed",
           ],
         },

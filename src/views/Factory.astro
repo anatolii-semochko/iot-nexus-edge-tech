@@ -118,17 +118,17 @@ const demoUrl = demoLink(locale, "factory");
   .rule { border-bottom: 1px solid var(--line); }
   .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 32px; }
-  .head { display: flex; flex-direction: column; gap: 12px; max-width: 820px; }
+  .head { display: flex; flex-direction: column; gap: 12px; }
   .plain { margin: 0; color: var(--muted); }
   .zones { margin: 0; padding: 0; list-style: none; counter-reset: zone; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
   .zones li { counter-increment: zone; position: relative; padding-top: 44px; }
   .zones li::before { content: counter(zone); position: absolute; top: 16px; left: 24px; font-weight: 700; color: var(--amber-on-light); }
   .zones h3 { margin: 0; }
   .zones p { margin: 0; }
-  .batch { margin: 0; max-width: 820px; font-size: 18px; }
+  .batch { margin: 0; font-size: 18px; }
   .two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
   .more { border-left: 4px solid var(--amber); }
-  .checks { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 32px; font-size: 16px; line-height: 1.6; max-width: 920px; }
+  .checks { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 32px; font-size: 16px; line-height: 1.6; }
   .checks li { position: relative; padding-left: 22px; }
   .checks li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--amber); }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }

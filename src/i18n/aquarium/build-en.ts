@@ -361,7 +361,7 @@ export const buildEn: { pages: AqDirection[]; extra: Record<string, AqSection[]>
       {
         title: "The biological filter",
         text: [
-          "The biofilter is the tank's kidney: bacteria on its media turn the ammonia of fish and decay into nitrate. It needs surface for the bacteria, oxygen with the flow and time - a filter too small for its tank clogs, slows the flow and finally stops the whole loop. Sized right, it runs for months between cleanings, and the backwash valve 6 restores its throughput in seconds.",
+          "The biofilter is the tank's kidney: bacteria on its media turn the ammonia of fish and decay into nitrate. It needs surface for the bacteria, oxygen with the flow and time - a filter too small for its tank clogs, slows the flow and finally stops the whole loop. Sized right, it settles at a stable level after a while and hardly needs cleaning; if the flow does drop, the backwash valve 6 restores its throughput in seconds.",
           "The media in layers: a coarse sponge first, then porous ceramic or sintered glass - the bacteria's home - and nothing fine at the end. Polyester floss polishes the water beautifully, but it is the layer that clogs first and stops the flow; in a loop that runs for months it is better left out, the fine dirt is the mechanical filter's and the upflow filter's job.",
         ],
         calc: "bio",

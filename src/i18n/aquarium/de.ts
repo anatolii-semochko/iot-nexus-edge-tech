@@ -200,6 +200,51 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
           ],
         },
         {
+          title: "Wie die Verschmutzung gemessen wird",
+          figure: {
+            pic: "aq-filter-clogging",
+            alt: "Gleiche Pumpenleistung, 60 %: Der saubere Filter lässt 1400 l/h durch, der verschmutzte 980 l/h; auf dem Bildschirm dazwischen die Pumpenkurve und ein Punkt 30 % darunter",
+            caption: "Gleiche Leistung, 60 %. Der saubere Filter lässt 1400 l/h durch, der verschmutzte 980: 30 % unter der Kurve",
+            layout: "full",
+          },
+          text: [
+            "Ein eigener Verschmutzungssensor ist nicht nötig, ein Durchflussmesser genügt. Das System kennt die Kurve der Pumpe: wie viele Liter pro Stunde sie bei jedem Prozent Leistung liefert, wenn der Filter sauber ist. Schmutz bremst das Wasser, und bei gleicher Leistung fließt weniger. Um wie viel Prozent der Durchfluss unter der Kurve liegt, so stark ist der Filter verschmutzt.",
+          ],
+          parts: [
+            {
+              title: "Woher die Kurve kommt",
+              points: [
+                "Die Kalibrierung startet man am Panel bei sauberem Filter. Die Pumpe fährt gleichmäßig von 0 auf 100 %, standardmäßig in 3 Minuten, und das System zeichnet den Durchfluss auf.",
+                "Jeder Wasserweg hat seine eigene Kurve: nur der Biofilter oder der Biofilter zusammen mit den optionalen Filtern.",
+                "Danach arbeitet die Pumpe wie immer: Sie hält den Zieldurchfluss und legt etwas Leistung zu, wenn der Filter sich zusetzt. Die Verschmutzung wird laufend berechnet, angehalten werden muss nichts.",
+              ],
+              link: { label: "Durchfluss kalibrieren", page: "calibration-flow" },
+            },
+            {
+              title: "Was nicht als Verschmutzung gilt",
+              points: [
+                "Die Pumpe läuft, aber es fließt fast kein Wasser - sie ist blockiert oder der Kreislauf ist geschlossen. Das ist ein Fehler, keine Verschmutzung von 100 %.",
+                "Der Wert ändert sich in wenigen Minuten um 15 % oder mehr - jemand hat ein Ventil gedreht, und das Wasser nimmt einen anderen Weg. So schnell sammelt sich kein Schmutz.",
+              ],
+            },
+            {
+              title: "Wann reinigen",
+              points: [
+                "Aus den letzten 30 Tagen seit der vorigen Reinigung sieht das System, wie schnell die Verschmutzung wächst, und die Wartungsliste zeigt die verbleibenden Tage.",
+                "Wird der Zieldurchfluss selbst bei voller Leistung nicht erreicht, erscheint eine Warnung.",
+              ],
+              link: { label: "Die Wartungsliste", page: "maintenance#the-maintenance-list" },
+            },
+            {
+              title: "Ein Biofilter in der richtigen Größe",
+              text: [
+                "Ein Biofilter mit genügend Volumen pendelt sich nach einiger Zeit ein: Die Bakterien bauen Organisches so schnell ab, wie es ankommt, und er setzt sich dann kaum noch zu. Im Diagramm ist das eine flache Linie. Wächst die Verschmutzung Monat für Monat weiter, ist der Filter höchstwahrscheinlich zu klein für das Becken, oder grober Schmutz gelangt hinein.",
+              ],
+              link: { label: "Der Biofilter-Rechner", page: "filtration#the-biological-filter" },
+            },
+          ],
+        },
+        {
           title: "Wartung",
           points: [
             "\"Filter gereinigt\" wird mit Datum erfasst; danach kann die Durchflusskurve neu kalibriert werden",
@@ -349,6 +394,26 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
             "Ein CO2-Control-Knoten: eine pH-Sonde mit ihrer Temperatur, ein Manometer, ein Blasenzähler, ein CO2-Ventil",
             "Gasflaschen (der Druck fällt mit dem Rest) oder Flüssig-CO2 (der Dampfdruck hält, bis die Flüssigkeit verbraucht ist - das verbrauchte Gas wird aus den Blasen gezählt)",
           ],
+          cards: [
+            {
+              label: "Die Sondenkammer",
+              text: "Alle Sonden in einer Kammer an der Hauptleitung: Das Wasser um sie ist ruhig, und keine muss im Becken hängen",
+              page: "water-quality#the-probe-chamber",
+              pic: "aq-probe-chamber",
+            },
+            {
+              label: "Das CO2-System",
+              text: "Ein Reaktor, der das Gas löst, Fremdgase selbst ableitet und bei der Wartung nichts verliert",
+              page: "co2-system#the-co2-system-of-nexus-edge",
+              pic: "co2-circulating-mode",
+            },
+            {
+              label: "Die CO2-Generatorstation",
+              text: "In den Flaschen ist Gas, keine Flüssigkeit: Der Druck fällt gleichmäßig mit jedem Gramm, das Manometer zeigt also immer, wie viel übrig ist",
+              page: "co2-generator-station#the-storage",
+              pic: "co2-station-scheme",
+            },
+          ],
         },
         {
           title: "Die Leitung im Blick",
@@ -398,11 +463,49 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
         },
         {
           title: "Kalibrierung",
-          points: [
-            "Füllstände der Flaschen - zuerst leere Flaschen, dann eine feste Portion Schritt für Schritt eingefüllt; eine nichtlineare Tabelle je Flasche (eine Tabelle mit 5 Punkten las 1996 von 2000 ml)",
-            "Pumpen - volle Flaschen in Impulsen leergepumpt; die Förderrate = das Flaschenvolumen / die Pumpzeit (auf 1 % genau gemessen)",
-            "Mehrere Kanäle in einem Durchgang; Kalibrierpumpen zählt nie als dosiert",
+          figure: {
+            pic: "aq-fert-calibration",
+            alt: "Kalibrierung in vier Schritten: eine leere Flasche, Wasser in abgemessenen Portionen, die Pumpe saugt das Wasser ab, eine Flasche mit Dünger",
+            caption: "Leere Flasche - Wasser in abgemessenen Portionen - die Pumpe saugt sie bis zum Boden leer - der Dünger ist drin, das System arbeitet",
+            layout: "full",
+          },
+          text: [
+            "Um genau zu dosieren, muss das System zwei Dinge wissen: wie viel Flüssigkeit in jeder Flasche ist und wie viel jede Pumpe pro Sekunde fördert. Beides misst es selbst, mit gewöhnlichem Wasser.",
           ],
+          parts: [
+            {
+              title: "Was Sie nicht brauchen",
+              points: [
+                "Zusätzliche Geräte: Ein Messbecher genügt",
+                "Eingriffe in die Mechanik: Pumpen, Schläuche und Sensoren bleiben, wo sie sind, nichts wird abgeklemmt",
+                "Einen Stillstand des Aquariums: Strömung, Filterung und die übrigen Dienste laufen weiter, nur das Dosieren wartet",
+                "Fachwissen: Die Oberfläche führt durch jeden Schritt, und Fragen beantwortet der KI-Assistent",
+              ],
+            },
+            {
+              title: "So läuft es ab",
+              steps: [
+                "Leeren Sie eine Flasche - eine, mehrere oder alle auf einmal - und starten Sie die Kalibrierung. Das System merkt sich den leeren Stand.",
+                "Gießen Sie eine abgemessene Portion gewöhnliches Wasser ein und drücken Sie den Knopf. Das System wartet, bis sich der Pegel beruhigt, und speichert den Punkt.",
+                "Wiederholen Sie das, bis die Flasche voll ist, und schließen Sie ab: Der Füllstandssensor ist kalibriert.",
+                "Starten Sie die Kalibrierung der Pumpe. Die Flasche ist schon voll, vorzubereiten ist nichts.",
+                "Die Pumpe saugt das Wasser in Portionen ab, bis der Sensor eine leere Flasche meldet. Das Volumen geteilt durch die Laufzeit der Pumpe ist ihre Förderrate.",
+                "Füllen Sie den Dünger ein - das System kehrt zum normalen Betrieb zurück.",
+              ],
+            },
+            {
+              title: "Welche Portion passt",
+              text: [
+                "Wie oft Sie nachgießen, ergibt sich aus dem Flaschenvolumen geteilt durch die Portion. Bei 2 l und einer Portion von 100-200 ml sind es 10-20 Mal, und das reicht meistens. Je mehr Punkte, desto genauer kennt das System die Form der Flasche.",
+              ],
+              points: [
+                "Die Portion sollte ohne Rest in das Volumen der Flasche passen",
+                "Eine zu kleine Portion hilft nicht: Der Sensor muss merken, dass der Pegel gestiegen ist",
+                "Das Wasser aus den Flaschen landet im Becken: Fünf Flaschen mit 2 l sind 10 l. Nehmen Sie Wasser, das sich für einen Wasserwechsel eignet",
+              ],
+            },
+          ],
+          links: [{ label: "Füllstände der Flaschen: die Kalibrierung in der Oberfläche", page: "calibration-bottles" }],
         },
         {
           title: "Geräte",
@@ -481,7 +584,7 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
           title: "Was er tut",
           points: [
             "Das Ziel ist Wh pro Tag; eine Tabelle je Minute und Kanal hält das Spektrum und die Form der Kurve und trifft die Wh des Tages genau",
-            "Jeder Kanal ist auf das Maximum seiner Leuchte begrenzt; wenn die Leuchte das Ziel nicht schafft, zeigt das Bedienfeld die Differenz",
+            "Wenn die Leuchte das Ziel nicht schafft, zeigt das Bedienfeld die Differenz, statt sie zu verstecken",
             "Sanfte Übergänge bei jeder Änderung; der Schnelltest spielt den Tag in Minuten ab",
           ],
         },
@@ -505,8 +608,45 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
         },
         {
           title: "Schutz",
-          points: [
-            "Die gemessene Leistung jedes Kanals gegen die vorgegebene, mit Toleranz und Karenzzeit - ein ausgefallener LED-Strang zeigt sich von selbst",
+          text: [
+            "Das Licht ist auf vier Ebenen geschützt. Die ersten beiden arbeiten im Knoten selbst und hängen weder vom Server noch vom Netzwerk ab.",
+          ],
+          parts: [
+            {
+              title: "1. Die Leistungsgrenze des Kanals",
+              text: [
+                "Die Höchstleistung jedes Kanals stellt man in der Oberfläche ein, gespeichert ist sie im Knoten, auch ohne Strom. Welcher Befehl auch kommt, der Knoten überschreitet die Grenze nicht und meldet, dass der Kanal begrenzt ist. Ein Kanal ohne Grenze schaltet sich nicht ein.",
+              ],
+              link: { label: "Wo man die Grenze des Kanals einstellt", page: "light-setup#2-the-channels-in-the-system" },
+            },
+            {
+              title: "2. Ständige Kontrolle im Knoten",
+              text: [
+                "Dieselbe Rückführung, die die Sollwatt hält, achtet auch auf Fehler. Den Strom jedes Kanals misst der Knoten mehr als zehnmal pro Sekunde.",
+              ],
+              points: [
+                "Die Leistung liegt über der Grenze - der Knoten senkt sie sofort und schaltet den Kanal ab, wenn das nicht hilft",
+                "Ein LED-Strang ist unterbrochen oder der Sensor schweigt - der Kanal wird abgeschaltet",
+                "Der Kanal ist aus, aber es fließt Strom - der Knoten meldet einen defekten Treiber",
+                "Ein wegen eines Fehlers abgeschalteter Kanal kommt erst zurück, wenn der Fehler quittiert oder der Knoten neu gestartet ist",
+              ],
+              link: { label: "Der Knoten, die Treiber und die Leistungssensoren", page: "light#equipment-and-connection" },
+            },
+            {
+              title: "3. Die Verbindung des Knotens zum System",
+              text: [
+                "Jede Sekunde bestätigt der Knoten, dass er arbeitet. Schweigt er einige Sekunden, meldet das System, dass der Knoten nicht antwortet. Hängt das Programm des Knotens selbst, startet ein Watchdog es neu; während des Neustarts ist das Licht aus.",
+                "Ist das System weg, der Knoten aber in Betrieb, hält er die zuletzt eingestellte Leistung, und die ersten beiden Schutzebenen wirken weiter.",
+              ],
+              link: { label: "Wie das System einen Fehler meldet", page: "safety#signaling" },
+            },
+            {
+              title: "4. Die Prüfung im System",
+              text: [
+                "Der Lichtprozess vergleicht die gemessenen Watt mit den vorgegebenen. Fehlt einem Kanal mehr als die Toleranz und länger als die eingestellte Zeit, erscheint ein Fehler mit beiden Zahlen. So zeigen sich ein ausgefallener LED-Strang, ein defekter Treiber oder ein schlechter Kontakt.",
+              ],
+              link: { label: "Stufen der Meldungen", page: "safety#message-levels" },
+            },
           ],
         },
       ],
@@ -586,23 +726,9 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
 
   partners: {
     seoTitle: "Für Hersteller von Aquarientechnik",
-    why: "Das meiste daran ist keine neue Hardware, sondern eine neue Art zu zählen: das Licht als Tagesdosis, gehalten von gemessener Leistung; jeder Dienst mit seinen Vorräten, seiner Kalibrierung und seinem sicheren Ausfall. Dasselbe kann in Ihrem Produkt arbeiten - so sieht das aus.",
+    description: "Für Hersteller von Aquarienleuchten, Pumpen, Dosierern und Steuerungen: eine neue Funktion in Ihrem Gerät, gemeinsame Steuerung, eine modulare Linie, KI.",
+    eyebrow: "Für Gerätehersteller",
     line: "Sie bauen Pumpen, Leuchten, CO2-Anlagen oder Steuerungen? So passen Ihre Geräte in dieses System",
     lineLink: "Für Gerätehersteller",
-    description: "Für Hersteller von Aquarientechnik: Ihre Geräte als Pakete der Bibliothek, eine Steuerung für Ihre Produktlinie, ein virtuelles Modell vor der Hardware, KI rund um Ihr Produkt, das Licht in Wh pro Tag.",
-    eyebrow: "Für Gerätehersteller",
-    title: "Ihre Geräte - in einem System, das das ganze Becken führt",
-    lead: "Pumpen, Heizer, Leuchten, CO2-Anlagen, Dosierer, Steuerungen, Sonden - jedes löst seinen Teil des Beckens. Nexus Edge macht daraus ein System: ein Dashboard, ein Regelwerk, eine Geschichte, KI darüber.",
-    offers: [
-      { title: "Integration Ihrer Geräte", text: "Ihr Gerät wird ein Paket der Bibliothek: sein Knoten, seine Rollen, seine Einstellungen, seine Kalibrierung und seine Darstellung in der Szene des Beckens - über CAN, Modbus, MQTT oder einen anderen Bus." },
-      { title: "Eine Steuerung für Ihre Produktlinie", text: "Das System als Gehirn Ihrer Produktlinie - eine Installation unter Ihrer Marke, Ihre Geräte vorkonfiguriert, die Flotte Ihrer Kunden auf einem Bedienfeld." },
-      { title: "Simulation vor der Hardware", text: "Ein virtuelles Modell Ihres Geräts läuft vom ersten Tag an im System - Regelung, Sicherheitsregeln und Oberfläche abgestimmt, bevor eine Platine gefertigt ist." },
-      { title: "KI rund um Ihr Produkt", text: "Ein Assistent, der Ihre Geräte aus ihrer Dokumentation kennt: Er erklärt, prüft das Becken nach Zeitplan, schlägt Einstellungen vor." },
-      { title: "Licht nach Wh pro Tag", text: "Der Ansatz für Ihre Leuchte: die Tagesenergie als Ziel, Spektrum und Jahreszeiten gehalten, die Leistung jedes Kanals gemessen." },
-      { title: "Neue Richtungen", text: "Futterautomaten, Reaktoren, Kühler, Osmose, Nachfüllung, Meerwasser- und Teichtechnik - Dienste, Zeitpläne, Vorräte und Regeln stehen für sie bereit." },
-    ],
-    closing: "Alles, was der Markt oder das Hobby verlangt, lässt sich hier bauen. Die Plattform liefert die Steuerung, die Geschichte, die Alarme, die Simulation und die KI; ein neues Gerät oder ein neuer Dienst ist ein Paket darauf.",
-    contact: "Kontakt zum Autor",
-    demo: "Die Live-Demo öffnen",
   },
 };

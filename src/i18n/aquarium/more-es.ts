@@ -61,21 +61,21 @@ export const moreEs: AqMore = {
           text: [
             "Un perfil de espectro (plantilla) es la parte de cada canal más la potencia a la que se usa - Día soleado, Nublado, Amanecer, Luz de luna, Sol tropical... La tabla muestra para cada perfil la potencia (toda / plantas), la energía al día y el Max Total - la mayor energía diaria a la que se puede escalar antes de que un canal llegue a su techo y el espectro se desplace.",
           ],
-          shot: { name: "aq-light-spectrum", caption: "Main Light - Spectrum Profiles: la parte de cada canal, la potencia, los Wh al día, el Max Total" },
+          shot: { name: "aq-light-spectrum", caption: "Main Light - Spectrum Profiles: el editor «Partly Cloudy» abierto - la parte y la potencia de cada canal" },
         },
         {
           title: "4. Curvas del día",
           text: [
             "Una curva del día es la forma del día: la potencia en cada paso (30 o 60 minutos) del alba a la noche - un largo día de verano, uno corto de invierno, un día de crecimiento, un día natural con un pico al mediodía. Smooth convierte los escalones en una línea suave; Step los deja como están. Cada curva muestra su pico, su energía y su Max Total.",
           ],
-          shot: { name: "aq-light-curves", caption: "Main Light - Day Curves: la forma del día con su pico, su energía y su Max Total" },
+          shot: { name: "aq-light-curves", caption: "Main Light - Day Curves: el editor «High Light» abierto - la potencia en cada paso del día" },
         },
         {
           title: "5. Perfiles de día - y las estaciones",
           text: [
             "Un perfil de día las une: los periodos del día, cada uno con su perfil de espectro y su curva - un amanecer en luz cálida, un día de espectro completo, un atardecer, una noche de luna. Los perfiles de semana dicen qué perfil de día recibe cada día de la semana, los de mes qué semana, los de año qué mes - así las estaciones llegan sin que nadie toque los ajustes. Cada luminaria tiene su propia biblioteca.",
           ],
-          shot: { name: "aq-light-day", caption: "Main Light - Day: perfiles de día con su energía y su Max Total" },
+          shot: { name: "aq-light-day", caption: "Main Light - Day: el editor «Summer Day» abierto - los periodos del día, el espectro y la curva" },
         },
         {
           title: "6. El objetivo: Wh al día",
@@ -249,7 +249,7 @@ export const moreEs: AqMore = {
             "El contenido de cada botella en ml; los días restantes según la norma diaria; un aviso de reserva",
             "La comprobación diaria: la bajada del nivel desde la última recarga frente a los ml dosificados - más del 5 % un aviso, más del 10 % un error",
             "Una recarga se reconoce sola - el nivel sube de golpe",
-            "Comprobado en vivo: una tabla de 5 puntos leyó 1996 ml en una botella de 2000 ml",
+            "Comprobado en simulación: una tabla de 5 puntos leyó 1996 ml en una botella de 2000 ml",
           ],
         },
       ],
@@ -276,7 +276,7 @@ export const moreEs: AqMore = {
           title: "Lo que aporta",
           points: [
             "Cada dosis es una ventana con tiempo: los ml de la norma divididos por el caudal real de la bomba",
-            "Medido con un 1 % de error en cinco canales a la vez",
+            "En simulación, medido con un 1 % de error en cinco canales a la vez",
             "El bombeo de calibración nunca cuenta como dosificado",
           ],
         },

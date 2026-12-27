@@ -361,7 +361,7 @@ export const buildEs: { pages: AqDirection[]; extra: Record<string, AqSection[]>
       {
         title: "El filtro biológico",
         text: [
-          "El biofiltro es el riñón del acuario: las bacterias de su material convierten el amoníaco de los peces y de la descomposición en nitrato. Necesitan superficie, oxígeno con el caudal y tiempo; un filtro pequeño para su acuario se obstruye, frena el caudal y acaba parando todo el circuito. Bien dimensionado, funciona meses entre limpiezas, y la llave de contralavado 6 le devuelve el caudal en segundos.",
+          "El biofiltro es el riñón del acuario: las bacterias de su material convierten el amoníaco de los peces y de la descomposición en nitrato. Necesitan superficie, oxígeno con el caudal y tiempo; un filtro pequeño para su acuario se obstruye, frena el caudal y acaba parando todo el circuito. Bien dimensionado, se estabiliza al cabo de un tiempo y apenas necesita limpieza; si aun así baja el caudal, la llave de contralavado 6 lo recupera en segundos.",
           "El material, por capas: primero una esponja gruesa, luego cerámica porosa o vidrio sinterizado - la casa de las bacterias - y nada fino al final. El perlón pule el agua de maravilla, pero es la capa que primero se obstruye y corta el caudal; en un circuito que funciona durante meses es mejor prescindir de él: la suciedad fina es cosa del filtro mecánico y del ascendente.",
         ],
         calc: "bio",

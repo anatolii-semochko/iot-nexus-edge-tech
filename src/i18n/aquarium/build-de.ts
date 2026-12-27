@@ -362,7 +362,7 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
       {
         title: "Der Biofilter",
         text: [
-          "Der Biofilter ist die Niere des Beckens: Bakterien auf seinem Material wandeln das Ammoniak von Fischen und Zersetzung in Nitrat um. Sie brauchen Fläche, Sauerstoff mit der Strömung und Zeit - ein für sein Becken zu kleiner Filter setzt sich zu, bremst die Strömung und stoppt am Ende den ganzen Kreislauf. Richtig bemessen läuft er monatelang zwischen den Reinigungen, und der Rückspülhahn 6 gibt ihm seinen Durchsatz in Sekunden zurück.",
+          "Der Biofilter ist die Niere des Beckens: Bakterien auf seinem Material wandeln das Ammoniak von Fischen und Zersetzung in Nitrat um. Sie brauchen Fläche, Sauerstoff mit der Strömung und Zeit - ein für sein Becken zu kleiner Filter setzt sich zu, bremst die Strömung und stoppt am Ende den ganzen Kreislauf. Richtig bemessen pendelt er sich nach einiger Zeit ein und braucht kaum noch eine Reinigung; lässt der Durchfluss doch nach, gibt ihm der Rückspülhahn 6 seinen Durchsatz in Sekunden zurück.",
           "Das Material in Schichten: zuerst grober Schaumstoff, dann poröse Keramik oder Sinterglas - das Zuhause der Bakterien - und am Ende nichts Feines. Filterwatte poliert das Wasser wunderbar, aber sie ist die Schicht, die sich zuerst zusetzt und den Durchfluss stoppt; in einem Kreislauf, der monatelang läuft, lässt man sie besser weg - feiner Schmutz ist die Aufgabe des mechanischen und des Upflow-Filters.",
         ],
         calc: "bio",

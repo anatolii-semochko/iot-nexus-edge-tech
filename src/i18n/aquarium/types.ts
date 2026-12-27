@@ -48,8 +48,19 @@ export interface AqStub {
   label?: string;
 }
 
+// a titled block inside a section (2026-12-27: a protection's levels, a procedure's advantages and steps)
+export interface AqPart {
+  title: string;
+  text?: string[];
+  steps?: string[];
+  points?: string[];
+  // `page` - a page's slug, or "slug#anchor"
+  link?: { label: string; page: string };
+}
+
 export interface AqSection {
   title: string;
+  parts?: AqPart[];
   figure?: AqFigure;
   stub?: AqStub;
   text?: string[];
@@ -75,7 +86,8 @@ export interface AqSection {
   // links as cards with a thumbnail (the system page's "where each part is explained" - the user, 2026-12-10:
   // plain links were easy to miss); pic - src/assets/pictures/aquarium/<pic>.png
   // `page` - a page's slug, or "slug#anchor" (a section of it - the page's scheme, 2026-12-12)
-  cards?: { label: string; page: string; pic: string }[];
+  // `text` - a line under the label, what is worth reading there (2026-12-27)
+  cards?: { label: string; text?: string; page: string; pic: string }[];
   // links under the section - another aquarium page (`page`: its slug) or a site path (`to`)
   links?: { label: string; page?: string; to?: string }[];
 }
@@ -136,7 +148,8 @@ export interface AqContent {
   // the equipment makers' own page (/solutions/aquarium/for-makers/, 2026-12-13): `why` - the new idea behind it,
   // `line` / `lineLink` - the one line other pages lead there with
   // seoTitle - the head's title (the page's heading is longer than a search result shows)
-  partners: { seoTitle: string; eyebrow: string; title: string; lead: string; offers: AqCard[]; closing: string; contact: string; demo: string; why: string; line: string; lineLink: string; description: string };
+  // the equipment makers' page (its texts - ./makers): its head and the links to it
+  partners: { seoTitle: string; eyebrow: string; line: string; lineLink: string; description: string };
 }
 
 // The second round (2026-11-01): the calibration pages, the light setup guide, the processes with

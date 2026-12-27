@@ -1,0 +1,83 @@
+---
+// The way on from the light-dose article (2026-12-27, the user): the solution in the software and in the hardware,
+// each card to its place in the guides, then where to start. Texts - src/i18n/aquarium/dose.ts.
+import { Image } from "astro:assets";
+import { demoLink } from "../lib/demo";
+import { sizeOf } from "../lib/shotSize";
+import { localizePath, type Locale } from "../i18n/config";
+import type { DoseContent } from "../i18n/aquarium/dose";
+import node from "../assets/pictures/aquarium/light-node-prototype-3.png";
+
+interface Props {
+  locale: Locale;
+  c: DoseContent;
+}
+const { locale, c } = Astro.props;
+const aq = (to: string) => localizePath(`/solutions/aquarium/${to}`, locale);
+const SOFT = [
+  { to: aq("light-setup/#6-the-target-wh-per-day"), shot: "/docs-screens/aq-light-control-light.webp" },
+  { to: aq("light-setup/#3-spectrum-profiles"), shot: "/docs-screens/aq-light-spectrum-light.webp" },
+  { to: aq("light-setup/#4-day-curves"), shot: "/docs-screens/aq-light-curves-light.webp" },
+  { to: aq("light-templates/#the-seasons-a-week-a-month-a-year"), shot: "/docs-screens/aq-light-year-light.webp" },
+  { to: aq("siesta/#how-nexus-edge-runs-a-day-with-a-siesta"), shot: "/docs-screens/aq-light-day-siesta-light.webp" },
+  { to: aq("fertilizers/"), shot: "/docs-screens/aq-service-dosing-light.webp" },
+];
+const HARD = [aq("light/#equipment-and-connection"), aq("light/#protection"), aq("light-setup/#1-the-fixture-and-its-channels")];
+const START = [aq("light-setup/"), aq("for-makers/#device"), demoLink(locale, "aquarium")];
+---
+<section id="solution" class="section">
+  <div class="wrap stack">
+    <div class="head"><h2>{c.title}</h2><p class="lead">{c.lead}</p></div>
+    <h3 class="sub">{c.softTitle}</h3>
+    <div class="soft">
+      {c.soft.map((x, i) => (
+        <a class="card" href={SOFT[i].to}>
+          <img src={SOFT[i].shot} {...sizeOf(SOFT[i].shot)} alt="" class="crop" loading="lazy" />
+          <h4>{x.title}</h4>
+          <p>{x.text}</p>
+          <span class="more">{x.more}</span>
+        </a>
+      ))}
+    </div>
+    <div class="hard-row" id="hardware">
+      <div class="hard">
+        <h3 class="sub">{c.hardTitle}</h3>
+        <p class="hard-lead">{c.hardLead}</p>
+        {c.hard.map((x, i) => (
+          <a class="card" href={HARD[i]}><h4>{x.title}</h4><p>{x.text}</p><span class="more">{x.more}</span></a>
+        ))}
+      </div>
+      <a href={HARD[0]}><Image src={node} alt={c.hard[0].title} widths={[520, 1040]} sizes="(max-width: 1000px) 92vw, 520px" class="node-photo" /></a>
+    </div>
+  </div>
+</section>
+<section id="start" class="dark section">
+  <div class="wrap stack">
+    <h2>{c.startTitle}</h2>
+    <div class="starts">
+      {c.start.map((x, i) => <div class="start"><h3>{x.title}</h3><p>{x.text}</p><a class:list={["btn", i === 0 ? "btn-primary" : "btn-ghost"]} href={START[i]}>{x.more}</a></div>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section { padding: 72px 0; }
+  #solution { border-top: 1px solid var(--line); }
+  .stack { display: flex; flex-direction: column; gap: 28px; }
+  .head { display: flex; flex-direction: column; gap: 12px; }
+  .sub { font-size: clamp(22px, 2.6vw, 28px); }
+  .soft, .starts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .card h4 { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.25; }
+  .card p { font-size: 16px; }
+  /* the top of the screenshot - enough to recognise it */
+  .crop { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 0; border: 1px solid var(--line); border-radius: 8px; }
+  .more { margin-top: auto; color: var(--link); font-weight: 500; font-size: 15px; }
+  .hard-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 40px; align-items: center; margin-top: 20px; }
+  .hard { display: flex; flex-direction: column; gap: 16px; }
+  .hard-lead { margin: 0; color: var(--muted); }
+  :global(.node-photo) { display: block; width: 100%; height: auto; }
+  .start { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; border-top: 2px solid var(--amber); padding-top: 18px; }
+  .start p { margin: 0 0 auto; color: var(--soft-on-dark); }
+  @media (max-width: 1000px) { .soft { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hard-row, .starts { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 600px) { .soft { grid-template-columns: minmax(0, 1fr); } }
+</style>

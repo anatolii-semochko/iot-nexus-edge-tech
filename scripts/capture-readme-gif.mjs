@@ -44,6 +44,8 @@ const FRAME_MS = 80; // between shots (a shot itself takes ~150 ms more)
 // the GIF: each frame 22 / 100 s (about the walk's own pace), 960 px wide, 160 colours, 2 % fuzz - ~0.8 MB
 const GIF = { delay: "22", width: "960x", colors: "160", fuzz: "2%" };
 const THEME_KEY = "coreui-free-react-admin-template-theme";
+// the person's own theme choice - it wins over the stack's DEFAULT_THEME (as capture-docs-screens.mjs)
+const THEME_CHOSEN_KEY = "nexusedge.theme.chosen";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const login = await fetch(`${demoUrl}/api/auth/login`, {
@@ -83,9 +85,10 @@ try {
   const js = async (expression) => (await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true })).result?.result?.value;
   await send("Emulation.setDeviceMetricsOverride", { width: WIDTH, height: HEIGHT, deviceScaleFactor: 1, mobile: false });
   const [name, value] = cookie.split("=");
+  await send("Page.enable"); // without it the script below never runs - the theme stayed the stack's default
   await send("Network.enable");
   await send("Network.setCookie", { name, value, url: `${demoUrl}/`, httpOnly: true });
-  await send("Page.addScriptToEvaluateOnNewDocument", { source: `localStorage.setItem('${THEME_KEY}', 'light'); localStorage.setItem('ne-lang', 'en')` });
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: `localStorage.setItem('${THEME_KEY}', 'light'); localStorage.setItem('${THEME_CHOSEN_KEY}', 'light'); localStorage.setItem('ne-lang', 'en')` });
 
   const shoot = async (ms) => {
     const end = Date.now() + ms;

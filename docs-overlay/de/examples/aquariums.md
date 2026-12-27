@@ -1,6 +1,6 @@
 ---
 title: "Aquarien"
-description: "Die drei Aquarien der Demo - ein Pflanzenaquarium mit allen Modulen, ein ruhiges Becken und ein Cichlidenbecken: Licht, CO2, Dosierung, Wasser, Technik, Wartung."
+description: "Die drei Aquarien der Demo - ein Pflanzenaquarium mit allen Modulen, ein ruhiges Becken und ein Diskusbecken: Licht, CO2, Dosierung, Wasser, Technik, Wartung."
 ---
 
 ![Ein Aquarium](screen:aquarium)
@@ -20,7 +20,7 @@ demselben Kern gebaut):
 |---|---|
 | Planted Aquascape | Control, Light, CO2, Dosing, Water Quality, Simulation, die Simulation des Lichts |
 | Calm Tank | Control, Simulation |
-| Cichlid Tank | Control, Light, Simulation, die Simulation des Lichts |
+| Discus Tank | Control, Light, Simulation, die Simulation des Lichts |
 
 - **Control** - das Becken selbst: seine Biologie (die Fische und Pflanzen darin),
   die Technik (Heizer, Filter, Strömung, UV), sicheres Versagen - ein Ausgang, der

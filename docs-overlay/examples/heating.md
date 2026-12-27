@@ -66,9 +66,9 @@ Office building -> Floor 1 -> Reception -> Heating**. It shows the fan coil
 tenant's share of the heat - and the mode. A person with the right to control
 it changes the setpoint here; the rest only sees it.
 
-![The Reception room: its heating, the Cichlid Tank and the light, side by side](screen:ex-heating-reception)
+![The Reception room: its heating, the Discus Tank and the light, side by side](screen:ex-heating-reception)
 
-The room's own page gathers what is in it - here the heating, the Cichlid Tank
+The room's own page gathers what is in it - here the heating, the Discus Tank
 and the light. The same card is used for every room of every building, so a
 tenant's role can open its own units and nothing else.
 

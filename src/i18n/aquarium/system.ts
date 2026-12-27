@@ -58,7 +58,7 @@ export const SYSTEM: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         text: [
           "The core is the water path, the filters, the pump, the probes, the heater, the fresh water, the fertilizers and CO2. The rest is optional and the system works without it: the UV sterilizer (10), the upflow filter with its bypass (14, 15), the water meter (22), the rain (43, 44), the bottom aeration (45, 46), the AI camera (48). A device added later only needs its node's channel and a line in the configuration.",
         ],
-        demo: [{ label: "A simple tank: Calm Tank", target: "calmTank" }, { label: "Without CO2 and fertilizers: Cichlid Tank", target: "cichlidTank" }],
+        demo: [{ label: "A simple tank: Calm Tank", target: "calmTank" }, { label: "Without CO2 and fertilizers: Discus Tank", target: "discusTank" }],
       },
       {
         title: "Where each part is explained",
@@ -134,7 +134,7 @@ export const SYSTEM: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         text: [
           "Основа - тракт води, фільтри, помпа, зонди, нагрівач, свіжа вода, добрива і CO2. Решта - на вибір, і система працює без неї: УФ-стерилізатор (10), висхідний фільтр з байпасом (14, 15), лічильник води (22), дощ (43, 44), донна аерація (45, 46), ШІ-камера (48). Пристрою, доданому пізніше, потрібен лише канал ноди й рядок у конфігурації.",
         ],
-        demo: [{ label: "Простий акваріум: Calm Tank", target: "calmTank" }, { label: "Без CO2 і добрив: Cichlid Tank", target: "cichlidTank" }],
+        demo: [{ label: "Простий акваріум: Calm Tank", target: "calmTank" }, { label: "Без CO2 і добрив: Discus Tank", target: "discusTank" }],
       },
       {
         title: "Де про кожну частину докладно",
@@ -210,7 +210,7 @@ export const SYSTEM: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         text: [
           "Der Kern sind Wasserweg, Filter, Pumpe, Sonden, Heizer, Frischwasser, Dünger und CO2. Der Rest ist optional, das System läuft auch ohne: UV-Klärer (10), Upflow-Filter mit Bypass (14, 15), Wasserzähler (22), Regen (43, 44), Bodenbelüftung (45, 46), KI-Kamera (48). Ein später ergänztes Gerät braucht nur einen Kanal seines Knotens und eine Zeile in der Konfiguration.",
         ],
-        demo: [{ label: "Ein einfaches Becken: Calm Tank", target: "calmTank" }, { label: "Ohne CO2 und Dünger: Cichlid Tank", target: "cichlidTank" }],
+        demo: [{ label: "Ein einfaches Becken: Calm Tank", target: "calmTank" }, { label: "Ohne CO2 und Dünger: Discus Tank", target: "discusTank" }],
       },
       {
         title: "Wo jeder Teil erklärt ist",
@@ -286,7 +286,7 @@ export const SYSTEM: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         text: [
           "El núcleo es el circuito del agua, los filtros, la bomba, las sondas, el calentador, el agua nueva, los abonos y el CO2. Lo demás es opcional y el sistema funciona sin ello: el esterilizador UV (10), el filtro ascendente con su bypass (14, 15), el contador de agua (22), la lluvia (43, 44), la aireación de fondo (45, 46), la cámara con IA (48). Un equipo añadido después solo necesita un canal de su nodo y una línea en la configuración.",
         ],
-        demo: [{ label: "Un acuario sencillo: Calm Tank", target: "calmTank" }, { label: "Sin CO2 ni abonos: Cichlid Tank", target: "cichlidTank" }],
+        demo: [{ label: "Un acuario sencillo: Calm Tank", target: "calmTank" }, { label: "Sin CO2 ni abonos: Discus Tank", target: "discusTank" }],
       },
       {
         title: "Dónde se explica cada parte",

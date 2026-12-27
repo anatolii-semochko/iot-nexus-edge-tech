@@ -1,6 +1,6 @@
 ---
 title: "Aquariums"
-description: "The demo's three aquariums - a planted aquascape with every module, a calm tank and a cichlid tank: light, CO2, dosing, water, equipment, maintenance."
+description: "The demo's three aquariums - a planted aquascape with every module, a calm tank and a discus tank: light, CO2, dosing, water, equipment, maintenance."
 order: 5
 ---
 
@@ -21,7 +21,7 @@ core):
 |---|---|
 | Planted Aquascape | Control, Light, CO2, Dosing, Water Quality, Simulation, the light's Simulation |
 | Calm Tank | Control, Simulation |
-| Cichlid Tank | Control, Light, Simulation, the light's Simulation |
+| Discus Tank | Control, Light, Simulation, the light's Simulation |
 
 - **Control** - the tank: its biology (the fish and the plants it holds), the
   equipment (the heater, the filter, the circulation, the UV), safe failure -

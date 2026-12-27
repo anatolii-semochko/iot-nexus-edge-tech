@@ -123,6 +123,13 @@ if changed "$BASE_DIR/nexus-edge-aquarium" "$AQUARIUM_BEFORE" plugins migrations
   echo "the mounted plugins / migrations / resources changed - the api and the orchestrator restarted"
   "${COMPOSE[@]}" restart api orchestrator
 fi
+# the device-service reads the devices' files at its start only - new ones are registered by a restart, after the
+# api applied the migrations naming them (2026-12-27)
+if changed "$BASE_DIR/nexus-edge-aquarium" "$AQUARIUM_BEFORE" extra-res ||
+  changed "$TECH" "$TECH_BEFORE" demo/extra-res; then
+  echo "the devices' files changed - the device-service restarted"
+  "${COMPOSE[@]}" restart device-service
+fi
 # the Caddyfile is a mounted file - a new one (a pull replaces the file) needs Caddy recreated (2026-12-01)
 if changed "$TECH" "$TECH_BEFORE" deploy/Caddyfile; then
   echo "the Caddyfile changed - Caddy recreated"

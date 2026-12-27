@@ -1,0 +1,76 @@
+---
+// The equipment makers' presentation - the page's own texts and pictures as slides (scripts/build-presentations.mjs).
+import { Image } from "astro:assets";
+import type { MakersContent } from "../i18n/aquarium/makers";
+import type { makersLinks } from "../lib/deckLinks";
+import Slide from "./Slide.astro";
+import ArchitectureScheme from "./ArchitectureScheme.astro";
+import discus from "../assets/pictures/makers/discus.jpg";
+import scene from "../assets/pictures/makers/scene.jpg";
+import lightWide from "../assets/pictures/makers/light-wide.png";
+import light from "../assets/pictures/makers/light.png";
+import bottles from "../assets/pictures/makers/bottles.png";
+import pump from "../assets/pictures/makers/pump.png";
+import co2 from "../assets/pictures/makers/co2.png";
+import tanks from "../assets/pictures/makers/tanks.png";
+import tankPlanted from "../assets/pictures/makers/tank-planted.png";
+import tankDiscus from "../assets/pictures/makers/tank-discus.png";
+import tankCalm from "../assets/pictures/makers/tank-calm.png";
+import node from "../assets/pictures/aquarium/light-node-prototype-3.png";
+import scheme from "../assets/pictures/aquarium/aquarium-equipment.png";
+
+interface Props {
+  c: MakersContent;
+  page: string;
+  // the page's own links, absolute
+  L: ReturnType<typeof makersLinks>;
+  abs: (href: string) => string;
+}
+const { c, page, L, abs } = Astro.props;
+const SOL = [{ pic: lightWide, fit: "cover" }, { pic: tanks, fit: "cover" }, { pic: node, fit: "contain" }];
+const DEV = [light, bottles, pump, co2];
+const TANKS = [{ name: "Planted Aquascape", pic: tankPlanted }, { name: "Discus Tank", pic: tankDiscus }, { name: "Calm Tank", pic: tankCalm }];
+---
+<Slide n={1} dark link={page}>
+  <div class="cover">
+    <div><h1>{c.hero.title}</h1><p class="lead">{c.hero.lead}</p><ul class="facts">{c.hero.facts.map((x) => <li>{x}</li>)}</ul></div>
+    <div class="col"><Image src={discus} alt="" width={1500} format="jpeg" quality={86} class="round strip" /><a href={L.demo}><Image src={scene} alt="" width={1500} format="jpeg" quality={90} class="round" /></a></div>
+  </div>
+</Slide>
+<Slide n={2} title={c.solutions.title} lead={c.solutions.lead} link={`${page}#solutions`}>
+  <div class="g3">{c.solutions.cards.map((x, i) => <a class="box" href={abs(L.solutions[i])}><Image src={SOL[i].pic} alt="" width={1000} class:list={["pic", SOL[i].fit]} /><h3>{i + 1}. {x.title}</h3><p>{x.text}</p></a>)}</div>
+  <a class="band" href={abs("#ai")}><h3>{c.solutions.ai.title}</h3><p>{c.solutions.ai.text}</p></a>
+</Slide>
+<Slide n={3} eyebrow={c.device.eyebrow} title={c.device.title} link={`${page}#device`}>
+  <div class="g2">{c.device.cards.map((x, i) => <a class="box row" href={abs(L.device[i])}><Image src={DEV[i]} alt="" width={700} class="side contain" /><div><h3>{x.title}</h3><p>{x.text}</p><span class="more">{x.more}</span></div></a>)}</div>
+  <p class="foot">{c.device.note}</p>
+</Slide>
+<Slide n={4} eyebrow={c.control.eyebrow} title={c.control.title} lead={c.control.lead} link={`${page}#control`}>
+  <div class="box tanks">{TANKS.map((x, i) => <a href={L.tanks[i]}><Image src={x.pic} alt="" width={800} /><b>{x.name}</b></a>)}</div>
+  <div class="g4">{c.control.cards.map((x, i) => <a class="box" href={abs(L.control[i])}><h3>{x.title}</h3><p>{x.text}</p><span class="more">{x.more}</span></a>)}</div>
+</Slide>
+<Slide n={5} dark title={c.architecture.title} link={`${page}#architecture`}>
+  <div class="scheme-fit"><ArchitectureScheme c={c.architecture} link={abs(L.addDevice)} /></div>
+</Slide>
+<Slide n={6} eyebrow={c.line.eyebrow} title={c.line.title} lead={c.line.lead} link={`${page}#line`}>
+  <div class="line">
+    <a class="box ink" href={abs(L.line.hub)}><h3>{c.line.hub.title}</h3><p>{c.line.hub.text}</p></a>
+    <a class="box base" href={abs(L.line.base)}><h3>{c.line.base.title}</h3><p>{c.line.base.text}</p></a>
+    <a class="box warm" href={abs(L.line.light)}><h3>{c.line.light.title}</h3><p>{c.line.light.text}</p></a>
+    {c.line.options.map((x, i) => <a class="box" href={abs(L.line.options[i])}><h3>{x.title}</h3><p>{x.text}</p></a>)}
+  </div>
+  <div class="g2">{c.line.extra.map((x, i) => <a class="box" href={abs(L.line.extra[i])}><h3>{x.title}</h3><p>{x.text}</p></a>)}</div>
+</Slide>
+<Slide n={7} dark eyebrow={c.ai.eyebrow} title={c.ai.title} lead={c.ai.lead} link={`${page}#ai`}>
+  <div class="box panel"><div class="tagline"><span class="badge">{c.ai.grow.badge}</span><h3>{c.ai.grow.title}</h3></div><div class="g4">{c.ai.grow.steps.map((x, i) => <div><h3>{i + 1}. {x.title}</h3><p>{x.text}</p></div>)}</div></div>
+  <h3 class="sub"><a href={abs(L.ai)}>{c.ai.levelsTitle}</a></h3>
+  <div class="g4">{c.ai.levels.map((x) => <div class="box panel"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+</Slide>
+<Slide n={8} title={c.build.title} lead={c.build.lead} link={`${page}#build`}>
+  <div class="split"><a href={abs(L.system)}><Image src={scheme} alt="" width={1771} class="paper" /></a><div class="list">{c.build.groups.map((g, i) => <div><h3>{g.title} <a class="num" href={abs(L.parts[i])}>{g.parts}</a></h3><p>{g.text}</p></div>)}</div></div>
+</Slide>
+<Slide n={9} dark title={c.next.title} lead={c.next.text} link={page}>
+  <h3 class="sub">{c.status.title}</h3>
+  <div class="g4">{c.status.cards.map((x) => <div class="box panel"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+  <div class="end"><Image src={node} alt="" width={1000} class="contain" /><div><slot /></div></div>
+</Slide>

@@ -1,0 +1,44 @@
+---
+// The presentations' slides, the source of public/presentations/*.pdf (scripts/build-presentations.mjs prints them from
+// the dev server). Only there: the built site has no such pages.
+import "../../../styles/global.css";
+import "../../../styles/slides.css";
+import { LOCALES, type Locale } from "../../../i18n/config";
+import { makersPage } from "../../../i18n/aquarium/makers";
+import { renovators } from "../../../i18n/renovators";
+import { absoluteLink, makersLinks, renovatorsLinks } from "../../../lib/deckLinks";
+import { AUTHOR_EMAIL, AUTHOR_LINKEDIN, OWNER } from "../../../lib/owner";
+import SlidesMakers from "../../../components/SlidesMakers.astro";
+import SlidesRenovators from "../../../components/SlidesRenovators.astro";
+
+export function getStaticPaths() {
+  if (import.meta.env.PROD) return [];
+  return LOCALES.flatMap((lang) => ["aquarium-makers", "machine-renovators"].map((deck) => ({ params: { lang, deck } })));
+}
+const locale = Astro.params.lang as Locale;
+const maker = Astro.params.deck === "aquarium-makers";
+const m = makersPage(locale);
+const r = renovators(locale);
+const mL = makersLinks(locale);
+const rL = renovatorsLinks(locale);
+const L = maker ? mL : rL;
+const abs = absoluteLink(Astro.site, L.page);
+const page = abs(L.page);
+const n = maker ? m.next : r.next;
+const contacts = [
+  { href: `mailto:${AUTHOR_EMAIL}`, text: AUTHOR_EMAIL },
+  { href: AUTHOR_LINKEDIN, text: "LinkedIn" },
+  { href: maker ? mL.demoAll : rL.demo, text: n.demo },
+  { href: L.github, text: n.code },
+  { href: page, text: page.replace("https://", "") },
+];
+---
+<!doctype html>
+<html lang={locale}>
+  <head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>{maker ? m.hero.title : r.hero.title} - Nexus Edge</title></head>
+  <body class="deck">
+    {maker
+      ? <SlidesMakers c={m} page={page} L={mL} abs={abs}><p class="who">{OWNER}</p>{contacts.map((x) => <p><a href={x.href}>{x.text}</a></p>)}</SlidesMakers>
+      : <SlidesRenovators c={r} page={page} L={rL} abs={abs}><p class="who">{OWNER}</p>{contacts.map((x) => <p><a href={x.href}>{x.text}</a></p>)}</SlidesRenovators>}
+  </body>
+</html>

@@ -83,6 +83,7 @@ Other checks:
 ```sh
 npm run check              # astro check
 npm run check:lang         # uk / de texts against a local LanguageTool
+npm run presentations      # the audience pages' PDFs from the running dev server
 npm run check:demo-links   # every link into the demo opens what it promises
 ```
 

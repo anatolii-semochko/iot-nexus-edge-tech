@@ -1,0 +1,77 @@
+---
+// The renovators' presentation - the page's own texts and pictures as slides (scripts/build-presentations.mjs).
+import { Image } from "astro:assets";
+import type { RenovatorsContent } from "../i18n/renovators";
+import { RENOVATOR_FLOORS } from "../lib/renovatorFloors";
+import type { renovatorsLinks } from "../lib/deckLinks";
+import Slide from "./Slide.astro";
+import ArchitectureScheme from "./ArchitectureScheme.astro";
+import gate from "../assets/pictures/renovators/gate.png";
+import parts from "../assets/pictures/renovators/parts.png";
+import see from "../assets/pictures/renovators/level-see.png";
+import control from "../assets/pictures/renovators/level-control.png";
+import unite from "../assets/pictures/renovators/level-unite.png";
+import compressor from "../assets/pictures/renovators/arch-compressor.png";
+import boilers from "../assets/pictures/renovators/arch-boilers.png";
+import pumps from "../assets/pictures/renovators/arch-pumps.png";
+import dryer from "../assets/pictures/renovators/arch-dryer.png";
+import moulding from "../assets/pictures/renovators/arch-moulding.png";
+import line from "../assets/pictures/renovators/line.png";
+
+interface Props {
+  c: RenovatorsContent;
+  page: string;
+  // the page's own links, absolute
+  L: ReturnType<typeof renovatorsLinks>;
+  abs: (href: string) => string;
+}
+const { c, page, L, abs } = Astro.props;
+const LEVELS = [see, control, unite];
+const MACHINES = [compressor, boilers, pumps, dryer, moulding, line];
+---
+<Slide n={1} dark link={page}>
+  <div class="cover wide-pic">
+    <div><h1>{c.hero.title}</h1><p class="lead">{c.hero.lead}</p><ul class="facts">{c.hero.facts.map((x) => <li>{x}</li>)}</ul></div>
+    <Image src={gate} alt="" width={1680} format="jpeg" quality={88} class="round" />
+  </div>
+</Slide>
+<Slide n={2} title={c.gain.title} lead={c.gain.lead} link={`${page}#gain`}>
+  <div class="g3">{c.gain.cards.map((x) => <div class="box"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+  <table><thead><tr><td></td><th>{c.machine.before}</th><th class="after">{c.machine.after}</th></tr></thead><tbody>{c.machine.rows.map((r) => <tr><th>{r.what}</th><td>{r.before}</td><td class="after">{r.after}</td></tr>)}</tbody></table>
+</Slide>
+<Slide n={3} eyebrow={c.machine.eyebrow} title={c.machine.title} link={`${page}#machine`}>
+  <div class="split even">
+    <div class="col"><Image src={parts} alt="" width={1500} class="full" /><p class="quote">{c.machine.compare}</p></div>
+    <div><ol class="parts">{c.machine.parts.map((x) => <li><span class="n">{x.n}</span><span class="what"><b>{x.title}</b><span>{x.text}</span></span><b>{x.price}</b></li>)}<li class="total"><span class="what"><b>{c.machine.total.title}</b></span><b>{c.machine.total.price}</b></li></ol><p class="foot">{c.machine.note}</p></div>
+  </div>
+</Slide>
+<Slide n={4} eyebrow={c.levels.eyebrow} title={c.levels.title} lead={c.levels.lead} link={`${page}#levels`}>
+  <div class="g3">{c.levels.cards.map((x, i) => <a class="box" href={abs(L.levels[i])}><Image src={LEVELS[i]} alt="" width={900} class="pic tall contain" /><h3>{i + 1}. {x.title}</h3><p>{x.text}</p></a>)}</div>
+</Slide>
+<Slide n={5} title={c.machines.title} lead={c.machines.lead} link={`${page}#machines`}>
+  <div class="g3">{c.machines.cards.map((x, i) => <a class="box small" href={abs(L.machines[i])}><Image src={MACHINES[i]} alt="" width={700} class="pic low contain" /><h3>{x.title}</h3><p>{x.text}</p></a>)}</div>
+  <p class="quote">{c.machines.note}</p>
+</Slide>
+<Slide n={6} dark title={c.architecture.title} link={`${page}#architecture`}>
+  <div class="scheme-fit big"><ArchitectureScheme c={c.architecture} link={abs(L.addDevice)} floors={RENOVATOR_FLOORS} /></div>
+</Slide>
+<Slide n={7} eyebrow={c.ai.eyebrow} title={c.ai.title} lead={c.ai.lead} link={`${page}#ai`}>
+  <div class="g4">{c.ai.cards.map((x) => <div class="box"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+  <h3 class="sub"><a href={abs(L.aiAccess)}>{c.ai.accessTitle}</a></h3>
+  <div class="g3">{c.ai.access.map((x) => <div class="box"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+  <p class="foot">{c.ai.note}</p>
+</Slide>
+<Slide n={8} eyebrow={c.work.eyebrow} title={c.work.title} lead={c.work.lead} link={`${page}#work`}>
+  <div class="g4">{c.work.steps.map((x, i) => <div class="box"><h3>{i + 1}. {x.title}</h3><p>{x.text}</p></div>)}</div>
+  <h3 class="sub">{c.work.who}</h3>
+  <div class="g2">{[c.work.you, c.work.us].map((x) => <div class="box"><h3>{x.title}</h3><ul>{x.items.map((i) => <li>{i}</li>)}</ul></div>)}</div>
+</Slide>
+<Slide n={9} eyebrow={c.safety.eyebrow} title={c.safety.title} link={`${page}#safety`}>
+  <div class="g3">{c.safety.points.map((x) => <div class="box guard"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+  <p class="foot">{c.safety.note}</p>
+  <h3 class="sub">{c.status.title}</h3>
+  <div class="g4">{c.status.cards.map((x) => <div class="box"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+</Slide>
+<Slide n={10} dark title={c.next.title} lead={c.next.text} link={page}>
+  <div class="end"><Image src={compressor} alt="" width={960} class="contain" /><div><slot /></div></div>
+</Slide>

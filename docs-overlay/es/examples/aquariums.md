@@ -1,6 +1,6 @@
 ---
 title: "Acuarios"
-description: "Los tres acuarios de la demo: uno plantado con todos los módulos, uno tranquilo y uno de cíclidos; luz, CO2, dosificación, agua, equipo, mantenimiento."
+description: "Los tres acuarios de la demo: uno plantado con todos los módulos, uno tranquilo y uno de peces disco; luz, CO2, dosificación, agua, equipo, mantenimiento."
 ---
 
 ![Un acuario](screen:aquarium)
@@ -20,7 +20,7 @@ construido sobre el mismo núcleo):
 |---|---|
 | Planted Aquascape | Control, Light, CO2, Dosing, Water Quality, Simulation, la simulación de la luz |
 | Calm Tank | Control, Simulation |
-| Cichlid Tank | Control, Light, Simulation, la simulación de la luz |
+| Discus Tank | Control, Light, Simulation, la simulación de la luz |
 
 - **Control** - el tanque en sí: su biología (los peces y las plantas que tiene),
   el equipo (el calentador, el filtro, la circulación, el UV), el fallo seguro:

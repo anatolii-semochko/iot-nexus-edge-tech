@@ -636,7 +636,7 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   owner's house (private - "House heating": heat pump 08, buffer 4, a fan
   coil per heated room on two floors; one meter; the planted tank with the
   main light in the kitchen-living room, the calm tank in the study), the
-  office building (floor 1 - Reception with the cichlid tank, Facility
+  office building (floor 1 - Reception with the discus tank, Facility
   staff, Accounting, Technical department - one meter; floors 2-3 - Unit
   2.01-3.06 let, each its meter and fan coil; heat pumps 04-07, buffers
   2-3), the commercial workshop ("Workshop heating": heat pumps 09-13,
@@ -649,7 +649,7 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   hangar business, each unit a tenant (its meter and its fan coil's heat -
   what to re-bill). `027_demo_planted_light` - the planted tank's light
   powerful: seven 60 W channels, 1800 Wh a day. `028_demo_cichlid_light`
-  (`scripts/gen-cichlid-light.py`; the aquarium's migration 045 - every
+  (`scripts/gen-discus-light.py`; the aquarium's migration 045 - every
   light its own library) - the cichlid tank's own 3-channel light (White,
   Blue, Red - 40 W, no plant; 700 Wh a day): its light node (the tank's
   child) and panel, their devices
@@ -658,6 +658,13 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   Moonlight; the curve and the day profile "Cichlid Day"), its card in the
   reception; `029_demo_cichlid_curve` - its curve halved (peak 50 W - the
   Daylight white share within its 40 W channel, no conflict).
+  `105_demo_discus_tank` (2026-12-27) - Cichlid Tank -> "Discus Tank" (its photo is the author's own discus tank):
+  the nodes, processes, cards, the light's devices with their EdgeX names (`discus-light-*`), the curve and the
+  profile "Discus Day". The generator is `scripts/gen-discus-light.py` now (028 keeps the old names, 105 renames),
+  the devices - `extra-res/devices/discus-light-devices.yaml`. EdgeX kept the 13 `cichlid-light-*` registrations:
+  removed by hand from core-metadata (`DELETE /api/v3/device/name/<name>`) after the device-service took the new ones.
+  `106_demo_discus_temperature` - that tank held at 29 C (the heater 28.8 / 29.2, the temperature's zones
+  26 / 27.5 / 30.5 / 32). `deploy.sh` restarts the device-service too when `extra-res` changed.
 - Later (after the first release and the hosting - the user, 2026-10-23):
   the workshop's business - powder coating with sheet-metal work: a
   compressor room (two screw compressors, one with a VFD, a 2-3 m3
@@ -830,7 +837,7 @@ card goes to the page.
   render and the browser share it) is `lib/co2Station.ts`: real-gas CO2 density (virial), the reaction unit with a
   15 % acid excess, the storage filled session by session without a compressor (each session ends at the storage's
   pressure; what stays in the generators is lost on venting). AqSection gained `warning` (a red box), `calc`,
-  `demo` (links into the live demo - `lib/demo.ts` targets, `calmTank` / `cichlidTank` added) and the `co2-volume`
+  `demo` (links into the live demo - `lib/demo.ts` targets, `calmTank` / `discusTank` (then `cichlidTank`) added) and the `co2-volume`
   chart; AqFigure gained `items` - a picture's own numbering whose entries lead to sections of the same page
   (checked at build). A tall `full` figure is capped at 560 px.
   AqSection `gallery` - cut-out photos in a row with a caption (the light node's prototype on the light page's

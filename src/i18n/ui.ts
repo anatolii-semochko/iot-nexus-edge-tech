@@ -372,7 +372,7 @@ const en = {
     // the demo page's ways in: a place of the demo (lib/demo.ts DEMO_TARGETS) and what it shows
     placesTitle: "Where to go in",
     places: [
-      { target: "aquariums", title: "Aquariums", text: "Three tanks - a planted aquascape with CO2 and dosing, a simple tank, a cichlid tank: services, the light by Wh per day, maintenance." },
+      { target: "aquariums", title: "Aquariums", text: "Three tanks - a planted aquascape with CO2 and dosing, a simple tank, a discus tank: services, the light by Wh per day, maintenance." },
       { target: "energy", title: "Energy", text: "The site's power flows, the strategy against day-ahead prices and the forecast, the battery and the PV." },
       { target: "ledger", title: "Energy Ledger", text: "Where each kilowatt-hour came from and what it cost - by day, by tenant, by unit." },
       { target: "heating", title: "Heating", text: "Zones, the heat pump and the buffer tank, the planner that heats when the energy is cheap." },
@@ -825,7 +825,7 @@ const es: UiStrings = {
     // the demo page's ways in: a place of the demo (lib/demo.ts DEMO_TARGETS) and what it shows
     placesTitle: "Por dónde entrar",
     places: [
-      { target: "aquariums", title: "Acuarios", text: "Tres acuarios - un acuario plantado con CO2 y abonado, un acuario sencillo, uno de cíclidos: servicios, la luz en Wh por día, mantenimiento." },
+      { target: "aquariums", title: "Acuarios", text: "Tres acuarios - un acuario plantado con CO2 y abonado, un acuario sencillo, uno de peces disco: servicios, la luz en Wh por día, mantenimiento." },
       { target: "energy", title: "Energía", text: "Los flujos de energía del sitio, la estrategia frente a los precios del día siguiente y la previsión, la batería y la FV." },
       { target: "ledger", title: "Energy Ledger", text: "De dónde salió cada kilovatio-hora y cuánto costó, por día, por inquilino, por unidad." },
       { target: "heating", title: "Calefacción", text: "Zonas, la bomba de calor y el depósito de inercia, el planificador que calienta cuando la energía es barata." },
@@ -1279,7 +1279,7 @@ const de: UiStrings = {
     // the demo page's ways in: a place of the demo (lib/demo.ts DEMO_TARGETS) and what it shows
     placesTitle: "Wohin zuerst",
     places: [
-      { target: "aquariums", title: "Aquarien", text: "Drei Becken - ein Pflanzenaquarium mit CO2 und Düngung, ein einfaches Becken, ein Cichlidenbecken: Dienste, Licht nach Wh pro Tag, Wartung." },
+      { target: "aquariums", title: "Aquarien", text: "Drei Becken - ein Pflanzenaquarium mit CO2 und Düngung, ein einfaches Becken, ein Diskusbecken: Dienste, Licht nach Wh pro Tag, Wartung." },
       { target: "energy", title: "Energie", text: "Die Energieflüsse des Standorts, die Strategie gegen Day-Ahead-Preise und Prognose, Batterie und PV." },
       { target: "ledger", title: "Energy Ledger", text: "Woher jede Kilowattstunde kam und was sie kostete - nach Tag, Mieter, Einheit." },
       { target: "heating", title: "Heizung", text: "Zonen, Wärmepumpe und Pufferspeicher, der Planer, der heizt, wenn Energie günstig ist." },
@@ -1737,7 +1737,7 @@ const uk: UiStrings = {
     // the demo page's ways in: a place of the demo (lib/demo.ts DEMO_TARGETS) and what it shows
     placesTitle: "Куди зайти",
     places: [
-      { target: "aquariums", title: "Акваріуми", text: "Три акваріуми - травник із CO2 і добривами, простий акваріум, акваріум із цихлідами: служби, світло за Wh на добу, обслуговування." },
+      { target: "aquariums", title: "Акваріуми", text: "Три акваріуми - травник із CO2 і добривами, простий акваріум, акваріум із дискусами: служби, світло за Wh на добу, обслуговування." },
       { target: "energy", title: "Енергетика", text: "Потоки енергії об'єкта, стратегія проти цін на добу наперед і прогнозу, батарея і сонячна станція." },
       { target: "ledger", title: "Енергетичний журнал", text: "Звідки взялася кожна кіловат-година і скільки коштувала - за днями, орендарями, приміщеннями." },
       { target: "heating", title: "Опалення", text: "Зони, тепловий насос і буферна ємність, планувальник, що гріє, коли енергія дешева." },

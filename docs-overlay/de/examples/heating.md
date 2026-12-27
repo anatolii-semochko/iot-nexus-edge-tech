@@ -70,9 +70,9 @@ Gebläsekonvektor (an oder aus), Temperatur und Feuchte des Raums, seinen
 Tages** - den Anteil des Mieters - und den Modus. Wer steuern darf, ändert
 hier den Sollwert; alle anderen sehen ihn nur.
 
-![Der Raum Reception: seine Heizung, das Cichlid Tank und das Licht nebeneinander](screen:ex-heating-reception)
+![Der Raum Reception: seine Heizung, das Discus Tank und das Licht nebeneinander](screen:ex-heating-reception)
 
-Die Seite des Raums versammelt, was in ihm ist - hier Heizung, das Cichlid
+Die Seite des Raums versammelt, was in ihm ist - hier Heizung, das Discus
 Tank und das Licht. Dieselbe Karte dient jedem Raum jedes Gebäudes, sodass die
 Rolle eines Mieters nur seine eigenen Einheiten öffnet.
 

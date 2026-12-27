@@ -25,9 +25,9 @@ export const DEMO_TARGETS = {
   aquarium: { path: "/dashboard?at=Aquariums/Planted Aquascape", account: "visitor", expect: "Planted Aquascape" },
   aquariums: { path: "/dashboard?at=Aquariums", account: "visitor", expect: "Aquariums" },
   // the demo's two other tanks (2026-12-12): a simple 250 l tank with a sponge filter and a heater, and a 450 l
-  // cichlid tank with a canister filter and a circulation pump - neither with CO2 or fertilizers
+  // discus tank with a canister filter and a circulation pump - neither with CO2 or fertilizers
   calmTank: { path: "/dashboard?at=Aquariums/Calm Tank", account: "visitor", expect: "Calm Tank" },
-  cichlidTank: { path: "/dashboard?at=Aquariums/Cichlid Tank", account: "visitor", expect: "Cichlid Tank" },
+  discusTank: { path: "/dashboard?at=Aquariums/Discus Tank", account: "visitor", expect: "Discus Tank" },
   weather: { path: "/dashboard?at=Weather", account: "visitor", expect: "Weather" },
   ai: { path: "/ai-assistant", account: "owner", expect: "AI Assistant" },
   processes: { path: "/processes", account: "engineer", expect: "Processes" },

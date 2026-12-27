@@ -69,10 +69,10 @@ fancoil (encendido o no), la temperatura y la humedad de la sala, su
 calor del día** - la parte del inquilino - y el modo. Quien tiene derecho a
 controlarla cambia aquí la consigna; los demás solo la ven.
 
-![La sala Reception: su calefacción, el Cichlid Tank y la luz, uno al lado del otro](screen:ex-heating-reception)
+![La sala Reception: su calefacción, el Discus Tank y la luz, uno al lado del otro](screen:ex-heating-reception)
 
 La página de la sala reúne lo que hay en ella - aquí la calefacción, el
-Cichlid Tank y la luz. La misma tarjeta sirve para cada sala de cada edificio,
+Discus Tank y la luz. La misma tarjeta sirve para cada sala de cada edificio,
 así que el rol de un inquilino abre solo sus propias unidades.
 
 Una sala más fría que su consigna se recupera primero: el planificador toma

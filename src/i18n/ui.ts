@@ -395,7 +395,7 @@ const en = {
     aboutTitle: "About",
     about: [
       "A senior full-stack engineer with more than 15 years of commercial experience - logistics SaaS, booking platforms, large e-commerce systems, AI agents and Solana. Trained in automated control systems at Lviv Polytechnic, he came back to the physical world with Rasbora - a platform he designed and built end to end: the architecture, the hardware gateway and its bus driver, the nodes' firmware, the control processes, the interface, the AI integration, the documentation and this site.",
-      "The domain knowledge behind it is first-hand. Forty-five years of keeping aquariums became the Wh-per-day approach to light; the energy modules turn day-ahead prices, weather forecasts and the equipment's wear into decisions - and into savings proven by the figures.",
+      "The domain knowledge behind it is first-hand. Forty-five years of keeping aquariums became the Wh-per-day approach to light; the energy modules turn day-ahead prices, weather forecasts and the equipment's wear into decisions - and into savings proven by the figures. The name comes from the aquarium too: a rasbora is a small fish that lives in a shoal - many simple fish that move as one.",
     ],
     builtTitle: "Rasbora - what was built",
     built: [
@@ -850,7 +850,7 @@ const es: UiStrings = {
     aboutTitle: "Sobre el autor",
     about: [
       "Ingeniero full-stack sénior con más de 15 años de experiencia profesional - SaaS de logística, plataformas de reservas, grandes sistemas de comercio electrónico, agentes de IA y Solana. Formado en sistemas de control automatizado en la Politécnica de Leópolis, volvió al mundo físico con Rasbora - una plataforma que diseñó y construyó de principio a fin: la arquitectura, la pasarela de hardware y su driver de bus, el firmware de los nodos, los procesos de control, la interfaz, la integración de la IA, la documentación y este sitio.",
-      "El conocimiento del dominio es de primera mano. Cuarenta y cinco años con acuarios se convirtieron en el enfoque de la luz en Wh por día; los módulos de energía convierten los precios del mercado diario, las previsiones meteorológicas y el desgaste de los equipos en decisiones - y en ahorros demostrados con cifras.",
+      "El conocimiento del dominio es de primera mano. Cuarenta y cinco años con acuarios se convirtieron en el enfoque de la luz en Wh por día; los módulos de energía convierten los precios del mercado diario, las previsiones meteorológicas y el desgaste de los equipos en decisiones - y en ahorros demostrados con cifras. El nombre también viene del acuario: la rasbora es un pez pequeño que vive en cardumen - muchos peces sencillos que se mueven como uno solo.",
     ],
     builtTitle: "Rasbora - lo que se ha construido",
     built: [
@@ -1305,7 +1305,7 @@ const de: UiStrings = {
     aboutTitle: "Über mich",
     about: [
       "Ein Senior-Full-Stack-Ingenieur mit mehr als 15 Jahren Berufserfahrung - Logistik-SaaS, Buchungsplattformen, große E-Commerce-Systeme, KI-Agenten und Solana. Ausgebildet in automatisierten Steuerungssystemen an der Polytechnischen Universität Lwiw, kehrte er mit Rasbora in die physische Welt zurück - einer Plattform, die er von Anfang bis Ende entworfen und gebaut hat: die Architektur, das Hardware-Gateway und sein Bustreiber, die Firmware der Knoten, die Steuerprozesse, die Oberfläche, die KI-Integration, die Dokumentation und diese Website.",
-      "Das Fachwissen dahinter stammt aus erster Hand. Aus fünfundvierzig Jahren Aquaristik wurde der Wh-pro-Tag-Ansatz für das Licht, und die Energiemodule machen aus Day-Ahead-Preisen, Wetterprognosen und dem Verschleiß der Anlagen Entscheidungen - und Ersparnisse, belegt durch die Zahlen.",
+      "Das Fachwissen dahinter stammt aus erster Hand. Aus fünfundvierzig Jahren Aquaristik wurde der Wh-pro-Tag-Ansatz für das Licht, und die Energiemodule machen aus Day-Ahead-Preisen, Wetterprognosen und dem Verschleiß der Anlagen Entscheidungen - und Ersparnisse, belegt durch die Zahlen. Auch der Name kommt aus dem Aquarium: Rasboras sind kleine Fische, die im Schwarm leben - viele einfache Fische, die sich wie einer bewegen.",
     ],
     builtTitle: "Rasbora - was gebaut wurde",
     built: [
@@ -1763,7 +1763,7 @@ const uk: UiStrings = {
     aboutTitle: "Про автора",
     about: [
       "Senior full-stack інженер з понад 15 роками комерційного досвіду - логістичні SaaS, платформи бронювання, великі e-commerce системи, ШІ-агенти й Solana. За освітою - автоматизовані системи керування (Львівська політехніка); з Rasbora він повернувся до фізичного світу - це платформа, яку він спроєктував і створив від початку до кінця: архітектура, апаратний шлюз і драйвер шини, прошивки вузлів, процеси керування, інтерфейс, інтеграція ШІ, документація й цей сайт.",
-      "Предметну галузь він знає з власного досвіду. Сорок п'ять років з акваріумами перетворилися на підхід до світла у Wh на добу, а енергетичні модулі перетворюють ціни на добу наперед, прогноз погоди й зношення обладнання на рішення - і на економію, доведену цифрами.",
+      "Предметну галузь він знає з власного досвіду. Сорок п'ять років з акваріумами перетворилися на підхід до світла у Wh на добу, а енергетичні модулі перетворюють ціни на добу наперед, прогноз погоди й зношення обладнання на рішення - і на економію, доведену цифрами. Назва теж з акваріума: расбора - невелика рибка, яка живе зграєю: кожна проста, а разом вони рухаються як одне ціле.",
     ],
     builtTitle: "Rasbora - що створено",
     built: [

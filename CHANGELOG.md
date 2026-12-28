@@ -1,6 +1,6 @@
 # Changelog
 
-The notable changes of nexus-edge.tech and the demo stack, newest first; the
+The notable changes of rasbora.org (nexus-edge.tech until 2026-12-28) and the demo stack, newest first; the
 details - `AGENTS.md`.
 
 ## 1.0.0 - the first public release (unreleased - dated when tagged)

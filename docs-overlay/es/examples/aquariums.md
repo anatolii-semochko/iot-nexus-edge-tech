@@ -13,7 +13,7 @@ dice a la persona, con antelación, lo que necesita.
 ## Cómo está hecho
 
 Un acuario es un **árbol de nodos**: el controlador del tanque y los módulos que
-cuelgan de él, cada uno con su propio proceso ([el paquete del acuario](https://github.com/anatolii-semochko/iot-nexus-edge-aquarium),
+cuelgan de él, cada uno con su propio proceso ([el paquete del acuario](https://github.com/anatolii-semochko/rasbora-aquarium),
 construido sobre el mismo núcleo):
 
 | Tanque | Sus procesos |

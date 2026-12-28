@@ -5,7 +5,7 @@ real buses, orchestrated processes, live simulation, an AI assistant and an MCP 
 holds the public demo's stack and the operations around it: the server, the deploys and the backups.
 
 **Live:** [nexus-edge.tech](https://nexus-edge.tech) · [demo.nexus-edge.tech](https://demo.nexus-edge.tech) ·
-the platform's code: [iot-nexus-edge](https://github.com/anatolii-semochko/iot-nexus-edge)
+the platform's code: [rasbora](https://github.com/anatolii-semochko/rasbora)
 
 ![The home page: the hero with the live demo's screens](.github/readme/home.webp)
 
@@ -101,7 +101,7 @@ Deploying is described in `deploy/README.md`: the site stays closed to search en
 - the EdgeX device lists.
 
 Building it needs the aquarium package's repository beside this one (`AQUARIUM_PATH`):
-[iot-nexus-edge-aquarium](https://github.com/anatolii-semochko/iot-nexus-edge-aquarium). Details are in `demo/README.md`.
+[rasbora-aquarium](https://github.com/anatolii-semochko/rasbora-aquarium). Details are in `demo/README.md`.
 
 ## Repository map
 
@@ -121,7 +121,7 @@ tools/ops-mcp/  the operations MCP server
 The code is under the [Apache License 2.0](LICENSE). The content is all rights reserved: the texts, the
 pictures and renders, the screenshots and media, and the Nexus Edge name and logo (see the folders in
 [NOTICE](NOTICE)). The Nexus Edge core the site presents is open as well:
-[iot-nexus-edge](https://github.com/anatolii-semochko/iot-nexus-edge) (Apache 2.0).
+[rasbora](https://github.com/anatolii-semochko/rasbora) (Apache 2.0).
 
 ## Author
 

@@ -411,7 +411,7 @@ const en = {
     reposTitle: "More on GitHub",
     repos: [
       { name: "RAG Service", repo: "rag-service", text: "Private documents as context for AI agents: collections, vector, hybrid and graph retrieval, SSE chat.", tags: ["NestJS", "PostgreSQL + pgvector", "Redis", "BullMQ"] },
-      { name: "Local LLM Service", repo: "llm-local-llm-rag", text: "An OpenAI-compatible API over local models (Ollama): API keys, health checks, monitoring.", tags: ["TypeScript", "Express", "Ollama", "Docker"] },
+      { name: "Local LLM Service", repo: "llm-local-rag", text: "An OpenAI-compatible API over local models (Ollama): API keys, health checks, monitoring.", tags: ["TypeScript", "Express", "Ollama", "Docker"] },
       { name: "Sevens Platform", repo: "sevens-platform", text: "A Solana-based platform for tokenizing, publishing and trading digital materials.", tags: ["Symfony 7", "React", "TypeScript", "AWS S3 / Lambda"] },
       { name: "Sevens Backoffice", repo: "sevens-backoffice", text: "The admin centre of the Sevens platform: token operations, fees changed without redeploying contracts, audit trails, live revenue.", tags: ["Symfony", "React", "Solana"] },
       { name: "Sevens Smart Contracts", repo: "sevens-smartcontracts", text: "An NFT marketplace on Solana: hash-validated tokens, fee management through cross-program calls.", tags: ["Rust", "Anchor", "Solana"] },
@@ -1779,7 +1779,7 @@ const uk: UiStrings = {
     reposTitle: "Ще на GitHub",
     repos: [
       { name: "RAG Service", repo: "rag-service", text: "Приватні документи як контекст для ШІ-агентів: колекції, векторний, гібридний і графовий пошук, SSE-чат.", tags: ["NestJS", "PostgreSQL + pgvector", "Redis", "BullMQ"] },
-      { name: "Local LLM Service", repo: "llm-local-llm-rag", text: "OpenAI-сумісний API над локальними моделями (Ollama): API-ключі, перевірки стану, моніторинг.", tags: ["TypeScript", "Express", "Ollama", "Docker"] },
+      { name: "Local LLM Service", repo: "llm-local-rag", text: "OpenAI-сумісний API над локальними моделями (Ollama): API-ключі, перевірки стану, моніторинг.", tags: ["TypeScript", "Express", "Ollama", "Docker"] },
       { name: "Sevens Platform", repo: "sevens-platform", text: "Платформа на Solana для токенізації, публікації й торгівлі цифровими матеріалами.", tags: ["Symfony 7", "React", "TypeScript", "AWS S3 / Lambda"] },
       { name: "Sevens Backoffice", repo: "sevens-backoffice", text: "Адмін-центр платформи Sevens: операції з токенами, зміна комісій без перевидання контрактів, журнал аудиту, дохід наживо.", tags: ["Symfony", "React", "Solana"] },
       { name: "Sevens Smart Contracts", repo: "sevens-smartcontracts", text: "NFT-маркетплейс на Solana: токени з перевіркою унікальності за хешем, керування комісіями через міжпрограмні виклики.", tags: ["Rust", "Anchor", "Solana"] },

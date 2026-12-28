@@ -31,7 +31,7 @@ Ledger's journal, the learning and the AI's daily report accumulate.
 
 The server pulls the three repositories over SSH with read-only deploy keys,
 one per repository. `nexus-edge-tech` has no remote yet - create a private GitHub
-repository `iot-nexus-edge-tech` and push it (`main` and `development`).
+repository `rasbora-site` and push it (`main` and `development`).
 Push the branches `deploy.env` names (`CORE_BRANCH`, `AQUARIUM_BRANCH`,
 `TECH_BRANCH`).
 
@@ -52,7 +52,7 @@ key in one repository only). Each sits behind an SSH host alias
 
 ```sh
 ssh nexus@SERVER
-git clone git@github-tech:anatolii-semochko/iot-nexus-edge-tech.git /opt/nexus-edge/nexus-edge-tech
+git clone git@github-tech:anatolii-semochko/rasbora-site.git /opt/nexus-edge/nexus-edge-tech
 cp /opt/nexus-edge/nexus-edge-tech/deploy/deploy.env.example /opt/nexus-edge/deploy.env
 nano /opt/nexus-edge/deploy.env          # branches, domains, e-mail
 /opt/nexus-edge/nexus-edge-tech/deploy/scripts/deploy.sh

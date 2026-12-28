@@ -273,7 +273,7 @@ export const es: ProtocolsContent = {
       ],
       shot: {
         image: "ignitionSparkplug",
-        alt: "El árbol de tags de Ignition: MQTT Engine, Edge Nodes, RasboraDemo, MetalShop con AirCompressor, DryingOven y GridMeter; debajo, sus valores en vivo con calidad Good",
+        alt: "El árbol de tags de Ignition en MQTT Engine: el grupo RasboraDemo, el nodo MetalShop con AirCompressor, DryingOven y GridMeter; debajo, sus valores en vivo con calidad Good",
         caption: "Nuestra demo en Ignition 8.3: el grupo RasboraDemo, el nodo MetalShop y sus tres equipos aparecieron solos a partir de los mensajes BIRTH, y los valores llegan por DDATA. Ignition se conectó más tarde, se había perdido los BIRTH y los pidió de nuevo con el comando Rebirth.",
       },
     },
@@ -380,7 +380,7 @@ export const es: ProtocolsContent = {
       shot: {
         image: "ignitionOpcua",
         alt: "El OPC Quick Client de Ignition conectado a Rasbora: el árbol MetalShop - AirCompressor, DryingOven, GridMeter - y siete variables suscritas con su valor, calidad y hora",
-        caption: "El servidor OPC UA de Rasbora en Ignition 8.3 (OPC Quick Client): arriba, el árbol del taller de la demo; abajo, una suscripción a siete variables. Los 84,4 °C del horno los mantiene su PLC, que Rasbora lee por Modbus.",
+        caption: "El servidor OPC UA de Rasbora en Ignition 8.3 (OPC Quick Client): arriba, el árbol del taller de la demo; abajo, una suscripción a siete variables. Los 79,9 °C del horno los mantiene su PLC, que Rasbora lee por Modbus.",
       },
     },
     opcua: {

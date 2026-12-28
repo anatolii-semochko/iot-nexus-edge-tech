@@ -273,7 +273,7 @@ export const uk: ProtocolsContent = {
       ],
       shot: {
         image: "ignitionSparkplug",
-        alt: "Дерево тегів Ignition: MQTT Engine, Edge Nodes, RasboraDemo, MetalShop з AirCompressor, DryingOven і GridMeter; нижче - їхні живі значення з якістю Good",
+        alt: "Дерево тегів Ignition у MQTT Engine: група RasboraDemo, вузол MetalShop з AirCompressor, DryingOven і GridMeter; нижче - їхні живі значення з якістю Good",
         caption: "Наше демо в Ignition 8.3: група RasboraDemo, вузол MetalShop і три його пристрої з'явилися самі з повідомлень BIRTH, а значення оновлює DDATA. Ignition під'єднався пізніше й BIRTH пропустив, тому попросив їх знову - командою Rebirth.",
       },
     },
@@ -380,7 +380,7 @@ export const uk: ProtocolsContent = {
       shot: {
         image: "ignitionOpcua",
         alt: "OPC Quick Client в Ignition, під'єднаний до Rasbora: дерево MetalShop - AirCompressor, DryingOven, GridMeter - і сім змінних у підписці зі значеннями, якістю й часом",
-        caption: "Сервер OPC UA Rasbora в Ignition 8.3 (OPC Quick Client): угорі дерево цеху з демо, внизу підписка на сім змінних. 84,4 °C у печі тримає її PLC, який Rasbora читає через Modbus.",
+        caption: "Сервер OPC UA Rasbora в Ignition 8.3 (OPC Quick Client): угорі дерево цеху з демо, внизу підписка на сім змінних. 79,9 °C у печі тримає її PLC, який Rasbora читає через Modbus.",
       },
     },
     opcua: {

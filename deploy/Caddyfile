@@ -19,6 +19,12 @@
 	}
 }
 
+# The presentations' names before the rename (2026-12-28, Nexus Edge -> Rasbora): the old links keep working
+(renamed-files) {
+	@renamed path_regexp renamed ^/presentations/nexus-edge-(.+\.pdf)$
+	redir @renamed https://{$SITE_DOMAIN}/presentations/rasbora-{re.renamed.1} permanent
+}
+
 # The site - the static Astro build
 {$SITE_DOMAIN} {
 	import security
@@ -26,6 +32,7 @@
 	header X-Robots-Tag "{$ROBOTS_TAG}"
 	# the static site loads only its own files (and the visit statistics' tracker): everything else refused
 	header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://{$STATS_DOMAIN}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://{$STATS_DOMAIN}; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+	import renamed-files
 	# English lives at the root: an /en/ address goes there (2026-12-01)
 	redir /en / permanent
 	@en path_regexp en ^/en(/.*)$
@@ -84,4 +91,23 @@ Disallow: /
 	header X-Robots-Tag "noindex, nofollow"
 	encode zstd gzip
 	reverse_proxy umami:3000
+}
+
+# The names the site, the demo and the statistics had before, and the site's other names (deploy.env LEGACY_*):
+# every address goes to the same one under the new name, in one step. LEGACY_REDIRECT_CODE: 302 while a move is
+# being checked, 301 after (browsers remember a 301). Unset - an address nothing resolves to, plain HTTP.
+{$LEGACY_SITE_DOMAINS:http://legacy-site.invalid} {
+	import security
+	import renamed-files
+	redir https://{$SITE_DOMAIN}{uri} {$LEGACY_REDIRECT_CODE:301}
+}
+
+{$LEGACY_DEMO_DOMAINS:http://legacy-demo.invalid} {
+	import security
+	redir https://{$DEMO_DOMAIN}{uri} {$LEGACY_REDIRECT_CODE:301}
+}
+
+{$LEGACY_STATS_DOMAINS:http://legacy-stats.invalid} {
+	import security
+	redir https://{$STATS_DOMAIN}{uri} {$LEGACY_REDIRECT_CODE:301}
 }

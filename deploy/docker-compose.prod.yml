@@ -74,6 +74,10 @@ services:
       STATS_DOMAIN: ${STATS_DOMAIN}
       ACME_EMAIL: ${ACME_EMAIL}
       ROBOTS_TAG: ${ROBOTS_TAG}
+      LEGACY_SITE_DOMAINS: ${LEGACY_SITE_DOMAINS:-http://legacy-site.invalid}
+      LEGACY_DEMO_DOMAINS: ${LEGACY_DEMO_DOMAINS:-http://legacy-demo.invalid}
+      LEGACY_STATS_DOMAINS: ${LEGACY_STATS_DOMAINS:-http://legacy-stats.invalid}
+      LEGACY_REDIRECT_CODE: ${LEGACY_REDIRECT_CODE:-301}
     volumes:
       - ../deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - ../dist:/srv/site:ro

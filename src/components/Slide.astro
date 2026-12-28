@@ -1,0 +1,17 @@
+---
+// One slide of a presentation (1920 x 1080 CSS px - a PDF page).
+interface Props {
+  title?: string;
+  lead?: string;
+  eyebrow?: string;
+  dark?: boolean;
+  n: number;
+  link?: string;
+}
+const { title, lead, eyebrow, dark = false, n, link } = Astro.props;
+---
+<section class:list={["slide", { dark }]}>
+  {title && <header>{eyebrow && <div class="eyebrow">{eyebrow}</div>}<h2>{title}</h2>{lead && <p class="lead">{lead}</p>}</header>}
+  <div class="body"><slot /></div>
+  <footer><span>Nexus Edge</span>{link && <a href={link}>{link.replace(/^https?:\/\//, "")}</a>}<span>{n}</span></footer>
+</section>

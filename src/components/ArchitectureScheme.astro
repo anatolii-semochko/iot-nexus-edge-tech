@@ -1,0 +1,217 @@
+---
+// The makers page's scheme of what the architecture can carry (2026-12-27, the user): the control unit on the left, three
+// lines from it, on each line the installations - their nodes hang on the line, the devices on the nodes. HTML, not a
+// picture: sharp at any width, translated, a column on a phone. The texts - makers.ts `architecture`; the icons - the
+// Library's own (src/assets/icons/library, copied from the packages) and a few drawn in their style.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import type { MakersContent } from "../i18n/aquarium/makers";
+import unit from "../assets/control-unit/rcb-iso.webp";
+
+// a node: its text's key, its icon, its devices as "text key" or "text key:icon"; `later` - an upgrade, not there yet
+export interface SchemeNode { key: string; icon: string; devices?: string[]; later?: boolean }
+export interface SchemeFloor { key: string; items: { key: string; nodes: SchemeNode[] }[] }
+interface Props {
+  c: MakersContent["architecture"];
+  link: string;
+  // another page's installations (the renovators'); without it - the aquariums' below
+  floors?: SchemeFloor[];
+}
+const { c, link, floors } = Astro.props;
+const ICONS = Object.fromEntries(
+  Object.entries(import.meta.glob<string>("../assets/icons/library/*.svg", { eager: true, query: "?raw", import: "default" }))
+    .map(([p, svg]) => [p.split("/").pop()!.replace(".svg", ""), svg.replaceAll("#495057", "currentColor")]),
+);
+const PICS = Object.fromEntries(
+  Object.entries(import.meta.glob<{ default: ImageMetadata }>(["../assets/pictures/makers/arch-*.png", "../assets/pictures/renovators/arch-*.png"], { eager: true }))
+    .map(([p, m]) => [p.split("/").pop()!.replace(/^arch-|\.png$/g, ""), m.default]),
+);
+const icon = (name: string) => {
+  if (!ICONS[name]) throw new Error(`architecture scheme: no icon ${name}`);
+  return ICONS[name];
+};
+
+const base = (...devices: string[]): SchemeNode => ({ key: "base", icon: "node-aquarium-control", devices });
+const light: SchemeNode = { key: "light", icon: "node-aquarium-light-control", devices: ["channels:light-dimmer", "watts:light-power-actual"] };
+const co2: SchemeNode = { key: "co2", icon: "node-aquarium-co2-control", devices: ["ph", "pressure:gauge-pressure", "bubbles", "valve"] };
+const quality: SchemeNode = { key: "quality", icon: "node-aquarium-water-quality", devices: ["o2:do-saturation", "ec:conductivity", "no3", "nh4"] };
+const dosing: SchemeNode = { key: "dosing", icon: "node-aquarium-nutrient-dosing", devices: ["dosingPump:pump-power", "level:bottle-level", "current:pump-current"] };
+const later = (n: SchemeNode): SchemeNode => ({ key: n.key, icon: n.icon, later: true });
+const AQUARIUM_FLOORS: SchemeFloor[] = [
+  {
+    key: "home",
+    items: [
+      { key: "weather", nodes: [{ key: "weather", icon: "node-weather-node", devices: ["temperature", "humidity", "airPressure:pressure", "wind:wind-speed", "rain", "sun:light"] }] },
+      {
+        key: "energy",
+        nodes: [
+          { key: "grid", icon: "node-grid-meter", devices: ["power", "voltage", "energy"] },
+          { key: "solar", icon: "node-pv-inverter", devices: ["power", "energy"] },
+          { key: "battery", icon: "node-battery-storage", devices: ["charge:state-of-charge", "power", "relay"] },
+        ],
+      },
+      {
+        key: "heating",
+        nodes: [
+          { key: "heatPump", icon: "node-heat-pump", devices: ["temperature", "flow:flow-rate", "heat:thermal-power", "relay"] },
+          { key: "tank", icon: "node-buffer-tank", devices: ["temperature"] },
+          { key: "rooms", icon: "node-fan-coil", devices: ["temperature", "humidity", "relay"] },
+        ],
+      },
+    ],
+  },
+  {
+    key: "aquariums",
+    items: [
+      { key: "full", nodes: [base("temperature", "heater", "pump:pump-power", "flow:water-flow", "waterLevel:level-switch", "air", "uv", "valve"), light, co2, quality, dosing] },
+      { key: "reduced", nodes: [base("temperature", "heater", "pump:pump-power", "flow:water-flow", "waterLevel:level-switch", "air"), light, co2, later(dosing), later(quality)] },
+      { key: "minimum", nodes: [base("temperature", "heater", "filter", "air")] },
+    ],
+  },
+  {
+    key: "farm",
+    items: [
+      { key: "fish-1", nodes: [base("temperature", "heater", "filter", "air", "waterLevel:level-switch", "valve"), quality] },
+      { key: "fish-2", nodes: [base("temperature", "heater", "filter", "air", "waterLevel:level-switch", "valve"), later(quality)] },
+      { key: "plants", nodes: [base("temperature", "pump:pump-power", "waterLevel:level-switch", "valve"), light, co2, dosing] },
+    ],
+  },
+];
+const FLOORS = floors ?? AQUARIUM_FLOORS;
+const word = (map: Record<string, string>, key: string) => {
+  if (!map[key]) throw new Error(`architecture scheme: no text for ${key}`);
+  return map[key];
+};
+---
+<div class="arch">
+  <div class="hub">
+    <Image src={unit} alt="" widths={[160, 320]} sizes="130px" class="hub-pic" />
+    <strong>{c.hub.title}</strong>
+    <span>{c.hub.text}</span>
+  </div>
+  <div class="floors">
+    {FLOORS.map((f) => (
+      <div class="floor">
+        <span class="line-name">{word(c.floors, f.key)}</span>
+        {f.items.map((x) => {
+          const t = c.items[x.key];
+          if (!t || !PICS[x.key]) throw new Error(`architecture scheme: no text or picture for ${x.key}`);
+          return (
+            <div class:list={["item", { small: x.nodes.length < 3 }]} style={`--n:${x.nodes.reduce((a, n) => a + (n.later ? 0.8 : 1), 0)}`}>
+              <div class="nodes">
+                {x.nodes.map((n) => (
+                  <div class:list={["node-col", { later: n.later }]}>
+                    <div class="node"><span class="ico" set:html={icon(n.icon)} /><span>{word(c.nodes, n.key)}</span></div>
+                    {n.later
+                      ? <span class="later-text">{c.later}</span>
+                      : (
+                        <ul class="devices">
+                          {n.devices!.map((d) => {
+                            const [key, pic] = d.split(":");
+                            return <li><span class="ico" set:html={icon(pic ?? key)} /><span>{word(c.devices, key)}</span></li>;
+                          })}
+                        </ul>
+                      )}
+                  </div>
+                ))}
+              </div>
+              <div class="who">
+                <Image src={PICS[x.key]} alt="" widths={[220, 440]} sizes="220px" class="who-pic" />
+                <span class="who-text"><strong>{t.title}</strong><span>{t.text}</span></span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    ))}
+  </div>
+</div>
+<div class="points">{c.points.map((x) => <div><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+<p class="note">{c.note} <a href={link}>{c.more}</a></p>
+
+<style>
+  .arch { --line: #5fd0c0; --thin: rgba(95, 208, 192, 0.55); display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; margin-bottom: 12px; }
+  .hub { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 12px; text-align: center; border: 2px solid var(--line); border-radius: 14px; background: #1b2c38; }
+  .hub::after { content: ""; position: absolute; left: 100%; top: calc(50% - 2px); width: 26px; height: 4px; background: var(--line); }
+  :global(.hub-pic) { width: 100%; height: auto; }
+  .hub strong { font-size: 17px; line-height: 1.25; }
+  .hub span { font-size: 13px; line-height: 1.4; color: var(--soft-on-dark); }
+  .floors { padding-left: 48px; }
+  /* a floor: its line on top; the trunk (left) joins the floors - from the first line down to the last one */
+  .floor { position: relative; display: flex; gap: 16px; padding: 44px 0 26px; }
+  .floor::before { content: ""; position: absolute; left: -24px; right: 0; top: 14px; height: 4px; border-radius: 2px; background: var(--line); }
+  .floor::after { content: ""; position: absolute; left: -26px; top: 0; bottom: 0; width: 4px; background: var(--line); }
+  .floor:first-child::after { top: 14px; }
+  .floor:last-child::after { bottom: auto; height: 18px; }
+  .floor:last-child { padding-bottom: 0; }
+  .line-name { position: absolute; right: 2px; top: -12px; font-family: var(--mono); font-size: 14px; line-height: 20px; color: var(--line); }
+  .item { flex: var(--n) 1 calc(var(--n) * 60px + 60px); min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 18px 10px 14px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 14px; background: #1a2833; }
+  .nodes { display: flex; justify-content: center; gap: 8px; }
+  .node-col { position: relative; flex: 1 1 0; min-width: 0; max-width: 170px; }
+  .node-col.later { flex-grow: 0.8; }
+  /* the tap from the line down to the node, over the card's edge */
+  .node-col::before { content: ""; position: absolute; left: calc(50% - 1.5px); top: -44px; height: 44px; width: 3px; background: var(--line); }
+  .node { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-radius: 8px; background: var(--line); color: #0e1b22; font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; }
+  .node .ico { width: 30px; height: 30px; }
+  .ico { display: block; }
+  .ico :global(svg) { display: block; width: 100%; height: 100%; }
+  .later::before { background: repeating-linear-gradient(to bottom, var(--thin) 0 5px, transparent 5px 10px); }
+  .later .node { background: transparent; color: var(--soft-on-dark); box-shadow: none; outline: 2px dashed var(--thin); outline-offset: -2px; }
+  .later-text { display: block; margin-top: 8px; font-size: 12px; line-height: 1.3; text-align: center; color: var(--muted-on-dark); }
+  /* the devices in two columns by the node's wire: a segment of the wire per row, a stub to each device */
+  .devices { margin: 0; padding: 10px 0 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; position: relative; }
+  .devices::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 10px; width: 2px; background: var(--thin); }
+  .devices li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding-bottom: 8px; font-size: 11.5px; line-height: 1.15; text-align: center; color: var(--soft-on-dark); }
+  .devices li > .ico { position: relative; width: 32px; height: 32px; padding: 4px; border-radius: 8px; background: #f2f7f8; color: #1d3a44; }
+  .devices li::before { content: ""; position: absolute; top: 15px; width: 50%; height: 2px; background: var(--thin); }
+  .devices li:nth-child(odd)::before { right: 0; }
+  .devices li:nth-child(even)::before { left: 0; }
+  .devices li:nth-child(odd)::after { content: ""; position: absolute; right: -1px; top: 0; bottom: 0; width: 2px; background: var(--thin); }
+  .devices li:nth-child(odd):nth-last-child(-n + 2)::after { bottom: auto; height: 17px; }
+  .who { display: flex; align-items: center; justify-content: center; gap: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+  :global(.who-pic) { flex: 0 1 auto; width: auto; height: 136px; max-width: 210px; object-fit: contain; }
+  .who-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .who-text strong { font-size: 17px; line-height: 1.25; }
+  .who-text span { font-size: 13.5px; line-height: 1.4; color: var(--soft-on-dark); }
+  .item.small .who { flex-direction: column; gap: 8px; text-align: center; }
+  .item:has(.node-col:only-child) { flex-basis: 170px; }
+  .points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  .points h3 { font-size: 19px; }
+  .points p { margin: 6px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--soft-on-dark); }
+  .note { margin: 0; font-size: 15px; color: var(--muted-on-dark); }
+  .note a { color: var(--amber); font-weight: 600; text-decoration: none; }
+  /* `screen` - the slides (styles/slides.css) print the wide form */
+  @media screen and (max-width: 1480px) {
+    .arch { grid-template-columns: 124px minmax(0, 1fr); }
+    .floors { padding-left: 40px; }
+    .hub::after { width: 18px; }
+    .floor { gap: 10px; }
+    .item { padding-inline: 6px; }
+    .nodes { gap: 5px; }
+    .node { font-size: 13px; }
+    .devices li { font-size: 10.5px; }
+    :global(.who-pic) { height: 112px; max-width: 160px; }
+  }
+  /* narrower - a column: the unit on top, the trunk along the left edge, a stub to every installation */
+  @media screen and (max-width: 1180px) {
+    .points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .arch { grid-template-columns: minmax(0, 1fr); }
+    .hub { flex-flow: row wrap; justify-content: flex-start; gap: 4px 14px; text-align: left; }
+    :global(.hub-pic) { width: 72px; }
+    .hub::after { display: none; }
+    .floors { padding-left: 22px; }
+    .floor, .floor:last-child { flex-direction: column; padding: 60px 0 0; }
+    .floor::before { left: -14px; top: 30px; }
+    .line-name { top: 6px; }
+    .devices li { font-size: 11.5px; }
+    .item { padding-inline: 10px; }
+    .floor::after, .floor:first-child::after, .floor:last-child::after { left: -16px; top: 0; bottom: 0; height: auto; }
+    .floor:last-child::after { bottom: 60px; }
+    .item { position: relative; flex: none; }
+    .item::before { content: ""; position: absolute; right: 100%; bottom: 58px; width: 16px; height: 3px; background: var(--line); }
+    .nodes { flex-wrap: wrap; gap: 22px 8px; }
+    .node-col, .node-col.later { flex: 0 1 calc(33.33% - 6px); min-width: 92px; }
+    .node-col::before { top: -18px; height: 18px; }
+  }
+  @media (max-width: 600px) { .points { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+</style>

@@ -1,0 +1,19 @@
+---
+// For the companies that restore used machines (/your-equipment/for-renovators/, 2026-12-27, the user): the
+// presentation as a page. The texts - src/i18n/renovators/.
+import Site from "../layouts/Site.astro";
+import RenovatorsPage from "../components/RenovatorsPage.astro";
+import type { Locale } from "../i18n/config";
+import { equipment } from "../i18n/equipment";
+import { renovators } from "../i18n/renovators";
+import gate from "../assets/pictures/renovators/gate.png";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = renovators(locale);
+---
+<Site locale={locale} path="/your-equipment/for-renovators/" title={c.seoTitle} description={c.description} ogImage={gate}>
+  <RenovatorsPage locale={locale} c={c} back={equipment(locale).title} />
+</Site>

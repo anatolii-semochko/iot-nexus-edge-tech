@@ -11,6 +11,7 @@ import { Image } from "astro:assets";
 import { demoLink } from "../lib/demo";
 import { linkParts } from "../lib/linkText";
 import Site from "../layouts/Site.astro";
+import CompanyCards from "../components/CompanyCards.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import { libraryItems } from "../lib/library";
@@ -283,6 +284,11 @@ const jsonLd = [
     </div>
   </section>
 
+  <!-- the two audience pages: the makers, the renovators -->
+  <section id="companies" class="section companies-sec">
+    <div class="wrap stack"><CompanyCards locale={locale} /></div>
+  </section>
+
   <!-- the open core and the demo - the only call to action -->
   <section class="blueprint section">
     <div class="wrap closing">
@@ -304,7 +310,6 @@ const jsonLd = [
 <style>
   .hero { padding-top: 72px; overflow: hidden; }
   .hero-text { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; }
-  .hero-text h1 { max-width: 960px; }
   .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 8px 0 40px; }
   .strip { display: flex; gap: 20px; align-items: flex-end; justify-content: center; }
   .strip img { display: block; border: 1px solid var(--line-dark-strong); border-bottom: none; border-radius: 12px 12px 0 0; object-fit: cover; object-position: top left; }
@@ -312,6 +317,7 @@ const jsonLd = [
   .strip .side { flex: 0 0 280px; width: 280px; aspect-ratio: 3 / 4; opacity: 0.85; }
   @media (max-width: 1000px) { .strip .side { display: none; } }
   .rule { border-bottom: 1px solid var(--line); }
+  .companies-sec { padding: 48px 0; border-bottom: 1px solid var(--line); }
   .audience-sec { border-bottom: 1px solid var(--line); }
   .audience-title { margin: 0; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.25; }
   /* the picture floats in the right column on a desktop, like the light chart on the aquarium page */
@@ -332,7 +338,7 @@ const jsonLd = [
   .facts li a { color: var(--link); text-decoration: none; }
   .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 40px; }
-  .head { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+  .head { display: flex; flex-direction: column; gap: 12px; }
   .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
   .bar-head > div { display: flex; flex-direction: column; gap: 12px; }
   .split { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
@@ -392,7 +398,7 @@ const jsonLd = [
   .layers-fig :global(.layers-pic) { max-width: 100%; }
   .proof .tag { color: var(--amber); }
   .proof-title, .proof a.proof-title { font-family: var(--mono); font-size: clamp(30px, 5vw, 52px); font-weight: 700; color: var(--amber); letter-spacing: -0.01em; text-decoration: none; }
-  .proof p { margin: 0; max-width: 760px; color: var(--text-on-dark); font-size: 17px; line-height: 1.6; }
+  .proof p { margin: 0; color: var(--text-on-dark); font-size: 17px; line-height: 1.6; }
   .proof a.proof-more { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 9px 16px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.55); font-weight: 600; color: var(--text-on-dark); }
   .proof .industries h3 a.title-link::after { content: " \2192"; }
   .proof.slow .proof-title { font-family: var(--sans, inherit); font-size: clamp(26px, 3.6vw, 40px); }

@@ -1,0 +1,232 @@
+---
+// The equipment renovators' presentation as a page (2026-12-27, the user) - texts in src/i18n/renovators/. The anchors
+// (#gain, #machine, #levels, #machines, #architecture, #ai, #work, #safety, #status) are for letters and the PDF - keep them.
+import { Image } from "astro:assets";
+import { renovatorsLinks } from "../lib/deckLinks";
+import type { Locale } from "../i18n/config";
+import type { RenovatorsContent } from "../i18n/renovators";
+import { REN_SOURCES } from "../i18n/renovators/sources";
+import DownloadDeck from "./DownloadDeck.astro";
+import ArchitectureScheme from "./ArchitectureScheme.astro";
+import { RENOVATOR_FLOORS } from "../lib/renovatorFloors";
+import gate from "../assets/pictures/renovators/gate.png";
+import parts from "../assets/pictures/renovators/parts.png";
+import see from "../assets/pictures/renovators/level-see.png";
+import control from "../assets/pictures/renovators/level-control.png";
+import unite from "../assets/pictures/renovators/level-unite.png";
+import compressor from "../assets/pictures/renovators/arch-compressor.png";
+import boilers from "../assets/pictures/renovators/arch-boilers.png";
+import pumps from "../assets/pictures/renovators/arch-pumps.png";
+import dryer from "../assets/pictures/renovators/arch-dryer.png";
+import moulding from "../assets/pictures/renovators/arch-moulding.png";
+import line from "../assets/pictures/renovators/line.png";
+
+interface Props {
+  locale: Locale;
+  c: RenovatorsContent;
+  back: string;
+}
+const { locale, c, back } = Astro.props;
+const L = renovatorsLinks(locale);
+// the pictures by position, the same in every language
+const LEVELS = [see, control, unite];
+const MACHINES = [compressor, boilers, pumps, dryer, moulding, line];
+---
+<section class="dark page-hero">
+  <div class="wide hero-row">
+    <div class="hero-text">
+      <div class="eyebrow"><a class="title-link" href={L.back}>{back}</a> / {c.hero.eyebrow}</div>
+      <h1>{c.hero.title}</h1>
+      <p class="lead">{c.hero.lead}</p>
+      <ul class="facts">{c.hero.facts.map((x) => <li>{x}</li>)}</ul>
+      <div class="actions">
+        <a class="btn btn-primary" href={L.demo}>{c.hero.demo}</a>
+        <a class="btn btn-ghost" href={L.contact}>{c.hero.contact}</a>
+        <DownloadDeck deck="machine-renovators" locale={locale} />
+      </div>
+    </div>
+    <Image src={gate} alt={c.hero.alt} widths={[560, 900, 1680]} sizes="(max-width: 1000px) 92vw, 900px" class="hero-pic" loading="eager" />
+  </div>
+</section>
+
+<section id="gain" class="blueprint section rule">
+  <div class="wrap stack">
+    <div class="head"><h2>{c.gain.title}</h2><p class="lead">{c.gain.lead}</p></div>
+    <div class="three">{c.gain.cards.map((x) => <div class="card accent"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+  </div>
+</section>
+
+<section id="machine" class="section">
+  <div class="wrap stack">
+    <div class="head"><div class="eyebrow">{c.machine.eyebrow}</div><h2>{c.machine.title}</h2><p class="lead">{c.machine.lead}</p></div>
+    <div class="machine-row">
+      <div class="machine-pic">
+        <Image src={parts} alt={c.machine.alt} widths={[560, 1120, 1500]} sizes="(max-width: 1000px) 92vw, 640px" class="wide-img" />
+        <p class="compare">{c.machine.compare}</p>
+      </div>
+      <div>
+        <ol class="parts">
+          {c.machine.parts.map((x) => <li><span class="n">{x.n}</span><span class="what"><strong>{x.title}</strong><span>{x.text}</span></span><span class="price">{x.price}</span></li>)}
+          <li class="total"><span class="what"><strong>{c.machine.total.title}</strong></span><span class="price">{c.machine.total.price}</span></li>
+        </ol>
+        <p class="note">{c.machine.note}</p>
+      </div>
+    </div>
+    <table class="ba">
+      <thead><tr><td></td><th>{c.machine.before}</th><th class="after">{c.machine.after}</th></tr></thead>
+      <tbody>{c.machine.rows.map((r) => <tr><th scope="row">{r.what}</th><td data-label={c.machine.before}>{r.before}</td><td class="after" data-label={c.machine.after}>{r.after}</td></tr>)}</tbody>
+    </table>
+  </div>
+</section>
+
+<section id="levels" class="blueprint section rule top">
+  <div class="wrap stack">
+    <div class="head"><div class="eyebrow">{c.levels.eyebrow}</div><h2>{c.levels.title}</h2><p class="lead">{c.levels.lead}</p></div>
+    <div class="three">
+      {c.levels.cards.map((x, i) => (
+        <a class="card accent" href={L.levels[i]}>
+          <Image src={LEVELS[i]} alt="" widths={[400, 800]} sizes="(max-width: 1000px) 92vw, 400px" class="level-pic" />
+          <h3>{i + 1}. {x.title}</h3><p>{x.text}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="machines" class="section">
+  <div class="wrap stack">
+    <div class="head"><h2>{c.machines.title}</h2><p class="lead">{c.machines.lead}</p></div>
+    <div class="three">
+      {c.machines.cards.map((x, i) => (
+        <a class="card" href={L.machines[i]}>
+          <Image src={MACHINES[i]} alt="" widths={[360, 720]} sizes="(max-width: 1000px) 92vw, 360px" class="machine-card-pic" />
+          <h3>{x.title}</h3><p>{x.text}</p>
+        </a>
+      ))}
+    </div>
+    <p class="quote">{c.machines.note}</p>
+  </div>
+</section>
+
+<section id="architecture" class="dark section">
+  <div class="wide stack">
+    <div class="head"><div class="eyebrow">{c.architecture.eyebrow}</div><h2>{c.architecture.title}</h2><p class="lead">{c.architecture.lead}</p></div>
+    <ArchitectureScheme c={c.architecture} link={L.addDevice} floors={RENOVATOR_FLOORS} />
+  </div>
+</section>
+
+<section id="ai" class="section">
+  <div class="wrap stack">
+    <div class="head"><div class="eyebrow">{c.ai.eyebrow}</div><h2><a class="title-link" href={L.ai}>{c.ai.title}</a></h2><p class="lead">{c.ai.lead}</p></div>
+    <div class="four">{c.ai.cards.map((x) => <div class="card accent"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+    <h3 class="sub"><a class="title-link" href={L.aiAccess}>{c.ai.accessTitle}</a></h3>
+    <div class="three">{c.ai.access.map((x) => <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+    <p class="note">{c.ai.note}</p>
+  </div>
+</section>
+
+<section id="work" class="blueprint section rule top">
+  <div class="wrap stack">
+    <div class="head"><div class="eyebrow">{c.work.eyebrow}</div><h2>{c.work.title}</h2><p class="lead">{c.work.lead}</p></div>
+    <ol class="four steps">{c.work.steps.map((x) => <li class="card"><h3>{x.title}</h3><p>{x.text}</p></li>)}</ol>
+    <h3 class="sub">{c.work.who}</h3>
+    <div class="two">
+      {[c.work.you, c.work.us].map((x) => <div class="card accent"><h3>{x.title}</h3><ul class="duties">{x.items.map((i) => <li>{i}</li>)}</ul></div>)}
+    </div>
+  </div>
+</section>
+
+<section id="safety" class="section">
+  <div class="wrap stack">
+    <div class="head"><div class="eyebrow">{c.safety.eyebrow}</div><h2>{c.safety.title}</h2></div>
+    <div class="three">{c.safety.points.map((x) => <div class="card guard"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+    <p class="note">{c.safety.note}</p>
+  </div>
+</section>
+
+<section id="status" class="blueprint section top">
+  <div class="wrap stack">
+    <div class="head"><h2>{c.status.title}</h2></div>
+    <div class="four">{c.status.cards.map((x) => <div class="card accent"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+    <div class="next dark">
+      <div class="next-text">
+        <h2>{c.next.title}</h2>
+        <p>{c.next.text}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={L.contact}>{c.next.contact}</a>
+          <a class="btn btn-ghost" href={L.demo}>{c.next.demo}</a>
+          <a class="btn btn-ghost" href={L.github}>{c.next.code}</a>
+          <DownloadDeck deck="machine-renovators" locale={locale} />
+        </div>
+      </div>
+      <Image src={compressor} alt="" widths={[420, 840]} sizes="(max-width: 1000px) 80vw, 420px" class="wide-img" />
+    </div>
+    <div class="sources"><h3>{c.sources}</h3><ul>{REN_SOURCES.map((x) => <li><a href={x.href} target="_blank" rel="noopener nofollow">{x.label}</a></li>)}</ul></div>
+  </div>
+</section>
+
+<style>
+  .page-hero { padding: 48px 0 56px; }
+  .wide { width: min(94vw, 1720px); margin: 0 auto; }
+  .hero-row { max-width: 1480px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 48px; align-items: center; }
+  .hero-text { display: flex; flex-direction: column; gap: 20px; }
+  .hero-text h1 { font-size: clamp(34px, 3.9vw, 56px); }
+  :global(.hero-pic) { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+  .facts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--soft-on-dark); }
+  .facts li { padding-left: 20px; position: relative; }
+  .facts li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .rule { border-bottom: 1px solid var(--line); }
+  .top { border-top: 1px solid var(--line); }
+  .section { padding: 80px 0; }
+  .stack { display: flex; flex-direction: column; gap: 32px; }
+  .head { display: flex; flex-direction: column; gap: 12px; }
+  .two, .three, .four { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .accent { border-top: 4px solid var(--amber); }
+  .guard { border-top: 4px solid #2fae4a; }
+  :global(.wide-img) { display: block; width: 100%; height: auto; }
+  :global(.level-pic) { display: block; width: 100%; height: 230px; object-fit: contain; }
+  :global(.machine-card-pic) { display: block; width: 100%; height: 190px; object-fit: contain; }
+  .machine-row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .machine-pic { display: flex; flex-direction: column; gap: 20px; }
+  .compare { margin: 0; padding-left: 16px; border-left: 4px solid var(--amber); font-weight: 600; }
+  .parts { margin: 0; padding: 0; list-style: none; }
+  .parts li { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .n { flex: 0 0 30px; height: 30px; border-radius: 50%; background: var(--amber); color: var(--ink); font-weight: 700; display: grid; place-items: center; }
+  .what { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+  .what span { font-size: 15px; color: var(--muted); }
+  .price { white-space: nowrap; font-weight: 600; }
+  .parts .total { border-bottom: 0; font-size: 20px; }
+  .note { margin: 0; font-size: 15px; color: var(--muted); }
+  .quote { margin: 0; padding-left: 16px; border-left: 4px solid var(--amber); font-size: 18px; }
+  .ba { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); }
+  .ba th, .ba td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .ba .after { background: #eaf7ee; }
+  .sub { font-size: 24px; margin-top: 8px; }
+  .steps { counter-reset: s; }
+  .steps li { counter-increment: s; }
+  .steps h3::before { content: counter(s) ". "; color: var(--link); }
+  .duties { margin: 0; padding-left: 20px; }
+  .next { border-radius: var(--radius); padding: 36px 44px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 32px; align-items: center; }
+  .next-text { display: flex; flex-direction: column; gap: 18px; }
+  .next-text p { margin: 0; color: var(--soft-on-dark); }
+  .sources h3 { font-size: 18px; }
+  .sources ul { margin: 8px 0 0; padding-left: 20px; font-size: 15px; }
+  @media (max-width: 1000px) {
+    .hero-row, .machine-row, .next, .two, .three { grid-template-columns: minmax(0, 1fr); }
+    .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .section { padding: 56px 0; }
+    .four { grid-template-columns: minmax(0, 1fr); }
+    .next { padding: 28px 22px; }
+    /* the comparison as cards: a row's name, then both sides under it */
+    .ba thead { display: none; }
+    .ba tr, .ba th, .ba td { display: block; }
+    .ba th { border-bottom: 0; padding-bottom: 4px; }
+    .ba td::before { content: attr(data-label) ": "; font-weight: 600; }
+  }
+</style>

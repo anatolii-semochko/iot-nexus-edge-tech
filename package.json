@@ -13,7 +13,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "check:demo-links": "node --experimental-strip-types scripts/check-demo-links.mjs",
-    "check:lang": "node scripts/check-lang.mjs"
+    "check:lang": "node scripts/check-lang.mjs",
+    "presentations": "node scripts/build-presentations.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

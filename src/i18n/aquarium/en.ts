@@ -200,6 +200,51 @@ export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
           ],
         },
         {
+          title: "How clogging is measured",
+          figure: {
+            pic: "aq-filter-clogging",
+            alt: "The same pump power, 60 %: a clean filter passes 1400 L/h, a clogged one 980 L/h; on the screen between them the pump curve and a point 30 % below it",
+            caption: "The same power, 60 %. The clean filter passes 1400 L/h, the clogged one 980: 30 % below the curve",
+            layout: "full",
+          },
+          text: [
+            "No separate clogging sensor is needed, a flow meter is enough. The system knows the pump's curve: how many litres per hour it gives at each percent of power with a clean filter. Dirt holds the water back, so the same power gives less flow. As many percent as the flow is below the curve, that much the filter is clogged.",
+          ],
+          parts: [
+            {
+              title: "Where the curve comes from",
+              points: [
+                "The calibration is started from the panel with a clean filter. The pump goes smoothly from 0 to 100 %, in 3 minutes by default, and the system records the flow.",
+                "Each water path has its own curve: the bio-filter alone, or together with the optional filters.",
+                "After that the pump works as usual: it holds the target flow and adds a little power as the filter clogs. The clogging is worked out all the time, nothing has to be stopped.",
+              ],
+              link: { label: "Flow calibration", page: "calibration-flow" },
+            },
+            {
+              title: "What is not mistaken for clogging",
+              points: [
+                "The pump runs but almost no water moves - it is jammed or the loop is closed. That is an error, not 100 % clogging.",
+                "The figure changed by 15 % or more within minutes - someone turned a valve and the water took another path. Dirt does not build up that fast.",
+              ],
+            },
+            {
+              title: "When to clean",
+              points: [
+                "From the last 30 days since the previous cleaning the system sees how fast the clogging grows, and the maintenance list shows the days left.",
+                "If the target flow is not reached even at full power, a warning appears.",
+              ],
+              link: { label: "The maintenance list", page: "maintenance#the-maintenance-list" },
+            },
+            {
+              title: "A bio-filter of the right size",
+              text: [
+                "A bio-filter with enough volume settles at a stable level after a while: the bacteria break organics down as fast as they arrive, and from then on it hardly clogs. On the graph that is a flat line. If the clogging keeps growing month after month, the filter is most likely too small for the tank, or coarse dirt reaches it.",
+              ],
+              link: { label: "The bio-filter calculator", page: "filtration#the-biological-filter" },
+            },
+          ],
+        },
+        {
           title: "Maintenance",
           points: [
             "\"Filter cleaned\" is recorded with its date; the flow curve can be recalibrated after it",
@@ -349,6 +394,26 @@ export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
             "A CO2 Control node: a pH probe with its temperature, a pressure gauge, a bubble counter, a CO2 valve",
             "Gas cylinders (pressure falls with what is left) or liquid CO2 (the vapour pressure holds until the liquid is gone - the used gas is counted from the bubbles)",
           ],
+          cards: [
+            {
+              label: "The probe chamber",
+              text: "All the probes in one chamber on the main line: the water around them is calm, and none has to hang in the tank",
+              page: "water-quality#the-probe-chamber",
+              pic: "aq-probe-chamber",
+            },
+            {
+              label: "The CO2 supply system",
+              text: "A reactor that dissolves the gas, lets foreign gases out by itself and loses nothing during maintenance",
+              page: "co2-system#the-co2-system-of-nexus-edge",
+              pic: "co2-circulating-mode",
+            },
+            {
+              label: "The CO2 generator station",
+              text: "The cylinders hold gas, not liquid: the pressure falls evenly with every gram, so the gauge always shows how much is left",
+              page: "co2-generator-station#the-storage",
+              pic: "co2-station-scheme",
+            },
+          ],
         },
         {
           title: "Watching the line",
@@ -398,11 +463,49 @@ export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
         },
         {
           title: "Calibration",
-          points: [
-            "Bottle levels - empty bottles first, then a set portion poured in step by step; a non-linear table per bottle (a 5-point table read 1996 of 2000 ml)",
-            "Pumps - full bottles pumped out in pulses until empty; the rate = the bottle's volume / the pumping time (measured within 1 % of the truth)",
-            "Several channels at once in one run; calibration pumping is never counted as dosed",
+          figure: {
+            pic: "aq-fert-calibration",
+            alt: "Calibration in four steps: an empty bottle, water poured in by measured portions, the pump draws the water out, a bottle with fertilizer",
+            caption: "An empty bottle - water in measured portions - the pump draws it out to the bottom - the fertilizer is in, the system works",
+            layout: "full",
+          },
+          text: [
+            "To dose exactly, the system has to know two things: how much liquid is in each bottle and how much each pump delivers per second. It measures both by itself, with plain water.",
           ],
+          parts: [
+            {
+              title: "What you do not need",
+              points: [
+                "Extra equipment: one measuring cup is enough",
+                "Work on the mechanics: the pumps, tubes and sensors stay in place, nothing is disconnected",
+                "A stop of the aquarium: circulation, filtration and the other services keep running, only the dosing waits",
+                "Special knowledge: the interface guides each step, and the AI assistant answers questions",
+              ],
+            },
+            {
+              title: "How it goes",
+              steps: [
+                "Empty a bottle - one, several or all at once - and start the calibration. The system remembers the empty level.",
+                "Pour in a measured portion of plain water and press the button. The system waits until the level settles and records the point.",
+                "Repeat until the bottle is full, then finish: the level sensor is calibrated.",
+                "Start the pump calibration. The bottle is already full, so there is nothing to prepare.",
+                "The pump draws the water out in portions until the sensor shows an empty bottle. The volume divided by the pump's running time is its delivery rate.",
+                "Pour in the fertilizer - the system returns to normal work.",
+              ],
+            },
+            {
+              title: "Which portion to take",
+              text: [
+                "The number of refills is the bottle's volume divided by the portion. A 2 L bottle and a portion of 100-200 ml give 10-20 refills, which is usually enough. The more points, the better the system knows the bottle's shape.",
+              ],
+              points: [
+                "The portion should fit into the bottle's volume a whole number of times",
+                "Too small a portion does not help: the sensor has to notice that the level rose",
+                "The water from the bottles ends up in the tank: five bottles of 2 L are 10 L. Take water that is fit for a water change",
+              ],
+            },
+          ],
+          links: [{ label: "Bottle levels: the calibration in the interface", page: "calibration-bottles" }],
         },
         {
           title: "Equipment",
@@ -481,7 +584,7 @@ export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
           title: "What it does",
           points: [
             "The target is Wh per day; a per-minute, per-channel table keeps the spectrum and the curve's shape while hitting the day's Wh exactly",
-            "Each channel limited to its lamp's maximum; when the lamp cannot give the target, the panel shows the difference",
+            "When the fixture cannot give the target, the panel shows the difference instead of hiding it",
             "Smooth ramps on every change; the fast test plays the day in minutes",
           ],
         },
@@ -505,8 +608,45 @@ export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
         },
         {
           title: "Protection",
-          points: [
-            "Each channel's measured power against the commanded one, within a tolerance and a grace time - a failed LED string shows by itself",
+          text: [
+            "The light has four levels of protection. The first two work on the node itself and depend neither on the server nor on the network.",
+          ],
+          parts: [
+            {
+              title: "1. The channel's power limit",
+              text: [
+                "Each channel's maximum power is set in the interface and kept in the node's memory, even without mains. Whatever command arrives, the node does not exceed the limit and reports that the channel is limited. A channel without a limit does not switch on.",
+              ],
+              link: { label: "Where the channel's limit is set", page: "light-setup#2-the-channels-in-the-system" },
+            },
+            {
+              title: "2. Constant control on the node",
+              text: [
+                "The same feedback that holds the set watts also watches for faults. The node measures each channel's current more than ten times a second.",
+              ],
+              points: [
+                "The power went over the limit - the node lowers it at once and, if that does not help, switches the channel off",
+                "A broken LED string or a silent sensor - the channel is switched off",
+                "The channel is off but current flows - the node reports a faulty driver",
+                "A channel switched off by a fault does not come back by itself until the error is reset or the node restarted",
+              ],
+              link: { label: "The node, the drivers and the power sensors", page: "light#equipment-and-connection" },
+            },
+            {
+              title: "3. The node's link with the system",
+              text: [
+                "Every second the node confirms that it works. When it falls silent for a few seconds, the system reports that the node does not answer. If the node's own program hangs, a watchdog timer restarts it; the light is off during the restart.",
+                "If the system is gone but the node works, the node holds the last set power, and the first two levels of protection stay in force.",
+              ],
+              link: { label: "How the system signals a fault", page: "safety#signaling" },
+            },
+            {
+              title: "4. The check in the system",
+              text: [
+                "The light process compares the measured watts with the set ones. If a channel falls short by more than the tolerance and for longer than the set time, an error appears with both numbers. That is how a failed LED string, a driver or a bad contact shows.",
+              ],
+              link: { label: "Message levels", page: "safety#message-levels" },
+            },
           ],
         },
       ],
@@ -586,23 +726,9 @@ export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
 
   partners: {
     seoTitle: "For aquarium equipment makers",
-    why: "Most of it is not new hardware but a new way of counting: the light as a daily dose held by measured power, every service with its supplies, its calibration and its safe failure. The same can work inside your product - here is what that looks like.",
+    description: "For makers of aquarium lights, pumps, dosers and controllers: a new feature in your device, shared control with one dashboard, a modular product line, AI.",
+    eyebrow: "For equipment makers",
     line: "Making pumps, lights, CO2 systems or controllers? How your equipment fits this system",
     lineLink: "For equipment makers",
-    description: "For aquarium equipment makers: your devices as Library packages, a controller for your product line, a virtual model before the hardware, AI around your product, the light as Wh a day.",
-    eyebrow: "For equipment makers",
-    title: "Your equipment - in a system that runs the whole tank",
-    lead: "Pumps, heaters, lights, CO2 systems, dosers, controllers, probes - each solves its part of the tank. Nexus Edge makes them one system: one dashboard, one set of rules, one history, AI on top.",
-    offers: [
-      { title: "Integration of your devices", text: "Your device becomes a package of the Library: its node, its roles, its settings, its calibration and its view on the tank's scene - over CAN, Modbus, MQTT or another bus." },
-      { title: "A controller for your line", text: "The system as the brain of your product line - a branded installation, your devices pre-configured, your users' fleet on one panel." },
-      { title: "Simulation before hardware", text: "A virtual model of your device runs in the system from day one - the control, the safety rules and the UI tuned before a board is made." },
-      { title: "AI around your product", text: "An assistant that knows your equipment from its documentation: it explains, reviews the tank on schedule, proposes settings." },
-      { title: "Light by Wh per day", text: "The approach for your light: the day's energy as the target, spectrum and seasons kept, each channel's power measured." },
-      { title: "New directions", text: "Feeders, reactors, chillers, osmosis, top-off, marine and pond equipment - the services, schedules, reserves and rules are ready for them." },
-    ],
-    closing: "Everything the market or the hobby asks for can be built here. The platform provides the control, the history, the alarms, the simulation and the AI; a new device or service is a package on top of it.",
-    contact: "Contact the author",
-    demo: "Open the live demo",
   },
 };

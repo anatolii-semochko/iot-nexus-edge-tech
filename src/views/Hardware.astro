@@ -213,7 +213,6 @@ const pic = (img: HardwareImage) => files[`../assets/hardware/${img.key}.webp`]?
   figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); }
   .dark figcaption { color: var(--muted-on-dark); }
   .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; }
-  .text { max-width: 760px; }
   /* no paragraph margins at a block's edges - the section's padding and the stack's gap are the only gaps */
   .text > :first-child { margin-top: 0; }
   .text > :last-child { margin-bottom: 0; }
@@ -225,7 +224,7 @@ const pic = (img: HardwareImage) => files[`../assets/hardware/${img.key}.webp`]?
   @media (max-width: 900px) { .body.with-pics { grid-template-columns: minmax(0, 1fr); } }
   .pics { display: flex; flex-direction: column; gap: 20px; }
   .text.wide { max-width: none; }
-  .lead-text { margin: 0; max-width: 760px; line-height: 1.7; }
+  .lead-text { margin: 0; line-height: 1.7; }
   .stages { margin: 0; }
   .stages :global(img) { width: 100%; height: auto; }
   .below { margin: 20px 0 0; }

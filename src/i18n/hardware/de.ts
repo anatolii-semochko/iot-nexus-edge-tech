@@ -8,8 +8,8 @@ export const de: HardwareContent = {
     stm32: {
       title: "STM32-Knoten",
       description:
-        "STM32-Mikrocontroller in Nexus Edge: Preis, Familie, Schnittstellen, Speicher im Chip, die Boards Blue Pill und Black Pill, technische Daten und Datenblätter - die Knoten am CAN-Bus.",
-      lead: "STM32 ist die Familie der 32-Bit-Mikrocontroller Arm Cortex-M von STMicroelectronics: über tausend Typen, vom Chip für etwa einen Euro bis zu 550 MHz mit Megabytes an Speicher - in Industriequalität, über Jahre lieferbar. In Nexus Edge sind sie die Knoten am CAN-Bus.",
+        "STM32-Mikrocontroller in Rasbora: Preis, Familie, Schnittstellen, Speicher im Chip, die Boards Blue Pill und Black Pill, technische Daten und Datenblätter - die Knoten am CAN-Bus.",
+      lead: "STM32 ist die Familie der 32-Bit-Mikrocontroller Arm Cortex-M von STMicroelectronics: über tausend Typen, vom Chip für etwa einen Euro bis zu 550 MHz mit Megabytes an Speicher - in Industriequalität, über Jahre lieferbar. In Rasbora sind sie die Knoten am CAN-Bus.",
       hero: [
         { key: "blue-pill", alt: "Ein Blue-Pill-Board - ein STM32F103C8 mit Quarzen, USB und Stiftleisten", caption: "Blue Pill - STM32F103C8" },
         { key: "black-pill", alt: "Ein Black-Pill-Board - ein STM32F411 mit USB-C, Ober- und Unterseite", caption: "Black Pill - STM32F411 / F401" },
@@ -139,7 +139,7 @@ export const de: HardwareContent = {
           "points": [
             "Ein Blue Pill oder Black Pill, ein ST-Link-Programmer und ein USB-Kabel - das ist schon alles.",
             "Die Werkzeuge sind kostenlos: STM32CubeIDE und CubeMX von ST oder PlatformIO, Arduino, Zephyr, FreeRTOS.",
-            "Die Firmware von Nexus Edge wird mit PlatformIO gebaut - dasselbe Projekt für ein Testboard und für einen Knoten an der Maschine."
+            "Die Firmware von Rasbora wird mit PlatformIO gebaut - dasselbe Projekt für ein Testboard und für einen Knoten an der Maschine."
           ]
         },
         {
@@ -172,7 +172,7 @@ export const de: HardwareContent = {
         ],
       },
       role: {
-        title: "In Nexus Edge",
+        title: "In Rasbora",
         points: [
           "Eigene Firmware (PlatformIO): Der Knoten meldet der Plattform seine Geräte, führt ihre Befehle aus - und erledigt seine Aufgabe weiter, wenn die Plattform nicht da ist.",
           "Der CAN-Bus: kabelgebunden und robust, Hunderte Meter, viele Knoten an einem Adernpaar.",
@@ -192,8 +192,8 @@ export const de: HardwareContent = {
     esp32: {
       title: "ESP32-Knoten",
       description:
-        "ESP32-Mikrocontroller in Nexus Edge: WLAN und Bluetooth im Chip, die Schnittstellen, Batterie- und Mobilbetrieb, Boards und Kameras, technische Daten und Datenblätter - die drahtlosen Knoten über MQTT.",
-      lead: "ESP32 ist der Mikrocontroller von Espressif mit WLAN und Bluetooth im Chip: ein Zweikernprozessor, Hunderte Kilobyte Speicher und Funk für wenige Euro. In Nexus Edge bildet er die Netzwerkknoten über MQTT - dort, wo kein Kabel hinkommt oder sich keines lohnt.",
+        "ESP32-Mikrocontroller in Rasbora: WLAN und Bluetooth im Chip, die Schnittstellen, Batterie- und Mobilbetrieb, Boards und Kameras, technische Daten und Datenblätter - die drahtlosen Knoten über MQTT.",
+      lead: "ESP32 ist der Mikrocontroller von Espressif mit WLAN und Bluetooth im Chip: ein Zweikernprozessor, Hunderte Kilobyte Speicher und Funk für wenige Euro. In Rasbora bildet er die Netzwerkknoten über MQTT - dort, wo kein Kabel hinkommt oder sich keines lohnt.",
       hero: [
         { key: "esp32-devkit", alt: "Ein ESP32-Entwicklungsboard mit dem Modul ESP32-WROOM", caption: "ESP32 DevKit" },
         { key: "esp32-s3-cam", alt: "Ein ESP32-S3-Board mit Kamera", caption: "ESP32-S3 mit Kamera" },
@@ -318,7 +318,7 @@ export const de: HardwareContent = {
         {
           "title": "Eine Kamera für ein paar Euro",
           "paragraphs": [
-            "Die ESP32-CAM verbindet den Chip mit einer OV2640-Kamera (2 MP) oder einer OV3660 (3 MP), die gleich JPEG liefert. Der ESP32-S3 mit zusätzlichem PSRAM schafft größere Bilder und sogar einfache Erkennung direkt auf dem Chip. In Nexus Edge macht die Kamera ein Bild - per Taste oder nach Zeitplan - und der KI-Analysator sieht es an und antwortet."
+            "Die ESP32-CAM verbindet den Chip mit einer OV2640-Kamera (2 MP) oder einer OV3660 (3 MP), die gleich JPEG liefert. Der ESP32-S3 mit zusätzlichem PSRAM schafft größere Bilder und sogar einfache Erkennung direkt auf dem Chip. In Rasbora macht die Kamera ein Bild - per Taste oder nach Zeitplan - und der KI-Analysator sieht es an und antwortet."
           ]
         },
         {
@@ -343,7 +343,7 @@ export const de: HardwareContent = {
         ],
       },
       role: {
-        title: "In Nexus Edge",
+        title: "In Rasbora",
         points: [
           "Eigene Firmware: Der Knoten verbindet sich mit dem MQTT-Broker der Plattform, seine Geräte werden über ihre Rollen gefunden.",
           "Drahtlos - kein Bus zu verlegen; dasselbe Modell von Knoten und Geräten wie am CAN.",
@@ -359,13 +359,13 @@ export const de: HardwareContent = {
     "raspberry-pi": {
       title: "Raspberry Pi oder ein Industrieserver",
       description:
-        "Der Rechner, auf dem Nexus Edge läuft: vom Raspberry-Pi-Board über den Hutschienen-Controller und den Industrie-PC bis zum Server - die Varianten, was ein Raspberry Pi kann, technische Daten und Datenblätter.",
-      lead: "Die Plattform selbst - das Gateway, die Prozesse, die Datenbank, die Oberfläche, der KI-Assistent - läuft auf einem Rechner vor Ort: vom Raspberry Pi für einige Dutzend Euro bis zum Industrieserver. Dasselbe Nexus Edge auf allen.",
+        "Der Rechner, auf dem Rasbora läuft: vom Raspberry-Pi-Board über den Hutschienen-Controller und den Industrie-PC bis zum Server - die Varianten, was ein Raspberry Pi kann, technische Daten und Datenblätter.",
+      lead: "Die Plattform selbst - das Gateway, die Prozesse, die Datenbank, die Oberfläche, der KI-Assistent - läuft auf einem Rechner vor Ort: vom Raspberry Pi für einige Dutzend Euro bis zum Industrieserver. Dasselbe Rasbora auf allen.",
       hero: [{ key: "rpi4-board", alt: "Ein Raspberry Pi 4 Model B", caption: "Raspberry Pi 4 Model B" }],
       what: {
         title: "Ein Raspberry Pi",
         paragraphs: [
-          "Ein Raspberry Pi ist ein Einplatinencomputer im Kartenformat: Linux auf einem Arm-Vierkernprozessor, Speicher, Netzwerk und USB auf einer Platine. Er ist kein Mikrocontroller - auf ihm läuft ein vollständiges Betriebssystem und darauf Nexus Edge.",
+          "Ein Raspberry Pi ist ein Einplatinencomputer im Kartenformat: Linux auf einem Arm-Vierkernprozessor, Speicher, Netzwerk und USB auf einer Platine. Er ist kein Mikrocontroller - auf ihm läuft ein vollständiges Betriebssystem und darauf Rasbora.",
           "Genug für ein Haus, einen Aquarienraum oder eine Werkstatt: Dutzende Knoten am Bus, Monate an Verlauf, die Oberfläche auf jedem Handy im lokalen Netz. Wächst die Anlage, zieht die Plattform unverändert auf größere Hardware um.",
         ],
       },
@@ -428,15 +428,15 @@ export const de: HardwareContent = {
         {
           title: "Warum nicht nur ein Raspberry Pi",
           paragraphs: [
-            "Linux ist kein Echtzeitsystem, eine SD-Karte verschleißt bei ständigem Schreiben, ein Rechner startet für Updates neu. Deshalb führt in Nexus Edge der Rechner die Plattform - den Plan, den Verlauf, die Oberfläche, die KI - und die Knoten erledigen die Echtzeitarbeit an den Maschinen und setzen sie fort, während der Rechner neu startet. Eine SSD statt der SD-Karte und ein Watchdog-Knoten daneben.",
+            "Linux ist kein Echtzeitsystem, eine SD-Karte verschleißt bei ständigem Schreiben, ein Rechner startet für Updates neu. Deshalb führt in Rasbora der Rechner die Plattform - den Plan, den Verlauf, die Oberfläche, die KI - und die Knoten erledigen die Echtzeitarbeit an den Maschinen und setzen sie fort, während der Rechner neu startet. Eine SSD statt der SD-Karte und ein Watchdog-Knoten daneben.",
           ],
         },
         {
           "title": "Welchen wählen",
           "points": [
-            "Ein Haus oder eine kleine Werkstatt - ein Raspberry Pi 4 oder 5 mit 4 GB reicht für Nexus Edge mit einigen Dutzend Knoten.",
+            "Ein Haus oder eine kleine Werkstatt - ein Raspberry Pi 4 oder 5 mit 4 GB reicht für Rasbora mit einigen Dutzend Knoten.",
             "Eine größere Anlage mit langen Verläufen und den KI-Werkzeugen - ein Raspberry Pi 5 mit 8 GB und NVMe-SSD: schneller, mehr Platz, keine SD-Karte, die verschleißt.",
-            "Viele Gebäude, Hunderte Knoten, viele Menschen gleichzeitig - ein Industrie-PC oder ein Server; dasselbe Nexus Edge, unverändert.",
+            "Viele Gebäude, Hunderte Knoten, viele Menschen gleichzeitig - ein Industrie-PC oder ein Server; dasselbe Rasbora, unverändert.",
             "Die Echtzeitarbeit machen die Knoten, also wird der Rechner nach der Größe der Anlage und ihres Verlaufs gewählt, nicht nach dem Takt der Maschinen.",
             "Wo der Strom ausfallen kann - eine USV oder ein Backup-HAT, damit die Datenbank sauber schließt."
           ]
@@ -458,7 +458,7 @@ export const de: HardwareContent = {
           "points": [
             "Standardmäßig kein Port zum Internet offen - die Anlage wird aus dem lokalen Netz oder über ein VPN erreicht.",
             "System und Docker-Images werden aktualisiert wie auf jedem Server.",
-            "In Nexus Edge - Rollen und Rechte für jede Person, und jeder Befehl im Protokoll mit seinem Urheber."
+            "In Rasbora - Rollen und Rechte für jede Person, und jeder Befehl im Protokoll mit seinem Urheber."
           ]
         },
       ],
@@ -471,7 +471,7 @@ export const de: HardwareContent = {
         ],
       },
       role: {
-        title: "In Nexus Edge",
+        title: "In Rasbora",
         points: [
           "Der ganze Stack in Docker-Containern - dieselben Images auf einem Raspberry Pi und auf einem Server.",
           "Er arbeitet ohne Internet: Die Steuerung bleibt vor Ort, externe Dienste (Wetter, Preise, die KI) kommen obendrauf.",

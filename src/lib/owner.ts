@@ -1,4 +1,4 @@
-// The copyright holder of Nexus Edge (nexus-edge LICENSE / NOTICE) and the
+// The copyright holder of Rasbora (nexus-edge LICENSE / NOTICE) and the
 // author's public profiles - the site's footer, the Author page, JSON-LD.
 export const OWNER = "Anatolii Semochko";
 export const LICENSE_NAME = "Apache-2.0";

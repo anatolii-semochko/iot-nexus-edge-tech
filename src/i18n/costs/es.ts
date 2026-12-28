@@ -2,7 +2,7 @@ import type { CostsContent } from "./types";
 
 export const es: CostsContent = {
   title: "Costes de energía, optimizados",
-  description: "Un edificio de oficinas y un taller que consume mucha energía: por qué los paneles solares y las baterías no bastan para bajar la factura lo suficiente y cómo Nexus Edge decide cada 15 minutos qué hacer con cada kilovatio-hora.",
+  description: "Un edificio de oficinas y un taller que consume mucha energía: por qué los paneles solares y las baterías no bastan para bajar la factura lo suficiente y cómo Rasbora decide cada 15 minutos qué hacer con cada kilovatio-hora.",
   eyebrow: "Soluciones / Energía",
   lead: "Un edificio de oficinas y un taller que consume mucha energía. Los paneles solares, los aerogeneradores y el almacenamiento bajan la factura, pero el ahorro mayor viene de decidir, cada quince minutos, qué hacer con cada kilovatio-hora.",
   toc: { story: "La historia", control: "Qué controlamos", factors: "Qué mueve las cifras", strategies: "Las estrategias", platform: "Un solo proceso", proof: "La prueba" },
@@ -97,7 +97,7 @@ export const es: CostsContent = {
         "Una tormenta en la previsión: las baterías llenas de antemano, por si cae la red.",
         "Un arranque fuerte en el taller: las baterías absorben el pico y el pico de la red se queda bajo su límite.",
       ],
-      text: ["En Nexus Edge son estrategias con nombre - menor coste, autosuficiencia, reserva, recorte de picos, ventas por encima de un umbral - y el plan que hacen mira quince minutos por delante, cada quince minutos."],
+      text: ["En Rasbora son estrategias con nombre - menor coste, autosuficiencia, reserva, recorte de picos, ventas por encima de un umbral - y el plan que hacen mira quince minutos por delante, cada quince minutos."],
     },
     {
       id: "platform",
@@ -106,14 +106,14 @@ export const es: CostsContent = {
       lead: "Una docena de controladores, cada uno con su programa, no puede sopesar un precio frente a una previsión frente a un plan de turnos. Un proceso que lo ve todo, sí.",
       picture: "hub",
       text: [
-        "Nexus Edge reúne cada parte del sitio en un solo lugar: los datos de cada nodo y equipo, todo el control, las fuentes externas - precios, tiempo, calendarios. Eso da:",
+        "Rasbora reúne cada parte del sitio en un solo lugar: los datos de cada nodo y equipo, todo el control, las fuentes externas - precios, tiempo, calendarios. Eso da:",
       ],
       points: [
         "un proceso que lee cada valor actual y cada previsión y fija la estrategia de los flujos de energía con quince minutos de antelación;",
         "una IA con acceso a todos esos datos y al control, dentro de los límites que le pone una persona;",
         "personas sobre los mismos datos a través de un Dashboard para cada rol: el dueño, el operador, el contable.",
       ],
-      quote: "Todo lo que el trabajo necesita, en un solo paquete. Nexus Edge se hizo para procesos físicos complejos, con la IA conectada a ellos.",
+      quote: "Todo lo que el trabajo necesita, en un solo paquete. Rasbora se hizo para procesos físicos complejos, con la IA conectada a ellos.",
       cards: [
         { title: "La IA elige la estrategia", text: "Cada mañana prepara el plan del día para la energía y la calefacción a partir de la situación y las previsiones; en el modo seguro, una persona lo confirma con un clic." },
         { title: "Reacciona a los cambios", text: "El final de un periodo de facturación, una tarifa nueva, un cambio de tiempo, una instalación modificada, el fallo de un componente: la estrategia del periodo siguiente cambia con ellos." },

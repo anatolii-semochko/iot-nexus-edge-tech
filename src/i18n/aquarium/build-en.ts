@@ -88,7 +88,7 @@ export const buildEn: { pages: AqDirection[]; extra: Record<string, AqSection[]>
       slug: "co2-system",
       group: "article",
       title: "CO2 for a planted tank: sources, dosing, dissolving",
-      short: "Where the CO2 comes from, how much the tank needs and how to tell, how the gas gets into the water - and the CO2 system of Nexus Edge, built so nothing is lost and nothing needs hands.",
+      short: "Where the CO2 comes from, how much the tank needs and how to tell, how the gas gets into the water - and the CO2 system of Rasbora, built so nothing is lost and nothing needs hands.",
       lead: "Carbon is what a plant is built of, and in a densely planted tank the fish and the air cannot supply enough of it. Added CO2 makes the difference between plants that survive and plants that grow - and it is the part of the tank that asks for the most attention. Here is the whole chain, and how it can run without anyone watching it.",
       sections: [
         {
@@ -129,7 +129,7 @@ export const buildEn: { pages: AqDirection[]; extra: Record<string, AqSection[]>
             "The CO2 supply never pauses while the generators are refilled.",
             "A three-stage moisture separator gives dry gas - the cylinders, the regulator and the valve are spared.",
             "Relief and check valves protect every part; the storage pressure is 25 bar, less than half of a liquid CO2 cylinder's.",
-            "A pressure sensor in place of the gauge - and Nexus Edge counts how many days the reserve lasts.",
+            "A pressure sensor in place of the gauge - and Rasbora counts how many days the reserve lasts.",
             "Cheap reagents sold everywhere: baking soda and citric acid.",
             "The article's calculator sizes the cylinders, the sessions, the reagents and their price.",
           ],
@@ -191,7 +191,7 @@ export const buildEn: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           ],
         },
         {
-          title: "The CO2 system of Nexus Edge",
+          title: "The CO2 system of Rasbora",
           figure: {
             pic: "co2-circulating-mode",
             alt: "The CO2 system in operation: the air separator, the injection chamber, the dosing line from the CO2 supply and the reactor",

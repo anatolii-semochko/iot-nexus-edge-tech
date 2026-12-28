@@ -63,7 +63,7 @@ lines:
           nodeType: aquarium-light-control
   # The drying oven's probe on a remote analog input module (Modbus TCP, unit 1,
   # input register 0 - 0.1 C as INT): the oven's PLC polls it (OpenPLC's slave
-  # device -> %IW100), as a real PLC reads its remote I/O; Nexus Edge reads the
+  # device -> %IW100), as a real PLC reads its remote I/O; Rasbora reads the
   # temperature from the PLC - extra-res/devices/oven-io-devices.yaml.
   - name: oven-io
     modbus:
@@ -75,7 +75,7 @@ lines:
   # The AI camera (Library node type ai-camera) on the device broker: its own MQTT
   # client with the Last Will "offline" - a frame uploaded on the camera's Devices
   # page goes to it and it publishes the frame as the real camera does; the
-  # analysis result Nexus Edge sets comes back as its state.
+  # analysis result Rasbora sets comes back as its state.
   - name: device-broker
     mqtt:
       broker: tcp://device-mqtt-broker:1883

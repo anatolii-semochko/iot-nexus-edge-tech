@@ -1,6 +1,6 @@
 # nexus-edge-tech - AGENTS.md
 
-The public website of the Nexus Edge platform: **nexus-edge.tech**. The
+The public website of the Rasbora platform: **rasbora.org**. The
 living technical reference of this repo - keep it current with every
 change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
 (Ukrainian); if the two disagree on this repo's state, this file wins.
@@ -34,13 +34,13 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   clouds, moon, constellations, sea animals, snow...) as the user names
   them; the camera and the platform's layout never change; keep the sun
   and anything important inside the middle the Dashboard card shows.
-- Lower-level pages - the technical side of Nexus Edge (features to
+- Lower-level pages - the technical side of Rasbora (features to
   stress - from the content base, section 6).
 - **Docs** (`/docs`) - how to work with the system (help), in depth.
 - **Library** - the public catalog of DNPs (Device / Node / Process
-  packages): generated from the Nexus Edge repo at build time.
-- **Demo** - links to the live panels at `demo.nexus-edge.tech` (a shared
-  read-only Nexus Edge instance with simulations - the separate Nexus Edge
+  packages): generated from the Rasbora repo at build time.
+- **Demo** - links to the live panels at `demo.rasbora.org` (a shared
+  read-only Rasbora instance with simulations - the separate Rasbora
   Demo project; its database persists, the visitors' conversations are kept
   a day).
 
@@ -98,8 +98,8 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
 - Hosting: the static build on the demo's VPS behind Caddy (a KVM VPS in the EU - the provider is named in the
   privacy notice, `src/lib/legal.ts`); DNS - A / AAAA records at the domain's registrar (no proxy). Only the
   demo's UI is exposed.
-- Domains: `nexus-edge.tech` (site), `nexus-edge.tech/docs` (docs),
-  `demo.nexus-edge.tech` (live panels).
+- Domains: `rasbora.org` (site), `rasbora.org/docs` (docs),
+  `demo.rasbora.org` (live panels).
 
 ## 3. Content model (planned - stage A3)
 
@@ -108,8 +108,8 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   (YAML / JSON); components render them - a data-configured template, not
   hand-written HTML per page.
 - Generated at build: the Library catalog and parts of the docs from the
-  Nexus Edge repo (`library.json`, DNP READMEs / docs) - always current.
-- Incremental updates, not a rewrite: the last Nexus Edge commit the
+  Rasbora repo (`library.json`, DNP READMEs / docs) - always current.
+- Incremental updates, not a rewrite: the last Rasbora commit the
   content was synced to is recorded in the repo; a sync updates only the
   pages its changes touch. A translation records the hash of the English
   source it was made from - only changed pages are retranslated.
@@ -118,7 +118,7 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
 ## 4. Tooling
 
 - `/site-content` (Claude command, planned - stage E) - update the
-  content from the Nexus Edge changes since the last sync, with the
+  content from the Rasbora changes since the last sync, with the
   glossary and tone rules.
 - `/capture-screens` (iot `.claude/commands/`) - re-takes the guide's screenshots (below), which are
   the site's too (`/docs-screens/`, copied by `sync-docs.mjs`). The site's own set
@@ -147,7 +147,7 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   API's reads as the internal service, the EdgeX keeper, HTTP / TLS checks,
   the link crawl of the site, deploys, the CPU picture (`ops_cpu`: cores,
   steal, vmstat, D-state processes, containers). Typed tools, no free shell; changes
-  to the system itself - the instance's Nexus Edge MCP server. Its targets -
+  to the system itself - the instance's Rasbora MCP server. Its targets -
   `tools/ops-mcp/targets.json` (gitignored; `targets.example.json`). The
   tools and the setup - `tools/ops-mcp/README.md`.
 
@@ -164,7 +164,7 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
 
 - `../CONTENT_DETAILS.txt` - the user's notes on what to stress (raw,
   unstructured, growing) - the base, together with the analysis of the
-  Nexus Edge repos and docs (`../nexus-edge/AGENTS.md`, `README.md`,
+  Rasbora repos and docs (`../nexus-edge/AGENTS.md`, `README.md`,
   `docs/`, the Library).
 - Filling the site with content is a later stage (E) - after the user's
   list of features is complete.
@@ -211,8 +211,8 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   build (`BUILD_SLUGS`) and the light; the services and their calibrations link each other (aquarium/index.ts
   `SCHEME_LINKS`). `scripts/check-lang.mjs` reads the documents, the hardware hub, the control unit and the
   factory too.
-- The pages behind the home's "What Nexus Edge is" block (2026-11-05; the
-  author promoted softly, Nexus Edge first): `/why/` (`views/Why.astro`),
+- The pages behind the home's "What Rasbora is" block (2026-11-05; the
+  author promoted softly, Rasbora first): `/why/` (`views/Why.astro`),
   `/capabilities/` (`views/Capabilities.astro`, slogan B, statuses Live /
   Possible / Planned), `/integrations/` (`views/Integrations.astro` - the
   buses, the AI, external control: the object as a managed node over MCP /
@@ -301,7 +301,7 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   build by `pages/library-files/[...path].ts`, only the linked ones);
   another package's `docs/README.md` - its page; code and folders - the
   source repo (`tree` / `blob`).
-- The docs (`/docs`) - generated from the Nexus Edge repo's user guide
+- The docs (`/docs`) - generated from the Rasbora repo's user guide
   (`NEXUS_EDGE_PATH/docs/guide`, translations in `docs/guide/<lang>/`) by
   `scripts/sync-docs.mjs` (npm `prebuild` / `predev`) into
   `src/content/docs/docs/` and `src/content/docs/<lang>/docs/` (gitignored);
@@ -338,7 +338,7 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   Dashboard or roles (the cards' ids are the demo's data).
 - `src/pages/robots.txt.ts`, `src/pages/llms.txt.ts` - by `SITE_URL`.
 - The hardware pages (2026-11-07): `/hardware/stm32/`, `/hardware/esp32/`, `/hardware/raspberry-pi/` (with
-  `#server`) in every locale - what it is, its job in Nexus Edge, the Library's packages on it, the other
+  `#server`) in every locale - what it is, its job in Rasbora, the Library's packages on it, the other
   hardware; texts `src/i18n/hardware/`, the view `views/Hardware.astro`. Filled 2026-11-07: the pictures
   (`src/assets/hardware/*.webp` - the user's collection `../images/content/`, trimmed, the dirty
   backgrounds whitened, the wires / marks painted out), a specifications table side by side (Pi 4 / Pi 5,
@@ -363,7 +363,7 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   /integrations/#ai), one value's journey (25.8 C in an aquarium), the layers #gateway #model #bus
   #processes #people in the home's order and numbers (the home's `layerLinks` lead to the same anchors),
   #operations with the stack box (containers by groups, outside / people) instead of a screenshot, Sources.
-  `/solutions/#hardware` - "What Nexus Edge runs on": the two layers, how to choose, the three pages
+  `/solutions/#hardware` - "What Rasbora runs on": the two layers, how to choose, the three pages
   (`ui.ts` `solutions.hardware`).
   Links inside a translated text - `lib/linkText.ts` `linkParts`: `[words](/site/path/)` (localized) or
   `[words](demo:<DEMO_TARGETS key>)` (the demo's page in its role); the home's facts use it.
@@ -417,7 +417,7 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
 
 ## 8. The demo (`demo/`, B2 - 2026-10-19)
 
-A Nexus Edge target project (generated by nexus-edge `make new-project`,
+A Rasbora target project (generated by nexus-edge `make new-project`,
 no git of its own - part of this repo) built on `nexus-edge-aquarium`
 (nexus-edge AGENTS.md "Several project roots"):
 
@@ -449,7 +449,7 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   `rooms=` in its cells' order, the webp + JSON into `ui/assets/`, a line in `maps.js`. A card opens
   through the app's router (`useAppNavigate` from core `src/navigation.js`, 2026-11-11), not
   `location.hash` - every card gets a history entry of its own, so Back returns to the place left.
-- The header's and the footer's name - `PROJECT_NAME=Nexus Edge` (demo `.env`, `.env.example`).
+- The header's and the footer's name - `PROJECT_NAME=Rasbora` (demo `.env`, `.env.example`).
 - The roles (`migrations/033_demo_roles.sql`, objects by names): Energy
   operator, Heating operator (their plants operated, the Ledger and the
   weather viewed), Aquarium keeper, Owner (everything viewed, no
@@ -724,7 +724,7 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
 
 - 2026-10-17: the repo prepared; the design chosen (logo 01, home B); the
   skeleton of all sections in four languages (A3). Next: the demo project
-  (`demo/` here - a Nexus Edge target project, the aquarium as a
+  (`demo/` here - a Rasbora target project, the aquarium as a
   dependency), the screenshots pipeline (A4), the deploy (A5).
 - 2026-10-19: the demo (`demo/`, section 8) runs locally - three
   aquariums, the light on its daily profile, the AI with three showcase
@@ -820,7 +820,7 @@ card goes to the page.
   number is bold black, the name a link. Renaming an English section title changes its anchor - update the map.
 - `AqDirection.seoTitle` (2026-12-11): the head's / og title for a page whose own title is too long for the search
   results (the system page's "Designing and building ...: approaches, problems, solutions" - ~100 characters); used
-  as is, " - Nexus Edge" added, under 65 with it. The H1 keeps the full title.
+  as is, " - Rasbora" added, under 65 with it. The H1 keeps the full title.
 - The aquarium main page (2026-12-11): the physical build's pages (`BUILD_SLUGS` in `i18n/aquarium/index.ts` - the
   system overview, the year of autonomy, the `build-*` pages) are their own block "How the system is built" at the
   end of #automation: the overview as a wide card with its 3D render (`aq-system-3d.png`, picture wider than the
@@ -894,7 +894,7 @@ The offer to companies as two pages, each also a PDF:
 
 **The site:** `/solutions/factory/` (`views/Factory.astro` - the shop's seven zones and a part's route, live in
 the demo, the people), `/solutions/factory/automation/` (`views/FactoryAutomation.astro` - zone by zone: by hand /
-with Nexus Edge / with what / stays with people, each zone's picture), `/solutions/factory/economics/`
+with Rasbora / with what / stays with people, each zone's picture), `/solutions/factory/economics/`
 (`views/FactoryEconomics.astro` - the method, the demo shop's month, the investment, the payback, three shops,
 `components/FactoryCalculator.astro`). Texts `src/i18n/factory/pages-{en,uk,de,es}.ts` (uk / de written as
 originals), the calculator's labels `{en,uk,de,es}.ts`, the Sources `sources.ts` (`components/FactorySources.astro`).
@@ -956,7 +956,7 @@ nexus-edge's Modbus transport, reading the device emulator's `grid-meter` line (
 gone; see "The device emulator" below; unit id 1, Janitza's 19000 float block - nexus-edge
 `devices/nodes/grid-meter/node.yaml`). The node stays simulated: its world is - energy-grid writes the voltages,
 the frequency and the registers, the Energy Field the site's balance - and the values reach the meter over the
-emulator's field side; Nexus Edge only reads it over Modbus. No simulated twin. Env: `MODBUS_TIMEOUT_MS`,
+emulator's field side; Rasbora only reads it over Modbus. No simulated twin. Env: `MODBUS_TIMEOUT_MS`,
 `MODBUS_RETRIES`.
 
 ## The demo as a Modbus device (2026-12-18)
@@ -969,13 +969,13 @@ emulator's field side; Nexus Edge only reads it over Modbus. No simulated twin. 
 - Published on `MODBUS_SERVER_BIND` (127.0.0.1) : `MODBUS_SERVER_HOST_PORT` (5020) - the server's own machine only;
   never on the public address of the prod VPS.
 - Sparkplug B (migration 088): the `Unified Namespace (Sparkplug B)` process (System, kind sparkplug-b, acts as
-  m.klein) - edge node `spBv1.0/NexusEdgeDemo/*/MetalShop` on the demo's device broker (compose default
+  m.klein) - edge node `spBv1.0/RasboraDemo/*/MetalShop` on the demo's device broker (compose default
   `SPARKPLUG_BROKER_URL=tcp://device-mqtt-broker:1883`, client id `nexus-edge-demo-<process id>`): devices
   GridMeter (Power, Voltage/L1-L3, Frequency, Energy/Import, Energy/Export), DryingOven (Temperature, Power,
   Heater), AirCompressor (Pressure, Power, Relay - writable, commands off). The broker's host port
   (DEVICE_MQTT_HOST_PORT) is published on the host - on prod keep it closed to the outside (as now).
 - OPC UA (migration 089): the `SCADA (OPC UA)` process (System, kind opcua-server, acts as m.klein) - the folder
-  Objects / NexusEdge / MetalShop of `opc.tcp://localhost:4840` (OPCUA_SERVER_BIND 127.0.0.1, security None):
+  Objects / Rasbora / MetalShop of `opc.tcp://localhost:4840` (OPCUA_SERVER_BIND 127.0.0.1, security None):
   GridMeter (Power kW, Voltage/L1-L3, Frequency, Energy/Import, Energy/Export), DryingOven (Temperature, Power,
   Heater), AirCompressor (Pressure, Power, Relay - writable, writes off).
 
@@ -990,8 +990,8 @@ emulator's field side; Nexus Edge only reads it over Modbus. No simulated twin. 
 - The program (100 ms task): `%IW100` the chamber's probe (since 2026-12-21 - its remote analog input module, the
   emulator's `oven-io` line, polled as OpenPLC's slave device - `setup.py` writes `Slave_dev` and the runtime's
   `mbconfig.cfg`, `start.sh` resolves `PROBE_IO_HOST`: libmodbus takes addresses only), `%MW0` temperature (the
-  probe's reading kept for Nexus Edge), `%MW1` set point (Nexus
-  Edge), `%MW2` band (0 - 40), `%MW3` trip (0 - 1000 = 100 C) - all 0.1 C; `%QX0.0` heater, `%QX0.1` trip (latched
+  probe's reading kept for Rasbora), `%MW1` set point (Rasbora
+  ), `%MW2` band (0 - 40), `%MW3` trip (0 - 1000 = 100 C) - all 0.1 C; `%QX0.0` heater, `%QX0.1` trip (latched
   at the trip, released a band below), `%QW0` the scans' counter.
 - Migration 090 + extra-res `oven-plc-devices.yaml`: the oven's temperature / heater physical at `oven-plc` (EdgeX
   names `-plc`; the heater read-only), new `Drying oven set point` (setpoint) and `Drying oven PLC trip` (switch);
@@ -1002,7 +1002,7 @@ emulator's field side; Nexus Edge only reads it over Modbus. No simulated twin. 
 
 - The hub `src/views/Protocols.astro` and one view for every protocol's page `src/views/ProtocolPage.astro` (prop
   `page`: modbus, mqtt, opcua; pages `src/pages/[lang]/protocols/<page>.astro`): hero, sections (paragraphs,
-  points, an optional figure), "In Nexus Edge" (claims live / possible / planned - the statuses' list is one grid:
+  points, an optional figure), "In Rasbora" (claims live / possible / planned - the statuses' list is one grid:
   the badge column as wide as its widest badge), the Sources block. Texts `src/i18n/protocols/<lang>.ts` (types
   `ProtocolPage`, `ModbusPage`), the links `sources.ts`.
 - Figures (inline SVG, their words by locale, min-width 680px - a phone scrolls them): `ModbusFrames`, `Rs485Bus`,
@@ -1027,7 +1027,7 @@ emulator's field side; Nexus Edge only reads it over Modbus. No simulated twin. 
 
 - Services `can-hub` (the software CAN bus, `tcp://can-hub:7000`; published on `CAN_HUB_BIND`:`CAN_HUB_HOST_PORT` -
   127.0.0.1:7000, this machine only - for a bus tool on the host, iot `study/can_hub_bridge.py`); the compressor's
-  controller (node 5) - the device emulator's `shop-can` line since 2026-12-21 (canopen-sim is gone; Nexus Edge is
+  controller (node 5) - the device emulator's `shop-can` line since 2026-12-21 (canopen-sim is gone; Rasbora is
   the bus's NMT master).
 - Migration 091 + extra-res `compressor-canopen-devices.yaml`: the compressor's pressure (0x2001, INTEGER16 x 0.01
   bar), power (0x2002, INTEGER16 x 0.01 kW) and relay (0x2003, BOOLEAN) - physical CANopen devices at node 5 (EdgeX
@@ -1045,13 +1045,13 @@ emulator's field side; Nexus Edge only reads it over Modbus. No simulated twin. 
 
 ## Architectures (/architectures/, 2026-12-19)
 
-- Where Nexus Edge stands in a system. The hub `src/views/Architectures.astro`: hero, the 3D picture, the roles as wide
+- Where Rasbora stands in a system. The hub `src/views/Architectures.astro`: hero, the 3D picture, the roles as wide
   rows with a small scheme each (`components/architectures/RoleGlyph.astro`; a row with a page is a link as a whole,
   `roles.soon` - "Page in preparation" for a row without `to`; since stage 2 every role has its page), four sizes of a system (cards to the pages / anchors), the
   Network and security block-link, Sources. One view for the pages `src/views/ArchitecturePage.astro` (prop `page`:
   standalone, controller, supervised, gateway, multisite, network-security; `src/pages/[lang]/architectures/<page>.astro`): hero with the
   page's contents (its sections' anchors as chips), the 3D picture, sections (paragraphs, points, an optional figure,
-  `see` - cross-links to the other pages' anchors), "In Nexus Edge" claims, Sources.
+  `see` - cross-links to the other pages' anchors), "In Rasbora" claims, Sources.
 - The anchors are a contract: network-security `#zones #ports #rights #outside-writes #remote #encryption #backups`,
   standalone `#inside #internet #failure #backups`, controller `#star #levels #command #scale`, supervised
   `#interfaces #writes #gone #also`, gateway `#bridge #uns #maps #timing`, multisite `#each #broker #scada #agent

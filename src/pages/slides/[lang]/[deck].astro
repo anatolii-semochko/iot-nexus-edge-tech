@@ -35,7 +35,7 @@ const contacts = [
 ---
 <!doctype html>
 <html lang={locale}>
-  <head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>{maker ? m.hero.title : r.hero.title} - Nexus Edge</title></head>
+  <head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>{maker ? m.hero.title : r.hero.title} - Rasbora</title></head>
   <body class="deck">
     {maker
       ? <SlidesMakers c={m} page={page} L={mL} abs={abs}><p class="who">{OWNER}</p>{contacts.map((x) => <p><a href={x.href}>{x.text}</a></p>)}</SlidesMakers>

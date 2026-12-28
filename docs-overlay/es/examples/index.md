@@ -1,6 +1,6 @@
 ---
 title: "Ejemplos de sistemas"
-description: "Cómo se construyen los procesos y los sistemas en Nexus Edge: los de la demo como ejemplos resueltos, cada uno con un enlace a ella."
+description: "Cómo se construyen los procesos y los sistemas en Rasbora: los de la demo como ejemplos resueltos, cada uno con un enlace a ella."
 ---
 
 La plataforma es un juego de construcción: los nodos y los dispositivos, los

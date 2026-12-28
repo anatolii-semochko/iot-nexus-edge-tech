@@ -1,6 +1,6 @@
 // The slow-processes page (/solutions/slow-processes/, the user 2026-11-03 - content-notices "Page
 // Керування Повільними Процесами"): inert processes whose results show weeks later - why they go wrong,
-// the camera and the AI, how the analysis is built, how a slow process is steered, what Nexus Edge brings,
+// the camera and the AI, how the analysis is built, how a slow process is steered, what Rasbora brings,
 // other slow processes. English is the source; uk derived; es / de - the English until translated.
 import type { CostsCard, CostsSection } from "../costs/types";
 

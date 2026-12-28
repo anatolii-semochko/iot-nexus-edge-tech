@@ -5,9 +5,9 @@ export const pages: FactoryContent = {
   overview: {
     title: "Factory: a metal shop with an anodizing line",
     description:
-      "A small metal shop run by Nexus Edge from the bar stock to the pallet: the saw, the CNC, an anodizing line with an automatic hoist, the chemistry and the wastewater, the oven, QC. Live in the demo, with the economics of its automation.",
+      "A small metal shop run by Rasbora from the bar stock to the pallet: the saw, the CNC, an anodizing line with an automatic hoist, the chemistry and the wastewater, the oven, QC. Live in the demo, with the economics of its automation.",
     eyebrow: "Solutions",
-    lead: "A small shop makes aluminium parts from the bar to the pallet. It cuts the blanks, machines them on CNC, anodizes them on a line with an automatic hoist, dries them, checks the coating and packs them. The line runs round the clock, the CNC on two shifts - over a thousand parts a day. Nexus Edge runs the whole shop, and the demo shows it live.",
+    lead: "A small shop makes aluminium parts from the bar to the pallet. It cuts the blanks, machines them on CNC, anodizes them on a line with an automatic hoist, dries them, checks the coating and packs them. The line runs round the clock, the CNC on two shifts - over a thousand parts a day. Rasbora runs the whole shop, and the demo shows it live.",
     toc: { route: "The shop", live: "Live", pages: "Automation and economics", people: "People" },
     route: {
       eyebrow: "The shop",
@@ -43,7 +43,7 @@ export const pages: FactoryContent = {
     pages: {
       eyebrow: "In detail",
       title: "What is automated - and what it is worth",
-      automation: { title: "What is automated and how", text: "Zone by zone: what a person did by hand, what Nexus Edge does now and with which parts, what stays with people." },
+      automation: { title: "What is automated and how", text: "Zone by zone: what a person did by hand, what Rasbora does now and with which parts, what stays with people." },
       economics: {
         title: "The economics of the automation",
         text: "The hours freed and their money from the employer's side, the investment and its payback - with a calculator for your own shop.",
@@ -63,9 +63,9 @@ export const pages: FactoryContent = {
   },
   automation: {
     title: "Factory: what is automated and how",
-    description: "A guide to automating a metal shop with an anodizing line: how to approach it, how people and the automation work as one line, what changes in each zone, how it is rolled out - on Nexus Edge.",
+    description: "A guide to automating a metal shop with an anodizing line: how to approach it, how people and the automation work as one line, what changes in each zone, how it is rolled out - on Rasbora.",
     lead: "A guide to moving a shop from manual work to automation: how to approach it, how people and the automation work as one line, what changes in each zone, and how it is rolled out. Everything here is built on the platform's own parts - nodes with their devices, processes that run the models and switch the outputs, action panels, warnings, the history.",
-    labels: { before: "By hand", now: "With Nexus Edge", how: "With what", handover: "Where the person and the automation meet", people: "Stays with people" },
+    labels: { before: "By hand", now: "With Rasbora", how: "With what", handover: "Where the person and the automation meet", people: "Stays with people" },
     toc: { approach: "How to approach it", together: "People and automation", zones: "Zone by zone", rollout: "How it is rolled out", faq: "Questions" },
     approach: {
       title: "How to approach automation",
@@ -85,7 +85,7 @@ export const pages: FactoryContent = {
         },
         {
           title: "4. Measure and improve",
-          text: "Count the time in each state, for the machines and for the people: working, waiting, walking. Find the bottleneck and its losses. Nexus Edge counts this from the first day - the shop's efficiency and utilisation popups show it.",
+          text: "Count the time in each state, for the machines and for the people: working, waiting, walking. Find the bottleneck and its losses. Rasbora counts this from the first day - the shop's efficiency and utilisation popups show it.",
         },
       ],
     },
@@ -99,7 +99,7 @@ export const pages: FactoryContent = {
         { title: "Anyone can stop it", text: "A red button stops the unit at once. The warning stays until a person releases it with the green one." },
       ],
       named:
-        "None of this is new. Toyota calls it jidoka - \"automation with a human touch\": a machine stops at an abnormality instead of making scrap, and people respond to the abnormalities instead of watching the machines. The lamp that calls is the andon. The tray that refuses a second bar is a poka-yoke - a guard against a mistake. Nexus Edge gives them the platform's parts: the buttons and lamps of the action panels, the processes that wait for them, the warnings and the history of every press.",
+        "None of this is new. Toyota calls it jidoka - \"automation with a human touch\": a machine stops at an abnormality instead of making scrap, and people respond to the abnormalities instead of watching the machines. The lamp that calls is the andon. The tray that refuses a second bar is a poka-yoke - a guard against a mistake. Rasbora gives them the platform's parts: the buttons and lamps of the action panels, the processes that wait for them, the warnings and the history of every press.",
       result: "What it gives: nobody stands by the line just in case, nobody runs to every step. The automated line calls its worker twice a bar - to hang the parts and to take them off - instead of nine times.",
     },
     zonesTitle: "Zone by zone",
@@ -108,7 +108,7 @@ export const pages: FactoryContent = {
       lead: "In steps, each of them useful by itself - the shop never stops for a big switch-over.",
       steps: [
         { title: "Audit - one or two weeks", text: "The process walked and timed, the zones and their operations listed, the economics counted with the shop's own figures (the calculator on the economics page)." },
-        { title: "Measure first", text: "Sensors and meters into Nexus Edge - the history and the warnings, no control yet. The shop sees where its time and energy go, and the people get used to the panel." },
+        { title: "Measure first", text: "Sensors and meters into Rasbora - the history and the warnings, no control yet. The shop sees where its time and energy go, and the people get used to the panel." },
         { title: "A pilot zone", text: "The zone with the most hours by hand - here the line: the hoist, the baths, the buttons and lamps. Its manual mode stays as a way back." },
         { title: "The other zones", text: "One by one. Each next zone is cheaper: the server, the platform and the panel are already there." },
         { title: "Analyse and adjust", text: "The efficiency, the utilisation, the bottleneck that has moved. The recipes, the times and the people's rounds are tuned on the data, not on feelings." },
@@ -128,7 +128,7 @@ export const pages: FactoryContent = {
         { q: "Can the old line stay?", a: "Usually yes. The baths stay; they get temperature and level sensors, the hoist gets a drive and a position encoder, the rectifier an interface. This is a refit, not a new line." },
         {
           q: "What if the network or the server fails?",
-          a: "Nexus Edge runs on site, not in a cloud - the shop does not depend on the internet. A node falls back to a safe state when its server goes silent: the control node, for one, runs its fan at full speed and calls with its buzzer. The red buttons and the manual mode work without the server, and the history shows afterwards what happened.",
+          a: "Rasbora runs on site, not in a cloud - the shop does not depend on the internet. A node falls back to a safe state when its server goes silent: the control node, for one, runs its fan at full speed and calls with its buzzer. The red buttons and the manual mode work without the server, and the history shows afterwards what happened.",
         },
         { q: "How long does the line stop for the refit?", a: "The sensors take a day or two a line. The hoist's automation is the long part - plan about a week, best in a planned shutdown." },
         { q: "Where to start?", a: "With the measurements: the zone with the most hours by hand and a few weeks of data before any decision. The calculator gives the order of the figures." },
@@ -256,7 +256,7 @@ export const pages: FactoryContent = {
     method: {
       title: "The method",
       text: [
-        "We count from the employer's side - it is his investment and his saving. For each operation: the minutes it takes by hand, the minutes that stay with Nexus Edge, and how many times a month it happens at the shop's volumes. The difference is the hours the automation takes over; they are multiplied by what an hour of work costs the employer. Against this saving stand the investment - the hardware and the integrator's work - and the running costs.",
+        "We count from the employer's side - it is his investment and his saving. For each operation: the minutes it takes by hand, the minutes that stay with Rasbora, and how many times a month it happens at the shop's volumes. The difference is the hours the automation takes over; they are multiplied by what an hour of work costs the employer. Against this saving stand the investment - the hardware and the integrator's work - and the running costs.",
         "The demo shop's volumes: a bar every 48 minutes round the clock (about 30 bars and 1200 parts a day), the CNC on two weekday shifts. The rate: {rate} € per hour of work in manufacturing (Destatis, 2025) - everything an employer pays for an hour, the gross pay and his contributions. For comparison, a skilled employee's gross pay is {gross} € a month, and a full-time post of 160 hours costs the employer about {post} €. The minutes per operation are our estimates; in the calculator you change them, the volumes and the rate. The demo itself runs these processes sped up - minutes become seconds so that a visitor sees the motion; the figures here are a real shop's.",
       ],
     },

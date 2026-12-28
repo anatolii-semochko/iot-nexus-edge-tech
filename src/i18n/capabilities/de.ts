@@ -3,7 +3,7 @@ import type { CapabilitiesContent } from "./types";
 export const de: CapabilitiesContent = {
   title: "Fähigkeiten",
   description:
-    "Was Nexus Edge kann: jeder Bus und jede Ausrüstung, vom Knoten für ein paar Euro bis zu Industriemaschinen, Steuerung ohne Internet, Sicherheitsregeln, die nichts umgehen kann, und ein offener Kern, der mit Paketen wächst.",
+    "Was Rasbora kann: jeder Bus und jede Ausrüstung, vom Knoten für ein paar Euro bis zu Industriemaschinen, Steuerung ohne Internet, Sicherheitsregeln, die nichts umgehen kann, und ein offener Kern, der mit Paketen wächst.",
   eyebrow: "Fähigkeiten",
   slogan: "Vom Relais bis zur Fertigungslinie. Vom Sensor bis zur KI. Ein Steuerungssystem.",
   lead: "Eine Plattform für physische Geräte jeder Art - einfach oder komplex, günstig oder industriell, neu oder alt. Jede Aussage unten ist markiert: was heute läuft, was die Architektur schon erlaubt, was geplant ist.",
@@ -22,10 +22,10 @@ export const de: CapabilitiesContent = {
       { status: "live", text: "Jedes Gerät ist echt oder simuliert - ein digitaler Zwilling, live umgeschaltet: Eine Anlage läuft, bevor ihre Hardware da ist.", to: "/docs/platform/devices/simulator/" },
       { status: "live", text: "Von einem Aquarium bis zu einer Energieanlage mit Solarfeldern, Windrädern und Batterien - beides in der Live-Demo.", to: "/solutions/" },
     ],
-    alt: "Eine alte Presse, ein Kompressor, ein Aquarium und ein Solarwechselrichter mit Kabeln verschiedener Farben, eine Wärmepumpe und Bienenstöcke per WLAN - alles in einen Nexus-Edge-Schrank",
+    alt: "Eine alte Presse, ein Kompressor, ein Aquarium und ein Solarwechselrichter mit Kabeln verschiedener Farben, eine Wärmepumpe und Bienenstöcke per WLAN - alles in einen Rasbora-Schrank",
   },
   scale: {
-    alt: "Ein kleiner Holztisch mit Aquarium, Raspberry Pi und Knotenplatine neben einer Fabrikhalle mit Schrank, CNC-Maschine und Kompressor - ein Nexus-Edge-Zeichen über beiden",
+    alt: "Ein kleiner Holztisch mit Aquarium, Raspberry Pi und Knotenplatine neben einer Fabrikhalle mit Schrank, CNC-Maschine und Kompressor - ein Rasbora-Zeichen über beiden",
     eyebrow: "Preis und Größe",
     title: "Günstig, wo es geht, industriell, wo es muss",
     lead: "Derselbe Kern führt eine kleine Anlage und eine komplexe. Was sich ändert, ist die Hardware drumherum, nicht das System.",

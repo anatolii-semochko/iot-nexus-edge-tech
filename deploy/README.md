@@ -1,8 +1,8 @@
-# Production deployment - nexus-edge.tech and its demo
+# Production deployment - rasbora.org and its demo
 
 One server - any KVM VPS with Ubuntu 24.04, 4 vCPU, 8 GB RAM, 40+ GB disk
 (in the EU - the privacy notice names the provider) runs both: the static site and the demo stack
-(nexus-edge + the aquarium + the demo - the same compose files as on the
+(Rasbora + the aquarium + the demo - the same compose files as on the
 laptop) behind Caddy - HTTPS with automatic certificates, the only thing
 published on the host (80 / 443). The processes run continuously; the
 Ledger's journal, the learning and the AI's daily report accumulate.
@@ -23,7 +23,7 @@ Ledger's journal, the learning and the AI's daily report accumulate.
    your SSH public key for root login). Note its
    IPv4 (and IPv6 - only if `ip -6 addr` on the server shows a global
    address). The stack needs ~1 GB RAM running; the 8 GB are for the builds.
-2. DNS of `nexus-edge.tech` (at the registrar's DNS, or Cloudflare in "DNS only"
+2. DNS of `rasbora.org` (at the registrar's DNS, or Cloudflare in "DNS only"
    mode): A records (AAAA if there is IPv6) for `@`, `www`, `demo` -> the
    server. Caddy gets the certificates once they resolve.
 
@@ -64,7 +64,7 @@ The first run creates `demo/.env` (secrets generated, mode 600). Then:
   (and `OPENAI_MODEL`); run `deploy.sh` again (or `docker compose ... up -d
   api`).
 - The admin's first password - `grep ^ADMIN_DEFAULT_PASSWORD demo/.env`;
-  sign in at `https://demo.nexus-edge.tech/#/login` and change it.
+  sign in at `https://demo.rasbora.org/#/login` and change it.
 
 The first start on a fresh server (2026-11-04, the first deployment): the
 device-service registers the demo's ~1300 EdgeX devices itself and, while it

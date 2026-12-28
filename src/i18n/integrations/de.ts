@@ -3,10 +3,10 @@ import type { IntegrationsContent } from "./types";
 export const de: IntegrationsContent = {
   title: "Integrationen und KI",
   description:
-    "Wie Nexus Edge eine Anlage mit der Welt ringsum verbindet: Wetter und Energiepreise, die eigenen Systeme des Betriebs, ein Dashboard für jede Rolle, ein KI-Assistent von der Installation bis zur Wartung und MCP für jeden KI-Agenten.",
+    "Wie Rasbora eine Anlage mit der Welt ringsum verbindet: Wetter und Energiepreise, die eigenen Systeme des Betriebs, ein Dashboard für jede Rolle, ein KI-Assistent von der Installation bis zur Wartung und MCP für jeden KI-Agenten.",
   eyebrow: "Integrationen und KI",
   slogan: "Die Anlage, die Welt ringsum und die KI. Ein Steuerungssystem.",
-  lead: "Eine Anlage läuft nicht im luftleeren Raum: Wetter, Preise, Konten, Menschen und ihre Rollen entscheiden, was die Ausrüstung tun soll. Nexus Edge holt sie in dasselbe System, in dem die Geräte sind. Jede Aussage unten ist markiert: umgesetzt, möglich oder geplant.",
+  lead: "Eine Anlage läuft nicht im luftleeren Raum: Wetter, Preise, Konten, Menschen und ihre Rollen entscheiden, was die Ausrüstung tun soll. Rasbora holt sie in dasselbe System, in dem die Geräte sind. Jede Aussage unten ist markiert: umgesetzt, möglich oder geplant.",
   status: { live: "Umgesetzt", possible: "Möglich", planned: "Geplant" },
   services: {
     eyebrow: "Externe Dienste",
@@ -18,7 +18,7 @@ export const de: IntegrationsContent = {
       { status: "live", text: "Die Wetterstation draußen - Lichtzonen, Temperatur, Wind - geteilt von den Aquarien, dem Energiefeld und der Heizung." },
       { status: "possible", text: "Wechselkurse, Preise und Tarife für Waren und Dienste, externe Kalender - jede HTTP- / REST-Quelle als Paket." },
     ],
-    alt: "Ein Nexus-Edge-Schrank in der Mitte, ringsum Wetter, Preise, ein Bildschirm, ein Telefon und die Konten, darüber das KI-Zeichen - und dahinter ein größeres System, das ihn von außen steuert",
+    alt: "Ein Rasbora-Schrank in der Mitte, ringsum Wetter, Preise, ein Bildschirm, ein Telefon und die Konten, darüber das KI-Zeichen - und dahinter ein größeres System, das ihn von außen steuert",
   },
   systems: {
     eyebrow: "Ihre anderen Systeme",
@@ -35,7 +35,7 @@ export const de: IntegrationsContent = {
   external: {
     eyebrow: "Von außen gesteuert",
     title: "Eine ganze Anlage als ein intelligenter Knoten",
-    lead: "Nexus Edge muss nicht die Spitze des Systems sein. Eine Anlage mit eigener Steuerung, Sicherheit und Historie kann selbst Knoten eines größeren Systems sein - einer Gruppe von Anlagen, des SCADA oder ERP eines Unternehmens, eines KI-Agenten -, nimmt Befehle von oben an und hält dabei ihre eigenen Regeln.",
+    lead: "Rasbora muss nicht die Spitze des Systems sein. Eine Anlage mit eigener Steuerung, Sicherheit und Historie kann selbst Knoten eines größeren Systems sein - einer Gruppe von Anlagen, des SCADA oder ERP eines Unternehmens, eines KI-Agenten -, nimmt Befehle von oben an und hält dabei ihre eigenen Regeln.",
     items: [
       { status: "live", text: "MCP: Ein externer KI-Agent liest die Anlage und schlägt Änderungen vor oder wendet sie an - Konfiguration, Befehle, Installation - mit der Zugriffsstufe, die die Anlage ihm gegeben hat." },
       { status: "live", text: "Die REST-API: dieselben Aktionen wie die Oberfläche, mit den Rechten eines Benutzers." },
@@ -73,7 +73,7 @@ export const de: IntegrationsContent = {
       { status: "live", text: "Bildanalyse: eine Kamera sendet ein Bild, die KI beschreibt es und findet die Zielobjekte - das Ergebnis geht an ein Gerät zurück." },
     ],
     more: "Der KI-Assistent im Handbuch",
-    alt: "Das KI-Zeichen über einem Nexus-Edge-Schrank, feine Strahlen von jedem Gerät dorthin",
+    alt: "Das KI-Zeichen über einem Rasbora-Schrank, feine Strahlen von jedem Gerät dorthin",
   },
   mcp: {
     eyebrow: "MCP",

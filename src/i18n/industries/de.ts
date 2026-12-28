@@ -2,12 +2,12 @@
 import type { IndustriesContent } from "./types";
 
 export const de: IndustriesContent = {
-  capsTitle: "Was Nexus Edge in jeder Branche kann",
+  capsTitle: "Was Rasbora in jeder Branche kann",
   capsLead: "Die Branchen unterscheiden sich, die Aufgaben der Automatisierung wiederholen sich. Das bringt die Plattform an jeden Standort - von der Werkhalle bis zum Gewächshaus.",
   caps: [
     {
       title: "Sie erweckt alte Anlagen ganz ohne Automatik zum Leben",
-      text: "Nach Schätzungen der Branche hat der größte Teil der Maschinen in den Werken bis heute keine Verbindung zur digitalen Welt. Nexus Edge verlangt nicht, sie zu ersetzen: Strom-, Druck- und Temperatursensoren und ein Knoten für ein paar Euro neben der Maschine geben ihr Zustand, Protokoll, Alarme und Steuerung - eine Drehmaschine aus den 1990ern läuft in einem System mit einer neuen.",
+      text: "Nach Schätzungen der Branche hat der größte Teil der Maschinen in den Werken bis heute keine Verbindung zur digitalen Welt. Rasbora verlangt nicht, sie zu ersetzen: Strom-, Druck- und Temperatursensoren und ein Knoten für ein paar Euro neben der Maschine geben ihr Zustand, Protokoll, Alarme und Steuerung - eine Drehmaschine aus den 1990ern läuft in einem System mit einer neuen.",
       links: [
         { label: "Ihre Anlagen", to: "/your-equipment/" },
         { label: "STM32-Knoten", to: "/hardware/stm32/" },
@@ -50,14 +50,14 @@ export const de: IndustriesContent = {
       text: "Gebäude - Etage - Raum - Gerät, viele Standorte in einer Oberfläche, Rollen und Rechte auf jedem Objekt. Die Sicherheit sitzt im Knoten: Ein Schwimmerschalter stoppt die Pumpe auch ohne Verbindung zum Server, und der Server sieht, was passiert ist.",
       links: [
         { label: "Der Knoten und seine Firmware", to: "/platform/#node" },
-        { label: "Warum Nexus Edge", to: "/why/" },
+        { label: "Warum Rasbora", to: "/why/" },
       ],
     },
   ],
   listTitle: "Branchen - die gefragtesten zuerst",
   listLead: "Die Reihenfolge folgt der Nachfrage auf dem Markt der Edge-Automatisierung und dem, wo die Plattform am meisten Ungewöhnliches bringt.",
   problem: "Die Aufgabe",
-  does: "Was Nexus Edge tut",
+  does: "Was Rasbora tut",
   items: [
     {
       title: "Energie und Microgrids",
@@ -72,7 +72,7 @@ export const de: IndustriesContent = {
         { label: "Wie die Kosten sinken", to: "/solutions/energy-costs/" },
         { label: "Die Energie in der Demo", to: "demo:energy" },
       ],
-      image: "Ein Diorama: zwei Windräder, Solarmodule, ein Haus und drei Batterien, ein Preisdiagramm auf einer Tafel; von jedem ein feiner Strahl zum Nexus-Edge-Schrank.",
+      image: "Ein Diorama: zwei Windräder, Solarmodule, ein Haus und drei Batterien, ein Preisdiagramm auf einer Tafel; von jedem ein feiner Strahl zum Rasbora-Schrank.",
     },
     {
       title: "Produktion: Modernisierung der Werkhalle",
@@ -87,7 +87,7 @@ export const de: IndustriesContent = {
         { label: "Ihre Anlagen", to: "/your-equipment/" },
         { label: "Integrationen", to: "/integrations/" },
       ],
-      image: "Eine Werkhalle: eine alte Drehmaschine und ein Kompressor, jeweils mit einem kleinen Knoten, Strahlen zum Nexus-Edge-Schrank; ein Bediener mit Helm.",
+      image: "Eine Werkhalle: eine alte Drehmaschine und ein Kompressor, jeweils mit einem kleinen Knoten, Strahlen zum Rasbora-Schrank; ein Bediener mit Helm.",
     },
     {
       title: "Gebäude und Wärme",
@@ -102,7 +102,7 @@ export const de: IndustriesContent = {
         { label: "Die Heizung in der Demo", to: "demo:heating" },
         { label: "Wie die Kosten sinken", to: "/solutions/energy-costs/" },
       ],
-      image: "Ein Gebäude im Schnitt: zwei Etagen mit je einem Heizkörper und einem Zähler, unten ein Pufferspeicher, warme und kalte Rohre an der Wand, draußen eine Wärmepumpe, Strahlen zum Nexus-Edge-Schrank.",
+      image: "Ein Gebäude im Schnitt: zwei Etagen mit je einem Heizkörper und einem Zähler, unten ein Pufferspeicher, warme und kalte Rohre an der Wand, draußen eine Wärmepumpe, Strahlen zum Rasbora-Schrank.",
     },
     {
       title: "Kühlkette und Lebensmittel",
@@ -132,7 +132,7 @@ export const de: IndustriesContent = {
         { label: "Integrationen", to: "/integrations/" },
         { label: "ESP32-Knoten", to: "/hardware/esp32/" },
       ],
-      image: "Ein Lager: Palettenregale, ein Gabelstapler an der Ladestation, eine helle und eine gedimmte Leuchte, PV-Module an der Rückwand über einem Rolltor, Strahlen zum Nexus-Edge-Schrank.",
+      image: "Ein Lager: Palettenregale, ein Gabelstapler an der Ladestation, eine helle und eine gedimmte Leuchte, PV-Module an der Rückwand über einem Rolltor, Strahlen zum Rasbora-Schrank.",
     },
     {
       title: "Landwirtschaft",
@@ -147,7 +147,7 @@ export const de: IndustriesContent = {
         { label: "Langsame Prozesse", to: "/solutions/slow-processes/" },
         { label: "ESP32-Knoten", to: "/hardware/esp32/" },
       ],
-      image: "Ein Gewächshaus neben einem Feld in Reihen, darüber eine Kameradrohne, drei Bienenstöcke, kleine solarbetriebene Bodensensoren, Strahlen zum Nexus-Edge-Schrank.",
+      image: "Ein Gewächshaus neben einem Feld in Reihen, darüber eine Kameradrohne, drei Bienenstöcke, kleine solarbetriebene Bodensensoren, Strahlen zum Rasbora-Schrank.",
     },
     {
       title: "Wasser und Pumpstationen",
@@ -162,7 +162,7 @@ export const de: IndustriesContent = {
         { label: "Der Knoten und seine Firmware", to: "/platform/#node" },
         { label: "STM32-Knoten", to: "/hardware/stm32/" },
       ],
-      image: "Eine Pumpstation: ein Behälter mit Füllstandsanzeige, zwei Pumpen mit Rohren, Manometer an den Ausgängen, Strahlen zum Nexus-Edge-Schrank.",
+      image: "Eine Pumpstation: ein Behälter mit Füllstandsanzeige, zwei Pumpen mit Rohren, Manometer an den Ausgängen, Strahlen zum Rasbora-Schrank.",
     },
     {
       title: "Labore, Pharma und Weinbau",
@@ -177,7 +177,7 @@ export const de: IndustriesContent = {
         { label: "Fähigkeiten", to: "/capabilities/" },
         { label: "Plattform", to: "/platform/" },
       ],
-      image: "Drei Gärtanks aus Edelstahl, ein Labortisch mit Kolben und einem Bildschirm mit Kurven, ein Bediener; Strahlen zum Nexus-Edge-Schrank.",
+      image: "Drei Gärtanks aus Edelstahl, ein Labortisch mit Kolben und einem Bildschirm mit Kurven, ein Bediener; Strahlen zum Rasbora-Schrank.",
     },
     {
       title: "Aquarien, Aquakultur und Zoos",
@@ -192,7 +192,7 @@ export const de: IndustriesContent = {
         { label: "Automatisierung von Aquariensystemen", to: "/solutions/aquarium/" },
         { label: "Das Aquarium in der Demo", to: "demo:aquarium" },
       ],
-      image: "Ein bepflanztes Aquarium mit Fischen und Leuchte, daneben eine CO2-Flasche und Düngerflaschen, Strahlen zum Nexus-Edge-Schrank.",
+      image: "Ein bepflanztes Aquarium mit Fischen und Leuchte, daneben eine CO2-Flasche und Düngerflaschen, Strahlen zum Rasbora-Schrank.",
     },
   ],
   sourcesTitle: "Quellen",

@@ -4,7 +4,7 @@ import type { AqContent } from "./types";
 export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
   title: "Aquarium systems automation",
   description:
-    "Nexus Edge for aquariums: every service of a planted tank under control - circulation, filtration, heating, aeration, water change, CO2, fertilizers, probes, the light by Wh per day - with AI, calibration wizards, safety rules and a year of autonomy.",
+    "Rasbora for aquariums: every service of a planted tank under control - circulation, filtration, heating, aeration, water change, CO2, fertilizers, probes, the light by Wh per day - with AI, calibration wizards, safety rules and a year of autonomy.",
   eyebrow: "Solutions - aquariums",
   lead: "A complete control system for an aquarium - or a whole fleet of them: every piece of equipment measured, driven and guarded, every service with its settings, calibrations and maintenance, an AI assistant on top. Built around the planted tank, the most demanding case, and open to any equipment a maker brings.",
   toc: {
@@ -73,7 +73,7 @@ export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
     articlesMore: "Every light article",
     eyebrow: "Innovation in the light",
     title: "The light, counted the right way",
-    lead: "The light is the main input of a planted tank - and the one nobody measured. Nexus Edge sets the day's light energy as a number and keeps it exactly, whatever the curve, the spectrum or the season.",
+    lead: "The light is the main input of a planted tank - and the one nobody measured. Rasbora sets the day's light energy as a number and keeps it exactly, whatever the curve, the spectrum or the season.",
     moreTitle: "The light module in the system",
     more: [
       "Eight main channels, each a pair - the commanded power and the power measured on the channel - so the light is checked, not assumed",
@@ -404,7 +404,7 @@ export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
             {
               label: "The CO2 supply system",
               text: "A reactor that dissolves the gas, lets foreign gases out by itself and loses nothing during maintenance",
-              page: "co2-system#the-co2-system-of-nexus-edge",
+              page: "co2-system#the-co2-system-of-rasbora",
               pic: "co2-circulating-mode",
             },
             {

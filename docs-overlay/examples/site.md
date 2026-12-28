@@ -7,7 +7,7 @@ order: 1
 ![The navigator over the Dashboard](screen:demo-navigator)
 
 A real site is a place, not a list of devices: a house, an office, a
-workshop, each with storeys and rooms, and the equipment in them. Nexus Edge
+workshop, each with storeys and rooms, and the equipment in them. Rasbora
 keeps that place as the **Dashboard's tree of cards**, and the same tree is
 what a person browses, what a role is cut by, and what the AI reads.
 

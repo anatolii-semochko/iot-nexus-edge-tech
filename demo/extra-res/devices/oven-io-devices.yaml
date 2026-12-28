@@ -1,6 +1,6 @@
 # The drying oven's probe on its remote analog input module (2026-12-21, iot PLAN_SIMULATION.md stage 4): the
 # device emulator's oven-io line (Modbus TCP, unit 1, input register 0 - 0.1 C), which the oven's PLC polls as its
-# %IW100. The drying-oven process gives the probe the chamber's temperature (its `oven.devices.probe`); Nexus Edge's
+# %IW100. The drying-oven process gives the probe the chamber's temperature (its `oven.devices.probe`); Rasbora's
 # "Drying oven temperature" is the PLC's own reading of it. Postgres row - migrations/100.
 deviceList:
   - name: "fs-oven-probe-io"

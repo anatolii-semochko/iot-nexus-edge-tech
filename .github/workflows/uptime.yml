@@ -22,8 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
-      SITE_URL: ${{ vars.UPTIME_SITE_URL || 'https://nexus-edge.tech' }}
-      DEMO_URL: ${{ vars.UPTIME_DEMO_URL || 'https://demo.nexus-edge.tech' }}
+      SITE_URL: ${{ vars.UPTIME_SITE_URL || 'https://rasbora.org' }}
+      DEMO_URL: ${{ vars.UPTIME_DEMO_URL || 'https://demo.rasbora.org' }}
       # the guest account whose processes show the orchestrator alive; their heartbeat at most this old
       GUEST_ACCOUNT: ${{ vars.UPTIME_GUEST_ACCOUNT || 'visitor' }}
       HEARTBEAT_MAX_AGE_S: ${{ vars.UPTIME_HEARTBEAT_MAX_AGE_S || '300' }}

@@ -4,7 +4,7 @@
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
-  "description": "MCP server for operating the Nexus Edge site and demo: status, logs, read-only DB, API reads, EdgeX keeper, HTTP checks, the link crawl, deploys",
+  "description": "MCP server for operating the Rasbora site and demo: status, logs, read-only DB, API reads, EdgeX keeper, HTTP checks, the link crawl, deploys",
   "bin": { "nexus-edge-ops-mcp": "./server.mjs" },
   "scripts": {
     "start": "node server.mjs",

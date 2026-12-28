@@ -51,7 +51,7 @@ export interface FSource {
   url: string;
 }
 
-// a zone on the automation page: what a person did, what Nexus Edge does, with what, what stays with people
+// a zone on the automation page: what a person did, what Rasbora does, with what, what stays with people
 export interface FZone {
   key: "line" | "chem" | "machining" | "ovenQc" | "utilities" | "shop";
   title: string;

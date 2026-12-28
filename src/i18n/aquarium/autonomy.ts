@@ -94,7 +94,7 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         figure: { pic: "co2-station-extended", alt: "The CO2 generation station: three generators, four storage cylinders and a liquid CO2 cylinder for refilling from outside", caption: "The station: the generators make the gas, the cylinders store it; a liquid CO2 cylinder (left) can top them up from outside", layout: "full" },
         text: [
           "Where there is no liquid CO2 refill nearby, a generation station gives a year of gas: citric acid and baking soda generators fill a group of cylinders, and the cylinders store the gas. Four 50 l cylinders at 25 bar hold about 10 kg of CO2 - as much as a 13 l liquid cylinder, and about a year for a mid-sized planted tank.",
-          "For a year of autonomy that means three things. The generators are refilled on a few days a year, when it suits you, and the supply never pauses. The cylinders hold gas, not liquid, so their pressure shows directly how much is left - and Nexus Edge counts the reserve's days from a pressure sensor. And the reagents - baking soda and citric acid - are cheap and sold everywhere: a full fill costs a few dozen euros.",
+          "For a year of autonomy that means three things. The generators are refilled on a few days a year, when it suits you, and the supply never pauses. The cylinders hold gas, not liquid, so their pressure shows directly how much is left - and Rasbora counts the reserve's days from a pressure sensor. And the reagents - baking soda and citric acid - are cheap and sold everywhere: a full fill costs a few dozen euros.",
         ],
         links: [{ label: "The CO2 generation station: a year of gas without refilling cylinders", page: "co2-generator-station" }],
       },
@@ -122,7 +122,7 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         title: "Food",
         text: [
           "Food is still the weak point. Ordinary automatic feeders hold weeks, not a year: dry food over warm water draws moisture, clumps and jams the feeder, and a feeder that has jammed - or one that empties itself at once - is a known danger for the fish. That is why makers advise testing a feeder for days before trusting it.",
-          "In Nexus Edge an automatic feeder is a concept that fits the same pattern as everything else: a service with its schedule, a reserve counted in portions, the days left on the service list, and the camera to confirm the food really reached the water. Until then, feeding stays one of the owner's few jobs - and a welcome one.",
+          "In Rasbora an automatic feeder is a concept that fits the same pattern as everything else: a service with its schedule, a reserve counted in portions, the days left on the service list, and the camera to confirm the food really reached the water. Until then, feeding stays one of the owner's few jobs - and a welcome one.",
         ],
       },
       {
@@ -245,7 +245,7 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         figure: { pic: "co2-station-extended", alt: "Станція генерації CO2: три генератори, чотири балони для зберігання й балон зрідженого CO2 для заправки ззовні", caption: "Станція: генератори виробляють газ, балони його зберігають; балон зрідженого CO2 (ліворуч) може дозаправити їх ззовні", layout: "full" },
         text: [
           "Де поруч немає заправки зрідженого CO2, рік газу дає станція генерації: генератори на лимонній кислоті й соді наповнюють групу балонів, а балони зберігають газ. Чотири балони по 50 л за 25 бар тримають близько 10 кг CO2 - стільки ж, скільки 13-літровий балон зрідженого газу, і для травника середнього розміру це близько року.",
-          "Для року автономності це означає три речі. Генератори засипають кілька днів на рік, у зручний час, і подача не переривається ні на хвилину. У балонах газ, а не рідина, тож тиск прямо показує, скільки лишилося, - і Nexus Edge рахує дні запасу з датчика тиску. А реактиви - харчова сода й лимонна кислота - дешеві й продаються будь-де: повне заповнення коштує кілька десятків євро.",
+          "Для року автономності це означає три речі. Генератори засипають кілька днів на рік, у зручний час, і подача не переривається ні на хвилину. У балонах газ, а не рідина, тож тиск прямо показує, скільки лишилося, - і Rasbora рахує дні запасу з датчика тиску. А реактиви - харчова сода й лимонна кислота - дешеві й продаються будь-де: повне заповнення коштує кілька десятків євро.",
         ],
         links: [{ label: "Станція генерації CO2: газ на рік без заправки балонів", page: "co2-generator-station" }],
       },
@@ -273,7 +273,7 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         title: "Корм",
         text: [
           "Корм поки що - слабке місце. Звичайні автогодівниці тримають тижні, а не рік: сухий корм над теплою водою тягне вологу, злипається й заклинює годівницю, а годівниця, що заклинила або висипала все разом, - відома небезпека для риб. Тому виробники радять кілька днів перевіряти годівницю, перш ніж їй довіряти.",
-          "У Nexus Edge автогодівниця - концепція, яка лягає в той самий шаблон, що й усе інше: служба з розкладом, запас, порахований у порціях, дні в переліку обслуговування і камера, що підтверджує: корм справді потрапив у воду. А доти годування лишається однією з небагатьох справ власника - і приємною.",
+          "У Rasbora автогодівниця - концепція, яка лягає в той самий шаблон, що й усе інше: служба з розкладом, запас, порахований у порціях, дні в переліку обслуговування і камера, що підтверджує: корм справді потрапив у воду. А доти годування лишається однією з небагатьох справ власника - і приємною.",
         ],
       },
       {
@@ -396,7 +396,7 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         figure: { pic: "co2-station-extended", alt: "Die CO2-Erzeugungsstation: drei Generatoren, vier Speicherflaschen und eine Flüssig-CO2-Flasche zum Befüllen von außen", caption: "Die Station: Die Generatoren erzeugen das Gas, die Flaschen speichern es; eine Flüssig-CO2-Flasche (links) kann sie von außen auffüllen", layout: "full" },
         text: [
           "Wo es keine Füllstation für flüssiges CO2 in der Nähe gibt, liefert eine Erzeugungsstation Gas für ein Jahr: Generatoren mit Zitronensäure und Natron füllen eine Gruppe von Flaschen, die Flaschen speichern das Gas. Vier 50-l-Flaschen bei 25 bar fassen rund 10 kg CO2 - so viel wie eine 13-l-Flüssig-CO2-Flasche und für ein mittelgroßes Pflanzenbecken etwa ein Jahr.",
-          "Für ein Jahr Autonomie heißt das dreierlei. Die Generatoren werden an wenigen Tagen im Jahr befüllt, wann es passt, und die Versorgung pausiert nie. In den Flaschen ist Gas, keine Flüssigkeit, ihr Druck zeigt also direkt, wie viel übrig ist - und Nexus Edge zählt die Resttage des Vorrats an einem Drucksensor. Und die Reagenzien - Natron und Zitronensäure - sind günstig und überall erhältlich: Eine volle Füllung kostet einige Dutzend Euro.",
+          "Für ein Jahr Autonomie heißt das dreierlei. Die Generatoren werden an wenigen Tagen im Jahr befüllt, wann es passt, und die Versorgung pausiert nie. In den Flaschen ist Gas, keine Flüssigkeit, ihr Druck zeigt also direkt, wie viel übrig ist - und Rasbora zählt die Resttage des Vorrats an einem Drucksensor. Und die Reagenzien - Natron und Zitronensäure - sind günstig und überall erhältlich: Eine volle Füllung kostet einige Dutzend Euro.",
         ],
         links: [{ label: "Die CO2-Erzeugungsstation: Gas für ein Jahr ohne Flaschenfüllung", page: "co2-generator-station" }],
       },
@@ -424,7 +424,7 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         title: "Futter",
         text: [
           "Das Futter ist noch die Schwachstelle. Gewöhnliche Futterautomaten halten Wochen, kein Jahr: Trockenfutter über warmem Wasser zieht Feuchtigkeit, verklumpt und blockiert den Automaten, und ein blockierter Automat - oder einer, der alles auf einmal ausschüttet - ist eine bekannte Gefahr für die Fische. Hersteller raten deshalb, einen Automaten erst einige Tage zu testen, bevor man ihm vertraut.",
-          "In Nexus Edge ist der Futterautomat ein Konzept, das ins selbe Muster passt wie alles andere: ein Dienst mit Zeitplan, ein in Portionen gezählter Vorrat, Resttage in der Wartungsliste und die Kamera, die bestätigt, dass das Futter wirklich im Wasser ankam. Bis dahin bleibt das Füttern eine der wenigen Aufgaben des Besitzers - und eine schöne.",
+          "In Rasbora ist der Futterautomat ein Konzept, das ins selbe Muster passt wie alles andere: ein Dienst mit Zeitplan, ein in Portionen gezählter Vorrat, Resttage in der Wartungsliste und die Kamera, die bestätigt, dass das Futter wirklich im Wasser ankam. Bis dahin bleibt das Füttern eine der wenigen Aufgaben des Besitzers - und eine schöne.",
         ],
       },
       {
@@ -547,7 +547,7 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         figure: { pic: "co2-station-extended", alt: "La estación de generación de CO2: tres generadores, cuatro botellas de almacenamiento y una botella de CO2 líquido para llenarlas desde fuera", caption: "La estación: los generadores producen el gas y las botellas lo guardan; una botella de CO2 líquido (a la izquierda) puede completarlas desde fuera", layout: "full" },
         text: [
           "Donde no hay cerca una recarga de CO2 líquido, una estación de generación da gas para un año: generadores de ácido cítrico y bicarbonato llenan un grupo de botellas, y las botellas guardan el gas. Cuatro botellas de 50 l a 25 bar guardan unos 10 kg de CO2, lo mismo que una botella de CO2 líquido de 13 l, y cerca de un año para un acuario plantado mediano.",
-          "Para un año de autonomía eso significa tres cosas. Los generadores se recargan unos pocos días al año, cuando convenga, y el suministro nunca se detiene. Las botellas guardan gas, no líquido, así que su presión muestra directamente cuánto queda, y Nexus Edge cuenta los días de reserva con un sensor de presión. Y los reactivos, bicarbonato y ácido cítrico, son baratos y se venden en todas partes: un llenado completo cuesta unas decenas de euros.",
+          "Para un año de autonomía eso significa tres cosas. Los generadores se recargan unos pocos días al año, cuando convenga, y el suministro nunca se detiene. Las botellas guardan gas, no líquido, así que su presión muestra directamente cuánto queda, y Rasbora cuenta los días de reserva con un sensor de presión. Y los reactivos, bicarbonato y ácido cítrico, son baratos y se venden en todas partes: un llenado completo cuesta unas decenas de euros.",
         ],
         links: [{ label: "La estación de generación de CO2: gas para un año sin recargar botellas", page: "co2-generator-station" }],
       },
@@ -575,7 +575,7 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         title: "Comida",
         text: [
           "La comida sigue siendo el punto débil. Los comederos automáticos corrientes aguantan semanas, no un año: el alimento seco sobre agua templada absorbe humedad, se apelmaza y atasca el comedero, y un comedero atascado, o uno que lo suelta todo de golpe, es un peligro conocido para los peces. Por eso los fabricantes aconsejan probarlo unos días antes de confiar en él.",
-          "En Nexus Edge el comedero automático es un concepto que encaja en el mismo patrón que todo lo demás: un servicio con su horario, una reserva contada en raciones, los días restantes en la lista de mantenimiento y la cámara que confirma que la comida llegó de verdad al agua. Hasta entonces, alimentar sigue siendo una de las pocas tareas del dueño, y una agradable.",
+          "En Rasbora el comedero automático es un concepto que encaja en el mismo patrón que todo lo demás: un servicio con su horario, una reserva contada en raciones, los días restantes en la lista de mantenimiento y la cámara que confirma que la comida llegó de verdad al agua. Hasta entonces, alimentar sigue siendo una de las pocas tareas del dueño, y una agradable.",
         ],
       },
       {

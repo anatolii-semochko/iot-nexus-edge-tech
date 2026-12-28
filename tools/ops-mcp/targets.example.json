@@ -15,7 +15,7 @@
       "urls": ["http://localhost:8082/", "http://localhost:4321/"]
     },
     "prod": {
-      "description": "the server: nexus-edge.tech and demo.nexus-edge.tech",
+      "description": "the server: rasbora.org and demo.rasbora.org",
       "shell": "ssh",
       "ssh": "nexus@SERVER_IP",
       "containerPrefix": "nexus-edge-demo-",
@@ -26,7 +26,7 @@
       "api": { "container": "nexus-edge-demo-api" },
       "edgexKeeper": { "via": "nexus-edge-demo-api", "url": "http://edgex-core-keeper:59890" },
       "deploy": { "script": "/opt/nexus-edge/nexus-edge-tech/deploy/scripts/deploy.sh", "logDir": "/opt/nexus-edge" },
-      "urls": ["https://nexus-edge.tech/", "https://www.nexus-edge.tech/", "https://demo.nexus-edge.tech/", "https://demo.nexus-edge.tech/api/health"]
+      "urls": ["https://rasbora.org/", "https://www.rasbora.org/", "https://demo.rasbora.org/", "https://demo.rasbora.org/api/health"]
     }
   }
 }

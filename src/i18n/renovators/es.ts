@@ -145,7 +145,7 @@ export const es: RenovatorsContent = {
     ],
     who: "Quién responde de qué",
     you: { title: "Usted", items: ["Mecánica y reparación", "La parte de potencia, con un electricista autorizado", "La seguridad de la máquina y sus documentos", "Venta y garantía"] },
-    us: { title: "Nexus Edge", items: ["Elección de sensores y nodos", "Software, pantalla, reglas", "Pruebas en el gemelo digital", "Formación y soporte del sistema"] },
+    us: { title: "Rasbora", items: ["Elección de sensores y nodos", "Software, pantalla, reglas", "Pruebas en el gemelo digital", "Formación y soporte del sistema"] },
   },
   safety: {
     eyebrow: "Importante",

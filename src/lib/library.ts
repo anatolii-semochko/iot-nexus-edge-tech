@@ -1,5 +1,5 @@
 // The public Library catalog (AGENTS.md section 3): read at build time
-// from the Nexus Edge CORE repo's `devices/` tree - every package folder
+// from the Rasbora CORE repo's `devices/` tree - every package folder
 // with a `library.json` ({id, name, description}); its kind by where it
 // lives (nodes/, standalone/, processes/); a node's `node.yaml` (supports,
 // devices by role); its `docs/README.md`. Only the public CORE is read -
@@ -129,7 +129,7 @@ export function libraryAssets(): LibraryAsset[] {
 export function libraryItems(): LibraryItem[] {
   if (cache) return cache;
   const root = path.join(corePath(), "devices");
-  if (!existsSync(root)) throw new Error(`the Nexus Edge CORE repo is not at ${corePath()} (NEXUS_EDGE_PATH)`);
+  if (!existsSync(root)) throw new Error(`the Rasbora CORE repo is not at ${corePath()} (NEXUS_EDGE_PATH)`);
   const folders: string[] = [];
   walk(root, root, folders);
   const items: LibraryItem[] = [];

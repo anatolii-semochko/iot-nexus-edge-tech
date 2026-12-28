@@ -89,7 +89,7 @@ export const de: ControlUnitText = {
     questions: [
       {
         title: "Woran erkennt man, dass das System falsch läuft?",
-        text: "Nach einer Störung kann ein System aktiv bleiben und trotzdem nicht richtig arbeiten. Linux läuft, der Nexus-Edge-Kern antwortet, aber die Prozesse erledigen ihre Arbeit nicht. Ein gewöhnlicher Watchdog prüft nur, ob der Rechner lebt - einen solchen Ausfall sieht er nicht.",
+        text: "Nach einer Störung kann ein System aktiv bleiben und trotzdem nicht richtig arbeiten. Linux läuft, der Rasbora-Kern antwortet, aber die Prozesse erledigen ihre Arbeit nicht. Ein gewöhnlicher Watchdog prüft nur, ob der Rechner lebt - einen solchen Ausfall sieht er nicht.",
       },
       {
         title: "Wer überwacht den Watchdog?",
@@ -98,29 +98,29 @@ export const de: ControlUnitText = {
     ],
     answerTitle: "Die Antwort: gegenseitige Überwachung",
     answer: [
-      "Die Platine trägt einen eigenen Knoten - einen STM32-Mikrocontroller mit eigener Firmware, unabhängig vom Raspberry Pi. Der Knoten überwacht Nexus Edge, und Nexus Edge überwacht den Knoten. Jede Seite merkt, wenn die andere verstummt.",
+      "Die Platine trägt einen eigenen Knoten - einen STM32-Mikrocontroller mit eigener Firmware, unabhängig vom Raspberry Pi. Der Knoten überwacht Rasbora, und Rasbora überwacht den Knoten. Jede Seite merkt, wenn die andere verstummt.",
     ],
     sides: [
       {
-        title: "Der Knoten überwacht Nexus Edge",
+        title: "Der Knoten überwacht Rasbora",
         points: [
-          "Ein Nexus-Edge-Prozess schickt dem Knoten jede Sekunde einen Puls über den CAN-Bus.",
+          "Ein Rasbora-Prozess schickt dem Knoten jede Sekunde einen Puls über den CAN-Bus.",
           "Bleibt der Puls aus, schaltet der Knoten die LEDs ein, dann den Summer, dann startet er den Raspberry Pi neu.",
           "All das geschieht in der Firmware des Knotens - er braucht dafür nichts vom Rechner.",
         ],
       },
       {
-        title: "Nexus Edge überwacht den Knoten",
+        title: "Rasbora überwacht den Knoten",
         points: [
           "Der Knoten sendet seinen eigenen Herzschlag - einen Zähler, der jede Sekunde wächst.",
-          "Bleibt der Zähler stehen, meldet Nexus Edge eine Warnung, dann einen Fehler - wie bei jedem stummen Knoten am Bus.",
+          "Bleibt der Zähler stehen, meldet Rasbora eine Warnung, dann einen Fehler - wie bei jedem stummen Knoten am Bus.",
           "So bleibt auch ein ausgefallener Watchdog nicht unbemerkt.",
         ],
       },
     ],
     arrows: ["Puls, 1 s →", "← Herzschlag, 1 s"],
     chainTitle: "Ein Puls beweist, dass die ganze Kette arbeitet",
-    chain: ["Linux", "Docker und die Container", "der Nexus-Edge-Kern", "der Scheduler der Prozesse", "das Gateway und sein CAN-Treiber", "der CAN-Bus selbst"],
+    chain: ["Linux", "Docker und die Container", "der Rasbora-Kern", "der Scheduler der Prozesse", "das Gateway und sein CAN-Treiber", "der CAN-Bus selbst"],
     escalationTitle: "Wenn der Puls ausbleibt",
     escalation: [
       { when: "2 s", what: "die gelbe und die rote LED blinken abwechselnd" },
@@ -132,14 +132,14 @@ export const de: ControlUnitText = {
 
   board: {
     title: "Was die Steuerplatine leistet",
-    intro: "Das Raspberry Control Board trägt die ganze Einheit: den Raspberry Pi, seine CAN-Schnittstelle, die 24-V-Versorgung und den Steuerknoten. Jedes Modul steckt in einem Sockel und jedes ist optional - Firmware und Nexus Edge zeigen einen fehlenden Sensor als fehlend an, nicht als Null. Auf derselben Platine entsteht so eine vollständige oder eine abgespeckte Einheit.",
+    intro: "Das Raspberry Control Board trägt die ganze Einheit: den Raspberry Pi, seine CAN-Schnittstelle, die 24-V-Versorgung und den Steuerknoten. Jedes Modul steckt in einem Sockel und jedes ist optional - Firmware und Rasbora zeigen einen fehlenden Sensor als fehlend an, nicht als Null. Auf derselben Platine entsteht so eine vollständige oder eine abgespeckte Einheit.",
     features: [
       { title: "Versorgung und Verbrauch", text: "Zwei INA226-Messer: am 24-V-Eingang, der auch den Bus speist, und an den 5 V des Raspberry Pi - jeweils Spannung, Strom und Leistung." },
-      { title: "Das Klima im Gehäuse", text: "Ein AHT20-Sensor misst Temperatur und Luftfeuchte im Gehäuse; Nexus Edge warnt, wenn einer der Werte seinen Bereich verlässt." },
-      { title: "Der Nexus-Edge-Kern", text: "Der Knoten prüft den Puls des Kerns auf dem physischen Bus - und damit Linux, den Kern, den CAN-Treiber und den Bus." },
-      { title: "Gegenseitige Überwachung", text: "Der Gerätedienst von Nexus Edge überwacht den Heartbeat-Frame des Knotens (wie ein Heartbeat-Consumer bei CANopen), der Knoten den Puls - das Steuersystem und sein Watchdog prüfen einander." },
+      { title: "Das Klima im Gehäuse", text: "Ein AHT20-Sensor misst Temperatur und Luftfeuchte im Gehäuse; Rasbora warnt, wenn einer der Werte seinen Bereich verlässt." },
+      { title: "Der Rasbora-Kern", text: "Der Knoten prüft den Puls des Kerns auf dem physischen Bus - und damit Linux, den Kern, den CAN-Treiber und den Bus." },
+      { title: "Gegenseitige Überwachung", text: "Der Gerätedienst von Rasbora überwacht den Heartbeat-Frame des Knotens (wie ein Heartbeat-Consumer bei CANopen), der Knoten den Puls - das Steuersystem und sein Watchdog prüfen einander." },
       { title: "Licht und Ton", text: "Grüne, gelbe und rote LEDs und ein Summer zeigen den Zustand des Systems und den Puls des Kerns; eine Mute-Taste; Schalter, die den Summer und den automatischen Neustart abschalten." },
-      { title: "Aktive Kühlung", text: "Ein Nexus-Edge-Prozess regelt den Lüfter des Raspberry Pi nach dessen Temperaturkurve (einstellbar). Geht die Steuerung verloren, dreht der Knoten den Lüfter auf die höchste Drehzahl." },
+      { title: "Aktive Kühlung", text: "Ein Rasbora-Prozess regelt den Lüfter des Raspberry Pi nach dessen Temperaturkurve (einstellbar). Geht die Steuerung verloren, dreht der Knoten den Lüfter auf die höchste Drehzahl." },
     ],
     images: [
       { key: "rcb-bare-top", alt: "Die unbestückte Steuerplatine, Oberseite", caption: "Oberseite, unbestückt" },
@@ -164,15 +164,15 @@ export const de: ControlUnitText = {
     title: "Keine Leiterplatte zur Hand? Bauen Sie auf einer Lochrasterplatine",
     paragraphs: [
       "Die Steuereinheit lässt sich auf einer Lochrasterplatine aufbauen, ohne an Funktion oder Zuverlässigkeit einzubüßen: dieselben Module in denselben Sockeln, nur sind die Verbindungen Drähte statt Kupferbahnen. So entstand die erste Einheit - der Raspberry Pi mit Kühlkörper und Lüfter, die Blue Pill, die CAN-Module, die Sensoren und die Anzeigen auf einer Platine.",
-      "Sie kann alles, was die gedruckte Platine kann: Die grüne LED blinkt einmal pro Sekunde im Takt des Kern-Pulses, und derselbe Puls erscheint in der Nexus-Edge-Oberfläche.",
+      "Sie kann alles, was die gedruckte Platine kann: Die grüne LED blinkt einmal pro Sekunde im Takt des Kern-Pulses, und derselbe Puls erscheint in der Rasbora-Oberfläche.",
     ],
     images: [
       { key: "prototype-top", alt: "Der Prototyp der Steuereinheit auf einer Lochrasterplatine, von oben" },
       { key: "prototype-iso", alt: "Der Prototyp der Steuereinheit auf einer Lochrasterplatine, von der Seite" },
     ],
     video: {
-      caption: "Der Prototyp bei der Arbeit: Die grüne LED blinkt im Takt des Nexus-Edge-Pulses, einmal pro Sekunde.",
-      alt: "Die Prototyp-Platine neben einem Laptop mit der Nexus-Edge-Oberfläche; die grüne LED blinkt",
+      caption: "Der Prototyp bei der Arbeit: Die grüne LED blinkt im Takt des Rasbora-Pulses, einmal pro Sekunde.",
+      alt: "Die Prototyp-Platine neben einem Laptop mit der Rasbora-Oberfläche; die grüne LED blinkt",
     },
   },
 
@@ -194,7 +194,7 @@ export const de: ControlUnitText = {
     title: "Dokumentation und Dateien",
     intro: "Alles, was Sie zum Bau der Einheit brauchen, ist offen, unter der Apache-2.0-Lizenz - in der Bibliothek, beim Paket des Knotens.",
     links: [
-      { label: "Dokumentation", text: "Die Platine, ihre Überwachungsfunktionen, die CAN-Belegung, die Nexus-Edge-Geräte.", href: "/library/node-control-node/" },
+      { label: "Dokumentation", text: "Die Platine, ihre Überwachungsfunktionen, die CAN-Belegung, die Rasbora-Geräte.", href: "/library/node-control-node/" },
       { label: "Schaltplan (PDF)", text: "Die Schaltung der Trägerplatine mit allen Modulen und Steckverbindern.", href: "/library-files/node-control-node/docs/images/rcb-schematic.pdf" },
       { label: "Verdrahtung", text: "Die Module an der Blue Pill und am Raspberry Pi, Pin für Pin.", href: "/library/node-control-node/#doc-wiring" },
       { label: "Firmware", text: "Die Firmware des Knotens: mit PlatformIO bauen und flashen.", href: "/library/node-control-node/#doc-firmware" },

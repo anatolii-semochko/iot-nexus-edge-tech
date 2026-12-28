@@ -1,4 +1,4 @@
-// The docs' sidebar from the user guide's tree (iot AGENTS_TO_DO.md 2026-10-31): the Nexus Edge repo's
+// The docs' sidebar from the user guide's tree (iot AGENTS_TO_DO.md 2026-10-31): the Rasbora repo's
 // docs/guide (see scripts/sync-docs.mjs) - a folder is a group labelled by its index.md's title in every
 // language, its index page first, then its pages and sub-groups by their front matter `order`. Used by
 // astro.config.mjs at build time (Starlight's autogenerate would label a group by its folder's name).

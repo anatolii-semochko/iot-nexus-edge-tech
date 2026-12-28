@@ -25,7 +25,7 @@ export const de: PlatformContent = {
   journey: {
     title: "Ein Beispiel: 25,8 °C im Wasser eines Aquariums",
     lead: "Wie aus einer Messung in Bruchteilen einer Sekunde eine Entscheidung, eine Zeile Historie und eine Zahl auf dem Bildschirm wird.",
-    picture: { name: "journey", alt: "Der Weg eines Werts: der Fühler im Aquarium, der Knoten darunter, Nachrichten über das orange CAN-Kabel zum Nexus-Edge-Schrank; von dort der Befehl zurück an die Heizung, das Verlaufsdiagramm, der Bildschirm des Bedieners und ein Smartphone" },
+    picture: { name: "journey", alt: "Der Weg eines Werts: der Fühler im Aquarium, der Knoten darunter, Nachrichten über das orange CAN-Kabel zum Rasbora-Schrank; von dort der Befehl zurück an die Heizung, das Verlaufsdiagramm, der Bildschirm des Bedieners und ein Smartphone" },
     steps: [
       "Ein DS18B20 im Wasser meldet seine Temperatur über 1-Wire; der Knoten unter dem Becken liest ihn mehrmals pro Sekunde, filtert das Rauschen und sieht: Das Wasser ist 0,2 °C kühler - eine Änderung über der Schwelle.",
       "Der Knoten packt den Wert in einen CAN-Frame und schickt ihn über den Bus. Hätte sich nichts geändert, käme trotzdem sein Heartbeat - Stille auf dem Bus heißt „alles stabil“, nicht „etwas ist kaputt“.",
@@ -41,7 +41,7 @@ export const de: PlatformContent = {
       eyebrow: "02 / Gateway",
       title: "Jedes Gerät kommt durch eine Tür",
       text: [
-        "Jeder Hersteller hat sein Protokoll, und jedes Protokoll seine Eigenheiten. Weiß die Steuerung, über welchen Draht welches Gerät spricht, wird jeder Austausch der Ausrüstung zum Neuschreiben der Logik. Darum hat Nexus Edge eine Tür, und was sie passiert, sieht danach immer gleich aus: ein Gerät, sein Wert, die Zeit, die Einheit.",
+        "Jeder Hersteller hat sein Protokoll, und jedes Protokoll seine Eigenheiten. Weiß die Steuerung, über welchen Draht welches Gerät spricht, wird jeder Austausch der Ausrüstung zum Neuschreiben der Logik. Darum hat Rasbora eine Tür, und was sie passiert, sieht danach immer gleich aus: ein Gerät, sein Wert, die Zeit, die Einheit.",
         "Unter dieser Tür liegt EdgeX Foundry, die offene Edge-Plattform unter dem Dach der Linux Foundation (LF Edge), an keinen Hersteller, keinen Prozessor und kein Betriebssystem gebunden. Die Busse bedient unser eigener Device-Service in Go: CAN über SocketCAN - eine gewöhnliche Netzwerkschnittstelle von Linux - und MQTT für die drahtlosen Knoten. Jeder Bus hängt an einer einzigen Transportschnittstelle, also ist der nächste Bus ein weiteres Paket und kein Umbau des Kerns.",
         "Durch dieselbe Tür kommt auch die Welt um den Standort: die Börsenpreise für Strom, die Wettervorhersage, der Feiertagskalender. Für einen Prozess ist der Preis von morgen ein Wert wie die Wassertemperatur.",
       ],

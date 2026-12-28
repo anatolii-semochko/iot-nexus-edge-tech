@@ -1,4 +1,4 @@
-// The "Capabilities" page (/capabilities/) - what Nexus Edge can do, each claim marked: live, possible
+// The "Capabilities" page (/capabilities/) - what Rasbora can do, each claim marked: live, possible
 // (the architecture allows it, not built yet) or planned. English is the source.
 export type CapStatus = "live" | "possible" | "planned";
 

@@ -25,7 +25,7 @@ export const en: PlatformContent = {
   journey: {
     title: "An example: 25.8 °C in an aquarium's water",
     lead: "How one reading becomes, in a fraction of a second, a decision, a line of history and a figure on a screen.",
-    picture: { name: "journey", alt: "One value's way: the probe in the aquarium, the node under it, messages on the orange CAN cable to the Nexus Edge cabinet; from it the command back to the heater, the history's chart, the operator's screen and a phone" },
+    picture: { name: "journey", alt: "One value's way: the probe in the aquarium, the node under it, messages on the orange CAN cable to the Rasbora cabinet; from it the command back to the heater, the history's chart, the operator's screen and a phone" },
     steps: [
       "A DS18B20 in the water reports its temperature over 1-Wire; the node under the tank reads it several times a second, drops the noise and sees the water 0.2 °C cooler - a change above its threshold.",
       "The node puts the value into a CAN frame and sends it down the bus. Had nothing changed, it would still send its heartbeat - silence on the bus means \"all steady\", not \"something broke\".",
@@ -41,7 +41,7 @@ export const en: PlatformContent = {
       eyebrow: "02 / Gateway",
       title: "Every device comes in through one door",
       text: [
-        "Every maker has its protocol, and every protocol its quirks. If the control logic knows which wire each device speaks on, every change of equipment turns into rewriting the logic. So Nexus Edge has one door, and whatever passes it looks the same from then on: a device, its value, the time, the unit.",
+        "Every maker has its protocol, and every protocol its quirks. If the control logic knows which wire each device speaks on, every change of equipment turns into rewriting the logic. So Rasbora has one door, and whatever passes it looks the same from then on: a device, its value, the time, the unit.",
         "Under the door is EdgeX Foundry, the open edge platform hosted by the Linux Foundation (LF Edge), tied to no vendor, processor or operating system. The buses are served by our own device-service in Go: CAN through SocketCAN - an ordinary Linux network interface - and MQTT for the wireless nodes. Each bus plugs in through one transport interface, so the next bus is one more package, not a rewrite of the core.",
         "The world around the site comes in through the same door: the energy exchange's prices, the weather forecast, the holiday calendar. To a process, tomorrow's price is a value just like the water's temperature.",
       ],

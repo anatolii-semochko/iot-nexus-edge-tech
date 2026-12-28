@@ -90,7 +90,7 @@ const posLink = (n: number) => {
   return `${page(p)}#${h}`;
 };
 // the head's title with the section's word - unless that makes it longer than the search results show (65 with
-// " - Nexus Edge"; 2026-12-02, the SEO audit): then the article's own title alone
+// " - Rasbora"; 2026-12-02, the SEO audit): then the article's own title alone
 // a card's link: a page or "page#anchor" - the section checked
 const cardLink = (to: string) => {
   const [p, h] = to.split("#");
@@ -106,7 +106,7 @@ const itemLink = (to?: string) => {
 // the CO2 station's chart and calculator labels in this language
 const co2Labels = CO2_STATION_LABELS[locale] ?? CO2_STATION_LABELS.en;
 const headTitle = d.seoTitle
-  ?? (`${d.title} - ${AQ_WORD[locale]} - Nexus Edge`.length <= 65 ? `${d.title} - ${AQ_WORD[locale]}` : d.title);
+  ?? (`${d.title} - ${AQ_WORD[locale]} - Rasbora`.length <= 65 ? `${d.title} - ${AQ_WORD[locale]}` : d.title);
 ---
 <Site locale={locale} path={`/solutions/aquarium/${slug}/`} title={headTitle} description={d.lead} ogImage={aquariumsPic}>
   <section class="dark page-hero">

@@ -3,7 +3,7 @@ import type { CapabilitiesContent } from "./types";
 export const en: CapabilitiesContent = {
   title: "Capabilities",
   description:
-    "What Nexus Edge can do: any bus and any equipment, from a few-euro node to industrial machines, control that works without the internet, safety rules nothing can bypass, and an open core that grows by packages.",
+    "What Rasbora can do: any bus and any equipment, from a few-euro node to industrial machines, control that works without the internet, safety rules nothing can bypass, and an open core that grows by packages.",
   eyebrow: "Capabilities",
   slogan: "From a relay to a production line. From a sensor to the AI. One control system.",
   lead: "One platform for physical devices of any kind - simple or complex, cheap or industrial, new or old. Every claim below is marked: what runs today, what the architecture already allows, what is planned.",
@@ -22,10 +22,10 @@ export const en: CapabilitiesContent = {
       { status: "live", text: "Every device is real or simulated - a digital twin, switched live: a site runs before its hardware arrives.", to: "/docs/platform/devices/simulator/" },
       { status: "live", text: "From one aquarium to an energy site with solar fields, wind turbines and batteries - both in the live demo.", to: "/solutions/" },
     ],
-    alt: "An old press, a compressor, an aquarium and a solar inverter wired by cables of different colours, a heat pump and beehives on Wi-Fi - all into one Nexus Edge cabinet",
+    alt: "An old press, a compressor, an aquarium and a solar inverter wired by cables of different colours, a heat pump and beehives on Wi-Fi - all into one Rasbora cabinet",
   },
   scale: {
-    alt: "A small wooden top with an aquarium, a Raspberry Pi and a node board, next to a factory floor with a cabinet, a CNC machine and a compressor - one Nexus Edge mark over both",
+    alt: "A small wooden top with an aquarium, a Raspberry Pi and a node board, next to a factory floor with a cabinet, a CNC machine and a compressor - one Rasbora mark over both",
     eyebrow: "Price and scale",
     title: "Cheap where it can be, industrial where it must be",
     lead: "The same core runs a small site and a complex one. What changes is the hardware around it, not the system.",

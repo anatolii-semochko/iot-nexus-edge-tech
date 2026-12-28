@@ -7,7 +7,7 @@ import type { Locale } from "../i18n/config";
 export type Deck = "aquarium-makers" | "machine-renovators";
 
 export function presentation(deck: Deck, locale: Locale): { href: string; size: string } | null {
-  const href = `/presentations/nexus-edge-${deck}-${locale}.pdf`;
+  const href = `/presentations/rasbora-${deck}-${locale}.pdf`;
   try {
     const mb = fs.statSync(path.join(process.cwd(), "public", href)).size / 1e6;
     return { href, size: `PDF, ${mb.toLocaleString(locale, { maximumFractionDigits: 1 })} ${locale === "uk" ? "МБ" : "MB"}` };

@@ -3,7 +3,7 @@ import type { EquipmentContent } from "./types";
 export const de: EquipmentContent = {
   title: "Ein System für Ihre Ausrüstung",
   description:
-    "Nexus Edge für die Ausrüstung eines Unternehmens: neue Steuerung für alte Maschinen statt neuer Maschinen, Upgrades für laufende, Adapter für unpassende, ein System über verstreuten - oder eine integrierte Anlage von Grund auf.",
+    "Rasbora für die Ausrüstung eines Unternehmens: neue Steuerung für alte Maschinen statt neuer Maschinen, Upgrades für laufende, Adapter für unpassende, ein System über verstreuten - oder eine integrierte Anlage von Grund auf.",
   eyebrow: "Ihre Ausrüstung",
   slogan: "Alte Maschinen und neue. Einfache Anlagen und komplexe. Ein Steuerungssystem.",
   lead: "Eine Presse ohne Automatik, ein Kompressor mit Zeitschaltuhr, eine Linie, in der jede Maschine ihren eigenen Controller hat und niemand das Ganze sieht. Sie zu ersetzen ist die teure Antwort. Ihnen ein Steuerungssystem zu geben, meist die bessere.",
@@ -23,7 +23,7 @@ export const de: EquipmentContent = {
     eyebrow: "Die Wahl",
     title: "Neu kaufen - oder der alten eine neue Steuerung geben",
     lead: "Eine laufende Maschine ist mechanisch oft in Ordnung; was ihr fehlt, ist die Steuerung. Und die ist der günstigere Teil.",
-    head: { what: "", buy: "Neue Ausrüstung", ours: "Modernisierung mit Nexus Edge" },
+    head: { what: "", buy: "Neue Ausrüstung", ours: "Modernisierung mit Rasbora" },
     rows: [
       { what: "Investition", buy: "Die ganze Maschine", ours: "Sensoren, Knoten und die Arbeit - meist ein Bruchteil" },
       { what: "Lieferzeit", buy: "Wochen bis Monate", ours: "Tage bis Wochen, Teile ab Lager" },
@@ -96,7 +96,7 @@ export const de: EquipmentContent = {
     chain: [
       { title: "Sensoren und Aktoren", text: "Temperatur, Druck, Strom, Vibration, Füllstand; Antriebe, Relais, Ventile." },
       { title: "Ein Knoten", text: "Ein günstiger STM32- oder ESP32-Knoten mit unserer Firmware - oder die eigene Schnittstelle der Maschine, etwa Modbus." },
-      { title: "Ein System", text: "Nexus Edge vor Ort: das Modell jeder Maschine, ihre Prozesse, ihr Bildschirm." },
+      { title: "Ein System", text: "Rasbora vor Ort: das Modell jeder Maschine, ihre Prozesse, ihr Bildschirm." },
     ],
     gets: [
       { status: "live", text: "Zeitpläne und Regelkreise - nach Uhrzeit, Preisen, Wetter, dem Zustand einer anderen Maschine." },
@@ -129,5 +129,5 @@ export const de: EquipmentContent = {
     ],
   },
   cta: { title: "Erzählen Sie uns von Ihrer Ausrüstung", lead: "Was läuft, was fehlt, was sich ändern soll - das erste Gespräch kostet nichts.", contact: "E-Mail schreiben", linkedin: "LinkedIn", author: "Über den Autor" },
-  alt: "Eine alte Presse mit neuen Sensoren und einem kleinen Knoten an der Seite, ein feiner Strahl von ihm zu einem Nexus-Edge-Schrank",
+  alt: "Eine alte Presse mit neuen Sensoren und einem kleinen Knoten an der Seite, ein feiner Strahl von ihm zu einem Rasbora-Schrank",
 };

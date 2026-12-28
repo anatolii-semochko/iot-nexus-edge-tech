@@ -4,7 +4,7 @@ description: "The guest, the owner, the operators, the engineer, the service tec
 order: 3
 ---
 
-A person works in Nexus Edge through a role. A role is a table: which objects
+A person works in Rasbora through a role. A role is a table: which objects
 (an energy field, a heating system, a tank) it may view, control or
 configure, which sections and which pages it gets
 ([Roles](/docs/platform/configuration/users/roles/)). The roles below are a

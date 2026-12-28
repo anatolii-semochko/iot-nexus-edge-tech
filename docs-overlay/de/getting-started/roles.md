@@ -3,7 +3,7 @@ title: "Rollen - jede in der Demo ausprobieren"
 description: "Gast, Eigentümer, Bediener, Ingenieur, Servicetechniker, Disponent, Vermietungsmanager und Mieter, Administrator: was jede Rolle sieht und tut, mit einem Link in die Demo in dieser Rolle."
 ---
 
-Eine Person arbeitet in Nexus Edge über eine Rolle. Eine Rolle ist eine
+Eine Person arbeitet in Rasbora über eine Rolle. Eine Rolle ist eine
 Tabelle: welche Objekte (ein Energiefeld, eine Heizung, ein Aquarium) sie
 ansehen, steuern oder konfigurieren darf, welche Bereiche und Seiten sie hat
 ([Rollen](/de/docs/platform/configuration/users/roles/)). Unten - ein

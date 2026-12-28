@@ -145,7 +145,7 @@ export const de: RenovatorsContent = {
     ],
     who: "Wer wofür verantwortlich ist",
     you: { title: "Sie", items: ["Mechanik und Reparatur", "Der Leistungsteil, mit einer Elektrofachkraft", "Sicherheit der Maschine und ihre Unterlagen", "Verkauf und Gewährleistung"] },
-    us: { title: "Nexus Edge", items: ["Auswahl der Sensoren und Knoten", "Software, Bildschirm, Regeln", "Prüfung am digitalen Zwilling", "Schulung und Support für das System"] },
+    us: { title: "Rasbora", items: ["Auswahl der Sensoren und Knoten", "Software, Bildschirm, Regeln", "Prüfung am digitalen Zwilling", "Schulung und Support für das System"] },
   },
   safety: {
     eyebrow: "Wichtig",

@@ -1,5 +1,5 @@
 // The user guide's screenshots (iot AGENTS_TO_DO.md 2026-10-31): every frame of the guide's
-// docs/guide/_screens/screens.json (the Nexus Edge repo, NEXUS_EDGE_PATH) taken from the demo, signed in
+// docs/guide/_screens/screens.json (the Rasbora repo, NEXUS_EDGE_PATH) taken from the demo, signed in
 // (the platform's own pages need a person's rights), in English, in the light and the dark theme, into
 // docs/guide/_screens/<name>-light.webp and -dark.webp - one English set for every language of the guide.
 //

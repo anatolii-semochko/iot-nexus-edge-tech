@@ -1,6 +1,6 @@
 // The hardware pages (/hardware/stm32/, /hardware/esp32/, /hardware/raspberry-pi/; 2026-11-07): what each
 // piece of hardware is, its specifications and datasheets, its interfaces and uses, the variants, its job
-// in Nexus Edge (views/Hardware.astro). The pictures - src/assets/hardware/<key>.webp (the user's, trimmed;
+// in Rasbora (views/Hardware.astro). The pictures - src/assets/hardware/<key>.webp (the user's, trimmed;
 // the dirty backgrounds whitened). English is the source.
 
 export type HardwarePage = "stm32" | "esp32" | "raspberry-pi";
@@ -41,7 +41,7 @@ export interface HardwareText {
   stages?: { title: string; text: string; image: HardwareImage };
   sections?: HardwareSection[];
   datasheets?: { title: string; links: { label: string; href: string }[] };
-  // its job in Nexus Edge
+  // its job in Rasbora
   role: { title: string; points: string[] };
   // the library's packages that run on it (their slugs - /library/<slug>/), and those not in the public library
   examples: { title: string; items: { name: string; text: string; slug?: string }[] };

@@ -39,7 +39,7 @@ export const LEGAL: Record<LegalPage, LegalText[]> = {
         },
         {
           title: "Urheberrecht",
-          body: ["Texte, Bilder und Software dieser Website: © Anatolii Semochko. Der Quellcode von Nexus Edge steht unter der Apache-2.0-Lizenz."],
+          body: ["Texte, Bilder und Software dieser Website: © Anatolii Semochko. Der Quellcode von Rasbora steht unter der Apache-2.0-Lizenz."],
         },
       ],
     },
@@ -58,7 +58,7 @@ export const LEGAL: Record<LegalPage, LegalText[]> = {
         },
         {
           title: "Copyright",
-          body: ["The texts, pictures and software of this site: © Anatolii Semochko. The source code of Nexus Edge is under the Apache-2.0 license."],
+          body: ["The texts, pictures and software of this site: © Anatolii Semochko. The source code of Rasbora is under the Apache-2.0 license."],
         },
       ],
     },
@@ -76,14 +76,14 @@ export const LEGAL: Record<LegalPage, LegalText[]> = {
           ],
         },
         {
-          title: "Website (nexus-edge.tech)",
+          title: "Website (rasbora.org)",
           body: [
             "Die Website ist statisch: keine Cookies, keine Inhalte von Drittanbietern; die Schriften werden vom eigenen Server geladen. Der Webserver führt kein Zugriffsprotokoll. Die gewählte Sprache (und in der Dokumentation die helle / dunkle Darstellung) merkt sich nur Ihr Browser (Local Storage).",
-            "Besuchsstatistik: Umami auf dem eigenen Server (stats.nexus-edge.tech) zählt Seitenaufrufe - Seite, Zeitpunkt, die Seite, von der Sie kamen, Browser, System, Gerätetyp, Bildschirmgröße, Sprache sowie Land, Region und Stadt, die aus der IP-Adresse abgeleitet werden. Außerdem zählt sie Klicks auf Links zur Demo, zum Code-Repository, zu den Profilen des Autors und zur E-Mail-Adresse: welcher Link, auf welcher Seite. Ohne Cookies; die IP-Adresse wird nicht gespeichert (sie geht nur in eine täglich wechselnde, nicht umkehrbare Kennung ein), keine Weitergabe an Dritte; eine \"Do Not Track\"-Einstellung Ihres Browsers wird beachtet.",
+            "Besuchsstatistik: Umami auf dem eigenen Server (stats.rasbora.org) zählt Seitenaufrufe - Seite, Zeitpunkt, die Seite, von der Sie kamen, Browser, System, Gerätetyp, Bildschirmgröße, Sprache sowie Land, Region und Stadt, die aus der IP-Adresse abgeleitet werden. Außerdem zählt sie Klicks auf Links zur Demo, zum Code-Repository, zu den Profilen des Autors und zur E-Mail-Adresse: welcher Link, auf welcher Seite. Ohne Cookies; die IP-Adresse wird nicht gespeichert (sie geht nur in eine täglich wechselnde, nicht umkehrbare Kennung ein), keine Weitergabe an Dritte; eine \"Do Not Track\"-Einstellung Ihres Browsers wird beachtet.",
           ],
         },
         {
-          title: "Live-Demo (demo.nexus-edge.tech)",
+          title: "Live-Demo (demo.rasbora.org)",
           body: [
             [
               "Sitzungs-Cookie: technisch notwendig für die Anmeldung als Gast oder Benutzer; es enthält keine personenbezogenen Daten über Sie.",
@@ -118,14 +118,14 @@ export const LEGAL: Record<LegalPage, LegalText[]> = {
           body: ["The site and the live demo run on a server of Contabo GmbH in the European Union. The connection is encrypted (HTTPS)."],
         },
         {
-          title: "The site (nexus-edge.tech)",
+          title: "The site (rasbora.org)",
           body: [
             "The site is static: no cookies, no third-party content; the fonts come from this server. The web server keeps no access log. The language you chose (and in the docs the light / dark theme) is remembered by your browser only (local storage).",
-            "Visit statistics: Umami on our own server (stats.nexus-edge.tech) counts the page views - the page, the time, the page you came from, the browser, the system, the device type, the screen size, the language, and the country, region and city derived from the IP address. It also counts clicks on links to the demo, the code repository, the author's profiles and the e-mail address: which link, on which page. No cookies; the IP address is not stored (it only goes into a daily changing, irreversible identifier), nothing is passed on; your browser's \"Do Not Track\" setting is respected.",
+            "Visit statistics: Umami on our own server (stats.rasbora.org) counts the page views - the page, the time, the page you came from, the browser, the system, the device type, the screen size, the language, and the country, region and city derived from the IP address. It also counts clicks on links to the demo, the code repository, the author's profiles and the e-mail address: which link, on which page. No cookies; the IP address is not stored (it only goes into a daily changing, irreversible identifier), nothing is passed on; your browser's \"Do Not Track\" setting is respected.",
           ],
         },
         {
-          title: "The live demo (demo.nexus-edge.tech)",
+          title: "The live demo (demo.rasbora.org)",
           body: [
             [
               "A session cookie - needed to sign in as a guest or a user; it holds no personal data about you.",

@@ -1,6 +1,6 @@
 ---
 title: "Systembeispiele"
-description: "Wie Prozesse und Systeme auf Nexus Edge entstehen - die der Demo als durchgearbeitete Beispiele, jedes mit einem Link hinein."
+description: "Wie Prozesse und Systeme auf Rasbora entstehen - die der Demo als durchgearbeitete Beispiele, jedes mit einem Link hinein."
 ---
 
 Die Plattform ist ein Baukasten: Knoten und Geräte, die Prozesse, die sie

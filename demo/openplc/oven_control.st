@@ -1,7 +1,7 @@
 (* The demo's drying oven - its control in a PLC (iot AGENTS_TO_DO 2026-12-18, the Modbus plan's stage 4).
-   The plant (the chamber's heat balance) stays in the Nexus Edge simulation, which gives the chamber's probe its
+   The plant (the chamber's heat balance) stays in the Rasbora simulation, which gives the chamber's probe its
    temperature on the probe's remote analog input module; the PLC polls the module (its slave device - %IW100,
-   2026-12-21, iot PLAN_SIMULATION.md stage 4) and keeps the reading in %MW0 for the SCADA level. Nexus Edge
+   2026-12-21, iot PLAN_SIMULATION.md stage 4) and keeps the reading in %MW0 for the SCADA level. Rasbora
    writes the set point and reads the temperature, the heater and the trip, all over Modbus TCP (OpenPLC's
    slave, unit 1).
    Modbus map (OpenPLC: coil n = %QX(n/8).(n%8), holding n < 1024 = %QWn, holding 1024 + n = %MWn):
@@ -11,7 +11,7 @@ PROGRAM oven_control
   VAR
     probe AT %IW100 : INT;    (* the chamber's probe - the remote I/O module's input register 0 *)
     temp AT %MW0 : INT;       (* the chamber's temperature as the PLC uses it - for the SCADA level *)
-    setp AT %MW1 : INT;       (* the set point - from Nexus Edge; 0 - the heater off *)
+    setp AT %MW1 : INT;       (* the set point - from Rasbora; 0 - the heater off *)
     band AT %MW2 : INT;       (* the band around the set point; 0 - 40 (4 C) *)
     tmax AT %MW3 : INT;       (* the over-temperature trip; 0 - 1000 (100 C) *)
     heater AT %QX0.0 : BOOL;

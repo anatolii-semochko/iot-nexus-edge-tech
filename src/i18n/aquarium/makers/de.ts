@@ -3,7 +3,7 @@ import type { MakersContent } from "./index";
 export const de: MakersContent = {
   hero: {
     title: "Ein System für das ganze Aquarium",
-    lead: "Nexus Edge steuert Licht, CO2, Dünger, Heizung, Strömung und Wasserwechsel gemeinsam: ein Dashboard, gemeinsame Sicherheitsregeln, eine Historie. Ihre Geräte können ein Teil davon werden.",
+    lead: "Rasbora steuert Licht, CO2, Dünger, Heizung, Strömung und Wasserwechsel gemeinsam: ein Dashboard, gemeinsame Sicherheitsregeln, eine Historie. Ihre Geräte können ein Teil davon werden.",
     facts: ["Die KI erklärt, analysiert und schlägt Einstellungen vor", "Die Steuerung läuft vor Ort, ohne Cloud", "Offener Code, Live-Demo ohne Anmeldung"],
     demo: "Aquarium in der Demo öffnen",
     contact: "Kontakt zum Autor",
@@ -92,7 +92,7 @@ export const de: MakersContent = {
     eyebrow: "Lösung 3",
     title: "Ein Grundset und Module, die es erweitern",
     lead: "Beginnen Sie mit dem Licht oder mit dem Basisknoten und ergänzen Sie den Rest später. Die Software bleibt dieselbe.",
-    hub: { title: "Steuereinheit, eine pro Anlage", text: "Nexus Edge mit Dashboard, Historie und KI. Für ein Becken, für mehrere oder für das ganze Gebäude." },
+    hub: { title: "Steuereinheit, eine pro Anlage", text: "Rasbora mit Dashboard, Historie und KI. Für ein Becken, für mehrere oder für das ganze Gebäude." },
     base: { title: "Basisknoten, einer pro Becken", text: "Heizung, Strömung mit Durchflussregelung, Belüftung, täglicher Wasserwechsel, UV, Wasserstand, Wasser- und Raumtemperatur." },
     light: { title: "Licht, auch einzeln", text: "Acht Kanäle mit Leistungsmessung und vier externe. Spektren, Tageskurven, Jahreszeiten. Das Tagesziel ist Energie in Wh." },
     options: [

@@ -2,7 +2,7 @@ import type { CostsContent } from "./types";
 
 export const de: CostsContent = {
   title: "Energiekosten, optimiert",
-  description: "Ein Bürogebäude und eine stromhungrige Werkstatt: warum Solarmodule und Batterien allein die Rechnung nicht weit genug senken und wie Nexus Edge alle 15 Minuten entscheidet, was mit jeder Kilowattstunde geschieht.",
+  description: "Ein Bürogebäude und eine stromhungrige Werkstatt: warum Solarmodule und Batterien allein die Rechnung nicht weit genug senken und wie Rasbora alle 15 Minuten entscheidet, was mit jeder Kilowattstunde geschieht.",
   eyebrow: "Lösungen / Energie",
   lead: "Ein Bürogebäude und eine stromhungrige Werkstatt. Solarmodule, Windräder und Speicher senken die Rechnung - die größere Ersparnis aber kommt daher, alle fünfzehn Minuten zu entscheiden, was mit jeder Kilowattstunde geschieht.",
   toc: { story: "Die Geschichte", control: "Was wir steuern", factors: "Was die Zahlen bewegt", strategies: "Die Strategien", platform: "Ein Prozess", proof: "Der Beweis" },
@@ -97,7 +97,7 @@ export const de: CostsContent = {
         "Ein Sturm in der Vorhersage - die Batterien vorher voll, falls das Netz ausfällt.",
         "Ein schwerer Anlauf in der Werkstatt - die Batterien fangen die Spitze ab, die Netzspitze bleibt unter ihrer Grenze.",
       ],
-      text: ["In Nexus Edge tragen diese Regeln Namen - geringste Kosten, Autarkie, Reserve, Spitzenkappung, Verkauf über einer Schwelle -, und der Plan, den sie erstellen, blickt eine Viertelstunde voraus, jede Viertelstunde neu."],
+      text: ["In Rasbora tragen diese Regeln Namen - geringste Kosten, Autarkie, Reserve, Spitzenkappung, Verkauf über einer Schwelle -, und der Plan, den sie erstellen, blickt eine Viertelstunde voraus, jede Viertelstunde neu."],
     },
     {
       id: "platform",
@@ -106,14 +106,14 @@ export const de: CostsContent = {
       lead: "Ein Dutzend Steuerungen mit je eigenem Programm kann keinen Preis gegen eine Prognose gegen einen Schichtplan abwägen. Ein Prozess, der alles sieht, kann es.",
       picture: "hub",
       text: [
-        "Nexus Edge bringt jeden Teil des Standorts an einen Ort: die Daten jedes Knotens und Geräts, die ganze Steuerung, die äußeren Quellen - Preise, Wetter, Kalender. Das ergibt:",
+        "Rasbora bringt jeden Teil des Standorts an einen Ort: die Daten jedes Knotens und Geräts, die ganze Steuerung, die äußeren Quellen - Preise, Wetter, Kalender. Das ergibt:",
       ],
       points: [
         "einen Prozess, der jeden aktuellen Wert und jede Prognose liest und die Strategie für die Energieflüsse fünfzehn Minuten im Voraus festlegt;",
         "eine KI mit Zugriff auf all diese Daten und auf die Steuerung - in den Grenzen, die ein Mensch ihr setzt;",
         "Menschen auf denselben Daten über ein Dashboard für jede Rolle - Inhaber, Bediener, Buchhaltung.",
       ],
-      quote: "Alles, was die Aufgabe braucht, in einem Paket. Nexus Edge wurde für komplexe physische Prozesse gebaut - mit der KI darin.",
+      quote: "Alles, was die Aufgabe braucht, in einem Paket. Rasbora wurde für komplexe physische Prozesse gebaut - mit der KI darin.",
       cards: [
         { title: "Die KI wählt die Strategie", text: "Jeden Morgen legt sie aus Lage und Prognosen den Tagesplan für Energie und Heizung fest; im sicheren Modus bestätigt ihn ein Mensch mit einem Klick." },
         { title: "Sie reagiert auf Änderungen", text: "Das Ende eines Abrechnungszeitraums, ein neuer Tarif, ein Wetterumschwung, eine geänderte Anlage, der Ausfall einer Komponente - die Strategie für den nächsten Zeitraum ändert sich mit." },

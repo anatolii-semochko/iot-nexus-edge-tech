@@ -2,10 +2,10 @@ import type { SlowContent } from "./types";
 
 export const en: SlowContent = {
   title: "Slow processes, steered",
-  description: "A crop in the field, strawberries in a greenhouse, a planted tank: what you do today shows weeks later. How Nexus Edge and the AI steer processes whose results come slowly - with a camera, the numbers and a plan.",
+  description: "A crop in the field, strawberries in a greenhouse, a planted tank: what you do today shows weeks later. How Rasbora and the AI steer processes whose results come slowly - with a camera, the numbers and a plan.",
   eyebrow: "Solutions / Slow processes",
-  lead: "A crop in the field, strawberries in a greenhouse, a planted tank. What you do today shows in three weeks - when it is too late to fix. This is how Nexus Edge and the AI steer processes whose results come slowly.",
-  toc: { story: "The story", why: "Why it goes wrong", solution: "The solution", analysis: "The analysis", steering: "Steering", platform: "Nexus Edge", more: "Other slow processes" },
+  lead: "A crop in the field, strawberries in a greenhouse, a planted tank. What you do today shows in three weeks - when it is too late to fix. This is how Rasbora and the AI steer processes whose results come slowly.",
+  toc: { story: "The story", why: "Why it goes wrong", solution: "The solution", analysis: "The analysis", steering: "Steering", platform: "Rasbora", more: "Other slow processes" },
   story: [
     {
       picture: "farm",
@@ -83,9 +83,9 @@ export const en: SlowContent = {
     },
     {
       id: "platform",
-      eyebrow: "Nexus Edge",
+      eyebrow: "Rasbora",
       title: "The cameras, the doses and the AI on one platform",
-      lead: "The analysis is only half of it. The other half is acting on it - and Nexus Edge runs both.",
+      lead: "The analysis is only half of it. The other half is acting on it - and Rasbora runs both.",
       cards: [
         { title: "The gallery", text: "Every picture with its analysis: the boxes round what was found, the figures, the report - searchable by date, by object, by result." },
         { title: "The history", text: "The figures as time series beside the doses, the light and the water quality - the trend and its causes on one chart." },

@@ -8,8 +8,8 @@ export const en: HardwareContent = {
     stm32: {
       title: "STM32 nodes",
       description:
-        "STM32 microcontrollers in Nexus Edge: the price, the family, the interfaces, the memory in the chip, the Blue Pill and the Black Pill boards, the specifications and the datasheets - the nodes on the CAN bus.",
-      lead: "STM32 is STMicroelectronics' family of 32-bit Arm Cortex-M microcontrollers: over a thousand parts, from a chip for about a euro to one at 550 MHz with megabytes of memory - industrial grade, made for years. In Nexus Edge they are the nodes on the CAN bus.",
+        "STM32 microcontrollers in Rasbora: the price, the family, the interfaces, the memory in the chip, the Blue Pill and the Black Pill boards, the specifications and the datasheets - the nodes on the CAN bus.",
+      lead: "STM32 is STMicroelectronics' family of 32-bit Arm Cortex-M microcontrollers: over a thousand parts, from a chip for about a euro to one at 550 MHz with megabytes of memory - industrial grade, made for years. In Rasbora they are the nodes on the CAN bus.",
       hero: [
         { key: "blue-pill", alt: "A Blue Pill board - an STM32F103C8 with its crystals, USB and pin headers", caption: "Blue Pill - STM32F103C8" },
         { key: "black-pill", alt: "A Black Pill board - an STM32F411 with USB-C, top and bottom", caption: "Black Pill - STM32F411 / F401" },
@@ -139,7 +139,7 @@ export const en: HardwareContent = {
           "points": [
             "A Blue Pill or a Black Pill, an ST-Link programmer and a USB cable - that's the whole kit.",
             "The tools are free: ST's STM32CubeIDE and CubeMX, or PlatformIO, Arduino, Zephyr, FreeRTOS.",
-            "Nexus Edge's firmware is built with PlatformIO - the same project for a test board and for a node on a machine."
+            "Rasbora's firmware is built with PlatformIO - the same project for a test board and for a node on a machine."
           ]
         },
         {
@@ -172,7 +172,7 @@ export const en: HardwareContent = {
         ],
       },
       role: {
-        title: "In Nexus Edge",
+        title: "In Rasbora",
         points: [
           "Our own firmware (PlatformIO): the node reports its devices to the platform, takes its commands - and keeps doing its job when the platform is away.",
           "The CAN bus: wired and robust, hundreds of metres, many nodes on one pair of wires.",
@@ -192,8 +192,8 @@ export const en: HardwareContent = {
     esp32: {
       title: "ESP32 nodes",
       description:
-        "ESP32 microcontrollers in Nexus Edge: Wi-Fi and Bluetooth in the chip, the interfaces, battery and mobile use, the boards and cameras, the specifications and the datasheets - the wireless nodes on MQTT.",
-      lead: "ESP32 is Espressif's microcontroller with Wi-Fi and Bluetooth in the chip: a dual-core processor, hundreds of kilobytes of memory and a radio for a few euros. In Nexus Edge it makes the network nodes on MQTT - where a cable can't reach or makes no sense.",
+        "ESP32 microcontrollers in Rasbora: Wi-Fi and Bluetooth in the chip, the interfaces, battery and mobile use, the boards and cameras, the specifications and the datasheets - the wireless nodes on MQTT.",
+      lead: "ESP32 is Espressif's microcontroller with Wi-Fi and Bluetooth in the chip: a dual-core processor, hundreds of kilobytes of memory and a radio for a few euros. In Rasbora it makes the network nodes on MQTT - where a cable can't reach or makes no sense.",
       hero: [
         { key: "esp32-devkit", alt: "An ESP32 development board with the ESP32-WROOM module", caption: "ESP32 DevKit" },
         { key: "esp32-s3-cam", alt: "An ESP32-S3 board with a camera", caption: "ESP32-S3 with a camera" },
@@ -318,7 +318,7 @@ export const en: HardwareContent = {
         {
           "title": "A camera for a few euros",
           "paragraphs": [
-            "The ESP32-CAM pairs the chip with a 2 MP OV2640 or a 3 MP OV3660 camera, which gives JPEG pictures straight away. The ESP32-S3 with its extra PSRAM handles bigger frames and even simple recognition on the chip. In Nexus Edge the camera takes a picture - by a button or on a schedule - and the AI Analyzer looks at it and answers."
+            "The ESP32-CAM pairs the chip with a 2 MP OV2640 or a 3 MP OV3660 camera, which gives JPEG pictures straight away. The ESP32-S3 with its extra PSRAM handles bigger frames and even simple recognition on the chip. In Rasbora the camera takes a picture - by a button or on a schedule - and the AI Analyzer looks at it and answers."
           ]
         },
         {
@@ -343,7 +343,7 @@ export const en: HardwareContent = {
         ],
       },
       role: {
-        title: "In Nexus Edge",
+        title: "In Rasbora",
         points: [
           "Our own firmware: the node connects to the platform's MQTT broker, and its devices are found by their roles.",
           "Wireless - no bus to lay; the same model of nodes and devices as on CAN.",
@@ -359,13 +359,13 @@ export const en: HardwareContent = {
     "raspberry-pi": {
       title: "Raspberry Pi or an industrial server",
       description:
-        "The computer Nexus Edge runs on: from a Raspberry Pi board to a DIN-rail controller, an industrial PC and a server - the variants, what a Raspberry Pi can do, its specifications and datasheets.",
-      lead: "The platform itself - the gateway, the processes, the database, the interface, the AI assistant - runs on one computer on site: from a Raspberry Pi for a few dozen euros to an industrial server. The same Nexus Edge on all of them.",
+        "The computer Rasbora runs on: from a Raspberry Pi board to a DIN-rail controller, an industrial PC and a server - the variants, what a Raspberry Pi can do, its specifications and datasheets.",
+      lead: "The platform itself - the gateway, the processes, the database, the interface, the AI assistant - runs on one computer on site: from a Raspberry Pi for a few dozen euros to an industrial server. The same Rasbora on all of them.",
       hero: [{ key: "rpi4-board", alt: "A Raspberry Pi 4 Model B board", caption: "Raspberry Pi 4 Model B" }],
       what: {
         title: "A Raspberry Pi",
         paragraphs: [
-          "A Raspberry Pi is a single-board computer the size of a card: Linux on a quad-core Arm processor, memory, network and USB on one board. It is not a microcontroller - it runs a whole operating system, and Nexus Edge on it.",
+          "A Raspberry Pi is a single-board computer the size of a card: Linux on a quad-core Arm processor, memory, network and USB on one board. It is not a microcontroller - it runs a whole operating system, and Rasbora on it.",
           "Enough for a house, an aquarium room or a workshop: dozens of nodes on the bus, months of history, the interface on any phone in the local network. When the site grows, the platform moves to larger hardware unchanged.",
         ],
       },
@@ -428,15 +428,15 @@ export const en: HardwareContent = {
         {
           title: "Why not a Raspberry Pi alone",
           paragraphs: [
-            "Linux is not a real-time system, an SD card wears out under constant writes, a computer restarts for updates. So in Nexus Edge the computer runs the platform - the plan, the history, the interface, the AI - and the nodes do the real-time work at the machines and keep doing it while the computer restarts. An SSD instead of the SD card, and a watchdog node beside it.",
+            "Linux is not a real-time system, an SD card wears out under constant writes, a computer restarts for updates. So in Rasbora the computer runs the platform - the plan, the history, the interface, the AI - and the nodes do the real-time work at the machines and keep doing it while the computer restarts. An SSD instead of the SD card, and a watchdog node beside it.",
           ],
         },
         {
           "title": "Which one to choose",
           "points": [
-            "A house or a small workshop - a Raspberry Pi 4 or 5 with 4 GB is enough for Nexus Edge with a few dozen nodes.",
+            "A house or a small workshop - a Raspberry Pi 4 or 5 with 4 GB is enough for Rasbora with a few dozen nodes.",
             "A bigger site with long histories and the AI tools - a Raspberry Pi 5 with 8 GB and an NVMe SSD: faster, more room, no SD card to wear out.",
-            "Many buildings, hundreds of nodes, many people at once - an industrial PC or a server; the same Nexus Edge, unchanged.",
+            "Many buildings, hundreds of nodes, many people at once - an industrial PC or a server; the same Rasbora, unchanged.",
             "The nodes do the real-time work, so the computer is chosen by the size of the site and its history, not by the speed of the machines.",
             "Where the power may drop, add a UPS or a power-backup HAT, so the database closes cleanly."
           ]
@@ -458,7 +458,7 @@ export const en: HardwareContent = {
           "points": [
             "No ports open to the internet by default - the installation is reached from the local network or over a VPN.",
             "The system and Docker images updated like on any server.",
-            "In Nexus Edge - roles and rights for every person, and every command in the log with its author."
+            "In Rasbora - roles and rights for every person, and every command in the log with its author."
           ]
         },
       ],
@@ -471,7 +471,7 @@ export const en: HardwareContent = {
         ],
       },
       role: {
-        title: "In Nexus Edge",
+        title: "In Rasbora",
         points: [
           "The whole stack in Docker containers - the same images on a Raspberry Pi and on a server.",
           "It works without the internet: the control stays on site, the outside services (weather, prices, the AI) are added on top.",

@@ -4,7 +4,7 @@ import type { AqContent } from "./types";
 export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
   title: "Automatización de sistemas de acuario",
   description:
-    "Nexus Edge para acuarios: cada servicio de un acuario plantado bajo control - circulación, filtración, calefacción, aireación, cambio de agua, CO2, abonos, sondas, la luz por Wh al día - con IA, asistentes de calibración, reglas de seguridad y un año de autonomía.",
+    "Rasbora para acuarios: cada servicio de un acuario plantado bajo control - circulación, filtración, calefacción, aireación, cambio de agua, CO2, abonos, sondas, la luz por Wh al día - con IA, asistentes de calibración, reglas de seguridad y un año de autonomía.",
   eyebrow: "Soluciones - acuarios",
   lead: "Un sistema de control completo para un acuario - o para toda una flota: cada equipo medido, gobernado y protegido, cada servicio con sus ajustes, calibraciones y mantenimiento, y un asistente de IA encima. Construido alrededor del acuario plantado, el caso más exigente, y abierto a cualquier equipo que traiga un fabricante.",
   toc: {
@@ -73,7 +73,7 @@ export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
     articlesMore: "Todos los artículos sobre la luz",
     eyebrow: "Innovación en la luz",
     title: "La luz, contada como es debido",
-    lead: "La luz es la entrada principal de un acuario plantado - y la que nadie medía. Nexus Edge fija la energía luminosa del día como un número y la mantiene exacta, sea cual sea la curva, el espectro o la estación.",
+    lead: "La luz es la entrada principal de un acuario plantado - y la que nadie medía. Rasbora fija la energía luminosa del día como un número y la mantiene exacta, sea cual sea la curva, el espectro o la estación.",
     moreTitle: "El módulo de luz en el sistema",
     more: [
       "Ocho canales principales, cada uno un par - la potencia ordenada y la medida en el canal - la luz se comprueba, no se supone",
@@ -404,7 +404,7 @@ export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
             {
               label: "El sistema de CO2",
               text: "Un reactor que disuelve el gas, expulsa solo los gases extraños y no pierde nada durante el mantenimiento",
-              page: "co2-system#the-co2-system-of-nexus-edge",
+              page: "co2-system#the-co2-system-of-rasbora",
               pic: "co2-circulating-mode",
             },
             {

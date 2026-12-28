@@ -1,6 +1,6 @@
 ---
 // Buses and protocols (/protocols/, 2026-12-17 - the Modbus plan's stage 1f): the physical layer and the
-// protocol as two choices, what Nexus Edge speaks today and next (each marked live / possible / planned),
+// protocol as two choices, what Rasbora speaks today and next (each marked live / possible / planned),
 // links to the protocols' own pages. Texts - src/i18n/protocols/.
 import Site from "../layouts/Site.astro";
 import FactorySources from "../components/FactorySources.astro";
@@ -98,7 +98,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   .legend .badge.possible { color: var(--amber); border-color: var(--amber); }
   .legend .badge.planned { color: var(--muted-on-dark); border-color: var(--muted-on-dark); }
   .note { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
-  /* the "What Nexus Edge speaks" rows: one grid for the list (the badges' column as wide as the widest),
+  /* the "What Rasbora speaks" rows: one grid for the list (the badges' column as wide as the widest),
      each row a block; a row with a page is a link as a whole - the border and the arrow mark it, the arrow
      moves on hover (transform only) */
   .rows { margin: 6px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: max-content minmax(0, 1fr) 16px; gap: 10px 14px; }

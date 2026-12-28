@@ -72,7 +72,7 @@ export const buildSearchIndex = (dist) => {
         if (local === "/404/" || local.startsWith("/search/")) continue;
         const html = parse(fs.readFileSync(f, "utf8"));
         if (html.querySelector('meta[http-equiv="refresh"]')) continue;
-        const title = clean(html.querySelector("main h1")?.text ?? html.querySelector("title")?.text.replace(/\s*[|·-]\s*Nexus Edge\s*$/, "") ?? "");
+        const title = clean(html.querySelector("main h1")?.text ?? html.querySelector("title")?.text.replace(/\s*[|·-]\s*Rasbora\s*$/, "") ?? "");
         const main = html.querySelector("main");
         if (!main || !title) continue;
         sectionsOf(main, title).forEach((s, i) => {

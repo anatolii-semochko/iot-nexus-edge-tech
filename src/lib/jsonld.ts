@@ -47,7 +47,7 @@ export function pageJsonLd(p: PageLd): Record<string, unknown> {
     page.mainEntityOfPage = p.url;
   }
   const graph: Record<string, unknown>[] = [
-    { "@type": "WebSite", "@id": siteId, url: p.site.href, name: "Nexus Edge", inLanguage: p.lang, publisher: author },
+    { "@type": "WebSite", "@id": siteId, url: p.site.href, name: "Rasbora", inLanguage: p.lang, publisher: author },
     page,
   ];
   if (p.crumbs.length > 1) {

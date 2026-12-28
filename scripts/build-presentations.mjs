@@ -1,5 +1,5 @@
 // The downloadable presentations: the slides (src/pages/slides/) of the running dev server printed to
-// public/presentations/nexus-edge-<deck>-<lang>.pdf. Run it after a change of the makers' or the renovators' texts.
+// public/presentations/rasbora-<deck>-<lang>.pdf. Run it after a change of the makers' or the renovators' texts.
 //
 //   npm run presentations [-- uk en ...]      the dev server's address - PRESENTATIONS_DEV_URL (.env)
 import { execFile } from "node:child_process";
@@ -26,7 +26,7 @@ async function print(lang, deck) {
   // by the content, not the status: the dev server answers /slides/en/ with the page and 404 (the default language has
   // no prefix elsewhere)
   if (!(await (await fetch(url)).text()).includes('class="deck"')) throw new Error(`${url}: no slides there`);
-  const file = path.join(OUT, `nexus-edge-${deck}-${lang}.pdf`);
+  const file = path.join(OUT, `rasbora-${deck}-${lang}.pdf`);
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "ne-slides-"));
   try {
     await run(CHROME, ["--headless=new", `--user-data-dir=${profile}`, "--no-first-run", "--no-pdf-header-footer", "--virtual-time-budget=20000", `--print-to-pdf=${file}`, url], { timeout: 90000 });

@@ -3,7 +3,7 @@ import type { EquipmentContent } from "./types";
 export const en: EquipmentContent = {
   title: "A system for your equipment",
   description:
-    "Nexus Edge for a company's equipment: new control for old machines instead of new machines, upgrades for working ones, adapters for the ones that don't fit, one system over scattered ones - or an integrated site from scratch.",
+    "Rasbora for a company's equipment: new control for old machines instead of new machines, upgrades for working ones, adapters for the ones that don't fit, one system over scattered ones - or an integrated site from scratch.",
   eyebrow: "Your equipment",
   slogan: "Old machines and new. Simple sites and complex. One control system.",
   lead: "A press without automation, a compressor with a timer, a line where every machine has its own controller and nobody sees the whole. Replacing them is the expensive answer. Giving them one control system is usually the better one.",
@@ -23,7 +23,7 @@ export const en: EquipmentContent = {
     eyebrow: "The choice",
     title: "Buy new - or give the old one new control",
     lead: "A working machine is often mechanically sound; what it lacks is control. That is the cheaper part to replace.",
-    head: { what: "", buy: "New equipment", ours: "Modernisation with Nexus Edge" },
+    head: { what: "", buy: "New equipment", ours: "Modernisation with Rasbora" },
     rows: [
       { what: "Investment", buy: "The whole machine", ours: "Sensors, nodes and the work - usually a fraction" },
       { what: "Lead time", buy: "Weeks to months of delivery", ours: "Days to weeks, parts from stock" },
@@ -96,7 +96,7 @@ export const en: EquipmentContent = {
     chain: [
       { title: "Sensors and actuators", text: "Temperature, pressure, current, vibration, level; drives, relays, valves." },
       { title: "A node", text: "A cheap STM32 or ESP32 node with our firmware - or the machine's own interface, such as Modbus." },
-      { title: "One system", text: "Nexus Edge on site: the model of every machine, its processes, its screen." },
+      { title: "One system", text: "Rasbora on site: the model of every machine, its processes, its screen." },
     ],
     gets: [
       { status: "live", text: "Schedules and control loops - by time, by prices, by weather, by another machine's state." },
@@ -129,5 +129,5 @@ export const en: EquipmentContent = {
     ],
   },
   cta: { title: "Tell us about your equipment", lead: "What runs, what is missing, what should change - the first conversation costs nothing.", contact: "Write an e-mail", linkedin: "LinkedIn", author: "About the author" },
-  alt: "An old press with new sensors and a small node on its side, a faint ray from it to a Nexus Edge cabinet",
+  alt: "An old press with new sensors and a small node on its side, a faint ray from it to a Rasbora cabinet",
 };

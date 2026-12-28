@@ -5,10 +5,10 @@ export const en: ProtocolsContent = {
   hub: {
     title: "Buses and protocols",
     description:
-      "How equipment talks to Nexus Edge: the physical buses (RS-485, CAN, Ethernet) and the protocols over them - Modbus, CAN, MQTT - what works today and what comes next.",
+      "How equipment talks to Rasbora: the physical buses (RS-485, CAN, Ethernet) and the protocols over them - Modbus, CAN, MQTT - what works today and what comes next.",
     eyebrow: "Buses and protocols",
-    slogan: "How Nexus Edge communicates with equipment and with other systems.",
-    lead: "To run a meter, an inverter or a controller, the system has to communicate with it. That takes two things: a physical connection - a pair of wires, a cable or radio - and a protocol, the shared rules by which devices exchange data. This page explains how that works, which buses and protocols Nexus Edge uses to interact with equipment and with other systems - a SCADA, an MES, a PLC - and what is done and what is still in progress. Every claim is marked: implemented, possible or planned.",
+    slogan: "How Rasbora communicates with equipment and with other systems.",
+    lead: "To run a meter, an inverter or a controller, the system has to communicate with it. That takes two things: a physical connection - a pair of wires, a cable or radio - and a protocol, the shared rules by which devices exchange data. This page explains how that works, which buses and protocols Rasbora uses to interact with equipment and with other systems - a SCADA, an MES, a PLC - and what is done and what is still in progress. Every claim is marked: implemented, possible or planned.",
     status: { live: "Implemented", possible: "Possible", planned: "Planned" },
     layers: {
       eyebrow: "Two layers",
@@ -17,19 +17,19 @@ export const en: ProtocolsContent = {
       items: [
         { name: "Physical layer", text: "RS-485 (one twisted pair, up to a kilometre, dozens of devices), CAN (a twisted pair with arbitration - cars, machines, yachts), Ethernet, radio. Wrong wiring, a missing terminator or noise live here." },
         { name: "Protocol", text: "Modbus, CANopen, NMEA 2000, MQTT, OPC UA - who asks, who answers, how a value is addressed and encoded. A wrong address, word order or scale lives here." },
-        { name: "In Nexus Edge", text: "Each protocol is a transport of the device service behind one interface: a device names its transport and its place on it, and everything above - processes, history, the AI - sees the same model whatever the bus." },
+        { name: "In Rasbora", text: "Each protocol is a transport of the device service behind one interface: a device names its transport and its place on it, and everything above - processes, history, the AI - sees the same model whatever the bus." },
       ],
     },
     levels: {
       eyebrow: "From the sensor to the business",
       title: "Where each bus lives: the ISA-95 levels",
       lead: "ISA-95 (IEC 62264) describes a plant in five levels, from the physical process up to the business. Buses live low, information models high; the standard itself deals mainly with the boundary between operations (3) and business (4).",
-      alt: "The ISA-95 levels as five bands: 4 business planning and logistics (ERP), 3 manufacturing operations management (MES, SCADA), 2 monitoring and supervising control (PLCs, DCS), 1 sensing and manipulating the process (sensors, actuators, nodes), 0 the physical process - each with the protocols that connect it; a bracket marks Nexus Edge over levels 1 to 3",
+      alt: "The ISA-95 levels as five bands: 4 business planning and logistics (ERP), 3 manufacturing operations management (MES, SCADA), 2 monitoring and supervising control (PLCs, DCS), 1 sensing and manipulating the process (sensors, actuators, nodes), 0 the physical process - each with the protocols that connect it; a bracket marks Rasbora over levels 1 to 3",
       labels: {
         level: "Level",
         what: "What runs there",
         protocols: "Connected by",
-        nexus: "Nexus Edge",
+        nexus: "Rasbora",
         rows: [
           { name: "Business planning and logistics", what: "ERP, accounting, planning", protocols: "REST API, exports" },
           { name: "Manufacturing operations management", what: "MES, SCADA, history, alarms", protocols: "OPC UA, Sparkplug B, Modbus TCP" },
@@ -38,22 +38,22 @@ export const en: ProtocolsContent = {
           { name: "The physical production process", what: "the oven, the water, the grid", protocols: "-" },
         ],
       },
-      note: "The levels and their names are ISA-95's; the protocols at each level are the common practice, not part of the standard. Nexus Edge covers levels 1 to 3: its own nodes and the buses below, its processes as control loops, the supervision, history and alarms above them - and reaches level 4 through its API.",
+      note: "The levels and their names are ISA-95's; the protocols at each level are the common practice, not part of the standard. Rasbora covers levels 1 to 3: its own nodes and the buses below, its processes as control loops, the supervision, history and alarms above them - and reaches level 4 through its API.",
     },
     list: {
-      eyebrow: "What Nexus Edge speaks",
+      eyebrow: "What Rasbora speaks",
       title: "What works today and what is in progress",
-      lead: "To the equipment (Nexus Edge asks) and from outside (a SCADA, an MES or a Unified Namespace asks Nexus Edge).",
+      lead: "To the equipment (Rasbora asks) and from outside (a SCADA, an MES or a Unified Namespace asks Rasbora).",
       items: [
-        { name: "Modbus RTU / TCP", status: "live", text: "Meters, inverters, drives and controllers - Nexus Edge as a client over RS-485 and Ethernet. The demo's grid meter and its rooms' meters (one RS-485 line) run on it.", to: "/protocols/modbus/" },
-        { name: "CAN (Nexus Edge nodes)", status: "live", text: "The platform's own nodes (STM32) on a CAN bus - light drivers, the control board, sensors; their firmware 2.0 makes each a CANopen node.", to: "/protocols/can/" },
+        { name: "Modbus RTU / TCP", status: "live", text: "Meters, inverters, drives and controllers - Rasbora as a client over RS-485 and Ethernet. The demo's grid meter and its rooms' meters (one RS-485 line) run on it.", to: "/protocols/modbus/" },
+        { name: "CAN (Rasbora nodes)", status: "live", text: "The platform's own nodes (STM32) on a CAN bus - light drivers, the control board, sensors; their firmware 2.0 makes each a CANopen node.", to: "/protocols/can/" },
         { name: "MQTT", status: "live", text: "Network nodes over Wi-Fi or Ethernet - a camera, a weather station - through the platform's device broker.", to: "/protocols/mqtt/" },
-        { name: "Modbus TCP server", status: "live", text: "Nexus Edge as a device for someone else's SCADA or PLC: chosen values and commands as registers.", to: "/protocols/modbus/" },
+        { name: "Modbus TCP server", status: "live", text: "Rasbora as a device for someone else's SCADA or PLC: chosen values and commands as registers.", to: "/protocols/modbus/" },
         { name: "MQTT Sparkplug B", status: "live", text: "The site's values published to a Unified Namespace as a Sparkplug edge node - births, data by exception, its death as the Will.", to: "/protocols/mqtt/" },
         { name: "OPC UA server", status: "live", text: "The site as a browsable OPC UA address space - read, subscribe, write - for a SCADA or an MES.", to: "/protocols/opcua/" },
-        { name: "A PLC under Nexus Edge", status: "live", text: "The demo's drying oven runs on a real IEC 61131-3 soft PLC (OpenPLC): the PLC holds the loop, Nexus Edge is the SCADA above it.", to: "/protocols/opcua/#plc" },
-        { name: "CANopen", status: "live", text: "Both ways: machines' CANopen devices read and written over SDO, and Nexus Edge itself as a CANopen node with its EDS - for a PLC or a machine's master.", to: "/protocols/can/#canopen" },
-        { name: "NMEA 2000", status: "planned", text: "Nexus Edge as a node on a yacht's CAN bus." },
+        { name: "A PLC under Rasbora", status: "live", text: "The demo's drying oven runs on a real IEC 61131-3 soft PLC (OpenPLC): the PLC holds the loop, Rasbora is the SCADA above it.", to: "/protocols/opcua/#plc" },
+        { name: "CANopen", status: "live", text: "Both ways: machines' CANopen devices read and written over SDO, and Rasbora itself as a CANopen node with its EDS - for a PLC or a machine's master.", to: "/protocols/can/#canopen" },
+        { name: "NMEA 2000", status: "planned", text: "Rasbora as a node on a yacht's CAN bus." },
         { name: "BACnet, KNX, M-Bus", status: "possible", text: "Buildings and heat meters - a transport of the same kind as Modbus." },
       ],
     },
@@ -63,11 +63,11 @@ export const en: ProtocolsContent = {
   modbus: {
     title: "Modbus RTU and TCP",
     description:
-      "Modbus explained for practice: the four data tables, the RTU and TCP frames, RS-485 wiring with terminators and biasing, the usual mistakes - and how Nexus Edge reads Modbus devices.",
+      "Modbus explained for practice: the four data tables, the RTU and TCP frames, RS-485 wiring with terminators and biasing, the usual mistakes - and how Rasbora reads Modbus devices.",
     eyebrow: "Buses and protocols / Modbus",
     h1: "Modbus: request - response",
     lead: "Modbus is the most widespread language of industrial equipment: energy meters, solar inverters, drives, heat pumps, controllers. It was published by Modicon in 1979 and is kept today by the Modbus Organization. Its idea is simple: a client sends a request, a server sends the response. Its details - addresses, word order, wiring - are where projects lose days.",
-    pictureAlt: "A Nexus Edge cabinet as the Modbus client: one blue RS-485 pair runs along the floor from device to device - an energy meter, a drive with its motor, a heat pump - with a terminator at each end; a request goes out, an answer comes back; a solar inverter is connected over Ethernet (Modbus TCP)",
+    pictureAlt: "A Rasbora cabinet as the Modbus client: one blue RS-485 pair runs along the floor from device to device - an energy meter, a drive with its motor, a heat pump - with a terminator at each end; a request goes out, an answer comes back; a solar inverter is connected over Ethernet (Modbus TCP)",
     back: "Buses and protocols",
     status: { live: "Implemented", possible: "Possible", planned: "Planned" },
     sections: [
@@ -147,13 +147,13 @@ export const en: ProtocolsContent = {
         { key: "umg96", kind: "Energy analyser for a panel door", text: "The classic case for one RS-485 line: a meter per room or per feeder, each with its own unit id. The demo's room meters stand on such a line and follow this model's register map." },
         { key: "tripower", kind: "Three-phase solar inverter, 10 kW", text: "Speaks SMA's own Modbus profile and SunSpec. The interface is off by default: enable it first, and keep port 502 behind a firewall. The demo's PV blocks are modelled on it; their values are simulated for now, without a bus." },
         { key: "mgate", kind: "Gateway between RS-485 and Ethernet", text: "Turns a serial line of up to 31 devices into Modbus TCP. A plain serial server only passes RTU frames through TCP - that is how the demo's room meters are connected, and the client must be set to RTU over TCP. For new projects Moxa recommends the successor, MB3170-G2." },
-        { key: "openplc", kind: "Open-source PLC", text: "Runs IEC 61131-3 programs on ordinary computers. In the demo it controls the drying oven: the program above holds the temperature, Nexus Edge writes the set point and reads the state over Modbus TCP." },
+        { key: "openplc", kind: "Open-source PLC", text: "Runs IEC 61131-3 programs on ordinary computers. In the demo it controls the drying oven: the program above holds the temperature, Rasbora writes the set point and reads the state over Modbus TCP." },
       ],
       shot: {
         name: "communication-buses",
         to: "/docs/platform/devices/communication/",
         alt: "The Communication page of the demo: the buses with their links, state, counters of requests and answers, and the number of devices",
-        caption: "The same equipment from Nexus Edge's side - the demo's Communication page: the room meters on RS-485, the grid meter and the oven's PLC, each link with its answer time and errors. \"Emulated\" marks the lines where the device emulator answers in place of the hardware.",
+        caption: "The same equipment from Rasbora's side - the demo's Communication page: the room meters on RS-485, the grid meter and the oven's PLC, each link with its answer time and errors. \"Emulated\" marks the lines where the device emulator answers in place of the hardware.",
       },
     },
     frames: {
@@ -169,7 +169,7 @@ export const en: ProtocolsContent = {
       max: "max",
     },
     bus: {
-      master: "Master (Nexus Edge)",
+      master: "Master (Rasbora)",
       device: "Device",
       terminator: "Terminator",
       bias: "Bias",
@@ -177,7 +177,7 @@ export const en: ProtocolsContent = {
       ground: "Common 0 V",
     },
     nexus: {
-      eyebrow: "In Nexus Edge",
+      eyebrow: "In Rasbora",
       title: "Modbus as one more road into the same model",
       lead: "Modbus is a transport of the device service, next to CAN and MQTT. A Modbus meter becomes devices of the same kinds as any other - power, energy, voltage - with the same history, alarms and AI.",
       items: [
@@ -185,11 +185,11 @@ export const en: ProtocolsContent = {
         { status: "live", text: "A value's place is part of the device: one shared device kind, many meters with their own register maps (the Library keeps them per node type, with sources)." },
         { status: "live", text: "One connection per link, one request at a time; a lost link is retried on a fresh connection, a device's exception is not." },
         { status: "live", text: "Every link's traffic on the Communication page: requests, answers, timeouts, exceptions, the devices on it." },
-        { status: "live", text: "The demo's meters run over real Modbus against the device emulator: each built from its register map in the Library and answering as the meter would - exception 02 outside the map, no writes to its measurements. The simulation feeds them over the emulator's own channel; Nexus Edge only reads." },
+        { status: "live", text: "The demo's meters run over real Modbus against the device emulator: each built from its register map in the Library and answering as the meter would - exception 02 outside the map, no writes to its measurements. The simulation feeds them over the emulator's own channel; Rasbora only reads." },
         { status: "live", text: "A device of an emulated bus made to fail from the Communication page - no answer, or exception 04, 06, 0B - to see the installation react as to a real failure." },
-        { status: "live", text: "A Modbus TCP server: Nexus Edge as a device for a SCADA or a PLC - chosen values at the registers of an export map, a write from outside as the command of a person, with their rights and the interlocks; writes are off until allowed." },
+        { status: "live", text: "A Modbus TCP server: Rasbora as a device for a SCADA or a PLC - chosen values at the registers of an export map, a write from outside as the command of a person, with their rights and the interlocks; writes are off until allowed." },
         { status: "live", text: "A device that stops answering is DOWN in EdgeX after 3 failed requests and is asked again every 10 s; the Modbus TCP server answers its registers with exception 0B (gateway target device failed to respond) - not with a stale value." },
-        { status: "live", text: "The demo's drying oven is controlled by a PLC (OpenPLC): Nexus Edge writes its set point and reads its heater and over-temperature trip over Modbus TCP." },
+        { status: "live", text: "The demo's drying oven is controlled by a PLC (OpenPLC): Rasbora writes its set point and reads its heater and over-temperature trip over Modbus TCP." },
       ],
       links: [
         { label: "The Communication page in the guide", to: "/docs/platform/devices/communication/" },
@@ -202,11 +202,11 @@ export const en: ProtocolsContent = {
   mqtt: {
     title: "MQTT and Sparkplug B",
     description:
-      "MQTT for practice: the broker, topics and wildcards, QoS, retained messages and the Will - and Sparkplug B on top of it: births, data by exception, the death certificate. How Nexus Edge speaks both.",
+      "MQTT for practice: the broker, topics and wildcards, QoS, retained messages and the Will - and Sparkplug B on top of it: births, data by exception, the death certificate. How Rasbora speaks both.",
     eyebrow: "Buses and protocols / MQTT",
     h1: "MQTT: publish once, every subscriber receives",
     lead: "MQTT carries values over a network without the parties knowing each other: a client publishes to a topic, the broker hands it to every client subscribed to it. It is light enough for a sensor on Wi-Fi and plain enough for a whole site's data - which is also its gap: MQTT says nothing about what a payload means. Sparkplug B fills that gap for industry.",
-    pictureAlt: "The MQTT broker in the middle - a white puck under a glowing ring; the Nexus Edge cabinet publishes to it along an amber arc with messages, a weather node on Wi-Fi sends its readings, and teal arcs carry them on to a SCADA screen and a phone",
+    pictureAlt: "The MQTT broker in the middle - a white puck under a glowing ring; the Rasbora cabinet publishes to it along an amber arc with messages, a weather node on Wi-Fi sends its readings, and teal arcs carry them on to a SCADA screen and a phone",
     back: "Buses and protocols",
     status: { live: "Implemented", possible: "Possible", planned: "Planned" },
     sections: [
@@ -242,7 +242,7 @@ export const en: ProtocolsContent = {
           "A host may ask for the births again: an NCMD with Node Control/Rebirth = true. Commands to metrics travel as NCMD / DCMD.",
         ],
         figure: "sparkplug",
-        alt: "Three lifelines - the edge node (Nexus Edge), the MQTT broker, a host: CONNECT with NDEATH as the Will, NBIRTH and DBIRTH, DDATA with the changed metrics, a DCMD back, the connection lost, the broker publishing the NDEATH; the topic namespace below",
+        alt: "Three lifelines - the edge node (Rasbora), the MQTT broker, a host: CONNECT with NDEATH as the Will, NBIRTH and DBIRTH, DDATA with the changed metrics, a DCMD back, the connection lost, the broker publishing the NDEATH; the topic namespace below",
       },
       {
         id: "practice",
@@ -269,16 +269,16 @@ export const en: ProtocolsContent = {
       items: [
         { key: "shelly3em", kind: "Three-phase energy meter on Wi-Fi", text: "A meter with clamps for the three phases, up to 63 A, and MQTT of its own: switch it on, give it the broker's address, and it publishes to its own topics. Its online topic says true while it is connected and false by its Last Will when it drops off - the Will from the section above, at work." },
         { key: "mosquitto", kind: "The broker", text: "A small open-source broker for MQTT 5.0, 3.1.1 and 3.1, from a Raspberry Pi to a server. The demo's devices and its Sparkplug B messages go through one. Out of the box think of two things: who may connect, and TLS on every link that leaves the cabinet." },
-        { key: "ignition", kind: "SCADA as a Sparkplug B host", text: "With the MQTT Engine module Ignition becomes the host: it subscribes to the Sparkplug topics and builds its tags from the birth messages - nobody types them in. We checked Nexus Edge's edge node against it." },
+        { key: "ignition", kind: "SCADA as a Sparkplug B host", text: "With the MQTT Engine module Ignition becomes the host: it subscribes to the Sparkplug topics and builds its tags from the birth messages - nobody types them in. We checked Rasbora's edge node against it." },
       ],
       shot: {
         image: "ignitionSparkplug",
-        alt: "Ignition's tag tree: MQTT Engine, Edge Nodes, NexusEdgeDemo, MetalShop with AirCompressor, DryingOven and GridMeter; below - their live values with good quality",
-        caption: "Our demo in Ignition 8.3: the group NexusEdgeDemo, the node MetalShop and its three devices came from the birth messages by themselves, the values follow by DDATA. Connecting late, Ignition had missed the births and asked for them again - with the rebirth command.",
+        alt: "Ignition's tag tree: MQTT Engine, Edge Nodes, RasboraDemo, MetalShop with AirCompressor, DryingOven and GridMeter; below - their live values with good quality",
+        caption: "Our demo in Ignition 8.3: the group RasboraDemo, the node MetalShop and its three devices came from the birth messages by themselves, the values follow by DDATA. Connecting late, Ignition had missed the births and asked for them again - with the rebirth command.",
       },
     },
     sparkplug: {
-      node: "Edge node (Nexus Edge)",
+      node: "Edge node (Rasbora)",
       broker: "MQTT broker",
       host: "Host (SCADA)",
       connect: "CONNECT, Will = NDEATH (bdSeq)",
@@ -290,9 +290,9 @@ export const en: ProtocolsContent = {
       topic: "Topic",
     },
     nexus: {
-      eyebrow: "In Nexus Edge",
+      eyebrow: "In Rasbora",
       title: "MQTT inward, Sparkplug B outward",
-      lead: "Inward, MQTT is a transport of the device service like CAN and Modbus. Outward, Nexus Edge is a Sparkplug B edge node of a Unified Namespace - the same devices, the same rights.",
+      lead: "Inward, MQTT is a transport of the device service like CAN and Modbus. Outward, Rasbora is a Sparkplug B edge node of a Unified Namespace - the same devices, the same rights.",
       items: [
         { status: "live", text: "Network nodes (a camera, a weather station) on the platform's device broker: each publishes its state, takes its commands on a set topic; commands are never retained." },
         { status: "live", text: "Sparkplug B edge node: a process names its group and node, and the device values it publishes as metrics - under the node or its Sparkplug devices; births, data by exception, NDEATH as the Will, bdSeq, seq, aliases, a host's rebirth request." },
@@ -300,7 +300,7 @@ export const en: ProtocolsContent = {
         { status: "live", text: "A host's command (NCMD / DCMD) to a writable metric is a person's command: the rights of the person the process acts for, the command log, the interlocks. Commands are off until the map allows them." },
         { status: "live", text: "The Communication page shows the broker link, every message in the frame monitor and the commands from outside with their result." },
         { status: "live", text: "The demo's AI camera is an emulated network node - its own client, its Last Will: a frame uploaded for it is published, stored and analysed as a real camera's." },
-        { status: "possible", text: "The host side: reading other Sparkplug edge nodes as devices of Nexus Edge." },
+        { status: "possible", text: "The host side: reading other Sparkplug edge nodes as devices of Rasbora." },
       ],
       links: [
         { label: "The Communication page in the guide", to: "/docs/platform/devices/communication/" },
@@ -313,11 +313,11 @@ export const en: ProtocolsContent = {
   opcua: {
     title: "OPC UA",
     description:
-      "OPC UA for practice: the address space (nodes, node classes, namespaces), the services (browse, read, write, subscriptions), security modes - and Nexus Edge as an OPC UA server, with a real PLC under it in the demo.",
+      "OPC UA for practice: the address space (nodes, node classes, namespaces), the services (browse, read, write, subscriptions), security modes - and Rasbora as an OPC UA server, with a real PLC under it in the demo.",
     eyebrow: "Buses and protocols / OPC UA",
     h1: "OPC UA: the plant as a model you can browse",
     lead: "OPC UA does not hand out bare registers: a server shows its plant as an address space - folders, objects, variables with types and descriptions - that a client browses like a file tree, reads, subscribes to and writes. It is the common language between machines, SCADA and MES, platform-independent by design.",
-    pictureAlt: "A PLC under Nexus Edge: the drying oven wired to its PLC, the PLC on a blue Modbus cable to the Nexus Edge cabinet, a SCADA screen on Ethernet, and over them the OPC UA address space as a small tree of folders and variables",
+    pictureAlt: "A PLC under Rasbora: the drying oven wired to its PLC, the PLC on a blue Modbus cable to the Rasbora cabinet, a SCADA screen on Ethernet, and over them the OPC UA address space as a small tree of folders and variables",
     back: "Buses and protocols",
     status: { live: "Implemented", possible: "Possible", planned: "Planned" },
     sections: [
@@ -330,7 +330,7 @@ export const en: ProtocolsContent = {
           "Every node has a NodeId - a namespace index and an identifier (a number, a string, a GUID). The index is only a position in the server's namespace table and may change; the namespace's URI does not, so a client looks the index up by the URI.",
         ],
         figure: "opcua",
-        alt: "A part of an OPC UA server's address space: Objects, NexusEdge, MetalShop, GridMeter with the variable Power (Double, kW, its node id) and Voltage, DryingOven with Temperature; a client to the right browsing, reading, subscribing and writing",
+        alt: "A part of an OPC UA server's address space: Objects, Rasbora, MetalShop, GridMeter with the variable Power (Double, kW, its node id) and Voltage, DryingOven with Temperature; a client to the right browsing, reading, subscribing and writing",
       },
       {
         id: "services",
@@ -360,7 +360,7 @@ export const en: ProtocolsContent = {
         title: "A PLC under, a SCADA over",
         paragraphs: [
           "The classic split of a plant: the PLC runs the control loop and the interlocks, cycle after cycle, and keeps doing it if the network goes; the supervisory level above it sets targets, records, alarms and talks to the business systems.",
-          "The demo's drying oven works exactly so. Its PLC is OpenPLC Runtime - an IEC 61131-3 soft PLC - running a Structured Text program every 100 ms: the heater held in a band around the set point, and an over-temperature trip that keeps it off until the chamber cools a band below the trip. Nexus Edge writes the set point and reads the heater and the trip over Modbus TCP; outward it offers the same oven over OPC UA, Sparkplug B and a Modbus TCP server.",
+          "The demo's drying oven works exactly so. Its PLC is OpenPLC Runtime - an IEC 61131-3 soft PLC - running a Structured Text program every 100 ms: the heater held in a band around the set point, and an over-temperature trip that keeps it off until the chamber cools a band below the trip. Rasbora writes the set point and reads the heater and the trip over Modbus TCP; outward it offers the same oven over OPC UA, Sparkplug B and a Modbus TCP server.",
         ],
       },
     ],
@@ -379,12 +379,12 @@ export const en: ProtocolsContent = {
       ],
       shot: {
         image: "ignitionOpcua",
-        alt: "Ignition's OPC Quick Client connected to Nexus Edge: the tree MetalShop - AirCompressor, DryingOven, GridMeter - and seven subscribed variables with their values, quality and time",
-        caption: "Nexus Edge's OPC UA server in Ignition 8.3 (OPC Quick Client): the tree of the demo's metal shop above, a subscription to seven variables below. The oven at 84.4 °C is held by its PLC, which Nexus Edge reads over Modbus.",
+        alt: "Ignition's OPC Quick Client connected to Rasbora: the tree MetalShop - AirCompressor, DryingOven, GridMeter - and seven subscribed variables with their values, quality and time",
+        caption: "Rasbora's OPC UA server in Ignition 8.3 (OPC Quick Client): the tree of the demo's metal shop above, a subscription to seven variables below. The oven at 84.4 °C is held by its PLC, which Rasbora reads over Modbus.",
       },
     },
     opcua: {
-      server: "OPC UA server (Nexus Edge)",
+      server: "OPC UA server (Rasbora)",
       client: "Client (SCADA, MES)",
       folder: "Object / folder",
       variable: "Variable",
@@ -394,17 +394,17 @@ export const en: ProtocolsContent = {
       write: "Write",
     },
     nexus: {
-      eyebrow: "In Nexus Edge",
+      eyebrow: "In Rasbora",
       title: "An OPC UA server over the same devices",
-      lead: "An OPC UA Server process puts chosen device values into the server's Nexus Edge namespace - a folder per process, the tags as variables - for any client.",
+      lead: "An OPC UA Server process puts chosen device values into the server's Rasbora namespace - a folder per process, the tags as variables - for any client.",
       items: [
         { status: "live", text: "Browse, Read and subscriptions: variables of type Double, Boolean or String with their unit in the description, stable node ids; a change reaches a subscription as the values are re-read." },
         { status: "live", text: "A Write is a person's command: the rights of the person the process acts for, the command log, the interlocks; refusals come back as Bad_NotWritable, Bad_TypeMismatch, Bad_UserAccessDenied, Bad_OutOfRange or Bad_InvalidState. Writes are off until the map allows them." },
-        { status: "live", text: "The demo's oven: a real soft PLC (OpenPLC, IEC 61131-3) holds the loop and the trip; Nexus Edge is the SCADA level over Modbus TCP." },
+        { status: "live", text: "The demo's oven: a real soft PLC (OpenPLC, IEC 61131-3) holds the loop and the trip; Rasbora is the SCADA level over Modbus TCP." },
         { status: "live", text: "The Communication page lists the server's folders, requests and the writes from outside with their status." },
         { status: "live", text: "A device that does not answer: its variables read Bad_CommunicationError, and a subscription is told - not a stale value marked Good." },
         { status: "planned", text: "Encrypted channels (Sign, SignAndEncrypt) and user sign-in - today the server offers None with anonymous sessions, so its port stays on the machine or a trusted network." },
-        { status: "possible", text: "A client transport: reading the variables of a PLC's own OPC UA server as Nexus Edge devices." },
+        { status: "possible", text: "A client transport: reading the variables of a PLC's own OPC UA server as Rasbora devices." },
       ],
       links: [
         { label: "The Communication page in the guide", to: "/docs/platform/devices/communication/" },
@@ -417,7 +417,7 @@ export const en: ProtocolsContent = {
   can: {
     title: "CAN and CANopen",
     description:
-      "CAN for practice: the frame, arbitration by identifier, the high-speed bus with its terminators and stubs - and CANopen on top of it: the object dictionary, SDO, PDO, NMT, the heartbeat, the EDS. How Nexus Edge speaks both ways.",
+      "CAN for practice: the frame, arbitration by identifier, the high-speed bus with its terminators and stubs - and CANopen on top of it: the object dictionary, SDO, PDO, NMT, the heartbeat, the EDS. How Rasbora speaks both ways.",
     eyebrow: "Buses and protocols / CAN",
     h1: "CAN: the most important message wins the bus",
     lead: "CAN was made for a car's wiring: many controllers on one pair of wires, no master, every node hearing every frame. Bosch introduced it in 1986; it went from cars into machines, lifts and special-purpose vehicles. CANopen, published by CAN in Automation since 1994, adds what an automation network needs on top: an addressable dictionary of every device's values, fast process data, a network state machine.",
@@ -454,7 +454,7 @@ export const en: ProtocolsContent = {
           "Every node at the same bit rate: one node at the wrong speed fills the bus with error frames.",
         ],
         figure: "canbus",
-        alt: "A high-speed CAN bus: one twisted pair CAN_H and CAN_L, a 120 ohm terminator at each end of the cable, four nodes on short stubs - the Nexus Edge gateway, a Nexus Edge node, a drive, an I/O module",
+        alt: "A high-speed CAN bus: one twisted pair CAN_H and CAN_L, a 120 ohm terminator at each end of the cable, four nodes on short stubs - the Rasbora gateway, a Rasbora node, a drive, an I/O module",
       },
       {
         id: "canopen",
@@ -504,7 +504,7 @@ export const en: ProtocolsContent = {
         name: "communication-emulator",
         to: "/docs/platform/devices/communication/",
         alt: "The Communication page of the demo: the CAN bus opened, with its two nodes - the air compressor's controller and the aquarium light - and their devices",
-        caption: "A CAN bus from Nexus Edge's side - the demo's Communication page: node 5 is the air compressor's controller, node 10 the aquarium light, both CANopen. The device emulator plays them here, and each can be told to stop answering, to see how the installation takes it.",
+        caption: "A CAN bus from Rasbora's side - the demo's Communication page: node 5 is the air compressor's controller, node 10 the aquarium light, both CANopen. The device emulator plays them here, and each can be told to stop answering, to see how the installation takes it.",
       },
     },
     canframe: {
@@ -515,23 +515,23 @@ export const en: ProtocolsContent = {
       note: "No addresses: the identifier says what the data is - every node hears every frame.",
     },
     canbus: {
-      gateway: "Nexus Edge gateway",
-      node: "Nexus Edge node",
+      gateway: "Rasbora gateway",
+      node: "Rasbora node",
       drive: "Drive",
       io: "I/O module",
       pair: "One twisted pair, 120 ohm at each end of the cable, short stubs",
       levels: "recessive: CAN_H = CAN_L ~ 2.5 V   dominant: CAN_H ~ 3.5 V, CAN_L ~ 1.5 V",
     },
     nexus: {
-      eyebrow: "In Nexus Edge",
+      eyebrow: "In Rasbora",
       title: "Its own nodes, CANopen both ways",
-      lead: "CAN is where Nexus Edge started: its own nodes (STM32) on a Raspberry Pi's CAN interface. CANopen adds the machines' world - read as devices, and Nexus Edge as a node a PLC reads.",
+      lead: "CAN is where Rasbora started: its own nodes (STM32) on a Raspberry Pi's CAN interface. CANopen adds the machines' world - read as devices, and Rasbora as a node a PLC reads.",
       items: [
         { status: "live", text: "The platform's own nodes on CAN (SocketCAN); since their firmware 2.0 each is a CANopen node (CiA 301) with its dictionary in the Library - built and checked against it, the demo's aquarium light running as one on the device emulator." },
         { status: "live", text: "Every frame in the frame monitor (Communication -> Frames) with the devices it carries; each interface's traffic and errors on the Buses tab." },
-        { status: "live", text: "CANopen devices read and written as Nexus Edge devices: an object per device (node, index, subindex, type, scale) over SDO - a text longer than 4 bytes segmented - the node started with NMT; a value the node sends in a TPDO taken from its last frame, with nothing asked on the bus." },
-        { status: "live", text: "The heartbeat consumed as CiA 301 has it: a node silent longer than its consumer time - its devices DOWN in EdgeX; a boot-up or pre-operational heartbeat - the node is started again (Nexus Edge is the bus's NMT master). The platform's own nodes are watched the same way, by their heartbeat frame." },
-        { status: "live", text: "Nexus Edge as a CANopen node: chosen values as objects of its dictionary, a TPDO, NMT and its heartbeat, an EDS file to import; a master's write is the command of the person the process acts for, off until allowed." },
+        { status: "live", text: "CANopen devices read and written as Rasbora devices: an object per device (node, index, subindex, type, scale) over SDO - a text longer than 4 bytes segmented - the node started with NMT; a value the node sends in a TPDO taken from its last frame, with nothing asked on the bus." },
+        { status: "live", text: "The heartbeat consumed as CiA 301 has it: a node silent longer than its consumer time - its devices DOWN in EdgeX; a boot-up or pre-operational heartbeat - the node is started again (Rasbora is the bus's NMT master). The platform's own nodes are watched the same way, by their heartbeat frame." },
+        { status: "live", text: "Rasbora as a CANopen node: chosen values as objects of its dictionary, a TPDO, NMT and its heartbeat, an EDS file to import; a master's write is the command of the person the process acts for, off until allowed." },
         { status: "live", text: "A software CAN bus for a stack without a CAN interface: the demo's compressor and aquarium light run on CANopen through it, played by the device emulator." },
         { status: "planned", text: "NMEA 2000 - the 29-bit identifiers of J1939 and the boat's PGNs." },
         { status: "possible", text: "CAN FD, RPDOs, SYNC and block SDO." },

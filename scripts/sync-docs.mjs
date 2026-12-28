@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The docs' one source (iot AGENTS_TO_DO.md 2026-10-31): the user guide lives in the Nexus Edge repo
+// The docs' one source (iot AGENTS_TO_DO.md 2026-10-31): the user guide lives in the Rasbora repo
 // (NEXUS_EDGE_PATH/docs/guide - English; docs/guide/<lang>/ - its translations, the same tree) and is
 // copied here before every build / dev run into Starlight's docs (src/content/docs/docs/ and
 // src/content/docs/<lang>/docs/ - generated, gitignored). The guide is a tree: a folder is a section

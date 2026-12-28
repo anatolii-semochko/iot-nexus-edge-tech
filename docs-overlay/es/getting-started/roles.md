@@ -3,7 +3,7 @@ title: "Roles - pruebe cada uno en la demo"
 description: "Invitado, propietario, operadores, ingeniero, técnico de servicio, despachador, gestor de alquileres e inquilino, administrador: qué ve y hace cada uno, con un enlace a la demo en ese rol."
 ---
 
-Una persona trabaja en Nexus Edge a través de un rol. Un rol es una tabla:
+Una persona trabaja en Rasbora a través de un rol. Un rol es una tabla:
 qué objetos (un campo de energía, una calefacción, un acuario) puede ver,
 controlar o configurar, qué secciones y páginas tiene
 ([Roles](/es/docs/platform/configuration/users/roles/)). Abajo - un conjunto

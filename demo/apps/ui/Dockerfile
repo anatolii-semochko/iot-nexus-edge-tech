@@ -35,7 +35,7 @@ COPY --from=aquarium docs/guide docs/guide
 # the aquarium's UI plugins, then the demo's own on top (the build sees one plugins/ tree)
 COPY --from=aquarium plugins plugins
 COPY plugins plugins
-ARG VITE_PROJECT_NAME=NexusEdge
+ARG VITE_PROJECT_NAME=Rasbora
 ENV VITE_PROJECT_NAME=$VITE_PROJECT_NAME
 # Deployment environment (AGENTS_TO_DO.md 2026-09-25) - the stack's own
 # NODE_ENV, passed by docker-compose as a build arg and read by

@@ -29,7 +29,7 @@ export interface DocsPage {
 const EN: DocsPage = {
   title: "Education and awards",
   description: "Anatolii Semochko's specialist diploma of Lviv Polytechnic (systems engineer, 1996) and his school awards in radio electronics and informatics - the original documents and their translation.",
-  eyebrow: "The author of Nexus Edge",
+  eyebrow: "The author of Rasbora",
   lead: "The systems engineer's diploma of Lviv Polytechnic - and the school years' awards it started with: the radio electronics competitions and the informatics olympiad. The photos of the originals and their text.",
   note: "The translations are the author's, not certified. The diploma's series and numbers are hidden. Nesterov is today's Zhovkva in the Lviv region.",
   textLabel: "Translation",
@@ -128,7 +128,7 @@ const EN: DocsPage = {
 const UK: DocsPage = {
   title: "Освіта й нагороди",
   description: "Диплом спеціаліста «Львівської політехніки» Анатолія Семочка (інженер-системотехнік, 1996) і шкільні нагороди з радіоелектроніки та інформатики - оригінали документів і їхній текст.",
-  eyebrow: "Автор Nexus Edge",
+  eyebrow: "Автор Rasbora",
   lead: "Диплом інженера-системотехніка «Львівської політехніки» - і нагороди шкільних років, з яких усе почалося: змагання з радіоелектроніки та олімпіада з інформатики. Фото оригіналів і їхній текст.",
   note: "Текст документів - як в оригіналі; російськомовні частини перекладено. Серію й номер диплома приховано. Нестеров - нині Жовква Львівської області.",
   textLabel: "Текст документа",
@@ -227,7 +227,7 @@ const UK: DocsPage = {
 const DE: DocsPage = {
   title: "Ausbildung und Auszeichnungen",
   description: "Das Spezialistendiplom der Polytechnik Lwiw von Anatolii Semochko (Systemingenieur, 1996) und seine Schulauszeichnungen in Radioelektronik und Informatik - die Originale und ihre Übersetzung.",
-  eyebrow: "Der Autor von Nexus Edge",
+  eyebrow: "Der Autor von Rasbora",
   lead: "Das Diplom als Systemingenieur der Polytechnik Lwiw - und die Auszeichnungen der Schuljahre, mit denen alles begann: die Wettbewerbe in Radioelektronik und die Informatik-Olympiade. Fotos der Originale und ihr Text.",
   note: "Die Übersetzungen stammen vom Autor und sind nicht beglaubigt. Serie und Nummern des Diploms sind verdeckt. Nesterow ist das heutige Schowkwa im Gebiet Lwiw.",
   textLabel: "Übersetzung",
@@ -326,7 +326,7 @@ const DE: DocsPage = {
 const ES: DocsPage = {
   title: "Formación y premios",
   description: "El diploma de especialista de la Politécnica de Leópolis de Anatolii Semochko (ingeniero de sistemas, 1996) y sus premios escolares en radioelectrónica e informática: los originales y su traducción.",
-  eyebrow: "El autor de Nexus Edge",
+  eyebrow: "El autor de Rasbora",
   lead: "El diploma de ingeniero de sistemas de la Politécnica de Leópolis y los premios de los años escolares con los que todo empezó: los concursos de radioelectrónica y la olimpiada de informática. Las fotos de los originales y su texto.",
   note: "Las traducciones son del autor, no juradas. La serie y los números del diploma están ocultos. Nésterov es la actual Zhovkva, en la región de Leópolis.",
   textLabel: "Traducción",

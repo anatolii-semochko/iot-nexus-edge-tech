@@ -2,12 +2,12 @@
 import type { IndustriesContent } from "./types";
 
 export const es: IndustriesContent = {
-  capsTitle: "Lo que Nexus Edge hace en cualquier industria",
+  capsTitle: "Lo que Rasbora hace en cualquier industria",
   capsLead: "Las industrias son distintas, pero las tareas de automatización se repiten. Esto es lo que la plataforma aporta a cualquier instalación, del taller al invernadero.",
   caps: [
     {
       title: "Da vida a equipos antiguos sin ninguna automatización",
-      text: "Según estimaciones del sector, la mayoría de las máquinas de las fábricas aún no tiene ningún vínculo con el mundo digital. Nexus Edge no pide sustituirlas: sensores de corriente, presión y temperatura y un nodo de pocos euros junto a la máquina le dan estado, registro, alarmas y control; un torno de los años 90 funciona en el mismo sistema que uno nuevo.",
+      text: "Según estimaciones del sector, la mayoría de las máquinas de las fábricas aún no tiene ningún vínculo con el mundo digital. Rasbora no pide sustituirlas: sensores de corriente, presión y temperatura y un nodo de pocos euros junto a la máquina le dan estado, registro, alarmas y control; un torno de los años 90 funciona en el mismo sistema que uno nuevo.",
       links: [
         { label: "Tus equipos", to: "/your-equipment/" },
         { label: "Nodos STM32", to: "/hardware/stm32/" },
@@ -50,14 +50,14 @@ export const es: IndustriesContent = {
       text: "Edificio - planta - sala - dispositivo, muchas instalaciones en una sola interfaz, roles y permisos en cada objeto. La seguridad vive en el nodo: un flotador para la bomba incluso sin conexión con el servidor, y el servidor ve lo que ha pasado.",
       links: [
         { label: "El nodo y su firmware", to: "/platform/#node" },
-        { label: "Por qué Nexus Edge", to: "/why/" },
+        { label: "Por qué Rasbora", to: "/why/" },
       ],
     },
   ],
   listTitle: "Industrias, de la más demandada a la menos",
   listLead: "El orden sigue la demanda del mercado de automatización edge y los campos donde la plataforma aporta más de lo habitual.",
   problem: "La tarea",
-  does: "Lo que hace Nexus Edge",
+  does: "Lo que hace Rasbora",
   items: [
     {
       title: "Energía y microrredes",
@@ -72,7 +72,7 @@ export const es: IndustriesContent = {
         { label: "Cómo bajan los costes", to: "/solutions/energy-costs/" },
         { label: "La energía en la demo", to: "demo:energy" },
       ],
-      image: "Un diorama: dos aerogeneradores, paneles solares, una casa y tres baterías, un gráfico de precios en un panel; de cada uno, un rayo fino al armario Nexus Edge.",
+      image: "Un diorama: dos aerogeneradores, paneles solares, una casa y tres baterías, un gráfico de precios en un panel; de cada uno, un rayo fino al armario Rasbora.",
     },
     {
       title: "Fabricación: modernizar la planta",
@@ -87,7 +87,7 @@ export const es: IndustriesContent = {
         { label: "Tus equipos", to: "/your-equipment/" },
         { label: "Integraciones", to: "/integrations/" },
       ],
-      image: "Una nave: un torno antiguo y un compresor, cada uno con un pequeño nodo, rayos al armario Nexus Edge; un operario con casco.",
+      image: "Una nave: un torno antiguo y un compresor, cada uno con un pequeño nodo, rayos al armario Rasbora; un operario con casco.",
     },
     {
       title: "Edificios y calor",
@@ -102,7 +102,7 @@ export const es: IndustriesContent = {
         { label: "La calefacción en la demo", to: "demo:heating" },
         { label: "Cómo bajan los costes", to: "/solutions/energy-costs/" },
       ],
-      image: "Un edificio en sección: dos plantas con un radiador y un contador cada una, abajo un depósito de inercia, tuberías calientes y frías por la pared, fuera una bomba de calor, rayos al armario Nexus Edge.",
+      image: "Un edificio en sección: dos plantas con un radiador y un contador cada una, abajo un depósito de inercia, tuberías calientes y frías por la pared, fuera una bomba de calor, rayos al armario Rasbora.",
     },
     {
       title: "Cadena de frío y alimentación",
@@ -132,7 +132,7 @@ export const es: IndustriesContent = {
         { label: "Integraciones", to: "/integrations/" },
         { label: "Nodos ESP32", to: "/hardware/esp32/" },
       ],
-      image: "Un almacén: estanterías con palés, una carretilla cargando, una lámpara brillante y otra tenue, paneles solares en la pared del fondo sobre una puerta enrollable, rayos al armario Nexus Edge.",
+      image: "Un almacén: estanterías con palés, una carretilla cargando, una lámpara brillante y otra tenue, paneles solares en la pared del fondo sobre una puerta enrollable, rayos al armario Rasbora.",
     },
     {
       title: "Agricultura",
@@ -147,7 +147,7 @@ export const es: IndustriesContent = {
         { label: "Procesos lentos", to: "/solutions/slow-processes/" },
         { label: "Nodos ESP32", to: "/hardware/esp32/" },
       ],
-      image: "Un invernadero junto a un campo en hileras, un dron con cámara encima, tres colmenas, pequeños sensores solares en el suelo, rayos al armario Nexus Edge.",
+      image: "Un invernadero junto a un campo en hileras, un dron con cámara encima, tres colmenas, pequeños sensores solares en el suelo, rayos al armario Rasbora.",
     },
     {
       title: "Agua y estaciones de bombeo",
@@ -162,7 +162,7 @@ export const es: IndustriesContent = {
         { label: "El nodo y su firmware", to: "/platform/#node" },
         { label: "Nodos STM32", to: "/hardware/stm32/" },
       ],
-      image: "Una estación de bombeo: un depósito con indicador de nivel, dos bombas con tuberías, manómetros en las salidas, rayos al armario Nexus Edge.",
+      image: "Una estación de bombeo: un depósito con indicador de nivel, dos bombas con tuberías, manómetros en las salidas, rayos al armario Rasbora.",
     },
     {
       title: "Laboratorios, farmacia y enología",
@@ -177,7 +177,7 @@ export const es: IndustriesContent = {
         { label: "Capacidades", to: "/capabilities/" },
         { label: "Plataforma", to: "/platform/" },
       ],
-      image: "Tres depósitos de fermentación de acero inoxidable, una mesa de laboratorio con matraces y una pantalla con curvas, un operario; rayos al armario Nexus Edge.",
+      image: "Tres depósitos de fermentación de acero inoxidable, una mesa de laboratorio con matraces y una pantalla con curvas, un operario; rayos al armario Rasbora.",
     },
     {
       title: "Acuarios, acuicultura y zoológicos",
@@ -192,7 +192,7 @@ export const es: IndustriesContent = {
         { label: "Automatización de sistemas de acuario", to: "/solutions/aquarium/" },
         { label: "El acuario en la demo", to: "demo:aquarium" },
       ],
-      image: "Un acuario plantado con peces y su lámpara, al lado una bombona de CO2 y botellas de fertilizante, rayos al armario Nexus Edge.",
+      image: "Un acuario plantado con peces y su lámpara, al lado una bombona de CO2 y botellas de fertilizante, rayos al armario Rasbora.",
     },
   ],
   sourcesTitle: "Fuentes",

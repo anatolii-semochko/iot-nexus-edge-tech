@@ -89,7 +89,7 @@ export const en: ControlUnitText = {
     questions: [
       {
         title: "How do you know the system runs wrong?",
-        text: "After a failure a system may stay active and still not work right. Linux is up, the Nexus Edge core answers, but the processes don't do their job. An ordinary watchdog checks that the computer is alive - and doesn't see this kind of failure.",
+        text: "After a failure a system may stay active and still not work right. Linux is up, the Rasbora core answers, but the processes don't do their job. An ordinary watchdog checks that the computer is alive - and doesn't see this kind of failure.",
       },
       {
         title: "Who watches the watchdog?",
@@ -98,29 +98,29 @@ export const en: ControlUnitText = {
     ],
     answerTitle: "The answer: cross supervision",
     answer: [
-      "The board carries a node of its own - an STM32 microcontroller with its own firmware, independent of the Raspberry Pi. The node watches Nexus Edge, and Nexus Edge watches the node. Each side notices when the other goes quiet.",
+      "The board carries a node of its own - an STM32 microcontroller with its own firmware, independent of the Raspberry Pi. The node watches Rasbora, and Rasbora watches the node. Each side notices when the other goes quiet.",
     ],
     sides: [
       {
-        title: "The node watches Nexus Edge",
+        title: "The node watches Rasbora",
         points: [
-          "A Nexus Edge process sends the node a pulse every second over the CAN bus.",
+          "A Rasbora process sends the node a pulse every second over the CAN bus.",
           "The pulse is lost - the node lights the LEDs, then sounds the buzzer, then restarts the Raspberry Pi.",
           "It all happens in the node's firmware - the node needs nothing from the computer.",
         ],
       },
       {
-        title: "Nexus Edge watches the node",
+        title: "Rasbora watches the node",
         points: [
           "The node sends a heartbeat of its own - a counter that grows every second.",
-          "The counter stops - Nexus Edge raises a warning, then an error, like for any silent node on the bus.",
+          "The counter stops - Rasbora raises a warning, then an error, like for any silent node on the bus.",
           "So a dead watchdog doesn't go unnoticed either.",
         ],
       },
     ],
     arrows: ["pulse, 1 s →", "← heartbeat, 1 s"],
     chainTitle: "One pulse proves the whole chain works",
-    chain: ["Linux", "Docker and the containers", "the Nexus Edge core", "the processes' scheduler", "the gateway and its CAN driver", "the CAN bus itself"],
+    chain: ["Linux", "Docker and the containers", "the Rasbora core", "the processes' scheduler", "the gateway and its CAN driver", "the CAN bus itself"],
     escalationTitle: "When the pulse is lost",
     escalation: [
       { when: "2 s", what: "the yellow and red LEDs blink in turn" },
@@ -132,14 +132,14 @@ export const en: ControlUnitText = {
 
   board: {
     title: "What the control board does",
-    intro: "The Raspberry Control Board carries the whole unit: the Raspberry Pi, its CAN interface, the 24 V power and the control node. Every module sits in a socket and every one is optional - the firmware and Nexus Edge show a missing sensor as missing, not as a zero, so the same board builds a full unit or a trimmed one.",
+    intro: "The Raspberry Control Board carries the whole unit: the Raspberry Pi, its CAN interface, the 24 V power and the control node. Every module sits in a socket and every one is optional - the firmware and Rasbora show a missing sensor as missing, not as a zero, so the same board builds a full unit or a trimmed one.",
     features: [
       { title: "Power and consumption", text: "Two INA226 meters: the 24 V input that also feeds the bus, and the Raspberry Pi's 5 V - voltage, current and power of each." },
-      { title: "The climate in the box", text: "An AHT20 sensor measures the temperature and the humidity inside the enclosure; Nexus Edge warns when either leaves its range." },
-      { title: "The Nexus Edge core", text: "The node checks the core's pulse on the physical bus - and with it Linux, the core and the CAN driver and bus." },
-      { title: "Cross supervision", text: "Nexus Edge's device service watches the node's heartbeat frame (as CANopen's heartbeat consumer does), the node watches the pulse - the control system and its watchdog check each other." },
+      { title: "The climate in the box", text: "An AHT20 sensor measures the temperature and the humidity inside the enclosure; Rasbora warns when either leaves its range." },
+      { title: "The Rasbora core", text: "The node checks the core's pulse on the physical bus - and with it Linux, the core and the CAN driver and bus." },
+      { title: "Cross supervision", text: "Rasbora's device service watches the node's heartbeat frame (as CANopen's heartbeat consumer does), the node watches the pulse - the control system and its watchdog check each other." },
       { title: "Light and sound", text: "Green, yellow and red LEDs and a buzzer show the state of the system and the core's pulse; a Mute button; switches to turn the buzzer and the automatic restart off." },
-      { title: "Active cooling", text: "A Nexus Edge process drives the Raspberry Pi's fan by its temperature curve (configurable). When the control is lost, the node spins the fan up to its maximum speed." },
+      { title: "Active cooling", text: "A Rasbora process drives the Raspberry Pi's fan by its temperature curve (configurable). When the control is lost, the node spins the fan up to its maximum speed." },
     ],
     images: [
       { key: "rcb-bare-top", alt: "The bare control board, top side", caption: "Top, bare" },
@@ -164,15 +164,15 @@ export const en: ControlUnitText = {
     title: "No PCB at hand? Build it on a perfboard",
     paragraphs: [
       "The control unit can be built on a perfboard without losing any function or reliability: the same modules in the same sockets, only the connections are wires instead of copper tracks. The first unit was made this way - the Raspberry Pi with its heatsink and fan, the Blue Pill, the CAN modules, the sensors and the indicators on one board.",
-      "It does everything the printed board does: the green LED blinks with the core's pulse once a second, and the same pulse shows in the Nexus Edge interface.",
+      "It does everything the printed board does: the green LED blinks with the core's pulse once a second, and the same pulse shows in the Rasbora interface.",
     ],
     images: [
       { key: "prototype-top", alt: "The control unit's prototype on a perfboard, top view" },
       { key: "prototype-iso", alt: "The control unit's prototype on a perfboard, from the side" },
     ],
     video: {
-      caption: "The prototype at work: the green LED blinks with the Nexus Edge pulse, once a second.",
-      alt: "The prototype board next to a laptop with the Nexus Edge interface; the green LED blinks",
+      caption: "The prototype at work: the green LED blinks with the Rasbora pulse, once a second.",
+      alt: "The prototype board next to a laptop with the Rasbora interface; the green LED blinks",
     },
   },
 
@@ -194,7 +194,7 @@ export const en: ControlUnitText = {
     title: "Documentation and files",
     intro: "Everything needed to build the unit is open, under the Apache 2.0 license - in the Library, next to the node's package.",
     links: [
-      { label: "Documentation", text: "The board, its control systems, the CAN map, the Nexus Edge devices.", href: "/library/node-control-node/" },
+      { label: "Documentation", text: "The board, its control systems, the CAN map, the Rasbora devices.", href: "/library/node-control-node/" },
       { label: "Schematic (PDF)", text: "The carrier board's circuit, every module and connector.", href: "/library-files/node-control-node/docs/images/rcb-schematic.pdf" },
       { label: "Wiring", text: "The modules to the Blue Pill and the Raspberry Pi, pin by pin.", href: "/library/node-control-node/#doc-wiring" },
       { label: "Firmware", text: "The node's firmware: build and flash with PlatformIO.", href: "/library/node-control-node/#doc-firmware" },

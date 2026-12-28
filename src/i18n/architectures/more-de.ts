@@ -8,11 +8,11 @@ export const moreDe: ArchMore = {
   gateway: {
     title: "Ein Gateway zwischen Protokollen",
     description:
-      "Nexus Edge als Gateway: Was über Modbus, CAN, CANopen oder MQTT hereinkommt, geht über OPC UA, Sparkplug B, Modbus TCP oder CANopen hinaus - durch ein Gerätemodell, mit den Namen, Einheiten und Rechten der Anlage; ein Unified Namespace, den die Edge speist; wie schnell und wie weit.",
+      "Rasbora als Gateway: Was über Modbus, CAN, CANopen oder MQTT hereinkommt, geht über OPC UA, Sparkplug B, Modbus TCP oder CANopen hinaus - durch ein Gerätemodell, mit den Namen, Einheiten und Rechten der Anlage; ein Unified Namespace, den die Edge speist; wie schnell und wie weit.",
     eyebrow: "Architekturen / Gateway",
     h1: "Rein über ein Protokoll, raus über ein anderes",
-    lead: "Ein Werk hat Zähler am RS-485, eine Maschine am CANopen, Sensoren im WLAN - und ein SCADA, das OPC UA spricht, eine Datenplattform, die MQTT liest. Dazwischen steht ein Gateway. Nexus Edge übersetzt dabei keine Telegramme, sondern schickt jeden Wert durch sein eigenes Modell der Anlage: Ein Wert bekommt einmal seinen Namen, seine Einheit und seinen Eigentümer, und jede Schnittstelle zeigt dasselbe.",
-    pictureAlt: "Links Geräte verschiedener Busse - ein Energiezähler am Pfosten, ein Kompressor, ein kleiner Funkknoten - mit dünnen roten Linien am Logo des Nexus-Edge-Schranks; rechts führt ein bernsteinfarbener Bogen mit Nachrichten hinauf zu einem MQTT-Broker unter einem goldenen Ring und ein grüner zu einem SCADA-Bildschirm",
+    lead: "Ein Werk hat Zähler am RS-485, eine Maschine am CANopen, Sensoren im WLAN - und ein SCADA, das OPC UA spricht, eine Datenplattform, die MQTT liest. Dazwischen steht ein Gateway. Rasbora übersetzt dabei keine Telegramme, sondern schickt jeden Wert durch sein eigenes Modell der Anlage: Ein Wert bekommt einmal seinen Namen, seine Einheit und seinen Eigentümer, und jede Schnittstelle zeigt dasselbe.",
+    pictureAlt: "Links Geräte verschiedener Busse - ein Energiezähler am Pfosten, ein Kompressor, ein kleiner Funkknoten - mit dünnen roten Linien am Logo des Rasbora-Schranks; rechts führt ein bernsteinfarbener Bogen mit Nachrichten hinauf zu einem MQTT-Broker unter einem goldenen Ring und ein grüner zu einem SCADA-Bildschirm",
     back: "Architekturen",
     status,
     contents: "Auf dieser Seite",
@@ -22,11 +22,11 @@ export const moreDe: ArchMore = {
         eyebrow: "Ein Modell in der Mitte",
         title: "Kein Telegrammübersetzer, sondern ein Modell",
         paragraphs: [
-          "Ein einfacher Protokollumsetzer kopiert Register 40001 in ein Topic oder einen Knoten, und jeder Abnehmer muss wissen, was diese Zahl bedeutet. Nexus Edge liest ein Gerät über seinen eigenen Bus in das Gerätemodell - eine Temperatur in Grad, eine Leistung in Kilowatt, ein Relais mit seinen Grenzen -, und die Schnittstellen exportieren dieses Modell. Wird ein Zähler durch den eines anderen Herstellers ersetzt, bleibt das Gerät dasselbe, und das SCADA merkt nichts.",
+          "Ein einfacher Protokollumsetzer kopiert Register 40001 in ein Topic oder einen Knoten, und jeder Abnehmer muss wissen, was diese Zahl bedeutet. Rasbora liest ein Gerät über seinen eigenen Bus in das Gerätemodell - eine Temperatur in Grad, eine Leistung in Kilowatt, ein Relais mit seinen Grenzen -, und die Schnittstellen exportieren dieses Modell. Wird ein Zähler durch den eines anderen Herstellers ersetzt, bleibt das Gerät dasselbe, und das SCADA merkt nichts.",
           "Jeder Eingang speist jeden Ausgang: Ein über Modbus RTU gelesener Wert kann zugleich OPC-UA-Variable, Sparkplug-B-Metrik und CANopen-Objekt sein - aus derselben Messung.",
         ],
         figure: "bridge",
-        alt: "Links die Eingänge: Modbus RTU / TCP, CAN-Knoten, CANopen, MQTT-Knoten; in der Mitte das Gerätemodell von Nexus Edge (ein Wert mit Einheit, Zeit, Rechten); rechts die Ausgänge: OPC-UA-Server, Sparkplug-B-Knoten, Modbus-TCP-Server, CANopen-Knoten",
+        alt: "Links die Eingänge: Modbus RTU / TCP, CAN-Knoten, CANopen, MQTT-Knoten; in der Mitte das Gerätemodell von Rasbora (ein Wert mit Einheit, Zeit, Rechten); rechts die Ausgänge: OPC-UA-Server, Sparkplug-B-Knoten, Modbus-TCP-Server, CANopen-Knoten",
         see: [{ label: "Die Eingänge: Busse und Protokolle", to: "/protocols/" }],
       },
       {
@@ -35,7 +35,7 @@ export const moreDe: ArchMore = {
         title: "Die Edge speist einen gemeinsamen Namensraum",
         paragraphs: [
           "Ein Unified Namespace ist ein Ort - meist ein MQTT-Broker -, an dem jedes System seinen aktuellen Zustand unter einer nach dem Unternehmen benannten Hierarchie veröffentlicht und von dem jedes andere System ihn abonniert, statt Punkt-zu-Punkt-Verbindungen zwischen jedem Paar. Sparkplug B gibt diesem Namensraum eine Form: Gruppen, Edge-Knoten, Geräte, Metriken mit ihren Typen, Births, die einem Neuankömmling den ganzen Zustand mitteilen, und Deaths, die allen sagen, was weg ist.",
-          "Nexus Edge tritt ihm als Sparkplug-B-Knoten bei: Die Zuordnung nennt die Gruppe und den Edge-Knoten, die Metriken und welche davon ein Host steuern darf. Die Werte einer Anlage erscheinen im Namensraum bei Änderung - nur was sich geändert hat -, und die Rebirth-Anforderung eines Hosts bringt den vollständigen Zustand zurück.",
+          "Rasbora tritt ihm als Sparkplug-B-Knoten bei: Die Zuordnung nennt die Gruppe und den Edge-Knoten, die Metriken und welche davon ein Host steuern darf. Die Werte einer Anlage erscheinen im Namensraum bei Änderung - nur was sich geändert hat -, und die Rebirth-Anforderung eines Hosts bringt den vollständigen Zustand zurück.",
         ],
         points: [
           "Topic: spBv1.0 / <Gruppe> / NDATA | DDATA ... / <Edge-Knoten> / [<Gerät>] - Gruppe und Edge-Knoten aus der Zuordnung.",
@@ -49,7 +49,7 @@ export const moreDe: ArchMore = {
         eyebrow: "Was eine Zuordnung entscheidet",
         title: "Jeder Ausgang zeigt nur, was er bekommt",
         paragraphs: [
-          "Ein Gateway, das alles freigibt, ist ein Loch, kein Gateway. Jede Schnittstelle von Nexus Edge hat ihre eigene Zuordnung: welche Geräte sie zeigt, deren Namen (ein OPC-UA-Browsename, eine Sparkplug-Metrik) oder Adressen (ein Modbus-Register, ein CANopen-Index), die Skalierung, wo ein Protokoll ganze Zahlen braucht, und pro Tag ein Schreibflag, das aus ist, bis jemand es einschaltet. Die Zuordnungen werden in den Einstellungen des Prozesses bearbeitet und von demselben Schema geprüft, das die API nutzt.",
+          "Ein Gateway, das alles freigibt, ist ein Loch, kein Gateway. Jede Schnittstelle von Rasbora hat ihre eigene Zuordnung: welche Geräte sie zeigt, deren Namen (ein OPC-UA-Browsename, eine Sparkplug-Metrik) oder Adressen (ein Modbus-Register, ein CANopen-Index), die Skalierung, wo ein Protokoll ganze Zahlen braucht, und pro Tag ein Schreibflag, das aus ist, bis jemand es einschaltet. Die Zuordnungen werden in den Einstellungen des Prozesses bearbeitet und von demselben Schema geprüft, das die API nutzt.",
         ],
         see: [
           { label: "Schreiben von oben", to: "/architectures/supervised/#writes" },
@@ -84,7 +84,7 @@ export const moreDe: ArchMore = {
       },
     },
     nexus: {
-      eyebrow: "In Nexus Edge",
+      eyebrow: "In Rasbora",
       title: "Was das Gateway hat",
       lead: "In der Demo gehen der Netzzähler (Modbus), der Kompressor (CANopen) und die SPS des Ofens gleichzeitig über alle vier Schnittstellen hinaus.",
       items: [
@@ -109,11 +109,11 @@ export const moreDe: ArchMore = {
   multisite: {
     title: "Ein Netz von Anlagen",
     description:
-      "Mehrere Anlagen mit je eigenem Nexus Edge: wie sie sich oben treffen - an einem gemeinsamen Broker (Unified Namespace), in einem SCADA, über einen KI-Agenten -, was jede Anlage für sich behält und was es noch nicht gibt.",
+      "Mehrere Anlagen mit je eigenem Rasbora: wie sie sich oben treffen - an einem gemeinsamen Broker (Unified Namespace), in einem SCADA, über einen KI-Agenten -, was jede Anlage für sich behält und was es noch nicht gibt.",
     eyebrow: "Architekturen / Viele Anlagen",
     h1: "Viele Anlagen, jede ihr eigener Herr",
-    lead: "Ein Unternehmen mit drei Werkstätten, ein Eigentümer mit Haus und Ferienhaus, ein Servicebetrieb mit Dutzenden Heizräumen - jede Anlage braucht ihre eigene Steuerung, und jemand muss sie alle sehen. Die Antwort von Nexus Edge: Jede Anlage bleibt autark, und sie treffen sich oben - an einem gemeinsamen Broker, in einem SCADA, über einen KI-Agenten. Was es noch nicht kann, ist, selbst das zentrale System über den Anlagen zu sein; wo diese Grenze verläuft, sagt diese Seite offen.",
-    pictureAlt: "Vorne drei kleine Flächen, jede mit ihrem Nexus-Edge-Schrank und ihrer Maschine - Kompressor, Ofen, Aquarium; vom Logo jedes Schranks führt ein bernsteinfarbener Bogen mit einer Nachricht hinauf zu einem MQTT-Broker auf einer hohen Säule dahinter, unter einem goldenen Ring",
+    lead: "Ein Unternehmen mit drei Werkstätten, ein Eigentümer mit Haus und Ferienhaus, ein Servicebetrieb mit Dutzenden Heizräumen - jede Anlage braucht ihre eigene Steuerung, und jemand muss sie alle sehen. Die Antwort von Rasbora: Jede Anlage bleibt autark, und sie treffen sich oben - an einem gemeinsamen Broker, in einem SCADA, über einen KI-Agenten. Was es noch nicht kann, ist, selbst das zentrale System über den Anlagen zu sein; wo diese Grenze verläuft, sagt diese Seite offen.",
+    pictureAlt: "Vorne drei kleine Flächen, jede mit ihrem Rasbora-Schrank und ihrer Maschine - Kompressor, Ofen, Aquarium; vom Logo jedes Schranks führt ein bernsteinfarbener Bogen mit einer Nachricht hinauf zu einem MQTT-Broker auf einer hohen Säule dahinter, unter einem goldenen Ring",
     back: "Architekturen",
     status,
     contents: "Auf dieser Seite",
@@ -123,10 +123,10 @@ export const moreDe: ArchMore = {
         eyebrow: "Jede Anlage",
         title: "Die Anlage bleibt ganz",
         paragraphs: [
-          "Jede Anlage betreibt ihr eigenes Nexus Edge mit eigenen Geräten, Prozessen, Sicherheitsregeln, eigenem Verlauf und eigenen Benutzern - genau wie eine autarke Anlage. Eine verlorene Verbindung zur Zentrale nimmt den Blick von oben, nicht die Steuerung vor Ort. An diese Regel hält sich jede der Verbindungsarten unten.",
+          "Jede Anlage betreibt ihr eigenes Rasbora mit eigenen Geräten, Prozessen, Sicherheitsregeln, eigenem Verlauf und eigenen Benutzern - genau wie eine autarke Anlage. Eine verlorene Verbindung zur Zentrale nimmt den Blick von oben, nicht die Steuerung vor Ort. An diese Regel hält sich jede der Verbindungsarten unten.",
         ],
         figure: "sites",
-        alt: "Unten drei Anlagen, jede ein Nexus Edge mit ihren Bussen; darüber ein gemeinsamer Broker (Unified Namespace), an den die Anlagen veröffentlichen, und darüber ein SCADA und ein KI-Agent; die Verbindungen nach oben gehen über den eigenen geschützten Kanal jeder Anlage",
+        alt: "Unten drei Anlagen, jede ein Rasbora mit ihren Bussen; darüber ein gemeinsamer Broker (Unified Namespace), an den die Anlagen veröffentlichen, und darüber ein SCADA und ein KI-Agent; die Verbindungen nach oben gehen über den eigenen geschützten Kanal jeder Anlage",
         see: [{ label: "Autarke Anlage", to: "/architectures/standalone/" }],
       },
       {
@@ -134,8 +134,8 @@ export const moreDe: ArchMore = {
         eyebrow: "Ein gemeinsamer Broker",
         title: "Treffpunkt in einem Namensraum",
         paragraphs: [
-          "Das Nexus Edge jeder Anlage veröffentlicht als Sparkplug-B-Knoten an den Broker des Unternehmens - dieselbe Gruppe, ein eigener Knotenname. Ein Sparkplug-Host (ein SCADA, eine Datenplattform) sieht dann alle Anlagen in einem Baum, erfährt aus der Death-Nachricht von einer Anlage, die weggefallen ist, und bekommt bei ihrer Rückkehr den vollständigen Zustand aus den Births.",
-          "Über das Internet braucht diese Verbindung Verschlüsselung, und der Sparkplug-Client von Nexus Edge konfiguriert noch kein TLS - bis dahin erreichen die Anlagen den Broker über ein VPN.",
+          "Das Rasbora jeder Anlage veröffentlicht als Sparkplug-B-Knoten an den Broker des Unternehmens - dieselbe Gruppe, ein eigener Knotenname. Ein Sparkplug-Host (ein SCADA, eine Datenplattform) sieht dann alle Anlagen in einem Baum, erfährt aus der Death-Nachricht von einer Anlage, die weggefallen ist, und bekommt bei ihrer Rückkehr den vollständigen Zustand aus den Births.",
+          "Über das Internet braucht diese Verbindung Verschlüsselung, und der Sparkplug-Client von Rasbora konfiguriert noch kein TLS - bis dahin erreichen die Anlagen den Broker über ein VPN.",
         ],
         see: [
           { label: "Der Unified Namespace", to: "/architectures/gateway/#uns" },
@@ -156,7 +156,7 @@ export const moreDe: ArchMore = {
         eyebrow: "Ein KI-Agent",
         title: "Mehrere Anlagen in einem Gespräch",
         paragraphs: [
-          "Jedes Nexus Edge hat seinen eigenen MCP-Server. Ein MCP-Client - Claude Code oder ein anderer Agent - kann sich mit mehreren gleichzeitig verbinden, mit jedem über ein eigenes Token und auf der Zugriffsstufe, die ihm diese Anlage gegeben hat. Der Agent kann dann den Energieverbrauch der Anlagen vergleichen, die finden, deren Heizung sich anders verhält, oder jeder dieselbe Änderung vorschlagen; jeder Vorschlag wird trotzdem auf seiner eigenen Anlage angenommen oder abgelehnt.",
+          "Jedes Rasbora hat seinen eigenen MCP-Server. Ein MCP-Client - Claude Code oder ein anderer Agent - kann sich mit mehreren gleichzeitig verbinden, mit jedem über ein eigenes Token und auf der Zugriffsstufe, die ihm diese Anlage gegeben hat. Der Agent kann dann den Energieverbrauch der Anlagen vergleichen, die finden, deren Heizung sich anders verhält, oder jeder dieselbe Änderung vorschlagen; jeder Vorschlag wird trotzdem auf seiner eigenen Anlage angenommen oder abgelehnt.",
         ],
         see: [{ label: "Rechte und Rollen", to: "/architectures/network-security/#rights" }],
       },
@@ -165,7 +165,7 @@ export const moreDe: ArchMore = {
         eyebrow: "Noch nicht",
         title: "Was es nicht gibt",
         paragraphs: [
-          "Eine zentrale Nexus-Edge-Instanz über anderen Instanzen gibt es heute nicht: keine gemeinsamen Benutzer für mehrere Anlagen, keine Konfiguration, die von einer Anlage auf die andere kopiert wird, kein Dashboard, das mehrere Anlagen zeigt. Diesen Teil übernehmen der gemeinsame Broker, das SCADA und der KI-Agent darüber. Ein Systemstand kann die Konfiguration einer Anlage von Hand auf eine neue übertragen.",
+          "Eine zentrale Rasbora-Instanz über anderen Instanzen gibt es heute nicht: keine gemeinsamen Benutzer für mehrere Anlagen, keine Konfiguration, die von einer Anlage auf die andere kopiert wird, kein Dashboard, das mehrere Anlagen zeigt. Diesen Teil übernehmen der gemeinsame Broker, das SCADA und der KI-Agent darüber. Ein Systemstand kann die Konfiguration einer Anlage von Hand auf eine neue übertragen.",
         ],
         points: [
           "Benutzer und Rollen - pro Anlage.",
@@ -181,7 +181,7 @@ export const moreDe: ArchMore = {
         agent: "KI-Agent (MCP)",
         broker: "Gemeinsamer Broker - Unified Namespace",
         site: "Anlage",
-        ne: "Nexus Edge",
+        ne: "Rasbora",
         buses: "Busse - Geräte",
         sparkplug: "Sparkplug B",
         mcp: "MCP",
@@ -189,9 +189,9 @@ export const moreDe: ArchMore = {
       },
     },
     nexus: {
-      eyebrow: "In Nexus Edge",
+      eyebrow: "In Rasbora",
       title: "Was es für viele Anlagen gibt",
-      lead: "Jede Anlage ist ein vollständiges Nexus Edge; die Verbindung geschieht darüber.",
+      lead: "Jede Anlage ist ein vollständiges Rasbora; die Verbindung geschieht darüber.",
       items: [
         { status: "live", text: "Jede Anlage autark: eigene Steuerung, Sicherheitsregeln, eigener Verlauf und eigene Benutzer." },
         { status: "live", text: "Jede Anlage ein Sparkplug-B-Knoten mit eigenem Namen an einem gemeinsamen Broker; jede ein OPC-UA-Server für ein SCADA." },

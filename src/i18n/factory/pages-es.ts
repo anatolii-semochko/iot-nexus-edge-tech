@@ -5,9 +5,9 @@ export const pages: FactoryContent = {
   overview: {
     title: "Fábrica: un taller de metal con línea de anodizado",
     description:
-      "Un pequeño taller de metal que Nexus Edge gestiona de la barra al palé: sierra, CNC, una línea de anodizado con carro automático, química y aguas residuales, horno, control. En vivo en la demo, con la economía de su automatización.",
+      "Un pequeño taller de metal que Rasbora gestiona de la barra al palé: sierra, CNC, una línea de anodizado con carro automático, química y aguas residuales, horno, control. En vivo en la demo, con la economía de su automatización.",
     eyebrow: "Soluciones",
-    lead: "Un pequeño taller fabrica piezas de aluminio de la barra al palé. Corta las piezas en bruto, las mecaniza en CNC, las anodiza en una línea con carro automático, las seca, comprueba la capa y las embala. La línea trabaja día y noche y el CNC en dos turnos: más de mil piezas al día. Nexus Edge gestiona todo el taller, y la demo lo muestra en vivo.",
+    lead: "Un pequeño taller fabrica piezas de aluminio de la barra al palé. Corta las piezas en bruto, las mecaniza en CNC, las anodiza en una línea con carro automático, las seca, comprueba la capa y las embala. La línea trabaja día y noche y el CNC en dos turnos: más de mil piezas al día. Rasbora gestiona todo el taller, y la demo lo muestra en vivo.",
     toc: { route: "El taller", live: "En vivo", pages: "Automatización y economía", people: "Personas" },
     route: {
       eyebrow: "El taller",
@@ -43,7 +43,7 @@ export const pages: FactoryContent = {
     pages: {
       eyebrow: "En detalle",
       title: "Qué está automatizado y cuánto vale",
-      automation: { title: "Qué está automatizado y cómo", text: "Zona por zona: qué hacía una persona a mano, qué hace ahora Nexus Edge y con qué, qué queda en manos de las personas." },
+      automation: { title: "Qué está automatizado y cómo", text: "Zona por zona: qué hacía una persona a mano, qué hace ahora Rasbora y con qué, qué queda en manos de las personas." },
       economics: {
         title: "La economía de la automatización",
         text: "Las horas liberadas y lo que valen para el empleador, la inversión y su amortización, con una calculadora para su propio taller.",
@@ -63,9 +63,9 @@ export const pages: FactoryContent = {
   },
   automation: {
     title: "Fábrica: qué está automatizado y cómo",
-    description: "Una guía para automatizar un taller de metal con línea de anodizado: por dónde empezar, cómo personas y automatización trabajan como una sola línea, qué cambia en cada zona y cómo se implanta, con Nexus Edge.",
+    description: "Una guía para automatizar un taller de metal con línea de anodizado: por dónde empezar, cómo personas y automatización trabajan como una sola línea, qué cambia en cada zona y cómo se implanta, con Rasbora.",
     lead: "Una guía para pasar un taller del trabajo manual a la automatización: por dónde empezar, cómo personas y automatización trabajan como una sola línea, qué cambia en cada zona y cómo se implanta. Todo se construye con las piezas de la propia plataforma: nodos con sus dispositivos, procesos que calculan los modelos y conmutan las salidas, paneles con pulsadores, avisos, el historial.",
-    labels: { before: "A mano", now: "Con Nexus Edge", how: "Con qué", handover: "Donde se encuentran la persona y la automatización", people: "Queda en manos de las personas" },
+    labels: { before: "A mano", now: "Con Rasbora", how: "Con qué", handover: "Donde se encuentran la persona y la automatización", people: "Queda en manos de las personas" },
     toc: { approach: "Por dónde empezar", together: "Personas y automatización", zones: "Zona por zona", rollout: "Implantación", faq: "Preguntas" },
     approach: {
       title: "Cómo abordar la automatización",
@@ -74,7 +74,7 @@ export const pages: FactoryContent = {
         { title: "1. Describir el proceso", text: "Recorrerlo con quienes lo hacen: cada operación, cuánto dura, quién la hace, con qué frecuencia y qué espera a qué. Así se planificó también el taller de la demo: siete zonas a lo largo del recorrido de una pieza, de la barra al palé." },
         { title: "2. Repartir el trabajo", text: "A la automatización, lo que se repite al ritmo del reloj y se puede medir: llevar los bastidores de baño en baño según la receta, mantener la temperatura y la química de los baños, anotar. A las personas, lo que necesita manos y criterio: colgar las piezas de la caja en el bastidor es demasiado variado para automatizarlo a un precio razonable, así que queda en manos de una persona, igual que la valoración química, la primera pieza y la decisión ante una desviación." },
         { title: "3. Diseñar el relevo", text: "Donde se encuentran la persona y la máquina, decidir quién espera a quién y cómo cada uno avisa al otro de que su paso está hecho. Sin esto, la automatización se queda esperando o una persona se queda a su lado por si acaso." },
-        { title: "4. Medir y mejorar", text: "Contar el tiempo en cada estado, de máquinas y de personas: trabaja, espera, camina. Encontrar el cuello de botella y sus pérdidas. Nexus Edge lo cuenta desde el primer día: lo muestran las ventanas de eficiencia y de utilización del taller." },
+        { title: "4. Medir y mejorar", text: "Contar el tiempo en cada estado, de máquinas y de personas: trabaja, espera, camina. Encontrar el cuello de botella y sus pérdidas. Rasbora lo cuenta desde el primer día: lo muestran las ventanas de eficiencia y de utilización del taller." },
       ],
     },
     together: {
@@ -86,7 +86,7 @@ export const pages: FactoryContent = {
         { title: "La máquina llama a la persona", text: "Una luz en el equipo parpadea en amarillo cuando un paso espera a una persona y en rojo cuando algo va mal. La persona acude cuando hace falta, no según un horario." },
         { title: "Cualquiera puede pararla", text: "Un pulsador rojo detiene el equipo al instante. El aviso se mantiene hasta que una persona lo libera con el verde." },
       ],
-      named: "Nada de esto es nuevo. Toyota lo llama jidoka, «automatización con toque humano»: una máquina se detiene ante una anomalía en lugar de fabricar piezas defectuosas, y las personas atienden las anomalías en lugar de vigilar las máquinas. La luz que llama es el andon. La estación que rechaza un segundo bastidor es un poka-yoke, una protección contra el error. Nexus Edge les da las piezas de la plataforma: los pulsadores y las luces de los paneles, los procesos que los esperan, los avisos y el historial de cada pulsación.",
+      named: "Nada de esto es nuevo. Toyota lo llama jidoka, «automatización con toque humano»: una máquina se detiene ante una anomalía en lugar de fabricar piezas defectuosas, y las personas atienden las anomalías en lugar de vigilar las máquinas. La luz que llama es el andon. La estación que rechaza un segundo bastidor es un poka-yoke, una protección contra el error. Rasbora les da las piezas de la plataforma: los pulsadores y las luces de los paneles, los procesos que los esperan, los avisos y el historial de cada pulsación.",
       result: "Lo que aporta: nadie se queda junto a la línea por si acaso y nadie corre a cada paso. La línea automática llama a su operario dos veces por bastidor, para colgar las piezas y para descolgarlas, en lugar de nueve.",
     },
     zonesTitle: "Zona por zona",
@@ -95,7 +95,7 @@ export const pages: FactoryContent = {
       lead: "Por pasos, y cada uno es útil por sí mismo: el taller nunca se detiene para un gran cambio.",
       steps: [
         { title: "Auditoría: una o dos semanas", text: "El proceso recorrido y cronometrado, las zonas y sus operaciones descritas, la economía calculada con las cifras del propio taller (la calculadora de la página de economía)." },
-        { title: "Primero medir", text: "Sensores y contadores conectados a Nexus Edge: historial y avisos, todavía sin control. El taller ve adónde van su tiempo y su energía, y las personas se acostumbran al panel." },
+        { title: "Primero medir", text: "Sensores y contadores conectados a Rasbora: historial y avisos, todavía sin control. El taller ve adónde van su tiempo y su energía, y las personas se acostumbran al panel." },
         { title: "Una zona piloto", text: "La de más horas manuales; aquí, la línea: la grúa, los baños, los pulsadores y las luces. Su modo manual se mantiene como camino de vuelta." },
         { title: "Las demás zonas", text: "Una tras otra. Cada nueva zona sale más barata: el servidor, la plataforma y el panel ya están." },
         { title: "Analizar y ajustar", text: "La eficiencia, la utilización, el cuello de botella que se ha desplazado. Las recetas, los tiempos y las rondas se ajustan con datos, no por intuición." },
@@ -113,7 +113,7 @@ export const pages: FactoryContent = {
       items: [
         { q: "¿Sustituye a las personas?", a: "No. La automatización asume los traslados, el control de los tiempos y las anotaciones; las personas pasan al trabajo que una máquina no hace. El taller produce más con las mismas personas: la página de economía lo calcula." },
         { q: "¿Se puede conservar la línea antigua?", a: "Normalmente sí. Los baños se quedan y reciben sensores de temperatura y nivel; la grúa, un accionamiento y un sensor de posición; el rectificador, una interfaz. Es una reforma, no una línea nueva." },
-        { q: "¿Y si fallan la red o el servidor?", a: "Nexus Edge funciona en las instalaciones, no en la nube: el taller no depende de internet. Un nodo pasa a un estado seguro cuando su servidor deja de responder: el nodo de control, por ejemplo, pone el ventilador a toda velocidad y avisa con el zumbador. Los pulsadores rojos y el modo manual funcionan sin servidor, y el historial muestra después qué pasó." },
+        { q: "¿Y si fallan la red o el servidor?", a: "Rasbora funciona en las instalaciones, no en la nube: el taller no depende de internet. Un nodo pasa a un estado seguro cuando su servidor deja de responder: el nodo de control, por ejemplo, pone el ventilador a toda velocidad y avisa con el zumbador. Los pulsadores rojos y el modo manual funcionan sin servidor, y el historial muestra después qué pasó." },
         { q: "¿Cuánto tiempo se para la línea por la reforma?", a: "Los sensores se instalan en uno o dos días por línea. Lo más largo es la automatización de la grúa: conviene prever una semana, mejor en una parada planificada." },
         { q: "¿Por dónde empezar?", a: "Por las mediciones: la zona con más horas manuales y unas semanas de datos antes de decidir nada. La calculadora da el orden de magnitud." },
         { q: "¿Por qué no automatizar también el colgado?", a: "Existen robots para colgar piezas, pero con lotes pequeños de piezas variadas se amortizan en 10-15 años (Products Finishing). La línea se amortiza ya; el colgado lo hará cuando crezcan los lotes." },
@@ -237,7 +237,7 @@ export const pages: FactoryContent = {
     method: {
       title: "Cómo calculamos",
       text: [
-        "Calculamos desde el lado del empleador, porque la inversión y el ahorro son suyos. Para cada operación tomamos los minutos que lleva a mano, los que quedan con Nexus Edge y cuántas veces al mes ocurre con los volúmenes del taller. La diferencia son las horas que asume la automatización; las multiplicamos por lo que cuesta al empleador una hora de trabajo. Frente a ese ahorro están la inversión (el equipo y el trabajo del integrador) y los costes corrientes.",
+        "Calculamos desde el lado del empleador, porque la inversión y el ahorro son suyos. Para cada operación tomamos los minutos que lleva a mano, los que quedan con Rasbora y cuántas veces al mes ocurre con los volúmenes del taller. La diferencia son las horas que asume la automatización; las multiplicamos por lo que cuesta al empleador una hora de trabajo. Frente a ese ahorro están la inversión (el equipo y el trabajo del integrador) y los costes corrientes.",
         "Los volúmenes del taller de la demo: un bastidor cada 48 minutos día y noche (unos 30 bastidores y 1200 piezas al día), el CNC en dos turnos los días laborables. La tarifa: {rate} € por hora de trabajo en la industria (Destatis, 2025), todo lo que un empleador paga por una hora, el salario bruto y sus cotizaciones. Para comparar: el salario bruto de un trabajador cualificado es de {gross} € al mes, y un puesto a jornada completa de 160 horas cuesta al empleador unos {post} €. Los minutos por operación son estimaciones nuestras; en la calculadora se pueden cambiar, igual que los volúmenes y la tarifa. La demo ejecuta estos procesos acelerados (los minutos se vuelven segundos para que el visitante vea el movimiento); las cifras de esta página son las de un taller real.",
       ],
     },

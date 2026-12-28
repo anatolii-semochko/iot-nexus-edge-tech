@@ -5,6 +5,7 @@
 import Site from "../layouts/Site.astro";
 import ClaimRows from "../components/ClaimRows.astro";
 import { Image } from "astro:assets";
+import { aiControl } from "../i18n/ai-control";
 import { localizePath, type Locale } from "../i18n/config";
 import { integrations } from "../i18n/integrations";
 import type { CapStatus } from "../i18n/capabilities";
@@ -86,6 +87,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
           <p class="lead">{c.ai.lead}</p>
           <ClaimRows items={c.ai.limits} status={c.status} locale={locale} />
           <a class="more-link" href={go("/docs/ai/")}>{c.ai.more}</a>
+          <a class="more-link" href={go("/ai-control/")}>{aiControl(locale).hero.eyebrow}</a>
         </div>
         <Image src={aiPic} alt={c.ai.alt} widths={[440, 880]} sizes="(max-width: 900px) 90vw, 460px" class="pic side-pic" />
       </div>

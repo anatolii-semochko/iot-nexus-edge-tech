@@ -12,6 +12,7 @@ import { demoLink } from "../lib/demo";
 import { linkParts } from "../lib/linkText";
 import Site from "../layouts/Site.astro";
 import CompanyCards from "../components/CompanyCards.astro";
+import { aiControl } from "../i18n/ai-control";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import { libraryItems } from "../lib/library";
@@ -254,9 +255,10 @@ const jsonLd = [
       <a class="shot-link split-img" href={go("/docs/ai/")}><img src={shot("ai-assistant", "light")} {...sizeOf(shot("ai-assistant", "light"))} alt={h.shots.assistant} class="shot" loading="lazy" /></a>
       <div class="split-text">
         <div class="eyebrow">{h.aiEyebrow}</div>
-        <h2><a class="title-link" href={go("/docs/ai/")}>{h.aiTitle}</a></h2>
+        <h2><a class="title-link" href={go("/ai-control/")}>{h.aiTitle}</a></h2>
         <p class="lead">{h.aiLead}</p>
         <ul class="points">{h.aiPoints.map((p) => <li>{p}</li>)}</ul>
+        <a class="more-link" href={go("/ai-control/")}>{aiControl(locale).more}</a>
       </div>
     </div>
   </section>

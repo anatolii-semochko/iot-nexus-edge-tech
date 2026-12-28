@@ -32,7 +32,7 @@ const DISABLED = [
   "DE_CASE", "GERMAN_SPELLER_RULE",
 ];
 // words the speller doesn't know but the site means (product names, units, terms)
-const KNOWN = /^(Nexus|Edge|EdgeX|MQTT|CAN|ESP32|STM32|Raspberry|Pi|Wh|kWh|kW|W|CO2|AI|ШІ|DNP|WEM|Ledger|Dashboard|Pagefind|MiniSearch|Modbus|RS-485|OPC|UA|LoRa|Zigbee|Starlight|Siesta|Demo|Day|Overcast|Rainy|Sunny|Thunderstorm|Moonlight|Sunrise|Sunset|Planted|Aquascape|Discus|Calm|Tank|Raw|Smooth|Fit|Max|Total|Wh\/D|PWM|ШІМ|GPIO|DIN|NVMe|SSD|USB|PoE|Wi-Fi|Bluetooth|BLE|OTA|JSON|API|UI|LED|UV|pH|EC|NO3|NH4|O2|COP|EER|SG-Ready|LED-|Semochko|Семочко|Анатолій)$/i;
+const KNOWN = /^(Nexus|Rasbora|OWASP|Edge|EdgeX|MQTT|CAN|ESP32|STM32|Raspberry|Pi|Wh|kWh|kW|W|CO2|AI|ШІ|DNP|WEM|Ledger|Dashboard|Pagefind|MiniSearch|Modbus|RS-485|OPC|UA|LoRa|Zigbee|Starlight|Siesta|Demo|Day|Overcast|Rainy|Sunny|Thunderstorm|Moonlight|Sunrise|Sunset|Planted|Aquascape|Discus|Calm|Tank|Raw|Smooth|Fit|Max|Total|Wh\/D|PWM|ШІМ|GPIO|DIN|NVMe|SSD|USB|PoE|Wi-Fi|Bluetooth|BLE|OTA|JSON|API|UI|LED|UV|pH|EC|NO3|NH4|O2|COP|EER|SG-Ready|LED-|Semochko|Семочко|Анатолій)$/i;
 
 /** Every string under an object, with its path. */
 const strings = (obj, at = "", out = []) => {
@@ -64,6 +64,7 @@ const MODULES = [
   ["light-dose", "/src/i18n/aquarium/dose.ts", "lightDose"],
   ["renovators", "/src/i18n/renovators/index.ts", "renovators"],
   ["companies", "/src/i18n/companies.ts", "companies"],
+  ["ai-control", "/src/i18n/ai-control/index.ts", "aiControl"],
 ];
 const texts = Object.fromEntries(langs.map((l) => [l, []]));
 for (const [name, file, fn] of MODULES) {

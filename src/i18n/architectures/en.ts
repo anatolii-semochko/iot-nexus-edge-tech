@@ -440,7 +440,7 @@ export const en: ArchitecturesContent = {
         paragraphs: [
           "Every object - a device, a node, a process - has its rights by role: a guest, a viewer, an operator, an administrator, and the groups. The same model covers the machines: an interface acts as the user chosen for it, an AI assistant has its access levels per kind of work, an MCP client holds a token stored only as a hash.",
         ],
-        see: [{ label: "The path of a command", to: "/architectures/controller/#command" }],
+        see: [{ label: "The path of a command", to: "/architectures/controller/#command" }, { label: "AI under control", to: "/ai-control/" }],
       },
       {
         id: "outside-writes",

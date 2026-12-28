@@ -440,7 +440,7 @@ export const es: ArchitecturesContent = {
         paragraphs: [
           "Cada objeto - un dispositivo, un nodo, un proceso - tiene sus permisos por función: invitado, observador, operador, administrador, y los grupos. El mismo modelo cubre a las máquinas: una interfaz actúa como el usuario elegido para ella, un asistente de IA tiene niveles de acceso por tipo de trabajo, un cliente MCP usa un token que solo se guarda como hash.",
         ],
-        see: [{ label: "El camino de una orden", to: "/architectures/controller/#command" }],
+        see: [{ label: "El camino de una orden", to: "/architectures/controller/#command" }, { label: "IA bajo control", to: "/ai-control/" }],
       },
       {
         id: "outside-writes",

@@ -870,6 +870,16 @@ card goes to the page.
   to "The plant today") and `hero-aquarium` (Planted Aquascape) - 1080 wide,
   3:4, the sidebar closed (the frame's step clicks `.header-toggler`), dark.
 
+## AI under control (`/ai-control/`, 2026-12-28)
+
+How the AI assistant's access to the equipment is limited: three principles, seven layers (a picture | text each), one
+advice's way through them, how to start, what it doesn't guarantee, sources. `views/AiControl.astro`, texts
+`i18n/ai-control/`, pictures `assets/pictures/ai-control/` (the library's `tech/ai-control`; renders `aic-*`). The
+numbers are the code's - a change there changes the page: the proposals' expiry (nexus-edge `AI_PROPOSAL_*`), the
+aquarium's config rules (`controlConfig.ts`, `co2Config.ts`, `dosingConfig.ts`), the CO2 lease (60 s) and its process'
+tick (2 s). The anchors are the layers' ids - don't rename them. Linked from Home, Platform (06), Integrations,
+`/architectures/network-security/#rights`, the footer.
+
 ## The two audience pages and their presentations (2026-12-27 - 12-28)
 
 The offer to companies as two pages, each also a PDF:

@@ -142,6 +142,7 @@ export const en: PlatformContent = {
       visual: "roles",
       alt: "The Roles page: what each role may see and change",
       links: [
+        { label: "AI under control", to: "/ai-control/" },
         { label: "Integrations and AI", to: "/integrations/" },
         { label: "Roles in the demo", to: "/docs/getting-started/roles/" },
         { label: "The AI assistant in the docs", to: "/docs/ai/" },

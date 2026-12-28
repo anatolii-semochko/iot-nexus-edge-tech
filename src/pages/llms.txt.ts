@@ -18,6 +18,7 @@ export const GET: APIRoute = ({ site }) => {
     `- [Integrations and AI](${url("/integrations/")}): outside services, the business's systems, roles, the AI assistant from installation to servicing, MCP; each claim marked live, possible or planned`,
     `- [A system for your equipment](${url("/your-equipment/")}): modernising old machines, upgrading working ones, adapters, one system over scattered ones, sites from scratch; example estimates (a compressor, an injection moulding machine, a boiler room) and how a project goes`,
     `- [Platform](${url("/platform/")}): ${s.platform.lead}`,
+    `- [AI under control](${url("/ai-control/")}): the seven layers between the AI assistant and the equipment - roles, Off / Confirm / Auto, proposals that expire and are checked again, value limits, manual control, the node's own shut-off, the log - and what they do not guarantee`,
     `- [Solutions](${url("/solutions/")}): ${s.solutions.lead}`,
     `- [Hardware](${url("/hardware/")}): ${s.solutions.hardware.lead[0]}`,
     `- [Aquarium systems](${url("/solutions/aquarium/")}): every service of a planted tank, the physical build, the light by Wh per day, a year of autonomy`,

@@ -395,6 +395,10 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   `vite.config.mjs` `linkPreview` writes the og / twitter tags), `favicon.ico` (16 / 32 / 48) and
   `apple-touch-icon.png` (180) from the 3D logo; `og:image` / `twitter:image` in `layouts/Site.astro` and in
   Starlight's `head` (astro.config.mjs) - absolute, by `SITE_URL`.
+- The name (2026-12-28): Rasbora, earlier Nexus Edge. The Caddyfile sends the other domains to the new ones in one
+  step, the path kept: `LEGACY_SITE_DOMAINS`, `LEGACY_DEMO_DOMAINS`, `LEGACY_STATS_DOMAINS`, `LEGACY_REDIRECT_CODE`
+  (302 while a move is checked, then 301) in `deploy.env`; unset - nothing is redirected. The presentations' old
+  file names (`nexus-edge-*.pdf`) redirect too. Kept at least 180 days for the search engines.
 - Search engines (2026-10-31): closed unless `PUBLIC_SEARCH_INDEXING=on`
   (`src/lib/indexing.ts`) - `robots.txt` Disallow, a robots `noindex` meta
   on every page (Starlight's too, `astro.config.mjs` `head`), no sitemap

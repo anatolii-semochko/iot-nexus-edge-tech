@@ -30,7 +30,7 @@ export const en: AiControlContent = {
   layers: {
     eyebrow: "Seven layers",
     title: "What stands between the AI and a valve",
-    lead: "A request passes the layers one after another. You set the first three; the system takes care of the rest.",
+    lead: "A request passes the layers one after another. You set the first four; the system takes care of the rest.",
     items: [
       {
         id: "sees",
@@ -76,11 +76,11 @@ export const en: AiControlContent = {
         id: "range",
         title: "The limits of a change",
         text: [
-          "Every setting has its limits, written in the process's package. The server refuses a value outside them - from the AI, from a person, and in Auto as well.",
-          "The aquarium shows how: 250 °C instead of 25 simply won't get through.",
+          "There are two. The first are written in the process's package and hold for everyone: a heater threshold of 250 °C instead of 25 is refused in any mode. They are wide and cut off the absurd.",
+          "The second you set yourself, and only for the AI: from, to, the largest step in one change, or \"not for the AI\". For discus, say: the heater between 24 and 30 °C, 1 °C at a time, and hands off the pH threshold.",
         ],
         points: [
-          "Daily water change - 50 % at most",
+          "The aquarium package's limits: daily water change - 50 % at most",
           "The heater's threshold - 0 to 40 °C",
           "The pH at which CO2 is shut off - 4 to 9",
           "One fertilizer's dose - 1000 ml a day at most",
@@ -138,7 +138,7 @@ export const en: AiControlContent = {
     rows: [
       ["Roles", "May the AI configure this aquarium", "The aquarium isn't in its role"],
       ["Level", "Off, Confirm or Auto for settings", "Off: it can only explain in words"],
-      ["Limits", "A CO2 target of 0 to 100 mg/L", "250 instead of 25: the server refuses"],
+      ["Limits", "Your limits for the AI - say, up to 30 mg/L", "35 instead of 25: the server refuses"],
       ["A person", "The card \"20 → 25\" and the reason", "You rejected it, or a day has passed"],
       ["Second check", "The pH and the alarms now", "The pH has dropped: the card asks again"],
       ["The process", "The pH, the CO2 window, the safety rules", "The pH is under its threshold: the valve stays shut"],
@@ -159,8 +159,8 @@ export const en: AiControlContent = {
     eyebrow: "To be honest",
     title: "What this doesn't guarantee",
     cards: [
-      { title: "The AI can be wrong within the limits", text: "A package's limits are wide: they cut off absurd values, not merely poor ones. Whether 25 mg/L suits your fish is for you to decide." },
-      { title: "Auto has no narrower limits for your site yet", text: "Today the limits are the same for a person and the AI. With Auto on settings it could change the safety thresholds too, within the package's limits." },
+      { title: "The AI can be wrong within the limits", text: "Whether 25 mg/L suits your fish is for you to decide. The narrower the limits you gave it, the cheaper its mistake." },
+      { title: "Narrow limits don't set themselves", text: "Until you set them, the AI has only the package's wide ones. Set them before you switch Auto on. They cover settings, not one-off commands." },
       { title: "\"Accept\" is easy to press unread", text: "People tend to agree with a machine. The card shows the reason and the difference, but it can't read them for you." },
       { title: "This is not a functional safety system", text: "The emergency stop, relief valves and the protection of people must be separate and work without Rasbora." },
     ],

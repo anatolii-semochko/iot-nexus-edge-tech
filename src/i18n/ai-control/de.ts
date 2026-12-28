@@ -30,7 +30,7 @@ export const de: AiControlContent = {
   layers: {
     eyebrow: "Sieben Ebenen",
     title: "Was zwischen der KI und einem Ventil steht",
-    lead: "Eine Anfrage durchläuft die Ebenen nacheinander. Die ersten drei stellen Sie ein, um den Rest kümmert sich das System.",
+    lead: "Eine Anfrage durchläuft die Ebenen nacheinander. Die ersten vier stellen Sie ein, um den Rest kümmert sich das System.",
     items: [
       {
         id: "sees",
@@ -76,11 +76,11 @@ export const de: AiControlContent = {
         id: "range",
         title: "Die Grenzen einer Änderung",
         text: [
-          "Jede Einstellung hat ihre Grenzen, sie stehen im Paket des Prozesses. Einen Wert außerhalb lehnt der Server ab - von der KI, von einem Menschen und auch bei Auto.",
-          "Am Aquarium sieht man es gut: 250 °C statt 25 kommen hier einfach nicht durch.",
+          "Es gibt zwei. Die ersten stehen im Paket des Prozesses und gelten für alle: Eine Heizschwelle von 250 °C statt 25 wird in jedem Modus abgelehnt. Sie sind weit und halten Unsinn ab.",
+          "Die zweiten setzen Sie selbst, und nur für die KI: von, bis, der größte Schritt pro Änderung oder \"nicht für die KI\". Für Diskusfische etwa: Heizung zwischen 24 und 30 °C, höchstens 1 °C auf einmal, und Finger weg von der pH-Schwelle.",
         ],
         points: [
-          "Täglicher Wasserwechsel - höchstens 50 %",
+          "Die Grenzen des Aquarium-Pakets: täglicher Wasserwechsel - höchstens 50 %",
           "Schaltschwelle der Heizung - 0 bis 40 °C",
           "pH-Wert, bei dem CO2 abgeschaltet wird - 4 bis 9",
           "Dosis eines Düngers - höchstens 1000 ml am Tag",
@@ -138,7 +138,7 @@ export const de: AiControlContent = {
     rows: [
       ["Rollen", "Darf die KI dieses Aquarium einstellen", "Das Aquarium steht nicht in ihrer Rolle"],
       ["Stufe", "Off, Confirm oder Auto für Einstellungen", "Off: Sie kann es nur in Worten erklären"],
-      ["Grenzen", "CO2-Zielwert von 0 bis 100 mg/l", "250 statt 25: Der Server lehnt ab"],
+      ["Grenzen", "Ihre Grenzen für die KI - etwa bis 30 mg/l", "35 statt 25: Der Server lehnt ab"],
       ["Mensch", "Die Karte \"20 → 25\" und die Begründung", "Sie haben abgelehnt, oder ein Tag ist vorbei"],
       ["Zweite Prüfung", "pH-Wert und Alarme jetzt", "Der pH-Wert ist gefallen: Die Karte fragt noch einmal"],
       ["Prozess", "pH-Wert, CO2-Zeitfenster, Sicherheitsregeln", "pH-Wert unter der Schwelle: Das Ventil bleibt zu"],
@@ -159,8 +159,8 @@ export const de: AiControlContent = {
     eyebrow: "Ehrlich gesagt",
     title: "Was das nicht garantiert",
     cards: [
-      { title: "Die KI kann sich innerhalb der Grenzen irren", text: "Die Grenzen eines Pakets sind weit: Sie halten unsinnige Werte ab, nicht bloß ungünstige. Ob 25 mg/l zu Ihren Fischen passen, entscheiden Sie." },
-      { title: "Engere Grenzen für Ihre Anlage gibt es bei Auto noch nicht", text: "Heute gelten für Mensch und KI dieselben Grenzen. Mit Auto für Einstellungen könnte sie auch die Sicherheitsschwellen ändern, innerhalb der Grenzen des Pakets." },
+      { title: "Die KI kann sich innerhalb der Grenzen irren", text: "Ob 25 mg/l zu Ihren Fischen passen, entscheiden Sie. Je enger die Grenzen, die Sie ihr geben, desto billiger ihr Fehler." },
+      { title: "Enge Grenzen setzen sich nicht von selbst", text: "Solange Sie keine setzen, gelten für die KI nur die weiten des Pakets. Setzen Sie sie, bevor Sie Auto einschalten. Sie gelten für Einstellungen, nicht für einzelne Befehle." },
       { title: "\"Annehmen\" ist schnell ungelesen geklickt", text: "Menschen neigen dazu, einer Maschine zuzustimmen. Die Karte zeigt Begründung und Unterschied, lesen müssen Sie selbst." },
       { title: "Das ist kein System der funktionalen Sicherheit", text: "Not-Halt, Sicherheitsventile und der Schutz von Personen müssen getrennt sein und ohne Rasbora funktionieren." },
     ],

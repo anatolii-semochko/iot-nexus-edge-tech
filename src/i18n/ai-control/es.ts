@@ -30,7 +30,7 @@ export const es: AiControlContent = {
   layers: {
     eyebrow: "Siete niveles",
     title: "Qué hay entre la IA y una válvula",
-    lead: "Una petición pasa los niveles uno tras otro. Los tres primeros los ajusta usted; del resto se encarga el sistema.",
+    lead: "Una petición pasa los niveles uno tras otro. Los cuatro primeros los ajusta usted; del resto se encarga el sistema.",
     items: [
       {
         id: "sees",
@@ -76,11 +76,11 @@ export const es: AiControlContent = {
         id: "range",
         title: "Los límites de un cambio",
         text: [
-          "Cada ajuste tiene sus límites, escritos en el paquete del proceso. El servidor rechaza un valor fuera de ellos, venga de la IA o de una persona, y también en Auto.",
-          "En el acuario se ve bien: 250 °C en vez de 25 sencillamente no pasan.",
+          "Hay dos. Los primeros están escritos en el paquete del proceso y valen para todos: un umbral del calentador de 250 °C en vez de 25 se rechaza en cualquier modo. Son amplios y frenan lo absurdo.",
+          "Los segundos los pone usted, y solo para la IA: desde, hasta, el mayor paso en un cambio o «no para la IA». Para unos discos, por ejemplo: el calentador entre 24 y 30 °C, 1 °C cada vez, y el umbral de pH ni tocarlo.",
         ],
         points: [
-          "Cambio de agua diario: 50 % como máximo",
+          "Los límites del paquete del acuario: cambio de agua diario, 50 % como máximo",
           "Umbral del calentador: de 0 a 40 °C",
           "pH al que se corta el CO2: de 4 a 9",
           "Dosis de un fertilizante: 1000 ml al día como máximo",
@@ -138,7 +138,7 @@ export const es: AiControlContent = {
     rows: [
       ["Roles", "Si la IA puede ajustar este acuario", "El acuario no está en su rol"],
       ["Nivel", "Off, Confirm o Auto para los ajustes", "Off: solo puede explicarlo con palabras"],
-      ["Límites", "Objetivo de CO2 de 0 a 100 mg/l", "250 en vez de 25: el servidor lo rechaza"],
+      ["Límites", "Sus límites para la IA, por ejemplo hasta 30 mg/l", "35 en vez de 25: el servidor lo rechaza"],
       ["Persona", "La tarjeta «20 → 25» y el motivo", "Usted la rechazó o ya pasó un día"],
       ["Segunda comprobación", "El pH y las alarmas ahora", "El pH ha bajado: la tarjeta vuelve a preguntar"],
       ["Proceso", "El pH, el horario del CO2, las reglas de seguridad", "El pH está bajo el umbral: la válvula sigue cerrada"],
@@ -159,8 +159,8 @@ export const es: AiControlContent = {
     eyebrow: "Con franqueza",
     title: "Lo que esto no garantiza",
     cards: [
-      { title: "La IA puede equivocarse dentro de los límites", text: "Los límites de un paquete son amplios: frenan los valores absurdos, no los simplemente malos. Si 25 mg/l les convienen a sus peces lo decide usted." },
-      { title: "En Auto aún no hay límites más estrechos para su instalación", text: "Hoy los límites son los mismos para una persona y para la IA. Con Auto en los ajustes también podría cambiar los umbrales de seguridad, dentro de los límites del paquete." },
+      { title: "La IA puede equivocarse dentro de los límites", text: "Si 25 mg/l les convienen a sus peces lo decide usted. Cuanto más estrechos sean los límites que le dé, más barato saldrá su error." },
+      { title: "Los límites estrechos no se ponen solos", text: "Mientras no los fije, para la IA solo rigen los del paquete, que son amplios. Fíjelos antes de activar Auto. Valen para los ajustes, no para las órdenes sueltas." },
       { title: "«Aceptar» se pulsa fácilmente sin leer", text: "Tendemos a dar la razón a la máquina. La tarjeta muestra el motivo y la diferencia, pero no puede leerlos por usted." },
       { title: "Esto no es un sistema de seguridad funcional", text: "La parada de emergencia, las válvulas de seguridad y la protección de las personas deben ser independientes y funcionar sin Rasbora." },
     ],

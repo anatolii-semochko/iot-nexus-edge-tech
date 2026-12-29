@@ -27,7 +27,7 @@ denselben Blöcken - seinen Gruppen:
 - **der Speicher** - die Behälter mit niedrigster und höchster Temperatur und
   Volumen: die Wärme, von der ein Gebäude zehren kann;
 - **die Verbraucher** - Gebläsekonvektor oder Heizgerät jedes Raums mit
-  Nennleistung, Sollwert und Zeitplan; der eigene Zähler einer Einheit für die
+  Nennleistung und Sollwert; der eigene Zähler einer Einheit für die
   Rechnung des Mieters.
 
 Jeder ist verknüpft mit **Grid Connection** (die Preise), **Weather Node** (die
@@ -100,7 +100,7 @@ Sätzen: das Wetter, die Preise, warum diese Strategie.
 
 ![Die Einstellungen eines Heizsystems](screen:config-heating)
 
-Sollwert und Zeitplan eines Raums, die Priorität einer Wärmepumpe, das Band der
+Sollwert eines Raums, die Priorität einer Wärmepumpe, das Band der
 Speicher, der Modus - in den **Einstellungen** des Prozesses des Gebäudes
 (Prozesse -> seine Heizung -> die Schaltfläche Prozesseinstellungen); die
 Strategie - beim Planer oder mit der Wahl Fixed / Cheapest / Balanced auf

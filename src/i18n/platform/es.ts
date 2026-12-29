@@ -6,9 +6,9 @@ export const es: PlatformContent = {
   diagramTitle: "El recorrido de un valor",
   diagramLead: "En un extremo del bus, un ordenador de la clase Raspberry Pi; en el otro, nodos con sus dispositivos (en la imagen, agrupados en acuarios). Un valor recorre cinco pasos y después lo leen a la vez todos los que lo necesitan. Pulse un paso para leer sobre él en detalle.",
   steps: [
-    { title: "Dispositivos", text: "Sensores y actuadores, físicos o simulados", to: "/your-equipment/" },
+    { title: "Dispositivos", text: "Sensores y actuadores, físicos o simulados", to: "#devices" },
     { title: "Nodos", text: "Controladores en el bus: STM32, ESP32", to: "#node" },
-    { title: "Buses", text: "CAN, MQTT", to: "#node-bus" },
+    { title: "Buses", text: "CAN, CANopen, Modbus RTU / TCP, MQTT", to: "#node-bus" },
     { title: "Pasarela", text: "EdgeX Foundry y el device-service", to: "#gateway" },
     { title: "Bus de eventos", text: "Cada valor y cada comando, en vivo", to: "#bus" },
   ],
@@ -35,6 +35,44 @@ export const es: PlatformContent = {
       "En ese mismo instante cambia la cifra en el Panel del operador, el valor entra en la historia y la orden en el registro con su autor; y el asistente de IA, si se le pregunta, ve lo mismo que la persona.",
     ],
   },
+  devices: {
+    eyebrow: "01 / Campo - los dispositivos",
+    title: "Los dispositivos: qué mide y qué actúa",
+    lead: "Un dispositivo es una medida o una acción: la temperatura del agua, la presión de un depósito, el relé de una bomba. Los sensores y actuadores se conectan a un nodo; los equipos con controlador propio, directamente al bus. En el sistema todos se ven igual: un rol, un valor, una unidad y una hora.",
+    parts: [
+      {
+        id: "sense",
+        title: "Los sensores cuentan lo que pasa",
+        text: [
+          "Temperatura, humedad, presión, nivel, caudal, pH, corriente, potencia: cada sensor convierte algo real en un número. Una cámara también es un sensor: la IA mira la imagen y lo que encuentra pasa a ser una lectura más.",
+          "Un número solo dice poco, así que el sistema sabe más de cada sensor: dónde está, en qué unidad mide, qué valores son normales para él y cuándo respondió por última vez. Si un sensor calla o marca algo imposible, se ve, y ningún proceso trabaja con una cifra inventada.",
+        ],
+        built: [{ label: "El catálogo de dispositivos", to: "/library/#device" }, { label: "pH, conductividad, nivel", to: "/solutions/aquarium/water-quality/" }, "Presión, caudal, potencia", { label: "Cámara con IA", to: "/library/#node" }],
+        alt: "Sobre una plataforma: un manómetro en una tubería, una sonda en un vaso de agua, un contador de energía y una cámara en su trípode",
+      },
+      {
+        id: "act",
+        title: "Los actuadores hacen el trabajo",
+        text: [
+          "Un relé, una bomba, una válvula, un calentador, una lámpara, un motor. Unos solo tienen dos estados, encendido y apagado; otros aceptan un número: brillo, velocidad, consigna.",
+          "Una orden no significa que haya ocurrido algo. Por eso, siempre que se puede, el sistema tiene al lado una medida: la corriente de la bomba, la potencia de un canal de luz, el caudal de la tubería. Si la orden salió y no hay corriente, una persona se entera enseguida y no a la mañana siguiente.",
+        ],
+        built: [{ label: "El catálogo de dispositivos", to: "/library/#device" }, "Válvulas, motores, calentadores", { label: "Bombas dosificadoras", to: "/solutions/aquarium/fertilizers/" }, { label: "Luz: canales y potencia", to: "/solutions/aquarium/light/" }],
+        alt: "Sobre una plataforma: una bomba, una válvula motorizada en una tubería, una bomba dosificadora con su botella y una lámpara sobre una planta",
+      },
+      {
+        id: "ready",
+        title: "Equipos que ya tienen su controlador",
+        text: [
+          "Un contador, un inversor, un variador de frecuencia, una bomba de calor, un PLC. Ya traen su propia electrónica y no hace falta cambiarla: el sistema se conecta a su interfaz, lee los valores y, si está permitido, escribe consignas. La protección propia de la máquina sigue siendo suya.",
+          "Si no hay controlador o su protocolo es cerrado, se coloca al lado un nodo con sensores y relés. Así entra en el sistema también una máquina antigua.",
+        ],
+        built: [{ label: "Modbus RTU / TCP", to: "/protocols/modbus/#equipment" }, { label: "CANopen", to: "/protocols/can/#canopen" }, { label: "Un PLC bajo Rasbora", to: "/protocols/opcua/#plc" }, { label: "Máquinas antiguas", to: "/your-equipment/" }],
+        alt: "Sobre una plataforma: un compresor con pantalla, un variador con su motor, un PLC en un armario pequeño y una bomba de calor",
+      },
+    ],
+    twin: { text: "Cada dispositivo puede ser físico o simulado.", label: "Cómo funciona el gemelo", to: "#node-twin" },
+  },
   sections: [
     {
       id: "gateway",
@@ -42,7 +80,7 @@ export const es: PlatformContent = {
       title: "Cada dispositivo entra por una sola puerta",
       text: [
         "Cada fabricante tiene su protocolo, y cada protocolo sus manías. Si la lógica de control sabe por qué cable habla cada dispositivo, cualquier cambio de equipo obliga a reescribir la lógica. Por eso Rasbora tiene una sola puerta, y lo que la cruza se ve siempre igual: un dispositivo, su valor, la hora, la unidad.",
-        "Bajo esa puerta está EdgeX Foundry, la plataforma abierta para el edge que acoge la Linux Foundation (LF Edge), sin atarse a ningún fabricante, procesador ni sistema operativo. Los buses los atiende nuestro propio device-service en Go: CAN mediante SocketCAN, una interfaz de red corriente de Linux, y MQTT para los nodos inalámbricos. Cada bus se conecta por una única interfaz de transporte, así que el siguiente bus es un paquete más, no reescribir el núcleo.",
+        "Bajo esa puerta está EdgeX Foundry, la plataforma abierta para el edge que acoge la Linux Foundation (LF Edge), sin atarse a ningún fabricante, procesador ni sistema operativo. Los buses los atiende nuestro propio device-service en Go: CAN mediante SocketCAN, una interfaz de red corriente de Linux, Modbus RTU y TCP para contadores, inversores y controladores, y MQTT para los nodos inalámbricos. Cada bus se conecta por una única interfaz de transporte, así que el siguiente bus es un paquete más, no reescribir el núcleo.",
         "Por la misma puerta entra el mundo que rodea la instalación: los precios del mercado eléctrico, la previsión del tiempo, el calendario de festivos. Para un proceso, el precio de mañana es un valor como la temperatura del agua.",
       ],
       points: [

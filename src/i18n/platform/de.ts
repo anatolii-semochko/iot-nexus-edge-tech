@@ -6,9 +6,9 @@ export const de: PlatformContent = {
   diagramTitle: "Der Weg eines Werts",
   diagramLead: "An einem Ende des Busses steht ein Rechner der Raspberry-Pi-Klasse, am anderen sitzen Knoten mit ihren Geräten (im Bild zu Aquarien gruppiert). Ein Wert durchläuft fünf Schritte, danach lesen ihn alle, die ihn brauchen, gleichzeitig. Klicken Sie auf einen Schritt, um mehr darüber zu lesen.",
   steps: [
-    { title: "Geräte", text: "Sensoren und Aktoren - physisch oder simuliert", to: "/your-equipment/" },
+    { title: "Geräte", text: "Sensoren und Aktoren - physisch oder simuliert", to: "#devices" },
     { title: "Knoten", text: "Steuerungen am Bus: STM32, ESP32", to: "#node" },
-    { title: "Busse", text: "CAN, MQTT", to: "#node-bus" },
+    { title: "Busse", text: "CAN, CANopen, Modbus RTU / TCP, MQTT", to: "#node-bus" },
     { title: "Gateway", text: "EdgeX Foundry und der Device-Service", to: "#gateway" },
     { title: "Ereignisbus", text: "Jeder Wert und jeder Befehl - live", to: "#bus" },
   ],
@@ -35,6 +35,44 @@ export const de: PlatformContent = {
       "Im selben Augenblick ändert sich die Zahl im Dashboard des Bedieners, der Wert landet in der Historie, der Befehl im Protokoll mit seinem Urheber - und der KI-Assistent sieht auf Nachfrage dasselbe wie der Mensch.",
     ],
   },
+  devices: {
+    eyebrow: "01 / Feld - die Geräte",
+    title: "Die Geräte: was misst und was handelt",
+    lead: "Ein Gerät ist eine Messung oder eine Handlung: die Wassertemperatur, der Druck im Kessel, das Relais einer Pumpe. Sensoren und Aktoren hängen an einem Knoten, Anlagen mit eigenem Controller direkt am Bus. Im System sehen alle gleich aus: Rolle, Wert, Einheit und Zeit.",
+    parts: [
+      {
+        id: "sense",
+        title: "Sensoren zeigen, was geschieht",
+        text: [
+          "Temperatur, Feuchte, Druck, Füllstand, Durchfluss, pH, Strom, Leistung: Jeder Sensor macht aus etwas Wirklichem eine Zahl. Auch eine Kamera ist ein Sensor: Die KI sieht sich das Bild an, und was sie erkennt, wird zu einem weiteren Messwert.",
+          "Eine Zahl allein sagt wenig. Deshalb weiß das System zu jedem Sensor mehr: wo er sitzt, in welcher Einheit er misst, welche Werte für ihn normal sind und wann er zuletzt geantwortet hat. Verstummt ein Sensor oder zeigt er Unmögliches, sieht man das, und kein Prozess regelt nach einer erfundenen Zahl.",
+        ],
+        built: [{ label: "Der Gerätekatalog", to: "/library/#device" }, { label: "pH, Leitfähigkeit, Füllstand", to: "/solutions/aquarium/water-quality/" }, "Druck, Durchfluss, Leistung", { label: "KI-Kamera", to: "/library/#node" }],
+        alt: "Auf einer Plattform: ein Manometer am Rohr, eine Sonde im Wasserglas, ein Energiezähler und eine Kamera auf dem Stativ",
+      },
+      {
+        id: "act",
+        title: "Aktoren erledigen die Arbeit",
+        text: [
+          "Ein Relais, eine Pumpe, ein Ventil, eine Heizung, eine Leuchte, ein Motor. Manche kennen nur Ein und Aus, andere nehmen eine Zahl an: Helligkeit, Drehzahl, Sollwert.",
+          "Ein Befehl heißt noch nicht, dass etwas geschehen ist. Wo es geht, stellt das System ihm deshalb eine Messung zur Seite: den Strom der Pumpe, die Leistung eines Lichtkanals, den Durchfluss im Rohr. Ist der Befehl raus und es fließt kein Strom, erfährt es ein Mensch sofort und nicht erst am nächsten Morgen.",
+        ],
+        built: [{ label: "Der Gerätekatalog", to: "/library/#device" }, "Ventile, Motoren, Heizungen", { label: "Dosierpumpen", to: "/solutions/aquarium/fertilizers/" }, { label: "Licht: Kanäle und Leistung", to: "/solutions/aquarium/light/" }],
+        alt: "Auf einer Plattform: eine Pumpe, ein Motorventil am Rohr, eine Dosierpumpe mit Flasche und eine Leuchte über einer Pflanze",
+      },
+      {
+        id: "ready",
+        title: "Anlagen, die schon einen Controller haben",
+        text: [
+          "Ein Zähler, ein Wechselrichter, ein Frequenzumrichter, eine Wärmepumpe, eine SPS. Sie bringen ihre eigene Elektronik mit, und die muss niemand austauschen: Das System nutzt ihre Schnittstelle, liest die Werte und schreibt Sollwerte, wo es erlaubt ist. Der eigene Schutz der Maschine bleibt bei ihr.",
+          "Gibt es keinen Controller oder ist sein Protokoll verschlossen, kommt ein Knoten mit Sensoren und Relais daneben. So gehört auch eine alte Maschine zum System.",
+        ],
+        built: [{ label: "Modbus RTU / TCP", to: "/protocols/modbus/#equipment" }, { label: "CANopen", to: "/protocols/can/#canopen" }, { label: "Eine SPS unter Rasbora", to: "/protocols/opcua/#plc" }, { label: "Alte Maschinen", to: "/your-equipment/" }],
+        alt: "Auf einer Plattform: ein Kompressor mit Bildschirm, ein Frequenzumrichter mit Motor, eine SPS im kleinen Schrank und eine Wärmepumpe",
+      },
+    ],
+    twin: { text: "Jedes Gerät kann physisch oder simuliert sein.", label: "So arbeitet der Zwilling", to: "#node-twin" },
+  },
   sections: [
     {
       id: "gateway",
@@ -42,7 +80,7 @@ export const de: PlatformContent = {
       title: "Jedes Gerät kommt durch eine Tür",
       text: [
         "Jeder Hersteller hat sein Protokoll, und jedes Protokoll seine Eigenheiten. Weiß die Steuerung, über welchen Draht welches Gerät spricht, wird jeder Austausch der Ausrüstung zum Neuschreiben der Logik. Darum hat Rasbora eine Tür, und was sie passiert, sieht danach immer gleich aus: ein Gerät, sein Wert, die Zeit, die Einheit.",
-        "Unter dieser Tür liegt EdgeX Foundry, die offene Edge-Plattform unter dem Dach der Linux Foundation (LF Edge), an keinen Hersteller, keinen Prozessor und kein Betriebssystem gebunden. Die Busse bedient unser eigener Device-Service in Go: CAN über SocketCAN - eine gewöhnliche Netzwerkschnittstelle von Linux - und MQTT für die drahtlosen Knoten. Jeder Bus hängt an einer einzigen Transportschnittstelle, also ist der nächste Bus ein weiteres Paket und kein Umbau des Kerns.",
+        "Unter dieser Tür liegt EdgeX Foundry, die offene Edge-Plattform unter dem Dach der Linux Foundation (LF Edge), an keinen Hersteller, keinen Prozessor und kein Betriebssystem gebunden. Die Busse bedient unser eigener Device-Service in Go: CAN über SocketCAN - eine gewöhnliche Netzwerkschnittstelle von Linux, Modbus RTU und TCP für Zähler, Wechselrichter und Steuerungen und MQTT für die drahtlosen Knoten. Jeder Bus hängt an einer einzigen Transportschnittstelle, also ist der nächste Bus ein weiteres Paket und kein Umbau des Kerns.",
         "Durch dieselbe Tür kommt auch die Welt um den Standort: die Börsenpreise für Strom, die Wettervorhersage, der Feiertagskalender. Für einen Prozess ist der Preis von morgen ein Wert wie die Wassertemperatur.",
       ],
       points: [

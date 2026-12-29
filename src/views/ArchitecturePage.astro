@@ -39,10 +39,13 @@ const pictures: Record<ArchPageKey, ImageMetadata> = {
 };
 const go = (to: string) => localizePath(to, locale);
 const f = c.figures;
+// the picture in the title block (`.title-row`, global.css), not a wide one under it (2026-12-29, the user)
+const inTitle = page === "network-security";
 ---
 <Site locale={locale} path={`/architectures/${page}/`} title={c.title} description={c.description}>
   <section class="dark page-hero">
-    <div class="wrap hero">
+    <div class:list={["wrap", { "title-row": inTitle }]}>
+      <div class:list={["hero", { "hero-text": inTitle }]}>
       <a class="back" href={go("/architectures/")}>&larr; {c.back}</a>
       <div class="eyebrow">{c.eyebrow}</div>
       <h1>{c.h1}</h1>
@@ -51,11 +54,13 @@ const f = c.figures;
         <span class="toc-head">{c.contents}</span>
         {c.sections.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
       </nav>
+      </div>
+      {inTitle && <Image src={pictures[page]} alt={c.pictureAlt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" />}
     </div>
   </section>
-  <section class="section">
+  {!inTitle && <section class="section">
     <div class="wrap"><Image src={pictures[page]} alt={c.pictureAlt} widths={[720, 1080, 1440, 1800]} sizes="(max-width: 1200px) 94vw, 1100px" class="pic" /></div>
-  </section>
+  </section>}
   {c.sections.map((s, i) => (
     <section id={s.id} class={`section top${i % 2 ? "" : " blueprint"}`}>
       <div class="wrap stack">

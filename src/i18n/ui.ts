@@ -178,8 +178,9 @@ const en = {
           text: [
             "Wired nodes share one CAN bus: two twisted wires through a whole building, hundreds of metres, dozens of nodes. CAN was made for cars - it shrugs off electrical noise, checks every frame and lets the most important message through first. On the computer it is an ordinary Linux network interface (SocketCAN) behind a small USB-CAN adapter.",
             "Wireless nodes - ESP32 on Wi-Fi - speak MQTT to the platform's broker. On the computer a device service of our own (EdgeX Foundry has none for CAN) turns every frame and every message into the same thing: a value of a device, with its node, its time and its unit. From there on, the platform doesn't care which wire - or which air - it came by.",
+            "Ready equipment needs no node: meters, inverters and controllers connect over Modbus (RS-485 or Ethernet), and CANopen machines join the CAN bus. Towards the outside, for a SCADA or an MES, the system itself speaks OPC UA and Sparkplug B.",
           ],
-          built: ["CAN 2.0, SocketCAN", "USB-CAN adapter", "MQTT over Wi-Fi", "EdgeX device service (Go)"],
+          built: [{ label: "CAN 2.0, SocketCAN", to: "/protocols/can/" }, { label: "CANopen", to: "/protocols/can/#canopen" }, { label: "Modbus RTU / TCP", to: "/protocols/modbus/" }, { label: "RS-485", to: "/protocols/modbus/#rs485" }, { label: "MQTT over Wi-Fi", to: "/protocols/mqtt/" }, { label: "USB-CAN adapter", to: "/protocols/can/#equipment" }, { label: "Outwards: OPC UA", to: "/protocols/opcua/" }, { label: "Outwards: Sparkplug B", to: "/protocols/mqtt/#sparkplug" }, { label: "EdgeX device service (Go)", to: "#gateway" }],
           alt: "Nodes tapped onto one orange CAN cable with glowing messages travelling to the computer; a wireless node sending over Wi-Fi",
         },
         {
@@ -216,7 +217,7 @@ const en = {
       ["AI", "OpenAI, Anthropic, local models (Ollama, LM Studio, vLLM), MCP"],
     ],
     nextTitle: "Where it goes next",
-    next: ["Several buses at once - the structure allows it, not built yet", "An automated test suite beyond the unit tests", "More industries in the demo: a paint shop, an open field, a greenhouse"],
+    next: ["NMEA 2000: Rasbora as a node on a yacht's CAN bus", "An automated test suite beyond the unit tests", "More industries in the demo: a paint shop, an open field, a greenhouse"],
     guide: "The platform in the guide",
   },
   solutions: {
@@ -631,8 +632,9 @@ const es: UiStrings = {
           text: [
             "Los nodos cableados comparten un bus CAN: dos hilos trenzados por todo un edificio, cientos de metros, decenas de nodos. CAN se hizo para los coches - ignora el ruido eléctrico, comprueba cada trama y deja pasar primero el mensaje más importante. En el ordenador es una interfaz de red Linux corriente (SocketCAN) tras un pequeño adaptador USB-CAN.",
             "Los nodos inalámbricos - ESP32 por Wi-Fi - hablan MQTT con el broker de la plataforma. En el ordenador, un device service propio (EdgeX Foundry no tiene uno para CAN) convierte cada trama y cada mensaje en lo mismo: un valor de un dispositivo, con su nodo, su hora y su unidad. A partir de ahí a la plataforma le da igual por qué cable - o por qué aire - llegó.",
+            "Los equipos ya hechos no necesitan nodo: contadores, inversores y controladores se conectan por Modbus (RS-485 o Ethernet), y las máquinas con CANopen, al bus CAN. Hacia fuera, para un SCADA o un MES, el propio sistema habla OPC UA y Sparkplug B.",
           ],
-          built: ["CAN 2.0, SocketCAN", "Adaptador USB-CAN", "MQTT por Wi-Fi", "EdgeX device service (Go)"],
+          built: [{ label: "CAN 2.0, SocketCAN", to: "/protocols/can/" }, { label: "CANopen", to: "/protocols/can/#canopen" }, { label: "Modbus RTU / TCP", to: "/protocols/modbus/" }, { label: "RS-485", to: "/protocols/modbus/#rs485" }, { label: "MQTT por Wi-Fi", to: "/protocols/mqtt/" }, { label: "Adaptador USB-CAN", to: "/protocols/can/#equipment" }, { label: "Hacia fuera: OPC UA", to: "/protocols/opcua/" }, { label: "Hacia fuera: Sparkplug B", to: "/protocols/mqtt/#sparkplug" }, { label: "EdgeX device service (Go)", to: "#gateway" }],
           alt: "Nodos conectados a un cable CAN naranja con mensajes luminosos viajando al ordenador; un nodo inalámbrico transmite por Wi-Fi",
         },
         {
@@ -669,7 +671,7 @@ const es: UiStrings = {
       ["IA", "OpenAI, Anthropic, modelos locales (Ollama, LM Studio, vLLM), MCP"],
     ],
     nextTitle: "Hacia dónde va",
-    next: ["Varios buses a la vez - la estructura lo permite, aún no está construido", "Pruebas automatizadas más allá de las unitarias", "Más sectores en la demo: un taller de pintura, un campo abierto, un invernadero"],
+    next: ["NMEA 2000: Rasbora como nodo en el bus CAN de un yate", "Pruebas automatizadas más allá de las unitarias", "Más sectores en la demo: un taller de pintura, un campo abierto, un invernadero"],
     guide: "La plataforma en la guía",
   },
   // Solutions - English until the light article is approved
@@ -1086,8 +1088,9 @@ const de: UiStrings = {
           text: [
             "Verkabelte Knoten teilen sich einen CAN-Bus: zwei verdrillte Adern durch ein ganzes Gebäude, Hunderte Meter, Dutzende Knoten. CAN wurde für Autos gemacht - es steckt elektrische Störungen weg, prüft jeden Frame und lässt die wichtigste Nachricht zuerst durch. Auf dem Rechner ist es eine gewöhnliche Linux-Netzwerkschnittstelle (SocketCAN) hinter einem kleinen USB-CAN-Adapter.",
             "Drahtlose Knoten - ESP32 im WLAN - sprechen MQTT mit dem Broker der Plattform. Auf dem Rechner macht ein eigener Device-Service (EdgeX Foundry hat keinen für CAN) aus jedem Frame und jeder Nachricht dasselbe: einen Wert eines Geräts, mit seinem Knoten, seiner Zeit und seiner Einheit. Ab da ist es der Plattform egal, über welchen Draht - oder durch welche Luft - er kam.",
+            "Fertige Anlagen brauchen keinen Knoten: Zähler, Wechselrichter und Steuerungen kommen über Modbus dazu (RS-485 oder Ethernet), Maschinen mit CANopen hängen am CAN-Bus. Nach außen, zu SCADA oder MES, spricht das System selbst OPC UA und Sparkplug B.",
           ],
-          built: ["CAN 2.0, SocketCAN", "USB-CAN-Adapter", "MQTT über WLAN", "EdgeX Device-Service (Go)"],
+          built: [{ label: "CAN 2.0, SocketCAN", to: "/protocols/can/" }, { label: "CANopen", to: "/protocols/can/#canopen" }, { label: "Modbus RTU / TCP", to: "/protocols/modbus/" }, { label: "RS-485", to: "/protocols/modbus/#rs485" }, { label: "MQTT über WLAN", to: "/protocols/mqtt/" }, { label: "USB-CAN-Adapter", to: "/protocols/can/#equipment" }, { label: "Nach außen: OPC UA", to: "/protocols/opcua/" }, { label: "Nach außen: Sparkplug B", to: "/protocols/mqtt/#sparkplug" }, { label: "EdgeX Device-Service (Go)", to: "#gateway" }],
           alt: "Knoten an einem orangefarbenen CAN-Kabel, leuchtende Nachrichten laufen zum Rechner; ein drahtloser Knoten sendet über WLAN",
         },
         {
@@ -1124,7 +1127,7 @@ const de: UiStrings = {
       ["KI", "OpenAI, Anthropic, lokale Modelle (Ollama, LM Studio, vLLM), MCP"],
     ],
     nextTitle: "Wie es weitergeht",
-    next: ["Mehrere Busse gleichzeitig - die Struktur erlaubt es, noch nicht gebaut", "Automatisierte Tests über die Unit-Tests hinaus", "Mehr Branchen in der Demo: eine Lackiererei, ein offenes Feld, ein Gewächshaus"],
+    next: ["NMEA 2000: Rasbora als Knoten am CAN-Bus einer Yacht", "Automatisierte Tests über die Unit-Tests hinaus", "Mehr Branchen in der Demo: eine Lackiererei, ein offenes Feld, ein Gewächshaus"],
     guide: "Die Plattform im Handbuch",
   },
   // Solutions - English until the light article is approved
@@ -1546,8 +1549,9 @@ const uk: UiStrings = {
           text: [
             "Дротові вузли ділять одну шину CAN: два скручені дроти через усю будівлю, сотні метрів, десятки вузлів. CAN зробили для автомобілів - вона не зважає на електричні завади, перевіряє кожен кадр і першим пропускає найважливіше повідомлення. На комп'ютері це звичайний мережевий інтерфейс Linux (SocketCAN) за невеликим USB-CAN адаптером.",
             "Бездротові вузли - ESP32 по Wi-Fi - говорять з брокером платформи по MQTT. На комп'ютері власний device service (для CAN в EdgeX Foundry його немає) перетворює кожен кадр і кожне повідомлення на одне й те саме: значення пристрою з його вузлом, часом і одиницею. Далі платформі байдуже, яким дротом - чи яким повітрям - воно прийшло.",
+            "Готовому обладнанню вузол не потрібен: лічильники, інвертори й контролери під'єднуються по Modbus (RS-485 або Ethernet), а машини з CANopen - до шини CAN. Назовні, для SCADA чи MES, система сама говорить OPC UA і Sparkplug B.",
           ],
-          built: ["CAN 2.0, SocketCAN", "USB-CAN адаптер", "MQTT по Wi-Fi", "EdgeX device service (Go)"],
+          built: [{ label: "CAN 2.0, SocketCAN", to: "/protocols/can/" }, { label: "CANopen", to: "/protocols/can/#canopen" }, { label: "Modbus RTU / TCP", to: "/protocols/modbus/" }, { label: "RS-485", to: "/protocols/modbus/#rs485" }, { label: "MQTT по Wi-Fi", to: "/protocols/mqtt/" }, { label: "USB-CAN адаптер", to: "/protocols/can/#equipment" }, { label: "Назовні: OPC UA", to: "/protocols/opcua/" }, { label: "Назовні: Sparkplug B", to: "/protocols/mqtt/#sparkplug" }, { label: "EdgeX device service (Go)", to: "#gateway" }],
           alt: "Вузли на одному помаранчевому кабелі CAN, світні повідомлення біжать до комп'ютера; бездротовий вузол шле по Wi-Fi",
         },
         {
@@ -1584,7 +1588,7 @@ const uk: UiStrings = {
       ["ШІ", "OpenAI, Anthropic, локальні моделі (Ollama, LM Studio, vLLM), MCP"],
     ],
     nextTitle: "Куди далі",
-    next: ["Кілька шин одночасно - структура це дозволяє, ще не збудовано", "Автоматичні тести понад модульні", "Більше галузей у демо: фарбувальний цех, відкрите поле, теплиця"],
+    next: ["NMEA 2000: Rasbora як вузол на шині CAN яхти", "Автоматичні тести понад модульні", "Більше галузей у демо: фарбувальний цех, відкрите поле, теплиця"],
     guide: "Платформа в документації",
   },
   solutions: {

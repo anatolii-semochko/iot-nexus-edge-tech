@@ -9,6 +9,7 @@ import RoleGlyph from "../components/architectures/RoleGlyph.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { architectures } from "../i18n/architectures";
 import type { CapStatus } from "../i18n/capabilities";
+import securityPic from "../assets/pictures/architectures/arch-security.webp";
 import hubPic from "../assets/pictures/architectures/arch-hub.webp";
 
 interface Props {
@@ -80,6 +81,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   <section id="security" class="blueprint section top">
     <div class="wrap stack">
       <a class="role link wide" href={go(c.security.link.to)}>
+        <Image src={securityPic} alt="" widths={[200, 400]} sizes="200px" class="sec-pic" />
         <span class="role-text">
           <span class="eyebrow">{c.security.eyebrow}</span>
           <strong class="big">{c.security.title}</strong>
@@ -116,7 +118,8 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
      whole (the border and the arrow mark it, the arrow moves on hover - transform only) */
   .roles { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
   .role { display: grid; grid-template-columns: 120px minmax(0, 1fr) 16px; gap: 20px; align-items: center; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: #2b3846; text-decoration: none; line-height: 1.6; }
-  .role.wide { grid-template-columns: minmax(0, 1fr) 16px; padding: 22px 24px; }
+  .role.wide { grid-template-columns: 200px minmax(0, 1fr) 16px; gap: 24px; padding: 18px 24px; }
+  :global(.sec-pic) { display: block; width: 100%; height: auto; }
   .role-text { display: flex; flex-direction: column; gap: 4px; }
   .role-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
   .role-head strong, .role .big { color: var(--text); font-size: 17px; }
@@ -131,6 +134,8 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
     .role { grid-template-columns: minmax(0, 1fr) 16px; gap: 8px 10px; padding: 12px 14px; }
     .role :global(.glyph) { grid-column: 1; width: 96px; height: 61px; }
     .role .role-text { grid-column: 1; }
+    .role.wide { grid-template-columns: minmax(0, 1fr) 16px; gap: 8px 10px; padding: 12px 14px; }
+    .role :global(.sec-pic) { grid-column: 1; width: 150px; }
     .role .go { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
   }
 </style>

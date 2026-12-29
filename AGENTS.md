@@ -290,6 +290,7 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   The title block with a picture has one standard (2026-12-29, the user: the text leads): `.title-row` >
   `.hero-text` + `img.hero-pic` (or a block of pictures), 440 px at most on the right, under the text below
   1100 px. Outside it: Home (the pictures under the text), the author's portrait.
+  `/architectures/network-security/` uses it too; the other architecture pages keep the wide picture under the title.
 - `src/lib/library.ts` - the Library from the CORE repo
   (`NEXUS_EDGE_PATH`/devices): `library.json`, the kind by folder,
   `node.yaml` supports / devices by role, `docs/README.md` (marked); the
@@ -955,6 +956,9 @@ The offer to companies as two pages, each also a PDF:
   `DownloadDeck.astro` shows the button with the file's size.
 - Linked from: the footer (`i18n/companies.ts`), Hardware, small cards low on Home (`CompanyCards.astro` - not at its
   top and not on Solutions, the user: the platform comes first), `/your-equipment/` and the aquarium pages.
+- `/your-equipment/` itself is the first card of that group and the first of its footer links ("Equipment owners", 2026-12-29); the
+  Platform's step "Devices" leads to that page's own block `#devices` (`i18n/platform` `devices`, pictures `dev-*.webp`), as "Nodes" to `#node`.
+  A chip under a node's or a device's part is a word or a link (`PfChip`).
 - `/solutions/aquarium/light-dose/` goes on after the article: how the software and the light node do it, where to
   start (`LightDoseWays.astro`, `i18n/aquarium/dose.ts`).
 

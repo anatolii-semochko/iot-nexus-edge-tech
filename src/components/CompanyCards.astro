@@ -1,10 +1,11 @@
 ---
-// The two audience pages as small cards low on the home page (2026-12-28, the user: the big ones at its top outweighed
-// the platform itself).
+// The audience pages as small cards low on the home page (2026-12-28, the user: the big ones at its top outweighed
+// the platform itself), the owners of equipment first (2026-12-29).
 import { Image } from "astro:assets";
 import { localizePath, type Locale } from "../i18n/config";
 import { companies } from "../i18n/companies";
 import makersPic from "../assets/pictures/aquariums-island-3d.png";
+import retrofit from "../assets/pictures/equipment-retrofit-3d.png";
 import gate from "../assets/pictures/renovators/gate.png";
 
 interface Props {
@@ -13,6 +14,7 @@ interface Props {
 const { locale } = Astro.props;
 const c = companies(locale);
 const cards = [
+  { ...c.owners, to: "/your-equipment/", pic: retrofit },
   { ...c.makers, to: "/solutions/aquarium/for-makers/", pic: makersPic },
   { ...c.renovators, to: "/your-equipment/for-renovators/", pic: gate },
 ];
@@ -29,11 +31,11 @@ const cards = [
 
 <style>
   .companies-title { margin: 0; font-size: 26px; }
-  .companies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .companies { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .company { flex-direction: row; align-items: center; gap: 18px; padding: 14px 18px 14px 14px; }
-  :global(.company-pic) { flex: 0 0 150px; width: 150px; height: 100px; object-fit: cover; border-radius: 8px; }
+  :global(.company-pic) { flex: 0 0 110px; width: 110px; height: 92px; object-fit: cover; border-radius: 8px; }
   .company-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .company h3 { font-size: 18px; }
-  @media (max-width: 900px) { .companies { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 1100px) { .companies { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 480px) { .company { gap: 14px; } :global(.company-pic) { flex-basis: 96px; width: 96px; height: 80px; } }
 </style>

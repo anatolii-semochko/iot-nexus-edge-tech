@@ -69,6 +69,7 @@ const MODULES = [
   ["sizing", "/src/i18n/sizing/index.ts", "sizing"],
   ["factory-work", "/src/i18n/factory/index.ts", "factoryWork"],
   ["heating", "/src/i18n/heating/index.ts", "heating"],
+  ["platform", "/src/i18n/platform/index.ts", "platformPage"],
 ];
 const texts = Object.fromEntries(langs.map((l) => [l, []]));
 for (const [name, file, fn] of MODULES) {

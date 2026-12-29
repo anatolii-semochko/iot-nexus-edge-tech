@@ -24,15 +24,15 @@ const media = "/media/control-unit";
 ---
 <Site locale={locale} path={CONTROL_UNIT_PATH} title={p.title} description={p.description} ogImage={files["../assets/control-unit/rcb-iso.webp"]?.default}>
   <section class="dark page-hero">
-    <div class="wrap hero-row">
-      <div class="hero">
+    <div class="wrap title-row">
+      <div class="hero-text">
         <div class="eyebrow"><a class="title-link" href={localizePath("/hardware/", locale)}>{p.eyebrow}</a></div>
         <h1>{p.title}</h1>
         <p class="lead">{p.lead}</p>
       </div>
       {pic(p.heroImage) && (
         <figure class="hero-pic">
-          <Image src={pic(p.heroImage)!} alt={p.heroImage.alt} widths={[480, 960]} sizes="(max-width: 760px) 90vw, 480px" loading="eager" />
+          <Image src={pic(p.heroImage)!} alt={p.heroImage.alt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" loading="eager" />
           {p.heroImage.caption && <figcaption>{p.heroImage.caption}</figcaption>}
         </figure>
       )}
@@ -246,9 +246,6 @@ const media = "/media/control-unit";
 <style>
   .page-hero { padding: 48px 0; }
   section.section { padding: 40px 0; }
-  .hero-row { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center; }
-  .hero { flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
-  .hero-pic { flex: 0 1 480px; margin: 0; }
   .hero-pic :global(img) { width: 100%; height: auto; border-radius: var(--radius); background: #fff; }
   figure { margin: 0; }
   figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); }

@@ -46,7 +46,7 @@ const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fe
 ---
 <Site locale={locale} path="/solutions/aquarium/" title={a.title} description={a.description} ogImage={aquariumsPic}>
   <section class="dark page-hero">
-    <div class="wrap hero-row">
+    <div class="wrap title-row">
       <div class="hero-text">
         <div class="eyebrow"><a class="title-link" href={go("/solutions/")}>{a.eyebrow}</a></div>
         <h1>{a.title}</h1>
@@ -61,7 +61,7 @@ const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fe
           <a href={makers}>{a.toc.partners}</a>
         </nav>
       </div>
-      <Image src={aquariumsPic} alt={picAlt(locale, "aquariums")} widths={[440, 880]} sizes="(max-width: 900px) 80vw, 440px" class="hero-pic" loading="eager" />
+      <Image src={aquariumsPic} alt={picAlt(locale, "aquariums")} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" />
     </div>
   </section>
 
@@ -249,10 +249,6 @@ const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fe
 </Site>
 
 <style>
-  .page-hero { padding: 64px 0; }
-  .hero-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
-  .hero-text { flex: 1 1 520px; display: flex; flex-direction: column; gap: 16px; }
-  :global(.hero-pic) { width: 100%; max-width: 440px; height: auto; border-radius: var(--radius); }
   .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
   .toc a { padding: 6px 14px; border: 1px solid var(--line-dark-strong); border-radius: 999px; text-decoration: none; color: var(--soft-on-dark); font-size: 15px; }
   @media (hover: hover) { .toc a:hover { color: var(--amber); border-color: var(--amber); } }

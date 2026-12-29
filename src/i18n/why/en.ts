@@ -1,10 +1,10 @@
 import type { WhyContent } from "./types";
 
 export const en: WhyContent = {
-  title: "Why Nexus Edge",
+  title: "Why Rasbora",
   description:
-    "Why Nexus Edge exists: the problem with a zoo of isolated controllers, the requirements, what existed and why it didn't fit, the decisions behind the platform and what they gave.",
-  eyebrow: "Why Nexus Edge",
+    "Why Rasbora exists: the problem with a zoo of isolated controllers, the requirements, what existed and why it didn't fit, the decisions behind the platform and what they gave.",
+  eyebrow: "Why Rasbora",
   lead: "An engineering answer to a practical problem: the problem, the requirements, the options that existed, the decisions made - and what they gave.",
   toc: { problem: "The problem", requirements: "Requirements", options: "What existed", decisions: "Decisions", results: "What it gave", next: "What's next" },
   problem: {
@@ -23,9 +23,9 @@ export const en: WhyContent = {
     ],
     closing: [
       "The systems on the market didn't give me that. Home automation could not run a complex system of industrial devices; the rest were limited in what they did, closed in their architecture or capped by it. So I decided to build my own platform - flexible and open to extension.",
-      "I put every end device on one network of cheap STM32 and ESP32 nodes. I brought every control point into one place and connected the outside services there too: prices, weather, calendars. On top I built one system able to serve it all - for the person, the interface, the simulator, the control processes and the AI. That is how Nexus Edge was born.",
+      "I put every end device on one network of cheap STM32 and ESP32 nodes. I brought every control point into one place and connected the outside services there too: prices, weather, calendars. On top I built one system able to serve it all - for the person, the interface, the simulator, the control processes and the AI. That is how Rasbora was born.",
     ],
-    signature: "Anatolii Semochko, author of Nexus Edge",
+    signature: "Anatolii Semochko, author of Rasbora",
     alt: "A house cut open: a controller for every system, cables tangled between them, the owner scratching his head",
   },
   requirements: {

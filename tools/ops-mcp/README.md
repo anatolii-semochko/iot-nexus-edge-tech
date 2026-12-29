@@ -1,15 +1,15 @@
 # nexus-edge-ops - the operations MCP server
 
-An MCP server (stdio) for operating the Nexus Edge site and demo: the demo
-stack on this machine and the server behind nexus-edge.tech. It runs on
+An MCP server (stdio) for operating the Rasbora site and demo: the demo
+stack on this machine and the server behind rasbora.org. It runs on
 the operator's machine; the server is reached over SSH with the
 operator's key (BatchMode - never a password prompt).
 
 Typed tools only - there is no free shell. A tool either reads, or makes
 one narrow operational change (marked `destructiveHint`). Changes to the
 system itself - a process's config, a command, a water test, a
-calibration - go through the instance's own Nexus Edge MCP server
-(`<origin>/api/mcp`, nexus-edge AGENTS.md "MCP server"): audited
+calibration - go through the instance's own Rasbora MCP server
+(`<origin>/api/mcp`, Rasbora AGENTS.md "MCP server"): audited
 proposals under that instance's access levels.
 
 ## Tools
@@ -23,7 +23,7 @@ proposals under that instance's access levels.
 | `ops_restart` | `docker restart` of named containers | yes |
 | `ops_db_query` | one SELECT / WITH / EXPLAIN / SHOW / TABLE / VALUES in a READ ONLY transaction with a timeout, CSV | - |
 | `ops_db_schema` | the tables with row estimates, or a table's columns and indexes | - |
-| `ops_api_get` | a GET to the Nexus Edge API inside the api container as the internal service (the token never leaves the target) | - |
+| `ops_api_get` | a GET to the Rasbora API inside the api container as the internal service (the token never leaves the target) | - |
 | `ops_edgex_keeper` | EdgeX core-keeper keys: read (decoded) or write a value | on write |
 | `ops_http_check` | from this machine: status, time, redirect, TLS days left | - |
 | `ops_site_crawl` | the link check: crawls a site's pages, checks links, images, styles, scripts and `#anchors`; external on request | - |

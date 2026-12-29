@@ -6,7 +6,7 @@ import type { ImageMetadata } from "astro";
 import type { EquipmentKey } from "../i18n/protocols/types";
 import umg604 from "../assets/equipment/janitza-umg-604-pro.webp";
 import umg96 from "../assets/equipment/janitza-umg-96-pa.webp";
-import controlNode from "../assets/equipment/nexus-edge-control-node.webp";
+import controlNode from "../assets/equipment/rasbora-control-node.webp";
 import wago837 from "../assets/equipment/wago-750-837.webp";
 import ignitionOpcua from "../assets/equipment/ignition-opcua.webp";
 import ignitionSparkplug from "../assets/equipment/ignition-sparkplug.webp";
@@ -36,7 +36,7 @@ export const EQUIPMENT: Record<EquipmentKey, EquipmentModel> = {
   tripower: { name: "SMA Sunny Tripower 10.0", maker: "SMA Solar Technology AG", speaks: ["Modbus TCP", "SunSpec"], url: "https://www.sma.de/en/products/solarinverters/sunny-tripower-80-100", library: "node-pv-inverter", demo: true, photo: tripower },
   mgate: { name: "Moxa MGate MB3170", maker: "Moxa Inc.", speaks: ["Modbus RTU / ASCII", "Modbus TCP"], url: "https://www.moxa.com/en/products/industrial-edge-connectivity/protocol-gateways/modbus-tcp-gateways/mgate-mb3170-mb3270-series", demo: false, figure: "gateway" },
   openplc: { name: "OpenPLC Runtime", maker: "Autonomy Logic", speaks: ["Modbus TCP", "IEC 61131-3"], url: "https://autonomylogic.com/", library: "process-drying-oven", demo: true, figure: "plc" },
-  controlNode: { name: "Raspberry Control Board", maker: "Nexus Edge", speaks: ["CAN 2.0", "CANopen"], url: "/hardware/control-unit/", library: "node-control-node", demo: false, own: true, photo: controlNode },
+  controlNode: { name: "Raspberry Control Board", maker: "Rasbora", speaks: ["CAN 2.0", "CANopen"], url: "/hardware/control-unit/", library: "node-control-node", demo: false, own: true, photo: controlNode },
   pcanUsb: { name: "PEAK PCAN-USB", maker: "PEAK-System Technik GmbH", speaks: ["CAN 2.0 A / B", "USB"], url: "https://www.peak-system.com/products/hardware/external-pc-interfaces/pcan-usb/", demo: false, figure: "adapter" },
   wago837: { name: "WAGO 750-837", maker: "WAGO GmbH & Co. KG", speaks: ["CANopen", "IEC 61131-3"], url: "https://www.wago.com/global/plcs-%E2%80%93-controllers/controller-canopen/p/750-837", demo: false, photo: wago837 },
   ignition: { name: "Ignition + MQTT Engine", maker: "Inductive Automation, Cirrus Link", speaks: ["MQTT", "Sparkplug B"], url: "https://inductiveautomation.com/ignition/", demo: false, figure: "scada" },

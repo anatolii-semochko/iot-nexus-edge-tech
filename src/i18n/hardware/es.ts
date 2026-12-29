@@ -8,8 +8,8 @@ export const es: HardwareContent = {
     stm32: {
       title: "Nodos STM32",
       description:
-        "Microcontroladores STM32 en Nexus Edge: el precio, la familia, las interfaces, la memoria en el chip, las placas Blue Pill y Black Pill, las especificaciones y las hojas de datos - los nodos del bus CAN.",
-      lead: "STM32 es la familia de microcontroladores Arm Cortex-M de 32 bits de STMicroelectronics: más de mil modelos, desde un chip de alrededor de un euro hasta uno de 550 MHz con megabytes de memoria - de grado industrial, fabricados durante años. En Nexus Edge son los nodos del bus CAN.",
+        "Microcontroladores STM32 en Rasbora: el precio, la familia, las interfaces, la memoria en el chip, las placas Blue Pill y Black Pill, las especificaciones y las hojas de datos - los nodos del bus CAN.",
+      lead: "STM32 es la familia de microcontroladores Arm Cortex-M de 32 bits de STMicroelectronics: más de mil modelos, desde un chip de alrededor de un euro hasta uno de 550 MHz con megabytes de memoria - de grado industrial, fabricados durante años. En Rasbora son los nodos del bus CAN.",
       hero: [
         { key: "blue-pill", alt: "Una placa Blue Pill - un STM32F103C8 con sus cristales, USB y tiras de pines", caption: "Blue Pill - STM32F103C8" },
         { key: "black-pill", alt: "Una placa Black Pill - un STM32F411 con USB-C, por arriba y por abajo", caption: "Black Pill - STM32F411 / F401" },
@@ -139,7 +139,7 @@ export const es: HardwareContent = {
           "points": [
             "Una Blue Pill o una Black Pill, un programador ST-Link y un cable USB - ese es todo el kit.",
             "Las herramientas son gratuitas: STM32CubeIDE y CubeMX de ST, o PlatformIO, Arduino, Zephyr, FreeRTOS.",
-            "El firmware de Nexus Edge se compila con PlatformIO - el mismo proyecto para una placa de pruebas y para un nodo en una máquina."
+            "El firmware de Rasbora se compila con PlatformIO - el mismo proyecto para una placa de pruebas y para un nodo en una máquina."
           ]
         },
         {
@@ -172,7 +172,7 @@ export const es: HardwareContent = {
         ],
       },
       role: {
-        title: "En Nexus Edge",
+        title: "En Rasbora",
         points: [
           "Firmware propio (PlatformIO): el nodo informa a la plataforma de sus dispositivos, ejecuta sus órdenes - y sigue con su trabajo cuando la plataforma no está.",
           "El bus CAN: cableado y robusto, cientos de metros, muchos nodos en un par de hilos.",
@@ -192,8 +192,8 @@ export const es: HardwareContent = {
     esp32: {
       title: "Nodos ESP32",
       description:
-        "Microcontroladores ESP32 en Nexus Edge: Wi-Fi y Bluetooth en el chip, las interfaces, el uso con batería y en dispositivos móviles, las placas y cámaras, las especificaciones y las hojas de datos - los nodos inalámbricos por MQTT.",
-      lead: "ESP32 es el microcontrolador de Espressif con Wi-Fi y Bluetooth en el chip: un procesador de doble núcleo, cientos de kilobytes de memoria y una radio por unos pocos euros. En Nexus Edge forma los nodos de red por MQTT - donde un cable no llega o no tiene sentido.",
+        "Microcontroladores ESP32 en Rasbora: Wi-Fi y Bluetooth en el chip, las interfaces, el uso con batería y en dispositivos móviles, las placas y cámaras, las especificaciones y las hojas de datos - los nodos inalámbricos por MQTT.",
+      lead: "ESP32 es el microcontrolador de Espressif con Wi-Fi y Bluetooth en el chip: un procesador de doble núcleo, cientos de kilobytes de memoria y una radio por unos pocos euros. En Rasbora forma los nodos de red por MQTT - donde un cable no llega o no tiene sentido.",
       hero: [
         { key: "esp32-devkit", alt: "Una placa de desarrollo ESP32 con el módulo ESP32-WROOM", caption: "ESP32 DevKit" },
         { key: "esp32-s3-cam", alt: "Una placa ESP32-S3 con cámara", caption: "ESP32-S3 con cámara" },
@@ -318,7 +318,7 @@ export const es: HardwareContent = {
         {
           "title": "Una cámara por unos pocos euros",
           "paragraphs": [
-            "La ESP32-CAM une el chip con una cámara OV2640 de 2 MP o una OV3660 de 3 MP, que entrega JPEG directamente. El ESP32-S3 con su PSRAM extra maneja imágenes mayores e incluso un reconocimiento sencillo en el propio chip. En Nexus Edge la cámara toma una foto - con un botón o según un horario - y el analizador de IA la mira y responde."
+            "La ESP32-CAM une el chip con una cámara OV2640 de 2 MP o una OV3660 de 3 MP, que entrega JPEG directamente. El ESP32-S3 con su PSRAM extra maneja imágenes mayores e incluso un reconocimiento sencillo en el propio chip. En Rasbora la cámara toma una foto - con un botón o según un horario - y el analizador de IA la mira y responde."
           ]
         },
         {
@@ -343,7 +343,7 @@ export const es: HardwareContent = {
         ],
       },
       role: {
-        title: "En Nexus Edge",
+        title: "En Rasbora",
         points: [
           "Firmware propio: el nodo se conecta al broker MQTT de la plataforma y sus dispositivos se encuentran por su función.",
           "Inalámbrico - sin bus que tender; el mismo modelo de nodos y dispositivos que en CAN.",
@@ -359,13 +359,13 @@ export const es: HardwareContent = {
     "raspberry-pi": {
       title: "Raspberry Pi o un servidor industrial",
       description:
-        "El ordenador en el que funciona Nexus Edge: desde una placa Raspberry Pi hasta un controlador en carril DIN, un PC industrial y un servidor - las variantes, lo que puede hacer una Raspberry Pi, sus especificaciones y hojas de datos.",
-      lead: "La plataforma misma - la pasarela, los procesos, la base de datos, la interfaz, el asistente de IA - funciona en un ordenador en el sitio: desde una Raspberry Pi de unas decenas de euros hasta un servidor industrial. El mismo Nexus Edge en todos.",
+        "El ordenador en el que funciona Rasbora: desde una placa Raspberry Pi hasta un controlador en carril DIN, un PC industrial y un servidor - las variantes, lo que puede hacer una Raspberry Pi, sus especificaciones y hojas de datos.",
+      lead: "La plataforma misma - la pasarela, los procesos, la base de datos, la interfaz, el asistente de IA - funciona en un ordenador en el sitio: desde una Raspberry Pi de unas decenas de euros hasta un servidor industrial. El mismo Rasbora en todos.",
       hero: [{ key: "rpi4-board", alt: "Una placa Raspberry Pi 4 Model B", caption: "Raspberry Pi 4 Model B" }],
       what: {
         title: "Una Raspberry Pi",
         paragraphs: [
-          "Una Raspberry Pi es un ordenador de placa única del tamaño de una tarjeta: Linux en un procesador Arm de cuatro núcleos, memoria, red y USB en una placa. No es un microcontrolador - ejecuta un sistema operativo completo y, sobre él, Nexus Edge.",
+          "Una Raspberry Pi es un ordenador de placa única del tamaño de una tarjeta: Linux en un procesador Arm de cuatro núcleos, memoria, red y USB en una placa. No es un microcontrolador - ejecuta un sistema operativo completo y, sobre él, Rasbora.",
           "Basta para una casa, una sala de acuarios o un taller: decenas de nodos en el bus, meses de historial, la interfaz en cualquier móvil de la red local. Cuando el sitio crece, la plataforma pasa sin cambios a un hardware mayor.",
         ],
       },
@@ -428,15 +428,15 @@ export const es: HardwareContent = {
         {
           title: "Por qué no solo una Raspberry Pi",
           paragraphs: [
-            "Linux no es un sistema de tiempo real, una tarjeta SD se desgasta con escrituras constantes, un ordenador se reinicia para actualizarse. Por eso en Nexus Edge el ordenador ejecuta la plataforma - el plan, el historial, la interfaz, la IA - y los nodos hacen el trabajo en tiempo real junto a las máquinas y lo siguen haciendo mientras el ordenador se reinicia. Un SSD en lugar de la tarjeta SD y un nodo vigilante a su lado.",
+            "Linux no es un sistema de tiempo real, una tarjeta SD se desgasta con escrituras constantes, un ordenador se reinicia para actualizarse. Por eso en Rasbora el ordenador ejecuta la plataforma - el plan, el historial, la interfaz, la IA - y los nodos hacen el trabajo en tiempo real junto a las máquinas y lo siguen haciendo mientras el ordenador se reinicia. Un SSD en lugar de la tarjeta SD y un nodo vigilante a su lado.",
           ],
         },
         {
           "title": "Cuál elegir",
           "points": [
-            "Una casa o un taller pequeño - una Raspberry Pi 4 o 5 con 4 GB basta para Nexus Edge con unas decenas de nodos.",
+            "Una casa o un taller pequeño - una Raspberry Pi 4 o 5 con 4 GB basta para Rasbora con unas decenas de nodos.",
             "Un sitio mayor con historiales largos y las herramientas de IA - una Raspberry Pi 5 con 8 GB y un SSD NVMe: más rápida, más espacio, sin tarjeta SD que se desgaste.",
-            "Muchos edificios, cientos de nodos, muchas personas a la vez - un PC industrial o un servidor; el mismo Nexus Edge, sin cambios.",
+            "Muchos edificios, cientos de nodos, muchas personas a la vez - un PC industrial o un servidor; el mismo Rasbora, sin cambios.",
             "El trabajo en tiempo real lo hacen los nodos, así que el ordenador se elige por el tamaño de la instalación y su historial, no por la velocidad de las máquinas.",
             "Donde la alimentación puede caer, un SAI o un HAT de respaldo, para que la base de datos se cierre limpiamente."
           ]
@@ -458,7 +458,7 @@ export const es: HardwareContent = {
           "points": [
             "Por defecto ningún puerto abierto a internet - a la instalación se llega desde la red local o por una VPN.",
             "El sistema y las imágenes Docker se actualizan como en cualquier servidor.",
-            "En Nexus Edge - roles y permisos para cada persona, y cada orden en el registro con su autor."
+            "En Rasbora - roles y permisos para cada persona, y cada orden en el registro con su autor."
           ]
         },
       ],
@@ -471,7 +471,7 @@ export const es: HardwareContent = {
         ],
       },
       role: {
-        title: "En Nexus Edge",
+        title: "En Rasbora",
         points: [
           "Toda la pila en contenedores Docker - las mismas imágenes en una Raspberry Pi y en un servidor.",
           "Funciona sin internet: el control se queda en el sitio; los servicios externos (el tiempo, los precios, la IA) se suman encima.",

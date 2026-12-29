@@ -16,12 +16,12 @@ import fs from "node:fs";
 Object.assign(process.env, { ...loadEnv(process.env.NODE_ENV ?? "production", process.cwd(), ""), ...process.env });
 
 const site = process.env.SITE_URL ?? "http://localhost:4321";
-// the docs' sidebar - the user guide's tree in the Nexus Edge repo (scripts/sync-docs.mjs copies its pages)
+// the docs' sidebar - the user guide's tree in the Rasbora repo (scripts/sync-docs.mjs copies its pages)
 const docsSidebar = guideSidebar(path.resolve(process.env.NEXUS_EDGE_PATH ?? "../nexus-edge"));
 // closed to search engines unless PUBLIC_SEARCH_INDEXING is "on" (src/lib/indexing.ts)
 const searchIndexing = process.env.PUBLIC_SEARCH_INDEXING === "on";
 
-// the sitemap's lastmod (2026-12-01, SEO): a guide page's date - its source file's last commit in the Nexus Edge
+// the sitemap's lastmod (2026-12-01, SEO): a guide page's date - its source file's last commit in the Rasbora
 // repo (a language without its own file - the English one's); the site's own pages get none (one date for all would
 // be untrue, and the search engines then ignore lastmod everywhere). No git (or not a checkout) - no dates.
 const corePath = path.resolve(process.env.NEXUS_EDGE_PATH ?? "../nexus-edge");
@@ -69,8 +69,8 @@ export default defineConfig({
   integrations: [
     // Starlight owns the site's i18n (en at the root, es / de / uk prefixed)
     starlight({
-      title: "Nexus Edge",
-      logo: { src: "./src/assets/logo-mark.svg", alt: "Nexus Edge" },
+      title: "Rasbora",
+      logo: { src: "./src/assets/logo-mark.svg", alt: "Rasbora" },
       favicon: "/favicon.svg",
       customCss: ["./src/styles/starlight.css"],
       // the docs search - the site's own in the header (components/SiteSearch.astro), not Pagefind

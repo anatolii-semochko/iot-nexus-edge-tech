@@ -26,7 +26,7 @@ export interface DoseContent {
 const uk: DoseContent = {
   jump: "Як це реалізовано",
   demo: "Подивитися в демо",
-  title: "Як це реалізовано в Nexus Edge",
+  title: "Як це реалізовано в Rasbora",
   lead: "Власник задає одне число - Wh на добу. Програма розкладає його на потужність кожного каналу в кожну хвилину, а вузол світла тримає цю потужність на світлодіодах.",
   softTitle: "У програмі",
   soft: [
@@ -55,7 +55,7 @@ const uk: DoseContent = {
 const en: DoseContent = {
   jump: "How it is done",
   demo: "See it in the demo",
-  title: "How Nexus Edge does it",
+  title: "How Rasbora does it",
   lead: "The owner sets one number: Wh per day. The software spreads it over every channel and every minute, and the light node holds that power on the LEDs.",
   softTitle: "In the software",
   soft: [
@@ -84,7 +84,7 @@ const en: DoseContent = {
 const de: DoseContent = {
   jump: "So ist es umgesetzt",
   demo: "In der Demo ansehen",
-  title: "So setzt Nexus Edge es um",
+  title: "So setzt Rasbora es um",
   lead: "Der Besitzer gibt eine Zahl vor: Wh pro Tag. Die Software verteilt sie auf jeden Kanal und jede Minute, und der Lichtknoten hält diese Leistung an den LEDs.",
   softTitle: "In der Software",
   soft: [
@@ -113,7 +113,7 @@ const de: DoseContent = {
 const es: DoseContent = {
   jump: "Cómo se hace",
   demo: "Verlo en la demo",
-  title: "Cómo lo hace Nexus Edge",
+  title: "Cómo lo hace Rasbora",
   lead: "El dueño fija un solo número: Wh al día. El software lo reparte entre todos los canales y todos los minutos, y el nodo de luz mantiene esa potencia en los LED.",
   softTitle: "En el software",
   soft: [

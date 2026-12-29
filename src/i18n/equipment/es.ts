@@ -3,7 +3,7 @@ import type { EquipmentContent } from "./types";
 export const es: EquipmentContent = {
   title: "Un sistema para su equipo",
   description:
-    "Nexus Edge para el equipo de una empresa: control nuevo para máquinas viejas en lugar de máquinas nuevas, mejoras para las que funcionan, adaptadores para las que no encajan, un sistema sobre los dispersos - o un sitio integrado desde cero.",
+    "Rasbora para el equipo de una empresa: control nuevo para máquinas viejas en lugar de máquinas nuevas, mejoras para las que funcionan, adaptadores para las que no encajan, un sistema sobre los dispersos - o un sitio integrado desde cero.",
   eyebrow: "Su equipo",
   slogan: "Máquinas viejas y nuevas. Sitios simples y complejos. Un solo sistema de control.",
   lead: "Una prensa sin automatización, un compresor con temporizador, una línea donde cada máquina tiene su controlador y nadie ve el conjunto. Sustituirlas es la respuesta cara. Darles un solo sistema de control suele ser la mejor.",
@@ -23,7 +23,7 @@ export const es: EquipmentContent = {
     eyebrow: "La elección",
     title: "Comprar nuevo - o dar al viejo un control nuevo",
     lead: "Una máquina que funciona suele estar sana mecánicamente; lo que le falta es control. Y esa es la parte más barata de sustituir.",
-    head: { what: "", buy: "Equipo nuevo", ours: "Modernización con Nexus Edge" },
+    head: { what: "", buy: "Equipo nuevo", ours: "Modernización con Rasbora" },
     rows: [
       { what: "Inversión", buy: "La máquina entera", ours: "Sensores, nodos y el trabajo - normalmente una fracción" },
       { what: "Plazo", buy: "Semanas o meses de entrega", ours: "Días o semanas, piezas en stock" },
@@ -96,7 +96,7 @@ export const es: EquipmentContent = {
     chain: [
       { title: "Sensores y actuadores", text: "Temperatura, presión, corriente, vibración, nivel; accionamientos, relés, válvulas." },
       { title: "Un nodo", text: "Un nodo STM32 o ESP32 barato con nuestro firmware - o la propia interfaz de la máquina, como Modbus." },
-      { title: "Un solo sistema", text: "Nexus Edge en el sitio: el modelo de cada máquina, sus procesos, su pantalla." },
+      { title: "Un solo sistema", text: "Rasbora en el sitio: el modelo de cada máquina, sus procesos, su pantalla." },
     ],
     gets: [
       { status: "live", text: "Horarios y lazos de control - por hora, por precios, por el tiempo, por el estado de otra máquina." },
@@ -129,5 +129,5 @@ export const es: EquipmentContent = {
     ],
   },
   cta: { title: "Cuéntenos sobre su equipo", lead: "Qué funciona, qué falta, qué debe cambiar - la primera conversación no cuesta nada.", contact: "Escribir un correo", linkedin: "LinkedIn", author: "Sobre el autor" },
-  alt: "Una prensa vieja con sensores nuevos y un pequeño nodo al lado, un rayo tenue de él a un armario de Nexus Edge",
+  alt: "Una prensa vieja con sensores nuevos y un pequeño nodo al lado, un rayo tenue de él a un armario de Rasbora",
 };

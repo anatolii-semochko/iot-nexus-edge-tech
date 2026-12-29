@@ -14,10 +14,10 @@ interface Props {
 const { locale } = Astro.props;
 const s = t(locale);
 const WORDS: Record<string, { search: string; label: string; none: string; loading: string; close: string; home: string }> = {
-  en: { search: "Search", label: "Search the site", none: "Nothing found", loading: "Loading…", close: "Close the search", home: "Nexus Edge" },
-  uk: { search: "Пошук", label: "Пошук по сайту", none: "Нічого не знайдено", loading: "Завантаження…", close: "Закрити пошук", home: "Nexus Edge" },
-  de: { search: "Suchen", label: "Die Website durchsuchen", none: "Nichts gefunden", loading: "Wird geladen…", close: "Suche schließen", home: "Nexus Edge" },
-  es: { search: "Buscar", label: "Buscar en el sitio", none: "No se encontró nada", loading: "Cargando…", close: "Cerrar la búsqueda", home: "Nexus Edge" },
+  en: { search: "Search", label: "Search the site", none: "Nothing found", loading: "Loading…", close: "Close the search", home: "Rasbora" },
+  uk: { search: "Пошук", label: "Пошук по сайту", none: "Нічого не знайдено", loading: "Завантаження…", close: "Закрити пошук", home: "Rasbora" },
+  de: { search: "Suchen", label: "Die Website durchsuchen", none: "Nichts gefunden", loading: "Wird geladen…", close: "Suche schließen", home: "Rasbora" },
+  es: { search: "Buscar", label: "Buscar en el sitio", none: "No se encontró nada", loading: "Cargando…", close: "Cerrar la búsqueda", home: "Rasbora" },
 };
 const w = WORDS[locale] ?? WORDS.en;
 // the result groups' names, in the header's order (lib/nav.ts)

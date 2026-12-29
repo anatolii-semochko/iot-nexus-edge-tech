@@ -7,7 +7,7 @@ description: "La instalación de la demo como árbol (zonas, edificios, plantas,
 
 Una instalación real es un lugar, no una lista de dispositivos: una casa, una
 oficina, un taller, cada uno con sus plantas y salas y el equipo que hay en
-ellas. Nexus Edge guarda ese lugar como el **árbol de tarjetas del Panel**, y es
+ellas. Rasbora guarda ese lugar como el **árbol de tarjetas del Panel**, y es
 ese mismo árbol el que recorre una persona, el que recorta un rol y el que lee la
 IA.
 

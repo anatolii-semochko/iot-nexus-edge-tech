@@ -1,4 +1,4 @@
-# EdgeX Foundry stack + device-service for Nexus Edge Demo - own
+# EdgeX Foundry stack + device-service for Rasbora Demo - own
 # instance, not shared with nexus-edge's own dev stack or any other
 # target project (separate compose project/network, distinct container
 # names). Mirrors nexus-edge's own docker-compose.edgex.yml (trimmed
@@ -220,7 +220,7 @@ services:
       WRITABLE_LOGLEVEL: ${EDGEX_LOG_LEVEL:-WARN}
       EDGEX_SECURITY_SECRET_STORE: "false"
       SERVICE_HOST: edgex-core-data
-      # Nexus Edge keeps its own history and reads values live (core-command) or from its cache - EdgeX's
+      # Rasbora keeps its own history and reads values live (core-command) or from its cache - EdgeX's
       # stored events are never read; storing every one cost ~40 % of a core on a small server
       # (iot PERF_PROD_2026-11-05.md). Applied by the bootstrap on a fresh stack only - on a running
       # one: keeper key edgex/v4/core-data/Writable/PersistData = false.

@@ -3,10 +3,10 @@ import type { IntegrationsContent } from "./types";
 export const en: IntegrationsContent = {
   title: "Integrations and AI",
   description:
-    "How Nexus Edge connects a site to the world around it: weather and energy prices, the business's own systems, a Dashboard for every role, an AI assistant from installation to servicing, and MCP for any AI agent.",
+    "How Rasbora connects a site to the world around it: weather and energy prices, the business's own systems, a Dashboard for every role, an AI assistant from installation to servicing, and MCP for any AI agent.",
   eyebrow: "Integrations and AI",
   slogan: "The site, the world around it and the AI. One control system.",
-  lead: "A site doesn't run in a vacuum: the weather, the prices, the accounts, the people and their roles all decide what the equipment should do. Nexus Edge brings them into the same system the devices are in. Every claim below is marked: implemented, possible or planned.",
+  lead: "A site doesn't run in a vacuum: the weather, the prices, the accounts, the people and their roles all decide what the equipment should do. Rasbora brings them into the same system the devices are in. Every claim below is marked: implemented, possible or planned.",
   status: { live: "Implemented", possible: "Possible", planned: "Planned" },
   services: {
     eyebrow: "Outside services",
@@ -18,7 +18,7 @@ export const en: IntegrationsContent = {
       { status: "live", text: "The outdoor weather station - light zones, temperature, wind - shared by the aquariums, the energy field and the heating." },
       { status: "possible", text: "Exchange rates, prices and tariffs of goods and services, external calendars - any HTTP / REST source as a package." },
     ],
-    alt: "A Nexus Edge cabinet in the middle, around it the weather, the prices, a screen, a phone and the accounts, the AI mark over it - and a bigger system behind that controls it from outside",
+    alt: "A Rasbora cabinet in the middle, around it the weather, the prices, a screen, a phone and the accounts, the AI mark over it - and a bigger system behind that controls it from outside",
   },
   systems: {
     eyebrow: "Your other systems",
@@ -35,7 +35,7 @@ export const en: IntegrationsContent = {
   external: {
     eyebrow: "Controlled from outside",
     title: "A whole site as one smart node",
-    lead: "Nexus Edge doesn't have to be the top of the system. A site with its own control, safety and history can itself be a node of a bigger one - a group of sites, a company's SCADA or ERP, an AI agent - taking commands from above and still keeping its own rules.",
+    lead: "Rasbora doesn't have to be the top of the system. A site with its own control, safety and history can itself be a node of a bigger one - a group of sites, a company's SCADA or ERP, an AI agent - taking commands from above and still keeping its own rules.",
     items: [
       { status: "live", text: "MCP: an outside AI agent reads the site and proposes or applies changes - configuration, commands, installation - at the access level the site gave it." },
       { status: "live", text: "The REST API: the same actions as the interface, under a user's rights." },
@@ -73,7 +73,7 @@ export const en: IntegrationsContent = {
       { status: "live", text: "Image analysis: a camera sends a picture, the AI describes it and finds the target objects - the result goes back to a device." },
     ],
     more: "The AI assistant in the guide",
-    alt: "The AI mark above a Nexus Edge cabinet, faint rays from every device to it",
+    alt: "The AI mark above a Rasbora cabinet, faint rays from every device to it",
   },
   mcp: {
     eyebrow: "MCP",

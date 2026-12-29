@@ -10,11 +10,11 @@ dist-next/
 # local IDE settings
 .idea/
 
-# the docs - generated from the Nexus Edge repo (scripts/sync-docs.mjs)
+# the docs - generated from the Rasbora repo (scripts/sync-docs.mjs)
 src/content/docs/docs/
 src/content/docs/*/docs/
 
-# the guide's screenshots - copied from the Nexus Edge repo (scripts/sync-docs.mjs)
+# the guide's screenshots - copied from the Rasbora repo (scripts/sync-docs.mjs)
 public/docs-screens/
 
 # the ops MCP server: its targets (hosts) are local

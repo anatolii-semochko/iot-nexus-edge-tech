@@ -1,4 +1,4 @@
-// The "Why Nexus Edge" page's texts by locale (English - the source).
+// The "Why Rasbora" page's texts by locale (English - the source).
 import type { Locale } from "../config";
 import type { WhyContent } from "./types";
 import { en } from "./en";

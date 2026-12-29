@@ -89,7 +89,7 @@ export const es: ControlUnitText = {
     questions: [
       {
         title: "¿Cómo saber que el sistema funciona mal?",
-        text: "Tras un fallo, un sistema puede seguir activo y aun así no funcionar bien. Linux está en marcha, el núcleo de Nexus Edge responde, pero los procesos no hacen su trabajo. Un watchdog corriente solo comprueba que el ordenador está vivo, y no ve este tipo de fallo.",
+        text: "Tras un fallo, un sistema puede seguir activo y aun así no funcionar bien. Linux está en marcha, el núcleo de Rasbora responde, pero los procesos no hacen su trabajo. Un watchdog corriente solo comprueba que el ordenador está vivo, y no ve este tipo de fallo.",
       },
       {
         title: "¿Quién vigila al watchdog?",
@@ -98,29 +98,29 @@ export const es: ControlUnitText = {
     ],
     answerTitle: "La respuesta: supervisión cruzada",
     answer: [
-      "La placa lleva su propio nodo: un microcontrolador STM32 con su propio firmware, independiente de la Raspberry Pi. El nodo vigila a Nexus Edge y Nexus Edge vigila al nodo. Cada lado se da cuenta cuando el otro se queda callado.",
+      "La placa lleva su propio nodo: un microcontrolador STM32 con su propio firmware, independiente de la Raspberry Pi. El nodo vigila a Rasbora y Rasbora vigila al nodo. Cada lado se da cuenta cuando el otro se queda callado.",
     ],
     sides: [
       {
-        title: "El nodo vigila a Nexus Edge",
+        title: "El nodo vigila a Rasbora",
         points: [
-          "Un proceso de Nexus Edge envía al nodo un pulso cada segundo por el bus CAN.",
+          "Un proceso de Rasbora envía al nodo un pulso cada segundo por el bus CAN.",
           "Si el pulso se pierde, el nodo enciende los LED, después el zumbador y, por último, reinicia la Raspberry Pi.",
           "Todo ocurre en el firmware del nodo: no necesita nada del ordenador.",
         ],
       },
       {
-        title: "Nexus Edge vigila al nodo",
+        title: "Rasbora vigila al nodo",
         points: [
           "El nodo envía su propio latido: un contador que crece cada segundo.",
-          "Si el contador se detiene, Nexus Edge emite un aviso y después un error, como con cualquier nodo mudo del bus.",
+          "Si el contador se detiene, Rasbora emite un aviso y después un error, como con cualquier nodo mudo del bus.",
           "Así tampoco pasa desapercibido un watchdog caído.",
         ],
       },
     ],
     arrows: ["pulso, 1 s →", "← latido, 1 s"],
     chainTitle: "Un solo pulso demuestra que toda la cadena funciona",
-    chain: ["Linux", "Docker y los contenedores", "el núcleo de Nexus Edge", "el planificador de los procesos", "la pasarela y su driver CAN", "el propio bus CAN"],
+    chain: ["Linux", "Docker y los contenedores", "el núcleo de Rasbora", "el planificador de los procesos", "la pasarela y su driver CAN", "el propio bus CAN"],
     escalationTitle: "Cuando se pierde el pulso",
     escalation: [
       { when: "2 s", what: "los LED amarillo y rojo parpadean alternándose" },
@@ -132,14 +132,14 @@ export const es: ControlUnitText = {
 
   board: {
     title: "Qué hace la placa de control",
-    intro: "La Raspberry Control Board aloja toda la unidad: la Raspberry Pi, su interfaz CAN, la alimentación de 24 V y el nodo de control. Cada módulo va en un zócalo y todos son opcionales: el firmware y Nexus Edge muestran un sensor que falta como ausente, no como un cero, de modo que la misma placa sirve para una unidad completa o para una reducida.",
+    intro: "La Raspberry Control Board aloja toda la unidad: la Raspberry Pi, su interfaz CAN, la alimentación de 24 V y el nodo de control. Cada módulo va en un zócalo y todos son opcionales: el firmware y Rasbora muestran un sensor que falta como ausente, no como un cero, de modo que la misma placa sirve para una unidad completa o para una reducida.",
     features: [
       { title: "Alimentación y consumo", text: "Dos medidores INA226: la entrada de 24 V, que también alimenta el bus, y los 5 V de la Raspberry Pi; de cada uno, tensión, corriente y potencia." },
-      { title: "El clima en la caja", text: "Un sensor AHT20 mide la temperatura y la humedad dentro de la caja; Nexus Edge avisa cuando alguna sale de su rango." },
-      { title: "El núcleo de Nexus Edge", text: "El nodo comprueba el pulso del núcleo en el bus físico y, con él, Linux, el núcleo, el driver CAN y el bus." },
-      { title: "Supervisión cruzada", text: "El servicio de dispositivos de Nexus Edge vigila la trama de latido del nodo (como un consumidor de heartbeat en CANopen) y el nodo vigila el pulso: el sistema de control y su watchdog se comprueban mutuamente." },
+      { title: "El clima en la caja", text: "Un sensor AHT20 mide la temperatura y la humedad dentro de la caja; Rasbora avisa cuando alguna sale de su rango." },
+      { title: "El núcleo de Rasbora", text: "El nodo comprueba el pulso del núcleo en el bus físico y, con él, Linux, el núcleo, el driver CAN y el bus." },
+      { title: "Supervisión cruzada", text: "El servicio de dispositivos de Rasbora vigila la trama de latido del nodo (como un consumidor de heartbeat en CANopen) y el nodo vigila el pulso: el sistema de control y su watchdog se comprueban mutuamente." },
       { title: "Luz y sonido", text: "LED verde, amarillo y rojo y un zumbador muestran el estado del sistema y el pulso del núcleo; un botón Mute; interruptores para desactivar el zumbador y el reinicio automático." },
-      { title: "Refrigeración activa", text: "Un proceso de Nexus Edge regula el ventilador de la Raspberry Pi según su curva de temperatura (configurable). Si se pierde el control, el nodo lleva el ventilador a su velocidad máxima." },
+      { title: "Refrigeración activa", text: "Un proceso de Rasbora regula el ventilador de la Raspberry Pi según su curva de temperatura (configurable). Si se pierde el control, el nodo lleva el ventilador a su velocidad máxima." },
     ],
     images: [
       { key: "rcb-bare-top", alt: "La placa de control sin componentes, cara superior", caption: "Cara superior, sin componentes" },
@@ -164,15 +164,15 @@ export const es: ControlUnitText = {
     title: "¿Sin circuito impreso a mano? Móntela en una placa perforada",
     paragraphs: [
       "La unidad de control puede montarse en una placa perforada sin perder funciones ni fiabilidad: los mismos módulos en los mismos zócalos, solo que las conexiones son cables en lugar de pistas de cobre. Así se hizo la primera unidad: la Raspberry Pi con su disipador y su ventilador, la Blue Pill, los módulos CAN, los sensores y los indicadores en una sola placa.",
-      "Hace todo lo que hace la placa impresa: el LED verde parpadea una vez por segundo con el pulso del núcleo, y ese mismo pulso aparece en la interfaz de Nexus Edge.",
+      "Hace todo lo que hace la placa impresa: el LED verde parpadea una vez por segundo con el pulso del núcleo, y ese mismo pulso aparece en la interfaz de Rasbora.",
     ],
     images: [
       { key: "prototype-top", alt: "El prototipo de la unidad de control en una placa perforada, vista superior" },
       { key: "prototype-iso", alt: "El prototipo de la unidad de control en una placa perforada, vista lateral" },
     ],
     video: {
-      caption: "El prototipo en funcionamiento: el LED verde parpadea con el pulso de Nexus Edge, una vez por segundo.",
-      alt: "La placa del prototipo junto a un portátil con la interfaz de Nexus Edge; el LED verde parpadea",
+      caption: "El prototipo en funcionamiento: el LED verde parpadea con el pulso de Rasbora, una vez por segundo.",
+      alt: "La placa del prototipo junto a un portátil con la interfaz de Rasbora; el LED verde parpadea",
     },
   },
 
@@ -194,7 +194,7 @@ export const es: ControlUnitText = {
     title: "Documentación y archivos",
     intro: "Todo lo necesario para construir la unidad es abierto, con licencia Apache 2.0, y está en la Biblioteca, junto al paquete del nodo.",
     links: [
-      { label: "Documentación", text: "La placa, sus funciones de supervisión, el mapa CAN, los dispositivos de Nexus Edge.", href: "/library/node-control-node/" },
+      { label: "Documentación", text: "La placa, sus funciones de supervisión, el mapa CAN, los dispositivos de Rasbora.", href: "/library/node-control-node/" },
       { label: "Esquema (PDF)", text: "El circuito de la placa base, con cada módulo y conector.", href: "/library-files/node-control-node/docs/images/rcb-schematic.pdf" },
       { label: "Cableado", text: "Los módulos a la Blue Pill y a la Raspberry Pi, pin a pin.", href: "/library/node-control-node/#doc-wiring" },
       { label: "Firmware", text: "El firmware del nodo: compilar y grabar con PlatformIO.", href: "/library/node-control-node/#doc-firmware" },

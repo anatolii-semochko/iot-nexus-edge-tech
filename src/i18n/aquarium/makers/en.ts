@@ -3,7 +3,7 @@ import type { MakersContent } from "./index";
 export const en: MakersContent = {
   hero: {
     title: "One system for the whole aquarium",
-    lead: "Nexus Edge runs the light, CO2, fertilizers, heating, circulation and water changes together: one dashboard, one set of safety rules, one history. Your equipment can become part of it.",
+    lead: "Rasbora runs the light, CO2, fertilizers, heating, circulation and water changes together: one dashboard, one set of safety rules, one history. Your equipment can become part of it.",
     facts: ["The AI explains, analyses and proposes settings", "Control runs on site, no cloud needed", "Open source, with a live demo and no sign-up"],
     demo: "Open the aquarium in the demo",
     contact: "Contact the author",
@@ -92,7 +92,7 @@ export const en: MakersContent = {
     eyebrow: "Solution 3",
     title: "A base kit and the modules that extend it",
     lead: "Start with the light or with the base node and add the rest later. The software stays the same.",
-    hub: { title: "Control unit, one per site", text: "Nexus Edge with the dashboard, the history and the AI. For one tank, for several or for the whole building." },
+    hub: { title: "Control unit, one per site", text: "Rasbora with the dashboard, the history and the AI. For one tank, for several or for the whole building." },
     base: { title: "Base node, one per tank", text: "Heating, circulation with flow control, aeration, a daily water change, UV, the water level, the water's and the room's temperature." },
     light: { title: "Light, also on its own", text: "Eight channels with power measurement and four external ones. Spectra, day curves, seasons. The daily target is energy, in Wh." },
     options: [

@@ -1,6 +1,6 @@
 # nexus-edge-tech
 
-The public website of Nexus Edge (nexus-edge.tech). Read `AGENTS.md`
+The public website of Rasbora (rasbora.org). Read `AGENTS.md`
 (living technical reference) and `../AGENTS_TO_DO.md` (the shared journal
 of the iot package, Ukrainian) each session. If they disagree on this
 repo's state, trust `AGENTS.md`.

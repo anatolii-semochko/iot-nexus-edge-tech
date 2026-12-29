@@ -476,9 +476,9 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         },
       },
       {
-        title: "Станція в Nexus Edge",
+        title: "Станція в Rasbora",
         text: [
-          "Замініть манометр 15 датчиком тиску, і Nexus Edge рахує запас точно: для газу тиск прямо пов'язаний із масою, тож система знає, скільки грамів CO2 лишилося і на скільки днів їх вистачить за реальною витратою. Поповнення вона розпізнає сама - за стрибком тиску.",
+          "Замініть манометр 15 датчиком тиску, і Rasbora рахує запас точно: для газу тиск прямо пов'язаний із масою, тож система знає, скільки грамів CO2 лишилося і на скільки днів їх вистачить за реальною витратою. Поповнення вона розпізнає сама - за стрибком тиску.",
           "Датчик тиску замість манометра 13 показує хід реакції - коли сесія скінчилася і генератори можна скидати. Тиск у балонах, що падає, коли CO2 не подається, - ознака витоку. Нагадування засипати генератори, коли запас наближається до межі, і план сесій до повних балонів - наступні кроки. Решта - система CO2 акваріума, описана окремо: редуктор, клапан, лічильник бульбашок, реактор і керування за pH.",
         ],
         demo: [{ label: "Система CO2 наживо: Planted Aquascape", target: "aquarium" }],
@@ -712,9 +712,9 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         },
       },
       {
-        title: "The station in Nexus Edge",
+        title: "The station in Rasbora",
         text: [
-          "Replace gauge 15 with a pressure sensor, and Nexus Edge counts the reserve precisely: for a gas, the pressure is tied directly to the mass, so the system knows how many grams of CO2 are left and how many days they last at the real consumption. It recognizes a refill on its own - by the pressure's jump.",
+          "Replace gauge 15 with a pressure sensor, and Rasbora counts the reserve precisely: for a gas, the pressure is tied directly to the mass, so the system knows how many grams of CO2 are left and how many days they last at the real consumption. It recognizes a refill on its own - by the pressure's jump.",
           "A pressure sensor in place of gauge 13 shows the reaction's progress - when the session is over and the generators can be vented. The cylinders' pressure falling while no CO2 is dosed is the sign of a leak. A reminder to refill the generators as the reserve nears its limit, and a plan of the sessions to full cylinders, are the next steps. The rest is the tank's CO2 system, described separately: the regulator, the valve, the bubble counter, the reactor and the pH control.",
         ],
         demo: [{ label: "The CO2 system live: Planted Aquascape", target: "aquarium" }],
@@ -948,9 +948,9 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         },
       },
       {
-        title: "Die Station in Nexus Edge",
+        title: "Die Station in Rasbora",
         text: [
-          "Ersetzen Sie das Manometer 15 durch einen Drucksensor, und Nexus Edge zählt den Vorrat genau: Bei einem Gas hängt der Druck direkt mit der Masse zusammen, das System weiß also, wie viele Gramm CO2 übrig sind und für wie viele Tage sie beim realen Verbrauch reichen. Ein Nachfüllen erkennt es selbst - am Drucksprung.",
+          "Ersetzen Sie das Manometer 15 durch einen Drucksensor, und Rasbora zählt den Vorrat genau: Bei einem Gas hängt der Druck direkt mit der Masse zusammen, das System weiß also, wie viele Gramm CO2 übrig sind und für wie viele Tage sie beim realen Verbrauch reichen. Ein Nachfüllen erkennt es selbst - am Drucksprung.",
           "Ein Drucksensor anstelle des Manometers 13 zeigt den Verlauf der Reaktion - wann die Sitzung vorbei ist und die Generatoren entlüftet werden können. Fällt der Druck der Flaschen, während kein CO2 dosiert wird, ist das ein Leck. Eine Erinnerung zum Nachfüllen der Generatoren, wenn sich der Vorrat seiner Grenze nähert, und ein Plan der Sitzungen bis zu vollen Flaschen sind die nächsten Schritte. Der Rest ist die CO2-Anlage des Beckens, eigens beschrieben: Druckminderer, Ventil, Blasenzähler, Reaktor und pH-Steuerung.",
         ],
         demo: [{ label: "Die CO2-Anlage live: Planted Aquascape", target: "aquarium" }],
@@ -1184,9 +1184,9 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         },
       },
       {
-        title: "La estación en Nexus Edge",
+        title: "La estación en Rasbora",
         text: [
-          "Sustituya el manómetro 15 por un sensor de presión, y Nexus Edge cuenta la reserva con precisión: en un gas, la presión está ligada directamente a la masa, así que el sistema sabe cuántos gramos de CO2 quedan y cuántos días duran con el consumo real. Reconoce una recarga por sí solo, por el salto de presión.",
+          "Sustituya el manómetro 15 por un sensor de presión, y Rasbora cuenta la reserva con precisión: en un gas, la presión está ligada directamente a la masa, así que el sistema sabe cuántos gramos de CO2 quedan y cuántos días duran con el consumo real. Reconoce una recarga por sí solo, por el salto de presión.",
           "Un sensor de presión en lugar del manómetro 13 muestra el avance de la reacción: cuándo termina la sesión y pueden purgarse los generadores. Que la presión de las botellas baje sin dosificar CO2 es señal de fuga. Un aviso para recargar los generadores cuando la reserva se acerca a su límite y un plan de sesiones hasta llenar las botellas son los próximos pasos. El resto es el sistema de CO2 del acuario, descrito aparte: el regulador, la válvula, el cuentaburbujas, el reactor y el control por pH.",
         ],
         demo: [{ label: "El sistema de CO2 en vivo: Planted Aquascape", target: "aquarium" }],

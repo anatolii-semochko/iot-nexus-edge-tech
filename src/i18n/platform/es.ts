@@ -25,7 +25,7 @@ export const es: PlatformContent = {
   journey: {
     title: "Un ejemplo: 25,8 °C en el agua de un acuario",
     lead: "Cómo una medida se convierte, en una fracción de segundo, en una decisión, una línea de historia y una cifra en la pantalla.",
-    picture: { name: "journey", alt: "El camino de un valor: la sonda en el acuario, el nodo bajo él, los mensajes por el cable CAN naranja hasta el armario de Nexus Edge; de él, la orden de vuelta al calentador, el gráfico del historial, la pantalla del operador y un móvil" },
+    picture: { name: "journey", alt: "El camino de un valor: la sonda en el acuario, el nodo bajo él, los mensajes por el cable CAN naranja hasta el armario de Rasbora; de él, la orden de vuelta al calentador, el gráfico del historial, la pantalla del operador y un móvil" },
     steps: [
       "Un DS18B20 en el agua da su temperatura por 1-Wire; el nodo bajo el acuario lo lee varias veces por segundo, quita el ruido y ve el agua 0,2 °C más fría: un cambio por encima de su umbral.",
       "El nodo mete el valor en una trama CAN y lo envía por el bus. Si nada hubiera cambiado, enviaría igualmente su latido: el silencio en el bus significa \"todo estable\", no \"algo se rompió\".",
@@ -41,7 +41,7 @@ export const es: PlatformContent = {
       eyebrow: "02 / Pasarela",
       title: "Cada dispositivo entra por una sola puerta",
       text: [
-        "Cada fabricante tiene su protocolo, y cada protocolo sus manías. Si la lógica de control sabe por qué cable habla cada dispositivo, cualquier cambio de equipo obliga a reescribir la lógica. Por eso Nexus Edge tiene una sola puerta, y lo que la cruza se ve siempre igual: un dispositivo, su valor, la hora, la unidad.",
+        "Cada fabricante tiene su protocolo, y cada protocolo sus manías. Si la lógica de control sabe por qué cable habla cada dispositivo, cualquier cambio de equipo obliga a reescribir la lógica. Por eso Rasbora tiene una sola puerta, y lo que la cruza se ve siempre igual: un dispositivo, su valor, la hora, la unidad.",
         "Bajo esa puerta está EdgeX Foundry, la plataforma abierta para el edge que acoge la Linux Foundation (LF Edge), sin atarse a ningún fabricante, procesador ni sistema operativo. Los buses los atiende nuestro propio device-service en Go: CAN mediante SocketCAN, una interfaz de red corriente de Linux, y MQTT para los nodos inalámbricos. Cada bus se conecta por una única interfaz de transporte, así que el siguiente bus es un paquete más, no reescribir el núcleo.",
         "Por la misma puerta entra el mundo que rodea la instalación: los precios del mercado eléctrico, la previsión del tiempo, el calendario de festivos. Para un proceso, el precio de mañana es un valor como la temperatura del agua.",
       ],
@@ -142,6 +142,7 @@ export const es: PlatformContent = {
       visual: "roles",
       alt: "La página Roles: lo que cada rol puede ver y cambiar",
       links: [
+        { label: "IA bajo control", to: "/ai-control/" },
         { label: "Integraciones e IA", to: "/integrations/" },
         { label: "Los roles en la demo", to: "/docs/getting-started/roles/" },
         { label: "El asistente de IA en la documentación", to: "/docs/ai/" },

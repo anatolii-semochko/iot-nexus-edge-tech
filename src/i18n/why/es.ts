@@ -1,10 +1,10 @@
 import type { WhyContent } from "./types";
 
 export const es: WhyContent = {
-  title: "Por qué Nexus Edge",
+  title: "Por qué Rasbora",
   description:
-    "Por qué existe Nexus Edge: el problema de un zoológico de controladores aislados, los requisitos, lo que existía y por qué no encajaba, las decisiones detrás de la plataforma y lo que dieron.",
-  eyebrow: "Por qué Nexus Edge",
+    "Por qué existe Rasbora: el problema de un zoológico de controladores aislados, los requisitos, lo que existía y por qué no encajaba, las decisiones detrás de la plataforma y lo que dieron.",
+  eyebrow: "Por qué Rasbora",
   lead: "Una respuesta de ingeniería a un problema práctico: el problema, los requisitos, las opciones que existían, las decisiones tomadas - y lo que dieron.",
   toc: { problem: "El problema", requirements: "Requisitos", options: "Lo que existía", decisions: "Decisiones", results: "Lo que dio", next: "Lo siguiente" },
   problem: {
@@ -23,9 +23,9 @@ export const es: WhyContent = {
     ],
     closing: [
       "Los sistemas del mercado no me lo daban. La domótica no podía llevar un sistema complejo de dispositivos industriales; los demás eran limitados en funciones, cerrados en su arquitectura o limitados por ella. Así que decidí construir mi propia plataforma, flexible y abierta a la ampliación.",
-      "Puse todos los dispositivos finales en una red de nodos STM32 y ESP32 baratos. Reuní todos los puntos de control en un solo lugar y conecté allí también los servicios externos: precios, tiempo, calendarios. Encima construí un sistema capaz de atenderlo todo: para la persona, la interfaz, el simulador, los procesos de control y la IA. Así nació Nexus Edge.",
+      "Puse todos los dispositivos finales en una red de nodos STM32 y ESP32 baratos. Reuní todos los puntos de control en un solo lugar y conecté allí también los servicios externos: precios, tiempo, calendarios. Encima construí un sistema capaz de atenderlo todo: para la persona, la interfaz, el simulador, los procesos de control y la IA. Así nació Rasbora.",
     ],
-    signature: "Anatolii Semochko, autor de Nexus Edge",
+    signature: "Anatolii Semochko, autor de Rasbora",
     alt: "Una casa en corte: un controlador para cada sistema, cables enredados entre ellos, el dueño rascándose la cabeza",
   },
   requirements: {

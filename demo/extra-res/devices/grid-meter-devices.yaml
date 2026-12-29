@@ -2,7 +2,7 @@
 # 604-PRO, Modbus TCP) - physical devices of the Modbus transport at the device emulator's grid-meter line (unit id
 # 1) at the register map of nexus-edge devices/nodes/grid-meter/node.yaml (iot PLAN_SIMULATION.md). The node stays
 # simulated - its world is: the energy-grid process gives the meter its voltages, frequency and registers, the
-# Energy Field the site's balance, over the emulator's channel; Nexus Edge reads them over Modbus.
+# Energy Field the site's balance, over the emulator's channel; Rasbora reads them over Modbus.
 # EdgeX names -emu (2026-12-21, migration 103 - the line is tcp://device-emulator:502); the -modbus ones of before
 # (host modbus-sim) stay registered on an existing stack, unused. Postgres rows - migrations/009, 086, 103.
 deviceList:

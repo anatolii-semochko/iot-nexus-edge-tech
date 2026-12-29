@@ -1,6 +1,6 @@
 ---
 title: "System examples"
-description: "How the processes and systems are built on Nexus Edge - the demo's as worked examples, each with a link into it."
+description: "How the processes and systems are built on Rasbora - the demo's as worked examples, each with a link into it."
 order: 9
 ---
 

@@ -56,7 +56,7 @@ export const calc: CalcLabels = {
     tankLevels: "Датчики рівня ємностей хімії",
     diConductivity: "Датчик провідності DI-води",
     utilityMeters: "Лічильники енергії, датчики компресора й чилера",
-    edgeServer: "Сервер на краю й налаштування Nexus Edge",
+    edgeServer: "Сервер на краю й налаштування Rasbora",
   },
   cols: {
     operation: "Операція",

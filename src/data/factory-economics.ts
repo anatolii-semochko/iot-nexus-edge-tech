@@ -93,7 +93,7 @@ export interface Operation {
   per: Per;
   // how many times per `per` (e.g. two rounds a shift)
   times: number;
-  // the person's minutes each time: by hand, and what is left with Nexus Edge (0 - none)
+  // the person's minutes each time: by hand, and what is left with Rasbora (0 - none)
   manualMin: number;
   leftMin: number;
   // what takes it over (the platform's parts) - the page's "how"
@@ -159,7 +159,7 @@ export const perMonth = (per: Per, i: FactoryInputs): number => {
 };
 
 // the line's interruptions (the synthetic row `interruptions`, per bar): by hand the person is called away for each
-// hoist move (the loading and the unloading - in the first and the last move's visit); with Nexus Edge only twice -
+// hoist move (the loading and the unloading - in the first and the last move's visit); with Rasbora only twice -
 // to hang the parts and to take them off, called by the line's lamp when the tray waits
 export const VISITS_LEFT_PER_BAR = 2;
 export const visitsManualPerBar = (i: FactoryInputs) => i.bathsPerBar + 1;
@@ -209,7 +209,7 @@ export const CAPEX: CapexItem[] = [
   { key: "diConductivity", per: "site", eur: 900, hours: 2, basis: "estimate" },
   // the site: energy meters, the compressor's and the chiller's pressure / temperature sensors
   { key: "utilityMeters", per: "site", eur: 3000, hours: 12, basis: "estimate" },
-  // the site: the edge server (industrial PC, network, UPS) and Nexus Edge's setup - the shop's model, processes, panels
+  // the site: the edge server (industrial PC, network, UPS) and Rasbora's setup - the shop's model, processes, panels
   { key: "edgeServer", per: "site", eur: 3500, hours: 60, basis: "estimate" },
 ];
 
@@ -255,7 +255,7 @@ export interface FactoryResult {
   paybackMonths: number | null;
 }
 
-/** The month's person-hours by hand and with Nexus Edge, the saved hours and their money, the investment and
+/** The month's person-hours by hand and with Rasbora, the saved hours and their money, the investment and
  * its payback; `operations` / `capexItems` - the tables (the calculator's edited ones). */
 export const compute = (
   i: FactoryInputs = DEFAULTS,
@@ -269,7 +269,7 @@ export const compute = (
     const savedH = manualH - leftH;
     return { op, timesMonth, manualH, leftH, savedH, savedEur: savedH * i.labourCostEurH };
   });
-  // the interruptions - each one's walk and resumption, by hand and with Nexus Edge
+  // the interruptions - each one's walk and resumption, by hand and with Rasbora
   const visitMin = i.walkMin + i.resumeMin;
   const interruptions: Operation = {
     key: "interruptions",

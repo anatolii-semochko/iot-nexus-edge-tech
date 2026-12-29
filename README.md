@@ -1,11 +1,11 @@
-# nexus-edge.tech
+# rasbora.org
 
-The website of [Nexus Edge](https://nexus-edge.tech), an open, edge-first automation platform with devices on
+The website of [Rasbora](https://rasbora.org), an open, edge-first automation platform with devices on
 real buses, orchestrated processes, live simulation, an AI assistant and an MCP server. This repository also
 holds the public demo's stack and the operations around it: the server, the deploys and the backups.
 
-**Live:** [nexus-edge.tech](https://nexus-edge.tech) · [demo.nexus-edge.tech](https://demo.nexus-edge.tech) ·
-the platform's code: [iot-nexus-edge](https://github.com/anatolii-semochko/iot-nexus-edge)
+**Live:** [rasbora.org](https://rasbora.org) · [demo.rasbora.org](https://demo.rasbora.org) ·
+the platform's code: [rasbora](https://github.com/anatolii-semochko/rasbora)
 
 ![The home page: the hero with the live demo's screens](.github/readme/home.webp)
 
@@ -38,7 +38,7 @@ the platform's code: [iot-nexus-edge](https://github.com/anatolii-semochko/iot-n
 | | |
 |---|---|
 | ![Solutions: green energy, factory, aquariums](.github/readme/solutions.webp) | ![Architectures: one platform in five roles](.github/readme/architectures.webp) |
-| **Solutions:** what runs on the platform today, with 3D renders made for the site | **Architectures:** where Nexus Edge sits in a system, every claim marked implemented / possible / planned |
+| **Solutions:** what runs on the platform today, with 3D renders made for the site | **Architectures:** where Rasbora sits in a system, every claim marked implemented / possible / planned |
 | ![Five places in a system, with schemes](.github/readme/architectures-roles.webp) | ![Buses and protocols](.github/readme/protocols.webp) |
 | **Roles:** each with its own page of schemes and limits | **Protocols:** Modbus, CAN / CANopen, MQTT Sparkplug B, OPC UA, explained layer by layer |
 | ![The CO2 station calculator](.github/readme/co2-calculator.webp) | ![The user guide](.github/readme/docs.webp) |
@@ -72,8 +72,8 @@ npm run build    # static site in dist/
 npm run preview
 ```
 
-The docs (`/docs`) are the Nexus Edge user guide. Before `npm run dev` / `build`, the scripts copy it from the
-Nexus Edge repository (`NEXUS_EDGE_PATH`, default `../nexus-edge`, `docs/guide/`) together with its
+The docs (`/docs`) are the Rasbora user guide. Before `npm run dev` / `build`, the scripts copy it from the
+Rasbora repository (`NEXUS_EDGE_PATH`, default `../nexus-edge`, `docs/guide/`) together with its
 screenshots, and then add the projects' own guide parts (`GUIDE_PARTS`, the aquarium package's pages). The
 site's own docs pages, the demo's roles and the system examples, live in `docs-overlay/`. The screenshots are
 taken from a local demo by `scripts/capture-docs-screens.mjs`.
@@ -93,15 +93,15 @@ Deploying is described in `deploy/README.md`: the site stays closed to search en
 
 ## The demo
 
-`demo/` is the public demo's stack ([demo.nexus-edge.tech](https://demo.nexus-edge.tech)). It contains:
+`demo/` is the public demo's stack ([demo.rasbora.org](https://demo.rasbora.org)). It contains:
 
-- the Nexus Edge core and the aquarium package, built from their repositories;
+- the Rasbora core and the aquarium package, built from their repositories;
 - the demo's own packages (`demo/plugins`: the navigator, the service visits);
 - its migrations: the site, the roles, the guests and a simulated factory;
 - the EdgeX device lists.
 
 Building it needs the aquarium package's repository beside this one (`AQUARIUM_PATH`):
-[iot-nexus-edge-aquarium](https://github.com/anatolii-semochko/iot-nexus-edge-aquarium). Details are in `demo/README.md`.
+[rasbora-aquarium](https://github.com/anatolii-semochko/rasbora-aquarium). Details are in `demo/README.md`.
 
 ## Repository map
 
@@ -119,14 +119,14 @@ tools/ops-mcp/  the operations MCP server
 ## License
 
 The code is under the [Apache License 2.0](LICENSE). The content is all rights reserved: the texts, the
-pictures and renders, the screenshots and media, and the Nexus Edge name and logo (see the folders in
-[NOTICE](NOTICE)). The Nexus Edge core the site presents is open as well:
-[iot-nexus-edge](https://github.com/anatolii-semochko/iot-nexus-edge) (Apache 2.0).
+pictures and renders, the screenshots and media, and the Rasbora name and logo (see the folders in
+[NOTICE](NOTICE)). The Rasbora core the site presents is open as well:
+[rasbora](https://github.com/anatolii-semochko/rasbora) (Apache 2.0).
 
 ## Author
 
 Designed, written and built by **Anatolii Semochko**: the site, its texts in four languages, the pictures,
 the demo and the platform behind it.
-[nexus-edge.tech/author](https://nexus-edge.tech/author/) ·
+[rasbora.org/author](https://rasbora.org/author/) ·
 [anatoliy.semochko@gmail.com](mailto:anatoliy.semochko@gmail.com) ·
 [LinkedIn](https://www.linkedin.com/in/anatolii-semochko/)

@@ -28,8 +28,8 @@ export const articlesDe: AqDirection[] = [
     slug: "siesta",
     group: "article",
     title: "Siesta: ein Lichttag mit Pause",
-    short: "Ein langer Tag ist, was Pflanzen brauchen - und Algen auch. Wie ein in zwei Hälften geteilter Tag die Algen aus meinem Pflanzenaquarium vertrieb und wie Nexus Edge so einen Tag fährt, ohne den Pflanzen eine einzige Wattstunde zu nehmen.",
-    lead: "Ein Pflanzenaquarium braucht einen langen hellen Tag, und genau darauf warten die Algen. Den Tag mit einer Pause in der Mitte zu teilen, ist ein alter Streit unter Aquarianern. Ich habe es an meinem eigenen Becken ausprobiert - und in Nexus Edge ist es jetzt ein gewöhnlicher Lichtmodus.",
+    short: "Ein langer Tag ist, was Pflanzen brauchen - und Algen auch. Wie ein in zwei Hälften geteilter Tag die Algen aus meinem Pflanzenaquarium vertrieb und wie Rasbora so einen Tag fährt, ohne den Pflanzen eine einzige Wattstunde zu nehmen.",
+    lead: "Ein Pflanzenaquarium braucht einen langen hellen Tag, und genau darauf warten die Algen. Den Tag mit einer Pause in der Mitte zu teilen, ist ein alter Streit unter Aquarianern. Ich habe es an meinem eigenen Becken ausprobiert - und in Rasbora ist es jetzt ein gewöhnlicher Lichtmodus.",
     sections: [
       {
         title: "Licht für die Pflanzen - und für die Algen",
@@ -51,9 +51,9 @@ export const articlesDe: AqDirection[] = [
           "Irgendwann wollte ich es selbst wissen. Vor dem Versuch hatte mein Pflanzenaquarium acht Stunden Licht ohne Pause, und die grünen Algen an Scheiben und Blättern kamen immer wieder.",
           "Ich habe im System nichts geändert außer dem Lichttag: dasselbe CO2, dieselben Dünger, dieselben Wasserwechsel, dieselben Pflanzen und Fische. Statt acht Stunden am Stück - zwei aktive Abschnitte von vier Stunden mit drei Stunden Pause dazwischen (4-3-4).",
           "Nach ein paar Wochen war der Unterschied deutlich zu sehen: merklich weniger grüner Belag, sauberere Blätter. Und das hielt in den folgenden Monaten an. Ein Becken ist keine Studie - aber das Ergebnis reichte, um so einen Tag zu einem eigenen Modus im System zu machen.",
-          "Eine Siesta ist kein Allheilmittel gegen Algen im Aquarium. Aber der Ansatz funktioniert, und zusammen mit den anderen Mitteln gegen Algen und stabilen Werten im System hat er gute Chancen, am Ende ein besseres Ergebnis zu bringen als jedes dieser Mittel allein. Zumal Nexus Edge ihn von Haus aus anbietet - ohne zusätzliches Geld, zusätzliche Hardware oder Arbeit.",
+          "Eine Siesta ist kein Allheilmittel gegen Algen im Aquarium. Aber der Ansatz funktioniert, und zusammen mit den anderen Mitteln gegen Algen und stabilen Werten im System hat er gute Chancen, am Ende ein besseres Ergebnis zu bringen als jedes dieser Mittel allein. Zumal Rasbora ihn von Haus aus anbietet - ohne zusätzliches Geld, zusätzliche Hardware oder Arbeit.",
         ],
-        points: ["Anatolii Semochko, der Autor von Nexus Edge"],
+        points: ["Anatolii Semochko, der Autor von Rasbora"],
       },
       {
         title: "Eine Siesta ist ein Glied der Kette",
@@ -72,9 +72,9 @@ export const articlesDe: AqDirection[] = [
         ],
       },
       {
-        title: "All das gibt es schon im Nexus Edge Aquarium System",
+        title: "All das gibt es schon im Rasbora Aquarium System",
         text: [
-          "Das Nexus Edge Aquarium System hat für dieses Gleichgewicht eine ganze Reihe von Systemen, und die Siesta ist nur eines davon: CO2 nach pH, tägliche Düngerdosen, an den Füllständen der Flaschen geprüft, ein täglicher automatischer Wasserwechsel, Strömung mit überwachter Filterverschmutzung, ein UV-Klärer, Sonden für die Wasserqualität mit ihrer Kalibrierung und Licht nach seiner Tagesenergie.",
+          "Das Rasbora Aquarium System hat für dieses Gleichgewicht eine ganze Reihe von Systemen, und die Siesta ist nur eines davon: CO2 nach pH, tägliche Düngerdosen, an den Füllständen der Flaschen geprüft, ein täglicher automatischer Wasserwechsel, Strömung mit überwachter Filterverschmutzung, ein UV-Klärer, Sonden für die Wasserqualität mit ihrer Kalibrierung und Licht nach seiner Tagesenergie.",
           "Jeder Dienst hält seinen eigenen Wert gleichmäßig, und die Siesta kümmert sich um das Licht. Zusammen ergeben sie genau die Stabilität, die die Pflanzen mögen und die Algen nicht.",
         ],
         links: [
@@ -86,7 +86,7 @@ export const articlesDe: AqDirection[] = [
         ],
       },
       {
-        title: "Wie Nexus Edge einen Tag mit Siesta fährt",
+        title: "Wie Rasbora einen Tag mit Siesta fährt",
         chart: "siesta",
         text: [
           "In der Demo ist es das Tagesprofil \"Siesta\" für das Becken Planted Aquascape: zwei helle Abschnitte von vier Stunden (09:00-13:00 und 16:00-20:00) und drei Stunden Siesta dazwischen.",
@@ -123,8 +123,8 @@ export const articlesDe: AqDirection[] = [
     slug: "rain",
     group: "article",
     title: "Regen statt Luftpumpe",
-    short: "Belüftung durch Beregnung der Oberfläche: Tropfen, die aufs Wasser fallen, bringen den Sauerstoff leiser und natürlicher hinein als Blasen. Wie Regen funktioniert, worauf man in einem Pflanzenaquarium achten muss und wie Nexus Edge Regen und Blitze steuern wird.",
-    lead: "Jedes Aquarium braucht eine bewegte Oberfläche: Durch sie atmet das Wasser. Meist erledigt das eine Luftpumpe. Regen - die Beregnung der Oberfläche - macht dasselbe leiser, natürlicher und schöner. In Nexus Edge sind Regen und Blitze in das Lichtsystem und das Aquarium-Panel eingebaut; die Steuerlogik stellen wir gerade fertig.",
+    short: "Belüftung durch Beregnung der Oberfläche: Tropfen, die aufs Wasser fallen, bringen den Sauerstoff leiser und natürlicher hinein als Blasen. Wie Regen funktioniert, worauf man in einem Pflanzenaquarium achten muss und wie Rasbora Regen und Blitze steuern wird.",
+    lead: "Jedes Aquarium braucht eine bewegte Oberfläche: Durch sie atmet das Wasser. Meist erledigt das eine Luftpumpe. Regen - die Beregnung der Oberfläche - macht dasselbe leiser, natürlicher und schöner. In Rasbora sind Regen und Blitze in das Lichtsystem und das Aquarium-Panel eingebaut; die Steuerlogik stellen wir gerade fertig.",
     sections: [
       {
         title: "Warum sich die Oberfläche bewegen muss",
@@ -174,7 +174,7 @@ export const articlesDe: AqDirection[] = [
         ],
       },
       {
-        title: "Regen in Nexus Edge - so wie geplant",
+        title: "Regen in Rasbora - so wie geplant",
         text: [
           "Regen und Blitze sind von Anfang an Teil des Systems. Die Anzeigen sind schon auf dem Aquarium-Panel: die Wolke, der Regen und der Blitz. Die Einstellungen liegen in den Lichtvorlagen: Ein Abschnitt des Tages mit einer Regen- oder Gewittervorlage (\"Regentag\", \"Gewitter\") kann Regen und Sturm zusammen mit seinem Spektrum einschalten. Die Steuerlogik stellen wir gerade fertig.",
           "Eine eigene Pumpe wird den Regen betreiben, in Stufen - vom Nieseln bis zum Wolkenbruch, jede Stufe mit eigener Pumpenleistung. Die Stufe kommt aus der Lichtvorlage oder einem Zeitplan, sodass eine bewölkte Siesta am Tag leichtes Nieseln bringen kann und die Nacht einen gleichmäßigen Regen, der CO2 austreibt und Sauerstoff zuführt.",
@@ -195,7 +195,7 @@ export const articlesDe: AqDirection[] = [
         points: [
           "Eine Ergänzung - wenn der Regen nicht reicht: Warmes Wasser hält in einer Hitzewelle weniger Sauerstoff, und ein dicht besetztes Becken verbraucht ihn schnell",
           "Ein Notfall - wenn die Regenpumpe steht oder der Sauerstoff fällt: Das System schaltet die Luftpumpe selbst ein und meldet es dem Besitzer",
-          "Der Belüftungsdienst mit seinem Zeitplan und seinen sicheren Zuständen existiert in Nexus Edge bereits - Regen wird ein weiterer Ausgang daneben",
+          "Der Belüftungsdienst mit seinem Zeitplan und seinen sicheren Zuständen existiert in Rasbora bereits - Regen wird ein weiterer Ausgang daneben",
         ],
         links: [{ label: "Der Belüftungsdienst", page: "aeration" }],
       },
@@ -217,7 +217,7 @@ export const articlesDe: AqDirection[] = [
     group: "article",
     title: "Lichtvorlagen: Spektren, Kurven, Jahreszeiten",
     short: "Die fünf Ebenen, aus denen das Licht eines Aquariums besteht: ein Spektrum, eine Tageskurve, ein Tagesprofil, eine Woche, ein Monat und ein Jahr. Wie jeder Editor funktioniert und wozu die Jahreszeiten da sind.",
-    lead: "Das Licht in Nexus Edge ist wie ein Baukasten aufgebaut: Spektren ergeben einen Tag, Tage eine Woche, Wochen einen Monat und ein Jahr. Jede Ebene hat ihren eigenen Editor und zeigt, was sie liefern kann. Der Besitzer wählt eine aktive Vorlage und legt eine Zahl fest - Wh pro Tag.",
+    lead: "Das Licht in Rasbora ist wie ein Baukasten aufgebaut: Spektren ergeben einen Tag, Tage eine Woche, Wochen einen Monat und ein Jahr. Jede Ebene hat ihren eigenen Editor und zeigt, was sie liefern kann. Der Besitzer wählt eine aktive Vorlage und legt eine Zahl fest - Wh pro Tag.",
     sections: [
       {
         title: "Die Ebenen des Lichts",

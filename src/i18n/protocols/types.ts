@@ -22,7 +22,7 @@ export interface ProtocolsHub {
   sources: FSource[];
 }
 
-/** The ISA-95 map's words: a row per level (4 - the top), the columns' heads, the Nexus Edge bracket. */
+/** The ISA-95 map's words: a row per level (4 - the top), the columns' heads, the Rasbora bracket. */
 export interface IsaLabels {
   level: string;
   what: string;
@@ -122,7 +122,7 @@ export interface EquipmentBlock {
   shot?: { name?: string; to?: string; image?: "ignitionSparkplug" | "ignitionOpcua"; alt: string; caption: string };
 }
 
-/** A protocol's page (/protocols/<page>/): its sections, its figures' words, what Nexus Edge does with it. */
+/** A protocol's page (/protocols/<page>/): its sections, its figures' words, what Rasbora does with it. */
 export interface ProtocolPage {
   title: string;
   description: string;

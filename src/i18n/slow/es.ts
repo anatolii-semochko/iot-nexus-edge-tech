@@ -2,10 +2,10 @@ import type { SlowContent } from "./types";
 
 export const es: SlowContent = {
   title: "Procesos lentos, bajo control",
-  description: "Un cultivo en el campo, fresas en un invernadero, un acuario plantado: lo que se hace hoy se ve semanas después. Cómo Nexus Edge y la IA dirigen procesos cuyos resultados llegan despacio, con una cámara, las cifras y un plan.",
+  description: "Un cultivo en el campo, fresas en un invernadero, un acuario plantado: lo que se hace hoy se ve semanas después. Cómo Rasbora y la IA dirigen procesos cuyos resultados llegan despacio, con una cámara, las cifras y un plan.",
   eyebrow: "Soluciones / Procesos lentos",
-  lead: "Un cultivo en el campo, fresas en un invernadero, un acuario plantado. Lo que se hace hoy se ve en tres semanas, cuando ya es tarde para corregirlo. Así dirigen Nexus Edge y la IA los procesos cuyos resultados llegan despacio.",
-  toc: { story: "La historia", why: "Por qué sale mal", solution: "La solución", analysis: "El análisis", steering: "Dirigir", platform: "Nexus Edge", more: "Otros procesos lentos" },
+  lead: "Un cultivo en el campo, fresas en un invernadero, un acuario plantado. Lo que se hace hoy se ve en tres semanas, cuando ya es tarde para corregirlo. Así dirigen Rasbora y la IA los procesos cuyos resultados llegan despacio.",
+  toc: { story: "La historia", why: "Por qué sale mal", solution: "La solución", analysis: "El análisis", steering: "Dirigir", platform: "Rasbora", more: "Otros procesos lentos" },
   story: [
     {
       picture: "farm",
@@ -83,9 +83,9 @@ export const es: SlowContent = {
     },
     {
       id: "platform",
-      eyebrow: "Nexus Edge",
+      eyebrow: "Rasbora",
       title: "Las cámaras, las dosis y la IA en una plataforma",
-      lead: "El análisis es solo la mitad. La otra mitad es actuar en consecuencia, y Nexus Edge lleva las dos.",
+      lead: "El análisis es solo la mitad. La otra mitad es actuar en consecuencia, y Rasbora lleva las dos.",
       cards: [
         { title: "La galería", text: "Cada imagen con su análisis: los recuadros en lo encontrado, las cifras, el informe; con búsqueda por fecha, por objeto y por resultado." },
         { title: "La historia", text: "Las cifras como series temporales junto a las dosis, la luz y la calidad del agua: la tendencia y sus causas en un gráfico." },

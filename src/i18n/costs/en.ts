@@ -2,7 +2,7 @@ import type { CostsContent } from "./types";
 
 export const en: CostsContent = {
   title: "Energy costs, optimised",
-  description: "An office building and an energy-hungry workshop: why solar panels and batteries alone don't cut the bill far enough, and how Nexus Edge decides every 15 minutes what to do with each kilowatt-hour.",
+  description: "An office building and an energy-hungry workshop: why solar panels and batteries alone don't cut the bill far enough, and how Rasbora decides every 15 minutes what to do with each kilowatt-hour.",
   eyebrow: "Solutions / Energy",
   lead: "An office building and an energy-hungry workshop. Solar panels, wind turbines and storage cut the bill - but the bigger saving comes from deciding, every fifteen minutes, what to do with each kilowatt-hour.",
   toc: { story: "The story", control: "What we control", factors: "What moves the numbers", strategies: "The strategies", platform: "One process", proof: "The proof" },
@@ -97,7 +97,7 @@ export const en: CostsContent = {
         "A storm in the forecast - the batteries full beforehand, in case the grid goes down.",
         "A heavy start in the workshop - the batteries take the spike, the grid's peak stays under its limit.",
       ],
-      text: ["In Nexus Edge these are named strategies - least cost, self-sufficiency, a reserve, peak shaving, sales above a threshold - and the plan they make looks fifteen minutes ahead, every fifteen minutes."],
+      text: ["In Rasbora these are named strategies - least cost, self-sufficiency, a reserve, peak shaving, sales above a threshold - and the plan they make looks fifteen minutes ahead, every fifteen minutes."],
     },
     {
       id: "platform",
@@ -106,14 +106,14 @@ export const en: CostsContent = {
       lead: "A dozen controllers, each with its own program, can't weigh a price against a forecast against a shift plan. One process that sees everything can.",
       picture: "hub",
       text: [
-        "Nexus Edge brings every part of the site into one place: the data from every node and device, all the control, the outside sources - prices, weather, calendars. That gives:",
+        "Rasbora brings every part of the site into one place: the data from every node and device, all the control, the outside sources - prices, weather, calendars. That gives:",
       ],
       points: [
         "one process that reads every current value and every forecast and sets the strategy for the energy flows, fifteen minutes ahead;",
         "an AI with access to all of that data and to the control - within the limits a person gives it;",
         "people on the same data through a Dashboard for each role - the owner, the operator, the accountant.",
       ],
-      quote: "Everything the job needs, in one package. Nexus Edge was made for complex physical processes - with the AI plugged into them.",
+      quote: "Everything the job needs, in one package. Rasbora was made for complex physical processes - with the AI plugged into them.",
       cards: [
         { title: "The AI picks the strategy", text: "Each morning it lays out the day plan for energy and heating from the situation and the forecasts; in the safe mode a person confirms it with one click." },
         { title: "It reacts to change", text: "The end of a billing period, a new tariff, a turn in the weather, a changed setup, a failure in a component - the strategy for the next period changes with them." },

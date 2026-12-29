@@ -5,10 +5,10 @@ export const de: ProtocolsContent = {
   hub: {
     title: "Busse und Protokolle",
     description:
-      "Wie Geräte mit Nexus Edge sprechen: die physischen Busse (RS-485, CAN, Ethernet) und die Protokolle darüber - Modbus, CAN, MQTT. Was heute läuft und was als Nächstes kommt.",
+      "Wie Geräte mit Rasbora sprechen: die physischen Busse (RS-485, CAN, Ethernet) und die Protokolle darüber - Modbus, CAN, MQTT. Was heute läuft und was als Nächstes kommt.",
     eyebrow: "Busse und Protokolle",
-    slogan: "Wie Nexus Edge mit Geräten und anderen Systemen kommuniziert.",
-    lead: "Um einen Zähler, einen Wechselrichter oder eine Steuerung zu führen, muss das System mit ihm kommunizieren. Dafür braucht es zweierlei: eine physische Verbindung - ein Adernpaar, ein Kabel oder Funk - und ein Protokoll, also die gemeinsamen Regeln, nach denen Geräte Daten austauschen. Diese Seite erklärt, wie das funktioniert, über welche Busse und Protokolle Nexus Edge mit Geräten und mit anderen Systemen - einem SCADA, einem MES, einer SPS - zusammenarbeitet und was umgesetzt ist und was noch entsteht. Jede Aussage ist markiert: umgesetzt, möglich oder geplant.",
+    slogan: "Wie Rasbora mit Geräten und anderen Systemen kommuniziert.",
+    lead: "Um einen Zähler, einen Wechselrichter oder eine Steuerung zu führen, muss das System mit ihm kommunizieren. Dafür braucht es zweierlei: eine physische Verbindung - ein Adernpaar, ein Kabel oder Funk - und ein Protokoll, also die gemeinsamen Regeln, nach denen Geräte Daten austauschen. Diese Seite erklärt, wie das funktioniert, über welche Busse und Protokolle Rasbora mit Geräten und mit anderen Systemen - einem SCADA, einem MES, einer SPS - zusammenarbeitet und was umgesetzt ist und was noch entsteht. Jede Aussage ist markiert: umgesetzt, möglich oder geplant.",
     status: { live: "Umgesetzt", possible: "Möglich", planned: "Geplant" },
     layers: {
       eyebrow: "Zwei Ebenen",
@@ -17,19 +17,19 @@ export const de: ProtocolsContent = {
       items: [
         { name: "Physische Ebene", text: "RS-485 (ein verdrilltes Paar, bis zu einem Kilometer, Dutzende Geräte), CAN (ein verdrilltes Paar mit Arbitrierung - Autos, Maschinen, Yachten), Ethernet, Funk. Hier sitzen falsche Verdrahtung, ein fehlender Abschluss und Störungen." },
         { name: "Protokoll", text: "Modbus, CANopen, NMEA 2000, MQTT, OPC UA - wer fragt, wer antwortet, wie ein Wert adressiert und kodiert wird. Hier sitzen eine falsche Adresse, eine vertauschte Wortreihenfolge und die Skalierung." },
-        { name: "In Nexus Edge", text: "Jedes Protokoll ist ein Transport des Gerätedienstes hinter einer gemeinsamen Schnittstelle: Ein Gerät nennt seinen Transport und seinen Platz darauf, und alles darüber - Prozesse, Verlauf, KI - sieht dasselbe Modell, gleich welcher Bus." },
+        { name: "In Rasbora", text: "Jedes Protokoll ist ein Transport des Gerätedienstes hinter einer gemeinsamen Schnittstelle: Ein Gerät nennt seinen Transport und seinen Platz darauf, und alles darüber - Prozesse, Verlauf, KI - sieht dasselbe Modell, gleich welcher Bus." },
       ],
     },
     levels: {
       eyebrow: "Vom Sensor bis zum Geschäft",
       title: "Wo welcher Bus lebt: die Ebenen von ISA-95",
       lead: "ISA-95 (IEC 62264) beschreibt eine Anlage in fünf Ebenen - vom physischen Prozess bis zum Geschäft. Busse leben unten, Informationsmodelle oben; der Standard selbst befasst sich vor allem mit der Grenze zwischen Betrieb (3) und Geschäft (4).",
-      alt: "Die Ebenen von ISA-95 als fünf Bänder: 4 Geschäftsplanung und Logistik (ERP), 3 Betriebsführung der Fertigung (MES, SCADA), 2 Überwachung und Steuerung (SPS, DCS), 1 Erfassen und Stellen des Prozesses (Sensoren, Aktoren, Knoten), 0 der physische Prozess - jede mit den Protokollen, die sie verbinden; eine Klammer markiert Nexus Edge über den Ebenen 1 bis 3",
+      alt: "Die Ebenen von ISA-95 als fünf Bänder: 4 Geschäftsplanung und Logistik (ERP), 3 Betriebsführung der Fertigung (MES, SCADA), 2 Überwachung und Steuerung (SPS, DCS), 1 Erfassen und Stellen des Prozesses (Sensoren, Aktoren, Knoten), 0 der physische Prozess - jede mit den Protokollen, die sie verbinden; eine Klammer markiert Rasbora über den Ebenen 1 bis 3",
       labels: {
         level: "Ebene",
         what: "Was dort läuft",
         protocols: "Verbunden über",
-        nexus: "Nexus Edge",
+        nexus: "Rasbora",
         rows: [
           { name: "Geschäftsplanung und Logistik", what: "ERP, Buchhaltung, Planung", protocols: "REST-API, Exporte" },
           { name: "Betriebsführung der Fertigung", what: "MES, SCADA, Historie, Alarme", protocols: "OPC UA, Sparkplug B, Modbus TCP" },
@@ -38,22 +38,22 @@ export const de: ProtocolsContent = {
           { name: "Der physische Produktionsprozess", what: "die Ofenkammer, das Wasser, das Netz", protocols: "-" },
         ],
       },
-      note: "Die Ebenen und ihre Namen stammen aus ISA-95; die Protokolle je Ebene sind gängige Praxis, nicht Teil des Standards. Nexus Edge deckt die Ebenen 1 bis 3 ab: seine eigenen Knoten und die Busse unten, seine Prozesse als Regelkreise, darüber Überwachung, Historie und Alarme - und erreicht Ebene 4 über seine API.",
+      note: "Die Ebenen und ihre Namen stammen aus ISA-95; die Protokolle je Ebene sind gängige Praxis, nicht Teil des Standards. Rasbora deckt die Ebenen 1 bis 3 ab: seine eigenen Knoten und die Busse unten, seine Prozesse als Regelkreise, darüber Überwachung, Historie und Alarme - und erreicht Ebene 4 über seine API.",
     },
     list: {
-      eyebrow: "Was Nexus Edge spricht",
+      eyebrow: "Was Rasbora spricht",
       title: "Was schon läuft und was in Arbeit ist",
-      lead: "Zu den Geräten (Nexus Edge fragt) und von außen (ein SCADA, ein MES oder ein Unified Namespace fragt Nexus Edge).",
+      lead: "Zu den Geräten (Rasbora fragt) und von außen (ein SCADA, ein MES oder ein Unified Namespace fragt Rasbora).",
       items: [
-        { name: "Modbus RTU / TCP", status: "live", text: "Zähler, Wechselrichter, Umrichter und Steuerungen - Nexus Edge als Client über RS-485 und Ethernet. Der Netzzähler der Demo und die Zähler ihrer Räume (eine RS-485-Linie) laufen darüber.", to: "/protocols/modbus/" },
-        { name: "CAN (Nexus-Edge-Knoten)", status: "live", text: "Die eigenen Knoten der Plattform (STM32) an einem CAN-Bus - Lichttreiber, die Steuerplatine, Sensoren; ihre Firmware 2.0 macht jeden zu einem CANopen-Knoten.", to: "/protocols/can/" },
+        { name: "Modbus RTU / TCP", status: "live", text: "Zähler, Wechselrichter, Umrichter und Steuerungen - Rasbora als Client über RS-485 und Ethernet. Der Netzzähler der Demo und die Zähler ihrer Räume (eine RS-485-Linie) laufen darüber.", to: "/protocols/modbus/" },
+        { name: "CAN (Rasbora-Knoten)", status: "live", text: "Die eigenen Knoten der Plattform (STM32) an einem CAN-Bus - Lichttreiber, die Steuerplatine, Sensoren; ihre Firmware 2.0 macht jeden zu einem CANopen-Knoten.", to: "/protocols/can/" },
         { name: "MQTT", status: "live", text: "Netzwerkknoten über WLAN oder Ethernet - eine Kamera, eine Wetterstation - über den Gerätebroker der Plattform.", to: "/protocols/mqtt/" },
-        { name: "Modbus-TCP-Server", status: "live", text: "Nexus Edge als Gerät für ein fremdes SCADA oder eine SPS: ausgewählte Werte und Befehle als Register.", to: "/protocols/modbus/" },
+        { name: "Modbus-TCP-Server", status: "live", text: "Rasbora als Gerät für ein fremdes SCADA oder eine SPS: ausgewählte Werte und Befehle als Register.", to: "/protocols/modbus/" },
         { name: "MQTT Sparkplug B", status: "live", text: "Die Werte der Anlage gehen als Sparkplug-Edge-Node in einen Unified Namespace: Anmeldung, Daten bei Änderung, die Abmeldung als Will.", to: "/protocols/mqtt/" },
         { name: "OPC-UA-Server", status: "live", text: "Die Anlage als OPC-UA-Adressraum zum Durchsuchen, Lesen, Abonnieren und Schreiben - für ein SCADA oder ein MES.", to: "/protocols/opcua/" },
-        { name: "Eine SPS unter Nexus Edge", status: "live", text: "Der Trockenofen der Demo läuft auf einer echten Soft-SPS nach IEC 61131-3 (OpenPLC): Die SPS hält den Regelkreis, Nexus Edge ist die SCADA-Ebene darüber.", to: "/protocols/opcua/#plc" },
-        { name: "CANopen", status: "live", text: "In beide Richtungen: CANopen-Geräte von Maschinen per SDO gelesen und geschrieben, und Nexus Edge selbst als CANopen-Knoten mit seiner EDS - für eine SPS oder den Master einer Maschine.", to: "/protocols/can/#canopen" },
-        { name: "NMEA 2000", status: "planned", text: "Nexus Edge als Knoten am CAN-Bus einer Yacht." },
+        { name: "Eine SPS unter Rasbora", status: "live", text: "Der Trockenofen der Demo läuft auf einer echten Soft-SPS nach IEC 61131-3 (OpenPLC): Die SPS hält den Regelkreis, Rasbora ist die SCADA-Ebene darüber.", to: "/protocols/opcua/#plc" },
+        { name: "CANopen", status: "live", text: "In beide Richtungen: CANopen-Geräte von Maschinen per SDO gelesen und geschrieben, und Rasbora selbst als CANopen-Knoten mit seiner EDS - für eine SPS oder den Master einer Maschine.", to: "/protocols/can/#canopen" },
+        { name: "NMEA 2000", status: "planned", text: "Rasbora als Knoten am CAN-Bus einer Yacht." },
         { name: "BACnet, KNX, M-Bus", status: "possible", text: "Gebäude und Wärmezähler - ein Transport derselben Art wie Modbus." },
       ],
     },
@@ -63,11 +63,11 @@ export const de: ProtocolsContent = {
   modbus: {
     title: "Modbus RTU und TCP",
     description:
-      "Modbus für die Praxis: die vier Datentabellen, die RTU- und TCP-Frames, RS-485-Verdrahtung mit Abschluss und Vorspannung, die üblichen Fehler - und wie Nexus Edge Modbus-Geräte liest.",
+      "Modbus für die Praxis: die vier Datentabellen, die RTU- und TCP-Frames, RS-485-Verdrahtung mit Abschluss und Vorspannung, die üblichen Fehler - und wie Rasbora Modbus-Geräte liest.",
     eyebrow: "Busse und Protokolle / Modbus",
     h1: "Modbus: Anfrage - Antwort",
     lead: "Modbus ist die verbreitetste Sprache industrieller Geräte: Energiezähler, Solarwechselrichter, Umrichter, Wärmepumpen, Steuerungen. Modicon hat es 1979 veröffentlicht, heute pflegt es die Modbus Organization. Die Idee ist einfach: Ein Client schickt eine Anfrage, ein Server antwortet darauf. An den Details - Adressen, Wortreihenfolge, Verdrahtung - verlieren Projekte Tage.",
-    pictureAlt: "Ein Nexus-Edge-Schrank als Modbus-Client: Ein blaues RS-485-Paar läuft am Boden von Gerät zu Gerät - Energiezähler, Umrichter mit Motor, Wärmepumpe -, an jedem Ende ein Abschlusswiderstand; eine Anfrage geht hinaus, eine Antwort kommt zurück; ein Solarwechselrichter hängt am Ethernet (Modbus TCP)",
+    pictureAlt: "Ein Rasbora-Schrank als Modbus-Client: Ein blaues RS-485-Paar läuft am Boden von Gerät zu Gerät - Energiezähler, Umrichter mit Motor, Wärmepumpe -, an jedem Ende ein Abschlusswiderstand; eine Anfrage geht hinaus, eine Antwort kommt zurück; ein Solarwechselrichter hängt am Ethernet (Modbus TCP)",
     back: "Busse und Protokolle",
     status: { live: "Umgesetzt", possible: "Möglich", planned: "Geplant" },
     sections: [
@@ -147,13 +147,13 @@ export const de: ProtocolsContent = {
         { key: "umg96", kind: "Energieanalysator für die Schaltschranktür", text: "Der klassische Fall für eine RS-485-Leitung: ein Zähler pro Raum oder Abgang, jeder mit eigener Adresse. Die Raumzähler der Demo hängen an so einer Leitung und folgen der Registertabelle dieses Modells." },
         { key: "tripower", kind: "Dreiphasiger Solarwechselrichter, 10 kW", text: "Spricht das Modbus-Profil von SMA und SunSpec. Ab Werk ist die Schnittstelle aus: erst einschalten und Port 502 hinter einer Firewall halten. Die PV-Blöcke der Demo sind ihm nachgebildet; ihre Werte werden vorerst simuliert, ohne Bus." },
         { key: "mgate", kind: "Gateway zwischen RS-485 und Ethernet", text: "Macht aus einer seriellen Leitung mit bis zu 31 Geräten Modbus TCP. Ein einfacher serieller Geräteserver reicht RTU-Frames nur über TCP durch - so sind die Raumzähler der Demo angebunden, und der Client muss auf RTU over TCP stehen. Für neue Projekte empfiehlt Moxa den Nachfolger MB3170-G2." },
-        { key: "openplc", kind: "Quelloffene SPS", text: "Führt Programme nach IEC 61131-3 auf gewöhnlichen Rechnern aus. In der Demo regelt sie den Trockenofen: Das Programm oben hält die Temperatur, Nexus Edge schreibt den Sollwert und liest den Zustand über Modbus TCP." },
+        { key: "openplc", kind: "Quelloffene SPS", text: "Führt Programme nach IEC 61131-3 auf gewöhnlichen Rechnern aus. In der Demo regelt sie den Trockenofen: Das Programm oben hält die Temperatur, Rasbora schreibt den Sollwert und liest den Zustand über Modbus TCP." },
       ],
       shot: {
         name: "communication-buses",
         to: "/docs/platform/devices/communication/",
         alt: "Die Seite Communication der Demo: die Busse mit Adresse, Zustand, Zählern für Anfragen und Antworten und der Zahl der Geräte",
-        caption: "Dieselben Geräte aus Sicht von Nexus Edge - die Seite Communication der Demo: die Raumzähler an RS-485, der Netzzähler und die SPS des Ofens, jede Verbindung mit Antwortzeit und Fehlern. „Emulated“ steht dort, wo statt der Hardware der Geräteemulator antwortet.",
+        caption: "Dieselben Geräte aus Sicht von Rasbora - die Seite Communication der Demo: die Raumzähler an RS-485, der Netzzähler und die SPS des Ofens, jede Verbindung mit Antwortzeit und Fehlern. „Emulated“ steht dort, wo statt der Hardware der Geräteemulator antwortet.",
       },
     },
     frames: {
@@ -169,7 +169,7 @@ export const de: ProtocolsContent = {
       max: "max.",
     },
     bus: {
-      master: "Master (Nexus Edge)",
+      master: "Master (Rasbora)",
       device: "Gerät",
       terminator: "Abschluss",
       bias: "Vorspannung",
@@ -177,7 +177,7 @@ export const de: ProtocolsContent = {
       ground: "Gemeinsame 0 V",
     },
     nexus: {
-      eyebrow: "In Nexus Edge",
+      eyebrow: "In Rasbora",
       title: "Modbus als weitere Straße ins selbe Modell",
       lead: "Modbus ist ein Transport des Gerätedienstes neben CAN und MQTT. Ein Modbus-Zähler wird zu Geräten derselben Arten wie jedes andere - Leistung, Energie, Spannung - mit demselben Verlauf, denselben Alarmen und derselben KI.",
       items: [
@@ -185,11 +185,11 @@ export const de: ProtocolsContent = {
         { status: "live", text: "Der Platz eines Werts gehört zum Gerät: eine gemeinsame Geräteart, viele Zähler mit eigenen Registerkarten (die Bibliothek führt sie je Knotentyp, mit Quellen)." },
         { status: "live", text: "Eine Verbindung je Leitung, eine Anfrage nach der anderen; eine verlorene Verbindung wird auf einer neuen wiederholt, eine Ausnahme des Geräts nicht." },
         { status: "live", text: "Der Verkehr jeder Leitung auf der Seite Kommunikation: Anfragen, Antworten, Zeitüberschreitungen, Ausnahmen, die Geräte daran." },
-        { status: "live", text: "Die Zähler der Demo laufen über echtes Modbus gegen den Geräte-Emulator: jeder aus seiner Registerkarte in der Bibliothek gebaut und antwortet wie der Zähler - Exception 02 außerhalb der Karte, keine Schreibzugriffe auf Messwerte. Die Simulation versorgt sie über den eigenen Kanal des Emulators; Nexus Edge liest nur." },
+        { status: "live", text: "Die Zähler der Demo laufen über echtes Modbus gegen den Geräte-Emulator: jeder aus seiner Registerkarte in der Bibliothek gebaut und antwortet wie der Zähler - Exception 02 außerhalb der Karte, keine Schreibzugriffe auf Messwerte. Die Simulation versorgt sie über den eigenen Kanal des Emulators; Rasbora liest nur." },
         { status: "live", text: "Ein Gerät eines emulierten Busses lässt sich auf der Seite Kommunikation ausfallen lassen - keine Antwort oder Exception 04, 06, 0B -, um zu sehen, wie die Anlage auf einen echten Ausfall reagiert." },
-        { status: "live", text: "Ein Modbus-TCP-Server: Nexus Edge als Gerät für ein SCADA oder eine SPS - ausgewählte Werte in den Registern einer Exportkarte, ein Schreibzugriff von außen als Befehl einer Person, mit ihren Rechten und den Verriegelungen; Schreibzugriffe aus, bis sie erlaubt sind." },
+        { status: "live", text: "Ein Modbus-TCP-Server: Rasbora als Gerät für ein SCADA oder eine SPS - ausgewählte Werte in den Registern einer Exportkarte, ein Schreibzugriff von außen als Befehl einer Person, mit ihren Rechten und den Verriegelungen; Schreibzugriffe aus, bis sie erlaubt sind." },
         { status: "live", text: "Ein Gerät, das nicht mehr antwortet, ist nach 3 fehlgeschlagenen Anfragen in EdgeX DOWN und wird alle 10 s erneut gefragt; der Modbus-TCP-Server beantwortet seine Register mit der Exception 0B (Gateway-Zielgerät antwortet nicht) - nicht mit einem veralteten Wert." },
-        { status: "live", text: "Den Trockenofen der Demo regelt eine SPS (OpenPLC): Nexus Edge schreibt seinen Sollwert und liest Heizung und Übertemperatur-Abschaltung über Modbus TCP." },
+        { status: "live", text: "Den Trockenofen der Demo regelt eine SPS (OpenPLC): Rasbora schreibt seinen Sollwert und liest Heizung und Übertemperatur-Abschaltung über Modbus TCP." },
       ],
       links: [
         { label: "Die Seite Kommunikation im Handbuch", to: "/docs/platform/devices/communication/" },
@@ -202,11 +202,11 @@ export const de: ProtocolsContent = {
   mqtt: {
     title: "MQTT und Sparkplug B",
     description:
-      "MQTT für die Praxis: Broker, Topics und Platzhalter, QoS, gespeicherte Nachrichten und Will - und Sparkplug B darauf: Anmeldung, Daten bei Änderung, die Abmeldung. Wie Nexus Edge beides spricht.",
+      "MQTT für die Praxis: Broker, Topics und Platzhalter, QoS, gespeicherte Nachrichten und Will - und Sparkplug B darauf: Anmeldung, Daten bei Änderung, die Abmeldung. Wie Rasbora beides spricht.",
     eyebrow: "Busse und Protokolle / MQTT",
     h1: "MQTT: einmal veröffentlicht, jeder Abonnent bekommt es",
     lead: "MQTT trägt Werte durchs Netz, ohne dass die Beteiligten einander kennen: Ein Client veröffentlicht in ein Topic, der Broker reicht die Nachricht an jeden weiter, der es abonniert hat. Leicht genug für einen Sensor im WLAN, schlicht genug für die Daten einer ganzen Anlage - und genau da liegt die Lücke: MQTT sagt nichts darüber, was eine Nachricht bedeutet. Für die Industrie schließt Sparkplug B diese Lücke.",
-    pictureAlt: "Der MQTT-Broker in der Mitte - ein weißer Puck unter einem leuchtenden Ring; der Nexus-Edge-Schrank veröffentlicht über einen bernsteinfarbenen Bogen mit Nachrichten, ein Wetterknoten im WLAN sendet seine Messwerte, und türkise Bögen tragen sie weiter zu einem SCADA-Bildschirm und einem Telefon",
+    pictureAlt: "Der MQTT-Broker in der Mitte - ein weißer Puck unter einem leuchtenden Ring; der Rasbora-Schrank veröffentlicht über einen bernsteinfarbenen Bogen mit Nachrichten, ein Wetterknoten im WLAN sendet seine Messwerte, und türkise Bögen tragen sie weiter zu einem SCADA-Bildschirm und einem Telefon",
     back: "Busse und Protokolle",
     status: { live: "Umgesetzt", possible: "Möglich", planned: "Geplant" },
     sections: [
@@ -242,7 +242,7 @@ export const de: ProtocolsContent = {
           "Ein Host kann die Anmeldung neu anfordern: ein NCMD mit Node Control/Rebirth = true. Befehle an Metriken gehen als NCMD / DCMD.",
         ],
         figure: "sparkplug",
-        alt: "Drei Lebenslinien - der Edge Node (Nexus Edge), der MQTT-Broker, ein Host: CONNECT mit NDEATH als Will, NBIRTH und DBIRTH, DDATA mit den geänderten Metriken, ein DCMD zurück, die Verbindung bricht ab, der Broker veröffentlicht das NDEATH; darunter der Topic-Namensraum",
+        alt: "Drei Lebenslinien - der Edge Node (Rasbora), der MQTT-Broker, ein Host: CONNECT mit NDEATH als Will, NBIRTH und DBIRTH, DDATA mit den geänderten Metriken, ein DCMD zurück, die Verbindung bricht ab, der Broker veröffentlicht das NDEATH; darunter der Topic-Namensraum",
       },
       {
         id: "practice",
@@ -269,16 +269,16 @@ export const de: ProtocolsContent = {
       items: [
         { key: "shelly3em", kind: "Dreiphasiger Energiezähler mit WLAN", text: "Ein Zähler mit Stromwandlern für drei Phasen, bis 63 A, der MQTT selbst beherrscht: einschalten, die Adresse des Brokers eintragen, und er veröffentlicht in seinen eigenen Topics. Im Topic online steht true, solange er verbunden ist, und false, wenn er abreißt - der Last Will aus dem Abschnitt oben bei der Arbeit." },
         { key: "mosquitto", kind: "Der Broker", text: "Ein kleiner quelloffener Broker für MQTT 5.0, 3.1.1 und 3.1, vom Raspberry Pi bis zum Server. Über ihn laufen die Geräte der Demo und ihre Sparkplug-B-Nachrichten. Zwei Dinge gehören gleich nach der Installation geklärt: wer sich verbinden darf, und TLS auf jeder Verbindung, die den Schaltschrank verlässt." },
-        { key: "ignition", kind: "SCADA als Sparkplug-B-Host", text: "Mit dem Modul MQTT Engine wird Ignition zum Host: Es abonniert die Sparkplug-Topics und baut seine Tags aus den Birth-Nachrichten selbst auf, niemand tippt sie ein. An ihm haben wir den Edge Node von Nexus Edge geprüft." },
+        { key: "ignition", kind: "SCADA als Sparkplug-B-Host", text: "Mit dem Modul MQTT Engine wird Ignition zum Host: Es abonniert die Sparkplug-Topics und baut seine Tags aus den Birth-Nachrichten selbst auf, niemand tippt sie ein. An ihm haben wir den Edge Node von Rasbora geprüft." },
       ],
       shot: {
         image: "ignitionSparkplug",
-        alt: "Der Tag-Baum von Ignition: MQTT Engine, Edge Nodes, NexusEdgeDemo, MetalShop mit AirCompressor, DryingOven und GridMeter; darunter ihre Live-Werte mit Qualität Good",
-        caption: "Unsere Demo in Ignition 8.3: Die Gruppe NexusEdgeDemo, der Knoten MetalShop und seine drei Geräte sind von selbst aus den Birth-Nachrichten entstanden, die Werte folgen per DDATA. Ignition kam später dazu, hatte die Births verpasst und forderte sie mit dem Rebirth-Befehl neu an.",
+        alt: "Der Tag-Baum von Ignition in der MQTT Engine: die Gruppe RasboraDemo, der Knoten MetalShop mit AirCompressor, DryingOven und GridMeter; darunter ihre Live-Werte mit Qualität Good",
+        caption: "Unsere Demo in Ignition 8.3: Die Gruppe RasboraDemo, der Knoten MetalShop und seine drei Geräte sind von selbst aus den Birth-Nachrichten entstanden, die Werte folgen per DDATA. Ignition kam später dazu, hatte die Births verpasst und forderte sie mit dem Rebirth-Befehl neu an.",
       },
     },
     sparkplug: {
-      node: "Edge Node (Nexus Edge)",
+      node: "Edge Node (Rasbora)",
       broker: "MQTT-Broker",
       host: "Host (SCADA)",
       connect: "CONNECT, Will = NDEATH (bdSeq)",
@@ -290,9 +290,9 @@ export const de: ProtocolsContent = {
       topic: "Topic",
     },
     nexus: {
-      eyebrow: "In Nexus Edge",
+      eyebrow: "In Rasbora",
       title: "MQTT nach innen, Sparkplug B nach außen",
-      lead: "Nach innen ist MQTT ein Transport des Gerätedienstes wie CAN und Modbus. Nach außen ist Nexus Edge ein Sparkplug-B-Edge-Node eines Unified Namespace - dieselben Geräte, dieselben Rechte.",
+      lead: "Nach innen ist MQTT ein Transport des Gerätedienstes wie CAN und Modbus. Nach außen ist Rasbora ein Sparkplug-B-Edge-Node eines Unified Namespace - dieselben Geräte, dieselben Rechte.",
       items: [
         { status: "live", text: "Netzwerkknoten (eine Kamera, eine Wetterstation) am Gerätebroker der Plattform: Jeder veröffentlicht seinen Zustand und empfängt Befehle auf einem set-Topic; Befehle werden nie gespeichert (retained)." },
         { status: "live", text: "Sparkplug-B-Edge-Node: Ein Prozess nennt Gruppe und Knoten und die Gerätewerte, die er als Metriken veröffentlicht - am Knoten oder an seinen Sparkplug-Geräten; Anmeldung, Daten bei Änderung, NDEATH als Will, bdSeq, seq, Aliase, die Rebirth-Anforderung eines Hosts." },
@@ -300,7 +300,7 @@ export const de: ProtocolsContent = {
         { status: "live", text: "Ein Befehl des Hosts (NCMD / DCMD) an eine beschreibbare Metrik ist der Befehl einer Person: die Rechte der Person, für die der Prozess handelt, das Befehlsprotokoll, die Verriegelungen. Befehle sind aus, bis die Karte sie erlaubt." },
         { status: "live", text: "Die Seite Kommunikation zeigt die Verbindung zum Broker, jede Nachricht im Frame-Monitor und die Befehle von außen mit ihrem Ergebnis." },
         { status: "live", text: "Die KI-Kamera der Demo ist ein emulierter Netzwerkknoten - ein eigener Client, ein eigener Last Will: Ein für sie hochgeladenes Bild wird veröffentlicht, gespeichert und ausgewertet wie das einer echten Kamera." },
-        { status: "possible", text: "Die Host-Seite: andere Sparkplug-Edge-Nodes als Geräte von Nexus Edge lesen." },
+        { status: "possible", text: "Die Host-Seite: andere Sparkplug-Edge-Nodes als Geräte von Rasbora lesen." },
       ],
       links: [
         { label: "Die Seite Kommunikation im Handbuch", to: "/docs/platform/devices/communication/" },
@@ -313,11 +313,11 @@ export const de: ProtocolsContent = {
   opcua: {
     title: "OPC UA",
     description:
-      "OPC UA für die Praxis: der Adressraum (Knoten, Knotenklassen, Namensräume), die Dienste (Durchsuchen, Lesen, Schreiben, Abonnements), die Sicherheitsmodi - und Nexus Edge als OPC-UA-Server, in der Demo mit einer echten SPS darunter.",
+      "OPC UA für die Praxis: der Adressraum (Knoten, Knotenklassen, Namensräume), die Dienste (Durchsuchen, Lesen, Schreiben, Abonnements), die Sicherheitsmodi - und Rasbora als OPC-UA-Server, in der Demo mit einer echten SPS darunter.",
     eyebrow: "Busse und Protokolle / OPC UA",
     h1: "OPC UA: die Anlage als durchsuchbares Modell",
     lead: "OPC UA gibt keine nackten Register heraus: Ein Server zeigt seine Anlage als Adressraum - Ordner, Objekte, Variablen mit Typen und Beschreibungen -, den ein Client wie einen Dateibaum durchsucht, liest, abonniert und beschreibt. Es ist die gemeinsame Sprache zwischen Maschinen, SCADA und MES, von Anfang an plattformunabhängig.",
-    pictureAlt: "Eine SPS unter Nexus Edge: der Trockenofen an seiner SPS, die SPS über ein blaues Modbus-Kabel am Nexus-Edge-Schrank, ein SCADA-Bildschirm am Ethernet, darüber der OPC-UA-Adressraum als kleiner Baum aus Ordnern und Variablen",
+    pictureAlt: "Eine SPS unter Rasbora: der Trockenofen an seiner SPS, die SPS über ein blaues Modbus-Kabel am Rasbora-Schrank, ein SCADA-Bildschirm am Ethernet, darüber der OPC-UA-Adressraum als kleiner Baum aus Ordnern und Variablen",
     back: "Busse und Protokolle",
     status: { live: "Umgesetzt", possible: "Möglich", planned: "Geplant" },
     sections: [
@@ -330,7 +330,7 @@ export const de: ProtocolsContent = {
           "Jeder Knoten hat eine NodeId - einen Namensraum-Index und eine Kennung (Zahl, Zeichenkette, GUID). Der Index ist nur eine Position in der Namensraumtabelle des Servers und kann sich ändern; die URI des Namensraums nicht - deshalb sucht ein Client den Index über die URI.",
         ],
         figure: "opcua",
-        alt: "Ein Teil des Adressraums eines OPC-UA-Servers: Objects, NexusEdge, MetalShop, GridMeter mit der Variable Power (Double, kW, ihre NodeId) und Voltage, DryingOven mit Temperature; rechts ein Client, der durchsucht, liest, abonniert und schreibt",
+        alt: "Ein Teil des Adressraums eines OPC-UA-Servers: Objects, Rasbora, MetalShop, GridMeter mit der Variable Power (Double, kW, ihre NodeId) und Voltage, DryingOven mit Temperature; rechts ein Client, der durchsucht, liest, abonniert und schreibt",
       },
       {
         id: "services",
@@ -360,7 +360,7 @@ export const de: ProtocolsContent = {
         title: "Unten eine SPS, darüber ein SCADA",
         paragraphs: [
           "Die klassische Aufteilung einer Anlage: Die SPS fährt den Regelkreis und die Verriegelungen, Zyklus für Zyklus, und macht weiter, auch wenn das Netz ausfällt; die Leitebene darüber gibt Ziele vor, zeichnet auf, alarmiert und spricht mit den Geschäftssystemen.",
-          "Der Trockenofen der Demo arbeitet genau so. Seine SPS ist OpenPLC Runtime - eine Soft-SPS nach IEC 61131-3 - mit einem Structured-Text-Programm alle 100 ms: die Heizung in einem Band um den Sollwert, und eine Übertemperatur-Abschaltung, die sie aus lässt, bis die Kammer ein Band unter die Schwelle abgekühlt ist. Nexus Edge schreibt den Sollwert und liest Heizung und Abschaltung über Modbus TCP; nach außen bietet es denselben Ofen über OPC UA, Sparkplug B und einen Modbus-TCP-Server an.",
+          "Der Trockenofen der Demo arbeitet genau so. Seine SPS ist OpenPLC Runtime - eine Soft-SPS nach IEC 61131-3 - mit einem Structured-Text-Programm alle 100 ms: die Heizung in einem Band um den Sollwert, und eine Übertemperatur-Abschaltung, die sie aus lässt, bis die Kammer ein Band unter die Schwelle abgekühlt ist. Rasbora schreibt den Sollwert und liest Heizung und Abschaltung über Modbus TCP; nach außen bietet es denselben Ofen über OPC UA, Sparkplug B und einen Modbus-TCP-Server an.",
         ],
       },
     ],
@@ -379,12 +379,12 @@ export const de: ProtocolsContent = {
       ],
       shot: {
         image: "ignitionOpcua",
-        alt: "Der OPC Quick Client von Ignition, verbunden mit Nexus Edge: der Baum MetalShop - AirCompressor, DryingOven, GridMeter - und sieben abonnierte Variablen mit Wert, Qualität und Zeit",
-        caption: "Der OPC-UA-Server von Nexus Edge in Ignition 8.3 (OPC Quick Client): oben der Baum der Metallwerkstatt aus der Demo, unten ein Abonnement auf sieben Variablen. Die 84,4 °C im Ofen hält seine SPS, die Nexus Edge über Modbus liest.",
+        alt: "Der OPC Quick Client von Ignition, verbunden mit Rasbora: der Baum MetalShop - AirCompressor, DryingOven, GridMeter - und sieben abonnierte Variablen mit Wert, Qualität und Zeit",
+        caption: "Der OPC-UA-Server von Rasbora in Ignition 8.3 (OPC Quick Client): oben der Baum der Metallwerkstatt aus der Demo, unten ein Abonnement auf sieben Variablen. Die 79,9 °C im Ofen hält seine SPS, die Rasbora über Modbus liest.",
       },
     },
     opcua: {
-      server: "OPC-UA-Server (Nexus Edge)",
+      server: "OPC-UA-Server (Rasbora)",
       client: "Client (SCADA, MES)",
       folder: "Objekt / Ordner",
       variable: "Variable",
@@ -394,17 +394,17 @@ export const de: ProtocolsContent = {
       write: "Write",
     },
     nexus: {
-      eyebrow: "In Nexus Edge",
+      eyebrow: "In Rasbora",
       title: "Ein OPC-UA-Server über denselben Geräten",
-      lead: "Ein Prozess OPC UA Server legt ausgewählte Gerätewerte in den Namensraum Nexus Edge des Servers - ein Ordner je Prozess, die Tags als Variablen - für jeden Client.",
+      lead: "Ein Prozess OPC UA Server legt ausgewählte Gerätewerte in den Namensraum Rasbora des Servers - ein Ordner je Prozess, die Tags als Variablen - für jeden Client.",
       items: [
         { status: "live", text: "Browse, Read und Abonnements: Variablen vom Typ Double, Boolean oder String mit der Einheit in der Beschreibung, stabile Node-IDs; eine Änderung erreicht ein Abonnement, sobald die Werte neu gelesen sind." },
         { status: "live", text: "Ein Write ist der Befehl einer Person: die Rechte der Person, für die der Prozess handelt, das Befehlsprotokoll, die Verriegelungen; Ablehnungen kommen als Bad_NotWritable, Bad_TypeMismatch, Bad_UserAccessDenied, Bad_OutOfRange oder Bad_InvalidState zurück. Schreibzugriffe sind aus, bis die Karte sie erlaubt." },
-        { status: "live", text: "Der Ofen der Demo: eine echte Soft-SPS (OpenPLC, IEC 61131-3) hält Regelkreis und Abschaltung; Nexus Edge ist die SCADA-Ebene über Modbus TCP." },
+        { status: "live", text: "Der Ofen der Demo: eine echte Soft-SPS (OpenPLC, IEC 61131-3) hält Regelkreis und Abschaltung; Rasbora ist die SCADA-Ebene über Modbus TCP." },
         { status: "live", text: "Die Seite Kommunikation listet die Ordner des Servers, die Anfragen und die Schreibzugriffe von außen mit ihrem Status." },
         { status: "live", text: "Ein Gerät, das nicht antwortet: Seine Variablen liefern Bad_CommunicationError, und das Abonnement erfährt es - kein veralteter Wert mit Good." },
         { status: "planned", text: "Verschlüsselte Kanäle (Sign, SignAndEncrypt) und Benutzeranmeldung - heute bietet der Server None mit anonymen Sitzungen, sein Port bleibt also auf dem Rechner oder in einem vertrauenswürdigen Netz." },
-        { status: "possible", text: "Ein Client-Transport: die Variablen des eigenen OPC-UA-Servers einer SPS als Geräte von Nexus Edge lesen." },
+        { status: "possible", text: "Ein Client-Transport: die Variablen des eigenen OPC-UA-Servers einer SPS als Geräte von Rasbora lesen." },
       ],
       links: [
         { label: "Die Seite Kommunikation im Handbuch", to: "/docs/platform/devices/communication/" },
@@ -417,7 +417,7 @@ export const de: ProtocolsContent = {
   can: {
     title: "CAN und CANopen",
     description:
-      "CAN für die Praxis: der Frame, die Arbitrierung über den Identifier, der High-Speed-Bus mit Abschlusswiderständen und Stichleitungen - und CANopen darauf: Objektverzeichnis, SDO, PDO, NMT, Heartbeat, EDS. Wie Nexus Edge in beide Richtungen spricht.",
+      "CAN für die Praxis: der Frame, die Arbitrierung über den Identifier, der High-Speed-Bus mit Abschlusswiderständen und Stichleitungen - und CANopen darauf: Objektverzeichnis, SDO, PDO, NMT, Heartbeat, EDS. Wie Rasbora in beide Richtungen spricht.",
     eyebrow: "Busse und Protokolle / CAN",
     h1: "CAN: die wichtigste Nachricht bekommt den Bus",
     lead: "CAN wurde für die Verkabelung eines Autos gemacht: viele Steuergeräte an einem Adernpaar, kein Master, jeder Knoten hört jeden Frame. Bosch stellte es 1986 vor; aus dem Auto wanderte es in Maschinen, Aufzüge und Sonderfahrzeuge. CANopen, seit 1994 von CAN in Automation veröffentlicht, ergänzt, was ein Automatisierungsnetz braucht: ein adressierbares Verzeichnis der Werte jedes Geräts, schnelle Prozessdaten, einen Netzwerkzustandsautomaten.",
@@ -454,7 +454,7 @@ export const de: ProtocolsContent = {
           "Jeder Knoten mit derselben Bitrate: ein einziger Knoten mit falscher Geschwindigkeit füllt den Bus mit Fehlerframes.",
         ],
         figure: "canbus",
-        alt: "Ein High-Speed-CAN-Bus: ein verdrilltes Paar CAN_H und CAN_L, an jedem Kabelende ein Abschluss von 120 Ohm, vier Knoten an kurzen Stichleitungen - das Nexus-Edge-Gateway, ein Nexus-Edge-Knoten, ein Umrichter, ein E/A-Modul",
+        alt: "Ein High-Speed-CAN-Bus: ein verdrilltes Paar CAN_H und CAN_L, an jedem Kabelende ein Abschluss von 120 Ohm, vier Knoten an kurzen Stichleitungen - das Rasbora-Gateway, ein Rasbora-Knoten, ein Umrichter, ein E/A-Modul",
       },
       {
         id: "canopen",
@@ -504,7 +504,7 @@ export const de: ProtocolsContent = {
         name: "communication-emulator",
         to: "/docs/platform/devices/communication/",
         alt: "Die Seite Communication der Demo: der aufgeklappte CAN-Bus mit zwei Knoten - der Steuerung des Kompressors und dem Aquarienlicht - und ihren Geräten",
-        caption: "Ein CAN-Bus aus Sicht von Nexus Edge - die Seite Communication der Demo: Knoten 5 ist die Steuerung des Druckluftkompressors, Knoten 10 das Aquarienlicht, beide mit CANopen. Hier spielt sie der Geräteemulator, und jeder lässt sich stumm schalten, um zu sehen, wie die Anlage darauf reagiert.",
+        caption: "Ein CAN-Bus aus Sicht von Rasbora - die Seite Communication der Demo: Knoten 5 ist die Steuerung des Druckluftkompressors, Knoten 10 das Aquarienlicht, beide mit CANopen. Hier spielt sie der Geräteemulator, und jeder lässt sich stumm schalten, um zu sehen, wie die Anlage darauf reagiert.",
       },
     },
     canframe: {
@@ -515,23 +515,23 @@ export const de: ProtocolsContent = {
       note: "Keine Adressen: der Identifier sagt, was die Daten sind - jeder Knoten hört jeden Frame.",
     },
     canbus: {
-      gateway: "Nexus-Edge-Gateway",
-      node: "Nexus-Edge-Knoten",
+      gateway: "Rasbora-Gateway",
+      node: "Rasbora-Knoten",
       drive: "Umrichter",
       io: "E/A-Modul",
       pair: "Ein verdrilltes Paar, 120 Ohm an jedem Kabelende, kurze Stichleitungen",
       levels: "rezessiv: CAN_H = CAN_L ~ 2,5 V   dominant: CAN_H ~ 3,5 V, CAN_L ~ 1,5 V",
     },
     nexus: {
-      eyebrow: "In Nexus Edge",
+      eyebrow: "In Rasbora",
       title: "Eigene Knoten, CANopen in beide Richtungen",
-      lead: "Mit CAN hat Nexus Edge begonnen: eigene Knoten (STM32) an der CAN-Schnittstelle eines Raspberry Pi. CANopen bringt die Welt der Maschinen dazu - als Geräte gelesen, und Nexus Edge selbst als Knoten, den eine SPS liest.",
+      lead: "Mit CAN hat Rasbora begonnen: eigene Knoten (STM32) an der CAN-Schnittstelle eines Raspberry Pi. CANopen bringt die Welt der Maschinen dazu - als Geräte gelesen, und Rasbora selbst als Knoten, den eine SPS liest.",
       items: [
         { status: "live", text: "Die eigenen Knoten der Plattform am CAN (SocketCAN); seit ihrer Firmware 2.0 ist jeder ein CANopen-Knoten (CiA 301) mit seinem Verzeichnis in der Bibliothek - gebaut und dagegen geprüft; das Aquarienlicht der Demo läuft als solcher Knoten im Geräte-Emulator." },
         { status: "live", text: "Jeder Frame im Frame-Monitor (Kommunikation -> Frames) mit den Geräten, die er trägt; Verkehr und Fehler jeder Schnittstelle auf dem Reiter Busse." },
-        { status: "live", text: "CANopen-Geräte gelesen und geschrieben als Geräte von Nexus Edge: ein Objekt je Gerät (Knoten, Index, Subindex, Typ, Skalierung) per SDO - ein Text über 4 Byte segmentiert -, der Knoten per NMT gestartet; einen Wert, den der Knoten in einem TPDO sendet, nimmt Nexus Edge aus dessen letztem Telegramm, ohne Anfrage auf dem Bus." },
-        { status: "live", text: "Der Heartbeat nach CiA 301: Schweigt ein Knoten länger als die Consumer-Zeit, sind seine Geräte in EdgeX DOWN; ein Boot-up- oder Pre-Operational-Heartbeat - der Knoten wird wieder gestartet (NMT-Master am Bus ist Nexus Edge). Die eigenen Knoten der Plattform werden genauso an ihrem Heartbeat-Frame überwacht." },
-        { status: "live", text: "Nexus Edge als CANopen-Knoten: ausgewählte Werte als Objekte seines Verzeichnisses, ein TPDO, NMT und Heartbeat, eine EDS-Datei zum Import; ein Schreibzugriff des Masters ist der Befehl der Person, für die der Prozess handelt, aus, bis er erlaubt ist." },
+        { status: "live", text: "CANopen-Geräte gelesen und geschrieben als Geräte von Rasbora: ein Objekt je Gerät (Knoten, Index, Subindex, Typ, Skalierung) per SDO - ein Text über 4 Byte segmentiert -, der Knoten per NMT gestartet; einen Wert, den der Knoten in einem TPDO sendet, nimmt Rasbora aus dessen letztem Telegramm, ohne Anfrage auf dem Bus." },
+        { status: "live", text: "Der Heartbeat nach CiA 301: Schweigt ein Knoten länger als die Consumer-Zeit, sind seine Geräte in EdgeX DOWN; ein Boot-up- oder Pre-Operational-Heartbeat - der Knoten wird wieder gestartet (NMT-Master am Bus ist Rasbora). Die eigenen Knoten der Plattform werden genauso an ihrem Heartbeat-Frame überwacht." },
+        { status: "live", text: "Rasbora als CANopen-Knoten: ausgewählte Werte als Objekte seines Verzeichnisses, ein TPDO, NMT und Heartbeat, eine EDS-Datei zum Import; ein Schreibzugriff des Masters ist der Befehl der Person, für die der Prozess handelt, aus, bis er erlaubt ist." },
         { status: "live", text: "Ein Software-CAN-Bus für einen Stack ohne CAN-Schnittstelle: darüber laufen der Kompressor und das Aquarienlicht der Demo auf CANopen, gespielt vom Geräte-Emulator." },
         { status: "planned", text: "NMEA 2000 - die 29-Bit-Identifier von J1939 und die PGNs des Boots." },
         { status: "possible", text: "CAN FD, RPDOs, SYNC und Block-SDO." },

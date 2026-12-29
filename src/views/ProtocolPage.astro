@@ -1,6 +1,6 @@
 ---
 // A protocol's page (/protocols/<page>/ - Modbus 2026-12-17; MQTT / Sparkplug B and OPC UA 2026-12-18): its
-// sections with their figures, the usual mistakes, what Nexus Edge does with it (each claim live / possible /
+// sections with their figures, the usual mistakes, what Rasbora does with it (each claim live / possible /
 // planned), the Sources block of the specifications the facts were checked against. Texts - src/i18n/protocols/.
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
@@ -26,7 +26,7 @@ interface Props {
 }
 const { locale, page } = Astro.props;
 const c: ProtocolPage = protocols(locale)[page];
-// a page's 3D picture (the "In Nexus Edge" block), where it has one
+// a page's 3D picture (the "In Rasbora" block), where it has one
 const pictures: Partial<Record<ProtocolPageKey, ImageMetadata>> = { modbus: modbusPic, mqtt: mqttPic, opcua: opcuaPic };
 const picture = pictures[page];
 const go = (to: string) => localizePath(to, locale);
@@ -70,7 +70,7 @@ const go = (to: string) => localizePath(to, locale);
       </div>
     </section>
   )}
-  <section id="nexus-edge" class={`section top${c.equipment && c.sections.length % 2 === 0 ? " blueprint" : ""}`}>
+  <section id="rasbora" class={`section top${c.equipment && c.sections.length % 2 === 0 ? " blueprint" : ""}`}>
     <div class="wrap stack">
       <div class="head">
         <div class="eyebrow">{c.nexus.eyebrow}</div>

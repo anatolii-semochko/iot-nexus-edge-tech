@@ -3,7 +3,7 @@ import type { MakersContent } from "./index";
 export const es: MakersContent = {
   hero: {
     title: "Un solo sistema para todo el acuario",
-    lead: "Nexus Edge controla juntos la luz, el CO2, los abonos, la calefacción, la circulación y el cambio de agua: un panel, unas mismas reglas de seguridad, un historial. Su equipo puede formar parte de él.",
+    lead: "Rasbora controla juntos la luz, el CO2, los abonos, la calefacción, la circulación y el cambio de agua: un panel, unas mismas reglas de seguridad, un historial. Su equipo puede formar parte de él.",
     facts: ["La IA explica, analiza y propone ajustes", "El control funciona en el sitio, sin nube", "Código abierto y demo en vivo sin registro"],
     demo: "Abrir el acuario en la demo",
     contact: "Contactar con el autor",
@@ -92,7 +92,7 @@ export const es: MakersContent = {
     eyebrow: "Solución 3",
     title: "Un kit básico y los módulos que lo amplían",
     lead: "Empiece por la luz o por el nodo base y añada el resto más adelante. El software sigue siendo el mismo.",
-    hub: { title: "Unidad de control, una por instalación", text: "Nexus Edge con el panel, el historial y la IA. Para un acuario, para varios o para todo el edificio." },
+    hub: { title: "Unidad de control, una por instalación", text: "Rasbora con el panel, el historial y la IA. Para un acuario, para varios o para todo el edificio." },
     base: { title: "Nodo base, uno por acuario", text: "Calefacción, circulación con control de caudal, aireación, cambio de agua diario, UV, nivel del agua, temperatura del agua y de la sala." },
     light: { title: "Luz, también por separado", text: "Ocho canales con medida de potencia y cuatro externos. Espectros, curvas del día, estaciones. El objetivo diario es energía, en Wh." },
     options: [

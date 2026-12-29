@@ -88,7 +88,7 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
       group: "article",
       title: "CO2 für das Pflanzenaquarium: Quellen, Dosierung, Lösung",
       seoTitle: "CO2 für das Pflanzenaquarium: Quellen und Dosierung",
-      short: "Woher das CO2 kommt, wie viel das Becken braucht und woran man es erkennt, wie das Gas ins Wasser gelangt - und die CO2-Anlage von Nexus Edge, gebaut so, dass nichts verloren geht und nichts Hände braucht.",
+      short: "Woher das CO2 kommt, wie viel das Becken braucht und woran man es erkennt, wie das Gas ins Wasser gelangt - und die CO2-Anlage von Rasbora, gebaut so, dass nichts verloren geht und nichts Hände braucht.",
       lead: "Pflanzen bestehen aus Kohlenstoff, und in einem dicht bepflanzten Becken liefern Fische und Luft davon nicht genug. Zugeführtes CO2 entscheidet, ob Pflanzen nur überleben oder wachsen - und es ist der Teil des Beckens, der die meiste Aufmerksamkeit verlangt. Hier die ganze Kette - und wie sie läuft, ohne dass jemand sie überwacht.",
       sections: [
         {
@@ -129,7 +129,7 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
             "Die CO2-Versorgung pausiert nicht, während die Generatoren nachgefüllt werden.",
             "Ein dreistufiger Feuchtigkeitsabscheider liefert trockenes Gas - Flaschen, Druckminderer und Ventil werden geschont.",
             "Sicherheits- und Rückschlagventile schützen jedes Teil; der Speicherdruck liegt bei 25 bar, weniger als die Hälfte einer Flüssig-CO2-Flasche.",
-            "Ein Drucksensor statt des Manometers - und Nexus Edge zählt, für wie viele Tage der Vorrat reicht.",
+            "Ein Drucksensor statt des Manometers - und Rasbora zählt, für wie viele Tage der Vorrat reicht.",
             "Günstige Reagenzien, überall erhältlich: Natron und Zitronensäure.",
             "Der Rechner im Artikel legt Flaschen, Sitzungen, Reagenzien und ihren Preis aus.",
           ],
@@ -191,7 +191,7 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           ],
         },
         {
-          title: "Die CO2-Anlage von Nexus Edge",
+          title: "Die CO2-Anlage von Rasbora",
           figure: {
             pic: "co2-circulating-mode",
             alt: "Die CO2-Anlage im Betrieb: Luftabscheider, Einspeisekammer, Dosierstrang vom CO2-Vorrat und Reaktor",

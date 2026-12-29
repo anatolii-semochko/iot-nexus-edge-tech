@@ -7,14 +7,14 @@ const en = {
   meta: {
     tagline: "Open edge automation platform",
     description:
-      "Nexus Edge - an open, edge-first automation platform: devices on real buses, orchestrated processes, live dashboards, simulation and an AI assistant with an MCP server.",
+      "Rasbora - an open, edge-first automation platform: devices on real buses, orchestrated processes, live dashboards, simulation and an AI assistant with an MCP server.",
   },
   nav: { platform: "Platform", protocols: "Protocols", architectures: "Architectures", solutions: "Solutions", library: "Library", docs: "Docs", author: "Author", demo: "Live demo", demoShort: "Demo", language: "Language" },
   cta: { demo: "Open the live demo", docs: "Read the docs", library: "Browse the library", more: "Learn more", demoEnergy: "The energy in the demo", demoHeating: "The heating in the demo", demoAquarium: "The aquarium in the demo" },
   home: {
     eyebrow: "Open automation platform",
     title: "Runs any equipment - from the sensor to the decision",
-    lead: "Nexus Edge puts sensors, relays, pumps and inverters on one network and controls them from one place. It records every value, learns from its own history, and works alongside an AI that stays within the limits you set.",
+    lead: "Rasbora puts sensors, relays, pumps and inverters on one network and controls them from one place. It records every value, learns from its own history, and works alongside an AI that stays within the limits you set.",
     shots: {
       energy: "The energy field: generation, storage, the grid and the house, live",
       factory: "The metal shop live: the saw, the CNC, the anodizing line with its hoist, the oven, the people at work",
@@ -24,9 +24,9 @@ const en = {
       aquarium: "The Planted Aquascape tank: its light, probes, filters, CO2 and dosing",
     },
     audience: {
-      eyebrow: "What Nexus Edge is",
+      eyebrow: "What Rasbora is",
       title: "Any equipment. Any interface. One control system.",
-      lead: "Nexus Edge takes a whole site under one control - sensors and relays, machines and lines, heating, energy and aquariums - whatever bus they speak, from a node that costs a few euros to industrial equipment. Control runs on site, without the internet; people and the AI see the same data and act within set limits.",
+      lead: "Rasbora takes a whole site under one control - sensors and relays, machines and lines, heating, energy and aquariums - whatever bus they speak, from a node that costs a few euros to industrial equipment. Control runs on site, without the internet; people and the AI see the same data and act within set limits.",
       cards: [
         { tag: "Platform", title: "One platform for any physical device", text: "No limit on the bus or the vendor - wired or wireless, the gateway layer was made open from day one: CAN runs the aquarium project, MQTT the network nodes, the next interface is a transport, not a rewrite. A small site starts on cheap STM32 and ESP32 nodes and a Raspberry Pi; the same core runs complex industrial processes.", more: "Capabilities" },
         { tag: "Integrations and AI", title: "Connected to everything around it", text: "Weather, energy prices and tariffs, calendars - and the systems you already have: accounting, reports - and MCP and an API to drive the whole site from outside, as one smart node of a bigger system. A Dashboard for every role. An AI assistant from installation to everyday control and servicing, within the rights you give it.", more: "Integrations and AI" },
@@ -39,8 +39,8 @@ const en = {
         "A [live demo](demo:home): [energy](demo:energy), [heating](demo:heating), [aquariums](demo:aquariums)",
         "4 languages",
       ],
-      why: "Why Nexus Edge",
-      alt: "A factory floor, a greenhouse, a vertical farm, beehives, an aquarium, a heat pump, solar panels and wind turbines - a faint ray from every machine to one Nexus Edge cabinet",
+      why: "Why Rasbora",
+      alt: "A factory floor, a greenhouse, a vertical farm, beehives, an aquarium, a heat pump, solar panels and wind turbines - a faint ray from every machine to one Rasbora cabinet",
     },
     platformEyebrow: "How it is built, from the bottom up",
     platformTitle: "Six layers, each with one job",
@@ -130,7 +130,7 @@ const en = {
     openEyebrow: "Open core",
     openTitle: "Apache-2.0",
     openText: "The core is open: use it, change it, ship it - also commercially. Packages you build on it may stay private.",
-    author: "Nexus Edge was designed and written by Anatolii Semochko, from the first schematic to the interface: the architecture, the node firmware, the control processes, the AI.",
+    author: "Rasbora was designed and written by Anatolii Semochko, from the first schematic to the interface: the architecture, the node firmware, the control processes, the AI.",
     demoTitle: "Open the demo",
     demoLead: "Energy, heating, aquariums and a metal shop on simulated equipment. You come in with rights that show everything; you can't change anything - the demo is shared by all.",
   },
@@ -167,7 +167,7 @@ const en = {
           title: "It stays safe on its own",
           text: [
             "A computer restarts for an update, a cable gets kicked, a network switch dies. A node is built for that moment: the rules that protect people, animals and machines live in the node, not only in the platform. A float switch stops a pump, an over-temperature cuts a heater, a light never goes above its safe ceiling - at once, without asking anyone.",
-            "The node and the platform watch each other. Nexus Edge sends a pulse over the bus; when it stops, the nodes keep their last plan within their own limits. A dedicated watchdog node goes further: after two seconds of silence it lights its LEDs, sounds its buzzer in stages and, if the computer doesn't come back, pulses its reset line. It works with Nexus Edge down - that is its whole point.",
+            "The node and the platform watch each other. Rasbora sends a pulse over the bus; when it stops, the nodes keep their last plan within their own limits. A dedicated watchdog node goes further: after two seconds of silence it lights its LEDs, sounds its buzzer in stages and, if the computer doesn't come back, pulses its reset line. It works with Rasbora down - that is its whole point.",
           ],
           built: ["Local interlocks", "Safe limits in the firmware", "The platform's pulse", "Watchdog node: LEDs, buzzer, reset"],
           alt: "The computer's cable cut, its LED red; the node under a glowing shield keeps its pump running, its LED green",
@@ -187,7 +187,7 @@ const en = {
           title: "Its firmware",
           text: [
             "Every node type keeps its firmware next to its package in the same repository - one PlatformIO project, built and flashed with one command. STM32 boards run the Arduino framework (STM32duino) and are flashed through an ST-Link; ESP32 boards through USB, and they can be updated over the air.",
-            "Every value that may change - pins, CAN ids, timings, thresholds - sits in one config file; the logic has no magic numbers. A new wireless node opens its own setup portal: you give it the Wi-Fi and the broker from a phone, and it starts reporting to Nexus Edge. A firmware bug fixed once is fixed for every node of that type.",
+            "Every value that may change - pins, CAN ids, timings, thresholds - sits in one config file; the logic has no magic numbers. A new wireless node opens its own setup portal: you give it the Wi-Fi and the broker from a phone, and it starts reporting to Rasbora. A firmware bug fixed once is fixed for every node of that type.",
           ],
           built: ["PlatformIO", "Arduino: STM32duino, ESP32", "ST-Link, USB, over the air", "One config file", "Setup portal"],
           alt: "A laptop with code on its screen, a USB cable into an STM32 board and the same build flying over Wi-Fi into an ESP32 board",
@@ -222,7 +222,7 @@ const en = {
   solutions: {
     title: "Solutions",
     seoTitle: "Solutions: energy, heating, aquariums, factory",
-    lead: "What runs on Nexus Edge today - green energy with heating, and aquariums - and what the same platform gives other industries.",
+    lead: "What runs on Rasbora today - green energy with heating, and aquariums - and what the same platform gives other industries.",
     status: { live: "Implemented", partly: "Partly", planned: "Planned" },
     toc: { energy: "Energy and heating", aquarium: "Aquarium system automation", hardware: "Hardware", industries: "Industries" },
     energy: {
@@ -249,7 +249,7 @@ const en = {
       story: {
         kicker: "The light per day",
         title: "Wh per day: the light, as a dose",
-        lead: "For half a century aquariums have been lit by power and hours. Nexus Edge turns the light into what the plants actually live on - a daily dose, set as one number and kept exactly, whatever the curve, the spectrum or the season.",
+        lead: "For half a century aquariums have been lit by power and hours. Rasbora turns the light into what the plants actually live on - a daily dose, set as one number and kept exactly, whatever the curve, the spectrum or the season.",
         sections: [
           {
             title: "Stability starts with the light",
@@ -296,17 +296,17 @@ const en = {
             ],
           },
         ],
-        credit: "The approach, and the Nexus Edge aquarium modules built on it, are by Anatolii Semochko - the author of Nexus Edge, with 45 years of keeping aquariums.",
+        credit: "The approach, and the Rasbora aquarium modules built on it, are by Anatolii Semochko - the author of Rasbora, with 45 years of keeping aquariums.",
       },
       chart: {
         title: "The same peak power - a different day",
         timer: "A timer: full power, 10 h - 100 %",
         smooth: "A smooth day curve, the same peak - 80 %",
-        target: "Nexus Edge: the curve computed from the Wh/day target - 100 %",
+        target: "Rasbora: the curve computed from the Wh/day target - 100 %",
         hours: "hours",
         power: "power",
       },
-      howTitle: "How Nexus Edge does it",
+      howTitle: "How Rasbora does it",
       how: [
         { status: "live", text: "The target is Wh per day; a per-minute, per-channel table is computed from it, keeping the spectrum and the shape of the curve" },
         { status: "live", text: "Editors for spectrum templates, day curves, seasons (week, month, year) and programs - each independent of the target" },
@@ -327,9 +327,9 @@ const en = {
     },
     hardware: {
       eyebrow: "The technical solution",
-      title: "What Nexus Edge runs on",
+      title: "What Rasbora runs on",
       lead: [
-        "Nexus Edge is built in two layers. At the machines, small nodes on STM32 or ESP32 microcontrollers read the sensors and drive the pumps, valves and lights in real time - and keep a safe state on their own if the link drops.",
+        "Rasbora is built in two layers. At the machines, small nodes on STM32 or ESP32 microcontrollers read the sensors and drive the pumps, valves and lights in real time - and keep a safe state on their own if the link drops.",
         "Above them, one computer - a Raspberry Pi, a DIN-rail controller, an industrial PC or a server - runs the platform itself: the plans, the processes, the history, the interface and the AI assistant. The nodes reach it over a CAN bus, Wi-Fi or Ethernet. The same software runs on a board for a few dozen euros and on a server, so a project starts small and grows without being rewritten.",
       ],
       choose: "How to choose",
@@ -359,7 +359,7 @@ const en = {
   },
   library: {
     title: "Library",
-    lead: "The public catalog of Nexus Edge packages - device, node and process types with their documentation.",
+    lead: "The public catalog of Rasbora packages - device, node and process types with their documentation.",
     kinds: { all: "All", node: "Nodes", device: "Devices", process: "Processes" },
     supports: "Works with",
     roles: "Devices by role",
@@ -368,7 +368,7 @@ const en = {
   },
   demo: {
     title: "Live demo",
-    lead: "A real Nexus Edge with simulated hardware. Look around freely: it is read-only and reset every night.",
+    lead: "A real Rasbora with simulated hardware. Look around freely: it is read-only and reset every night.",
     points: ["Green energy, heating, aquariums and a metal shop on simulated equipment", "No sign-up: you are signed in as a demo viewer", "Every panel, chart and log is live", "Changes are not saved"],
     // the demo page's ways in: a place of the demo (lib/demo.ts DEMO_TARGETS) and what it shows
     placesTitle: "Where to go in",
@@ -385,19 +385,19 @@ const en = {
   },
   author: {
     title: "Author",
-    eyebrow: "The author of Nexus Edge",
+    eyebrow: "The author of Rasbora",
     name: "Anatolii Semochko",
     role: "Edge AI & Industrial Automation Engineer",
     tagline: "Cyber-physical systems with AI on top - from the bus and the node's firmware to the control logic, the operator's screen and the assistant.",
     location: "Lviv, Ukraine - remote, on site or relocation",
     open: "Open to different kinds of cooperation - employment, B2B (a registered individual entrepreneur in Ukraine) or projects - in Edge AI, industrial automation and AI-powered cyber-physical systems. Remote, or on site at the client for the long term: relocation to another country, business trips.",
-    links: { github: "GitHub", linkedin: "LinkedIn", demo: "Live demo", why: "Why Nexus Edge" },
+    links: { github: "GitHub", linkedin: "LinkedIn", demo: "Live demo", why: "Why Rasbora" },
     aboutTitle: "About",
     about: [
-      "A senior full-stack engineer with more than 15 years of commercial experience - logistics SaaS, booking platforms, large e-commerce systems, AI agents and Solana. Trained in automated control systems at Lviv Polytechnic, he came back to the physical world with Nexus Edge - a platform he designed and built end to end: the architecture, the hardware gateway and its bus driver, the nodes' firmware, the control processes, the interface, the AI integration, the documentation and this site.",
-      "The domain knowledge behind it is first-hand. Forty-five years of keeping aquariums became the Wh-per-day approach to light; the energy modules turn day-ahead prices, weather forecasts and the equipment's wear into decisions - and into savings proven by the figures.",
+      "A senior full-stack engineer with more than 15 years of commercial experience - logistics SaaS, booking platforms, large e-commerce systems, AI agents and Solana. Trained in automated control systems at Lviv Polytechnic, he came back to the physical world with Rasbora - a platform he designed and built end to end: the architecture, the hardware gateway and its bus driver, the nodes' firmware, the control processes, the interface, the AI integration, the documentation and this site.",
+      "The domain knowledge behind it is first-hand. Forty-five years of keeping aquariums became the Wh-per-day approach to light; the energy modules turn day-ahead prices, weather forecasts and the equipment's wear into decisions - and into savings proven by the figures. The name comes from the aquarium too: a rasbora is a small fish that lives in a shoal - many simple fish that move as one.",
     ],
-    builtTitle: "Nexus Edge - what was built",
+    builtTitle: "Rasbora - what was built",
     built: [
       { title: "Architecture", text: "A layered edge platform - gateway, domain model, event bus, processes, simulator, UI, AI - running unattended in containers on Raspberry Pi class hardware." },
       { title: "Hardware gateway", text: "EdgeX Foundry with a custom Go device-service for the CAN bus (no official EdgeX service supports CAN), a transport interface for the next buses, MQTT network nodes." },
@@ -411,7 +411,7 @@ const en = {
     reposTitle: "More on GitHub",
     repos: [
       { name: "RAG Service", repo: "rag-service", text: "Private documents as context for AI agents: collections, vector, hybrid and graph retrieval, SSE chat.", tags: ["NestJS", "PostgreSQL + pgvector", "Redis", "BullMQ"] },
-      { name: "Local LLM Service", repo: "llm-local-llm-rag", text: "An OpenAI-compatible API over local models (Ollama): API keys, health checks, monitoring.", tags: ["TypeScript", "Express", "Ollama", "Docker"] },
+      { name: "Local LLM Service", repo: "llm-local-rag", text: "An OpenAI-compatible API over local models (Ollama): API keys, health checks, monitoring.", tags: ["TypeScript", "Express", "Ollama", "Docker"] },
       { name: "Sevens Platform", repo: "sevens-platform", text: "A Solana-based platform for tokenizing, publishing and trading digital materials.", tags: ["Symfony 7", "React", "TypeScript", "AWS S3 / Lambda"] },
       { name: "Sevens Backoffice", repo: "sevens-backoffice", text: "The admin centre of the Sevens platform: token operations, fees changed without redeploying contracts, audit trails, live revenue.", tags: ["Symfony", "React", "Solana"] },
       { name: "Sevens Smart Contracts", repo: "sevens-smartcontracts", text: "An NFT marketplace on Solana: hash-validated tokens, fee management through cross-program calls.", tags: ["Rust", "Anchor", "Solana"] },
@@ -427,14 +427,14 @@ const en = {
     ],
     experienceTitle: "Experience",
     experience: [
-      { period: "2026 - now", title: "Author", org: "Nexus Edge", text: "The edge automation platform on this site, designed and built end to end - hardware, firmware, control, interface, AI.", tags: ["Go", "Node.js", "React", "EdgeX", "CAN", "STM32", "LLM agents"] },
+      { period: "2026 - now", title: "Author", org: "Rasbora", text: "The edge automation platform on this site, designed and built end to end - hardware, firmware, control, interface, AI.", tags: ["Go", "Node.js", "React", "EdgeX", "CAN", "STM32", "LLM agents"] },
       { period: "2019 - now", title: "Full Stack Developer", org: "Platinium Group SAM - contract, remote", text: "Large e-commerce and enterprise platforms in an international team: the architecture's evolution from legacy PrestaShop modules to a Symfony backend with Vue.js and Angular SPAs, RabbitMQ workflows, MySQL performance under high traffic, production support and on-call.", tags: ["PHP", "Symfony", "Vue.js", "Angular", "MySQL", "RabbitMQ", "Docker", "CI/CD"] },
       { period: "2025", title: "Blockchain & Web3 Specialist", org: "Freelance, remote", text: "A Solana wallet with transaction signing and Phantom compatibility, NFT lifecycle workflows, a compatibility layer for custom Solana forks; Node.js and Symfony services, React frontends, AI services in the workflows.", tags: ["Solana", "web3.js", "Rust", "Node.js", "Symfony", "React", "TypeScript"] },
       { period: "2018 - 2019", title: "Full Stack Developer", org: "EchoGlobal - Lviv", text: "Sports booking and event management platforms: Symfony modules and APIs, B2B features, the move from Smarty templates to an Angular SPA.", tags: ["PHP", "Symfony", "MySQL", "Angular"] },
       { period: "2011 - 2018", title: "Lead Full Stack Developer", org: "Private US client, freelance - US, remote", text: "A US-wide logistics platform for the trucking industry, as its lead and longest-serving developer: directories of carriers, freight and transport companies, loads and routes taken in from brokers (webhooks, APIs, parsers), carriers' accounts with route building, cargo tracking and accounting; event-driven synchronization, real-time notifications over WebSockets, integrations with logistics providers and government APIs; led a team of 2-6 developers.", tags: ["PHP", "Yii2", "MySQL", "MongoDB", "RabbitMQ", "WebSockets"] },
     ],
     educationTitle: "Education",
-    education: { school: "Lviv Polytechnic National University", period: "1991 - 1996", degree: "Computer and Intelligent Systems and Networks; specialist degree (master's level), systems engineer", text: "Automated control systems are where it started - and where Nexus Edge returns, now with the edge and AI." },
+    education: { school: "Lviv Polytechnic National University", period: "1991 - 1996", degree: "Computer and Intelligent Systems and Networks; specialist degree (master's level), systems engineer", text: "Automated control systems are where it started - and where Rasbora returns, now with the edge and AI." },
     recommendationsTitle: "Recommendations",
     // a summary in our own words, not quotes: the recommendations' text stays where their authors published it
     recommendations: {
@@ -455,14 +455,14 @@ const es: UiStrings = {
   meta: {
     tagline: "Plataforma abierta de automatización en el edge",
     description:
-      "Nexus Edge - una plataforma de automatización abierta y edge-first: dispositivos en buses reales, procesos orquestados, paneles en vivo, simulación y un asistente de IA con servidor MCP.",
+      "Rasbora - una plataforma de automatización abierta y edge-first: dispositivos en buses reales, procesos orquestados, paneles en vivo, simulación y un asistente de IA con servidor MCP.",
   },
   nav: { platform: "Plataforma", protocols: "Protocolos", architectures: "Arquitecturas", solutions: "Soluciones", library: "Biblioteca", docs: "Documentación", author: "Autor", demo: "Demo en vivo", demoShort: "Demo", language: "Idioma" },
   cta: { demo: "Abrir la demo en vivo", docs: "Leer la documentación", library: "Explorar la biblioteca", more: "Más información", demoEnergy: "La energía en la demo", demoHeating: "La calefacción en la demo", demoAquarium: "El acuario en la demo" },
   home: {
     eyebrow: "Plataforma de automatización abierta",
     title: "Controla cualquier equipo - del sensor a la decisión",
-    lead: "Nexus Edge conecta sensores, relés, bombas e inversores en una sola red y los controla desde un solo lugar. Registra cada valor, aprende de su propia historia y trabaja junto a una IA que se queda dentro de los límites que usted fija.",
+    lead: "Rasbora conecta sensores, relés, bombas e inversores en una sola red y los controla desde un solo lugar. Registra cada valor, aprende de su propia historia y trabaja junto a una IA que se queda dentro de los límites que usted fija.",
     shots: {
       energy: "El campo energético: generación, almacenamiento, la red y la casa, en vivo",
       factory: "El taller de metal en vivo: la sierra, el CNC, la línea de anodizado con su grúa, el horno, las personas trabajando",
@@ -472,9 +472,9 @@ const es: UiStrings = {
       aquarium: "El acuario Planted Aquascape: su luz, sondas, filtros, CO2 y dosificación",
     },
     audience: {
-      eyebrow: "Qué es Nexus Edge",
+      eyebrow: "Qué es Rasbora",
       title: "Cualquier equipo. Cualquier interfaz. Un solo sistema de control.",
-      lead: "Nexus Edge pone todo un sitio bajo un solo control - sensores y relés, máquinas y líneas, calefacción, energía y acuarios - hablen el bus que hablen, desde un nodo de pocos euros hasta equipos industriales. El control corre en el sitio, sin internet; las personas y la IA ven los mismos datos y actúan dentro de límites fijados.",
+      lead: "Rasbora pone todo un sitio bajo un solo control - sensores y relés, máquinas y líneas, calefacción, energía y acuarios - hablen el bus que hablen, desde un nodo de pocos euros hasta equipos industriales. El control corre en el sitio, sin internet; las personas y la IA ven los mismos datos y actúan dentro de límites fijados.",
       cards: [
         { tag: "Plataforma", title: "Una plataforma para cualquier dispositivo físico", text: "Sin límite de bus ni de fabricante - con cable o inalámbrico: la capa de pasarela se hizo abierta desde el primer día. CAN lleva el proyecto de acuarios, MQTT los nodos de red; la siguiente interfaz es un transporte, no una reescritura. Un sitio pequeño arranca con nodos STM32 y ESP32 baratos y una Raspberry Pi; el mismo núcleo lleva procesos industriales complejos.", more: "Capacidades" },
         { tag: "Integraciones e IA", title: "Conectado con todo lo que lo rodea", text: "El tiempo, los precios y tarifas de la energía, los calendarios - y los sistemas que ya tiene: contabilidad, informes - y MCP y una API para manejar todo el sitio desde fuera, como un nodo inteligente de un sistema mayor. Un Dashboard para cada rol. Un asistente de IA desde la instalación hasta el control y el mantenimiento diarios, dentro de los permisos que usted le dé.", more: "Integraciones e IA" },
@@ -487,8 +487,8 @@ const es: UiStrings = {
         "Una [demo en vivo](demo:home): [energía](demo:energy), [calefacción](demo:heating), [acuarios](demo:aquariums)",
         "4 idiomas",
       ],
-      why: "Por qué Nexus Edge",
-      alt: "Una nave de fábrica, un invernadero, una granja vertical, colmenas, un acuario, una bomba de calor, paneles solares y aerogeneradores - un rayo tenue de cada máquina a un armario de Nexus Edge",
+      why: "Por qué Rasbora",
+      alt: "Una nave de fábrica, un invernadero, una granja vertical, colmenas, un acuario, una bomba de calor, paneles solares y aerogeneradores - un rayo tenue de cada máquina a un armario de Rasbora",
     },
     platformEyebrow: "Cómo está construido, de abajo arriba",
     platformTitle: "Seis capas, cada una con su tarea",
@@ -583,7 +583,7 @@ const es: UiStrings = {
     openEyebrow: "Núcleo abierto",
     openTitle: "Apache-2.0",
     openText: "El núcleo es abierto: úsalo, modifícalo, distribúyelo - también comercialmente. Los paquetes que construyas sobre él pueden seguir siendo privados.",
-    author: "Nexus Edge lo diseñó y escribió Anatolii Semochko, del primer esquema a la interfaz: la arquitectura, el firmware de los nodos, los procesos de control, la IA.",
+    author: "Rasbora lo diseñó y escribió Anatolii Semochko, del primer esquema a la interfaz: la arquitectura, el firmware de los nodos, los procesos de control, la IA.",
     demoTitle: "Abra la demo",
     demoLead: "Energía, calefacción, acuarios y un taller de metal sobre equipos simulados. Entra con permisos que lo muestran todo; no podrá cambiar nada: la demo es compartida por todos.",
   },
@@ -620,7 +620,7 @@ const es: UiStrings = {
           title: "Se mantiene seguro por sí solo",
           text: [
             "Un ordenador se reinicia por una actualización, alguien tropieza con un cable, muere un switch de red. Un nodo está hecho para ese momento: las reglas que protegen a personas, animales y máquinas viven en el nodo, no solo en la plataforma. Un flotador para una bomba, el sobrecalentamiento corta un calentador, una luz nunca supera su techo seguro - al instante, sin preguntar a nadie.",
-            "El nodo y la plataforma se vigilan mutuamente. Nexus Edge envía un pulso por el bus; cuando se detiene, los nodos mantienen su último plan dentro de sus propios límites. Un nodo vigilante dedicado va más allá: tras dos segundos de silencio enciende sus LED, hace sonar su zumbador por etapas y, si el ordenador no vuelve, da un pulso en su línea de reinicio. Funciona con Nexus Edge caído - para eso existe.",
+            "El nodo y la plataforma se vigilan mutuamente. Rasbora envía un pulso por el bus; cuando se detiene, los nodos mantienen su último plan dentro de sus propios límites. Un nodo vigilante dedicado va más allá: tras dos segundos de silencio enciende sus LED, hace sonar su zumbador por etapas y, si el ordenador no vuelve, da un pulso en su línea de reinicio. Funciona con Rasbora caído - para eso existe.",
           ],
           built: ["Enclavamientos locales", "Límites seguros en el firmware", "El pulso de la plataforma", "Nodo vigilante: LED, zumbador, reinicio"],
           alt: "El cable del ordenador cortado, su LED rojo; el nodo bajo un escudo luminoso sigue moviendo su bomba, su LED verde",
@@ -640,7 +640,7 @@ const es: UiStrings = {
           title: "Su firmware",
           text: [
             "Cada tipo de nodo guarda su firmware junto a su paquete en el mismo repositorio - un proyecto PlatformIO que se compila y se graba con un solo comando. Las placas STM32 usan el framework Arduino (STM32duino) y se graban con un ST-Link; las ESP32, por USB, y pueden actualizarse por el aire.",
-            "Cada valor que puede cambiar - pines, identificadores CAN, tiempos, umbrales - está en un único archivo de configuración; la lógica no tiene números mágicos. Un nodo inalámbrico nuevo abre su propio portal de configuración: desde el teléfono se le da el Wi-Fi y el broker, y empieza a informar a Nexus Edge. Un fallo de firmware corregido una vez queda corregido en todos los nodos de ese tipo.",
+            "Cada valor que puede cambiar - pines, identificadores CAN, tiempos, umbrales - está en un único archivo de configuración; la lógica no tiene números mágicos. Un nodo inalámbrico nuevo abre su propio portal de configuración: desde el teléfono se le da el Wi-Fi y el broker, y empieza a informar a Rasbora. Un fallo de firmware corregido una vez queda corregido en todos los nodos de ese tipo.",
           ],
           built: ["PlatformIO", "Arduino: STM32duino, ESP32", "ST-Link, USB, por el aire", "Un archivo de configuración", "Portal de configuración"],
           alt: "Un portátil con código en pantalla, un cable USB a una placa STM32 y la misma compilación volando por Wi-Fi a una placa ESP32",
@@ -676,7 +676,7 @@ const es: UiStrings = {
   solutions: {
     title: "Soluciones",
     seoTitle: "Soluciones: energía, calefacción, acuarios, taller",
-    lead: "Lo que funciona hoy en Nexus Edge - energía verde con calefacción, y acuarios - y lo que la misma plataforma ofrece a otras industrias.",
+    lead: "Lo que funciona hoy en Rasbora - energía verde con calefacción, y acuarios - y lo que la misma plataforma ofrece a otras industrias.",
     status: { live: "Implementado", partly: "En parte", planned: "Previsto" },
     toc: { energy: "Energía y calefacción", aquarium: "Automatización de sistemas de acuario", hardware: "Hardware", industries: "Industrias" },
     energy: {
@@ -703,7 +703,7 @@ const es: UiStrings = {
       story: {
         kicker: "La luz por día",
         title: "Wh por día: la luz como dosis",
-        lead: "Durante medio siglo los acuarios se han iluminado por potencia y horas. Nexus Edge convierte la luz en aquello de lo que realmente viven las plantas - una dosis diaria, fijada como un número y mantenida con exactitud, sea cual sea la curva, el espectro o la estación.",
+        lead: "Durante medio siglo los acuarios se han iluminado por potencia y horas. Rasbora convierte la luz en aquello de lo que realmente viven las plantas - una dosis diaria, fijada como un número y mantenida con exactitud, sea cual sea la curva, el espectro o la estación.",
         sections: [
           {
             title: "La estabilidad empieza por la luz",
@@ -750,17 +750,17 @@ const es: UiStrings = {
             ],
           },
         ],
-        credit: "El enfoque, y los módulos de acuario de Nexus Edge construidos sobre él, son de Anatolii Semochko - el autor de Nexus Edge, con 45 años de acuarismo.",
+        credit: "El enfoque, y los módulos de acuario de Rasbora construidos sobre él, son de Anatolii Semochko - el autor de Rasbora, con 45 años de acuarismo.",
       },
       chart: {
         title: "La misma potencia de pico - otro día",
         timer: "Un temporizador: potencia máxima, 10 h - 100 %",
         smooth: "Una curva de día suave, el mismo pico - 80 %",
-        target: "Nexus Edge: la curva calculada desde el objetivo Wh/día - 100 %",
+        target: "Rasbora: la curva calculada desde el objetivo Wh/día - 100 %",
         hours: "horas",
         power: "potencia",
       },
-      howTitle: "Cómo lo hace Nexus Edge",
+      howTitle: "Cómo lo hace Rasbora",
       how: [
         { status: "live", text: "El objetivo es Wh por día; a partir de él se calcula una tabla por minuto y por canal que conserva el espectro y la forma de la curva" },
         { status: "live", text: "Editores de plantillas de espectro, curvas del día, estaciones (semana, mes, año) y programas - cada uno independiente del objetivo" },
@@ -781,9 +781,9 @@ const es: UiStrings = {
     },
     hardware: {
       eyebrow: "La solución técnica",
-      title: "Sobre qué funciona Nexus Edge",
+      title: "Sobre qué funciona Rasbora",
       lead: [
-        "Nexus Edge está construido en dos niveles. Junto a las máquinas, pequeños nodos con microcontroladores STM32 o ESP32 leen los sensores y mueven bombas, válvulas y luces en tiempo real - y mantienen por sí mismos un estado seguro si se cae la conexión.",
+        "Rasbora está construido en dos niveles. Junto a las máquinas, pequeños nodos con microcontroladores STM32 o ESP32 leen los sensores y mueven bombas, válvulas y luces en tiempo real - y mantienen por sí mismos un estado seguro si se cae la conexión.",
         "Por encima, un ordenador - una Raspberry Pi, un controlador en carril DIN, un PC industrial o un servidor - ejecuta la plataforma: los planes, los procesos, el historial, la interfaz y el asistente de IA. Los nodos llegan a él por un bus CAN, Wi-Fi o Ethernet. El mismo software funciona en una placa de unas decenas de euros y en un servidor, así que un proyecto empieza pequeño y crece sin reescribirse.",
       ],
       choose: "Cómo elegir",
@@ -813,7 +813,7 @@ const es: UiStrings = {
   },
   library: {
     title: "Biblioteca",
-    lead: "El catálogo público de paquetes de Nexus Edge: tipos de dispositivo, nodo y proceso con su documentación.",
+    lead: "El catálogo público de paquetes de Rasbora: tipos de dispositivo, nodo y proceso con su documentación.",
     kinds: { all: "Todo", node: "Nodos", device: "Dispositivos", process: "Procesos" },
     supports: "Funciona con",
     roles: "Dispositivos por rol",
@@ -822,7 +822,7 @@ const es: UiStrings = {
   },
   demo: {
     title: "Demo en vivo",
-    lead: "Un Nexus Edge real con hardware simulado. Explora libremente: es de solo lectura y se restablece cada noche.",
+    lead: "Un Rasbora real con hardware simulado. Explora libremente: es de solo lectura y se restablece cada noche.",
     points: ["Energía verde, calefacción, acuarios y un taller de metal con equipos simulados", "Sin registro: entras como espectador de la demo", "Cada panel, gráfico y registro está en vivo", "Los cambios no se guardan"],
     // the demo page's ways in: a place of the demo (lib/demo.ts DEMO_TARGETS) and what it shows
     placesTitle: "Por dónde entrar",
@@ -842,17 +842,17 @@ const es: UiStrings = {
   author: {
     ...en.author,
     title: "Autor",
-    eyebrow: "El autor de Nexus Edge",
+    eyebrow: "El autor de Rasbora",
     tagline: "Sistemas ciberfísicos con IA encima - desde el bus y el firmware del nodo hasta la lógica de control, la pantalla del operador y el asistente.",
     location: "Leópolis (Lviv), Ucrania - en remoto, in situ o reubicación",
     open: "Abierto a distintas formas de colaboración - empleo, B2B (empresario individual registrado en Ucrania) o proyectos - en Edge AI, automatización industrial y sistemas ciberfísicos con IA. En remoto o in situ con el cliente a largo plazo: reubicación a otro país, viajes de trabajo.",
-    links: { github: "GitHub", linkedin: "LinkedIn", demo: "Demo en vivo", why: "Por qué Nexus Edge" },
+    links: { github: "GitHub", linkedin: "LinkedIn", demo: "Demo en vivo", why: "Por qué Rasbora" },
     aboutTitle: "Sobre el autor",
     about: [
-      "Ingeniero full-stack sénior con más de 15 años de experiencia profesional - SaaS de logística, plataformas de reservas, grandes sistemas de comercio electrónico, agentes de IA y Solana. Formado en sistemas de control automatizado en la Politécnica de Leópolis, volvió al mundo físico con Nexus Edge - una plataforma que diseñó y construyó de principio a fin: la arquitectura, la pasarela de hardware y su driver de bus, el firmware de los nodos, los procesos de control, la interfaz, la integración de la IA, la documentación y este sitio.",
-      "El conocimiento del dominio es de primera mano. Cuarenta y cinco años con acuarios se convirtieron en el enfoque de la luz en Wh por día; los módulos de energía convierten los precios del mercado diario, las previsiones meteorológicas y el desgaste de los equipos en decisiones - y en ahorros demostrados con cifras.",
+      "Ingeniero full-stack sénior con más de 15 años de experiencia profesional - SaaS de logística, plataformas de reservas, grandes sistemas de comercio electrónico, agentes de IA y Solana. Formado en sistemas de control automatizado en la Politécnica de Leópolis, volvió al mundo físico con Rasbora - una plataforma que diseñó y construyó de principio a fin: la arquitectura, la pasarela de hardware y su driver de bus, el firmware de los nodos, los procesos de control, la interfaz, la integración de la IA, la documentación y este sitio.",
+      "El conocimiento del dominio es de primera mano. Cuarenta y cinco años con acuarios se convirtieron en el enfoque de la luz en Wh por día; los módulos de energía convierten los precios del mercado diario, las previsiones meteorológicas y el desgaste de los equipos en decisiones - y en ahorros demostrados con cifras. El nombre también viene del acuario: la rasbora es un pez pequeño que vive en cardumen - muchos peces sencillos que se mueven como uno solo.",
     ],
-    builtTitle: "Nexus Edge - lo que se ha construido",
+    builtTitle: "Rasbora - lo que se ha construido",
     built: [
       { title: "Arquitectura", text: "Una plataforma edge por capas - pasarela, modelo de dominio, bus de eventos, procesos, simulador, interfaz, IA - que funciona sin supervisión en contenedores sobre hardware de la clase Raspberry Pi." },
       { title: "Pasarela de hardware", text: "EdgeX Foundry con un device-service propio en Go para el bus CAN (ningún servicio oficial de EdgeX soporta CAN), una interfaz de transporte para los próximos buses, nodos de red MQTT." },
@@ -889,7 +889,7 @@ const es: UiStrings = {
     experience: en.author.experience.map((x, i) => ({
       ...x,
       ...[
-        { period: "2026 - hoy", title: "Autor", org: "Nexus Edge", text: "La plataforma de automatización edge de este sitio, diseñada y construida de principio a fin - hardware, firmware, control, interfaz, IA." },
+        { period: "2026 - hoy", title: "Autor", org: "Rasbora", text: "La plataforma de automatización edge de este sitio, diseñada y construida de principio a fin - hardware, firmware, control, interfaz, IA." },
         { period: "2019 - hoy", org: "Platinium Group SAM - contrato, en remoto", text: "Grandes plataformas de comercio electrónico y empresariales en un equipo internacional: la evolución de la arquitectura desde módulos heredados de PrestaShop hacia un backend Symfony con SPA en Vue.js y Angular, flujos con RabbitMQ, rendimiento de MySQL con mucho tráfico, soporte de producción y guardias." },
         { org: "Freelance, en remoto", text: "Un monedero Solana con firma de transacciones y compatibilidad con Phantom, el ciclo de vida de los NFT, una capa de compatibilidad para forks propios de Solana; servicios en Node.js y Symfony, frontends en React, servicios de IA en los flujos." },
         { org: "EchoGlobal - Leópolis", text: "Plataformas de reservas deportivas y gestión de eventos: módulos y API en Symfony, funciones B2B, el paso de plantillas Smarty a una SPA en Angular." },
@@ -897,7 +897,7 @@ const es: UiStrings = {
       ][i],
     })),
     educationTitle: "Formación",
-    education: { ...en.author.education, school: "Universidad Nacional Politécnica de Leópolis", degree: "Sistemas y redes informáticos e inteligentes; título de especialista (nivel de máster), ingeniero de sistemas", text: "Todo empezó con los sistemas de control automatizado - y a ellos vuelve Nexus Edge, ahora con el edge y la IA." },
+    education: { ...en.author.education, school: "Universidad Nacional Politécnica de Leópolis", degree: "Sistemas y redes informáticos e inteligentes; título de especialista (nivel de máster), ingeniero de sistemas", text: "Todo empezó con los sistemas de control automatizado - y a ellos vuelve Rasbora, ahora con el edge y la IA." },
     recommendationsTitle: "Recomendaciones",
     recommendations: {
       text: "En LinkedIn lo recomiendan el director de programa y su responsable directo en Platinium Group: fiable en las guardias y bajo presión, rápido cuando los usuarios necesitan ayuda, con un crecimiento constante a lo largo de los años.",
@@ -915,14 +915,14 @@ const de: UiStrings = {
   meta: {
     tagline: "Offene Edge-Automatisierungsplattform",
     description:
-      "Nexus Edge - eine offene, Edge-first Automatisierungsplattform: Geräte an echten Bussen, orchestrierte Prozesse, Live-Dashboards, Simulation und ein KI-Assistent mit MCP-Server.",
+      "Rasbora - eine offene, Edge-first Automatisierungsplattform: Geräte an echten Bussen, orchestrierte Prozesse, Live-Dashboards, Simulation und ein KI-Assistent mit MCP-Server.",
   },
   nav: { platform: "Plattform", protocols: "Protokolle", architectures: "Architekturen", solutions: "Lösungen", library: "Bibliothek", docs: "Dokumentation", author: "Autor", demo: "Live-Demo", demoShort: "Demo", language: "Sprache" },
   cta: { demo: "Live-Demo öffnen", docs: "Dokumentation lesen", library: "Bibliothek ansehen", more: "Mehr erfahren", demoEnergy: "Die Energie in der Demo", demoHeating: "Die Heizung in der Demo", demoAquarium: "Das Aquarium in der Demo" },
   home: {
     eyebrow: "Offene Automatisierungsplattform",
     title: "Steuert jede Anlage - vom Sensor bis zur Entscheidung",
-    lead: "Nexus Edge bringt Sensoren, Relais, Pumpen und Wechselrichter in ein Netz und steuert sie von einem Ort aus. Es zeichnet jeden Wert auf, lernt aus der eigenen Geschichte und arbeitet mit einer KI, die in den Grenzen bleibt, die Sie setzen.",
+    lead: "Rasbora bringt Sensoren, Relais, Pumpen und Wechselrichter in ein Netz und steuert sie von einem Ort aus. Es zeichnet jeden Wert auf, lernt aus der eigenen Geschichte und arbeitet mit einer KI, die in den Grenzen bleibt, die Sie setzen.",
     shots: {
       energy: "Das Energiefeld: Erzeugung, Speicher, Netz und Haus, live",
       factory: "Die Metallwerkstatt live: Säge, CNC, Eloxallinie mit Kran, Ofen, die Menschen bei der Arbeit",
@@ -932,9 +932,9 @@ const de: UiStrings = {
       aquarium: "Das Aquarium Planted Aquascape: Licht, Sonden, Filter, CO2 und Dosierung",
     },
     audience: {
-      eyebrow: "Was Nexus Edge ist",
+      eyebrow: "Was Rasbora ist",
       title: "Jede Anlage. Jede Schnittstelle. Ein Steuerungssystem.",
-      lead: "Nexus Edge bringt eine ganze Anlage unter eine Steuerung - Sensoren und Relais, Maschinen und Linien, Heizung, Energie und Aquarien - egal welchen Bus sie sprechen, vom Knoten für ein paar Euro bis zur Industrieausrüstung. Die Steuerung läuft vor Ort, ohne Internet; Menschen und KI sehen dieselben Daten und handeln in festgelegten Grenzen.",
+      lead: "Rasbora bringt eine ganze Anlage unter eine Steuerung - Sensoren und Relais, Maschinen und Linien, Heizung, Energie und Aquarien - egal welchen Bus sie sprechen, vom Knoten für ein paar Euro bis zur Industrieausrüstung. Die Steuerung läuft vor Ort, ohne Internet; Menschen und KI sehen dieselben Daten und handeln in festgelegten Grenzen.",
       cards: [
         { tag: "Plattform", title: "Eine Plattform für jedes physische Gerät", text: "Keine Grenze bei Bus oder Hersteller - kabelgebunden oder drahtlos: die Gateway-Schicht war vom ersten Tag an offen. CAN führt das Aquarienprojekt, MQTT die Netzwerkknoten; die nächste Schnittstelle ist ein Transport, kein Neuschreiben. Eine kleine Anlage startet mit günstigen STM32- und ESP32-Knoten und einem Raspberry Pi; derselbe Kern führt komplexe Industrieprozesse.", more: "Fähigkeiten" },
         { tag: "Integrationen und KI", title: "Mit allem ringsum verbunden", text: "Wetter, Energiepreise und Tarife, Kalender - und die Systeme, die Sie schon haben: Buchhaltung, Berichte - und MCP und eine API, um die ganze Anlage von außen zu steuern, als intelligenten Knoten eines größeren Systems. Ein Dashboard für jede Rolle. Ein KI-Assistent von der Installation bis zur täglichen Steuerung und Wartung - in den Rechten, die Sie ihm geben.", more: "Integrationen und KI" },
@@ -947,8 +947,8 @@ const de: UiStrings = {
         "Eine [Live-Demo](demo:home): [Energie](demo:energy), [Heizung](demo:heating), [Aquarien](demo:aquariums)",
         "4 Sprachen",
       ],
-      why: "Warum Nexus Edge",
-      alt: "Eine Fabrikhalle, ein Gewächshaus, eine vertikale Farm, Bienenstöcke, ein Aquarium, eine Wärmepumpe, Solarmodule und Windräder - ein feiner Strahl von jeder Maschine zu einem Nexus-Edge-Schrank",
+      why: "Warum Rasbora",
+      alt: "Eine Fabrikhalle, ein Gewächshaus, eine vertikale Farm, Bienenstöcke, ein Aquarium, eine Wärmepumpe, Solarmodule und Windräder - ein feiner Strahl von jeder Maschine zu einem Rasbora-Schrank",
     },
     platformEyebrow: "Wie es aufgebaut ist - von unten nach oben",
     platformTitle: "Sechs Schichten, jede mit einer Aufgabe",
@@ -1038,7 +1038,7 @@ const de: UiStrings = {
     openEyebrow: "Offener Kern",
     openTitle: "Apache-2.0",
     openText: "Der Kern ist offen: nutzen, ändern, ausliefern - auch kommerziell. Pakete, die Sie darauf bauen, dürfen privat bleiben.",
-    author: "Nexus Edge hat Anatolii Semochko vom ersten Schaltplan bis zur Oberfläche entworfen und geschrieben: die Architektur, die Knoten-Firmware, die Steuerprozesse, die KI.",
+    author: "Rasbora hat Anatolii Semochko vom ersten Schaltplan bis zur Oberfläche entworfen und geschrieben: die Architektur, die Knoten-Firmware, die Steuerprozesse, die KI.",
     demoTitle: "Die Demo öffnen",
     demoLead: "Energie, Heizung, Aquarien und eine Metallwerkstatt auf simulierter Technik. Sie kommen mit Rechten herein, die alles zeigen; ändern können Sie nichts - die Demo teilen sich alle.",
   },
@@ -1075,7 +1075,7 @@ const de: UiStrings = {
           title: "Er bleibt allein sicher",
           text: [
             "Ein Rechner startet für ein Update neu, jemand stößt an ein Kabel, ein Netzwerk-Switch fällt aus. Ein Knoten ist für genau diesen Moment gebaut: Die Regeln, die Menschen, Tiere und Maschinen schützen, leben im Knoten, nicht nur in der Plattform. Ein Schwimmerschalter stoppt eine Pumpe, Übertemperatur schaltet eine Heizung ab, ein Licht überschreitet nie seine sichere Grenze - sofort, ohne jemanden zu fragen.",
-            "Knoten und Plattform passen aufeinander auf. Nexus Edge sendet einen Puls über den Bus; bleibt er aus, halten die Knoten ihren letzten Plan innerhalb ihrer eigenen Grenzen. Ein eigener Wächter-Knoten geht weiter: Nach zwei Sekunden Stille schaltet er seine LEDs, lässt seinen Summer in Stufen ertönen und gibt, wenn der Rechner nicht zurückkommt, einen Impuls auf dessen Reset-Leitung. Er arbeitet, wenn Nexus Edge ausgefallen ist - genau dafür ist er da.",
+            "Knoten und Plattform passen aufeinander auf. Rasbora sendet einen Puls über den Bus; bleibt er aus, halten die Knoten ihren letzten Plan innerhalb ihrer eigenen Grenzen. Ein eigener Wächter-Knoten geht weiter: Nach zwei Sekunden Stille schaltet er seine LEDs, lässt seinen Summer in Stufen ertönen und gibt, wenn der Rechner nicht zurückkommt, einen Impuls auf dessen Reset-Leitung. Er arbeitet, wenn Rasbora ausgefallen ist - genau dafür ist er da.",
           ],
           built: ["Lokale Verriegelungen", "Sichere Grenzen in der Firmware", "Der Puls der Plattform", "Wächter-Knoten: LEDs, Summer, Reset"],
           alt: "Das Kabel des Rechners durchtrennt, seine LED rot; der Knoten unter einem leuchtenden Schild lässt seine Pumpe weiterlaufen, seine LED grün",
@@ -1095,7 +1095,7 @@ const de: UiStrings = {
           title: "Seine Firmware",
           text: [
             "Jeder Knotentyp hält seine Firmware neben seinem Paket im selben Repository - ein PlatformIO-Projekt, mit einem Befehl gebaut und geflasht. STM32-Boards laufen mit dem Arduino-Framework (STM32duino) und werden über einen ST-Link geflasht; ESP32-Boards über USB, und sie lassen sich über die Luft aktualisieren.",
-            "Jeder Wert, der sich ändern kann - Pins, CAN-IDs, Zeiten, Schwellen -, steht in einer Konfigurationsdatei; die Logik kennt keine magischen Zahlen. Ein neuer drahtloser Knoten öffnet sein eigenes Einrichtungsportal: Vom Telefon aus gibt man ihm das WLAN und den Broker, und er beginnt, an Nexus Edge zu melden. Ein einmal behobener Firmware-Fehler ist für jeden Knoten dieses Typs behoben.",
+            "Jeder Wert, der sich ändern kann - Pins, CAN-IDs, Zeiten, Schwellen -, steht in einer Konfigurationsdatei; die Logik kennt keine magischen Zahlen. Ein neuer drahtloser Knoten öffnet sein eigenes Einrichtungsportal: Vom Telefon aus gibt man ihm das WLAN und den Broker, und er beginnt, an Rasbora zu melden. Ein einmal behobener Firmware-Fehler ist für jeden Knoten dieses Typs behoben.",
           ],
           built: ["PlatformIO", "Arduino: STM32duino, ESP32", "ST-Link, USB, über die Luft", "Eine Konfigurationsdatei", "Einrichtungsportal"],
           alt: "Ein Laptop mit Code auf dem Bildschirm, ein USB-Kabel zu einem STM32-Board und derselbe Build, der über WLAN zu einem ESP32-Board fliegt",
@@ -1131,7 +1131,7 @@ const de: UiStrings = {
   solutions: {
     title: "Lösungen",
     seoTitle: "Lösungen: Energie, Heizung, Aquarien, Fertigung",
-    lead: "Auf Nexus Edge laufen heute grüne Energie samt Heizung und Aquarien. Hier steht, wie das funktioniert und was dieselbe Plattform anderen Branchen bieten kann.",
+    lead: "Auf Rasbora laufen heute grüne Energie samt Heizung und Aquarien. Hier steht, wie das funktioniert und was dieselbe Plattform anderen Branchen bieten kann.",
     status: { live: "Umgesetzt", partly: "Teilweise", planned: "Geplant" },
     toc: { energy: "Energie und Heizung", aquarium: "Automatisierung von Aquariensystemen", hardware: "Hardware", industries: "Branchen" },
     energy: {
@@ -1158,7 +1158,7 @@ const de: UiStrings = {
       story: {
         kicker: "Das Licht pro Tag",
         title: "Wh pro Tag: das Licht als Dosis",
-        lead: "Seit einem halben Jahrhundert werden Aquarien nach Leistung und Stunden beleuchtet. Nexus Edge macht das Licht zu dem, wovon die Pflanzen tatsächlich leben - einer Tagesdosis, als eine Zahl eingestellt und genau gehalten, unabhängig von Kurve, Spektrum oder Jahreszeit.",
+        lead: "Seit einem halben Jahrhundert werden Aquarien nach Leistung und Stunden beleuchtet. Rasbora macht das Licht zu dem, wovon die Pflanzen tatsächlich leben - einer Tagesdosis, als eine Zahl eingestellt und genau gehalten, unabhängig von Kurve, Spektrum oder Jahreszeit.",
         sections: [
           {
             title: "Stabilität beginnt beim Licht",
@@ -1205,17 +1205,17 @@ const de: UiStrings = {
             ],
           },
         ],
-        credit: "Der Ansatz und die darauf aufbauenden Aquarienmodule von Nexus Edge stammen von Anatolii Semochko - dem Autor von Nexus Edge, mit 45 Jahren Aquaristik.",
+        credit: "Der Ansatz und die darauf aufbauenden Aquarienmodule von Rasbora stammen von Anatolii Semochko - dem Autor von Rasbora, mit 45 Jahren Aquaristik.",
       },
       chart: {
         title: "Dieselbe Spitzenleistung - ein anderer Tag",
         timer: "Zeitschaltuhr: volle Leistung, 10 h - 100 %",
         smooth: "Sanfte Tageskurve, dieselbe Spitze - 80 %",
-        target: "Nexus Edge: die Kurve aus dem Ziel Wh/Tag berechnet - 100 %",
+        target: "Rasbora: die Kurve aus dem Ziel Wh/Tag berechnet - 100 %",
         hours: "Stunden",
         power: "Leistung",
       },
-      howTitle: "Wie Nexus Edge es macht",
+      howTitle: "Wie Rasbora es macht",
       how: [
         { status: "live", text: "Das Ziel ist Wh pro Tag; daraus wird eine Tabelle pro Minute und Kanal berechnet, die Spektrum und Kurvenform beibehält" },
         { status: "live", text: "Editoren für Spektrumvorlagen, Tageskurven, Jahreszeiten (Woche, Monat, Jahr) und Programme - jeweils unabhängig vom Ziel" },
@@ -1236,9 +1236,9 @@ const de: UiStrings = {
     },
     hardware: {
       eyebrow: "Die technische Lösung",
-      title: "Worauf Nexus Edge läuft",
+      title: "Worauf Rasbora läuft",
       lead: [
-        "Nexus Edge ist in zwei Ebenen gebaut. An den Maschinen lesen kleine Knoten auf STM32- oder ESP32-Mikrocontrollern die Sensoren und steuern Pumpen, Ventile und Licht in Echtzeit - und halten selbst einen sicheren Zustand, wenn die Verbindung abreißt.",
+        "Rasbora ist in zwei Ebenen gebaut. An den Maschinen lesen kleine Knoten auf STM32- oder ESP32-Mikrocontrollern die Sensoren und steuern Pumpen, Ventile und Licht in Echtzeit - und halten selbst einen sicheren Zustand, wenn die Verbindung abreißt.",
         "Darüber führt ein Rechner - ein Raspberry Pi, ein Hutschienen-Controller, ein Industrie-PC oder ein Server - die Plattform selbst aus: die Pläne, die Prozesse, den Verlauf, die Oberfläche und den KI-Assistenten. Die Knoten erreichen ihn über einen CAN-Bus, WLAN oder Ethernet. Dieselbe Software läuft auf einem Board für ein paar Dutzend Euro und auf einem Server, also fängt ein Projekt klein an und wächst, ohne neu geschrieben zu werden.",
       ],
       choose: "Wie wählen",
@@ -1268,7 +1268,7 @@ const de: UiStrings = {
   },
   library: {
     title: "Bibliothek",
-    lead: "Der öffentliche Katalog der Nexus-Edge-Pakete - Geräte-, Knoten- und Prozesstypen mit ihrer Dokumentation.",
+    lead: "Der öffentliche Katalog der Rasbora-Pakete - Geräte-, Knoten- und Prozesstypen mit ihrer Dokumentation.",
     kinds: { all: "Alle", node: "Knoten", device: "Geräte", process: "Prozesse" },
     supports: "Funktioniert mit",
     roles: "Geräte nach Rolle",
@@ -1277,7 +1277,7 @@ const de: UiStrings = {
   },
   demo: {
     title: "Live-Demo",
-    lead: "Ein echtes Nexus Edge mit simulierter Hardware. Schauen Sie sich frei um: nur lesend und jede Nacht zurückgesetzt.",
+    lead: "Ein echtes Rasbora mit simulierter Hardware. Schauen Sie sich frei um: nur lesend und jede Nacht zurückgesetzt.",
     points: ["Grüne Energie, Heizung, Aquarien und eine Metallwerkstatt mit simulierter Ausrüstung", "Ohne Registrierung: Sie sind als Demo-Betrachter angemeldet", "Jedes Panel, Diagramm und Protokoll ist live", "Änderungen werden nicht gespeichert"],
     // the demo page's ways in: a place of the demo (lib/demo.ts DEMO_TARGETS) and what it shows
     placesTitle: "Wohin zuerst",
@@ -1297,17 +1297,17 @@ const de: UiStrings = {
   author: {
     ...en.author,
     title: "Autor",
-    eyebrow: "Der Autor von Nexus Edge",
+    eyebrow: "Der Autor von Rasbora",
     tagline: "Baut cyber-physische Systeme mit KI - vom Bus und der Firmware des Knotens bis zur Steuerlogik, zum Bildschirm des Bedieners und zum Assistenten.",
     location: "Lwiw, Ukraine - remote, vor Ort oder Umzug",
     open: "Offen für verschiedene Formen der Zusammenarbeit - Anstellung, B2B (Einzelunternehmer, registriert in der Ukraine) oder Projekte - in Edge AI, Industrieautomatisierung und KI-gestützten cyber-physischen Systemen. Remote oder langfristig vor Ort beim Kunden: Umzug in ein anderes Land, Dienstreisen.",
-    links: { github: "GitHub", linkedin: "LinkedIn", demo: "Live-Demo", why: "Warum Nexus Edge" },
+    links: { github: "GitHub", linkedin: "LinkedIn", demo: "Live-Demo", why: "Warum Rasbora" },
     aboutTitle: "Über mich",
     about: [
-      "Ein Senior-Full-Stack-Ingenieur mit mehr als 15 Jahren Berufserfahrung - Logistik-SaaS, Buchungsplattformen, große E-Commerce-Systeme, KI-Agenten und Solana. Ausgebildet in automatisierten Steuerungssystemen an der Polytechnischen Universität Lwiw, kehrte er mit Nexus Edge in die physische Welt zurück - einer Plattform, die er von Anfang bis Ende entworfen und gebaut hat: die Architektur, das Hardware-Gateway und sein Bustreiber, die Firmware der Knoten, die Steuerprozesse, die Oberfläche, die KI-Integration, die Dokumentation und diese Website.",
-      "Das Fachwissen dahinter stammt aus erster Hand. Aus fünfundvierzig Jahren Aquaristik wurde der Wh-pro-Tag-Ansatz für das Licht, und die Energiemodule machen aus Day-Ahead-Preisen, Wetterprognosen und dem Verschleiß der Anlagen Entscheidungen - und Ersparnisse, belegt durch die Zahlen.",
+      "Ein Senior-Full-Stack-Ingenieur mit mehr als 15 Jahren Berufserfahrung - Logistik-SaaS, Buchungsplattformen, große E-Commerce-Systeme, KI-Agenten und Solana. Ausgebildet in automatisierten Steuerungssystemen an der Polytechnischen Universität Lwiw, kehrte er mit Rasbora in die physische Welt zurück - einer Plattform, die er von Anfang bis Ende entworfen und gebaut hat: die Architektur, das Hardware-Gateway und sein Bustreiber, die Firmware der Knoten, die Steuerprozesse, die Oberfläche, die KI-Integration, die Dokumentation und diese Website.",
+      "Das Fachwissen dahinter stammt aus erster Hand. Aus fünfundvierzig Jahren Aquaristik wurde der Wh-pro-Tag-Ansatz für das Licht, und die Energiemodule machen aus Day-Ahead-Preisen, Wetterprognosen und dem Verschleiß der Anlagen Entscheidungen - und Ersparnisse, belegt durch die Zahlen. Auch der Name kommt aus dem Aquarium: Rasboras sind kleine Fische, die im Schwarm leben - viele einfache Fische, die sich wie einer bewegen.",
     ],
-    builtTitle: "Nexus Edge - was gebaut wurde",
+    builtTitle: "Rasbora - was gebaut wurde",
     built: [
       { title: "Architektur", text: "Eine geschichtete Edge-Plattform - Gateway, Domänenmodell, Event-Bus, Prozesse, Simulator, UI, KI - läuft unbeaufsichtigt in Containern auf Hardware der Raspberry-Pi-Klasse." },
       { title: "Hardware-Gateway", text: "EdgeX Foundry mit einem eigenen Go-Device-Service für den CAN-Bus (kein offizieller EdgeX-Service unterstützt CAN); weitere Busse kommen über eine Transportschnittstelle hinzu, Netzwerkknoten sprechen MQTT." },
@@ -1344,7 +1344,7 @@ const de: UiStrings = {
     experience: en.author.experience.map((x, i) => ({
       ...x,
       ...[
-        { period: "2026 - heute", title: "Autor", org: "Nexus Edge", text: "Die Edge-Automatisierungsplattform dieser Website, von Anfang bis Ende entworfen und gebaut - Hardware, Firmware, Steuerung, Oberfläche, KI." },
+        { period: "2026 - heute", title: "Autor", org: "Rasbora", text: "Die Edge-Automatisierungsplattform dieser Website, von Anfang bis Ende entworfen und gebaut - Hardware, Firmware, Steuerung, Oberfläche, KI." },
         { period: "2019 - heute", org: "Platinium Group SAM - Vertrag, remote", text: "Große E-Commerce- und Unternehmensplattformen in einem internationalen Team: die Weiterentwicklung der Architektur von alten PrestaShop-Modulen zu einem Symfony-Backend mit Vue.js- und Angular-SPAs, RabbitMQ-Workflows, MySQL-Performance unter hoher Last, Produktionssupport und Bereitschaft." },
         { org: "Freiberuflich, remote", text: "Eine Solana-Wallet mit Transaktionssignierung und Phantom-Kompatibilität, NFT-Lebenszyklen, eine Kompatibilitätsschicht für eigene Solana-Forks; Node.js- und Symfony-Dienste, React-Frontends, KI-Dienste in den Abläufen." },
         { org: "EchoGlobal - Lwiw", text: "Plattformen für Sportbuchungen und Eventmanagement: Symfony-Module und APIs, B2B-Funktionen, der Umstieg von Smarty-Templates auf eine Angular-SPA." },
@@ -1352,7 +1352,7 @@ const de: UiStrings = {
       ][i],
     })),
     educationTitle: "Ausbildung",
-    education: { ...en.author.education, school: "Nationale Polytechnische Universität Lwiw", degree: "Computer- und intelligente Systeme und Netze; Spezialistenabschluss (Master-Niveau), Systemingenieur", text: "Mit automatisierten Steuerungssystemen fing alles an - und zu ihnen kehrt Nexus Edge zurück, jetzt mit Edge und KI." },
+    education: { ...en.author.education, school: "Nationale Polytechnische Universität Lwiw", degree: "Computer- und intelligente Systeme und Netze; Spezialistenabschluss (Master-Niveau), Systemingenieur", text: "Mit automatisierten Steuerungssystemen fing alles an - und zu ihnen kehrt Rasbora zurück, jetzt mit Edge und KI." },
     recommendationsTitle: "Empfehlungen",
     recommendations: {
       text: "Auf LinkedIn empfehlen ihn der Programmdirektor und sein direkter Vorgesetzter bei Platinium Group: verlässlich in der Rufbereitschaft und unter Druck, schnell zur Stelle, wenn Nutzer Hilfe brauchen, über die Jahre stetig gewachsen.",
@@ -1370,14 +1370,14 @@ const uk: UiStrings = {
   meta: {
     tagline: "Відкрита платформа автоматизації на edge",
     description:
-      "Nexus Edge - відкрита edge-first платформа автоматизації: пристрої на реальних шинах, оркестровані процеси, живі панелі, симуляція та ШІ-асистент із MCP-сервером.",
+      "Rasbora - відкрита edge-first платформа автоматизації: пристрої на реальних шинах, оркестровані процеси, живі панелі, симуляція та ШІ-асистент із MCP-сервером.",
   },
   nav: { platform: "Платформа", protocols: "Протоколи", architectures: "Архітектури", solutions: "Рішення", library: "Бібліотека", docs: "Документація", author: "Автор", demo: "Живе демо", demoShort: "Демо", language: "Мова" },
   cta: { demo: "Відкрити живе демо", docs: "Читати документацію", library: "Переглянути бібліотеку", more: "Детальніше", demoEnergy: "Енергетика в демо", demoHeating: "Опалення в демо", demoAquarium: "Акваріум у демо" },
   home: {
     eyebrow: "Відкрита платформа автоматизації",
     title: "Керує будь-яким обладнанням - від датчика до рішення",
-    lead: "Nexus Edge з'єднує датчики, реле, помпи й інвертори в одну мережу і керує ними з одного місця. Записує кожне значення, вчиться на власній історії, а ШІ працює поруч - у межах, які ви йому дали.",
+    lead: "Rasbora з'єднує датчики, реле, помпи й інвертори в одну мережу і керує ними з одного місця. Записує кожне значення, вчиться на власній історії, а ШІ працює поруч - у межах, які ви йому дали.",
     shots: {
       energy: "Енергетичне поле: генерація, накопичення, мережа й будинок наживо",
       factory: "Металообробний цех наживо: пила, ЧПК, лінія анодування з краном, піч, люди за роботою",
@@ -1387,9 +1387,9 @@ const uk: UiStrings = {
       aquarium: "Акваріум Planted Aquascape: світло, зонди, фільтри, CO2 і дозування",
     },
     audience: {
-      eyebrow: "Що таке Nexus Edge",
+      eyebrow: "Що таке Rasbora",
       title: "Будь\u2011яке обладнання. Будь\u2011який інтерфейс. Одна система керування.",
-      lead: "Nexus Edge бере весь об'єкт під одне керування - датчики й реле, верстати й лінії, опалення, енергетику й акваріуми - якою б шиною вони не говорили, від вузла за кілька євро до промислового обладнання. Керування працює на місці, без інтернету; люди й ШІ бачать ті самі дані й діють у заданих межах.",
+      lead: "Rasbora бере весь об'єкт під одне керування - датчики й реле, верстати й лінії, опалення, енергетику й акваріуми - якою б шиною вони не говорили, від вузла за кілька євро до промислового обладнання. Керування працює на місці, без інтернету; люди й ШІ бачать ті самі дані й діють у заданих межах.",
       cards: [
         { tag: "Платформа", title: "Одна платформа для будь-яких фізичних пристроїв", text: "Без обмежень за шиною чи виробником - дротові й бездротові: шар шлюзу від початку зроблено відкритим. CAN веде акваріумний проєкт, MQTT - мережеві вузли, наступний інтерфейс - це транспорт, а не переписування. Невеликий об'єкт стартує на дешевих вузлах STM32 і ESP32 та Raspberry Pi; те саме ядро веде складні промислові процеси.", more: "Можливості" },
         { tag: "Інтеграції та ШІ", title: "Бачить усе, що діється довкола об'єкта", text: "Погода, ціни й тарифи на енергію, календарі - і системи, які у вас уже є: бухгалтерія, звітність - і MCP та API, щоб керувати всім об'єктом ззовні як одним розумним вузлом більшої системи. Dashboard для кожної ролі. ШІ-асистент від встановлення до щоденного керування й обслуговування - у межах прав, які ви дали.", more: "Інтеграції та ШІ" },
@@ -1402,8 +1402,8 @@ const uk: UiStrings = {
         "[Живе демо](demo:home): [енергетика](demo:energy), [опалення](demo:heating), [акваріуми](demo:aquariums)",
         "4 мови",
       ],
-      why: "Чому Nexus Edge",
-      alt: "Цех, теплиця, вертикальна ферма, вулики, акваріум, теплова помпа, сонячні панелі й вітряки - від кожної машини тонкий промінь до однієї шафи Nexus Edge",
+      why: "Чому Rasbora",
+      alt: "Цех, теплиця, вертикальна ферма, вулики, акваріум, теплова помпа, сонячні панелі й вітряки - від кожної машини тонкий промінь до однієї шафи Rasbora",
     },
     platformEyebrow: "Як це влаштовано - знизу вгору",
     platformTitle: "Система складається з шести шарів, кожен зі своєю роботою",
@@ -1498,7 +1498,7 @@ const uk: UiStrings = {
     openEyebrow: "Відкрите ядро",
     openTitle: "Apache-2.0",
     openText: "Ядро відкрите: використовуйте, змінюйте, постачайте - також комерційно. Пакети, які ви будуєте на ньому, можуть лишатися приватними.",
-    author: "Nexus Edge від першої схеми до інтерфейсу спроєктував і написав Anatolii Semochko: архітектура, прошивки вузлів, процеси керування, ШІ.",
+    author: "Rasbora від першої схеми до інтерфейсу спроєктував і написав Anatolii Semochko: архітектура, прошивки вузлів, процеси керування, ШІ.",
     demoTitle: "Відкрийте демо",
     demoLead: "Енергетика, опалення, акваріуми й металообробний цех на симульованому обладнанні. Ви заходите з правами, з якими видно все; змінити нічого не вийде - демо спільне для всіх.",
   },
@@ -1535,7 +1535,7 @@ const uk: UiStrings = {
           title: "Він сам тримає безпеку",
           text: [
             "Комп'ютер перезавантажується для оновлення, хтось зачепив кабель, помер мережевий комутатор. Вузол збудований саме для цієї миті: правила, що захищають людей, тварин і машини, живуть у вузлі, а не лише в платформі. Поплавець зупиняє помпу, перегрів вимикає нагрівач, світло ніколи не перевищує безпечної межі - одразу, нікого не питаючи.",
-            "Вузол і платформа стежать одне за одним. Nexus Edge шле пульс по шині; коли він зникає, вузли тримають свій останній план у власних межах. Окремий вузол-сторож іде далі: після двох секунд тиші вмикає світлодіоди, ступенями подає звук і, якщо комп'ютер не повертається, імпульсом смикає лінію його скидання. Він працює, коли Nexus Edge лежить, - у цьому весь його сенс.",
+            "Вузол і платформа стежать одне за одним. Rasbora шле пульс по шині; коли він зникає, вузли тримають свій останній план у власних межах. Окремий вузол-сторож іде далі: після двох секунд тиші вмикає світлодіоди, ступенями подає звук і, якщо комп'ютер не повертається, імпульсом смикає лінію його скидання. Він працює, коли Rasbora лежить, - у цьому весь його сенс.",
           ],
           built: ["Локальні блокування", "Безпечні межі в прошивці", "Пульс платформи", "Вузол-сторож: світлодіоди, звук, скидання"],
           alt: "Кабель комп'ютера перерізано, його світлодіод червоний; вузол під світним щитом далі веде свою помпу, її світлодіод зелений",
@@ -1555,7 +1555,7 @@ const uk: UiStrings = {
           title: "Його прошивка",
           text: [
             "Кожен тип вузла тримає прошивку поруч зі своїм пакетом в одному репозиторії - один проєкт PlatformIO, що збирається й прошивається однією командою. Плати STM32 працюють на Arduino-фреймворку (STM32duino) і прошиваються через ST-Link; ESP32 - через USB, і їх можна оновлювати по повітрю.",
-            "Кожне значення, що може змінитися, - піни, ідентифікатори CAN, часи, пороги - лежить в одному файлі конфігурації; у логіці немає магічних чисел. Новий бездротовий вузол відкриває власний портал налаштування: з телефона даєте йому Wi-Fi і брокер - і він починає звітувати в Nexus Edge. Помилка прошивки, виправлена раз, виправлена для всіх вузлів цього типу.",
+            "Кожне значення, що може змінитися, - піни, ідентифікатори CAN, часи, пороги - лежить в одному файлі конфігурації; у логіці немає магічних чисел. Новий бездротовий вузол відкриває власний портал налаштування: з телефона даєте йому Wi-Fi і брокер - і він починає звітувати в Rasbora. Помилка прошивки, виправлена раз, виправлена для всіх вузлів цього типу.",
           ],
           built: ["PlatformIO", "Arduino: STM32duino, ESP32", "ST-Link, USB, по повітрю", "Один файл конфігурації", "Портал налаштування"],
           alt: "Ноутбук з кодом на екрані, USB-кабель до плати STM32 і та сама збірка, що летить по Wi-Fi до плати ESP32",
@@ -1590,7 +1590,7 @@ const uk: UiStrings = {
   solutions: {
     title: "Рішення",
     seoTitle: "Рішення: енергія, опалення, акваріуми, цех",
-    lead: "На Nexus Edge уже працюють зелена енергетика разом з опаленням і акваріуми. Тут - як саме, і що та сама платформа може дати іншим галузям.",
+    lead: "На Rasbora уже працюють зелена енергетика разом з опаленням і акваріуми. Тут - як саме, і що та сама платформа може дати іншим галузям.",
     status: { live: "Реалізовано", partly: "Частково", planned: "Заплановано" },
     toc: { energy: "Енергетика й опалення", aquarium: "Автоматизація акваріумних систем", hardware: "Обладнання", industries: "Галузі" },
     energy: {
@@ -1617,7 +1617,7 @@ const uk: UiStrings = {
       story: {
         kicker: "Світло за добу",
         title: "Wh на добу: світло як доза",
-        lead: "Півстоліття акваріуми освітлюють за потужністю й годинами. Nexus Edge перетворює світло на те, чим рослини справді живуть, - добову дозу, задану одним числом і витриману точно, хоч якою була б крива, спектр чи сезон.",
+        lead: "Півстоліття акваріуми освітлюють за потужністю й годинами. Rasbora перетворює світло на те, чим рослини справді живуть, - добову дозу, задану одним числом і витриману точно, хоч якою була б крива, спектр чи сезон.",
         sections: [
           {
             title: "Стабільність починається зі світла",
@@ -1664,17 +1664,17 @@ const uk: UiStrings = {
             ],
           },
         ],
-        credit: "Підхід і модулі акваріума Nexus Edge, побудовані на ньому, - Anatolii Semochko, автор Nexus Edge, 45 років з акваріумами.",
+        credit: "Підхід і модулі акваріума Rasbora, побудовані на ньому, - Anatolii Semochko, автор Rasbora, 45 років з акваріумами.",
       },
       chart: {
         title: "Та сама пікова потужність - інша доба",
         timer: "Таймер: повна потужність, 10 год - 100 %",
         smooth: "Плавна крива дня, той самий пік - 80 %",
-        target: "Nexus Edge: крива, розрахована від цілі Wh/добу - 100 %",
+        target: "Rasbora: крива, розрахована від цілі Wh/добу - 100 %",
         hours: "години",
         power: "потужність",
       },
-      howTitle: "Як це робить Nexus Edge",
+      howTitle: "Як це робить Rasbora",
       how: [
         { status: "live", text: "Ціль - Wh на добу; від неї рахується похвилинна поканальна таблиця, що зберігає спектр і форму кривої" },
         { status: "live", text: "Редактори спектральних шаблонів, кривих дня, сезонів (тиждень, місяць, рік) і програм - кожен незалежний від цілі" },
@@ -1695,9 +1695,9 @@ const uk: UiStrings = {
     },
     hardware: {
       eyebrow: "Технічне рішення",
-      title: "На чому працює Nexus Edge",
+      title: "На чому працює Rasbora",
       lead: [
-        "Nexus Edge збудований у два рівні. Біля машин - невеликі вузли на мікроконтролерах STM32 чи ESP32: вони читають датчики й керують помпами, клапанами та світлом у реальному часі, а якщо зв'язок зникне - самі тримають безпечний стан.",
+        "Rasbora збудована у два рівні. Біля машин - невеликі вузли на мікроконтролерах STM32 чи ESP32: вони читають датчики й керують помпами, клапанами та світлом у реальному часі, а якщо зв'язок зникне - самі тримають безпечний стан.",
         "Над ними - один комп'ютер: Raspberry Pi, контролер на DIN-рейку, промисловий комп'ютер або сервер. На ньому працює сама платформа - плани, процеси, історія, інтерфейс і ШІ-асистент. Вузли зв'язуються з ним шиною CAN, через Wi-Fi чи Ethernet. Те саме програмне забезпечення працює і на платі за кілька десятків євро, і на сервері, тож проєкт починається з малого й росте без переписування.",
       ],
       choose: "Як обрати",
@@ -1727,7 +1727,7 @@ const uk: UiStrings = {
   },
   library: {
     title: "Бібліотека",
-    lead: "Публічний каталог пакетів Nexus Edge - типи пристроїв, вузлів і процесів з документацією.",
+    lead: "Публічний каталог пакетів Rasbora - типи пристроїв, вузлів і процесів з документацією.",
     kinds: { all: "Усе", node: "Вузли", device: "Пристрої", process: "Процеси" },
     supports: "Працює з",
     roles: "Пристрої за ролями",
@@ -1736,7 +1736,7 @@ const uk: UiStrings = {
   },
   demo: {
     title: "Живе демо",
-    lead: "Справжній Nexus Edge із симульованим обладнанням. Дивіться вільно: лише перегляд, скидання щоночі.",
+    lead: "Справжній Rasbora із симульованим обладнанням. Дивіться вільно: лише перегляд, скидання щоночі.",
     points: ["Зелена енергетика, опалення, акваріуми й металообробний цех на симульованому обладнанні", "Без реєстрації: ви увійшли як глядач демо", "Кожна панель, графік і журнал - наживо", "Зміни не зберігаються"],
     // the demo page's ways in: a place of the demo (lib/demo.ts DEMO_TARGETS) and what it shows
     placesTitle: "Куди зайти",
@@ -1753,19 +1753,19 @@ const uk: UiStrings = {
   },
   author: {
     title: "Автор",
-    eyebrow: "Автор Nexus Edge",
+    eyebrow: "Автор Rasbora",
     name: "Anatolii Semochko",
     role: "Edge AI & Industrial Automation Engineer",
     tagline: "Створює кіберфізичні системи з ШІ - від шини й прошивки вузла до логіки керування, екрана оператора й асистента.",
     location: "Львів, Україна - віддалено, на місці або релокація",
     open: "Відкритий до різних форм співпраці - робота за наймом, B2B (ФОП, зареєстрований в Україні) чи проєкти - в Edge AI, промисловій автоматизації та кіберфізичних системах з ШІ. Віддалено або надовго на місці в замовника: релокація в іншу країну, відрядження.",
-    links: { github: "GitHub", linkedin: "LinkedIn", demo: "Живе демо", why: "Чому Nexus Edge" },
+    links: { github: "GitHub", linkedin: "LinkedIn", demo: "Живе демо", why: "Чому Rasbora" },
     aboutTitle: "Про автора",
     about: [
-      "Senior full-stack інженер з понад 15 роками комерційного досвіду - логістичні SaaS, платформи бронювання, великі e-commerce системи, ШІ-агенти й Solana. За освітою - автоматизовані системи керування (Львівська політехніка); з Nexus Edge він повернувся до фізичного світу - це платформа, яку він спроєктував і створив від початку до кінця: архітектура, апаратний шлюз і драйвер шини, прошивки вузлів, процеси керування, інтерфейс, інтеграція ШІ, документація й цей сайт.",
-      "Предметну галузь він знає з власного досвіду. Сорок п'ять років з акваріумами перетворилися на підхід до світла у Wh на добу, а енергетичні модулі перетворюють ціни на добу наперед, прогноз погоди й зношення обладнання на рішення - і на економію, доведену цифрами.",
+      "Senior full-stack інженер з понад 15 роками комерційного досвіду - логістичні SaaS, платформи бронювання, великі e-commerce системи, ШІ-агенти й Solana. За освітою - автоматизовані системи керування (Львівська політехніка); з Rasbora він повернувся до фізичного світу - це платформа, яку він спроєктував і створив від початку до кінця: архітектура, апаратний шлюз і драйвер шини, прошивки вузлів, процеси керування, інтерфейс, інтеграція ШІ, документація й цей сайт.",
+      "Предметну галузь він знає з власного досвіду. Сорок п'ять років з акваріумами перетворилися на підхід до світла у Wh на добу, а енергетичні модулі перетворюють ціни на добу наперед, прогноз погоди й зношення обладнання на рішення - і на економію, доведену цифрами. Назва теж з акваріума: расбора - невелика рибка, яка живе зграєю: кожна проста, а разом вони рухаються як одне ціле.",
     ],
-    builtTitle: "Nexus Edge - що створено",
+    builtTitle: "Rasbora - що створено",
     built: [
       { title: "Архітектура", text: "Багаторівнева edge-платформа - шлюз, модель предметної галузі, шина подій, процеси, симулятор, інтерфейс, ШІ - працює без нагляду в контейнерах на залізі класу Raspberry Pi." },
       { title: "Апаратний шлюз", text: "EdgeX Foundry і власний device-service на Go для шини CAN (жоден офіційний сервіс EdgeX CAN не підтримує); наступна шина під'єднується через транспортний інтерфейс, мережеві вузли працюють на MQTT." },
@@ -1779,7 +1779,7 @@ const uk: UiStrings = {
     reposTitle: "Ще на GitHub",
     repos: [
       { name: "RAG Service", repo: "rag-service", text: "Приватні документи як контекст для ШІ-агентів: колекції, векторний, гібридний і графовий пошук, SSE-чат.", tags: ["NestJS", "PostgreSQL + pgvector", "Redis", "BullMQ"] },
-      { name: "Local LLM Service", repo: "llm-local-llm-rag", text: "OpenAI-сумісний API над локальними моделями (Ollama): API-ключі, перевірки стану, моніторинг.", tags: ["TypeScript", "Express", "Ollama", "Docker"] },
+      { name: "Local LLM Service", repo: "llm-local-rag", text: "OpenAI-сумісний API над локальними моделями (Ollama): API-ключі, перевірки стану, моніторинг.", tags: ["TypeScript", "Express", "Ollama", "Docker"] },
       { name: "Sevens Platform", repo: "sevens-platform", text: "Платформа на Solana для токенізації, публікації й торгівлі цифровими матеріалами.", tags: ["Symfony 7", "React", "TypeScript", "AWS S3 / Lambda"] },
       { name: "Sevens Backoffice", repo: "sevens-backoffice", text: "Адмін-центр платформи Sevens: операції з токенами, зміна комісій без перевидання контрактів, журнал аудиту, дохід наживо.", tags: ["Symfony", "React", "Solana"] },
       { name: "Sevens Smart Contracts", repo: "sevens-smartcontracts", text: "NFT-маркетплейс на Solana: токени з перевіркою унікальності за хешем, керування комісіями через міжпрограмні виклики.", tags: ["Rust", "Anchor", "Solana"] },
@@ -1795,14 +1795,14 @@ const uk: UiStrings = {
     ],
     experienceTitle: "Досвід",
     experience: [
-      { period: "2026 - зараз", title: "Автор", org: "Nexus Edge", text: "Платформа edge-автоматизації з цього сайту, спроєктована й створена від початку до кінця - залізо, прошивки, керування, інтерфейс, ШІ.", tags: ["Go", "Node.js", "React", "EdgeX", "CAN", "STM32", "LLM-агенти"] },
+      { period: "2026 - зараз", title: "Автор", org: "Rasbora", text: "Платформа edge-автоматизації з цього сайту, спроєктована й створена від початку до кінця - залізо, прошивки, керування, інтерфейс, ШІ.", tags: ["Go", "Node.js", "React", "EdgeX", "CAN", "STM32", "LLM-агенти"] },
       { period: "2019 - зараз", title: "Full Stack Developer", org: "Platinium Group SAM - контракт, віддалено", text: "Великі e-commerce й корпоративні платформи в міжнародній команді: еволюція архітектури від застарілих модулів PrestaShop до бекенду на Symfony і SPA на Vue.js та Angular, процеси на RabbitMQ, продуктивність MySQL під великим навантаженням, підтримка продакшну й чергування.", tags: ["PHP", "Symfony", "Vue.js", "Angular", "MySQL", "RabbitMQ", "Docker", "CI/CD"] },
       { period: "2025", title: "Blockchain & Web3 Specialist", org: "Фриланс, віддалено", text: "Гаманець Solana з підписом транзакцій і сумісністю з Phantom, повний цикл NFT, шар сумісності для власних форків Solana; сервіси на Node.js і Symfony, фронтенди на React, ШІ-сервіси в процесах.", tags: ["Solana", "web3.js", "Rust", "Node.js", "Symfony", "React", "TypeScript"] },
       { period: "2018 - 2019", title: "Full Stack Developer", org: "EchoGlobal - Львів", text: "Платформи бронювання спортивних об'єктів і керування подіями: модулі й API на Symfony, B2B-функції, перехід із шаблонів Smarty на SPA на Angular.", tags: ["PHP", "Symfony", "MySQL", "Angular"] },
       { period: "2011 - 2018", title: "Lead Full Stack Developer", org: "Приватний замовник зі США, фриланс - віддалено", text: "Логістична платформа для вантажоперевезень по всіх США, де я був провідним розробником і працював найдовше: каталоги перевізників, вантажів і транспортних компаній, оголошення про вантажі й маршрути від брокерів (вебхуки, API, парсери), кабінети перевізників із побудовою маршрутів, відстеженням вантажів та обліком; подієва синхронізація, сповіщення наживо через WebSockets, інтеграції з логістичними провайдерами й державними API; керував командою з 2-6 розробників.", tags: ["PHP", "Yii2", "MySQL", "MongoDB", "RabbitMQ", "WebSockets"] },
     ],
     educationTitle: "Освіта",
-    education: { school: "Національний університет «Львівська політехніка»", period: "1991 - 1996", degree: "Комп'ютерні та інтелектуальні системи та мережі; диплом спеціаліста (рівень магістра), інженер-системотехнік", text: "З автоматизованих систем керування все почалося - і до них Nexus Edge повертається, тепер з edge і ШІ." },
+    education: { school: "Національний університет «Львівська політехніка»", period: "1991 - 1996", degree: "Комп'ютерні та інтелектуальні системи та мережі; диплом спеціаліста (рівень магістра), інженер-системотехнік", text: "З автоматизованих систем керування все почалося - і до них Rasbora повертається, тепер з edge і ШІ." },
     recommendationsTitle: "Рекомендації",
     recommendations: {
       text: "На LinkedIn його рекомендують директор програми й безпосередній керівник у Platinium Group: на нього можна покластися на чергуваннях і під тиском, він швидко допомагає користувачам із проблемами в роботі, і за роки помітно виріс.",

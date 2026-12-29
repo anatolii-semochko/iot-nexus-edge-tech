@@ -2,12 +2,12 @@
 import type { IndustriesContent } from "./types";
 
 export const en: IndustriesContent = {
-  capsTitle: "What Nexus Edge does in any industry",
+  capsTitle: "What Rasbora does in any industry",
   capsLead: "Industries differ, but the automation tasks repeat. Here is what the platform brings to any site - from a workshop to a greenhouse.",
   caps: [
     {
       title: "It brings old equipment with no automation at all to life",
-      text: "By industry estimates, most machines on factory floors still have no link to the digital world. Nexus Edge doesn't ask to replace them: current, pressure and temperature sensors and a node for a few euros beside the machine give it a state, a log, alarms and control - a 1990s machine tool runs in one system with a new one.",
+      text: "By industry estimates, most machines on factory floors still have no link to the digital world. Rasbora doesn't ask to replace them: current, pressure and temperature sensors and a node for a few euros beside the machine give it a state, a log, alarms and control - a 1990s machine tool runs in one system with a new one.",
       links: [
         { label: "Your equipment", to: "/your-equipment/" },
         { label: "STM32 nodes", to: "/hardware/stm32/" },
@@ -50,14 +50,14 @@ export const en: IndustriesContent = {
       text: "Building - floor - room - device, a fleet of sites in one interface, roles and rights on every object. Safety lives at the node: a float switch stops a pump even with no link to the server, and the server sees what happened.",
       links: [
         { label: "The node and its firmware", to: "/platform/#node" },
-        { label: "Why Nexus Edge", to: "/why/" },
+        { label: "Why Rasbora", to: "/why/" },
       ],
     },
   ],
   listTitle: "Industries - the most in demand first",
   listLead: "The order follows the demand on the edge automation market and where the platform brings the most out of the ordinary.",
   problem: "The task",
-  does: "What Nexus Edge does",
+  does: "What Rasbora does",
   items: [
     {
       title: "Energy and microgrids",
@@ -72,7 +72,7 @@ export const en: IndustriesContent = {
         { label: "How costs come down", to: "/solutions/energy-costs/" },
         { label: "The energy in the demo", to: "demo:energy" },
       ],
-      image: "A diorama: two wind turbines, solar panels, a house and three batteries, a price chart on a board; a faint ray from each to the Nexus Edge cabinet.",
+      image: "A diorama: two wind turbines, solar panels, a house and three batteries, a price chart on a board; a faint ray from each to the Rasbora cabinet.",
     },
     {
       title: "Manufacturing: modernising the shop floor",
@@ -87,7 +87,7 @@ export const en: IndustriesContent = {
         { label: "Your equipment", to: "/your-equipment/" },
         { label: "Integrations", to: "/integrations/" },
       ],
-      image: "A shop floor: an old lathe and a compressor, each with a small node, rays to the Nexus Edge cabinet; an operator in a hard hat.",
+      image: "A shop floor: an old lathe and a compressor, each with a small node, rays to the Rasbora cabinet; an operator in a hard hat.",
     },
     {
       title: "Buildings and heat",
@@ -102,7 +102,7 @@ export const en: IndustriesContent = {
         { label: "The heating in the demo", to: "demo:heating" },
         { label: "How costs come down", to: "/solutions/energy-costs/" },
       ],
-      image: "A building in section: two floors with a radiator and a meter each, a buffer tank below, warm and cool pipes up the wall, a heat pump outside, rays to the Nexus Edge cabinet.",
+      image: "A building in section: two floors with a radiator and a meter each, a buffer tank below, warm and cool pipes up the wall, a heat pump outside, rays to the Rasbora cabinet.",
     },
     {
       title: "Cold chain and food",
@@ -132,7 +132,7 @@ export const en: IndustriesContent = {
         { label: "Integrations", to: "/integrations/" },
         { label: "ESP32 nodes", to: "/hardware/esp32/" },
       ],
-      image: "A warehouse: pallet racks, a forklift on charge, a bright and a dim light bar, PV panels on the back wall over a roller door, rays to the Nexus Edge cabinet.",
+      image: "A warehouse: pallet racks, a forklift on charge, a bright and a dim light bar, PV panels on the back wall over a roller door, rays to the Rasbora cabinet.",
     },
     {
       title: "Agriculture",
@@ -147,7 +147,7 @@ export const en: IndustriesContent = {
         { label: "Slow processes", to: "/solutions/slow-processes/" },
         { label: "ESP32 nodes", to: "/hardware/esp32/" },
       ],
-      image: "A greenhouse beside a field in rows, a camera drone over it, three beehives, small solar soil sensors, rays to the Nexus Edge cabinet.",
+      image: "A greenhouse beside a field in rows, a camera drone over it, three beehives, small solar soil sensors, rays to the Rasbora cabinet.",
     },
     {
       title: "Water and pumping stations",
@@ -162,7 +162,7 @@ export const en: IndustriesContent = {
         { label: "The node and its firmware", to: "/platform/#node" },
         { label: "STM32 nodes", to: "/hardware/stm32/" },
       ],
-      image: "A pumping station: a reservoir with a level gauge, two pumps with pipes, pressure gauges on the outlets, rays to the Nexus Edge cabinet.",
+      image: "A pumping station: a reservoir with a level gauge, two pumps with pipes, pressure gauges on the outlets, rays to the Rasbora cabinet.",
     },
     {
       title: "Labs, pharma and winemaking",
@@ -177,7 +177,7 @@ export const en: IndustriesContent = {
         { label: "Capabilities", to: "/capabilities/" },
         { label: "Platform", to: "/platform/" },
       ],
-      image: "Three stainless fermentation tanks, a lab bench with flasks and a screen of curves, an operator; rays to the Nexus Edge cabinet.",
+      image: "Three stainless fermentation tanks, a lab bench with flasks and a screen of curves, an operator; rays to the Rasbora cabinet.",
     },
     {
       title: "Aquariums, aquaculture and zoos",
@@ -192,7 +192,7 @@ export const en: IndustriesContent = {
         { label: "Aquarium systems automation", to: "/solutions/aquarium/" },
         { label: "The aquarium in the demo", to: "demo:aquarium" },
       ],
-      image: "A planted aquarium with fish and its lamp, a CO2 cylinder and fertiliser bottles beside it, rays to the Nexus Edge cabinet.",
+      image: "A planted aquarium with fish and its lamp, a CO2 cylinder and fertiliser bottles beside it, rays to the Rasbora cabinet.",
     },
   ],
   sourcesTitle: "Sources",

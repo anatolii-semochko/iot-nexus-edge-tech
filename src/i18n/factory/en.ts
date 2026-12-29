@@ -56,7 +56,7 @@ export const calc: CalcLabels = {
     tankLevels: "The chemical tanks' level sensors",
     diConductivity: "The DI water's conductivity sensor",
     utilityMeters: "Energy meters, compressor and chiller sensors",
-    edgeServer: "The edge server and the Nexus Edge setup",
+    edgeServer: "The edge server and the Rasbora setup",
   },
   cols: {
     operation: "Operation",

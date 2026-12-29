@@ -28,8 +28,8 @@ export const articlesEn: AqDirection[] = [
     slug: "siesta",
     group: "article",
     title: "Siesta: a light day with a break",
-    short: "A long day is what plants need - and algae too. How splitting the day in two cleared the algae in my planted tank, and how Nexus Edge runs such a day without taking a single watt-hour from the plants.",
-    lead: "A planted tank needs a long bright day, and the algae are waiting for exactly that. Splitting the day in two with a pause in the middle is an old argument among aquarists. I tested it on my own tank - and in Nexus Edge it is now an ordinary light mode.",
+    short: "A long day is what plants need - and algae too. How splitting the day in two cleared the algae in my planted tank, and how Rasbora runs such a day without taking a single watt-hour from the plants.",
+    lead: "A planted tank needs a long bright day, and the algae are waiting for exactly that. Splitting the day in two with a pause in the middle is an old argument among aquarists. I tested it on my own tank - and in Rasbora it is now an ordinary light mode.",
     sections: [
       {
         title: "Light for the plants - and for the algae",
@@ -51,9 +51,9 @@ export const articlesEn: AqDirection[] = [
           "At one point I decided to check it myself. Before the experiment my planted tank had eight hours of light without a break, and the green algae on the glass and the leaves kept coming back.",
           "I changed nothing in the system except the light day: the same CO2, the same fertilisers, the same water changes, the same plants and fish. Instead of eight hours in a row - two active parts of four hours with a three-hour break between them (4-3-4).",
           "Within a couple of weeks the difference was plain to see: noticeably less green film, cleaner leaves. And it held through the months that followed. One tank is not a study - but the result was enough for such a day to become a mode of its own in the system.",
-          "A siesta is not a self-sufficient way to fight algae in an aquarium. But the approach works, and together with the other ways of fighting algae and stable parameters in the system it has a good chance of giving a better result in the end than any of them alone. All the more so as Nexus Edge offers it out of the box - with no extra money, hardware or labour.",
+          "A siesta is not a self-sufficient way to fight algae in an aquarium. But the approach works, and together with the other ways of fighting algae and stable parameters in the system it has a good chance of giving a better result in the end than any of them alone. All the more so as Rasbora offers it out of the box - with no extra money, hardware or labour.",
         ],
-        points: ["Anatolii Semochko, the author of Nexus Edge"],
+        points: ["Anatolii Semochko, the author of Rasbora"],
       },
       {
         title: "A siesta is one link of the chain",
@@ -72,9 +72,9 @@ export const articlesEn: AqDirection[] = [
         ],
       },
       {
-        title: "All of it is already in the Nexus Edge Aquarium System",
+        title: "All of it is already in the Rasbora Aquarium System",
         text: [
-          "The Nexus Edge Aquarium System has a whole set of systems for this balance, and the siesta is just one of them: CO2 fed by pH, daily fertiliser doses checked against the bottles' levels, a daily automatic water change, circulation with the filter's clogging watched, a UV steriliser, water-quality probes with their calibration, and light run by its daily energy.",
+          "The Rasbora Aquarium System has a whole set of systems for this balance, and the siesta is just one of them: CO2 fed by pH, daily fertiliser doses checked against the bottles' levels, a daily automatic water change, circulation with the filter's clogging watched, a UV steriliser, water-quality probes with their calibration, and light run by its daily energy.",
           "Each service keeps its own parameter even, and the siesta takes care of the light. Together they give exactly the stability the plants like and the algae don't.",
         ],
         links: [
@@ -86,7 +86,7 @@ export const articlesEn: AqDirection[] = [
         ],
       },
       {
-        title: "How Nexus Edge runs a day with a siesta",
+        title: "How Rasbora runs a day with a siesta",
         chart: "siesta",
         text: [
           "In the demo it is the daily profile \"Siesta\" for the Planted Aquascape tank: two bright parts of four hours (09:00-13:00 and 16:00-20:00) and three hours of siesta between them.",
@@ -123,8 +123,8 @@ export const articlesEn: AqDirection[] = [
     slug: "rain",
     group: "article",
     title: "Rain instead of an air pump",
-    short: "Surface spray aeration: drops falling on the water bring oxygen in more quietly and naturally than bubbles. How rain works, what to watch in a planted tank, and how Nexus Edge will run the rain and the lightning.",
-    lead: "Every aquarium needs a moving surface: the water breathes through it. Usually an air pump does the job. Rain - surface spray aeration - does the same more quietly, more naturally and more beautifully. In Nexus Edge the rain and the lightning are built into the light system and the aquarium panel; we are finishing the control logic now.",
+    short: "Surface spray aeration: drops falling on the water bring oxygen in more quietly and naturally than bubbles. How rain works, what to watch in a planted tank, and how Rasbora will run the rain and the lightning.",
+    lead: "Every aquarium needs a moving surface: the water breathes through it. Usually an air pump does the job. Rain - surface spray aeration - does the same more quietly, more naturally and more beautifully. In Rasbora the rain and the lightning are built into the light system and the aquarium panel; we are finishing the control logic now.",
     sections: [
       {
         title: "Why the surface must move",
@@ -174,7 +174,7 @@ export const articlesEn: AqDirection[] = [
         ],
       },
       {
-        title: "Rain in Nexus Edge - as designed",
+        title: "Rain in Rasbora - as designed",
         text: [
           "The rain and the lightning are part of the system from the start. The indicators are already on the aquarium panel: the cloud, the rain and the lightning. The settings live in the light templates: a period of the day with a rainy or stormy template (\"Rainy Day\", \"Thunderstorm\") can switch on the rain and the storm along with its spectrum. We are finishing the control logic now.",
           "A pump of its own will run the rain, with levels - from a drizzle to a downpour, each level its own pump power. The level comes from the light template or a schedule, so a cloudy siesta by day can bring a light drizzle and the night a steady rain that drives out CO2 and adds oxygen.",
@@ -195,7 +195,7 @@ export const articlesEn: AqDirection[] = [
         points: [
           "An addition - when the rain isn't enough: warm water holds less oxygen in a heat wave, and a crowded tank uses it up fast",
           "An emergency - when the rain pump stops or the oxygen falls: the system switches the air pump on by itself and tells the owner",
-          "The aeration service with its schedule and safe states already exists in Nexus Edge - rain will be one more output beside it",
+          "The aeration service with its schedule and safe states already exists in Rasbora - rain will be one more output beside it",
         ],
         links: [{ label: "The aeration service", page: "aeration" }],
       },
@@ -217,7 +217,7 @@ export const articlesEn: AqDirection[] = [
     group: "article",
     title: "Light templates: spectra, curves, seasons",
     short: "The five levels an aquarium's light is made of: a spectrum, a day curve, a daily profile, a week, a month and a year. How each editor works and why the seasons are there.",
-    lead: "The light in Nexus Edge is built like a construction set: spectra make a day, days make a week, weeks make a month and a year. Each level has its own editor and shows what it can give. The owner picks one active template and sets one number - Wh per day.",
+    lead: "The light in Rasbora is built like a construction set: spectra make a day, days make a week, weeks make a month and a year. Each level has its own editor and shows what it can give. The owner picks one active template and sets one number - Wh per day.",
     sections: [
       {
         title: "The light's levels",

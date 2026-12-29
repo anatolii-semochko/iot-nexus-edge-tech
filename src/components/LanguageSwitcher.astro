@@ -6,7 +6,7 @@
 import { LOCALES, LOCALE_LABELS, LOCALE_SHORT, localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 
-// the flags (the same as the Nexus Edge interface's - from the sevens projects, 48 x 32)
+// the flags (the same as the Rasbora interface's - from the sevens projects, 48 x 32)
 const flagFiles = import.meta.glob<{ default: ImageMetadata }>("../assets/flags/*.png", { eager: true });
 const FLAG = Object.fromEntries(Object.entries(flagFiles).map(([f, m]) => [f.match(/([a-z]{2})\.png$/)![1], m.default.src]));
 

@@ -6,7 +6,7 @@ description: "Der Standort der Demo als Baum - Zonen, Gebäude, Etagen, Räume -
 ![Der Navigator über dem Dashboard](screen:demo-navigator)
 
 Ein echter Standort ist ein Ort, keine Liste von Geräten: ein Haus, ein Büro,
-eine Werkstatt, jedes mit Etagen und Räumen und der Ausrüstung darin. Nexus Edge
+eine Werkstatt, jedes mit Etagen und Räumen und der Ausrüstung darin. Rasbora
 hält diesen Ort als **Baum der Dashboard-Karten** - und genau diesen Baum
 durchsucht ein Mensch, nach ihm schneidet eine Rolle zu, ihn liest die KI.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One-time preparation of a fresh Ubuntu 24.04 server (any KVM VPS) for the
-# Nexus Edge site and demo. Run as root:  bash server-setup.sh
+# Rasbora site and demo. Run as root:  bash server-setup.sh
 # What it does: system updates and automatic security updates, a firewall
 # (SSH, HTTP, HTTPS only), fail2ban for SSH, a 4 GB swap file, Docker
 # (the official repository), the deploy user `nexus` (in the docker group,

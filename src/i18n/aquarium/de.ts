@@ -4,7 +4,7 @@ import type { AqContent } from "./types";
 export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
   title: "Automatisierung von Aquariensystemen",
   description:
-    "Nexus Edge für Aquarien: jeder Dienst eines Pflanzenaquariums unter Kontrolle - Strömung, Filterung, Heizung, Belüftung, Wasserwechsel, CO2, Dünger, Sonden, das Licht nach Wh pro Tag - mit KI, Kalibrierassistenten, Sicherheitsregeln und einem Jahr Autonomie.",
+    "Rasbora für Aquarien: jeder Dienst eines Pflanzenaquariums unter Kontrolle - Strömung, Filterung, Heizung, Belüftung, Wasserwechsel, CO2, Dünger, Sonden, das Licht nach Wh pro Tag - mit KI, Kalibrierassistenten, Sicherheitsregeln und einem Jahr Autonomie.",
   eyebrow: "Lösungen - Aquarien",
   lead: "Ein vollständiges Steuerungssystem für ein Aquarium - oder eine ganze Flotte: jedes Gerät gemessen, angesteuert und abgesichert, jeder Dienst mit seinen Einstellungen, Kalibrierungen und seiner Wartung, darüber ein KI-Assistent. Gebaut um das Pflanzenaquarium, den anspruchsvollsten Fall, und offen für jedes Gerät, das ein Hersteller mitbringt.",
   toc: {
@@ -73,7 +73,7 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
     articlesMore: "Alle Artikel zum Licht",
     eyebrow: "Innovation beim Licht",
     title: "Das Licht, richtig gezählt",
-    lead: "Das Licht ist die wichtigste Zufuhr eines Pflanzenaquariums - und die, die niemand gemessen hat. Nexus Edge legt die Lichtenergie des Tages als Zahl fest und hält sie genau, was immer die Kurve, das Spektrum oder die Jahreszeit ist.",
+    lead: "Das Licht ist die wichtigste Zufuhr eines Pflanzenaquariums - und die, die niemand gemessen hat. Rasbora legt die Lichtenergie des Tages als Zahl fest und hält sie genau, was immer die Kurve, das Spektrum oder die Jahreszeit ist.",
     moreTitle: "Das Lichtmodul im System",
     more: [
       "Acht Hauptkanäle, jeder ein Paar - die vorgegebene Leistung und die am Kanal gemessene - das Licht wird geprüft, nicht angenommen",
@@ -404,7 +404,7 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
             {
               label: "Das CO2-System",
               text: "Ein Reaktor, der das Gas löst, Fremdgase selbst ableitet und bei der Wartung nichts verliert",
-              page: "co2-system#the-co2-system-of-nexus-edge",
+              page: "co2-system#the-co2-system-of-rasbora",
               pic: "co2-circulating-mode",
             },
             {

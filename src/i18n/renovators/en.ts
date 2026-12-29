@@ -145,7 +145,7 @@ export const en: RenovatorsContent = {
     ],
     who: "Who is responsible for what",
     you: { title: "You", items: ["Mechanics and repair", "The power side, with a qualified electrician", "The machine's safety and its documents", "Sale and warranty"] },
-    us: { title: "Nexus Edge", items: ["Choosing the sensors and the nodes", "Software, screen, rules", "Testing on the digital twin", "Training and support of the system"] },
+    us: { title: "Rasbora", items: ["Choosing the sensors and the nodes", "Software, screen, rules", "Testing on the digital twin", "Training and support of the system"] },
   },
   safety: {
     eyebrow: "Important",

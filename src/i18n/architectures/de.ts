@@ -8,22 +8,22 @@ export const de: ArchitecturesContent = {
   hub: {
     title: "Architekturen",
     description:
-      "Wo Nexus Edge in einem Steuerungssystem steht: als autarke Anlage, als Zentrale, die die Geräte führt, als Knoten unter einem SCADA oder MES, als Gateway zwischen Protokollen - vom einzelnen Raum bis zum Werk, mit dem Netzwerk und seiner Sicherheit.",
+      "Wo Rasbora in einem Steuerungssystem steht: als autarke Anlage, als Zentrale, die die Geräte führt, als Knoten unter einem SCADA oder MES, als Gateway zwischen Protokollen - vom einzelnen Raum bis zum Werk, mit dem Netzwerk und seiner Sicherheit.",
     eyebrow: "Architekturen",
     slogan: "Eine Plattform - allein, als Chef oder unter fremder Führung.",
-    lead: "Dasselbe Nexus Edge steuert ein Aquarium im Regal, ein Haus mit Heizung und Solaranlage, eine Werkstatt mit Maschinen und SPS - und kann sich außerdem als einer von vielen Knoten unter das SCADA eines Unternehmens stellen. Es ändert sich nicht die Software, sondern ihr Platz im System: was über ihr liegt, was unter ihr und was die Grenze dazwischen überquert. Dieser Bereich zeigt diese Plätze in Schemata und kennzeichnet jede Aussage: umgesetzt, möglich oder geplant.",
-    pictureAlt: "Drei kleine Anlagen auf einer Plattform: ein Nexus-Edge-Schrank mit Aquarium unter einer Glaskuppel; ein Schrank inmitten seiner Maschinen - Ofen, Kompressor, Knoten - mit Linien zu jeder; ein Schrank unter einem großen SCADA-Bildschirm, mit ihm durch eine grüne Linie verbunden",
+    lead: "Dasselbe Rasbora steuert ein Aquarium im Regal, ein Haus mit Heizung und Solaranlage, eine Werkstatt mit Maschinen und SPS - und kann sich außerdem als einer von vielen Knoten unter das SCADA eines Unternehmens stellen. Es ändert sich nicht die Software, sondern ihr Platz im System: was über ihr liegt, was unter ihr und was die Grenze dazwischen überquert. Dieser Bereich zeigt diese Plätze in Schemata und kennzeichnet jede Aussage: umgesetzt, möglich oder geplant.",
+    pictureAlt: "Drei kleine Anlagen auf einer Plattform: ein Rasbora-Schrank mit Aquarium unter einer Glaskuppel; ein Schrank inmitten seiner Maschinen - Ofen, Kompressor, Knoten - mit Linien zu jeder; ein Schrank unter einem großen SCADA-Bildschirm, mit ihm durch eine grüne Linie verbunden",
     status,
     roles: {
       eyebrow: "Rollen",
       title: "Fünf Plätze in einem System",
-      lead: "Eine echte Anlage kombiniert oft mehrere: Die Werkstatt wird von Nexus Edge geführt und meldet gleichzeitig an das SCADA des Unternehmens. Jede Rolle hat ihre eigene Seite mit Schemata und Grenzen.",
+      lead: "Eine echte Anlage kombiniert oft mehrere: Die Werkstatt wird von Rasbora geführt und meldet gleichzeitig an das SCADA des Unternehmens. Jede Rolle hat ihre eigene Seite mit Schemata und Grenzen.",
       items: [
         { key: "standalone", name: "Autarke Anlage", status: "live", text: "Alles auf einem Rechner vor Ort: Geräte, Prozesse, Verlauf, Oberfläche. Das Internet ist optional - Wetterprognose, Preise, eine Cloud-KI.", to: "/architectures/standalone/" },
-        { key: "controller", name: "Die Steuerzentrale", status: "live", text: "Nexus Edge fragt die Busse ab, führt die Prozesse und gibt die Befehle - an eigene Knoten, Modbus-Geräte, eine SPS, CANopen-Maschinen.", to: "/architectures/controller/" },
+        { key: "controller", name: "Die Steuerzentrale", status: "live", text: "Rasbora fragt die Busse ab, führt die Prozesse und gibt die Befehle - an eigene Knoten, Modbus-Geräte, eine SPS, CANopen-Maschinen.", to: "/architectures/controller/" },
         { key: "supervised", name: "Ein Knoten unter SCADA oder MES", status: "live", text: "Ein übergeordnetes System liest die Anlage und schreibt in sie - über einen OPC-UA-Server, einen Modbus-TCP-Server, einen Sparkplug-B-Knoten, einen CANopen-Knoten - innerhalb der Regeln der Anlage selbst.", to: "/architectures/supervised/" },
         { key: "gateway", name: "Ein Gateway zwischen Protokollen", status: "live", text: "Was über Modbus oder CAN hereinkommt, geht über OPC UA oder Sparkplug B hinaus - ein Modell in der Mitte, ein Verlauf, ein Befehlsprotokoll.", to: "/architectures/gateway/" },
-        { key: "multisite", name: "Ein Netz von Anlagen", status: "possible", text: "Mehrere Anlagen mit je eigenem Nexus Edge, zusammengeführt über einen gemeinsamen Broker (Unified Namespace) oder ein SCADA. Eine direkte Verbindung zwischen den Instanzen gibt es noch nicht.", to: "/architectures/multisite/" },
+        { key: "multisite", name: "Ein Netz von Anlagen", status: "possible", text: "Mehrere Anlagen mit je eigenem Rasbora, zusammengeführt über einen gemeinsamen Broker (Unified Namespace) oder ein SCADA. Eine direkte Verbindung zwischen den Instanzen gibt es noch nicht.", to: "/architectures/multisite/" },
       ],
       soon: "Seite in Vorbereitung",
     },
@@ -34,7 +34,7 @@ export const de: ArchitecturesContent = {
       steps: [
         { tag: "01 / Ein Raum", title: "Ein Aquarium oder ein Heizraum", text: "Ein kleiner Rechner, ein paar Knoten am CAN-Bus, die Oberfläche auf dem Handy im lokalen Netz. Kein Internet nötig.", to: "/architectures/standalone/" },
         { tag: "02 / Ein Haus", title: "Heizung, Solarstrom, Speicher", text: "Zähler und Wechselrichter über Modbus, Wetterprognose und Strompreise von außen, der Plan des Tages. Immer noch ein Rechner vor Ort.", to: "/architectures/standalone/#internet" },
-        { tag: "03 / Eine Werkstatt", title: "Maschinen, eine SPS, eine CANopen-Linie", text: "Nexus Edge führt die Halle; der eigene Regelkreis des Ofens bleibt in seiner SPS, Nexus Edge gibt den Sollwert vor und überwacht - wie in der Metallwerkstatt der Demo.", to: "/architectures/controller/" },
+        { tag: "03 / Eine Werkstatt", title: "Maschinen, eine SPS, eine CANopen-Linie", text: "Rasbora führt die Halle; der eigene Regelkreis des Ofens bleibt in seiner SPS, Rasbora gibt den Sollwert vor und überwacht - wie in der Metallwerkstatt der Demo.", to: "/architectures/controller/" },
         { tag: "04 / Ein Werk", title: "Unter SCADA und MES des Unternehmens", text: "Dieselbe Anlage meldet über OPC UA oder Sparkplug B nach oben und nimmt nur die Befehle an, die sie erlaubt - in ihrer eigenen Netzwerkzone.", to: "/architectures/supervised/" },
       ],
     },
@@ -46,7 +46,7 @@ export const de: ArchitecturesContent = {
     },
     home: {
       eyebrow: "Architekturen",
-      title: "Wo Nexus Edge in Ihrem System steht",
+      title: "Wo Rasbora in Ihrem System steht",
       text: "Allein vor Ort, Chef über die Maschinen oder ein Knoten unter einem SCADA - dieselbe Plattform, mit Schemata jeder Variante und den Grenzen des Netzwerks.",
       more: "Architekturen",
       roles: { standalone: "Autark", controller: "Führt", supervised: "Unter SCADA", gateway: "Gateway", multisite: "Viele Anlagen" },
@@ -58,11 +58,11 @@ export const de: ArchitecturesContent = {
   standalone: {
     title: "Autarke Anlage",
     description:
-      "Nexus Edge als eigenständige Anlage: ein Rechner vor Ort mit Geräten, Prozessen, Verlauf und Oberfläche; was ohne Internet läuft, was das Internet hinzufügt und was die Anlage sicher hält, wenn das Steuerungssystem selbst stehen bleibt.",
+      "Rasbora als eigenständige Anlage: ein Rechner vor Ort mit Geräten, Prozessen, Verlauf und Oberfläche; was ohne Internet läuft, was das Internet hinzufügt und was die Anlage sicher hält, wenn das Steuerungssystem selbst stehen bleibt.",
     eyebrow: "Architekturen / Autark",
     h1: "Eine Anlage, die niemanden braucht",
-    lead: "Der einfachste Platz für Nexus Edge ist das ganze System: ein kleiner Rechner im Schrank, die Busse zu den Geräten, die Oberfläche auf dem Handy im lokalen Netz. Nichts darüber, nichts, worauf es wartet. So laufen ein Aquarium, ein Heizraum oder ein Haus - und von hier aus beginnt jede größere Architektur.",
-    pictureAlt: "Eine kleine Anlage: der Nexus-Edge-Schrank mit Logo, mit dünnen roten Linien daran angeschlossen ein Aquarium und eine Wärmepumpe, daneben ein Handy mit WLAN-Wellen; weit rechts eine Wolke und die Sonne, zum Logo nur eine gestrichelte Linie - optional",
+    lead: "Der einfachste Platz für Rasbora ist das ganze System: ein kleiner Rechner im Schrank, die Busse zu den Geräten, die Oberfläche auf dem Handy im lokalen Netz. Nichts darüber, nichts, worauf es wartet. So laufen ein Aquarium, ein Heizraum oder ein Haus - und von hier aus beginnt jede größere Architektur.",
+    pictureAlt: "Eine kleine Anlage: der Rasbora-Schrank mit Logo, mit dünnen roten Linien daran angeschlossen ein Aquarium und eine Wärmepumpe, daneben ein Handy mit WLAN-Wellen; weit rechts eine Wolke und die Sonne, zum Logo nur eine gestrichelte Linie - optional",
     back: "Architekturen",
     status,
     contents: "Auf dieser Seite",
@@ -72,11 +72,11 @@ export const de: ArchitecturesContent = {
         eyebrow: "Was vor Ort ist",
         title: "Ein Rechner, alles darauf",
         paragraphs: [
-          "Nexus Edge läuft in Containern auf einem Linux-Rechner - für eine Anlage reicht einer der Raspberry-Pi-Klasse. Darauf liegen die Datenbank mit dem Verlauf, das Gateway zu den Geräten, die Prozesse, die die Geräte führen, die Oberfläche und die API. Knoten und Geräte hängen an den Bussen darunter: CAN, RS-485 mit Modbus, das lokale WLAN mit MQTT.",
+          "Rasbora läuft in Containern auf einem Linux-Rechner - für eine Anlage reicht einer der Raspberry-Pi-Klasse. Darauf liegen die Datenbank mit dem Verlauf, das Gateway zu den Geräten, die Prozesse, die die Geräte führen, die Oberfläche und die API. Knoten und Geräte hängen an den Bussen darunter: CAN, RS-485 mit Modbus, das lokale WLAN mit MQTT.",
           "Die Oberfläche ist eine Webseite, die derselbe Rechner ausliefert: Ein Handy, ein Tablet oder ein Wandbildschirm im lokalen Netz öffnet sie. Damit die Anlage läuft, muss nichts sie verlassen.",
         ],
         figure: "site",
-        alt: "Die Grenze der Anlage als gestrichelter Rahmen; darin der Nexus-Edge-Rechner, darunter CAN-Knoten, eine Modbus-Linie und WLAN-Knoten, daneben Handy und Bildschirm im lokalen Netz; außerhalb des Rahmens das Internet mit Prognose, Preisen und Cloud-KI an einer gestrichelten Linie mit dem Vermerk „optional“",
+        alt: "Die Grenze der Anlage als gestrichelter Rahmen; darin der Rasbora-Rechner, darunter CAN-Knoten, eine Modbus-Linie und WLAN-Knoten, daneben Handy und Bildschirm im lokalen Netz; außerhalb des Rahmens das Internet mit Prognose, Preisen und Cloud-KI an einer gestrichelten Linie mit dem Vermerk „optional“",
         see: [{ label: "Die Zone der Anlage im Netzwerk", to: "/architectures/network-security/#zones" }],
       },
       {
@@ -98,15 +98,15 @@ export const de: ArchitecturesContent = {
         eyebrow: "Wenn etwas stehen bleibt",
         title: "Sicher auch ohne Steuerungssystem",
         paragraphs: [
-          "Über einer autarken Anlage steht niemand, der einen Ausfall bemerken würde - also muss sie ihn selbst bemerken. Beobachtet wird in beide Richtungen: Nexus Edge sieht, wenn ein Knoten nicht mehr antwortet, und ein Knoten sieht, wenn Nexus Edge stehen bleibt - und handelt selbst.",
+          "Über einer autarken Anlage steht niemand, der einen Ausfall bemerken würde - also muss sie ihn selbst bemerken. Beobachtet wird in beide Richtungen: Rasbora sieht, wenn ein Knoten nicht mehr antwortet, und ein Knoten sieht, wenn Rasbora stehen bleibt - und handelt selbst.",
         ],
         points: [
           "Der Herzschlag eines Knotens: ein Frame, den seine Firmware jede Sekunde wiederholt; der Gerätedienst überwacht ihn wie ein Heartbeat-Consumer bei CANopen - schweigt er länger als 3 s, sind die Geräte des Knotens in EdgeX DOWN und der Knoten in der Oberfläche ein Fehler.",
-          "Der Puls von Nexus Edge: ein Wert, der in jedem Takt an die Watchdog-Platine der Steuereinheit geschrieben wird; bleibt er aus, schaltet die Firmware der Platine selbst die LED ein, lässt den Summer ertönen und versucht einen Neustart - egal, was mit dem Rechner passiert ist.",
+          "Der Puls von Rasbora: ein Wert, der in jedem Takt an die Watchdog-Platine der Steuereinheit geschrieben wird; bleibt er aus, schaltet die Firmware der Platine selbst die LED ein, lässt den Summer ertönen und versucht einen Neustart - egal, was mit dem Rechner passiert ist.",
           "Die Sicherheitsregeln sitzen im System, nicht im Bildschirm: Eine verbotene Kombination von Zuständen (Heizung und Kühlung zugleich) wird abgelehnt, egal wer sie verlangt.",
-          "Ein Regelkreis, der nie stehen bleiben darf - ein Ofen, der Brenner eines Kessels - behält seinen eigenen Regler; Nexus Edge gibt ihm die Vorgaben und überwacht ihn.",
+          "Ein Regelkreis, der nie stehen bleiben darf - ein Ofen, der Brenner eines Kessels - behält seinen eigenen Regler; Rasbora gibt ihm die Vorgaben und überwacht ihn.",
         ],
-        see: [{ label: "Eine SPS unter Nexus Edge", to: "/architectures/controller/#levels" }],
+        see: [{ label: "Eine SPS unter Rasbora", to: "/architectures/controller/#levels" }],
       },
       {
         id: "backups",
@@ -121,7 +121,7 @@ export const de: ArchitecturesContent = {
     figures: {
       site: {
         site: "Die Anlage",
-        machine: "Nexus Edge",
+        machine: "Rasbora",
         machineSub: "ein Rechner: Daten, Prozesse, UI",
         lan: "Lokales Netz",
         phone: "Handy",
@@ -137,7 +137,7 @@ export const de: ArchitecturesContent = {
       },
     },
     nexus: {
-      eyebrow: "In Nexus Edge",
+      eyebrow: "In Rasbora",
       title: "Was eine autarke Anlage bekommt",
       lead: "Jede Zeile unten ist Teil der Plattform, nicht eines einzelnen Projekts.",
       items: [
@@ -145,7 +145,7 @@ export const de: ArchitecturesContent = {
         { status: "live", text: "Oberfläche und API im lokalen Netz, vier Sprachen, ein Dashboard für jede Rolle." },
         { status: "live", text: "Steuerung vor Ort ohne Internet: Prozesse, Sicherheitsregeln, Alarme, Verlauf." },
         { status: "live", text: "Ein lokales KI-Modell (ein OpenAI-kompatibler Server) - die Daten verlassen die Anlage nie." },
-        { status: "live", text: "Herzschlag in beide Richtungen: von den Knoten zu Nexus Edge und von Nexus Edge zur Watchdog-Platine der Steuereinheit." },
+        { status: "live", text: "Herzschlag in beide Richtungen: von den Knoten zu Rasbora und von Rasbora zur Watchdog-Platine der Steuereinheit." },
         { status: "live", text: "Systemstände: Konfiguration speichern, herunterladen und mit Kompatibilitätsprüfung anwenden." },
         { status: "possible", text: "Geplante Datenbanksicherungen auf ein USB-Laufwerk oder in einen Netzwerkordner - per Skript auf dem Host, noch nicht als Bildschirm der Oberfläche." },
         { status: "planned", text: "Updates ohne Internet - die Images auf einem Datenträger mitgebracht." },
@@ -161,13 +161,13 @@ export const de: ArchitecturesContent = {
   },
 
   controller: {
-    title: "Nexus Edge steuert",
+    title: "Rasbora steuert",
     description:
-      "Nexus Edge als Steuerzentrale: Es fragt die Busse ab, führt die Prozesse und gibt die Befehle - an eigene Knoten, Modbus-Geräte, eine SPS und CANopen-Maschinen; wohin jeder Regelkreis gehört und der Weg eines Befehls.",
+      "Rasbora als Steuerzentrale: Es fragt die Busse ab, führt die Prozesse und gibt die Befehle - an eigene Knoten, Modbus-Geräte, eine SPS und CANopen-Maschinen; wohin jeder Regelkreis gehört und der Weg eines Befehls.",
     eyebrow: "Architekturen / Steuerzentrale",
-    h1: "Nexus Edge führt die Anlage",
-    lead: "Hier ist Nexus Edge die Spitze der Anlage: Es liest jedes Gerät, entscheidet nach seinen Prozessen und schickt die Befehle. Darunter liegen eigene Knoten, Geräte anderer Hersteller und Regler mit eigener Logik. Diese Seite beantwortet nicht nur, wie es mit ihnen spricht, sondern auch, welche Entscheidung wohin gehört.",
-    pictureAlt: "Der Nexus-Edge-Schrank mit Logo inmitten einer Werkstatt; dünne rote Linien vom Logo zur SPS eines Trockenofens, zu einem Druckluftkompressor, zu einem Energiezähler am Pfosten und zu einem Funkknoten, an den Enden blaue Punkte",
+    h1: "Rasbora führt die Anlage",
+    lead: "Hier ist Rasbora die Spitze der Anlage: Es liest jedes Gerät, entscheidet nach seinen Prozessen und schickt die Befehle. Darunter liegen eigene Knoten, Geräte anderer Hersteller und Regler mit eigener Logik. Diese Seite beantwortet nicht nur, wie es mit ihnen spricht, sondern auch, welche Entscheidung wohin gehört.",
+    pictureAlt: "Der Rasbora-Schrank mit Logo inmitten einer Werkstatt; dünne rote Linien vom Logo zur SPS eines Trockenofens, zu einem Druckluftkompressor, zu einem Energiezähler am Pfosten und zu einem Funkknoten, an den Enden blaue Punkte",
     back: "Architekturen",
     status,
     contents: "Auf dieser Seite",
@@ -181,7 +181,7 @@ export const de: ArchitecturesContent = {
           "Jede Verbindung ist einzeln sichtbar: die Telegramme, die Fehler, die Geräte daran, die eigenen Einstellungen des Busses (Geschwindigkeit und Format einer seriellen Leitung, Timeout, Pause zwischen den Anfragen).",
         ],
         figure: "star",
-        alt: "Nexus Edge in der Mitte; Linien zu eigenen Knoten am CAN-Bus, zu einer Modbus-RTU-Linie mit Zähler und Umrichter, zu einer SPS über Modbus TCP, zu einer CANopen-Maschine und zu WLAN-Knoten über MQTT; darüber Prozesse, Verlauf und Oberfläche",
+        alt: "Rasbora in der Mitte; Linien zu eigenen Knoten am CAN-Bus, zu einer Modbus-RTU-Linie mit Zähler und Umrichter, zu einer SPS über Modbus TCP, zu einer CANopen-Maschine und zu WLAN-Knoten über MQTT; darüber Prozesse, Verlauf und Oberfläche",
         see: [{ label: "Busse und Protokolle", to: "/protocols/" }],
       },
       {
@@ -189,12 +189,12 @@ export const de: ArchitecturesContent = {
         eyebrow: "Wohin ein Regelkreis gehört",
         title: "Schnelles und Kritisches unten, Planung oben",
         paragraphs: [
-          "Die Prozesse von Nexus Edge laufen in Takten von etwa einer Sekunde: genug für Heizung, Licht, Energie, die Logistik einer Linie - und zu langsam für einen Regelkreis, der in Millisekunden antworten oder halten muss, wenn der Rechner stehen bleibt. Solche Kreise bleiben in einem eigenen Regler: einer SPS, einem Umrichter, der Firmware eines Knotens.",
-          "Der Trockenofen der Demo zeigt die Aufteilung. Seine SPS (IEC 61131-3, OpenPLC) hält die Heizung um den Sollwert und schaltet sie bei der Alarmtemperatur ab. Nexus Edge liest die SPS über Modbus TCP, setzt den Sollwert nach dem Schichtplan und zeigt den Ofen den Menschen - die SCADA-Ebene darüber.",
+          "Die Prozesse von Rasbora laufen in Takten von etwa einer Sekunde: genug für Heizung, Licht, Energie, die Logistik einer Linie - und zu langsam für einen Regelkreis, der in Millisekunden antworten oder halten muss, wenn der Rechner stehen bleibt. Solche Kreise bleiben in einem eigenen Regler: einer SPS, einem Umrichter, der Firmware eines Knotens.",
+          "Der Trockenofen der Demo zeigt die Aufteilung. Seine SPS (IEC 61131-3, OpenPLC) hält die Heizung um den Sollwert und schaltet sie bei der Alarmtemperatur ab. Rasbora liest die SPS über Modbus TCP, setzt den Sollwert nach dem Schichtplan und zeigt den Ofen den Menschen - die SCADA-Ebene darüber.",
         ],
         points: [
           "Im Regler: Schutz, Verriegelungen der Maschine selbst, Regelkreise im Millisekundenbereich.",
-          "In Nexus Edge: Sollwerte und Betriebsarten nach Plan, die Logik über Maschinen hinweg, Energie und Kosten, Alarme an Menschen, der Verlauf.",
+          "In Rasbora: Sollwerte und Betriebsarten nach Plan, die Logik über Maschinen hinweg, Energie und Kosten, Alarme an Menschen, der Verlauf.",
           "Dazwischen: ein paar Register oder Objekte - ein Sollwert, ein Zustand, eine Abschaltung - vereinbart wie die Registerkarte jedes Geräts.",
         ],
       },
@@ -214,7 +214,7 @@ export const de: ArchitecturesContent = {
         eyebrow: "Wie weit es reicht",
         title: "Eine Anlage, viele Busse",
         paragraphs: [
-          "Ein Nexus Edge führt eine Anlage mit so vielen Bussen, wie sein Rechner Schnittstellen hat: mehrere CAN-Linien, serielle Ports, Modbus-TCP-Hosts, den Broker der Netzwerkknoten. Ein Teil der Anlage, der einen eigenen Rechner braucht - etwa ein entferntes Gebäude -, wird zum Knoten im Netz, nicht zu einem zweiten Nexus Edge.",
+          "Ein Rasbora führt eine Anlage mit so vielen Bussen, wie sein Rechner Schnittstellen hat: mehrere CAN-Linien, serielle Ports, Modbus-TCP-Hosts, den Broker der Netzwerkknoten. Ein Teil der Anlage, der einen eigenen Rechner braucht - etwa ein entferntes Gebäude -, wird zum Knoten im Netz, nicht zu einem zweiten Rasbora.",
           "Wenn sich zwei Anlagen sehen müssen, treffen sie sich oben statt nebeneinander: an einem gemeinsamen Broker oder im SCADA des Unternehmens.",
         ],
         see: [{ label: "Unter SCADA", to: "/architectures/supervised/" }],
@@ -222,7 +222,7 @@ export const de: ArchitecturesContent = {
     ],
     figures: {
       star: {
-        core: "Nexus Edge",
+        core: "Rasbora",
         coreSub: "Prozesse - Verlauf - UI",
         nodes: "Eigene Knoten",
         nodesBus: "CAN",
@@ -251,13 +251,13 @@ export const de: ArchitecturesContent = {
       },
     },
     nexus: {
-      eyebrow: "In Nexus Edge",
+      eyebrow: "In Rasbora",
       title: "Was die Steuerzentrale hat",
       lead: "Die Metallwerkstatt der Demo nutzt alles davon gleichzeitig.",
       items: [
         { status: "live", text: "Transporte: CAN (eigene Knoten), Modbus RTU / TCP, MQTT, CANopen (SDO, PDO, NMT) - und ein Gerätemodell darüber." },
         { status: "live", text: "Buseinträge: der Name einer Verbindung und ihre eigenen Einstellungen, vor dem, was jedes Gerät wiederholt." },
-        { status: "live", text: "Eine SPS unter Nexus Edge: der Regelkreis in der SPS, Sollwert und Überwachung in Nexus Edge." },
+        { status: "live", text: "Eine SPS unter Rasbora: der Regelkreis in der SPS, Sollwert und Überwachung in Rasbora." },
         { status: "live", text: "Prozesse - Regelkreise nach Plan: Heizung, Energie, Licht, eine Produktionslinie." },
         { status: "live", text: "Sicherheitsregeln: verbotene Kombinationen von Zuständen werden für jeden abgelehnt." },
         { status: "live", text: "Das Befehlsprotokoll: jeder Versuch mit Urheber und Ergebnis." },
@@ -276,11 +276,11 @@ export const de: ArchitecturesContent = {
   supervised: {
     title: "Unter SCADA oder MES",
     description:
-      "Nexus Edge als Knoten eines größeren Systems: OPC-UA-Server, Modbus-TCP-Server, Sparkplug-B-Knoten und CANopen-Knoten für das SCADA, MES oder die SPS darüber; was es zeigt, was es schreiben lässt und was vor Ort bleibt.",
+      "Rasbora als Knoten eines größeren Systems: OPC-UA-Server, Modbus-TCP-Server, Sparkplug-B-Knoten und CANopen-Knoten für das SCADA, MES oder die SPS darüber; was es zeigt, was es schreiben lässt und was vor Ort bleibt.",
     eyebrow: "Architekturen / Unter SCADA",
     h1: "Eine Anlage als ein Knoten eines größeren Systems",
-    lead: "Ein Werk hat schon sein SCADA, ein MES, einen Unified Namespace, den eigenen Master einer Maschine. Nexus Edge muss sie nicht ersetzen - es kann sich als wohlerzogener Knoten darunterstellen: Es zeigt, was es zeigen soll, nimmt nur die erlaubten Befehle an und hält sich an seine eigenen Regeln, wenn das System darüber weg ist.",
-    pictureAlt: "Rechts ein großer SCADA-Bildschirm, der Nexus-Edge-Schrank mit Logo ist über eine grüne Linie mit ihm verbunden, darauf ein paar leuchtende Kacheln - die ausgewählten Tags; links die eigenen Maschinen des Schranks - Ofen und Kompressor - an roten Linien zum Logo",
+    lead: "Ein Werk hat schon sein SCADA, ein MES, einen Unified Namespace, den eigenen Master einer Maschine. Rasbora muss sie nicht ersetzen - es kann sich als wohlerzogener Knoten darunterstellen: Es zeigt, was es zeigen soll, nimmt nur die erlaubten Befehle an und hält sich an seine eigenen Regeln, wenn das System darüber weg ist.",
+    pictureAlt: "Rechts ein großer SCADA-Bildschirm, der Rasbora-Schrank mit Logo ist über eine grüne Linie mit ihm verbunden, darauf ein paar leuchtende Kacheln - die ausgewählten Tags; links die eigenen Maschinen des Schranks - Ofen und Kompressor - an roten Linien zum Logo",
     back: "Architekturen",
     status,
     contents: "Auf dieser Seite",
@@ -293,12 +293,12 @@ export const de: ArchitecturesContent = {
           "Jede Schnittstelle ist ein eigener Prozess mit eigener Zuordnung: welche Geräte sie zeigt, unter welchen Namen oder Adressen und welche davon geschrieben werden dürfen. Eine Anlage kann mehrere zugleich sprechen - einen OPC-UA-Server für das SCADA und einen Sparkplug-B-Knoten für den Unified Namespace, beide aus denselben Werten.",
         ],
         figure: "stack",
-        alt: "Drei Ebenen: oben SCADA, MES und Unified Namespace mit einem OPC-UA-Client, einem Sparkplug-Host und einem Modbus-Master; in der Mitte Nexus Edge mit den Zuordnungen seiner Schnittstellen und ihren Tags; unten die eigenen Busse und Geräte der Anlage",
+        alt: "Drei Ebenen: oben SCADA, MES und Unified Namespace mit einem OPC-UA-Client, einem Sparkplug-Host und einem Modbus-Master; in der Mitte Rasbora mit den Zuordnungen seiner Schnittstellen und ihren Tags; unten die eigenen Busse und Geräte der Anlage",
         points: [
           "OPC-UA-Server - die Anlage als Adressraum, den man durchsucht, liest, abonniert und beschreibt.",
           "Modbus-TCP-Server - die ausgewählten Werte und Befehle als Register, für ein SCADA oder eine SPS.",
           "Sparkplug-B-Knoten - Births, Daten bei Änderung und der Tod des Knotens als Will des Brokers.",
-          "CANopen-Knoten - Nexus Edge am CAN einer Maschine mit eigenem EDS, gelesen und beschrieben per SDO.",
+          "CANopen-Knoten - Rasbora am CAN einer Maschine mit eigenem EDS, gelesen und beschrieben per SDO.",
         ],
         see: [{ label: "Welche Ports, für wen", to: "/architectures/network-security/#ports" }],
       },
@@ -319,7 +319,7 @@ export const de: ArchitecturesContent = {
         eyebrow: "Wenn das System darüber weg ist",
         title: "Die Anlage hält sich an ihre Regeln",
         paragraphs: [
-          "Ein Knoten unter SCADA darf nicht vom SCADA abhängen, um sicher zu bleiben. Nexus Edge führt seine Prozesse und Sicherheitsregeln weiter, wenn kein Client verbunden ist; das System darüber verliert nur seinen Überblick und seine Befehle. Sparkplug B macht den Verlust in beide Richtungen sichtbar: Der Broker veröffentlicht den Tod des Knotens, wenn seine Sitzung abreißt, und die Rebirth-Anforderung eines Hosts bringt den vollständigen Zustand zurück.",
+          "Ein Knoten unter SCADA darf nicht vom SCADA abhängen, um sicher zu bleiben. Rasbora führt seine Prozesse und Sicherheitsregeln weiter, wenn kein Client verbunden ist; das System darüber verliert nur seinen Überblick und seine Befehle. Sparkplug B macht den Verlust in beide Richtungen sichtbar: Der Broker veröffentlicht den Tod des Knotens, wenn seine Sitzung abreißt, und die Rebirth-Anforderung eines Hosts bringt den vollständigen Zustand zurück.",
         ],
         points: [
           "Die eigenen Regelkreise und Sicherheitsregeln der Anlage warten auf niemanden darüber.",
@@ -343,7 +343,7 @@ export const de: ArchitecturesContent = {
         opcuaClient: "OPC-UA-Client",
         spHost: "Sparkplug-Host",
         mbMaster: "Modbus-Master",
-        ne: "Nexus Edge",
+        ne: "Rasbora",
         maps: "Zuordnungen der Schnittstellen: gewählte Tags, Schreiben pro Tag",
         actsAs: "handelt als gewählter Benutzer",
         below: "Unten: Busse und Geräte der Anlage",
@@ -367,7 +367,7 @@ export const de: ArchitecturesContent = {
       },
     },
     nexus: {
-      eyebrow: "In Nexus Edge",
+      eyebrow: "In Rasbora",
       title: "Was ein überwachter Knoten bietet",
       lead: "In der Demo laufen alle vier Schnittstellen gleichzeitig, und die Kommunikationsseite zeigt ihre Clients und Schreibzugriffe.",
       items: [
@@ -394,11 +394,11 @@ export const de: ArchitecturesContent = {
   "network-security": {
     title: "Netzwerk und Sicherheit",
     description:
-      "Die Netzwerkgrenzen von Nexus Edge in jeder Rolle: Zonen und Kanäle, die Ports und für wen sie offen sind, Rechte und der handelnde Benutzer, Schreiben von außen, Fernzugriff, Verschlüsselung - was erledigt ist und was noch nicht.",
+      "Die Netzwerkgrenzen von Rasbora in jeder Rolle: Zonen und Kanäle, die Ports und für wen sie offen sind, Rechte und der handelnde Benutzer, Schreiben von außen, Fernzugriff, Verschlüsselung - was erledigt ist und was noch nicht.",
     eyebrow: "Architekturen / Netzwerk und Sicherheit",
     h1: "Erst die Grenzen, dann die Funktionen",
-    lead: "Jede Rolle auf den anderen Seiten öffnet etwas: einen Port für ein SCADA, einen Broker für die Knoten, eine Seite für das Handy. Sicherheit ist hier kein Produkt, das man später hinzufügt, sondern die Entscheidung, wo jede dieser Grenzen steht. Unten: die Praxis industrieller Netze - Zonen und die Kanäle dazwischen, die geringsten Rechte, nichts offen, was niemand nutzt - und was Nexus Edge zu jedem Punkt tut, einschließlich dessen, was es noch nicht tut.",
-    pictureAlt: "Eine Fläche, durch Glaswände in Zonen geteilt: links ein Kompressor und sein Knoten am CAN-Bus, in der Mitte der Nexus-Edge-Schrank mit Logo, in der rechten Wand ein Tor mit Schloss, dahinter ein Bildschirm und die ferne Welt - eine Wolke und die Sonne; durch das Tor führt eine einzige türkisfarbene Linie",
+    lead: "Jede Rolle auf den anderen Seiten öffnet etwas: einen Port für ein SCADA, einen Broker für die Knoten, eine Seite für das Handy. Sicherheit ist hier kein Produkt, das man später hinzufügt, sondern die Entscheidung, wo jede dieser Grenzen steht. Unten: die Praxis industrieller Netze - Zonen und die Kanäle dazwischen, die geringsten Rechte, nichts offen, was niemand nutzt - und was Rasbora zu jedem Punkt tut, einschließlich dessen, was es noch nicht tut.",
+    pictureAlt: "Eine Fläche, durch Glaswände in Zonen geteilt: links ein Kompressor und sein Knoten am CAN-Bus, in der Mitte der Rasbora-Schrank mit Logo, in der rechten Wand ein Tor mit Schloss, dahinter ein Bildschirm und die ferne Welt - eine Wolke und die Sonne; durch das Tor führt eine einzige türkisfarbene Linie",
     back: "Architekturen",
     status,
     contents: "Auf dieser Seite",
@@ -409,10 +409,10 @@ export const de: ArchitecturesContent = {
         title: "Nach Vertrauen gruppieren, bewusst verbinden",
         paragraphs: [
           "IEC 62443 gruppiert die Teile eines Steuerungssystems in Zonen gleichen Vertrauens und erlaubt dazwischen nur die Kanäle, die wirklich gebraucht werden - jeder bekannt und geschützt. Der NIST-Leitfaden zur OT-Sicherheit beschreibt dasselbe in Ebenen, wie das Purdue-Modell sie zeichnet: der Prozess und seine Busse, die Steuerung, der Betrieb der Anlage, eine demilitarisierte Zone, das Unternehmen und das Internet.",
-          "Für Nexus Edge heißt das: Busse und Gerätebroker gehören in die Steuerungszone, Oberfläche und API ins Netz der Anlage, und alles von außen kommt über einen geschützten Kanal - nie direkt an einen Bus.",
+          "Für Rasbora heißt das: Busse und Gerätebroker gehören in die Steuerungszone, Oberfläche und API ins Netz der Anlage, und alles von außen kommt über einen geschützten Kanal - nie direkt an einen Bus.",
         ],
         figure: "zones",
-        alt: "Vier Zonen von links nach rechts: Internet und Unternehmen, eine DMZ mit Reverse Proxy und VPN, das Netz der Anlage mit der Oberfläche von Nexus Edge und dem SCADA, die Steuerungszone mit den Bussen und dem Gerätebroker; Pfeile markieren die einzigen Kanäle - HTTPS über den Proxy, die Schnittstellen zum SCADA, die Busse von Nexus Edge",
+        alt: "Vier Zonen von links nach rechts: Internet und Unternehmen, eine DMZ mit Reverse Proxy und VPN, das Netz der Anlage mit der Oberfläche von Rasbora und dem SCADA, die Steuerungszone mit den Bussen und dem Gerätebroker; Pfeile markieren die einzigen Kanäle - HTTPS über den Proxy, die Schnittstellen zum SCADA, die Busse von Rasbora",
         see: [
           { label: "Autarke Anlage", to: "/architectures/standalone/#inside" },
           { label: "Unter SCADA", to: "/architectures/supervised/#interfaces" },
@@ -423,7 +423,7 @@ export const de: ArchitecturesContent = {
         eyebrow: "Ports",
         title: "Nur für den offen, der sie braucht",
         paragraphs: [
-          "Nexus Edge läuft in Docker, und Docker veröffentlicht den Port eines Containers an den eigenen Firewallregeln des Hosts vorbei: Ein auf allen Adressen veröffentlichter Port ist für das ganze Netz offen, egal was die Firewall sagt. Deshalb sind die Ports der Schnittstellen standardmäßig auf 127.0.0.1 veröffentlicht: Der Administrator nennt die Adresse bewusst - die im Netz des SCADA.",
+          "Rasbora läuft in Docker, und Docker veröffentlicht den Port eines Containers an den eigenen Firewallregeln des Hosts vorbei: Ein auf allen Adressen veröffentlichter Port ist für das ganze Netz offen, egal was die Firewall sagt. Deshalb sind die Ports der Schnittstellen standardmäßig auf 127.0.0.1 veröffentlicht: Der Administrator nennt die Adresse bewusst - die im Netz des SCADA.",
         ],
         points: [
           "Schnittstellen (Modbus TCP, OPC UA): standardmäßig nur dieser Rechner; für das Netz des SCADA eine gewählte Adresse.",
@@ -440,14 +440,14 @@ export const de: ArchitecturesContent = {
         paragraphs: [
           "Jedes Objekt - ein Gerät, ein Knoten, ein Prozess - hat seine Rechte nach Rolle: Gast, Betrachter, Bediener, Administrator, dazu die Gruppen. Dasselbe Modell gilt für Maschinen: Eine Schnittstelle handelt als der für sie gewählte Benutzer, ein KI-Assistent hat Zugriffsstufen je Art der Arbeit, ein MCP-Client hält ein Token, das nur als Hash gespeichert wird.",
         ],
-        see: [{ label: "Der Weg eines Befehls", to: "/architectures/controller/#command" }],
+        see: [{ label: "Der Weg eines Befehls", to: "/architectures/controller/#command" }, { label: "KI unter Kontrolle", to: "/ai-control/" }],
       },
       {
         id: "outside-writes",
         eyebrow: "Schreiben von außen",
         title: "Aus, bis erlaubt; protokolliert, wenn getan",
         paragraphs: [
-          "Ein Schreibzugriff aus einem fremden System ist der riskanteste Kanal: Er verändert die Anlage. In Nexus Edge ist er in jeder Schnittstelle standardmäßig aus, wird pro Tag erlaubt, im Namen des handelnden Benutzers ausgeführt, von den Sicherheitsregeln geprüft und mit dem Weg, auf dem er kam, ins Befehlsprotokoll geschrieben. Ein abgelehnter Schreibzugriff wird mit dem eigenen Fehler des Protokolls beantwortet.",
+          "Ein Schreibzugriff aus einem fremden System ist der riskanteste Kanal: Er verändert die Anlage. In Rasbora ist er in jeder Schnittstelle standardmäßig aus, wird pro Tag erlaubt, im Namen des handelnden Benutzers ausgeführt, von den Sicherheitsregeln geprüft und mit dem Weg, auf dem er kam, ins Befehlsprotokoll geschrieben. Ein abgelehnter Schreibzugriff wird mit dem eigenen Fehler des Protokolls beantwortet.",
         ],
         see: [{ label: "Schreiben von oben", to: "/architectures/supervised/#writes" }],
       },
@@ -465,7 +465,7 @@ export const de: ArchitecturesContent = {
         eyebrow: "Verschlüsselung",
         title: "Was verschlüsselt ist und was noch nicht",
         paragraphs: [
-          "Ehrlich gesagt: Die Weboberfläche verschlüsselt das TLS des Proxys, die industriellen Schnittstellen noch nicht. Der OPC-UA-Server von Nexus Edge läuft mit der Sicherheitsrichtlinie None und anonymen Clients, der Gerätebroker ohne TLS und Passwörter, und Modbus TCP hat überhaupt keinen eigenen Schutz. Bis sich das ändert, gehören sie nur in eine vertrauenswürdige Zone - und genau das erzwingen die Standardadressen.",
+          "Ehrlich gesagt: Die Weboberfläche verschlüsselt das TLS des Proxys, die industriellen Schnittstellen noch nicht. Der OPC-UA-Server von Rasbora läuft mit der Sicherheitsrichtlinie None und anonymen Clients, der Gerätebroker ohne TLS und Passwörter, und Modbus TCP hat überhaupt keinen eigenen Schutz. Bis sich das ändert, gehören sie nur in eine vertrauenswürdige Zone - und genau das erzwingen die Standardadressen.",
         ],
         see: [{ label: "Überwachter Knoten: was geplant ist", to: "/architectures/supervised/#interfaces" }],
       },
@@ -486,7 +486,7 @@ export const de: ArchitecturesContent = {
         proxy: "Reverse Proxy (TLS)",
         vpn: "VPN",
         site: "Netz der Anlage",
-        ui: "Nexus Edge UI / API",
+        ui: "Rasbora UI / API",
         scada: "SCADA",
         ifaces: "Schnittstellen",
         control: "Steuerungszone",
@@ -499,7 +499,7 @@ export const de: ArchitecturesContent = {
       },
     },
     nexus: {
-      eyebrow: "In Nexus Edge",
+      eyebrow: "In Rasbora",
       title: "Wo es heute steht",
       lead: "Erledigt, mit der Plattform wie sie ist möglich, und geplant.",
       items: [

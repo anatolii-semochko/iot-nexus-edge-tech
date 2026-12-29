@@ -100,7 +100,7 @@ export interface AqDirection {
   group?: AqGroup;
   title: string;
   // the browser tab's and the search results' title when the page's own is too long for them (taken as is,
-  // " - Nexus Edge" added; keep it with that under 65 characters)
+  // " - Rasbora" added; keep it with that under 65 characters)
   seoTitle?: string;
   // the card on the main page
   short: string;

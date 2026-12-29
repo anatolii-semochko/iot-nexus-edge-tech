@@ -88,7 +88,7 @@ export const buildEs: { pages: AqDirection[]; extra: Record<string, AqSection[]>
       group: "article",
       title: "CO2 para el acuario plantado: fuentes, dosificación, disolución",
       seoTitle: "CO2 para el acuario plantado: fuentes y dosis",
-      short: "De dónde sale el CO2, cuánto necesita el acuario y cómo saberlo, cómo llega el gas al agua, y el sistema de CO2 de Nexus Edge, pensado para que nada se pierda y nada necesite manos.",
+      short: "De dónde sale el CO2, cuánto necesita el acuario y cómo saberlo, cómo llega el gas al agua, y el sistema de CO2 de Rasbora, pensado para que nada se pierda y nada necesite manos.",
       lead: "Las plantas están hechas de carbono, y en un acuario densamente plantado los peces y el aire no aportan suficiente. El CO2 añadido marca la diferencia entre plantas que sobreviven y plantas que crecen, y es la parte del acuario que más atención pide. Aquí está toda la cadena, y cómo puede funcionar sin que nadie la vigile.",
       sections: [
         {
@@ -129,7 +129,7 @@ export const buildEs: { pages: AqDirection[]; extra: Record<string, AqSection[]>
             "El suministro de CO2 no se detiene mientras se recargan los generadores.",
             "Un separador de humedad de tres etapas da gas seco: se cuidan las botellas, el regulador y la válvula.",
             "Las válvulas de seguridad y antirretorno protegen cada parte; la presión del almacenamiento es de 25 bar, menos de la mitad que en una botella de CO2 líquido.",
-            "Un sensor de presión en lugar del manómetro, y Nexus Edge cuenta para cuántos días alcanza la reserva.",
+            "Un sensor de presión en lugar del manómetro, y Rasbora cuenta para cuántos días alcanza la reserva.",
             "Reactivos baratos que se venden en todas partes: bicarbonato y ácido cítrico.",
             "La calculadora del artículo dimensiona las botellas, las sesiones, los reactivos y su precio.",
           ],
@@ -191,7 +191,7 @@ export const buildEs: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           ],
         },
         {
-          title: "El sistema de CO2 de Nexus Edge",
+          title: "El sistema de CO2 de Rasbora",
           figure: {
             pic: "co2-circulating-mode",
             alt: "El sistema de CO2 en funcionamiento: el separador de aire, la cámara de inyección, la línea de dosificación desde la reserva de CO2 y el reactor",

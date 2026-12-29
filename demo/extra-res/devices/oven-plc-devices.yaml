@@ -3,7 +3,7 @@
 # register map of nexus-edge devices/nodes/drying-oven/node.yaml (`modbus.registers`, the reference program
 # demo/openplc/oven_control.st). The node stays simulated - its world (the chamber's physics) is: the drying-oven
 # process writes the temperature over the bus as the probe would; the PLC switches the heater and trips on
-# over-temperature; Nexus Edge writes the set point and reads the heater and the trip. New EdgeX names (-plc): the
+# over-temperature; Rasbora writes the set point and reads the heater and the trip. New EdgeX names (-plc): the
 # virtual ones of before stay registered on an existing stack, unused. Postgres rows - migrations/063 and 090.
 deviceList:
   - name: "fs-oven-temperature-plc"

@@ -34,7 +34,7 @@ const links = siteSections(locale);
 {!docs && <div class="dark header-space" aria-hidden="true"></div>}
 <Tag class:list={["dark site-header", { docs }]}>
   <nav aria-label="Main" class="wrap bar">
-    <a href={localizePath("/", locale)} class="brand" aria-label="Nexus Edge"><Logo size={28} /> <span class="name">Nexus Edge</span></a>
+    <a href={localizePath("/", locale)} class="brand" aria-label="Rasbora"><Logo size={28} /> <span class="name">Rasbora</span></a>
     <ul class="links">
       {links.map((l) => <li><a href={localizePath(l.to, locale)} aria-current={path.startsWith(l.to) ? "page" : undefined}>{l.label}</a></li>)}
     </ul>

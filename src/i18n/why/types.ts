@@ -1,4 +1,4 @@
-// The "Why Nexus Edge" page (/why/, the user 2026-11-05 - content-notices "Титульна сторінка", step 8):
+// The "Why Rasbora" page (/why/, the user 2026-11-05 - content-notices "Титульна сторінка", step 8):
 // told as an engineering document - the problem (the author's story, moved from the home page), the
 // requirements, what existed and why it didn't fit, the decisions, what they gave, what is next.
 // English is the source; uk, es, de derived.

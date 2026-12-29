@@ -1,5 +1,5 @@
 // llms.txt (llmstxt.org) - a short map of the site for AI assistants:
-// what Nexus Edge is and where the canonical pages are.
+// what Rasbora is and where the canonical pages are.
 import type { APIRoute } from "astro";
 import { t } from "../i18n/ui";
 
@@ -7,17 +7,18 @@ export const GET: APIRoute = ({ site }) => {
   const s = t("en");
   const url = (p: string) => new URL(p, site).href;
   const body = [
-    "# Nexus Edge",
+    "# Rasbora",
     "",
     `> ${s.meta.description}`,
     "",
     "## Pages",
     `- [Capabilities](${url("/capabilities/")}): what the platform can do - any bus and equipment, the price and the scale, reliability, extension; each claim marked live, possible or planned`,
-    `- [Buses and protocols](${url("/protocols/")}): the physical layer and the protocol; what Nexus Edge speaks (Modbus RTU / TCP, CAN, MQTT, and outward a Modbus TCP server, a Sparkplug B edge node, an OPC UA server, a CANopen node - live; NMEA 2000 - planned); practical pages: Modbus (${url("/protocols/modbus/")}), MQTT and Sparkplug B (${url("/protocols/mqtt/")}), OPC UA with the demo's PLC (${url("/protocols/opcua/")}), CAN and CANopen (${url("/protocols/can/")})`,
-    `- [Architectures](${url("/architectures/")}): where Nexus Edge stands in a control system - a standalone site (${url("/architectures/standalone/")}), the centre of control over its buses, a PLC and CANopen machines (${url("/architectures/controller/")}), a node under a SCADA / MES over OPC UA, Modbus TCP, Sparkplug B and CANopen (${url("/architectures/supervised/")}); a gateway between protocols and a Unified Namespace (${url("/architectures/gateway/")}), a network of sites (${url("/architectures/multisite/")}); the network and security - zones, ports, rights, writes from outside, remote access, encryption (${url("/architectures/network-security/")})`,
+    `- [Buses and protocols](${url("/protocols/")}): the physical layer and the protocol; what Rasbora speaks (Modbus RTU / TCP, CAN, MQTT, and outward a Modbus TCP server, a Sparkplug B edge node, an OPC UA server, a CANopen node - live; NMEA 2000 - planned); practical pages: Modbus (${url("/protocols/modbus/")}), MQTT and Sparkplug B (${url("/protocols/mqtt/")}), OPC UA with the demo's PLC (${url("/protocols/opcua/")}), CAN and CANopen (${url("/protocols/can/")})`,
+    `- [Architectures](${url("/architectures/")}): where Rasbora stands in a control system - a standalone site (${url("/architectures/standalone/")}), the centre of control over its buses, a PLC and CANopen machines (${url("/architectures/controller/")}), a node under a SCADA / MES over OPC UA, Modbus TCP, Sparkplug B and CANopen (${url("/architectures/supervised/")}); a gateway between protocols and a Unified Namespace (${url("/architectures/gateway/")}), a network of sites (${url("/architectures/multisite/")}); the network and security - zones, ports, rights, writes from outside, remote access, encryption (${url("/architectures/network-security/")})`,
     `- [Integrations and AI](${url("/integrations/")}): outside services, the business's systems, roles, the AI assistant from installation to servicing, MCP; each claim marked live, possible or planned`,
     `- [A system for your equipment](${url("/your-equipment/")}): modernising old machines, upgrading working ones, adapters, one system over scattered ones, sites from scratch; example estimates (a compressor, an injection moulding machine, a boiler room) and how a project goes`,
     `- [Platform](${url("/platform/")}): ${s.platform.lead}`,
+    `- [AI under control](${url("/ai-control/")}): the seven layers between the AI assistant and the equipment - roles, Off / Confirm / Auto, proposals that expire and are checked again, value limits, manual control, the node's own shut-off, the log - and what they do not guarantee`,
     `- [Solutions](${url("/solutions/")}): ${s.solutions.lead}`,
     `- [Hardware](${url("/hardware/")}): ${s.solutions.hardware.lead[0]}`,
     `- [Aquarium systems](${url("/solutions/aquarium/")}): every service of a planted tank, the physical build, the light by Wh per day, a year of autonomy`,
@@ -28,7 +29,7 @@ export const GET: APIRoute = ({ site }) => {
     `- [Library](${url("/library/")}): ${s.library.lead}`,
     `- [Docs](${url("/docs/")}): how to work with the system`,
     `- [Live demo](${url("/demo/")}): ${s.demo.lead}`,
-    `- [Why Nexus Edge](${url("/why/")}): the problem, the requirements, the options that existed and the decisions behind the platform`,
+    `- [Why Rasbora](${url("/why/")}): the problem, the requirements, the options that existed and the decisions behind the platform`,
     `- [Author](${url("/author/")}): ${s.author.tagline}`,
     `- [The author's education and awards](${url("/author/documents/")}): the systems engineer's diploma of Lviv Polytechnic, the school awards in radio electronics and informatics`,
     "",

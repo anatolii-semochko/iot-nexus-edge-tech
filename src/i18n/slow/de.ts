@@ -2,10 +2,10 @@ import type { SlowContent } from "./types";
 
 export const de: SlowContent = {
   title: "Langsame Prozesse, gesteuert",
-  description: "Eine Kultur auf dem Feld, Erdbeeren im Gewächshaus, ein Pflanzenaquarium: Was man heute tut, zeigt sich Wochen später. Wie Nexus Edge und die KI Prozesse mit langsamen Ergebnissen steuern - mit einer Kamera, den Zahlen und einem Plan.",
+  description: "Eine Kultur auf dem Feld, Erdbeeren im Gewächshaus, ein Pflanzenaquarium: Was man heute tut, zeigt sich Wochen später. Wie Rasbora und die KI Prozesse mit langsamen Ergebnissen steuern - mit einer Kamera, den Zahlen und einem Plan.",
   eyebrow: "Lösungen / Langsame Prozesse",
-  lead: "Eine Kultur auf dem Feld, Erdbeeren im Gewächshaus, ein Pflanzenaquarium. Was man heute tut, zeigt sich in drei Wochen - wenn es zu spät ist, es zu korrigieren. So steuern Nexus Edge und die KI Prozesse, deren Ergebnisse langsam kommen.",
-  toc: { story: "Die Geschichte", why: "Warum es schiefgeht", solution: "Die Lösung", analysis: "Die Analyse", steering: "Steuern", platform: "Nexus Edge", more: "Andere langsame Prozesse" },
+  lead: "Eine Kultur auf dem Feld, Erdbeeren im Gewächshaus, ein Pflanzenaquarium. Was man heute tut, zeigt sich in drei Wochen - wenn es zu spät ist, es zu korrigieren. So steuern Rasbora und die KI Prozesse, deren Ergebnisse langsam kommen.",
+  toc: { story: "Die Geschichte", why: "Warum es schiefgeht", solution: "Die Lösung", analysis: "Die Analyse", steering: "Steuern", platform: "Rasbora", more: "Andere langsame Prozesse" },
   story: [
     {
       picture: "farm",
@@ -83,9 +83,9 @@ export const de: SlowContent = {
     },
     {
       id: "platform",
-      eyebrow: "Nexus Edge",
+      eyebrow: "Rasbora",
       title: "Kameras, Dosen und KI auf einer Plattform",
-      lead: "Die Analyse ist nur die Hälfte. Die andere Hälfte ist, danach zu handeln - und Nexus Edge führt beides.",
+      lead: "Die Analyse ist nur die Hälfte. Die andere Hälfte ist, danach zu handeln - und Rasbora führt beides.",
       cards: [
         { title: "Die Galerie", text: "Jedes Bild mit seiner Analyse: die Rahmen um das Gefundene, die Zahlen, der Bericht - durchsuchbar nach Datum, Objekt und Ergebnis." },
         { title: "Der Verlauf", text: "Die Zahlen als Zeitreihen neben den Dosen, dem Licht und der Wasserqualität - der Trend und seine Ursachen in einem Diagramm." },

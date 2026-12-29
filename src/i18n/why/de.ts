@@ -1,10 +1,10 @@
 import type { WhyContent } from "./types";
 
 export const de: WhyContent = {
-  title: "Warum Nexus Edge",
+  title: "Warum Rasbora",
   description:
-    "Warum es Nexus Edge gibt: das Problem eines Zoos isolierter Controller, die Anforderungen, was es gab und warum es nicht passte, die Entscheidungen hinter der Plattform und was sie gebracht haben.",
-  eyebrow: "Warum Nexus Edge",
+    "Warum es Rasbora gibt: das Problem eines Zoos isolierter Controller, die Anforderungen, was es gab und warum es nicht passte, die Entscheidungen hinter der Plattform und was sie gebracht haben.",
+  eyebrow: "Warum Rasbora",
   lead: "Eine technische Antwort auf ein praktisches Problem: das Problem, die Anforderungen, die vorhandenen Optionen, die getroffenen Entscheidungen - und was sie gebracht haben.",
   toc: { problem: "Das Problem", requirements: "Anforderungen", options: "Was es gab", decisions: "Entscheidungen", results: "Was es brachte", next: "Wie es weitergeht" },
   problem: {
@@ -23,9 +23,9 @@ export const de: WhyContent = {
     ],
     closing: [
       "Die Systeme auf dem Markt boten das nicht. Die Hausautomation konnte kein komplexes System aus Industriegeräten führen; die übrigen waren in ihren Funktionen begrenzt, in ihrer Architektur geschlossen oder durch sie beschränkt. Also beschloss ich, eine eigene Plattform zu bauen - flexibel und offen für Erweiterungen.",
-      "Alle Endgeräte brachte ich in ein Netz aus günstigen STM32- und ESP32-Knoten. Alle Steuerpunkte führte ich an einem Ort zusammen und schloss dort auch die externen Dienste an: Preise, Wetter, Kalender. Darauf baute ich ein System, das all das bedienen kann - für den Menschen, die Oberfläche, den Simulator, die Steuerprozesse und die KI. So entstand Nexus Edge.",
+      "Alle Endgeräte brachte ich in ein Netz aus günstigen STM32- und ESP32-Knoten. Alle Steuerpunkte führte ich an einem Ort zusammen und schloss dort auch die externen Dienste an: Preise, Wetter, Kalender. Darauf baute ich ein System, das all das bedienen kann - für den Menschen, die Oberfläche, den Simulator, die Steuerprozesse und die KI. So entstand Rasbora.",
     ],
-    signature: "Anatolii Semochko, Autor von Nexus Edge",
+    signature: "Anatolii Semochko, Autor von Rasbora",
     alt: "Ein aufgeschnittenes Haus: für jedes System ein eigener Controller, dazwischen verhedderte Kabel, der Besitzer kratzt sich am Kopf",
   },
   requirements: {

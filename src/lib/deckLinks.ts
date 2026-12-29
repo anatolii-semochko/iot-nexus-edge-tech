@@ -14,7 +14,7 @@ export function makersLinks(locale: Locale) {
     page: go("/solutions/aquarium/for-makers/"),
     back: go("/solutions/aquarium/"),
     contact: go("/author/"),
-    github: "https://github.com/anatolii-semochko/iot-nexus-edge-aquarium",
+    github: "https://github.com/anatolii-semochko/rasbora-aquarium",
     demo: demoLink(locale, "aquarium"),
     demoAll: demoLink(locale, "aquariums"),
     solutions: ["#device", "#control", "#line"],
@@ -36,7 +36,7 @@ export function makersLinks(locale: Locale) {
     camera: aq("camera-and-nodes"),
     system: aq("system"),
     // the scheme's groups, each number range to the page that explains it (build.groups)
-    parts: ["water-path#intake-and-drain", "filtration#the-filters-on-the-scheme", "water-change#fresh-water-on-the-scheme", "fertilizers#on-the-scheme", "co2-system#the-co2-system-of-nexus-edge", "safety#water-where-it-does-not-belong"].map(aq),
+    parts: ["water-path#intake-and-drain", "filtration#the-filters-on-the-scheme", "water-change#fresh-water-on-the-scheme", "fertilizers#on-the-scheme", "co2-system#the-co2-system-of-rasbora", "safety#water-where-it-does-not-belong"].map(aq),
     build: [aq("system"), aq("water-path"), aq("camera-and-nodes")],
   };
 }
@@ -47,7 +47,7 @@ export function renovatorsLinks(locale: Locale) {
     page: go("/your-equipment/for-renovators/"),
     back: go("/your-equipment/"),
     contact: go("/author/"),
-    github: "https://github.com/anatolii-semochko/iot-nexus-edge",
+    github: "https://github.com/anatolii-semochko/rasbora",
     demo: demoLink(locale, "factory"),
     levels: [go("/docs/adding-devices/"), go("/docs/platform/processes/"), go("/architectures/")],
     machines: ["#machine", go("/docs/modules/heating/"), go("/protocols/modbus/"), go("/protocols/opcua/#plc"), go("/your-equipment/"), go("/solutions/factory/")],

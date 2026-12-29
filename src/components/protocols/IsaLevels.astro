@@ -1,7 +1,7 @@
 ---
 // ISA-95's levels (the protocols hub's map, 2026-12-18): five bands from the business (4) down to the physical
 // process (0) - what runs at each level and the buses / protocols that connect it - and a bracket over the levels
-// Nexus Edge covers (1-3). The levels' names and their content - ISA's ISA-95 page (the Sources block).
+// Rasbora covers (1-3). The levels' names and their content - ISA's ISA-95 page (the Sources block).
 import type { IsaLabels } from "../../i18n/protocols/types";
 
 interface Props {
@@ -28,7 +28,7 @@ const rows = l.rows.map((r, i) => ({ ...r, n: 4 - i, y: top + i * h }));
         <text x="610" y={r.y + 34} class="proto">{r.protocols}</text>
       </g>
     ))}
-    <!-- Nexus Edge over levels 3..1 -->
+    <!-- Rasbora over levels 3..1 -->
     <path d={`M 834 ${top + h + 4} H 848 V ${top + 4 * h - 10} H 834`} class="bracket" />
     <text x="862" y={top + 2.5 * h} class="nexus" transform={`rotate(90 862 ${top + 2.5 * h})`} text-anchor="middle">{l.nexus}</text>
   </svg>

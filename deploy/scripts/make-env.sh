@@ -60,7 +60,7 @@ set_var SYSTEM_DEFAULT_PASSWORD "$(secret 24 20)"
 set_var SIMULATOR_DEFAULT_PASSWORD "$(secret 24 20)"
 set_var UMAMI_DB_PASSWORD "$(secret)"
 set_var UMAMI_APP_SECRET "$(secret 48 40)"
-set_var MAP_TILES_USER_AGENT "\"NexusEdge demo (https://$SITE_DOMAIN; $ACME_EMAIL)\""
+set_var MAP_TILES_USER_AGENT "\"Rasbora demo (https://$SITE_DOMAIN; $ACME_EMAIL)\""
 
 echo "Created $ENV_FILE (mode 600). Left to do by hand: OPENAI_API_KEY (and OPENAI_MODEL if needed)."
 echo "The admin's first password: grep ^ADMIN_DEFAULT_PASSWORD $ENV_FILE"

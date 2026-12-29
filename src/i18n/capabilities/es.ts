@@ -3,7 +3,7 @@ import type { CapabilitiesContent } from "./types";
 export const es: CapabilitiesContent = {
   title: "Capacidades",
   description:
-    "Lo que hace Nexus Edge: cualquier bus y cualquier equipo, desde un nodo de pocos euros hasta máquinas industriales, control que funciona sin internet, reglas de seguridad que nada puede saltarse y un núcleo abierto que crece por paquetes.",
+    "Lo que hace Rasbora: cualquier bus y cualquier equipo, desde un nodo de pocos euros hasta máquinas industriales, control que funciona sin internet, reglas de seguridad que nada puede saltarse y un núcleo abierto que crece por paquetes.",
   eyebrow: "Capacidades",
   slogan: "Del relé a la línea de producción. Del sensor a la IA. Un solo sistema de control.",
   lead: "Una plataforma para dispositivos físicos de cualquier tipo - simples o complejos, baratos o industriales, nuevos o viejos. Cada afirmación lleva su marca: lo que funciona hoy, lo que la arquitectura ya permite, lo que está previsto.",
@@ -22,10 +22,10 @@ export const es: CapabilitiesContent = {
       { status: "live", text: "Cada dispositivo es real o simulado - un gemelo digital que se cambia en vivo: un sitio funciona antes de que llegue su hardware.", to: "/docs/platform/devices/simulator/" },
       { status: "live", text: "Desde un acuario hasta un sitio energético con campos solares, aerogeneradores y baterías - ambos en la demo en vivo.", to: "/solutions/" },
     ],
-    alt: "Una prensa vieja, un compresor, un acuario y un inversor solar con cables de colores distintos, una bomba de calor y colmenas por Wi-Fi - todo a un armario de Nexus Edge",
+    alt: "Una prensa vieja, un compresor, un acuario y un inversor solar con cables de colores distintos, una bomba de calor y colmenas por Wi-Fi - todo a un armario de Rasbora",
   },
   scale: {
-    alt: "Una pequeña mesa de madera con un acuario, una Raspberry Pi y una placa de nodo, junto a una nave con un armario, una máquina CNC y un compresor - una sola marca de Nexus Edge sobre ambos",
+    alt: "Una pequeña mesa de madera con un acuario, una Raspberry Pi y una placa de nodo, junto a una nave con un armario, una máquina CNC y un compresor - una sola marca de Rasbora sobre ambos",
     eyebrow: "Precio y escala",
     title: "Barato donde se puede, industrial donde hace falta",
     lead: "El mismo núcleo lleva un sitio pequeño y uno complejo. Lo que cambia es el hardware alrededor, no el sistema.",

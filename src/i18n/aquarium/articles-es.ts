@@ -28,8 +28,8 @@ export const articlesEs: AqDirection[] = [
     slug: "siesta",
     group: "article",
     title: "Siesta: un día de luz con una pausa",
-    short: "Un día largo es lo que necesitan las plantas - y también las algas. Cómo partir el día en dos limpió de algas mi acuario plantado y cómo Nexus Edge gestiona ese día sin quitar a las plantas ni un vatio-hora.",
-    lead: "Un acuario plantado necesita un día largo y luminoso, y las algas esperan justo eso. Partir el día en dos con una pausa en medio es una vieja discusión entre acuaristas. Lo probé en mi propio acuario - y en Nexus Edge ahora es un modo de luz corriente.",
+    short: "Un día largo es lo que necesitan las plantas - y también las algas. Cómo partir el día en dos limpió de algas mi acuario plantado y cómo Rasbora gestiona ese día sin quitar a las plantas ni un vatio-hora.",
+    lead: "Un acuario plantado necesita un día largo y luminoso, y las algas esperan justo eso. Partir el día en dos con una pausa en medio es una vieja discusión entre acuaristas. Lo probé en mi propio acuario - y en Rasbora ahora es un modo de luz corriente.",
     sections: [
       {
         title: "Luz para las plantas - y para las algas",
@@ -51,9 +51,9 @@ export const articlesEs: AqDirection[] = [
           "En un momento dado decidí comprobarlo yo mismo. Antes del experimento mi acuario plantado tenía ocho horas de luz sin pausa, y las algas verdes del cristal y de las hojas volvían una y otra vez.",
           "No cambié nada en el sistema salvo el día de luz: el mismo CO2, los mismos abonos, los mismos cambios de agua, las mismas plantas y peces. En lugar de ocho horas seguidas, dos partes activas de cuatro horas con tres horas de pausa entre ellas (4-3-4).",
           "En un par de semanas la diferencia saltaba a la vista: bastante menos película verde, hojas más limpias. Y se mantuvo en los meses siguientes. Un acuario no es un estudio - pero el resultado bastó para que ese día se convirtiera en un modo propio del sistema.",
-          "La siesta no es por sí sola una forma de acabar con las algas en el acuario. Pero el enfoque funciona y, junto con las demás formas de combatir las algas y unos parámetros estables en el sistema, tiene buenas opciones de dar al final un resultado mejor que cualquiera de ellas por separado. Más aún cuando Nexus Edge lo ofrece de serie - sin dinero, equipo ni trabajo extra.",
+          "La siesta no es por sí sola una forma de acabar con las algas en el acuario. Pero el enfoque funciona y, junto con las demás formas de combatir las algas y unos parámetros estables en el sistema, tiene buenas opciones de dar al final un resultado mejor que cualquiera de ellas por separado. Más aún cuando Rasbora lo ofrece de serie - sin dinero, equipo ni trabajo extra.",
         ],
-        points: ["Anatolii Semochko, el autor de Nexus Edge"],
+        points: ["Anatolii Semochko, el autor de Rasbora"],
       },
       {
         title: "La siesta es un eslabón de la cadena",
@@ -72,9 +72,9 @@ export const articlesEs: AqDirection[] = [
         ],
       },
       {
-        title: "Todo esto ya está en el Nexus Edge Aquarium System",
+        title: "Todo esto ya está en el Rasbora Aquarium System",
         text: [
-          "El Nexus Edge Aquarium System tiene todo un conjunto de sistemas para este equilibrio, y la siesta es solo uno de ellos: CO2 según el pH, dosis diarias de abono comprobadas con el nivel de las botellas, un cambio de agua automático diario, circulación con la colmatación del filtro vigilada, un esterilizador UV, sondas de calidad del agua con su calibración y una luz gobernada por su energía diaria.",
+          "El Rasbora Aquarium System tiene todo un conjunto de sistemas para este equilibrio, y la siesta es solo uno de ellos: CO2 según el pH, dosis diarias de abono comprobadas con el nivel de las botellas, un cambio de agua automático diario, circulación con la colmatación del filtro vigilada, un esterilizador UV, sondas de calidad del agua con su calibración y una luz gobernada por su energía diaria.",
           "Cada servicio mantiene estable su propio parámetro, y la siesta se ocupa de la luz. Juntos dan justo la estabilidad que gusta a las plantas y no a las algas.",
         ],
         links: [
@@ -86,7 +86,7 @@ export const articlesEs: AqDirection[] = [
         ],
       },
       {
-        title: "Cómo gestiona Nexus Edge un día con siesta",
+        title: "Cómo gestiona Rasbora un día con siesta",
         chart: "siesta",
         text: [
           "En la demo es el perfil de día \"Siesta\" del acuario Planted Aquascape: dos partes luminosas de cuatro horas (09:00-13:00 y 16:00-20:00) y tres horas de siesta entre ellas.",
@@ -123,8 +123,8 @@ export const articlesEs: AqDirection[] = [
     slug: "rain",
     group: "article",
     title: "Lluvia en lugar de bomba de aire",
-    short: "Aireación por lluvia sobre la superficie: las gotas que caen al agua meten oxígeno de forma más silenciosa y natural que las burbujas. Cómo funciona la lluvia, qué vigilar en un acuario plantado y cómo Nexus Edge gestionará la lluvia y los relámpagos.",
-    lead: "Todo acuario necesita una superficie en movimiento: el agua respira a través de ella. Normalmente lo hace una bomba de aire. La lluvia - la aireación por pulverización de la superficie - hace lo mismo con menos ruido, de forma más natural y más bonita. En Nexus Edge la lluvia y los relámpagos están integrados en el sistema de luz y en el panel del acuario; ahora terminamos la lógica de control.",
+    short: "Aireación por lluvia sobre la superficie: las gotas que caen al agua meten oxígeno de forma más silenciosa y natural que las burbujas. Cómo funciona la lluvia, qué vigilar en un acuario plantado y cómo Rasbora gestionará la lluvia y los relámpagos.",
+    lead: "Todo acuario necesita una superficie en movimiento: el agua respira a través de ella. Normalmente lo hace una bomba de aire. La lluvia - la aireación por pulverización de la superficie - hace lo mismo con menos ruido, de forma más natural y más bonita. En Rasbora la lluvia y los relámpagos están integrados en el sistema de luz y en el panel del acuario; ahora terminamos la lógica de control.",
     sections: [
       {
         title: "Por qué debe moverse la superficie",
@@ -174,7 +174,7 @@ export const articlesEs: AqDirection[] = [
         ],
       },
       {
-        title: "La lluvia en Nexus Edge - tal como está diseñada",
+        title: "La lluvia en Rasbora - tal como está diseñada",
         text: [
           "La lluvia y los relámpagos forman parte del sistema desde el principio. Los indicadores ya están en el panel del acuario: la nube, la lluvia y el relámpago. Los ajustes viven en las plantillas de luz: un periodo del día con una plantilla de lluvia o de tormenta (\"Día de lluvia\", \"Tormenta\") puede encender la lluvia y la tormenta junto con su espectro. Ahora terminamos la lógica de control.",
           "Una bomba propia hará la lluvia, con niveles - de la llovizna al chaparrón, cada nivel con su potencia de bomba. El nivel viene de la plantilla de luz o de un horario, de modo que una siesta nublada de día puede traer una llovizna suave y la noche una lluvia constante que expulsa el CO2 y aporta oxígeno.",
@@ -195,7 +195,7 @@ export const articlesEs: AqDirection[] = [
         points: [
           "Un complemento - cuando la lluvia no basta: el agua caliente retiene menos oxígeno en una ola de calor, y un acuario muy poblado lo gasta deprisa",
           "Una emergencia - cuando la bomba de lluvia se para o el oxígeno baja: el sistema enciende la bomba de aire por sí mismo y avisa al propietario",
-          "El servicio de aireación, con su horario y sus estados seguros, ya existe en Nexus Edge - la lluvia será una salida más a su lado",
+          "El servicio de aireación, con su horario y sus estados seguros, ya existe en Rasbora - la lluvia será una salida más a su lado",
         ],
         links: [{ label: "El servicio de aireación", page: "aeration" }],
       },
@@ -217,7 +217,7 @@ export const articlesEs: AqDirection[] = [
     group: "article",
     title: "Plantillas de luz: espectros, curvas, estaciones",
     short: "Los cinco niveles de los que se compone la luz de un acuario: un espectro, una curva del día, un perfil de día, una semana, un mes y un año. Cómo funciona cada editor y para qué están las estaciones.",
-    lead: "La luz en Nexus Edge se construye como un juego de piezas: los espectros forman un día, los días una semana, las semanas un mes y un año. Cada nivel tiene su propio editor y muestra lo que puede dar. El propietario elige una plantilla activa y fija un número - los Wh al día.",
+    lead: "La luz en Rasbora se construye como un juego de piezas: los espectros forman un día, los días una semana, las semanas un mes y un año. Cada nivel tiene su propio editor y muestra lo que puede dar. El propietario elige una plantilla activa y fija un número - los Wh al día.",
     sections: [
       {
         title: "Los niveles de la luz",

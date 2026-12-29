@@ -34,6 +34,13 @@ const makers = go("/solutions/aquarium/for-makers/");
 const story = t(locale).solutions.aquarium.story;
 const chartLabels = t(locale).solutions.aquarium.chart;
 const page = (slug: string) => go(`/solutions/aquarium/${slug}/`);
+// the light's three theses - where each is told in full (the labels - `light.theses[].links`)
+const at = (slug: string, id: string) => `${page(slug)}#${id}`;
+const THESIS_LINKS = [
+  [at("light-setup", "6-the-target-wh-per-day"), at("light-templates", "a-season-changes-the-day-s-shape-not-the-dose")],
+  [at("light", "why-this-light-is-different"), at("light-setup", "1-the-fixture-and-its-channels")],
+  [at("co2", "the-window"), at("fertilizers", "what-it-does")],
+];
 // where each module card leads (by position, the same in every language)
 const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fertilizers"), page("light"), go("/docs/ai/")];
 ---
@@ -126,7 +133,11 @@ const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fe
            beside the chart that shows them, then the light's articles - the long Wh-a-day story is one of them -->
       <div class="light-row">
         <div class="theses">
-          {a.light.theses.map((x) => <div class="card thesis"><h3>{x.title}</h3><p>{x.text}</p></div>)}
+          {a.light.theses.map((x, i) => (
+            <div class="card thesis"><h3>{x.title}</h3><p>{x.text}</p>
+              <p class="thesis-links">{x.links.map((label, k) => <a href={THESIS_LINKS[i]![k]!}>{label}</a>)}</p>
+            </div>
+          ))}
         </div>
         <a class="chart-card" href={page("light-dose")} aria-label={story.title}><LightDayChart labels={chartLabels} /></a>
       </div>
@@ -282,6 +293,9 @@ const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fe
   .thesis { padding: 24px 28px; gap: 10px; border-left: 4px solid var(--amber); }
   .thesis h3 { margin: 0; font-size: 20px; }
   .thesis p { margin: 0; line-height: 1.65; }
+  .thesis .thesis-links { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 16px; font-weight: 500; }
+  .thesis .thesis-links a { color: var(--link); text-decoration: none; }
+  .thesis .thesis-links a:hover { text-decoration: underline; }
   .chart-card { display: block; text-decoration: none; color: inherit; }
   /* the equipment makers' line */
   .makers { padding: 36px 0; }

@@ -4,9 +4,15 @@
 // links to the protocols' own pages. Texts - src/i18n/protocols/.
 import Site from "../layouts/Site.astro";
 import FactorySources from "../components/FactorySources.astro";
+import LinkBlocks from "../components/LinkBlocks.astro";
 import IsaLevels from "../components/protocols/IsaLevels.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { protocols } from "../i18n/protocols";
+import { hubExtra } from "../i18n/protocols/hub-extra";
+import { CHOOSE_LINKS, COMPARED, EXAMPLE } from "../data/protocol-example";
+import { Image } from "astro:assets";
+import hubPic from "../assets/pictures/protocols/proto-hub.webp";
+import translatePic from "../assets/pictures/protocols/proto-translate.webp";
 import type { CapStatus } from "../i18n/capabilities";
 
 interface Props {
@@ -14,16 +20,23 @@ interface Props {
 }
 const { locale } = Astro.props;
 const c = protocols(locale).hub;
+const x = hubExtra(locale);
 const go = (to: string) => localizePath(to, locale);
 const STATUSES: CapStatus[] = ["live", "possible", "planned"];
 ---
-<Site locale={locale} path="/protocols/" title={c.title} description={c.description}>
+<Site locale={locale} path="/protocols/" title={c.title} description={c.description} ogImage={hubPic}>
   <section class="dark page-hero">
-    <div class="wrap hero">
+    <div class="wrap title-row">
+      <div class="hero-text">
       <div class="eyebrow">{c.eyebrow}</div>
       <h1>{c.slogan}</h1>
       <p class="lead">{c.lead}</p>
       <ul class="legend">{STATUSES.map((s) => <li><span class={`badge ${s}`}>{c.status[s]}</span></li>)}</ul>
+      <nav class="toc" aria-label={c.title}>
+        <a href="#example">{x.toc.example}</a><a href="#compare">{x.toc.compare}</a><a href="#choose">{x.toc.choose}</a><a href="#list">{x.toc.list}</a><a href="#secure">{x.toc.secure}</a>
+      </nav>
+      </div>
+      <Image src={hubPic} alt={x.heroAlt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" fetchpriority="high" />
     </div>
   </section>
   <section id="layers" class="section">
@@ -38,7 +51,60 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
       </div>
     </div>
   </section>
-  <section id="levels" class="section top">
+  <!-- one value in every protocol's own bytes, then the one it becomes -->
+  <section id="example" class="dark section">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{x.example.eyebrow}</div>
+        <h2>{x.example.title}</h2>
+        <p class="lead">{x.example.lead}</p>
+      </div>
+      <Image src={translatePic} alt={x.example.alt} widths={[720, 1080, 1440, 1680]} sizes="(max-width: 1200px) 94vw, 1100px" class="wide" />
+      <div class="ex">
+        {EXAMPLE.map((e, i) => (
+          <a class="ex-card" href={go(e.to)} style={`--c: ${e.color}`}>
+            <strong>{e.name}</strong>
+            <code translate="no">{e.parts.map((q) => (q.value ? <mark>{q.text}</mark> : q.text))}</code>
+            <span>{x.example.notes[i]}</span>
+          </a>
+        ))}
+      </div>
+      <div class="ex-result"><strong>{x.example.result}</strong><p>{x.example.resultText}</p></div>
+    </div>
+  </section>
+  <section id="compare" class="section">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{x.compare.eyebrow}</div>
+        <h2>{x.compare.title}</h2>
+        <p class="lead">{x.compare.lead}</p>
+      </div>
+      <div class="cmp" tabindex="0" role="region" aria-label={x.compare.title}>
+        <table>
+          <thead><tr><th scope="col">{x.compare.question}</th>{COMPARED.map((h) => <th scope="col"><a href={go(h.to)}>{h.name}</a></th>)}</tr></thead>
+          <tbody>{x.compare.rows.map(([q, ...cells]) => <tr><th scope="row">{q}</th>{cells.map((v) => <td>{v}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+      <p class="note">{x.compare.note}</p>
+    </div>
+  </section>
+  <section id="choose" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{x.choose.eyebrow}</div>
+        <h2>{x.choose.title}</h2>
+        <p class="lead">{x.choose.lead}</p>
+      </div>
+      <div class="grid-cards three">
+        {x.choose.items.map((q, i) => (
+          <a class="card pick" href={go(CHOOSE_LINKS[i]!)}>
+            <h3>{q.title}</h3><span class="take">{q.take}</span><p>{q.text}</p><span class="more">{x.choose.more} &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section id="levels" class="section">
     <div class="wrap stack">
       <div class="head">
         <div class="eyebrow">{c.levels.eyebrow}</div>
@@ -71,13 +137,49 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
       </ul>
     </div>
   </section>
+  <section id="secure" class="section">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{x.secure.eyebrow}</div>
+        <h2>{x.secure.title}</h2>
+        <p class="lead">{x.secure.lead}</p>
+      </div>
+      <div class="grid-cards three">{x.secure.items.map((q) => <div class="card"><h3>{q.title}</h3><p>{q.text}</p></div>)}</div>
+      <a class="sec-more" href={go("/architectures/network-security/")}>{x.secure.more} &rarr;</a>
+      <LinkBlocks locale={locale} keys={["architectures", "processes", "ai"]} />
+    </div>
+  </section>
   <section class="section top">
     <div class="wrap"><FactorySources title={c.sourcesTitle} items={c.sources} /></div>
   </section>
 </Site>
 <style>
-  .page-hero { padding: 64px 0; }
-  .hero { display: flex; flex-direction: column; gap: 16px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+  .toc a { color: var(--amber); }
+  :global(img.wide) { display: block; width: 100%; max-width: 1100px; height: auto; margin: 0 auto; }
+  .ex { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .ex-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 18px 20px; border: 1px solid var(--line-dark-strong); border-left: 4px solid var(--c); border-radius: var(--radius); color: var(--text-on-dark); text-decoration: none; font-size: 15px; line-height: 1.55; }
+  .ex-card strong { font-size: 18px; }
+  .ex-card span { color: var(--muted-on-dark); }
+  .ex-card:hover, .ex-card:focus-visible { border-color: var(--c); }
+  .ex-card code { font-family: var(--mono); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .ex-card mark { padding: 2px 6px; border-radius: 5px; background: var(--c); color: #0e141b; font-weight: 600; }
+  .ex-result { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 28px; align-items: center; padding: 20px 24px; border: 1px solid var(--cyan); border-radius: var(--radius); }
+  .ex-result strong { font-size: 24px; color: var(--cyan); }
+  .ex-result p { margin: 0; line-height: 1.6; }
+  @media (max-width: 800px) { .ex, .ex-result { grid-template-columns: minmax(0, 1fr); } }
+  /* the comparison: on a narrow screen it scrolls sideways under its first column */
+  .cmp { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .cmp table { width: 100%; min-width: 980px; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+  .cmp th, .cmp td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .cmp tbody tr:last-child > * { border-bottom: 0; }
+  .cmp thead th { font-size: 15px; white-space: nowrap; }
+  .cmp th:first-child { position: sticky; left: 0; width: 170px; background: var(--surface); }
+  @media (max-width: 600px) { .cmp th:first-child { width: 112px; min-width: 112px; padding: 12px 10px; font-size: 13px; white-space: normal; } }
+  .pick { color: var(--text); text-decoration: none; align-items: flex-start; }
+  .pick p { flex: 1 1 auto; }
+  .take { align-self: flex-start; padding: 2px 10px; border-radius: 6px; background: var(--ink); color: var(--amber); font-family: var(--mono); font-size: 13px; }
+  .more, .sec-more { color: var(--link); font-weight: 600; font-size: 15px; }
   .legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 0; padding: 0; list-style: none; }
   .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 32px; }

@@ -60,8 +60,8 @@ export const en: ArchitecturesContent = {
     description:
       "Rasbora as a self-contained site: one machine on site with the devices, processes, history and interface; what works without the internet, what the internet adds, what keeps the site safe when the control system itself stops.",
     eyebrow: "Architectures / Standalone",
-    h1: "A site that needs nobody",
-    lead: "The simplest place for Rasbora is the whole system: one small computer in the cabinet, the buses to the equipment, the interface on a phone in the local network. Nothing above it, nothing it waits for. This is how an aquarium, a boiler room or a house runs - and the base every bigger architecture starts from.",
+    h1: "A site that looks after itself",
+    lead: "The simplest place for Rasbora is the whole system: one small computer in the cabinet, the buses to the equipment, the interface on a phone in the local network. It needs neither a cloud nor an outside server to work. This is how an aquarium, a boiler room or a house runs - and the base every bigger architecture starts from.",
     pictureAlt: "A small site under a glass dome: the Rasbora cabinet with its logo, an aquarium and a heat pump wired to it on the floor, a phone with the interface beside; outside the dome a cloud with the sun and coins joined by a thin dashed line - optional",
     back: "Architectures",
     status,

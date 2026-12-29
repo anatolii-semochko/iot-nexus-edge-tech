@@ -290,6 +290,7 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   The title block with a picture has one standard (2026-12-29, the user: the text leads): `.title-row` >
   `.hero-text` + `img.hero-pic` (or a block of pictures), 440 px at most on the right, under the text below
   1100 px. Outside it: Home (the pictures under the text), the author's portrait.
+  `/architectures/network-security/` uses it too; the other architecture pages keep the wide picture under the title.
 - `src/lib/library.ts` - the Library from the CORE repo
   (`NEXUS_EDGE_PATH`/devices): `library.json`, the kind by folder,
   `node.yaml` supports / devices by role, `docs/README.md` (marked); the
@@ -953,8 +954,31 @@ The offer to companies as two pages, each also a PDF:
   `npm run presentations [-- uk ...]` prints them to `public/presentations/` (`PRESENTATIONS_DEV_URL`,
   `CAPTURE_CHROME_BIN`). Run it after any change of these texts, pictures or links and commit the PDFs.
   `DownloadDeck.astro` shows the button with the file's size.
-- Linked from: the footer (`i18n/companies.ts`), Hardware, small cards low on Home (`CompanyCards.astro` - not at its
-  top and not on Solutions, the user: the platform comes first), `/your-equipment/` and the aquarium pages.
+- Linked from: the footer (`i18n/companies.ts`), Hardware, a compact row of four on Home under "What Rasbora is"
+  (`CompanyCards.astro`, 2026-12-29; not on Solutions - the platform comes first), `/your-equipment/` and the aquarium pages.
+- **A topic page before the demo** (2026-12-29, the user): Home's cards of the heating and the aquarium lead to their topic
+  pages (`/heating-planning/`, `/solutions/aquarium/`), the demo's button is there (`CalcPage` `demo`).
+- `/processes/` (2026-12-29) - the technical page of the control logic: `views/Processes.astro`, texts `i18n/processes/`, the
+  Library's kinds, the tasks' links and the code sample `data/processes.ts`, the tick's scheme `ProcessTick.astro`. A new
+  process kind in the core's Library - add it there and correct "18" (`facts`, llms.txt).
+- `/architectures/` (the hub, 2026-12-29) - first the engineering part: `i18n/architectures/hub-extra.ts` (the scheme
+  `SystemStack.astro`, six properties, the failures, the figures, the first steps), then the roles, sizes, security. The figures
+  are dated measurements of the orchestrator's `tick load` log lines (demo server, laptop): re-measure them together, with the date;
+  one table for the server, the laptop and a Raspberry Pi 4, all measured (iot PERF_PROD_2026-11-05.md, 2026-12-29); block #raspberry-pi - the Pi 4 runs the whole demo. The set times come from the core's config and the control-node's firmware.
+- `/architectures/standalone/` - its added blocks (examples, the local AI, the hardware) `i18n/architectures/standalone-extra.ts`,
+  joined in `index.ts`. The accelerators (AI HAT+, HAT+ 2, Jetson) were NOT tried with Rasbora - the page says so; hailo-ollama
+  has Ollama's API, not confirmed as OpenAI-compatible.
+- `/protocols/` - its practical part: `i18n/protocols/hub-extra.ts` (one value in four protocols, the comparison, what to choose,
+  the protection) and `data/protocol-example.ts` (the bytes - real: the CRC, the SDO frame and the Double are computed).
+- **Home's links** (2026-12-29, the user; by the site's map and Umami's counts): every block leads to a page with much to read
+  and where to go on from, none straight into the docs. Words of the revised blocks - `i18n/home-blocks.ts` (the three cards,
+  the layers in a line each, the metal shop, the calculators), the rest - `ui.ts` home. The picture `home/layers.webp` has six
+  steps in six equal columns - the texts stand under them. The savings' figure (42 649 -> 20 771) is September of the PUBLIC demo:
+  `PROOF_MONTH`, `ui.ts` home.energy, `i18n/why` and the screen `energy-ledger-month` go together (the screen: `CAPTURE_DEMO_URL` =
+  the public demo, a guest's frame - no account).
+- `/your-equipment/` itself is the first card of that group and the first of its footer links ("Equipment owners", 2026-12-29); the
+  Platform's step "Devices" leads to that page's own block `#devices` (`i18n/platform` `devices`, pictures `dev-*.webp`), as "Nodes" to `#node`.
+  A chip under a node's or a device's part is a word or a link (`PfChip`).
 - `/solutions/aquarium/light-dose/` goes on after the article: how the software and the light node do it, where to
   start (`LightDoseWays.astro`, `i18n/aquarium/dose.ts`).
 

@@ -30,6 +30,8 @@ const go = (to: string) => (to.startsWith("#") ? to : localizePath(to, locale));
 const shot = (name: string, theme: "light" | "dark") => `/docs-screens/${name}-${theme}.webp`;
 // the node layer: a picture per part (src/assets/platform/node-<id>.webp), the hardware pages under it
 const nodePics = import.meta.glob<{ default: ImageMetadata }>("../assets/platform/node-*.webp", { eager: true });
+const devPics = import.meta.glob<{ default: ImageMetadata }>("../assets/platform/dev-*.webp", { eager: true });
+const devPic = (id: string) => devPics[`../assets/platform/dev-${id}.webp`]?.default;
 const nodePic = (id: string) => nodePics[`../assets/platform/node-${id}.webp`]?.default;
 // the 3D pictures of the value's way and the layers (2026-11-12): src/assets/platform/plat-<name>.webp
 const platPics = import.meta.glob<{ default: ImageMetadata }>("../assets/platform/plat-*.webp", { eager: true });
@@ -86,6 +88,28 @@ const BLOCKS: Record<string, LinkBlock[] | undefined> = { gateway: ["protocols",
     </div>
   </section>
 
+  <!-- layer 01: the devices - what measures, what acts, the ready equipment (2026-12-29) -->
+  <section id="devices" class="section dev-sec">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{pf.devices.eyebrow}</div>
+        <h2>{pf.devices.title}</h2>
+        <p class="lead">{pf.devices.lead}</p>
+      </div>
+      {pf.devices.parts.map((x, i) => (
+        <div id={`devices-${x.id}`} class:list={["node-row", { flip: i % 2 === 1 }]}>
+          {devPic(x.id) && <Image src={devPic(x.id)!} alt={x.alt} widths={[560, 840, 1120]} sizes="(max-width: 900px) 92vw, 600px" class="node-pic" />}
+          <div class="node-text">
+            <h3>{x.title}</h3>
+            {x.text.map((t) => <p>{t}</p>)}
+            <ul class="chips">{x.built.map((b) => <li>{typeof b === "string" ? b : <a href={go(b.to)}>{b.label}</a>}</li>)}</ul>
+          </div>
+        </div>
+      ))}
+      <p class="plain dev-twin">{pf.devices.twin.text} <a href={go(pf.devices.twin.to)}>{pf.devices.twin.label}</a></p>
+    </div>
+  </section>
+
   <!-- layer 01: the node and its firmware (the home's "one stack from the node's firmware" leads here) -->
   <section id="node" class="section">
     <div class="wrap stack">
@@ -100,7 +124,7 @@ const BLOCKS: Record<string, LinkBlock[] | undefined> = { gateway: ["protocols",
           <div class="node-text">
             <h3>{x.title}</h3>
             {x.text.map((t) => <p>{t}</p>)}
-            <ul class="chips">{x.built.map((b) => <li>{b}</li>)}</ul>
+            <ul class="chips">{x.built.map((b) => <li>{typeof b === "string" ? b : <a href={go(b.to)}>{b.label}</a>}</li>)}</ul>
           </div>
         </div>
       ))}
@@ -235,7 +259,11 @@ const BLOCKS: Record<string, LinkBlock[] | undefined> = { gateway: ["protocols",
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
   .chips li { font-family: var(--mono); font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
   /* .head grows in the diagram's row; in the column it must not (its basis became a 420px height) */
-  #node .head { flex: none; }
+  #node .head, #devices .head { flex: none; }
+  .dev-sec { border-bottom: 1px solid var(--line); }
+  .dev-twin { margin: 0; }
+  .chips a { color: var(--link); text-decoration: none; }
+  @media (hover: hover) { .chips li:has(a):hover { border-color: var(--amber); } }
   .node-hw { margin-top: 8px; }
   .node-cards { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   .fan p { margin: 0 0 4px; font-size: 14px; color: var(--muted); line-height: 1.45; }

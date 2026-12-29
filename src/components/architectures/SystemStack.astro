@@ -1,0 +1,69 @@
+---
+// The whole system (the hub's "from the sensor to the screen"): the equipment, the gateway, the API with its stores, the readers on
+// top; the dashed frame - one computer. Teal - the values up, amber - the commands down. Labels - i18n/architectures/hub-extra.ts.
+import "./fig.css";
+import type { StackLabels } from "../../i18n/architectures/hub-extra";
+
+interface Props {
+  labels: StackLabels;
+}
+const { labels: l } = Astro.props;
+const col = (k: number, n: number, w: number) => 90 + (k * (720 - w)) / (n - 1);
+const top = [[l.panel, l.panelSub], [l.ai, l.aiSub], [l.scada, l.scadaSub]];
+const field = [[l.nodes, l.nodesSub], [l.ready, l.readySub], [l.twin, l.twinSub]];
+const stores = [["PostgreSQL", l.history], ["Redis", l.live], ["RabbitMQ", l.events]];
+---
+<figure class="afig stackfig" tabindex="0" role="region" aria-label={l.alt}>
+  <svg viewBox="0 0 900 540" role="img" aria-label={l.alt} xmlns="http://www.w3.org/2000/svg">
+    <rect x="70" y="112" width="760" height="292" rx="16" class="frame" />
+    {top.map(([a, b], i) => (
+      <g>
+        <rect x={col(i, 3, 210)} y="16" width="210" height="62" rx="9" class="box" />
+        <text x={col(i, 3, 210) + 105} y="42" text-anchor="middle" class="label">{a}</text>
+        <text x={col(i, 3, 210) + 105} y="63" text-anchor="middle" class="sub">{b}</text>
+        <line x1={col(i, 3, 210) + 105} x2={col(i, 3, 210) + 105} y1="78" y2="132" class="wire" />
+      </g>
+    ))}
+    <rect x="90" y="132" width="720" height="58" rx="10" class="box ne" />
+    <text x="450" y="157" text-anchor="middle" class="label">{l.api}</text>
+    <text x="450" y="178" text-anchor="middle" class="sub">{l.apiSub}</text>
+    <line x1="240" x2="240" y1="190" y2="212" class="wire ne" />
+    <rect x="160" y="212" width="160" height="50" rx="8" class="box ne" />
+    <text x="240" y="233" text-anchor="middle" class="label">{l.processes}</text>
+    <text x="240" y="251" text-anchor="middle" class="sub">{l.processesSub}</text>
+    {stores.map(([a, b], i) => (
+      <g>
+        <line x1={395 + i * 140} x2={395 + i * 140} y1="190" y2="212" class="wire log" />
+        <rect x={330 + i * 140} y="212" width="130" height="50" rx="8" class="box out" />
+        <text x={395 + i * 140} y="233" text-anchor="middle" class="note">{a}</text>
+        <text x={395 + i * 140} y="251" text-anchor="middle" class="sub">{b}</text>
+      </g>
+    ))}
+    <rect x="90" y="306" width="720" height="62" rx="10" class="box" />
+    <text x="450" y="332" text-anchor="middle" class="label">{l.gateway}</text>
+    <text x="450" y="353" text-anchor="middle" class="sub">{l.gatewaySub}</text>
+    {field.map(([a, b], i) => (
+      <g>
+        <line x1={col(i, 3, 210) + 105} x2={col(i, 3, 210) + 105} y1="368" y2="452" class="wire" />
+        <rect x={col(i, 3, 210)} y="452" width="210" height="62" rx="9" class="box" />
+        <text x={col(i, 3, 210) + 105} y="478" text-anchor="middle" class="label">{a}</text>
+        <text x={col(i, 3, 210) + 105} y="499" text-anchor="middle" class="sub">{b}</text>
+      </g>
+    ))}
+    <text x="450" y="394" text-anchor="middle" class="head">{l.computer}</text>
+    <line x1="140" x2="140" y1="306" y2="204" class="flow up" />
+    <path d="M140 191 l-8 14 h16 z" class="up-t" />
+    <text x="152" y="288" class="note">{l.values}</text>
+    <line x1="760" x2="760" y1="190" y2="292" class="flow down" />
+    <path d="M760 305 l-8 -14 h16 z" class="down-t" />
+    <text x="748" y="288" text-anchor="end" class="note">{l.commands}</text>
+  </svg>
+</figure>
+<style>
+  .flow { stroke-width: 4; fill: none; }
+  .up { stroke: #1fa9a0; }
+  .up-t { fill: #1fa9a0; }
+  .down { stroke: #ffb000; }
+  .down-t { fill: #ffb000; }
+  .stackfig svg text.head { paint-order: stroke; stroke: var(--paper); stroke-width: 6; }
+</style>

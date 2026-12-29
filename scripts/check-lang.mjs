@@ -59,6 +59,9 @@ const MODULES = [
   ["factory", "/src/i18n/factory/index.ts", "factoryPages"],
   ["aq-calcs", "/src/i18n/aquarium/calcs.ts", "calcLabels"],
   ["protocols", "/src/i18n/protocols/index.ts", "protocols"],
+  ["protocols-hub", "/src/i18n/protocols/hub-extra.ts", "hubExtra"],
+  ["arch-hub", "/src/i18n/architectures/hub-extra.ts", "hubExtra"],
+  ["processes", "/src/i18n/processes/index.ts", "processes"],
   ["architectures", "/src/i18n/architectures/index.ts", "architectures"],
   ["makers", "/src/i18n/aquarium/makers/index.ts", "makersPage"],
   ["light-dose", "/src/i18n/aquarium/dose.ts", "lightDose"],
@@ -69,6 +72,8 @@ const MODULES = [
   ["sizing", "/src/i18n/sizing/index.ts", "sizing"],
   ["factory-work", "/src/i18n/factory/index.ts", "factoryWork"],
   ["heating", "/src/i18n/heating/index.ts", "heating"],
+  ["platform", "/src/i18n/platform/index.ts", "platformPage"],
+  ["home-blocks", "/src/i18n/home-blocks.ts", "homeBlocks"],
 ];
 const texts = Object.fromEntries(langs.map((l) => [l, []]));
 for (const [name, file, fn] of MODULES) {

@@ -4,6 +4,7 @@
 import CalcPage from "../components/CalcPage.astro";
 import EnergyCalc from "../components/EnergyCalc.astro";
 import type { Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
 import { sizing } from "../i18n/sizing";
 import { SIZING_SOURCES } from "../i18n/sizing/sources";
 import hero from "../assets/pictures/sizing/curves.webp";
@@ -14,6 +15,6 @@ interface Props {
 const { locale } = Astro.props;
 const c = sizing(locale);
 ---
-<CalcPage locale={locale} path="/energy-sizing/" c={c} hero={hero} second="/learning-from-data/" related={["heating", "learning"]} sources={SIZING_SOURCES}>
+<CalcPage locale={locale} path="/energy-sizing/" c={c} hero={hero} second="/learning-from-data/" demo={{ target: "energy", label: t(locale).cta.demoEnergy }} related={["heating", "learning"]} sources={SIZING_SOURCES}>
   <EnergyCalc locale={locale} t={c.calc} />
 </CalcPage>

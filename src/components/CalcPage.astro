@@ -7,6 +7,7 @@ import type { CalcPageContent } from "../i18n/calc-page";
 import type { LinkBlock } from "../i18n/link-blocks";
 import LinkBlocks from "./LinkBlocks.astro";
 import { localizePath, type Locale } from "../i18n/config";
+import { demoLink, type DemoTargetKey } from "../lib/demo";
 import Site from "../layouts/Site.astro";
 
 interface Props {
@@ -15,10 +16,11 @@ interface Props {
   c: CalcPageContent;
   hero: ImageMetadata;
   second: string; // the opening's second button
+  demo?: { target: DemoTargetKey; label: string }; // the same thing live in the demo
   related: LinkBlock[]; // under "how to get closer"
   sources: { label: string; href: string }[];
 }
-const { locale, path, c, hero, second, related, sources } = Astro.props;
+const { locale, path, c, hero, second, demo, related, sources } = Astro.props;
 const go = (to: string) => localizePath(to, locale);
 ---
 <Site locale={locale} path={path} title={c.seoTitle} description={c.description} ogImage={hero}>
@@ -29,7 +31,7 @@ const go = (to: string) => localizePath(to, locale);
         <h1>{c.hero.title}</h1>
         <p class="lead">{c.hero.lead}</p>
         <ul class="facts">{c.hero.facts.map((x) => <li>{x}</li>)}</ul>
-        <div class="actions"><a class="btn btn-primary" href="#calculator">{c.hero.go}</a><a class="btn btn-ghost" href={go(second)}>{c.hero.learn}</a></div>
+        <div class="actions"><a class="btn btn-primary" href="#calculator">{c.hero.go}</a><a class="btn btn-ghost" href={go(second)}>{c.hero.learn}</a>{demo && <a class="btn btn-ghost" href={demoLink(locale, demo.target)}>{demo.label}</a>}</div>
       </div>
       <Image src={hero} alt={c.hero.alt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" fetchpriority="high" />
     </div>

@@ -52,6 +52,9 @@ export interface ArchSection {
   paragraphs: string[];
   points?: string[];
   figure?: ArchFigureKey;
+  /** A 3D picture of the section (ArchitecturePage.astro's sectionPics); `alt` describes it. */
+  picture?: "offline" | "ai" | "hardware";
+  cards?: { title: string; text: string; to?: string }[];
   alt?: string;
   see?: ArchLink[];
 }

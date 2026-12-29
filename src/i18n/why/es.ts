@@ -89,7 +89,7 @@ export const es: WhyContent = {
     title: "La prueba está funcionando",
     cards: [
       { title: "Una demo en vivo", text: "Un sitio energético, la calefacción de una casa y una oficina, tres acuarios - todo en la plataforma, ahora.", to: "demo" },
-      { title: "22 636 € → 11 609 €", text: "Un mes del sitio energético en la demo: lo que habría costado la energía sin el sistema y lo que se pagó.", to: "/solutions/energy-costs/#proof" },
+      { title: "42 649 € → 20 771 €", text: "Un mes del sitio energético en la demo: lo que habría costado la energía sin el sistema y lo que se pagó.", to: "/solutions/energy-costs/#proof" },
       { title: "Un acuario que funciona durante meses", text: "Luz por Wh al día, CO2 por pH, dosificación y cambios de agua: el acuario lo atiende el sistema, no la memoria.", to: "/solutions/aquarium/" },
       { title: "Documentado", text: "Una guía de usuario en cuatro idiomas, una biblioteca de paquetes y un servidor MCP para agentes de IA.", to: "/docs/" },
     ],

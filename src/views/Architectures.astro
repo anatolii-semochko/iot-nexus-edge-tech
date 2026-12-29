@@ -1,7 +1,8 @@
 ---
 // Architectures (/architectures/, 2026-12-19): where Rasbora stands in a control system - the roles (each marked
 // implemented / possible / planned, a row with its own page is a link as a whole), four sizes of a system from a room
-// to a plant, the network and security page. Texts - src/i18n/architectures/.
+// to a plant, the network and security page. Before them (2026-12-29, the user) - what an engineer checks first: the system's scheme,
+// six properties, the failures, the figures; at the end - an integrator's first steps (hub-extra.ts). Texts - src/i18n/architectures/.
 import { Image } from "astro:assets";
 import Site from "../layouts/Site.astro";
 import FactorySources from "../components/FactorySources.astro";
@@ -9,7 +10,13 @@ import RoleGlyph from "../components/architectures/RoleGlyph.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { architectures } from "../i18n/architectures";
 import type { CapStatus } from "../i18n/capabilities";
+import securityPic from "../assets/pictures/architectures/arch-security.webp";
 import hubPic from "../assets/pictures/architectures/arch-hub.webp";
+import layersPic from "../assets/pictures/architectures/arch-layers.webp";
+import holdsPic from "../assets/pictures/architectures/arch-holds.webp";
+import SystemStack from "../components/architectures/SystemStack.astro";
+import { HUB_SOURCES, hubExtra, type FailureKey, type PropertyKey, type StartKey } from "../i18n/architectures/hub-extra";
+import { demoLink } from "../lib/demo";
 
 interface Props {
   locale: Locale;
@@ -17,49 +24,136 @@ interface Props {
 const { locale } = Astro.props;
 const c = architectures(locale).hub;
 const go = (to: string) => localizePath(to, locale);
+const x = hubExtra(locale);
+const repo = import.meta.env.PUBLIC_CORE_REPO_URL;
+const NAV = ["system", "properties", "failures", "numbers", "roles", "start"] as const;
+const PROPERTIES: [PropertyKey, string][] = [
+  ["model", "/protocols/"],
+  ["command", "/architectures/controller/#command"],
+  ["node", "/platform/#node"],
+  ["extend", "/docs/extending/"],
+  ["simulate", "/platform/#node-twin"],
+  ["open", "/architectures/gateway/"],
+];
+const FAILURES: [FailureKey, string][] = [
+  ["internet", "/architectures/standalone/#internet"],
+  ["computer", "/hardware/control-unit/"],
+  ["node", "/platform/#node"],
+  ["bus", "/protocols/can/"],
+  ["process", "/processes/#tick"],
+  ["scada", "/architectures/supervised/#gone"],
+];
+const START: { key: StartKey; href?: string; out?: boolean }[] = [
+  { key: "demo", href: demoLink(locale, "processes"), out: true },
+  { key: "code", href: repo, out: true },
+  { key: "project", href: go("/docs/extending/") },
+  { key: "process", href: go("/processes/#own") },
+  { key: "device", href: go("/docs/adding-devices/") },
+];
 const STATUSES: CapStatus[] = ["live", "possible", "planned"];
 ---
 <Site locale={locale} path="/architectures/" title={c.title} description={c.description}>
   <section class="dark page-hero">
-    <div class="wrap hero">
-      <div class="eyebrow">{c.eyebrow}</div>
-      <h1>{c.slogan}</h1>
-      <p class="lead">{c.lead}</p>
-      <ul class="legend">{STATUSES.map((s) => <li><span class={`badge ${s}`}>{c.status[s]}</span></li>)}</ul>
+    <div class="wrap title-row">
+      <div class="hero-text">
+        <div class="eyebrow">{c.eyebrow}</div>
+        <h1>{c.slogan}</h1>
+        <p class="lead">{x.lead}</p>
+        <nav class="toc" aria-label={x.contents}>{NAV.map((k) => <a href={`#${k}`}>{x.nav[k]}</a>)}</nav>
+      </div>
+      <Image src={hubPic} alt={c.pictureAlt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" fetchpriority="high" />
     </div>
   </section>
-  <section class="section">
-    <div class="wrap">
-      <Image src={hubPic} alt={c.pictureAlt} widths={[720, 1080, 1440, 1800]} sizes="(max-width: 1200px) 94vw, 1100px" class="pic" />
+  <section id="system" class="section">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{x.system.eyebrow}</div><h2>{x.system.title}</h2><p class="lead">{x.system.lead}</p></div>
+      <Image src={layersPic} alt={x.system.alt} widths={[560, 1120]} sizes="(max-width: 700px) 92vw, 640px" class="scene layers" />
+      <div class="mid"><SystemStack labels={x.system.labels} /></div>
+      <p class="plain">{x.system.note}</p>
+      <a class="more" href={go("/platform/#flow")}>{x.system.more} &rarr;</a>
     </div>
   </section>
-  <section id="roles" class="blueprint section top">
+  <section id="properties" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{x.properties.eyebrow}</div><h2>{x.properties.title}</h2><p class="lead">{x.properties.lead}</p></div>
+      <div class="grid-cards three">
+        {PROPERTIES.map(([k, to]) => (
+          <a class="card prop" href={go(to)}><h3>{x.properties.items[k].title}</h3><p>{x.properties.items[k].text}</p><span class="cta">{x.properties.items[k].more} &rarr;</span></a>
+        ))}
+      </div>
+      <p class="plain">{x.properties.note}</p>
+    </div>
+  </section>
+  <section id="failures" class="section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{x.failures.eyebrow}</div><h2>{x.failures.title}</h2><p class="lead">{x.failures.lead}</p></div>
+      <Image src={holdsPic} alt={x.failures.alt} widths={[640, 960, 1400]} sizes="(max-width: 900px) 92vw, 760px" class="scene" />
+      <table class="fails">
+        <thead><tr>{x.failures.cols.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>
+          {FAILURES.map(([k, to]) => (
+            <tr>
+              <th scope="row"><a href={go(to)}>{x.failures.rows[k][0]}</a></th>
+              {[1, 2, 3].map((n) => <td><span class="cap">{x.failures.cols[n]}</span>{x.failures.rows[k][n]}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="plain limits">{x.failures.limits}</p>
+    </div>
+  </section>
+  <section id="numbers" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{x.numbers.eyebrow}</div><h2>{x.numbers.title}</h2><p class="lead">{x.numbers.lead}</p></div>
+      <div class="nums">
+        <div class="card"><h3>{x.numbers.set}</h3><dl>{x.numbers.settings.map((n) => <div><dt>{n.value}</dt><dd>{n.text}</dd></div>)}</dl></div>
+        <div class="card"><h3>{x.numbers.measured}</h3>
+          <div class="scroll" tabindex="0" role="region" aria-label={x.numbers.measured}>
+            <table class="meas">
+              <thead><tr>{x.numbers.cols.map((h) => (h ? <th scope="col">{h}</th> : <td></td>))}</tr></thead>
+              <tbody>{x.numbers.rows.map(([a, ...v]) => <tr><th scope="row">{a}</th>{v.map((n) => <td>{n}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <p class="plain">{x.numbers.note}</p>
+      <div id="raspberry-pi" class="card pi">
+        <h3>{x.numbers.pi.title}</h3>
+        <p>{x.numbers.pi.lead}</p>
+        <dl class="stats">{x.numbers.pi.stats.map(([v, t]) => <div><dt>{v}</dt><dd>{t}</dd></div>)}</dl>
+        <p>{x.numbers.pi.note}</p>
+        <a class="more" href={go("/hardware/raspberry-pi/")}>Raspberry Pi &rarr;</a>
+      </div>
+    </div>
+  </section>
+  <section id="roles" class="section top">
     <div class="wrap stack">
       <div class="head">
         <div class="eyebrow">{c.roles.eyebrow}</div>
         <h2>{c.roles.title}</h2>
         <p class="lead">{c.roles.lead}</p>
+        <ul class="legend">{STATUSES.map((s) => <li><span class={`badge ${s}`}>{c.status[s]}</span></li>)}</ul>
       </div>
       {/* each role a wide row with its scheme; one with its own page - the whole row is the link */}
       <ul class="roles">
-        {c.roles.items.map((x) => {
+        {c.roles.items.map((r) => {
           const body = (
             <>
-              <RoleGlyph kind={x.key} />
+              <RoleGlyph kind={r.key} />
               <span class="role-text">
-                <span class="role-head"><strong>{x.name}</strong> <span class={`badge ${x.status}`}>{c.status[x.status]}</span></span>
-                <span>{x.text}</span>
-                {!x.to && <span class="soon">{c.roles.soon}</span>}
+                <span class="role-head"><strong>{r.name}</strong> <span class={`badge ${r.status}`}>{c.status[r.status]}</span></span>
+                <span>{r.text}</span>
+                {!r.to && <span class="soon">{c.roles.soon}</span>}
               </span>
-              <span class="go" aria-hidden="true">{x.to ? "→" : ""}</span>
+              <span class="go" aria-hidden="true">{r.to ? "→" : ""}</span>
             </>
           );
-          return <li>{x.to ? <a class="role link" href={go(x.to)}>{body}</a> : <div class="role">{body}</div>}</li>;
+          return <li>{r.to ? <a class="role link" href={go(r.to)}>{body}</a> : <div class="role">{body}</div>}</li>;
         })}
       </ul>
     </div>
   </section>
-  <section id="sizes" class="section top">
+  <section id="sizes" class="blueprint section top">
     <div class="wrap stack">
       <div class="head">
         <div class="eyebrow">{c.ladder.eyebrow}</div>
@@ -77,9 +171,10 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
       </div>
     </div>
   </section>
-  <section id="security" class="blueprint section top">
+  <section id="security" class="section top">
     <div class="wrap stack">
       <a class="role link wide" href={go(c.security.link.to)}>
+        <Image src={securityPic} alt="" widths={[200, 400]} sizes="200px" class="sec-pic" />
         <span class="role-text">
           <span class="eyebrow">{c.security.eyebrow}</span>
           <strong class="big">{c.security.title}</strong>
@@ -89,15 +184,79 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
       </a>
     </div>
   </section>
+  <section id="start" class="dark section">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{x.start.eyebrow}</div><h2>{x.start.title}</h2><p class="lead">{x.start.lead}</p></div>
+      <ol class="first">
+        {START.filter((i) => i.href).map((i, n) => (
+          <li><a href={i.href} target={i.out ? "_blank" : undefined} rel={i.out ? "noopener" : undefined}><span class="n">{n + 1}</span><strong>{x.start.items[i.key].title} &rarr;</strong><span>{x.start.items[i.key].text}</span></a></li>
+        ))}
+      </ol>
+    </div>
+  </section>
   <section class="section top">
-    <div class="wrap"><FactorySources title={c.sourcesTitle} items={c.sources} /></div>
+    <div class="wrap"><FactorySources title={c.sourcesTitle} items={[...c.sources, ...HUB_SOURCES]} /></div>
   </section>
 </Site>
 <style>
   .page-hero { padding: 64px 0; }
-  .hero { display: flex; flex-direction: column; gap: 16px; }
+  section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc a { padding: 4px 12px; border: 1px solid var(--line-dark-strong); border-radius: 999px; color: var(--soft-on-dark); font-size: 14px; text-decoration: none; }
+  .toc a:hover, .toc a:focus-visible { border-color: var(--amber); color: #fff; }
+  :global(.scene) { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+  :global(.scene.layers) { max-width: 640px; }
+  .stack > * { min-width: 0; max-width: 100%; }
+  .mid { display: flex; justify-content: center; }
+  .plain { margin: 0; line-height: 1.65; }
+  .limits { padding-left: 16px; border-left: 4px solid #e0483c; }
+  .more { align-self: flex-start; color: var(--link); font-weight: 600; text-decoration: none; }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 1000px) { .three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .three { grid-template-columns: minmax(0, 1fr); } }
+  .prop { display: flex; flex-direction: column; border-top: 4px solid var(--amber); color: var(--text); text-decoration: none; }
+  .prop p { flex: 1 1 auto; }
+  .prop .cta { color: var(--link); font-size: 14px; font-weight: 600; }
+  .fails { width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--surface); border: 1px solid var(--line); font-size: 15px; line-height: 1.55; }
+  .fails th, .fails td { padding: 14px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+  .fails thead th { border-top: 0; color: var(--muted); font-size: 13px; }
+  .fails th:first-child { width: 19%; }
+  .fails th a { color: var(--link); text-decoration: none; }
+  .fails .cap { display: none; }
+  @media (max-width: 800px) {
+    .fails, .fails tbody, .fails tr, .fails th, .fails td { display: block; width: auto; }
+    .fails thead { display: none; }
+    .fails tr { padding: 14px 16px; border-top: 1px solid var(--line); }
+    .fails tr:first-child { border-top: 0; }
+    .fails th, .fails td { padding: 0 0 8px; border: 0; }
+    .fails th:first-child { width: auto; font-size: 17px; }
+    .fails .cap { display: block; color: var(--muted); font-size: 13px; }
+  }
+  .nums { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .nums dl { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 24px; }
+  @media (max-width: 800px) { .nums dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .nums dt { font-size: 22px; font-weight: 700; color: var(--text); white-space: nowrap; }
+  .nums dd { margin: 0; line-height: 1.5; }
+  .stats { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 24px; }
+  @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .stats dt { font-size: clamp(30px, 4vw, 44px); line-height: 1.1; font-weight: 700; color: var(--text); white-space: nowrap; }
+  .stats dd { margin: 4px 0 0; line-height: 1.4; }
+  .pi { min-width: 0; }
+  .scroll { overflow-x: auto; }
+  .scroll .meas { min-width: 560px; }
+  .meas { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .meas th, .meas td { padding: 10px 6px; text-align: left; border-top: 1px solid var(--line); }
+  .meas thead th, .meas thead td { border-top: 0; font-size: 13px; color: var(--muted); }
+  .meas tbody th { font-weight: 400; }
+  .meas tbody td { font-weight: 700; }
+  .first { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 1100px) { .first { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .first { grid-template-columns: minmax(0, 1fr); } }
+  .first a { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 18px; box-sizing: border-box; border: 1px solid var(--line-dark-strong); border-radius: var(--radius); color: var(--soft-on-dark); line-height: 1.5; text-decoration: none; }
+  .first a:hover, .first a:focus-visible { border-color: var(--amber); }
+  .first strong { color: #fff; }
+  .first .n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--amber); color: var(--ink); font-weight: 700; }
   .legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 0; padding: 0; list-style: none; }
-  .pic { display: block; width: 100%; max-width: 1100px; height: auto; margin: 0 auto; }
   .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 32px; }
   .head { display: flex; flex-direction: column; gap: 12px; }
@@ -109,14 +268,12 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   .badge.live { color: var(--cyan-on-light); border-color: var(--cyan-on-light); }
   .badge.possible { color: var(--amber-on-light); border-color: var(--amber-on-light); }
   .badge.planned { color: var(--muted); border-color: var(--muted); }
-  .legend .badge.live { color: var(--cyan); border-color: var(--cyan); }
-  .legend .badge.possible { color: var(--amber); border-color: var(--amber); }
-  .legend .badge.planned { color: var(--muted-on-dark); border-color: var(--muted-on-dark); }
   /* the roles: a wide block each - its scheme, its name and status, its text; a row with a page is a link as a
      whole (the border and the arrow mark it, the arrow moves on hover - transform only) */
   .roles { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
   .role { display: grid; grid-template-columns: 120px minmax(0, 1fr) 16px; gap: 20px; align-items: center; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: #2b3846; text-decoration: none; line-height: 1.6; }
-  .role.wide { grid-template-columns: minmax(0, 1fr) 16px; padding: 22px 24px; }
+  .role.wide { grid-template-columns: 200px minmax(0, 1fr) 16px; gap: 24px; padding: 18px 24px; }
+  :global(.sec-pic) { display: block; width: 100%; height: auto; }
   .role-text { display: flex; flex-direction: column; gap: 4px; }
   .role-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
   .role-head strong, .role .big { color: var(--text); font-size: 17px; }
@@ -131,6 +288,8 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
     .role { grid-template-columns: minmax(0, 1fr) 16px; gap: 8px 10px; padding: 12px 14px; }
     .role :global(.glyph) { grid-column: 1; width: 96px; height: 61px; }
     .role .role-text { grid-column: 1; }
+    .role.wide { grid-template-columns: minmax(0, 1fr) 16px; gap: 8px 10px; padding: 12px 14px; }
+    .role :global(.sec-pic) { grid-column: 1; width: 150px; }
     .role .go { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
   }
 </style>

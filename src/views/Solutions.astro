@@ -67,7 +67,7 @@ const indHref = (to: string) => (to.startsWith("demo:") ? demoLink(locale, to.sl
 const go = (to: string) => localizePath(to, locale);
 // each hardware card's small picture - one board (the user, 2026-11-09)
 const hwPics: Record<string, ImageMetadata> = { stm32: stm32Pic, esp32: esp32Pic, "raspberry-pi": rpiPic };
-const groupLinks = ["/docs/modules/energy/strategies/", "/docs/modules/energy/strategies/", "/docs/modules/heating/", "/docs/modules/energy/ledger/"];
+const groupLinks = ["/docs/modules/energy/strategies/", "/solutions/energy-costs/#factors", "/docs/modules/heating/", "/docs/modules/energy/ledger/"];
 const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/energy/ledger/", "heating-overview": "/docs/modules/heating/", aquarium: "/docs/modules/aquarium/" };
 ---
 <Site locale={locale} path="/solutions/" title={p.seoTitle} description={p.lead} ogImage={factoryPic}>

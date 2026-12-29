@@ -1,0 +1,162 @@
+---
+// The processes (/processes/, 2026-12-29, the user): the technical page of the control logic. Texts - src/i18n/processes/, the
+// Library's kinds and the code sample - src/data/processes.ts, pictures - src/assets/pictures/processes/.
+import { Image } from "astro:assets";
+import heroPic from "../assets/pictures/processes/proc-hero.webp";
+import ownPic from "../assets/pictures/processes/proc-own.webp";
+import LinkBlocks from "../components/LinkBlocks.astro";
+import ProcessTick from "../components/ProcessTick.astro";
+import { LIB, SAMPLE, TASKS } from "../data/processes";
+import { localizePath, type Locale } from "../i18n/config";
+import { processes, type LibGroup } from "../i18n/processes";
+import Site from "../layouts/Site.astro";
+import { demoLink } from "../lib/demo";
+import { sizeOf } from "../lib/shotSize";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = processes(locale);
+const go = (to: string) => localizePath(to, locale);
+const groups = Object.keys(LIB) as LibGroup[];
+const repo = import.meta.env.PUBLIC_CORE_REPO_URL;
+const branch = import.meta.env.PUBLIC_CORE_REPO_BRANCH ?? "main";
+const shot = "/docs-screens/processes-expanded-light.webp";
+---
+<Site locale={locale} path="/processes/" title={c.seoTitle} description={c.description} ogImage={heroPic}>
+  <section class="dark page-hero">
+    <div class="wrap title-row">
+      <div class="hero-text">
+        <div class="eyebrow"><a class="title-link" href={go("/platform/#processes")}>Rasbora</a> / {c.hero.eyebrow}</div>
+        <h1>{c.hero.title}</h1>
+        <p class="lead">{c.hero.lead}</p>
+        <ul class="facts">{c.hero.facts.map((x) => <li>{x}</li>)}</ul>
+        <div class="actions"><a class="btn btn-primary" href={demoLink(locale, "processes")}>{c.hero.demo}</a><a class="btn btn-ghost" href={go("/docs/platform/processes/")}>{c.hero.docs}</a></div>
+      </div>
+      <Image src={heroPic} alt={c.hero.alt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section id="tick" class="section">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.tick.eyebrow}</div><h2>{c.tick.title}</h2><p class="lead">{c.tick.lead}</p></div>
+      <ol class="four">{c.tick.steps.map((x, i) => <li class="card"><h3><span class="n">{i + 1}</span>{x.title}</h3><p>{x.text}</p></li>)}</ol>
+      <ProcessTick t={c.tick.figure} />
+      <p class="note">{c.tick.note}</p>
+    </div>
+  </section>
+
+  <section id="types" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.types.eyebrow}</div><h2>{c.types.title}</h2><p class="lead">{c.types.lead}</p></div>
+      <div class="three">{c.types.items.map((x) => <div class="card accent"><h3>{x.title}</h3><p>{x.text}</p><p class="ex"><strong>{c.types.example}:</strong> {x.example}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section id="tasks" class="section">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.tasks.eyebrow}</div><h2>{c.tasks.title}</h2><p class="lead">{c.tasks.lead}</p></div>
+      <div class="four">{TASKS.map((x) => <a class="card task" href={go(x.to)}><h3>{c.tasks.items[x.key].title}</h3><p>{c.tasks.items[x.key].text}</p><span class="go">{x.name} &rarr;</span></a>)}</div>
+      <img src={shot} {...sizeOf(shot)} alt={c.tasks.title} class="shot" loading="lazy" />
+    </div>
+  </section>
+
+  <section id="platform" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.gives.eyebrow}</div><h2>{c.gives.title}</h2><p class="lead">{c.gives.lead}</p></div>
+      <div class="four">{c.gives.items.map((x) => <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section id="library" class="section">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.library.eyebrow}</div><h2>{c.library.title}</h2><p class="lead">{c.library.lead}</p></div>
+      <dl class="lib">{groups.map((g) => <div><dt>{c.library.groups[g]}</dt><dd>{LIB[g].map(([slug, name]) => <a href={go(`/library/process-${slug}/`)}>{name}</a>)}</dd></div>)}</dl>
+      <a class="more" href={go("/library/")}>{c.library.more} &rarr;</a>
+      <div class="card also"><h3>{c.library.aquarium.title}</h3><p>{c.library.aquarium.text}</p><a class="more" href={go("/solutions/aquarium/")}>{c.library.aquarium.more} &rarr;</a></div>
+    </div>
+  </section>
+
+  <section id="own" class="dark section">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.own.eyebrow}</div><h2>{c.own.title}</h2><p class="lead">{c.own.lead}</p></div>
+      <div class="own">
+        <Image src={ownPic} alt={c.own.alt} widths={[560, 1120]} sizes="(max-width: 1000px) 92vw, 560px" class="own-pic" />
+        <ol class="steps">{c.own.steps.map((x, i) => <li><span class="n">{i + 1}</span><div><h3>{x.title}</h3><p>{x.text}</p></div></li>)}</ol>
+      </div>
+      <figure class="code"><figcaption>{c.own.code}</figcaption><pre translate="no" tabindex="0"><code>{SAMPLE}</code></pre></figure>
+      <p class="soft">{c.own.note}</p>
+      <div class="actions"><a class="btn btn-ghost" href={go("/docs/extending/")}>{c.own.more}</a></div>
+    </div>
+  </section>
+
+  <section id="limits" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.limits.eyebrow}</div><h2>{c.limits.title}</h2></div>
+      <div class="two">{c.limits.items.map((x) => <div class="card limit"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section id="read" class="section">
+    <div class="wrap stack">
+      <h2>{c.read}</h2>
+      <LinkBlocks locale={locale} keys={["protocols", "ai", "learning"]} />
+      <div class="links">
+        <a class="more" href={go("/architectures/controller/#command")}>{c.readLinks.path} &rarr;</a>
+        <a class="more" href={go("/docs/platform/processes/")}>{c.readLinks.docs} &rarr;</a>
+        <a class="more" href={go("/docs/extending/")}>{c.readLinks.own} &rarr;</a>
+        {repo && <a class="more" href={`${repo}/tree/${branch}/apps/orchestrator`} target="_blank" rel="noopener">{c.readLinks.code} &rarr;</a>}
+      </div>
+    </div>
+  </section>
+</Site>
+<style>
+  .facts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--soft-on-dark); }
+  .facts li { padding-left: 20px; position: relative; }
+  .facts li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .section { padding: 80px 0; }
+  .top { border-top: 1px solid var(--line); }
+  section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+  .stack { display: flex; flex-direction: column; gap: 28px; }
+  .head { display: flex; flex-direction: column; gap: 12px; }
+  h2, h3 { margin: 0; }
+  .two, .three, .four { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 1100px) { .four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .three { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 600px) { .two, .four { grid-template-columns: minmax(0, 1fr); } }
+  .four h3 { font-size: 18px; }
+  .accent { border-top: 4px solid var(--amber); }
+  .limit { border-top: 4px solid #e0483c; }
+  .n { display: inline-grid; place-items: center; flex: 0 0 28px; width: 28px; height: 28px; margin-right: 10px; border-radius: 50%; background: var(--amber); color: var(--ink); font-size: 15px; font-weight: 700; }
+  .note, .soft { margin: 0; line-height: 1.65; }
+  .soft { color: var(--soft-on-dark); }
+  .ex { font-size: 14px; }
+  .task { color: var(--text); text-decoration: none; }
+  .task p { flex: 1 1 auto; }
+  .task .go { color: var(--link); font-weight: 600; font-size: 14px; }
+  .shot { display: block; width: 100%; max-width: 980px; height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--radius); }
+  .lib { margin: 0; display: flex; flex-direction: column; }
+  .lib > div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .lib dt { font-weight: 600; }
+  .lib dd { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+  .lib a { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--link); text-decoration: none; font-size: 15px; }
+  .lib a:hover, .lib a:focus-visible { border-color: var(--link); }
+  @media (max-width: 700px) { .lib > div { grid-template-columns: minmax(0, 1fr); } }
+  .more { align-self: flex-start; color: var(--link); font-weight: 600; text-decoration: none; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px 26px; }
+  .own { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 24px 48px; align-items: center; }
+  @media (max-width: 1000px) { .own { grid-template-columns: minmax(0, 1fr); } }
+  :global(.own-pic) { display: block; width: 100%; height: auto; }
+  .steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; }
+  .steps li { display: flex; }
+  .steps p { margin: 4px 0 0; color: var(--soft-on-dark); line-height: 1.55; }
+  .stack > * { min-width: 0; max-width: 100%; }
+  .code { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .code figcaption { color: var(--muted-on-dark); font-size: 14px; }
+  .code pre { margin: 0; padding: 20px 22px; overflow-x: auto; border: 1px solid var(--line-dark-strong); border-radius: var(--radius); background: #0a0f15; color: #dce6ef; font-family: var(--mono); font-size: 14px; line-height: 1.65; }
+</style>

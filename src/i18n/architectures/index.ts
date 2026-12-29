@@ -5,8 +5,17 @@ import { en } from "./en";
 import { uk } from "./uk";
 import { es } from "./es";
 import { de } from "./de";
+import { EXTRA_SOURCES, standaloneExtra } from "./standalone-extra";
 
 const BY_LOCALE: Record<Locale, ArchitecturesContent> = { en, uk, es, de };
 
-export const architectures = (locale: Locale): ArchitecturesContent => BY_LOCALE[locale] ?? en;
+// the standalone page's added blocks (standalone-extra.ts) at their places among its sections
+function withExtra(c: ArchitecturesContent, locale: Locale): ArchitecturesContent {
+  const x = standaloneExtra(locale);
+  const [inside, internet, ...rest] = c.standalone.sections;
+  const sections = [inside!, x.sites, { ...internet!, picture: "offline" as const, alt: x.offlineAlt }, x.ai, ...rest, x.hardware];
+  return { ...c, standalone: { ...c.standalone, sections, sources: [...c.standalone.sources, ...EXTRA_SOURCES] } };
+}
+
+export const architectures = (locale: Locale): ArchitecturesContent => withExtra(BY_LOCALE[locale] ?? en, locale);
 export type { ArchitecturesContent } from "./types";

@@ -41,7 +41,7 @@ export const en: AiControlContent = {
           "An outside agent connected over MCP has its own account, its own token and its own levels",
           "Whatever the AI reads is data, not orders: that is how it is instructed, and the other layers hold if it forgets",
         ],
-        alt: "The AI linked to a compressor and an aquarium, while a boiler stands under a dark dome with a padlock",
+        alt: "The AI's request goes to a check with a shield and only from there to a compressor and an aquarium; the line to a boiler under a dark dome with a padlock is stopped",
         more: "The assistant's access",
       },
       {

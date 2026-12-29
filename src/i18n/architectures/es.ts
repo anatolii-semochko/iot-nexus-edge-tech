@@ -60,8 +60,8 @@ export const es: ArchitecturesContent = {
     description:
       "Rasbora como instalación autosuficiente: un ordenador in situ con los dispositivos, los procesos, el historial y la interfaz; qué funciona sin internet, qué aporta internet y qué mantiene segura la instalación cuando se detiene el propio sistema de control.",
     eyebrow: "Arquitecturas / Autónoma",
-    h1: "Una instalación que no necesita a nadie",
-    lead: "El lugar más sencillo para Rasbora es el sistema entero: un ordenador pequeño en el armario, los buses hacia los equipos, la interfaz en el móvil dentro de la red local. Nada por encima, nada a lo que esperar. Así funcionan un acuario, una sala de calderas o una casa - y de aquí parte cualquier arquitectura mayor.",
+    h1: "Una instalación que se vale por sí misma",
+    lead: "El lugar más sencillo para Rasbora es el sistema entero: un ordenador pequeño en el armario, los buses hacia los equipos, la interfaz en el móvil dentro de la red local. Para funcionar no necesita ni la nube ni un servidor externo. Así funcionan un acuario, una sala de calderas o una casa - y de aquí parte cualquier arquitectura mayor.",
     pictureAlt: "Una instalación pequeña: el armario de Rasbora con su logotipo, conectados a él con finas líneas rojas un acuario y una bomba de calor, al lado un móvil con ondas de wifi; a lo lejos, a la derecha, una nube y el sol, unidos al logotipo solo por una línea discontinua - opcional",
     back: "Arquitecturas",
     status,

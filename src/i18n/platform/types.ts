@@ -32,6 +32,18 @@ export interface PfPicture {
   alt: string;
 }
 
+// a chip under a part: a word, or a link to where it is told in full
+export type PfChip = string | PfLink;
+
+// layer 01's other half (2026-12-29, the user): the devices a node or a bus carries, told as the node is
+export interface PfDevices {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  parts: { id: string; title: string; text: string[]; built: PfChip[]; alt: string }[];
+  twin: { text: string; label: string; to: string };
+}
+
 export interface PlatformContent {
   lead: string;
   diagramTitle: string;
@@ -39,6 +51,7 @@ export interface PlatformContent {
   steps: PfStep[]; // 01-05
   consumers: { title: string; text: string; items: PfLink[] }; // 06
   journey: { title: string; lead: string; picture: PfPicture; steps: string[] };
+  devices: PfDevices;
   sections: PfSection[];
   // the stack box's outside lines: a label and its items, each to its page (`to` - without the locale) or plain
   stackBox: { title: string; site: string; groups: { title: string; items: string[] }[]; outside: SbLine; people: SbLine[] };

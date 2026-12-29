@@ -287,6 +287,9 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   pages on a blueprint grid, dark hero / footer; IBM Plex via fontsource -
   no third-party font requests); `src/styles/starlight.css` - the docs in
   the same type and accent.
+  The title block with a picture has one standard (2026-12-29, the user: the text leads): `.title-row` >
+  `.hero-text` + `img.hero-pic` (or a block of pictures), 440 px at most on the right, under the text below
+  1100 px. Outside it: Home (the pictures under the text), the author's portrait.
 - `src/lib/library.ts` - the Library from the CORE repo
   (`NEXUS_EDGE_PATH`/devices): `library.json`, the kind by folder,
   `node.yaml` supports / devices by role, `docs/README.md` (marked); the

@@ -38,7 +38,7 @@ const TANKS = [{ name: "Planted Aquascape", pic: tankPlanted }, { name: "Discus 
 const shot = "/docs-screens/ai-panel-light.webp";
 ---
 <section class="dark page-hero">
-  <div class="wrap hero-row">
+  <div class="wrap title-row">
     <div class="hero-text">
       <div class="eyebrow"><a class="title-link" href={L.back}>{back}</a> / {eyebrow}</div>
       <h1>{c.hero.title}</h1>
@@ -51,8 +51,8 @@ const shot = "/docs-screens/ai-panel-light.webp";
       </div>
     </div>
     <div class="hero-pics-col">
-      <Image src={discus} alt={c.hero.photoAlt} widths={[560, 1120]} sizes="(max-width: 1000px) 92vw, 560px" class="hero-photo" loading="eager" />
-      <a href={L.demo}><Image src={scene} alt={c.hero.sceneAlt} widths={[560, 1120]} sizes="(max-width: 1000px) 92vw, 560px" class="hero-scene" loading="eager" /></a>
+      <Image src={discus} alt={c.hero.photoAlt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-photo" loading="eager" />
+      <a href={L.demo}><Image src={scene} alt={c.hero.sceneAlt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-scene" loading="eager" /></a>
       <p class="cap">{c.hero.sceneCaption}</p>
     </div>
   </div>
@@ -191,10 +191,6 @@ const shot = "/docs-screens/ai-panel-light.webp";
 </section>
 
 <style>
-  .page-hero { padding: 56px 0 64px; }
-  .hero-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 48px; align-items: center; }
-  .hero-text { display: flex; flex-direction: column; gap: 20px; }
-  .hero-text h1 { font-size: clamp(36px, 5vw, 60px); }
   .facts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--soft-on-dark); }
   .facts li { padding-left: 20px; position: relative; }
   .facts li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
@@ -283,7 +279,7 @@ const shot = "/docs-screens/ai-panel-light.webp";
   .next-text p { margin: 0; color: var(--soft-on-dark); }
   :global(.next-pic) { display: block; width: 100%; height: auto; }
   @media (max-width: 1000px) {
-    .hero-row, .ai-row, .build-row, .next { grid-template-columns: minmax(0, 1fr); }
+    .ai-row, .build-row, .next { grid-template-columns: minmax(0, 1fr); }
     .solutions, .two, .access, .ai-band { grid-template-columns: minmax(0, 1fr); }
     .levels, .cycle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .scheme { grid-template-columns: minmax(0, 1fr); }

@@ -65,9 +65,9 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
 
   light: {
     theses: [
-      { title: "Energie statt Prozent", text: "Das Ziel ist eine Zahl - Wh pro Tag. Kurve, Spektrum und Jahreszeit verteilen diese Dosis nur über den Tag; ändern Sie eines davon, bekommen die Pflanzen trotzdem dasselbe Licht." },
-      { title: "Unabhängig von der Leuchte", text: "Die Leistung jedes Kanals wird gemessen und im geschlossenen Regelkreis gehalten: keine LED-Kennlinien, keine Treibertabellen, keine Kalibrierung - das System braucht nur die Höchstleistung des Kanals." },
-      { title: "Das Licht führt den Rest", text: "CO2 öffnet, bevor das Licht kommt, Dünger wird vor der Photosynthese dosiert - nach dem echten Lichttag, nicht nach einer getrennt gestellten Uhr." },
+      { title: "Energie statt Prozent", text: "Das Ziel ist eine Zahl - Wh pro Tag. Kurve, Spektrum und Jahreszeit verteilen diese Dosis nur über den Tag; ändern Sie eines davon, bekommen die Pflanzen trotzdem dasselbe Licht.", links: ["Die Tagesdosis: Wh statt Prozent", "Die Jahreszeit ändert die Form des Tages, nicht die Dosis"] },
+      { title: "Unabhängig von der Leuchte", text: "Die Leistung jedes Kanals wird gemessen und im geschlossenen Regelkreis gehalten: keine LED-Kennlinien, keine Treibertabellen, keine Kalibrierung - das System braucht nur die Höchstleistung des Kanals.", links: ["Was dieses Licht anders macht", "Die Leuchte und ihre Kanäle"] },
+      { title: "Das Licht führt den Rest", text: "CO2 öffnet, bevor das Licht kommt, Dünger wird vor der Photosynthese dosiert - nach dem echten Lichttag, nicht nach einer getrennt gestellten Uhr.", links: ["CO2: ein Fenster rund ums Licht", "Dünger: eine Dosis, bevor das Licht angeht"] },
     ],
     storyShort: "Seit fünfzig Jahren zählen Aquarianer das Falsche. Die Wende: das Tageslicht als Dosis festlegen und alles andere davon ableiten.",
     articlesMore: "Alle Artikel zum Licht",

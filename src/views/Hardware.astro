@@ -26,8 +26,8 @@ const pic = (img: HardwareImage) => files[`../assets/hardware/${img.key}.webp`]?
 ---
 <Site locale={locale} path={`/hardware/${page}/`} title={p.title} description={p.description} ogImage={(p.hero?.[0] ? pic(p.hero[0]) : undefined)}>
   <section class="dark page-hero">
-    <div class="wrap hero-row">
-      <div class="hero">
+    <div class="wrap title-row">
+      <div class="hero-text">
         <div class="eyebrow"><a class="title-link" href={localizePath("/hardware/", locale)}>{c.eyebrow}</a></div>
         <h1>{p.title}</h1>
         <p class="lead">{p.lead}</p>
@@ -36,7 +36,7 @@ const pic = (img: HardwareImage) => files[`../assets/hardware/${img.key}.webp`]?
         <div class="hero-pics">
           {p.hero.map((img) => pic(img) && (
             <figure>
-              <Image src={pic(img)!} alt={img.alt} widths={[320, 640]} sizes="(max-width: 760px) 90vw, 320px" loading="eager" />
+              <Image src={pic(img)!} alt={img.alt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" loading="eager" />
               {img.caption && <figcaption>{img.caption}</figcaption>}
             </figure>
           ))}
@@ -205,10 +205,8 @@ const pic = (img: HardwareImage) => files[`../assets/hardware/${img.key}.webp`]?
   .page-hero { padding: 48px 0; }
   /* the sections closer together than on the product pages (the user, 2026-11-07: big gaps, twice) */
   section.section { padding: 40px 0; }
-  .hero-row { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center; }
-  .hero { flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
-  .hero-pics { flex: 0 1 auto; display: flex; gap: 16px; flex-wrap: wrap; }
-  .hero-pics figure { margin: 0; width: 240px; max-width: 100%; }
+  .hero-pics { display: flex; gap: 16px; align-items: center; }
+  .hero-pics figure { margin: 0; flex: 1 1 0; min-width: 0; }
   .hero-pics :global(img) { width: 100%; height: auto; border-radius: var(--radius); background: #fff; }
   figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); }
   .dark figcaption { color: var(--muted-on-dark); }

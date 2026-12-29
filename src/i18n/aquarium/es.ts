@@ -65,9 +65,9 @@ export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
 
   light: {
     theses: [
-      { title: "Energía, no porcentaje", text: "El objetivo es un número: Wh al día. La curva, el espectro y la estación solo reparten esa dosis a lo largo del día; cambie cualquiera de ellos y las plantas recibirán la misma luz." },
-      { title: "Independiente de la luminaria", text: "La potencia de cada canal se mide y se mantiene en lazo cerrado: sin curvas de LED, sin tablas de drivers, sin calibración; al sistema le basta la potencia máxima del canal." },
-      { title: "La luz guía lo demás", text: "El CO2 se abre antes de que llegue la luz y los abonos se dosifican antes de la fotosíntesis, según el día real de la luz y no según un reloj aparte." },
+      { title: "Energía, no porcentaje", text: "El objetivo es un número: Wh al día. La curva, el espectro y la estación solo reparten esa dosis a lo largo del día; cambie cualquiera de ellos y las plantas recibirán la misma luz.", links: ["La dosis del día: Wh en lugar de porcentajes", "La estación cambia la forma del día, no la dosis"] },
+      { title: "Independiente de la luminaria", text: "La potencia de cada canal se mide y se mantiene en lazo cerrado: sin curvas de LED, sin tablas de drivers, sin calibración; al sistema le basta la potencia máxima del canal.", links: ["En qué se diferencia esta luz", "La luminaria y sus canales"] },
+      { title: "La luz guía lo demás", text: "El CO2 se abre antes de que llegue la luz y los abonos se dosifican antes de la fotosíntesis, según el día real de la luz y no según un reloj aparte.", links: ["CO2: una ventana en torno a la luz", "Abonos: una dosis antes de encender la luz"] },
     ],
     storyShort: "Cincuenta años contando lo que no es. El giro: fijar la luz del día como una dosis y calcular todo lo demás a partir de ella.",
     articlesMore: "Todos los artículos sobre la luz",

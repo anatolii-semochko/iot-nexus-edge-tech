@@ -70,6 +70,20 @@ a.shot-link { display: block; }
 a.shot-link .shot { transition: border-color 0.15s; }
 @media (hover: hover) { a.shot-link:hover .shot { border-color: var(--amber-on-light); } }
 
+/* The title block with a picture - one standard for every page: the text leads, the picture beside it is 440 px
+   at most; narrower than 1100 px the picture stands under the text, in the middle. The text - `.hero-text`, the
+   other child - one picture (`img.hero-pic`) or a block of them. A page adds only what is its own. */
+.page-hero { padding: 64px 0; }
+.title-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 32px 48px; align-items: center; }
+.title-row > .hero-text { display: flex; flex-direction: column; gap: 16px; }
+.title-row h1 { font-size: clamp(38px, 5.2vw, 68px); text-wrap: balance; }
+.title-row > :not(.hero-text) { width: 100%; max-width: 440px; margin: 0; }
+.title-row .hero-pic, .title-row .hero-pic img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+@media (max-width: 1100px) {
+  .title-row { grid-template-columns: minmax(0, 1fr); }
+  .title-row > :not(.hero-text) { margin: 0 auto; }
+}
+
 /* narrow screens: a picture narrower than its column stands in its middle (the user, 2026-11-09 - they
    were pressed to the left): the 3D pictures, the screenshots, the photos, a figure holding one. Beside
    text (a flex row) there is no free room - nothing moves; the wide layout untouched. */

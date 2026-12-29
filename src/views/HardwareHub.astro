@@ -36,13 +36,13 @@ const makers = aquarium(locale).partners;
 ---
 <Site locale={locale} path={HARDWARE_HUB_PATH} title={p.title} description={p.lead[0]} ogImage={controlUnitPic}>
   <section class="dark page-hero">
-    <div class="wrap hero-row">
-      <div class="hero">
+    <div class="wrap title-row">
+      <div class="hero-text">
         <div class="eyebrow">{h.eyebrow}</div>
         <h1>{p.title}</h1>
         {p.lead.map((x, i) => <p class={i === 0 ? "lead" : "plain"}>{x}</p>)}
       </div>
-      <Image src={busPic} alt={picAlt(locale, "bus")} widths={[360, 720]} sizes="(max-width: 900px) 70vw, 380px" class="hero-pic" loading="eager" />
+      <Image src={busPic} alt={picAlt(locale, "bus")} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" />
     </div>
   </section>
 
@@ -121,11 +121,7 @@ const makers = aquarium(locale).partners;
 </Site>
 
 <style>
-  .page-hero { padding: 64px 0; }
-  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
-  .hero { flex: 1 1 520px; display: flex; flex-direction: column; gap: 14px; }
-  .hero .plain { margin: 0; color: var(--soft-on-dark); }
-  :global(.hero-pic) { flex: 0 1 380px; width: 100%; max-width: 380px; height: auto; border-radius: var(--radius); }
+  .hero-text .plain { margin: 0; color: var(--soft-on-dark); }
   .stack { display: flex; flex-direction: column; gap: 24px; }
   .head { display: flex; flex-direction: column; gap: 10px; }
   .head h2 { margin: 0; }

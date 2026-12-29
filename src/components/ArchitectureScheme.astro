@@ -213,5 +213,7 @@ const word = (map: Record<string, string>, key: string) => {
     .node-col, .node-col.later { flex: 0 1 calc(33.33% - 6px); min-width: 92px; }
     .node-col::before { top: -18px; height: 18px; }
   }
+  /* a phone: the picture gives way to a long name beside it */
+  @media (max-width: 480px) { :global(.who-pic) { max-width: 116px; } .who { gap: 8px; } .who-text { min-width: 0; overflow-wrap: anywhere; } }
   @media (max-width: 600px) { .points { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
 </style>

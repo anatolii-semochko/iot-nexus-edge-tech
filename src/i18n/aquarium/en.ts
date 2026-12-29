@@ -65,9 +65,9 @@ export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
 
   light: {
     theses: [
-      { title: "Energy, not percent", text: "The target is one number - Wh a day. The curve, the spectrum and the season only spread that dose over the day; change any of them and the plants still get the same light." },
-      { title: "Independent of the light fixture", text: "Every channel's power is measured and held in a closed loop: no LED curves, no driver tables, no calibration - a channel's maximum power is all the system needs." },
-      { title: "The light leads the rest", text: "CO2 opens before the light comes, fertilizers are dosed before photosynthesis - by the light's real day, not by a clock set apart from it." },
+      { title: "Energy, not percent", text: "The target is one number - Wh a day. The curve, the spectrum and the season only spread that dose over the day; change any of them and the plants still get the same light.", links: ["The day's dose: Wh instead of percent", "A season changes the day's shape, not the dose"] },
+      { title: "Independent of the light fixture", text: "Every channel's power is measured and held in a closed loop: no LED curves, no driver tables, no calibration - a channel's maximum power is all the system needs.", links: ["Why this light is different", "The fixture and its channels"] },
+      { title: "The light leads the rest", text: "CO2 opens before the light comes, fertilizers are dosed before photosynthesis - by the light's real day, not by a clock set apart from it.", links: ["CO2: a window around the light", "Fertilizers: a dose before the lights come on"] },
     ],
     storyShort: "Fifty years of counting the wrong thing - and the turn: set the day's light as a dose and count everything else from it.",
     articlesMore: "Every light article",

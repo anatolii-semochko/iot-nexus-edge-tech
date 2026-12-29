@@ -27,7 +27,7 @@ the same blocks - its groups:
 - **the storage** - the tanks with their lowest and highest temperature and
   volume: the heat a building can wait on;
 - **the consumers** - each room's fan coil or heater with its rated power, its
-  setpoint and schedule; a unit's own meter for the tenant's bill.
+  setpoint; a unit's own meter for the tenant's bill.
 
 Each links to the **Grid Connection** (the prices), the **Weather Node** (the
 outdoor air - heating, cooling or automatic by it), the **Energy Ledger** (its
@@ -95,7 +95,7 @@ strategy.
 
 ![A heating system's settings](screen:config-heating)
 
-A room's setpoint and schedule, a heat pump's priority, the tanks' band, the
+A room's setpoint, a heat pump's priority, the tanks' band, the
 mode - in the building's process **settings** (Processes -> its heating ->
 the settings button); the strategy - in the planner's, or with the
 Fixed / Cheapest / Balanced choice on the plan. A day note "room closed" sets

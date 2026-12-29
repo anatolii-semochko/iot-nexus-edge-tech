@@ -1,0 +1,118 @@
+---
+// A page round a calculator (/energy-sizing/, /heating-planning/): what the system is made of, the calculator (the slot), how
+// to read its chart, what decides, how to get closer, what it doesn't know, the sources.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import type { CalcPageContent } from "../i18n/calc-page";
+import type { LinkBlock } from "../i18n/link-blocks";
+import LinkBlocks from "./LinkBlocks.astro";
+import { localizePath, type Locale } from "../i18n/config";
+import Site from "../layouts/Site.astro";
+
+interface Props {
+  locale: Locale;
+  path: string;
+  c: CalcPageContent;
+  hero: ImageMetadata;
+  second: string; // the opening's second button
+  related: LinkBlock[]; // under "how to get closer"
+  sources: { label: string; href: string }[];
+}
+const { locale, path, c, hero, second, related, sources } = Astro.props;
+const go = (to: string) => localizePath(to, locale);
+---
+<Site locale={locale} path={path} title={c.seoTitle} description={c.description} ogImage={hero}>
+  <section class="dark page-hero">
+    <div class="wide hero-row">
+      <div class="hero-text">
+        <div class="eyebrow"><a class="title-link" href={go("/platform/")}>Rasbora</a> / {c.hero.eyebrow}</div>
+        <h1>{c.hero.title}</h1>
+        <p class="lead">{c.hero.lead}</p>
+        <ul class="facts">{c.hero.facts.map((x) => <li>{x}</li>)}</ul>
+        <div class="actions"><a class="btn btn-primary" href="#calculator">{c.hero.go}</a><a class="btn btn-ghost" href={go(second)}>{c.hero.learn}</a></div>
+      </div>
+      <Image src={hero} alt={c.hero.alt} widths={[640, 960, 1360]} sizes="(max-width: 1000px) 94vw, 820px" class="hero-pic" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section id="system" class="section">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.intro.eyebrow}</div><h2>{c.intro.title}</h2>{c.intro.text.map((p) => <p class="lead">{p}</p>)}</div>
+      <div class="three">{c.intro.cards.map((x) => <div class="card accent"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+      <h3 class="sub">{c.intro.halves.title}</h3>
+      <div class="two">{c.intro.halves.cards.map((x) => <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+      <p class="quote">{c.intro.halves.note}</p>
+    </div>
+  </section>
+
+  <section id="calculator" class="blueprint section rule top">
+    <div class="wrap stack">
+      <div class="head"><h2>{c.calcSection.title}</h2><p class="lead">{c.calcSection.lead}</p></div>
+      <slot />
+      <p class="note">{c.calcSection.note}</p>
+    </div>
+  </section>
+
+  <section id="chart" class="section">
+    <div class="wrap stack">
+      <div class="head"><h2>{c.read.title}</h2><p class="lead">{c.read.lead}</p></div>
+      <div class="three">{c.read.cards.map((x) => <div class="card accent"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section id="decides" class="blueprint section rule top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.decides.eyebrow}</div><h2>{c.decides.title}</h2><p class="lead">{c.decides.lead}</p></div>
+      <div class="two">{c.decides.cards.map((x) => <div class="card accent"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section id="own" class="section">
+    <div class="wrap stack">
+      <div class="head"><h2>{c.own.title}</h2><p class="lead">{c.own.lead}</p></div>
+      <ol class="two steps">{c.own.steps.map((x) => <li class="card"><h3>{x.title}</h3><p>{x.text}</p></li>)}</ol>
+      <LinkBlocks locale={locale} keys={related} />
+    </div>
+  </section>
+
+  <section id="honest" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.honest.eyebrow}</div><h2>{c.honest.title}</h2></div>
+      <div class="two">{c.honest.cards.map((x) => <div class="card limit"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+      <div class="sources"><h3>{c.sources}</h3><ul>{sources.map((x) => <li><a href={x.href} target="_blank" rel="noopener nofollow">{x.label}</a></li>)}</ul></div>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 48px 0 56px; }
+  .wide { width: min(94vw, 1720px); margin: 0 auto; }
+  .hero-row { max-width: 1480px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 48px; align-items: center; }
+  .hero-text { display: flex; flex-direction: column; gap: 20px; }
+  .hero-text h1 { font-size: clamp(32px, 3.2vw, 46px); text-wrap: balance; }
+  :global(.hero-pic) { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+  .facts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--soft-on-dark); }
+  .facts li { padding-left: 20px; position: relative; }
+  .facts li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .section { padding: 80px 0; scroll-margin-top: 40px; }
+  .rule { border-bottom: 1px solid var(--line); }
+  .top { border-top: 1px solid var(--line); }
+  .stack { display: flex; flex-direction: column; gap: 32px; }
+  .head { display: flex; flex-direction: column; gap: 12px; }
+  .note { margin: 0; font-size: 15px; color: var(--muted); max-width: 90ch; }
+  .two, .three { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .accent { border-top: 4px solid var(--amber); }
+  .limit { border-top: 4px solid #e0483c; }
+  .sub { margin: 16px 0 -12px; font-size: 26px; }
+  .quote { margin: 0; padding-left: 16px; border-left: 4px solid var(--amber); font-size: 18px; line-height: 1.6; }
+  .steps { counter-reset: s; }
+  .steps li { counter-increment: s; }
+  .steps h3::before { content: counter(s) ". "; color: var(--link); }
+  .sources h3 { font-size: 18px; }
+  .sources ul { margin: 8px 0 0; padding-left: 20px; font-size: 15px; }
+  @media (max-width: 1000px) { .hero-row, .two, .three { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 700px) { .section { padding: 56px 0; } }
+</style>

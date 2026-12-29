@@ -873,12 +873,63 @@ card goes to the page.
 ## AI under control (`/ai-control/`, 2026-12-28)
 
 How the AI assistant's access to the equipment is limited: three principles, seven layers (a picture | text each), one
-advice's way through them, how to start, what it doesn't guarantee, sources. `views/AiControl.astro`, texts
+advice's way through them, how to start, what it doesn't guarantee, sources. `views/AiControl.astro` over the shared
+`components/StepsPage.astro` (its content's shape - `i18n/steps-page.ts`; `/learning-from-data/` uses it too), texts
 `i18n/ai-control/`, pictures `assets/pictures/ai-control/` (the library's `tech/ai-control`; renders `aic-*`). The
 numbers are the code's - a change there changes the page: the proposals' expiry (nexus-edge `AI_PROPOSAL_*`), the
 aquarium's config rules (`controlConfig.ts`, `co2Config.ts`, `dosingConfig.ts`), the CO2 lease (60 s) and its process'
 tick (2 s). The anchors are the layers' ids - don't rename them. Linked from Home, Platform (06), Integrations,
 `/architectures/network-security/#rights`, the footer.
+
+## Learning from its own data (`/learning-from-data/`, 2026-12-29)
+
+What the Home block of the same name tells in full: three principles, one loop in seven steps (record, forecast, review,
+notes, similar, plan, reads - the ids are the anchors, don't rename), the same idea outside the energy (`also`), three
+real days of the demo, how to start, the limits, sources. `views/Learning.astro` over `components/StepsPage.astro`, texts
+`i18n/learning/`, pictures `assets/pictures/learning/` (the library's `tech/learning`; renders `lrn-*`). The numbers are
+the code's - a change there changes the page: nexus-edge `energy-ledger/learning.ts` (four weeks, the factors 0.5..1.5),
+`similar.ts` (5 days, at least 3, half the weight, 365 days back), `review.ts` / `minGainEur` (1 EUR), the hourly re-plan;
+the aquarium's `cloggingPerDay` and `co2.ts`. The three days - the demo's `ledger_days` 22, 25 and 28 December 2026 (not the 24th: its
+plan was made over overlapping price slots, fixed in nexus-edge 2026-12-29). The `check` table (bigger batteries) - 55 days
+of `ledger_samples` (5 Nov - 28 Dec) through nexus-edge's own `optimise()`, less a fifth for the forecasts' errors, 430 EUR
+per kWh; its last column - the calculator's workshop.
+Linked from Home, Platform (05), the footer, llms.txt.
+
+## The energy system's calculator (`/energy-sizing/`, 2026-12-29)
+
+How much sun, wind and storage a site needs. First the intro (`#system`): the parts, how their sizes work on the money, the
+design and the use as two halves. Then the calculator: the consumption, the grid (tariff, limits, the demand charge), the panels,
+the turbines and the batteries by count and power; one element's size is the chart's axis - what it saves a month against
+what it costs a month. `views/EnergySizing.astro` (in `CalcPage.astro`), `components/EnergyCalc.astro`, the method `data/energy-sizing.ts` (dynamic
+programming like the Energy Ledger's plan, hourly, in the browser; `ACHIEVED` 0.8 - the forecasts' errors on the demo's
+log), the chart `lib/sizing-chart.ts` (the same string at the build and in the browser), texts `i18n/sizing/`, the picture
+`assets/pictures/sizing/` (render `siz-curves`). The year - `public/data/energy-year.json`: 364 days from Monday
+29.12.2025, hourly: the DE-LU day-ahead price (SMARD), W per kWp and the wind at 100 m (Open-Meteo, Kassel; panels south
+30 deg, 0.85 of the irradiance less the heat). A change of a preset or the method may break what the texts say (the demo's
+batteries, the 37 m turbines, the fixed price) - check them. Linked from `/learning-from-data/#check`, the block-links, llms.txt.
+
+## The block-links (`components/LinkBlocks.astro`, 2026-12-29)
+
+The topic pages (protocols, architectures, AI control, learning, the two calculators) are offered by block-links with an
+icon where a text leads to them - the footer's Product column stays at four links (no longer than its neighbours). Texts and
+paths - `i18n/link-blocks.ts`. In: the home (energy), `/platform/` (`BLOCKS` by the layer), `/solutions/` and
+`/solutions/energy-costs/`, the factory's economics, the slow processes, the calculators and the steps pages (`related`). A
+new topic page: a key there and its places, not a footer link.
+
+## The heating planned ahead (`/heating-planning/`, 2026-12-29)
+
+A thermostat and a timetable against a plan, then a calculator: the rooms, the grid, the sun, the heat pumps, the tanks. The
+same equipment run four ways (one temperature, a timetable, the planner's Comfort and Least cost) and the size of the tanks /
+pumps / panels as the chart's axis. `views/HeatingPlanning.astro`, `components/HeatCalc.astro`, the method
+`data/heating-sizing.ts` - nexus-edge's heating-planner (its COP, its store: the rooms' margin under the tanks), hourly, no
+starts or units; the saving less a fifth. Texts `i18n/heating/`, the picture `assets/pictures/sizing/heating.webp` (render
+`heat-plan`). It uses `energy-year.json` with its `temp` (0.1 C, Open-Meteo). The texts quote the office preset (6 %, 0.5 K
+1 -> 6 %, 2 K 12 %, 55 / 30 C, six pumps instead of eight) - a change of it or of the method: check them. The planner has no
+weekly timetable per room (working hours, holidays, closed rooms by a note) - the page says so.
+
+Shared by both calculators: `components/CalcPage.astro` (the page round the calculator, texts `i18n/calc-page.ts`),
+`styles/calc.css`, `lib/sizing-chart.ts` (the chart and its hover). The home page's heating card leads here, its aquarium card -
+to `/solutions/aquarium/#light`, the energy card also - to `/energy-sizing/`.
 
 ## The two audience pages and their presentations (2026-12-27 - 12-28)
 

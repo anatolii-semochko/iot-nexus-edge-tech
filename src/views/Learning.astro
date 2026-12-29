@@ -1,0 +1,27 @@
+---
+// How the system learns from its own data (/learning-from-data/, 2026-12-29, the user): the seven steps of one loop.
+// Texts - src/i18n/learning/; pictures - src/assets/pictures/learning/ (the library's tech/learning).
+import type { ImageMetadata } from "astro";
+import StepsPage from "../components/StepsPage.astro";
+import type { Locale } from "../i18n/config";
+import { learning, type LearningStepId } from "../i18n/learning";
+import { LEARNING_SOURCES } from "../i18n/learning/sources";
+import hero from "../assets/pictures/learning/loop.webp";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const PICS = import.meta.glob<{ default: ImageMetadata }>("../assets/pictures/learning/*.webp", { eager: true });
+const pics = Object.fromEntries(Object.entries(PICS).map(([file, m]) => [file.split("/").pop()!.replace(".webp", ""), m.default]));
+const LINKS: Record<LearningStepId, string> = {
+  record: "/docs/platform/logs/logs/",
+  forecast: "/docs/modules/energy/ledger/",
+  review: "/docs/modules/energy/ledger/",
+  notes: "/docs/modules/energy/",
+  similar: "/docs/modules/energy/strategies/",
+  plan: "/docs/modules/energy/strategies/",
+  reads: "/ai-control/",
+};
+---
+<StepsPage locale={locale} path="/learning-from-data/" content={learning(locale)} hero={hero} pics={pics} links={LINKS} docs="/docs/modules/energy/ledger/" sources={LEARNING_SOURCES} related={["heating", "ai"]} />

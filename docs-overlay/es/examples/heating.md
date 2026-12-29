@@ -27,7 +27,7 @@ mismos bloques, sus grupos:
 - **el almacenamiento** - los depósitos con su temperatura mínima y máxima y su
   volumen: el calor con el que un edificio puede esperar;
 - **los consumidores** - el fancoil o el emisor de cada sala, con su potencia
-  nominal, su consigna y su horario; el contador propio de una unidad, para la
+  nominal y su consigna; el contador propio de una unidad, para la
   factura del inquilino.
 
 Cada uno se enlaza con **Grid Connection** (los precios), **Weather Node** (el
@@ -99,7 +99,7 @@ estrategia.
 
 ![Los ajustes de un sistema de calefacción](screen:config-heating)
 
-La consigna y el horario de una sala, la prioridad de una bomba de calor, la
+La consigna de una sala, la prioridad de una bomba de calor, la
 banda de los depósitos, el modo, en los **ajustes** del proceso del edificio
 (Procesos -> su calefacción -> el botón Ajustes del proceso); la estrategia, en
 el planificador o con la elección Fixed / Cheapest / Balanced de la página

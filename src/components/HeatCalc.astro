@@ -1,0 +1,256 @@
+---
+// The heating's calculator (/heating-planning/, 2026-12-29, the user): the rooms, the grid, the sun, the heat pumps and the
+// tanks; four ways to run the same equipment; one element's size as the chart's axis. The method -
+// src/data/heating-sizing.ts; rendered with the office preset, so the page reads without scripts too.
+import { readFileSync } from "node:fs";
+import type { YearData } from "../data/energy-sizing";
+import { bestSize } from "../data/energy-sizing";
+import { HEAT_ELEMENTS, HEAT_PRESETS, HEAT_PROFILES, INSULATION, WAYS, heatNone, heatPoint, heatSizeOf, heatSizesFor, heatingYear, marginKwh, tankKwh, type HeatInputs } from "../data/heating-sizing";
+import type { Locale } from "../i18n/config";
+import type { HeatCalcText } from "../i18n/heating/types";
+import { chartSvg } from "../lib/sizing-chart";
+import "../styles/calc.css";
+
+interface Props {
+  locale: Locale;
+  t: HeatCalcText;
+}
+const { locale, t } = Astro.props;
+const data = JSON.parse(readFileSync("public/data/energy-year.json", "utf8")) as YearData;
+const D: HeatInputs = HEAT_PRESETS.office;
+const y = heatingYear(data, D);
+const simple = Math.min(y.ways.thermostat, y.ways.timetable);
+const top = Math.max(...WAYS.map((w) => y.ways[w]));
+const none = heatNone(data, D, "tank");
+const points = heatSizesFor(D, "tank").map((k) => heatPoint(data, D, "tank", k, none));
+const best = bestSize(points);
+const nf = (v: number, d = 0) => v.toLocaleString(locale, { maximumFractionDigits: d });
+type Num = { [K in keyof HeatInputs]: HeatInputs[K] extends number ? K : never }[keyof HeatInputs];
+const GROUPS: { key: keyof HeatCalcText["groups"]; fields: Num[] }[] = [
+  { key: "use", fields: ["areaM2", "roomC", "setbackK", "marginK"] },
+  { key: "grid", fields: ["extraCt", "buyCt", "sellCt"] },
+  { key: "sun", fields: ["sunKwp", "otherKwh", "sunEurKwp", "sunYears"] },
+  { key: "pump", fields: ["pumpCount", "pumpKw", "waterC", "pumpEurKw", "pumpYears"] },
+  { key: "tank", fields: ["tankCount", "tankL", "tankMaxC", "tankEurL", "tankYears"] },
+];
+const only: Partial<Record<Num, "market" | "fixed">> = { extraCt: "market", buyCt: "fixed", sellCt: "fixed" };
+const chartText = { ...t.chart, unit: t.units.tank, aria: `${t.chart.saving} / ${t.chart.cost}` };
+const put = (text: string) => text.replace("{size}", nf(best)).replace("{unit}", t.units.tank).replace("{net}", nf(points.reduce((a, p) => Math.max(a, p.savingMonth - p.costMonth), 0)));
+---
+<div class="ecalc hcalc" data-locale={locale} data-text={JSON.stringify(t)}>
+  <div class="presets" role="group" aria-label={t.presetsLabel}>
+    {Object.keys(HEAT_PRESETS).map((k) => <button type="button" data-preset={k} aria-pressed={k === "office" ? "true" : "false"}>{t.presets[k as keyof typeof HEAT_PRESETS]}</button>)}
+  </div>
+
+  <div class="groups">
+    {GROUPS.map((g) => (
+      <fieldset data-group={g.key}>
+        <legend>{t.groups[g.key]}</legend>
+        {g.key === "use" && (
+          <>
+            <label><span>{t.fields.profile}</span><select data-field="profile">{HEAT_PROFILES.map((p) => <option value={p} selected={p === D.profile}>{t.profiles[p]}</option>)}</select></label>
+            <label><span>{t.fields.insulation}</span><select data-field="insulation">{INSULATION.map((p) => <option value={p} selected={p === D.insulation}>{t.insulation[p]}</option>)}</select></label>
+          </>
+        )}
+        {g.key === "grid" && (
+          <label><span>{t.fields.tariff}</span><select data-field="tariff"><option value="market" selected>{t.tariffs.market}</option><option value="fixed">{t.tariffs.fixed}</option></select></label>
+        )}
+        {g.fields.map((k) => (
+          <label data-only={only[k]} hidden={only[k] !== undefined && only[k] !== D.tariff}>
+            <span>{t.fields[k]}</span>
+            <input type="number" inputmode="decimal" min="0" step="any" data-field={k} value={D[k]} />
+          </label>
+        ))}
+        {g.key === "use" && <p class="sum" data-holds="use">{t.holds.replace("{kwh}", nf(marginKwh(D), 1))}</p>}
+        {g.key === "tank" && <p class="sum" data-holds="tank">{t.holds.replace("{kwh}", nf(tankKwh(D), 1))}</p>}
+        {g.key === "pump" && <p class="sum">{t.total}: <b data-size="pump">{nf(heatSizeOf(D, "pump"), 1)}</b> {t.units.pump}</p>}
+      </fieldset>
+    ))}
+  </div>
+
+  <div class="tiles" aria-live="polite">
+    <div class="tile"><b data-out="simple">{nf(simple)} €</b><span>{t.tiles.simple}</span></div>
+    <div class="tile"><b data-out="plan">{nf(y.ways.cost)} €</b><span>{t.tiles.plan}</span></div>
+    <div class="tile accent"><b data-out="saving">{nf((simple - y.ways.cost) * 12)} €</b><span>{t.tiles.saving}</span></div>
+    <div class="tile"><b data-out="air">{nf(y.airShare * 100)} %</b><span>{t.tiles.air}</span></div>
+  </div>
+  <p class="over" data-over hidden={y.rodHours === 0}>{t.over.replace("{h}", nf(y.rodHours))}</p>
+
+  <div class="plot">
+    <div class="plot-head"><h3>{t.waysTitle}</h3><span class="muted">{t.perMonth}</span></div>
+    <dl class="ways">
+      {WAYS.map((w) => (
+        <div class={w === "cost" || w === "comfort" ? "planned" : undefined}>
+          <dt>{t.ways[w]}</dt>
+          <dd><span class="track"><span class="bar" data-bar={w} style={`width:${((y.ways[w] / top) * 100).toFixed(1)}%`}></span></span><b data-way={w}>{nf(y.ways[w])} €</b></dd>
+        </div>
+      ))}
+    </dl>
+    <p class="muted">{t.waysNote}</p>
+  </div>
+
+  <div class="plot">
+    <div class="plot-head">
+      <h3>{t.chart.title}</h3>
+      <div class="presets" role="group" aria-label={t.chart.axis}>
+        {HEAT_ELEMENTS.map((e) => <button type="button" data-element={e} aria-pressed={e === "tank" ? "true" : "false"}>{t.groups[e]}</button>)}
+      </div>
+    </div>
+    <ul class="legend"><li class="lsaving">{t.chart.saving}</li><li class="lcost">{t.chart.cost}</li></ul>
+    <div class="canvas"><div data-chart set:html={chartSvg(points, best, heatSizeOf(D, "tank"), 760, locale, chartText)} /><div class="tip" data-tip hidden></div></div>
+    <p class="verdict" data-verdict aria-live="polite">{put(t.verdict.best)}</p>
+    <details>
+      <summary>{t.chart.table}</summary>
+      <table>
+        <thead><tr><th data-unit>{t.units.tank}</th><th>{t.chart.saving}</th><th>{t.chart.cost}</th></tr></thead>
+        <tbody data-rows>{points.map((p) => <tr><td>{nf(p.size, 1)}</td><td>{nf(p.savingMonth)} €</td><td>{nf(p.costMonth)} €</td></tr>)}</tbody>
+      </table>
+    </details>
+  </div>
+</div>
+
+<script>
+  import { bestSize, between, type SizePoint, type YearData } from "../data/energy-sizing";
+  import { HEAT_PRESETS, WAYS, heatBreakEven, heatNone, heatPoint, heatSizeOf, heatSizesFor, heatingYear, marginKwh, tankKwh, type HeatElement, type HeatInputs, type HeatPresetKey } from "../data/heating-sizing";
+  import type { HeatCalcText } from "../i18n/heating/types";
+  import { chartSvg, hoverChart } from "../lib/sizing-chart";
+
+  const DATA_URL = "/data/energy-year.json";
+  let loading: Promise<YearData> | null = null;
+  const load = () => (loading ??= fetch(DATA_URL).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<YearData>; }).catch((e) => { loading = null; throw e; }));
+  const pause = () => new Promise((r) => setTimeout(r));
+
+  for (const root of document.querySelectorAll<HTMLElement>(".hcalc")) {
+    const locale = root.dataset.locale ?? "en";
+    const t = JSON.parse(root.dataset.text ?? "{}") as HeatCalcText;
+    const $ = <T extends HTMLElement>(q: string) => root.querySelector<T>(q)!;
+    const nf = (v: number, d = 0) => v.toLocaleString(locale, { maximumFractionDigits: d });
+    const size = (v: number) => nf(v, v < 20 ? 1 : 0);
+    const fields = [...root.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-field]")];
+    let preset: HeatPresetKey = "office";
+    let element: HeatElement = "tank";
+    let points: SizePoint[] = [];
+    let turn = 0;
+    let timer = 0;
+    let drawn = { best: 0, now: 0 };
+
+    const read = (): HeatInputs => {
+      const x = { ...HEAT_PRESETS[preset] } as Record<string, unknown>;
+      for (const f of fields) {
+        const k = f.dataset.field!;
+        if (f instanceof HTMLSelectElement) x[k] = f.value;
+        else if (Number.isFinite(Number(f.value)) && Number(f.value) >= 0) x[k] = Number(f.value);
+      }
+      return x as unknown as HeatInputs;
+    };
+    const fill = () => {
+      const x = HEAT_PRESETS[preset] as unknown as Record<string, unknown>;
+      for (const f of fields) f.value = String(x[f.dataset.field!] ?? "");
+    };
+    const pressed = (attr: string, value: string) => root.querySelectorAll<HTMLElement>(`[data-${attr}]`).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[attr] === value)));
+    const draw = () => {
+      if (points.length < 2) return;
+      const box = $("[data-chart]");
+      box.innerHTML = chartSvg(points, drawn.best, drawn.now, Math.max(280, Math.round(box.clientWidth)), locale, { ...t.chart, unit: t.units[element], aria: `${t.groups[element]}: ${t.chart.saving} / ${t.chart.cost}` });
+    };
+
+    const update = async () => {
+      const mine = ++turn;
+      const x = read();
+      const el = element;
+      for (const l of root.querySelectorAll<HTMLElement>("[data-only]")) l.hidden = l.dataset.only !== x.tariff;
+      $('[data-size="pump"]').textContent = nf(heatSizeOf(x, "pump"), 1);
+      $('[data-holds="use"]').textContent = t.holds.replace("{kwh}", nf(marginKwh(x), 1));
+      $('[data-holds="tank"]').textContent = t.holds.replace("{kwh}", nf(tankKwh(x), 1));
+      let d: YearData;
+      try {
+        d = await load();
+      } catch {
+        $("[data-verdict]").textContent = t.failed;
+        return;
+      }
+      if (mine !== turn) return;
+      root.classList.add("busy");
+      const y = heatingYear(d, x);
+      const simple = Math.min(y.ways.thermostat, y.ways.timetable);
+      const out = (k: string, v: string) => ($(`[data-out="${k}"]`).textContent = v);
+      out("simple", `${nf(simple)} €`);
+      out("plan", `${nf(y.ways.cost)} €`);
+      out("saving", `${nf((simple - y.ways.cost) * 12)} €`);
+      out("air", `${nf(y.airShare * 100)} %`);
+      const top = Math.max(1e-9, ...WAYS.map((w) => y.ways[w]));
+      for (const w of WAYS) {
+        $(`[data-way="${w}"]`).textContent = `${nf(y.ways[w])} €`;
+        $(`[data-bar="${w}"]`).style.width = `${Math.max(0, (y.ways[w] / top) * 100).toFixed(1)}%`;
+      }
+      const over = $("[data-over]");
+      over.hidden = y.rodHours === 0;
+      over.textContent = t.over.replace("{h}", nf(y.rodHours));
+      await pause();
+      if (mine !== turn) return;
+      const none = heatNone(d, x, el);
+      const next: SizePoint[] = [];
+      for (const k of heatSizesFor(x, el)) {
+        // a size at a time, the page stays alive between them
+        await pause();
+        if (mine !== turn) return;
+        next.push(heatPoint(d, x, el, k, none));
+      }
+      points = next;
+      const best = bestSize(points);
+      drawn = { best, now: heatSizeOf(x, el) };
+      draw();
+      const last = points[points.length - 1].size;
+      const put = (text: string) =>
+        Object.entries({ size: size(best), unit: t.units[el], net: nf(between(points, best, "savingMonth") - between(points, best, "costMonth")), price: nf(Math.max(0, heatBreakEven(points, x, el)), el === "tank" ? 1 : 0) }).reduce((a, [k, v]) => a.replace(`{${k}}`, v), text);
+      $("[data-verdict]").textContent = best === 0 ? put(t.verdict.none) : best >= last ? put(t.verdict.more) : between(points, best, "savingMonth") < between(points, best, "costMonth") * 1.05 ? put(t.verdict.even) : put(t.verdict.best);
+      $("[data-unit]").textContent = t.units[el];
+      $("[data-rows]").innerHTML = points.map((p) => `<tr><td>${nf(p.size, 1)}</td><td>${nf(p.savingMonth)} €</td><td>${nf(p.costMonth)} €</td></tr>`).join("");
+      root.classList.remove("busy");
+    };
+    const soon = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(update, 250);
+    };
+
+    for (const f of fields) f.addEventListener("input", soon);
+    for (const b of root.querySelectorAll<HTMLElement>("[data-preset]")) b.addEventListener("click", () => {
+      preset = b.dataset.preset as HeatPresetKey;
+      pressed("preset", preset);
+      fill();
+      update();
+    });
+    for (const b of root.querySelectorAll<HTMLElement>("[data-element]")) b.addEventListener("click", () => {
+      element = b.dataset.element as HeatElement;
+      pressed("element", element);
+      update();
+    });
+    hoverChart($(".canvas"), $("[data-tip]"), () => points, (at, a, c) =>
+      `<b>${size(at)} ${t.units[element]}</b><span class="lsaving">${nf(a)} €</span><span class="lcost">${nf(c)} €</span><span>${t.chart.net}: ${nf(a - c)} €</span>`);
+
+    // the browser may have kept the fields of the last visit - count what they show; the data comes with the first look
+    new IntersectionObserver((e, o) => {
+      if (!e.some((i) => i.isIntersecting)) return;
+      o.disconnect();
+      update();
+    }, { rootMargin: "300px" }).observe(root);
+    let width = 0;
+    new ResizeObserver(() => {
+      const w = $("[data-chart]").clientWidth;
+      if (w !== width) { width = w; draw(); }
+    }).observe($("[data-chart]"));
+  }
+</script>
+
+<style>
+  .ways { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .ways > div { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 4px 16px; align-items: center; }
+  dt { font-size: 16px; }
+  dd { margin: 0; display: flex; align-items: center; gap: 10px; }
+  .track { flex: 1 1 0; min-width: 0; }
+  .bar { display: block; height: 22px; border-radius: 0 4px 4px 0; background: #8b98a5; transition: width 0.3s; }
+  .planned .bar { background: var(--saving); }
+  dd b { flex: 0 0 84px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .muted { margin: 0; font-size: 15px; color: var(--muted); }
+  @media (max-width: 700px) { .ways > div { grid-template-columns: minmax(0, 1fr); } }
+</style>

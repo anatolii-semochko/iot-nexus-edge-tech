@@ -1,26 +1,20 @@
 ---
-// How the AI's access is limited (/ai-control/, 2026-12-28, the user): the principles, the seven layers between the
-// assistant and a valve (picture | text), one request's way, how to start, what it doesn't guarantee. Texts -
-// src/i18n/ai-control/; pictures - src/assets/pictures/ai-control/ (the library's tech/ai-control). The anchors are the
-// layers' ids - for links from letters and posts, keep them.
-import Site from "../layouts/Site.astro";
-import { Image } from "astro:assets";
+// How the AI's access is limited (/ai-control/, 2026-12-28, the user): the seven layers between the assistant and a
+// valve. Texts - src/i18n/ai-control/; pictures - src/assets/pictures/ai-control/ (the library's tech/ai-control).
 import type { ImageMetadata } from "astro";
-import { localizePath, type Locale } from "../i18n/config";
-import { aiControl, type AiLayer } from "../i18n/ai-control";
+import StepsPage from "../components/StepsPage.astro";
+import type { Locale } from "../i18n/config";
+import { aiControl, type AiLayerId } from "../i18n/ai-control";
 import { AI_CONTROL_SOURCES } from "../i18n/ai-control/sources";
-import { demoLink } from "../lib/demo";
-import gates from "../assets/pictures/ai-control/gates.webp";
+import hero from "../assets/pictures/ai-control/gates.webp";
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
-const c = aiControl(locale);
-const go = (to: string) => localizePath(to, locale);
 const PICS = import.meta.glob<{ default: ImageMetadata }>("../assets/pictures/ai-control/*.webp", { eager: true });
-const pic = (id: string) => PICS[`../assets/pictures/ai-control/${id}.webp`]!.default;
-const LINKS: Record<AiLayer["id"], string> = {
+const pics = Object.fromEntries(Object.entries(PICS).map(([file, m]) => [file.split("/").pop()!.replace(".webp", ""), m.default]));
+const LINKS: Record<AiLayerId, string> = {
   sees: "/docs/ai/access/",
   levels: "/docs/ai/access/",
   person: "/docs/ai/conversations/",
@@ -30,134 +24,4 @@ const LINKS: Record<AiLayer["id"], string> = {
   log: "/docs/ai/access/",
 };
 ---
-<Site locale={locale} path="/ai-control/" title={c.seoTitle} description={c.description} ogImage={gates}>
-  <section class="dark page-hero">
-    <div class="wide hero-row">
-      <div class="hero-text">
-        <div class="eyebrow"><a class="title-link" href={go("/platform/")}>Rasbora</a> / {c.hero.eyebrow}</div>
-        <h1>{c.hero.title}</h1>
-        <p class="lead">{c.hero.lead}</p>
-        <ul class="facts">{c.hero.facts.map((x) => <li>{x}</li>)}</ul>
-        <div class="actions">
-          <a class="btn btn-primary" href={demoLink(locale)}>{c.hero.demo}</a>
-          <a class="btn btn-ghost" href={go("/docs/ai/")}>{c.hero.docs}</a>
-        </div>
-      </div>
-      <Image src={gates} alt={c.hero.alt} widths={[560, 900, 1680]} sizes="(max-width: 1000px) 92vw, 900px" class="hero-pic" loading="eager" />
-    </div>
-  </section>
-
-  <section id="principles" class="blueprint section rule">
-    <div class="wrap stack">
-      <div class="head"><h2>{c.principles.title}</h2><p class="lead">{c.principles.lead}</p></div>
-      <div class="three">{c.principles.cards.map((x) => <div class="card accent"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
-      <p class="quote">{c.principles.note}</p>
-    </div>
-  </section>
-
-  <section id="layers" class="section">
-    <div class="wrap stack">
-      <div class="head"><div class="eyebrow">{c.layers.eyebrow}</div><h2>{c.layers.title}</h2><p class="lead">{c.layers.lead}</p></div>
-      <ol class="path">{c.layers.items.map((x) => <li><a href={`#${x.id}`}>{x.title}</a></li>)}</ol>
-      {c.layers.items.map((x, i) => (
-        <article id={x.id} class:list={["layer", { flip: i % 2 === 1 }]}>
-          <Image src={pic(x.id)} alt={x.alt} widths={[480, 960, 1400]} sizes="(max-width: 1000px) 92vw, 600px" class="layer-pic" />
-          <div class="layer-text">
-            <h3><span class="n">{i + 1}</span>{x.title}</h3>
-            {x.text.map((p) => <p>{p}</p>)}
-            <ul class="points">{x.points.map((p) => <li>{p}</li>)}</ul>
-            <a class="more-link" href={go(LINKS[x.id])}>{x.more}</a>
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section id="example" class="dark section">
-    <div class="wrap stack">
-      <div class="head"><div class="eyebrow">{c.example.eyebrow}</div><h2>{c.example.title}</h2><p class="lead">{c.example.lead}</p></div>
-      <table class="way">
-        <thead><tr>{c.example.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
-        <tbody>{c.example.rows.map((r) => <tr><th scope="row">{r[0]}</th><td data-label={c.example.head[1]}>{r[1]}</td><td class="stop" data-label={c.example.head[2]}>{r[2]}</td></tr>)}</tbody>
-      </table>
-      <p class="quote">{c.example.note}</p>
-    </div>
-  </section>
-
-  <section id="start" class="section">
-    <div class="wrap stack">
-      <div class="head"><h2>{c.start.title}</h2><p class="lead">{c.start.lead}</p></div>
-      <ol class="three steps">{c.start.steps.map((x) => <li class="card"><h3>{x.title}</h3><p>{x.text}</p></li>)}</ol>
-    </div>
-  </section>
-
-  <section id="honest" class="blueprint section top">
-    <div class="wrap stack">
-      <div class="head"><div class="eyebrow">{c.honest.eyebrow}</div><h2>{c.honest.title}</h2></div>
-      <div class="two">{c.honest.cards.map((x) => <div class="card limit"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
-      <div class="sources"><h3>{c.sources}</h3><ul>{AI_CONTROL_SOURCES.map((x) => <li><a href={x.href} target="_blank" rel="noopener nofollow">{x.label}</a></li>)}</ul></div>
-    </div>
-  </section>
-</Site>
-
-<style>
-  .page-hero { padding: 48px 0 56px; }
-  .wide { width: min(94vw, 1720px); margin: 0 auto; }
-  .hero-row { max-width: 1480px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 48px; align-items: center; }
-  .hero-text { display: flex; flex-direction: column; gap: 20px; }
-  .hero-text h1 { font-size: clamp(32px, 3.2vw, 46px); text-wrap: balance; }
-  :global(.hero-pic) { display: block; width: 100%; height: auto; border-radius: var(--radius); }
-  .facts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--soft-on-dark); }
-  .facts li { padding-left: 20px; position: relative; }
-  .facts li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .section { padding: 80px 0; }
-  .rule { border-bottom: 1px solid var(--line); }
-  .top { border-top: 1px solid var(--line); }
-  .stack { display: flex; flex-direction: column; gap: 32px; }
-  .head { display: flex; flex-direction: column; gap: 12px; }
-  .two, .three { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
-  .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .accent { border-top: 4px solid var(--amber); }
-  .limit { border-top: 4px solid #e0483c; }
-  .quote { margin: 0; padding-left: 16px; border-left: 4px solid var(--amber); font-size: 18px; }
-  .n { flex: 0 0 38px; height: 38px; border-radius: 50%; background: var(--amber); color: var(--ink); font-size: 19px; font-weight: 700; display: grid; place-items: center; }
-  /* the layers as a row of numbered links */
-  .path { counter-reset: p; margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
-  .path li { counter-increment: p; }
-  .path a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px 6px 8px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); text-decoration: none; color: inherit; font-size: 15px; }
-  .path a:hover { border-color: var(--amber); }
-  .path a::before { content: counter(p); width: 26px; height: 26px; border-radius: 50%; background: var(--amber); color: var(--ink); font-weight: 700; display: grid; place-items: center; flex: none; }
-  .layer { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-top: 24px; scroll-margin-top: 90px; }
-  .layer.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
-  .layer.flip :global(.layer-pic) { order: 2; }
-  :global(.layer-pic) { display: block; width: 100%; height: auto; }
-  .layer-text { display: flex; flex-direction: column; gap: 14px; }
-  .layer-text h3 { display: flex; align-items: center; gap: 14px; font-size: 26px; line-height: 1.25; }
-  .layer-text p { margin: 0; line-height: 1.65; }
-  .points { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; line-height: 1.55; }
-  .way { width: 100%; border-collapse: collapse; }
-  .way th, .way td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line-dark); vertical-align: top; }
-  .way thead th { color: var(--soft-on-dark); font-weight: 600; }
-  .way tbody th { color: var(--amber); white-space: nowrap; }
-  .steps { counter-reset: s; }
-  .steps li { counter-increment: s; }
-  .steps h3::before { content: counter(s) ". "; color: var(--link); }
-  .sources h3 { font-size: 18px; }
-  .sources ul { margin: 8px 0 0; padding-left: 20px; font-size: 15px; }
-  @media (max-width: 1000px) {
-    .hero-row, .layer, .layer.flip, .two, .three { grid-template-columns: minmax(0, 1fr); }
-    .layer { gap: 16px; }
-    .layer.flip :global(.layer-pic) { order: 0; }
-  }
-  @media (max-width: 700px) {
-    .section { padding: 56px 0; }
-    .way thead { display: none; }
-    .way tr, .way th, .way td { display: block; }
-    .way tbody th { border-bottom: 0; padding: 16px 0 4px; }
-    .way td { padding: 4px 0; border-bottom: 0; }
-    .way td.stop { padding-bottom: 16px; border-bottom: 1px solid var(--line-dark); }
-    .way td::before { content: attr(data-label) ": "; font-weight: 600; }
-  }
-</style>
+<StepsPage locale={locale} path="/ai-control/" content={aiControl(locale)} hero={hero} pics={pics} links={LINKS} docs="/docs/ai/" sources={AI_CONTROL_SOURCES} related={["learning", "architectures"]} />

@@ -1,0 +1,215 @@
+---
+// The energy system's calculator (/energy-sizing/, 2026-12-29, the user): the consumption, the grid, the panels, the
+// turbines and the batteries - each with its count and power; a year of real hours; one element's size as the chart's
+// axis. The method - src/data/energy-sizing.ts; rendered with the workshop preset, so the page reads without scripts too.
+import { readFileSync } from "node:fs";
+import type { Locale } from "../i18n/config";
+import type { CalcText } from "../i18n/sizing/types";
+import { ELEMENTS, PRESETS, PROFILES, bestSize, sizeOf, sizePoint, sizesFor, summaryOf, systemYear, type SizingInputs, type YearData } from "../data/energy-sizing";
+import { chartSvg } from "../lib/sizing-chart";
+import "../styles/calc.css";
+
+interface Props {
+  locale: Locale;
+  t: CalcText;
+}
+const { locale, t } = Astro.props;
+const data = JSON.parse(readFileSync("public/data/energy-year.json", "utf8")) as YearData;
+const D: SizingInputs = PRESETS.workshop;
+const s = summaryOf(data, D);
+const none = systemYear(data, { ...D, batteryCount: 0 }).billMonth;
+const points = sizesFor(D, "battery").map((k) => sizePoint(data, D, "battery", k, none));
+const best = bestSize(points);
+const nf = (v: number, d = 0) => v.toLocaleString(locale, { maximumFractionDigits: d });
+type Num = { [K in keyof SizingInputs]: SizingInputs[K] extends number | null ? K : never }[keyof SizingInputs];
+const GROUPS: { key: keyof CalcText["groups"]; fields: Num[] }[] = [
+  { key: "use", fields: ["dailyKwh"] },
+  { key: "grid", fields: ["extraCt", "buyCt", "sellCt", "importKw", "exportKw", "demandEurKw"] },
+  { key: "pv", fields: ["pvCount", "pvW", "pvEurKwp", "pvYears"] },
+  { key: "wind", fields: ["windCount", "windKw", "windHubM", "windEurKw", "windYears"] },
+  { key: "battery", fields: ["batteryCount", "batteryKwh", "batteryKw", "batteryEurKwh", "batteryYears"] },
+];
+const only: Partial<Record<Num, "market" | "fixed">> = { extraCt: "market", buyCt: "fixed", sellCt: "fixed" };
+const chartText = { ...t.chart, unit: t.units.battery, aria: `${t.chart.saving} / ${t.chart.cost}` };
+---
+<div class="ecalc" data-locale={locale} data-text={JSON.stringify(t)}>
+  <div class="presets" role="group" aria-label={t.presetsLabel}>
+    {Object.keys(PRESETS).map((k) => <button type="button" data-preset={k} aria-pressed={k === "workshop" ? "true" : "false"}>{t.presets[k as keyof typeof PRESETS]}</button>)}
+  </div>
+
+  <div class="groups">
+    {GROUPS.map((g) => (
+      <fieldset data-group={g.key}>
+        <legend>{t.groups[g.key]}</legend>
+        {g.key === "use" && (
+          <label><span>{t.fields.profile}</span><select data-field="profile">{PROFILES.map((p) => <option value={p} selected={p === D.profile}>{t.profiles[p]}</option>)}</select></label>
+        )}
+        {g.key === "grid" && (
+          <label><span>{t.fields.tariff}</span><select data-field="tariff"><option value="market" selected>{t.tariffs.market}</option><option value="fixed">{t.tariffs.fixed}</option></select></label>
+        )}
+        {g.fields.map((k) => (
+          <label data-only={only[k]} hidden={only[k] !== undefined && only[k] !== D.tariff}>
+            <span>{t.fields[k]}</span>
+            <input type="number" inputmode="decimal" min="0" step="any" data-field={k} value={D[k] ?? ""} placeholder={k === "importKw" || k === "exportKw" ? t.noLimit : undefined} />
+          </label>
+        ))}
+        {g.key !== "use" && g.key !== "grid" && <p class="sum">{t.total}: <b data-size={g.key}>{nf(sizeOf(D, g.key), 1)}</b> {t.units[g.key]}</p>}
+      </fieldset>
+    ))}
+  </div>
+
+  <div class="tiles" aria-live="polite">
+    <div class="tile"><b data-out="before">{nf(s.before.billMonth)} €</b><span>{t.tiles.before}</span></div>
+    <div class="tile"><b data-out="after">{nf(s.after.billMonth)} €</b><span>{t.tiles.after}</span></div>
+    <div class="tile"><b data-out="invest">{nf(s.investEur)} €</b><span>{t.tiles.invest}</span></div>
+    <div class="tile accent"><b data-out="payback">{s.paybackYears === null ? t.never : nf(s.paybackYears, 1)}</b><span>{t.tiles.payback}</span></div>
+    <div class="tile"><b data-out="own">{nf(s.ownShare * 100)} %</b><span>{t.tiles.own}</span></div>
+  </div>
+  <p class="over" data-over hidden={s.after.overHours === 0}>{t.over.replace("{h}", nf(s.after.overHours))}</p>
+
+  <div class="plot">
+    <div class="plot-head">
+      <h3>{t.chart.title}</h3>
+      <div class="presets" role="group" aria-label={t.chart.axis}>
+        {ELEMENTS.map((e) => <button type="button" data-element={e} aria-pressed={e === "battery" ? "true" : "false"}>{t.groups[e]}</button>)}
+      </div>
+    </div>
+    <ul class="legend"><li class="lsaving">{t.chart.saving}</li><li class="lcost">{t.chart.cost}</li></ul>
+    <div class="canvas"><div data-chart set:html={chartSvg(points, best, sizeOf(D, "battery"), 760, locale, chartText)} /><div class="tip" data-tip hidden></div></div>
+    <p class="verdict" data-verdict aria-live="polite">{t.verdict.best.replace("{size}", nf(best, best < 20 ? 1 : 0)).replace("{unit}", t.units.battery).replace("{net}", nf(points.reduce((a, p) => Math.max(a, p.savingMonth - p.costMonth), 0)))}</p>
+    <details>
+      <summary>{t.chart.table}</summary>
+      <table>
+        <thead><tr><th data-unit>{t.units.battery}</th><th>{t.chart.saving}</th><th>{t.chart.cost}</th></tr></thead>
+        <tbody data-rows>{points.map((p) => <tr><td>{nf(p.size, 1)}</td><td>{nf(p.savingMonth)} €</td><td>{nf(p.costMonth)} €</td></tr>)}</tbody>
+      </table>
+    </details>
+  </div>
+</div>
+
+<script>
+  import { ELEMENTS, PRESETS, bestSize, between, breakEven, sizeOf, sizePoint, sizesFor, summaryOf, systemYear, unitOf, type Element, type PresetKey, type SizePoint, type SizingInputs, type YearData } from "../data/energy-sizing";
+  import { chartSvg, hoverChart } from "../lib/sizing-chart";
+  import type { CalcText } from "../i18n/sizing/types";
+
+  const DATA_URL = "/data/energy-year.json";
+  let loading: Promise<YearData> | null = null;
+  const load = () => (loading ??= fetch(DATA_URL).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<YearData>; }).catch((e) => { loading = null; throw e; }));
+  const pause = () => new Promise((r) => setTimeout(r));
+
+  for (const root of document.querySelectorAll<HTMLElement>(".ecalc")) {
+    const locale = root.dataset.locale ?? "en";
+    const t = JSON.parse(root.dataset.text ?? "{}") as CalcText;
+    const $ = <T extends HTMLElement>(q: string) => root.querySelector<T>(q)!;
+    const nf = (v: number, d = 0) => v.toLocaleString(locale, { maximumFractionDigits: d });
+    const size = (v: number) => nf(v, v < 20 ? 1 : 0);
+    const fields = [...root.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-field]")];
+    let preset: PresetKey = "workshop";
+    let element: Element = "battery";
+    let points: SizePoint[] = [];
+    let turn = 0;
+    let timer = 0;
+    let drawn = { best: 0, now: 0 };
+
+    const read = (): SizingInputs => {
+      const x = { ...PRESETS[preset] } as Record<string, unknown>;
+      for (const f of fields) {
+        const k = f.dataset.field!;
+        if (f instanceof HTMLSelectElement) x[k] = f.value;
+        else if (f.value === "") x[k] = k === "importKw" || k === "exportKw" ? null : 0;
+        else if (Number.isFinite(Number(f.value)) && Number(f.value) >= 0) x[k] = Number(f.value);
+      }
+      return x as unknown as SizingInputs;
+    };
+    const fill = () => {
+      const x = PRESETS[preset] as unknown as Record<string, unknown>;
+      for (const f of fields) f.value = String(x[f.dataset.field!] ?? "");
+    };
+    const pressed = (attr: string, value: string) => root.querySelectorAll<HTMLElement>(`[data-${attr}]`).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[attr] === value)));
+    const draw = () => {
+      if (points.length < 2) return;
+      const box = $("[data-chart]");
+      box.innerHTML = chartSvg(points, drawn.best, drawn.now, Math.max(280, Math.round(box.clientWidth)), locale, { ...t.chart, unit: t.units[element], aria: `${t.groups[element]}: ${t.chart.saving} / ${t.chart.cost}` });
+    };
+
+    const update = async () => {
+      const mine = ++turn;
+      const x = read();
+      const el = element;
+      for (const l of root.querySelectorAll<HTMLElement>("[data-only]")) l.hidden = l.dataset.only !== x.tariff;
+      for (const e of ELEMENTS) $(`[data-size="${e}"]`).textContent = nf(sizeOf(x, e), 1);
+      let d: YearData;
+      try {
+        d = await load();
+      } catch {
+        $("[data-verdict]").textContent = t.failed;
+        return;
+      }
+      if (mine !== turn) return;
+      root.classList.add("busy");
+      const s = summaryOf(d, x);
+      const out = (k: string, v: string) => ($(`[data-out="${k}"]`).textContent = v);
+      out("before", `${nf(s.before.billMonth)} €`);
+      out("after", `${nf(s.after.billMonth)} €`);
+      out("invest", `${nf(s.investEur)} €`);
+      out("payback", s.investEur === 0 ? "-" : s.paybackYears === null || s.paybackYears > 100 ? t.never : nf(s.paybackYears, 1));
+      out("own", `${nf(s.ownShare * 100)} %`);
+      const over = $("[data-over]");
+      over.hidden = s.after.overHours === 0;
+      over.textContent = t.over.replace("{h}", nf(s.after.overHours));
+      // a unit of no power has no curve
+      const y = unitOf(x, el) > 0 && (el !== "battery" || x.batteryKw > 0) ? x : { ...x, pvW: x.pvW || 420, windKw: x.windKw || 10, batteryKwh: x.batteryKwh || 10, batteryKw: x.batteryKw || 5 };
+      const none = systemYear(d, { ...y, [`${el}Count`]: 0 }).billMonth;
+      const next: SizePoint[] = [];
+      for (const k of sizesFor(y, el)) {
+        // a size at a time, the page stays alive between them
+        await pause();
+        if (mine !== turn) return;
+        next.push(sizePoint(d, y, el, k, none));
+      }
+      points = next;
+      const best = bestSize(points);
+      drawn = { best, now: sizeOf(x, el) };
+      draw();
+      const last = points[points.length - 1].size;
+      const put = (text: string, extra: Record<string, string> = {}) =>
+        Object.entries({ size: size(best), unit: t.units[el], net: nf(between(points, best, "savingMonth") - between(points, best, "costMonth")), price: nf(Math.max(0, breakEven(points, y, el))), ...extra }).reduce((a, [k, v]) => a.replace(`{${k}}`, v), text);
+      $("[data-verdict]").textContent = best === 0 ? put(t.verdict.none) : best >= last ? put(t.verdict.more) : between(points, best, "savingMonth") < between(points, best, "costMonth") * 1.05 ? put(t.verdict.even) : put(t.verdict.best);
+      $("[data-unit]").textContent = t.units[el];
+      $("[data-rows]").innerHTML = points.map((p) => `<tr><td>${nf(p.size, 1)}</td><td>${nf(p.savingMonth)} €</td><td>${nf(p.costMonth)} €</td></tr>`).join("");
+      root.classList.remove("busy");
+    };
+    const soon = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(update, 250);
+    };
+
+    for (const f of fields) f.addEventListener("input", soon);
+    for (const b of root.querySelectorAll<HTMLElement>("[data-preset]")) b.addEventListener("click", () => {
+      preset = b.dataset.preset as PresetKey;
+      pressed("preset", preset);
+      fill();
+      update();
+    });
+    for (const b of root.querySelectorAll<HTMLElement>("[data-element]")) b.addEventListener("click", () => {
+      element = b.dataset.element as Element;
+      pressed("element", element);
+      update();
+    });
+
+    hoverChart($(".canvas"), $("[data-tip]"), () => points, (at, a, c) =>
+      `<b>${size(at)} ${t.units[element]}</b><span class="lsaving">${nf(a)} €</span><span class="lcost">${nf(c)} €</span><span>${t.chart.net}: ${nf(a - c)} €</span>`);
+
+    // the browser may have kept the fields of the last visit - count what they show; the data comes with the first look
+    new IntersectionObserver((e, o) => {
+      if (!e.some((i) => i.isIntersecting)) return;
+      o.disconnect();
+      update();
+    }, { rootMargin: "300px" }).observe(root);
+    let width = 0;
+    new ResizeObserver(() => {
+      const w = $("[data-chart]").clientWidth;
+      if (w !== width) { width = w; draw(); }
+    }).observe($("[data-chart]"));
+  }
+</script>

@@ -1,0 +1,19 @@
+---
+// The heating planned ahead (/heating-planning/, 2026-12-29, the user): the simple ways to run it and what a plan adds, then
+// the calculator. Texts - src/i18n/heating/; the method - src/data/heating-sizing.ts.
+import CalcPage from "../components/CalcPage.astro";
+import HeatCalc from "../components/HeatCalc.astro";
+import type { Locale } from "../i18n/config";
+import { heating } from "../i18n/heating";
+import { HEATING_SOURCES } from "../i18n/heating/sources";
+import hero from "../assets/pictures/sizing/heating.webp";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = heating(locale);
+---
+<CalcPage locale={locale} path="/heating-planning/" c={c} hero={hero} second="/docs/modules/heating/" related={["energy", "learning"]} sources={HEATING_SOURCES}>
+  <HeatCalc locale={locale} t={c.calc} />
+</CalcPage>

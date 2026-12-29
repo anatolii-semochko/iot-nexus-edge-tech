@@ -13,6 +13,8 @@ import { linkParts } from "../lib/linkText";
 import Site from "../layouts/Site.astro";
 import CompanyCards from "../components/CompanyCards.astro";
 import { aiControl } from "../i18n/ai-control";
+import { learning } from "../i18n/learning";
+import LinkBlocks from "../components/LinkBlocks.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import { libraryItems } from "../lib/library";
@@ -186,14 +188,15 @@ const jsonLd = [
         </div>
         <Image src={energyPic} alt={picAlt(locale, "flows")} widths={[360, 720]} sizes="(max-width: 900px) 70vw, 400px" class="pic" />
       </div>
+      <LinkBlocks locale={locale} keys={["energy", "learning"]} />
       <div class="pair">
-        <a class="card" href={go("/docs/modules/heating/")}>
+        <a class="card" href={go("/heating-planning/")}>
           <Image src={heatingPic} alt={picAlt(locale, "heating")} widths={[300, 600]} sizes="300px" class="pic small" />
           <div class="tag">{h.heating.tag}</div>
           <h3>{h.heating.title}</h3>
           <p>{h.heating.text}</p>
         </a>
-        <a class="card" href={go("/solutions/aquarium/")}>
+        <a class="card" href={go("/solutions/aquarium/#light")}>
           <Image src={aquariumPic} alt={picAlt(locale, "autonomy")} widths={[300, 600]} sizes="300px" class="pic small" />
           <div class="tag">{h.aquarium.tag}</div>
           <h3>{h.aquarium.title}</h3>
@@ -234,7 +237,7 @@ const jsonLd = [
     <div class="wrap split">
       <div class="split-text">
         <div class="eyebrow">{h.learnEyebrow}</div>
-        <h2><a class="title-link" href={go("/docs/modules/energy/")}>{h.learnTitle}</a></h2>
+        <h2><a class="title-link" href={go("/learning-from-data/")}>{h.learnTitle}</a></h2>
         <p class="lead">{h.learnLead}</p>
         <dl class="defs">
           {h.learnPoints.map((p) => (
@@ -244,6 +247,7 @@ const jsonLd = [
             </div>
           ))}
         </dl>
+        <a class="more-link" href={go("/learning-from-data/")}>{learning(locale).more}</a>
       </div>
       <a class="shot-link split-img" href={go("/docs/modules/energy/ledger/")}><img src={shot("energy-ledger", "light")} {...sizeOf(shot("energy-ledger", "light"))} alt={h.ledgerAlt} class="shot" loading="lazy" /></a>
     </div>

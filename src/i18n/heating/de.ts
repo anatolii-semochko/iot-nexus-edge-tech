@@ -1,0 +1,121 @@
+import type { HeatingContent } from "./types";
+
+export const de: HeatingContent = {
+  seoTitle: "Heizen nach Plan: Preise, Wetter, Menschen - Rechner",
+  description: "Was ein Heizplan besser macht als Thermostat und Zeitplan: Strompreise, Wetterprognose, Sonne, Pufferspeicher und die Wärme in den Räumen. Mit Rechner.",
+  hero: {
+    eyebrow: "Heizplanung",
+    title: "Wärme speichern, solange sie billig ist",
+    lead: "Ein Thermostat heizt, wenn es kalt wird. Ein Zeitplan heizt, wenn es Zeit ist. Ein Plan schaut einen Tag voraus auf Preise, Wetter und Menschen und heizt, wenn es sich lohnt.",
+    facts: ["Dieselbe Technik, vier Arten, sie zu steuern", "8736 echte Stunden: Preise, Sonne und Temperatur eines Jahres", "Gerechnet wird in Ihrem Browser, keine Daten gehen hinaus"],
+    go: "Zum Rechner",
+    learn: "Das Heizungsmodul",
+    alt: "Eine Insel bei Nacht: Eine Wärmepumpe füllt einen hohen Speicher, oben heiß und unten kühl, der ein Haus mit hellen Fenstern wärmt. Über der Insel verläuft die Preiskurve, ihr tiefster Abschnitt leuchtet über der Wärmepumpe",
+  },
+  intro: {
+    eyebrow: "Womit es beginnt",
+    title: "Auch der Zeitpunkt hat seinen Preis",
+    text: [
+      "Einfache Anlagen halten eine Temperatur oder folgen einem Zeitplan. Sie wissen nicht, was Strom gerade kostet, ob die Sonne herauskommt oder ob morgen jemand da ist. Also heizen sie, wenn Wärme gebraucht wird, und das sind oft die teuersten Stunden.",
+      "Wärme lässt sich aber speichern: im Pufferspeicher und in den Räumen selbst. Dann kann man sie in der einen Stunde erzeugen und in der anderen verbrauchen. Bleibt die Frage, wann, und dafür braucht es einen Plan.",
+    ],
+    cards: [
+      { title: "Das Netz", text: "Beim Börsentarif ändert sich der Preis jede Stunde. Nachts und mittags ist Strom meist billiger, morgens und abends teurer. Der Plan füllt den Speicher in den billigen Stunden." },
+      { title: "Die Außenluft", text: "Den größten Teil der Wärme holt die Wärmepumpe aus der Luft, nur den Rest aus dem Netz. Je milder es draußen ist und je kühler das Heizwasser, desto kleiner dieser Rest." },
+      { title: "Die Sonne", text: "Überschüssiger Solarstrom ist mittags im Netz wenig wert. Im Speicher wird daraus Wärme für den Abend." },
+      { title: "Speicher", text: "Wie viel hineinpasst, hängt von den Litern ab und davon, wie heiß das Wasser werden darf. Heißeres Wasser kostet die Wärmepumpe aber mehr Strom, ein übervoller Speicher lohnt sich also auch nicht." },
+      { title: "Räume", text: "Wände, Möbel und Luft halten ebenfalls Wärme. Darf die Temperatur in der teuersten Stunde um ein halbes Grad sinken, gibt ein Büro mit 2000 m² mehr her als zwei Speicher mit je 800 Litern." },
+      { title: "Menschen", text: "Leere Räume dürfen kühler sein, und Menschen und Computer wärmen selbst mit. Entscheidend ist, wann jemand kommt: Bis dahin muss es warm sein." },
+    ],
+    halves: {
+      title: "Zwei Ansätze",
+      cards: [
+        { title: "Thermostat oder Zeitplan", text: "Reagiert auf die Temperatur oder die Uhr. Zuverlässig, einfach und ganz ohne Daten. Preise und Wetter spielen keine Rolle." },
+        { title: "Der Plan von Rasbora", text: "Nimmt Preise, Wetterprognose, erwartete Sonne, Arbeitszeiten, Feiertage und geschlossene Räume. Jede Viertelstunde rechnet er neu, wie viel Wärme jetzt erzeugt und wie viel aus dem Speicher geholt wird." },
+      ],
+      note: "Der Rechner unten schickt dieselbe Technik auf vier Arten durch dasselbe Jahr. Der Unterschied liegt allein in der Steuerung.",
+    },
+  },
+  calcSection: {
+    title: "Rechner",
+    lead: "Beginnen Sie mit dem Beispiel, das Ihrem Gebäude am nächsten kommt, und tragen Sie Ihre Zahlen ein.",
+    note: "Die Gerätepreise sind Richtwerte mit Einbau, ohne Förderung. Heizkosten sind hier der Strom für die Wärmepumpen, gemittelt über die Monate des Jahres.",
+  },
+  calc: {
+    presetsLabel: "Beispiel",
+    presets: { office: "Büro", home: "Wohnhaus", workshop: "Werkstatt" },
+    groups: { use: "Räume", grid: "Netz", sun: "Sonne", pump: "Wärmepumpen", tank: "Speicher" },
+    fields: {
+      profile: "Wann jemand da ist", areaM2: "Beheizte Fläche, m²", insulation: "Dämmung", roomC: "Raumtemperatur, °C",
+      setbackK: "Kühler, wenn leer, um °C", marginK: "Erlaubte Abweichung in teuren Stunden, °C",
+      tariff: "Tarif", extraCt: "Aufschlag auf den Börsenpreis, ct/kWh", buyCt: "Bezugspreis, ct/kWh", sellCt: "Einspeisepreis, ct/kWh",
+      pumpCount: "Anzahl", pumpKw: "Leistung je Gerät, kW Wärme", waterC: "Heizwasser, °C", pumpEurKw: "Preis mit Einbau, € je kW", pumpYears: "Nutzungsdauer, Jahre",
+      tankCount: "Anzahl", tankL: "Inhalt je Speicher, l", tankMaxC: "Heißestes Wasser im Speicher, °C", tankEurL: "Preis mit Einbau, € je Liter", tankYears: "Nutzungsdauer, Jahre",
+      sunKwp: "Module, kW", otherKwh: "Übriger Verbrauch am Tag, kWh", sunEurKwp: "Preis mit Einbau, € je kW", sunYears: "Nutzungsdauer, Jahre",
+    },
+    profiles: { office: "Büro, werktags 7-19 Uhr", workshop: "Werkstatt, werktags 6-18 Uhr", home: "Wohnhaus: morgens, abends, Wochenende", constant: "Rund um die Uhr" },
+    insulation: { new: "Neubau", renovated: "Gedämmt", old: "Altbau, ungedämmt" },
+    tariffs: { market: "Börsenpreis, stündlich", fixed: "Fester Preis" },
+    units: { tank: "l", pump: "kW", sun: "kW" },
+    total: "Zusammen",
+    holds: "Speichert {kwh} kWh",
+    failed: "Die Jahresdaten konnten nicht geladen werden. Laden Sie die Seite neu.",
+    tiles: { simple: "Heizung im Monat, einfach gesteuert", plan: "Heizung im Monat, nach Plan", saving: "Ersparnis im Jahr", air: "der Wärme kommen aus der Luft" },
+    over: "Stunden im Jahr, in denen die Wärmepumpen nicht reichen und ein Heizstab hilft: {h}.",
+    waysTitle: "Vier Arten zu steuern",
+    waysNote: "Die ersten beiden sind die einfachen, verglichen wird mit der billigeren. Die Ersparnis des Plans ist um ein Fünftel gekürzt: So viel rechnen wir für Prognosefehler ein.",
+    ways: { thermostat: "Eine Temperatur rund um die Uhr", timetable: "Zeitplan: kühler, wenn leer", comfort: "Plan „Komfort“: Zeitplan und Speicher", cost: "Plan „Geringste Kosten“: dazu die Wärme der Räume" },
+    perMonth: "€ im Monat, Jahresmittel",
+    chart: {
+      title: "Wie viel aufstellen?", axis: "Was sich ändert", saving: "Spart im Monat", cost: "Kostet im Monat", net: "Differenz",
+      best: "lohnt am meisten", now: "bei Ihnen", perMonth: "€ im Monat", table: "Dieselben Zahlen als Tabelle",
+    },
+    verdict: {
+      best: "Am meisten lohnen sich etwa {size} {unit}: Das bringt {net} € im Monat über die eigenen Kosten hinaus.",
+      even: "Es kommt gerade auf null heraus: Die Ersparnis deckt kaum die Kosten. Mehr als etwa {size} {unit} sind nicht sinnvoll.",
+      more: "Selbst {size} {unit} lohnen sich noch. Die Grenze setzen hier Platz oder Geld, nicht der Nutzen.",
+      none: "Zu diesem Preis lohnt es sich nicht. Es würde sich lohnen, sobald es weniger als {price} € je {unit} kostet.",
+    },
+  },
+  read: {
+    title: "So liest man das Ergebnis",
+    lead: "Die Balken vergleichen die Steuerung, das Diagramm vergleicht die Technik.",
+    cards: [
+      { title: "Balken: dieselbe Technik", text: "Nur die Steuerung ändert sich. Im Beispiel Büro spart der Plan rund 6 % gegenüber dem Zeitplan. Das ist kein Vermögen, dafür muss man aber auch nichts kaufen." },
+      { title: "Diagramm: verschiedene Größen", text: "Die türkise Kurve zeigt, was Speicher, Wärmepumpe oder Module bringen, die orange Linie, was sie kosten. Am besten ist die Größe, bei der beide am weitesten auseinanderliegen." },
+      { title: "Wärmepumpen gegen Heizstab", text: "Die Kurve der Wärmepumpen zeigt die Ersparnis gegenüber einer reinen Elektroheizung. Sie steigt steil und wird dann flach: Mehr Leistung als nötig bringt nichts mehr." },
+    ],
+  },
+  decides: {
+    eyebrow: "Was entscheidet",
+    title: "Wo das Geld wirklich steckt",
+    lead: "Jede dieser Aussagen lässt sich im Rechner am Beispiel Büro nachprüfen.",
+    cards: [
+      { title: "Die Wassertemperatur", text: "Der größte Hebel, und er wird in der Planung festgelegt. Brauchen die Räume Wasser mit 55 °C statt 30 °C, kostet das Heizen fast die Hälfte mehr. Genau hier zahlen sich Fußbodenheizung und große Heizkörper aus." },
+      { title: "Ein halbes Grad in den Räumen", text: "Die Speicher allein bringen dem Büro wenig. Darf der Plan um 0,5 °C abweichen, steigt die Ersparnis gegenüber dem Zeitplan von 1 auf 6 %. Bei 2 °C sind es 12 %, aber das merken die Leute." },
+      { title: "Nachts absenken lohnt nicht immer", text: "Geben Sie dem Büro sechs statt acht Wärmepumpen. Morgens bekommen sie die Räume nicht rechtzeitig warm, der Heizstab springt ein, und der Zeitplan wird teurer als eine Temperatur rund um die Uhr." },
+      { title: "Ein Speicher braucht einen Grund", text: "Er verdient an Preissprüngen und überschüssiger Sonne. Bei festem Preis und ohne Module lohnt sich ein größerer Speicher weder im Büro noch zu Hause." },
+    ],
+  },
+  own: {
+    title: "So macht es Rasbora",
+    lead: "In der Demo führt der Planer vier Heizungen: Büro, Wohnhaus, Hangar und Werkstatt.",
+    steps: [
+      { title: "Er berechnet den Bedarf", text: "Für jede Viertelstunde im Voraus: die Verluste jedes Raums nach der Wetterprognose, abzüglich der Wärme von Menschen und Geräten. Für einen Feiertag oder einen geschlossenen Raum genügt eine Notiz." },
+      { title: "Er schaut auf Preise und Sonne", text: "Der Plan der ganzen Anlage sagt, wann Strom billig ist und wann die Module Überschuss haben. Die Heizung bekommt darin ihren Platz neben Batterien und Maschinen." },
+      { title: "Er vergleicht vier Strategien", text: "Geringste Kosten, schonend für die Pumpen, Komfort und Sonne. Wählen Sie selbst eine, oder lassen Sie das System jedes Mal die billigste nehmen oder die ausgewogene, die Geld, Verschleiß und Komfort abwägt." },
+      { title: "Er führt aus und korrigiert", text: "Die Pumpen starten nacheinander, Speicher und Räume bleiben in ihren Grenzen. Ändern sich Wetter oder Preis, wird neu geplant. Gibt es keinen Plan, läuft die gewöhnliche Regelung nach der Speichertemperatur." },
+    ],
+  },
+  honest: {
+    eyebrow: "Ehrlich gesagt",
+    title: "Was hier fehlt",
+    cards: [
+      { title: "Ihr Gebäude", text: "Die Wärmeverluste ergeben sich aus der Fläche und drei Dämmstufen, das Wetter stammt aus Kassel. Sonne durch die Fenster ist nicht eingerechnet. Für ein Projekt braucht es eine Heizlastberechnung." },
+      { title: "Warmwasser und Kühlung", text: "Der Rechner behandelt nur das Heizen. Der Planer von Rasbora selbst kann auch das Kühlen planen." },
+      { title: "Ein Zeitplan für jeden Raum", text: "Der Planer kennt Arbeitszeiten, Feiertage und per Notiz geschlossene Räume. Einen Wochenplan für jeden Raum gibt es noch nicht. Im Rechner gilt ein Zeitplan für das ganze Gebäude." },
+      { title: "Gemessene Ersparnis", text: "Die Heizung in der Demo ist simuliert, diese Zahlen sind berechnet. Zur Einordnung: In einem Feldversuch der Purdue University senkte eine vorausschauende Regelung die Heizenergie eines Hauses um 19 %. Das war ein anderes Haus in einem kälteren Klima." },
+    ],
+  },
+  sources: "Quellen",
+};

@@ -8,6 +8,7 @@ import { picAlt } from "../i18n/picAlts";
 import slowPic from "../assets/pictures/slow-panorama-3d.png";
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import LinkBlocks from "../components/LinkBlocks.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { slow } from "../i18n/slow";
 import { demoLink } from "../lib/demo";
@@ -97,6 +98,10 @@ const platformLinks = ["/library/process-ai-analyzer/", "/library/process-ai-ana
       </div>
     </section>
   ))}
+
+  <section class="section top">
+    <div class="wrap"><LinkBlocks locale={locale} keys={["heating", "learning"]} /></div>
+  </section>
 
   <section class="dark section cta">
     <div class="wrap cta-row">

@@ -58,7 +58,7 @@ export const uk: ProtocolsContent = {
       ],
     },
     sourcesTitle: "Джерела",
-    sources: [SOURCES.modbusSpecs, SOURCES.tiRs485, SOURCES.cia, SOURCES.nmea, SOURCES.mqtt5, SOURCES.sparkplug, SOURCES.opcua, SOURCES.openplc, SOURCES.isa95],
+    sources: [SOURCES.modbusSpecs, SOURCES.modbusSerial, SOURCES.modbusSecurity, SOURCES.tiRs485, SOURCES.cia, SOURCES.ciaHs, SOURCES.ciaSdo, SOURCES.nmea, SOURCES.mqtt5, SOURCES.ianaPorts, SOURCES.sparkplug, SOURCES.opcua, SOURCES.opcuaPart6, SOURCES.openplc, SOURCES.isa95],
   },
   modbus: {
     title: "Modbus RTU і TCP",

@@ -5,6 +5,7 @@ export const SOURCES = {
   modbusSpecs: { title: "Modbus Organization - the specifications", url: "https://www.modbus.org/modbus-specifications" },
   edgexDevice: { title: "EdgeX Foundry - the device service configuration (AllowedFails, DeviceDownTimeout: a device set DOWN and retried)", url: "https://docs.edgexfoundry.org/4.0/microservices/device/Configuration/" },
   modbusApp: { title: "MODBUS Application Protocol Specification V1.1b3", url: "https://www.modbus.org/file/secure/modbusprotocolspecification.pdf" },
+  modbusSecurity: { title: "MODBUS/TCP Security - Protocol Specification (TLS, port 802)", url: "https://www.modbus.org/docs/MB-TCP-Security-v36_2021-07-30.pdf" },
   modbusSerial: { title: "MODBUS over Serial Line - Specification and Implementation Guide V1.02", url: "https://www.modbus.org/file/secure/modbusoverserial.pdf" },
   modbusTcp: { title: "MODBUS Messaging on TCP/IP Implementation Guide V1.0b", url: "https://www.modbus.org/file/secure/messagingimplementationguide.pdf" },
   tiRs485: { title: "Texas Instruments - The RS-485 Design Guide (SLLA272)", url: "https://www.ti.com/lit/an/slla272d/slla272d.pdf" },

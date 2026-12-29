@@ -34,7 +34,7 @@ const demoUrl = demoLink(locale, "factory");
         <div class="eyebrow"><a class="title-link" href={go("/solutions/")}>{o.eyebrow}</a></div>
         <h1>{o.title}</h1>
         <p class="lead">{o.lead}</p>
-        <p class="demo-note">{w.demo.short}</p>
+        <div class="demo-row"><a class="btn btn-primary" href={demoUrl}>{o.live.demo}</a><p>{w.demo.short}</p></div>
         <nav class="toc" aria-label={o.title}>
           <a href="#route">{o.toc.route}</a>
           <a href="#live">{o.toc.live}</a>
@@ -128,7 +128,10 @@ const demoUrl = demoLink(locale, "factory");
   .hero-text { display: flex; flex-direction: column; gap: 16px; }
   :global(.hero-pic) { width: 100%; max-width: 440px; height: auto; border-radius: var(--radius); }
   :global(.wide-pic) { display: block; width: 100%; height: auto; }
-  .demo-note { margin: 0; padding-left: 14px; border-left: 4px solid var(--amber); }
+  .demo-row { display: flex; align-items: center; gap: 16px; }
+  .demo-row .btn { flex: none; }
+  .demo-row p { margin: 0; font-size: 16px; line-height: 1.4; text-wrap: balance; color: var(--soft-on-dark); }
+  @media (max-width: 600px) { .demo-row { flex-direction: column; align-items: flex-start; } }
   .simulated { border-left: 4px solid var(--amber); }
   .simulated h3, .simulated p { margin: 0; }
   .simulated p { line-height: 1.6; }

@@ -41,7 +41,7 @@ export const de: AiControlContent = {
           "Ein externer Agent über MCP hat ein eigenes Konto, ein eigenes Token und eigene Stufen",
           "Was die KI liest, sind Daten und keine Befehle: So ist sie angewiesen, und vergisst sie es, halten die übrigen Ebenen",
         ],
-        alt: "Die KI ist mit einem Kompressor und einem Aquarium verbunden, ein Heizkessel steht unter einer dunklen Kuppel mit Schloss",
+        alt: "Die Anfrage der KI geht zu einer Prüfstelle mit Schild und erst von dort zu Kompressor und Aquarium; die Linie zum Heizkessel unter der dunklen Kuppel mit Schloss ist gesperrt",
         more: "Zugriff des Assistenten",
       },
       {

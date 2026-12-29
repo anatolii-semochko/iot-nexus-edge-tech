@@ -41,7 +41,7 @@ export const es: AiControlContent = {
           "Un agente externo conectado por MCP tiene su propia cuenta, su token y sus niveles",
           "Lo que la IA lee son datos, no órdenes: así está instruida, y si lo olvida, los demás niveles siguen ahí",
         ],
-        alt: "La IA conectada a un compresor y a un acuario, mientras una caldera queda bajo una cúpula oscura con candado",
+        alt: "La petición de la IA llega a un control con un escudo y solo desde ahí a un compresor y a un acuario; la línea hacia la caldera, bajo una cúpula oscura con candado, está cortada",
         more: "El acceso del asistente",
       },
       {

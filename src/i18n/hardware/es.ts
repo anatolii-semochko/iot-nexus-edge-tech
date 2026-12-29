@@ -434,7 +434,7 @@ export const es: HardwareContent = {
         {
           "title": "Cuál elegir",
           "points": [
-            "Una casa o un taller pequeño - una Raspberry Pi 4 o 5 con 4 GB basta para Rasbora con unas decenas de nodos.",
+            "Una casa o un taller pequeño - una Raspberry Pi 4 o 5 con 4 GB basta para Rasbora con unas decenas de nodos. Probamos una Raspberry Pi 4 con toda la demo: 750 dispositivos, 154 nodos y 39 procesos, la mayoría simulados.",
             "Un sitio mayor con historiales largos y las herramientas de IA - una Raspberry Pi 5 con 8 GB y un SSD NVMe: más rápida, más espacio, sin tarjeta SD que se desgaste.",
             "Muchos edificios, cientos de nodos, muchas personas a la vez - un PC industrial o un servidor; el mismo Rasbora, sin cambios.",
             "El trabajo en tiempo real lo hacen los nodos, así que el ordenador se elige por el tamaño de la instalación y su historial, no por la velocidad de las máquinas.",

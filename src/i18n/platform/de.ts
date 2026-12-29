@@ -158,7 +158,7 @@ export const de: PlatformContent = {
       visual: "processes-expanded",
       alt: "Die Seite Prozesse: der Prozess des Energiefelds aufgeklappt - sein Panel, die Modi und die Batterien",
       links: [
-        { label: "Prozesse in der Dokumentation", to: "/docs/platform/processes/" },
+        { label: "Wie die Prozesse arbeiten", to: "/processes/" },
         { label: "Module: Energie, Heizung, Wetter", to: "/docs/modules/" },
       ],
     },

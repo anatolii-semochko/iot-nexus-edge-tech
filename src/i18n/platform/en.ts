@@ -158,7 +158,7 @@ export const en: PlatformContent = {
       visual: "processes-expanded",
       alt: "The Processes page: the energy field's process expanded - its panel, modes and batteries",
       links: [
-        { label: "Processes in the docs", to: "/docs/platform/processes/" },
+        { label: "How the processes work", to: "/processes/" },
         { label: "Modules: energy, heating, weather", to: "/docs/modules/" },
       ],
     },

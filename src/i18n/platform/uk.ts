@@ -158,7 +158,7 @@ export const uk: PlatformContent = {
       visual: "processes-expanded",
       alt: "Сторінка Процеси: розгорнутий процес енергетичного поля - його панель, режими й батареї",
       links: [
-        { label: "Процеси в документації", to: "/docs/platform/processes/" },
+        { label: "Як працюють процеси", to: "/processes/" },
         { label: "Модулі: енергетика, опалення, погода", to: "/docs/modules/" },
       ],
     },

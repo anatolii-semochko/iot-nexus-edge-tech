@@ -434,7 +434,7 @@ export const de: HardwareContent = {
         {
           "title": "Welchen wählen",
           "points": [
-            "Ein Haus oder eine kleine Werkstatt - ein Raspberry Pi 4 oder 5 mit 4 GB reicht für Rasbora mit einigen Dutzend Knoten.",
+            "Ein Haus oder eine kleine Werkstatt - ein Raspberry Pi 4 oder 5 mit 4 GB reicht für Rasbora mit einigen Dutzend Knoten. Einen Raspberry Pi 4 haben wir mit der ganzen Demo geprüft: 750 Geräte, 154 Knoten, 39 Prozesse, die meisten simuliert.",
             "Eine größere Anlage mit langen Verläufen und den KI-Werkzeugen - ein Raspberry Pi 5 mit 8 GB und NVMe-SSD: schneller, mehr Platz, keine SD-Karte, die verschleißt.",
             "Viele Gebäude, Hunderte Knoten, viele Menschen gleichzeitig - ein Industrie-PC oder ein Server; dasselbe Rasbora, unverändert.",
             "Die Echtzeitarbeit machen die Knoten, also wird der Rechner nach der Größe der Anlage und ihres Verlaufs gewählt, nicht nach dem Takt der Maschinen.",

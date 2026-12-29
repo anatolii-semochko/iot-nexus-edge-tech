@@ -60,8 +60,8 @@ export const de: ArchitecturesContent = {
     description:
       "Rasbora als eigenständige Anlage: ein Rechner vor Ort mit Geräten, Prozessen, Verlauf und Oberfläche; was ohne Internet läuft, was das Internet hinzufügt und was die Anlage sicher hält, wenn das Steuerungssystem selbst stehen bleibt.",
     eyebrow: "Architekturen / Autark",
-    h1: "Eine Anlage, die niemanden braucht",
-    lead: "Der einfachste Platz für Rasbora ist das ganze System: ein kleiner Rechner im Schrank, die Busse zu den Geräten, die Oberfläche auf dem Handy im lokalen Netz. Nichts darüber, nichts, worauf es wartet. So laufen ein Aquarium, ein Heizraum oder ein Haus - und von hier aus beginnt jede größere Architektur.",
+    h1: "Eine Anlage, die allein zurechtkommt",
+    lead: "Der einfachste Platz für Rasbora ist das ganze System: ein kleiner Rechner im Schrank, die Busse zu den Geräten, die Oberfläche auf dem Handy im lokalen Netz. Weder eine Cloud noch ein fremder Server ist dafür nötig. So laufen ein Aquarium, ein Heizraum oder ein Haus - und von hier aus beginnt jede größere Architektur.",
     pictureAlt: "Eine kleine Anlage: der Rasbora-Schrank mit Logo, mit dünnen roten Linien daran angeschlossen ein Aquarium und eine Wärmepumpe, daneben ein Handy mit WLAN-Wellen; weit rechts eine Wolke und die Sonne, zum Logo nur eine gestrichelte Linie - optional",
     back: "Architekturen",
     status,

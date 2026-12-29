@@ -158,7 +158,7 @@ export const es: PlatformContent = {
       visual: "processes-expanded",
       alt: "La página Procesos: el proceso del campo de energía desplegado, con su panel, sus modos y sus baterías",
       links: [
-        { label: "Los procesos en la documentación", to: "/docs/platform/processes/" },
+        { label: "Cómo trabajan los procesos", to: "/processes/" },
         { label: "Módulos: energía, calefacción, tiempo", to: "/docs/modules/" },
       ],
     },

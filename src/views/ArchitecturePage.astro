@@ -22,6 +22,9 @@ import supervisedPic from "../assets/pictures/architectures/arch-supervised.webp
 import securityPic from "../assets/pictures/architectures/arch-security.webp";
 import gatewayPic from "../assets/pictures/architectures/arch-gateway.webp";
 import multisitePic from "../assets/pictures/architectures/arch-multisite.webp";
+import offlinePic from "../assets/pictures/architectures/sa-offline.webp";
+import localAiPic from "../assets/pictures/architectures/sa-ai.webp";
+import stagesPic from "../assets/hardware/stages-raspberry-pi.webp";
 
 interface Props {
   locale: Locale;
@@ -40,7 +43,11 @@ const pictures: Record<ArchPageKey, ImageMetadata> = {
 const go = (to: string) => localizePath(to, locale);
 const f = c.figures;
 // the picture in the title block (`.title-row`, global.css), not a wide one under it (2026-12-29, the user)
-const inTitle = page === "network-security";
+const inTitle = page === "network-security" || page === "standalone";
+const sectionPics = { offline: offlinePic, ai: localAiPic, hardware: stagesPic };
+// the hardware closes the page, after what Rasbora does
+const main = c.sections.filter((s) => s.id !== "hardware");
+const last = c.sections.filter((s) => s.id === "hardware");
 ---
 <Site locale={locale} path={`/architectures/${page}/`} title={c.title} description={c.description}>
   <section class="dark page-hero">
@@ -61,7 +68,7 @@ const inTitle = page === "network-security";
   {!inTitle && <section class="section">
     <div class="wrap"><Image src={pictures[page]} alt={c.pictureAlt} widths={[720, 1080, 1440, 1800]} sizes="(max-width: 1200px) 94vw, 1100px" class="pic" /></div>
   </section>}
-  {c.sections.map((s, i) => (
+  {main.map((s, i) => (
     <section id={s.id} class={`section top${i % 2 ? "" : " blueprint"}`}>
       <div class="wrap stack">
         <div class="head">
@@ -76,6 +83,8 @@ const inTitle = page === "network-security";
         {s.figure === "zones" && f.zones && <NetworkZones labels={f.zones} alt={s.alt ?? ""} />}
         {s.figure === "bridge" && f.bridge && <GatewayBridge labels={f.bridge} alt={s.alt ?? ""} />}
         {s.figure === "sites" && f.sites && <SitesNetwork labels={f.sites} alt={s.alt ?? ""} />}
+        {s.picture && <Image src={sectionPics[s.picture]} alt={s.alt ?? ""} widths={[640, 960, 1400]} sizes="(max-width: 900px) 92vw, 860px" class="sec-pic" />}
+        {s.cards && <div class="cards">{s.cards.map((x) => (x.to ? <a class="card link" href={go(x.to)}><h3>{x.title}</h3><p>{x.text}</p></a> : <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>))}</div>}
         {s.points && <ul class="points">{s.points.map((p) => <li>{p}</li>)}</ul>}
         {s.see && <div class="see">{s.see.map((l) => <a href={go(l.to)}>{l.label} &rarr;</a>)}</div>}
       </div>
@@ -92,6 +101,15 @@ const inTitle = page === "network-security";
       <div class="links">{c.nexus.links.map((l) => <a class="more" href={go(l.to)}>{l.label}</a>)}</div>
     </div>
   </section>
+  {last.map((s) => (
+    <section id={s.id} class="section top blueprint">
+      <div class="wrap stack">
+        <div class="head"><div class="eyebrow">{s.eyebrow}</div><h2>{s.title}</h2>{s.paragraphs.map((p) => <p>{p}</p>)}</div>
+        {s.picture && <Image src={sectionPics[s.picture]} alt={s.alt ?? ""} widths={[640, 960, 1400]} sizes="(max-width: 900px) 92vw, 860px" class="sec-pic" />}
+        {s.cards && <div class="cards">{s.cards.map((x) => <a class="card link" href={go(x.to!)}><h3>{x.title}</h3><p>{x.text}</p></a>)}</div>}
+      </div>
+    </section>
+  ))}
   <section class="section top">
     <div class="wrap"><FactorySources title={c.sourcesTitle} items={c.sources} /></div>
   </section>
@@ -113,6 +131,11 @@ const inTitle = page === "network-security";
   .head { display: flex; flex-direction: column; gap: 12px; }
   .head h2, .head p { margin: 0; }
   .head p { line-height: 1.65; }
+  :global(.sec-pic) { display: block; width: 100%; max-width: 860px; height: auto; margin: 0 auto; border-radius: var(--radius); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+  .cards h3 { margin: 0; font-size: 18px; }
+  .cards .link { color: var(--text); text-decoration: none; }
+  .cards .link h3::after { content: " \2192"; color: var(--amber-on-light); }
   .points { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; line-height: 1.6; overflow-wrap: anywhere; }
   .see { display: flex; flex-wrap: wrap; gap: 10px 22px; }
   .see a { font-weight: 600; font-size: 15px; color: var(--link); text-decoration: none; }

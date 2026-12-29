@@ -1,0 +1,137 @@
+// English.
+import type { FactoryWork } from "./work-types";
+
+export const work: FactoryWork = {
+  toc: { split: "What to hand over", people: "Person, system, AI", relay: "Who waits for whom", call: "What, where, when", stop: "When it goes wrong", details: "Easily forgotten" },
+  demo: {
+    short: "The shop in the demo is a simulation. It shows what the system can do and how its UI looks.",
+    title: "This is a demonstration, not a real factory",
+    text: "The machines, the baths, the workers and the orders in this shop are modelled, and time runs faster so that you can see things move. What is real is the control processes, the panels, the warnings, the history and the reports: a real shop would run the same ones, with real sensors and buttons.",
+  },
+  walk: {
+    title: "What you will see in the demo: the way of one part",
+    lead: "The number by a step is the zone on the plan. Three people work in the shop: the CNC operator, the line worker and the packer. The system does the rest.",
+    steps: [
+      { at: 1, who: "person", title: "Bars from the warehouse to the saw", text: "Long aluminium bars lie on the warehouse rack. When few are left by the saw, the packer brings more." },
+      { at: 1, who: "system", title: "The saw cuts blanks", text: "It feeds a bar and cuts off a piece of the right length, which drops into a bin by the CNC machines. The packer stands by while it cuts." },
+      { at: 2, who: "both", title: "A CNC machine makes the part", text: "The operator clamps the blank and presses the green button. The door closes and the cutter mills the shape. The operator puts the finished part in a tray." },
+      { at: 3, who: "person", title: "The parts go to the line", text: "The line worker loads the parts onto a cart, takes them to the baths and hangs them on a flight bar - a copper rod with hooks." },
+      { at: 3, who: "system", title: "Eight anodizing baths", text: "The hoist carries the bar from bath to bath: the parts are cleaned, etched, anodized, dyed and sealed. This gives the aluminium a hard protective layer. A timer over the bar shows how long is left." },
+      { at: 4, who: "both", title: "Drying in the oven", text: "The worker takes the wet parts off and carts them to the oven. Its door opens as they come up and closes after them. The oven dries by time and temperature." },
+      { at: 5, who: "person", title: "Checking the coating", text: "The packer moves the dry parts to a shelf and measures the coating. The reading is saved to the batch, rejects are put aside." },
+      { at: 5, who: "person", title: "Packing and the warehouse", text: "Good parts go into boxes, the boxes onto the warehouse pallets. A forklift takes them away from there." },
+    ],
+    behind: "Parts do not pass through zones 6 and 7. These keep the line going: compressed air, cooling, clean water, the chemicals for the baths and the wastewater treatment.",
+    reading: "How to read the plan: a green lamp means all is well, blinking yellow - the unit waits for a person, red - a stop or a fault. Click a zone to see its figures and charts.",
+  },
+  split: {
+    eyebrow: "Principle 1",
+    title: "Give the system what it can do and what is worth giving",
+    text: [
+      "Every shop has work a person does only because nobody else will. Standing by a bath and watching the clock. Walking round all the thermometers twice a shift. Copying figures from a gauge into a logbook. It is the first work to suffer when people are tired or in a hurry.",
+      "That is what goes to the system. But not everything at once: first, ask three questions about each operation.",
+    ],
+    alt: "On the left a hoist over the baths and a clock, on the right a worker at a bench with a part; between them task cards go two ways",
+    questions: [
+      { title: "Can it be measured?", text: "The system controls what it can see: temperature, time, position, current. If the result is judged only by eye, you need a sensor first, or a person." },
+      { title: "Does it repeat?", text: "A bar is moved hundreds of times a day, and automation pays off there. Something done twice a month is cheaper to leave to hands." },
+      { title: "What if it goes wrong?", text: "The dearer the mistake, the more protection it needs: limits, a check by a sensor, a person's confirmation. Sometimes that is the reason to leave the step to a person." },
+    ],
+    head: ["To the system", "To the person"],
+    system: ["Keep time and carry by the recipe", "Hold temperature, level, pressure, the bath's strength", "Write down what, when and how much", "Watch without a break, at night too", "Count stock, energy, due dates"],
+    person: ["Hang, clamp and take off parts of awkward shapes", "Look at a surface and decide if it is good", "Set up a machine for a new order", "Work out what has never happened before", "Answer for the decision"],
+    note: "The aim is not fewer people in the shop. The aim is that nobody spends the day doing the job of a clock and a notepad.",
+  },
+  team: {
+    eyebrow: "Principle 2",
+    title: "Person, system and AI: each has its own role",
+    text: [
+      "The system does things exactly, the same way every time. The person sees what sensors don't and answers for the result. The AI reads everything at once - records, charts, warnings, orders - and explains what it means.",
+      "Mixing these roles up is risky. The AI should not be timing a bath: a plain, predictable process does that. And a person should not have to read thousands of log lines to find out why parts were rejected.",
+    ],
+    alt: "A worker, a CNC machine and a control cabinet; the AI above them, its proposal goes to the worker for approval",
+    cards: [
+      { title: "The system", text: "Does", points: ["Runs the process by the recipe, within set limits", "Calls a person when one is needed", "Records every step of a batch", "Works without the internet and without AI"] },
+      { title: "The person", text: "Decides", points: ["Does what needs hands and experience", "Sets recipes, limits and priorities", "Accepts or rejects proposals", "Can stop any unit"] },
+      { title: "The AI", text: "Explains and proposes", points: ["Writes the shift report", "Shows a batch's whole way", "Finds what is out of the ordinary", "Studies the history and suggests how to improve the process", "Proposes a change, never makes it in secret"] },
+    ],
+    note: "An example: QC finds the coating too thin. The system already has every reading of that batch. The AI compares them and shows in which bath, and when, something drifted. The person checks the bath and decides what to do.",
+    more: "How the AI is limited",
+  },
+  relay: {
+    eyebrow: "Principle 3",
+    title: "Work as a relay: who waits for whom",
+    text: [
+      "A process in a shop is a chain in which people's steps and the system's take turns. The system can't start until a person has hung the parts. The person can't take them off until the system has finished. Most time is lost at these joints, not in the operations themselves.",
+      "So each handover needs a clear \"done\". Not \"probably by now\", not \"five minutes have passed\", but a button a person pressed or a sensor that confirmed it. Here is the way of one bar of parts:",
+    ],
+    alt: "An anodizing line: a worker on the left hangs the parts, the hoist carries them through the baths, a worker on the right takes them off; above them \"done\" marks and a clock",
+    who: { person: "Person", system: "System" },
+    head: ["Step", "Who", "How the other knows it is done", "What the other does meanwhile"],
+    rows: [
+      { who: "person", step: "Hang the parts", done: "The green \"done\" button at hand", other: "The hoist serves the other bars" },
+      { who: "system", step: "Take them through eight baths", done: "The timer over the bar, then a yellow lamp", other: "The worker is free for other work" },
+      { who: "person", step: "Take the parts off and load the oven", done: "The green \"done\" button by the tray and by the oven", other: "The next bar stays in until the tray is free" },
+      { who: "system", step: "Dry them by time and temperature", done: "The oven's lamp calls the packer", other: "The packer finishes the last batch" },
+      { who: "person", step: "Check the coating and pack", done: "The gauge's reading is saved to the batch", other: "The oven takes the next parts" },
+    ],
+    waitTitle: "Somebody will always wait. What matters is who, and how long",
+    wait: [
+      { title: "A small buffer between steps", text: "A tray, a shelf, a cart. Then a pause at one step doesn't stop the next one. A big buffer hides problems, so keep it small." },
+      { title: "The time left is in sight", text: "With a timer over the bar a person knows there are seven minutes and gets something else done instead of standing by." },
+      { title: "Waiting is counted", text: "For machines and for people separately. If a machine waits for its operator an hour a day, the figures show it, not just a feeling." },
+    ],
+  },
+  call: {
+    eyebrow: "Principle 4",
+    title: "The system says what to do, where and when",
+    text: [
+      "Without automation a person walks the shop looking for where they are needed. When the system sees the whole shop, it is the other way round: the work announces itself.",
+      "A useful message answers five questions. Leave one out and the person has to go and find out, and the time is lost again.",
+    ],
+    alt: "A board with three cards: parts, a place on the shop's plan and a clock; beside it a worker with a tablet and an oven with a yellow lamp",
+    parts: [
+      { title: "What", text: "An action, not an error code." },
+      { title: "Where", text: "The zone and the unit. On the spot, a lamp shows it." },
+      { title: "When", text: "Now, soon or planned. And how much time there is." },
+      { title: "Why", text: "The figure and the limit it crossed." },
+      { title: "How to close it", text: "A \"done\" button, or a sensor that sees it for itself." },
+    ],
+    badTitle: "Bad",
+    bad: "Error 217. Level low.",
+    goodTitle: "Good",
+    good: "Chemistry: order the etch concentrate. Enough for 3 days, delivery takes 2.",
+    note: "There should be few messages. A common guide for industrial operators is no more than one alarm in ten minutes on average. When there are dozens, people stop looking at any of them, the important ones included. That is why messages in Rasbora have levels and groups of recipients: everyone sees their own.",
+  },
+  stop: {
+    eyebrow: "Principle 5",
+    title: "When something goes wrong",
+    text: [
+      "Automation does well on an ordinary day. It has to be designed for the other kind: a sensor breaks, a bar jams, the network goes down, a person notices what the system can't see.",
+      "There is a trap here, described by the researcher Lisanne Bainbridge back in 1983. The better the automation works, the less often a person does the job by hand. Yet they will have to step in exactly when it is hardest. So a manual mode has to exist, and people need to use it now and then.",
+    ],
+    alt: "A worker's hand on the red stop button; the line stands still, its lamp is red",
+    points: [
+      "Anyone nearby can stop a unit, with no permission or password",
+      "After a stop nothing starts by itself: a person resumes with the green button",
+      "If the connection is lost, the unit goes to a safe state on its own",
+      "The system shows at which step it stopped, and why",
+      "The manual mode stays, and people know how to use it",
+    ],
+    safety: "The emergency stop, the guards and the door interlocks are a separate hardware safety circuit under the machinery standards. Rasbora sees its state but does not replace it.",
+  },
+  details: {
+    eyebrow: "From practice",
+    title: "What is easily forgotten",
+    lead: "Small things that decide whether automation settles in a shop.",
+    cards: [
+      { title: "Order first, automation second", text: "If a process is a muddle, automation only makes the muddle faster. Remove the needless steps before buying equipment." },
+      { title: "The button where the hands are", text: "Nobody in gloves will hunt through a menu. Confirming is one big button where it is quick and easy to reach." },
+      { title: "Don't trust a single signal", text: "The button says \"door closed\", a sensor checks it. If they disagree, the system waits and asks." },
+      { title: "Record steps, don't watch people", text: "The log is there to find the causes of defects, study the processes and improve them: less downtime, less material, less energy." },
+      { title: "The shift handover", text: "What is in work, what is stopped, what is running out. The system knows already, so a new shift starts with a report, not with questions." },
+      { title: "Ask those who do the work", text: "The operator knows where the time really goes and why it doesn't work \"by the book\". Without them you automate the wrong thing." },
+    ],
+    more: "How it is rolled out, step by step",
+  },
+};

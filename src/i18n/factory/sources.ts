@@ -43,4 +43,12 @@ const ECON_GUIDE: FSource[] = [
 
 const ECONOMICS: FSource[] = [...ECON_GUIDE, ECON.labourCost, ECON.nonWage, ECON.grossEarnings, ECON.phSet, ECON.engineeringRates, ECON.wastewaterLogbook];
 
-export const FACTORY_SOURCES = { overview: [...PROCESS, AUTOMATION[0], AUTOMATION[1]], automation: [...GUIDE, ...PROCESS, ...AUTOMATION], economics: ECONOMICS };
+// the main page's article (2026-12-29): the roles, the manual skills, the alarms' number, the emergency stop
+const WORK: FSource[] = [
+  { title: "Bainbridge: Ironies of Automation (Automatica, 1983)", url: "https://en.wikipedia.org/wiki/Ironies_of_Automation" },
+  { title: "Parasuraman, Sheridan, Wickens: A Model for Types and Levels of Human Interaction with Automation (IEEE, 2000)", url: "https://vufind.lboro.ac.uk/PrimoRecord/cdi_ieee_primary_844354" },
+  { title: "IChemE: Alarm management - a practical guide (how many alarms an operator can handle)", url: "https://www.icheme.org/media/16019/icheme-alarm-management-practical-guide-06_05_2021.pdf" },
+  { title: "ISO 13850: Safety of machinery - the emergency stop function", url: "https://www.iso.org/standard/59970.html" },
+];
+
+export const FACTORY_SOURCES = { overview: [...WORK, ...GUIDE.slice(0, 3), ...PROCESS, AUTOMATION[0], AUTOMATION[1]], automation: [...GUIDE, ...PROCESS, ...AUTOMATION], economics: ECONOMICS };

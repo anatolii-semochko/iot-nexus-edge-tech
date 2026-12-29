@@ -74,11 +74,10 @@ export interface FactoryContent {
     description: string;
     eyebrow: string;
     lead: string;
-    toc: { route: string; live: string; pages: string; people: string };
+    toc: { route: string; live: string; pages: string };
     route: { eyebrow: string; title: string; lead: string; zones: FCard[]; batch: string; picAlt: string };
     live: { eyebrow: string; title: string; text: string[]; demo: string };
     pages: { eyebrow: string; title: string; automation: FCard; economics: FCard };
-    people: { eyebrow: string; title: string; lead: string; points: string[] };
   };
   automation: {
     title: string;

@@ -19,3 +19,13 @@ import { pages as pagesEs } from "./pages-es";
 const PAGES: Partial<Record<Locale, FactoryContent>> = { uk: pagesUk, en: pagesEn, de: pagesDe, es: pagesEs };
 export const factoryPages = (locale: Locale): FactoryContent => PAGES[locale] ?? pagesEn;
 export { FACTORY_SOURCES } from "./sources";
+
+import type { FactoryWork } from "./work-types";
+import { work as workUk } from "./work-uk";
+import { work as workEn } from "./work-en";
+import { work as workDe } from "./work-de";
+import { work as workEs } from "./work-es";
+
+// the main page's article (2026-12-29)
+const WORK: Record<Locale, FactoryWork> = { uk: workUk, en: workEn, de: workDe, es: workEs };
+export const factoryWork = (locale: Locale): FactoryWork => WORK[locale];

@@ -1,16 +1,19 @@
 ---
 // The Factory section's main page (/solutions/factory/, 2026-11-19): the demo's metal shop - its seven zones and a
-// part's route, the shop live in the demo, the pages on the automation and its economics, what stays with people.
+// part's route, the shop live in the demo (a simulation - said so),
+// the article on people, the system and the AI (components/FactoryWork.astro), the pages on the automation and its
+// economics.
 // Texts - src/i18n/factory/pages-*.ts.
 import Site from "../layouts/Site.astro";
 import { picAlt } from "../i18n/picAlts";
 import { Image } from "astro:assets";
 import { demoLink } from "../lib/demo";
 import { localizePath, type Locale } from "../i18n/config";
-import { factoryPages, FACTORY_SOURCES } from "../i18n/factory";
+import { factoryPages, factoryWork, FACTORY_SOURCES } from "../i18n/factory";
+import FactoryWork from "../components/FactoryWork.astro";
 import FactorySources from "../components/FactorySources.astro";
 import islandPic from "../assets/pictures/factory/factory-island.png";
-import shopPic from "../assets/pictures/factory/factory-shop.png";
+import shopPic from "../assets/pictures/factory/factory-shop-live.webp";
 
 interface Props {
   locale: Locale;
@@ -18,7 +21,10 @@ interface Props {
 const { locale } = Astro.props;
 const f = factoryPages(locale);
 const o = f.overview;
+const w = factoryWork(locale);
 const go = (to: string) => localizePath(to, locale);
+// the zones' numbers on the plan (their middles, % of the picture)
+const PINS = [[58, 72], [34.5, 63], [54, 33], [73.5, 33], [90, 43], [15.3, 41], [17.5, 73]];
 const demoUrl = demoLink(locale, "factory");
 ---
 <Site locale={locale} path="/solutions/factory/" title={o.title} description={o.description} ogImage={islandPic}>
@@ -28,11 +34,12 @@ const demoUrl = demoLink(locale, "factory");
         <div class="eyebrow"><a class="title-link" href={go("/solutions/")}>{o.eyebrow}</a></div>
         <h1>{o.title}</h1>
         <p class="lead">{o.lead}</p>
+        <p class="demo-note">{w.demo.short}</p>
         <nav class="toc" aria-label={o.title}>
           <a href="#route">{o.toc.route}</a>
           <a href="#live">{o.toc.live}</a>
+          {(["split", "people", "relay", "call", "stop", "details"] as const).map((k) => <a href={`#${k}`}>{w.toc[k]}</a>)}
           <a href="#pages">{o.toc.pages}</a>
-          <a href="#people">{o.toc.people}</a>
         </nav>
       </div>
       <Image src={islandPic} alt={picAlt(locale, "factory-island")} widths={[440, 880]} sizes="(max-width: 900px) 80vw, 440px" class="hero-pic" loading="eager" />
@@ -47,7 +54,10 @@ const demoUrl = demoLink(locale, "factory");
         <h2>{o.route.title}</h2>
         <p class="lead">{o.route.lead}</p>
       </div>
-      <Image src={shopPic} alt={o.route.picAlt} widths={[800, 1400, 2000]} sizes="(max-width: 1200px) 95vw, 1160px" class="wide-pic" />
+      <div class="plan">
+        <Image src={shopPic} alt={o.route.picAlt} widths={[800, 1400, 2000]} sizes="(max-width: 1200px) 95vw, 1160px" class="wide-pic" />
+        {PINS.map(([x, y], i) => <span class="pin" aria-hidden="true" style={`left:${x}%;top:${y}%`}>{i + 1}</span>)}
+      </div>
       <ol class="zones">
         {o.route.zones.map((z) => (
           <li class="card">
@@ -68,9 +78,24 @@ const demoUrl = demoLink(locale, "factory");
         <h2>{o.live.title}</h2>
         {o.live.text.map((x) => <p class="plain">{x}</p>)}
       </div>
+      <div class="walk-head"><h3>{w.walk.title}</h3><p class="plain">{w.walk.lead}</p></div>
+      <ol class="walk">
+        {w.walk.steps.map((x) => (
+          <li>
+            <span class="pin">{x.at}</span>
+            <div><h4>{x.title} {(["person", "system"] as const).filter((k) => x.who === k || x.who === "both").map((k) => <span class:list={["who", k]}>{w.relay.who[k]}</span>)}</h4><p>{x.text}</p></div>
+          </li>
+        ))}
+      </ol>
+      <p class="plain">{w.walk.behind}</p>
+      <p class="reading">{w.walk.reading}</p>
+      <div class="card simulated"><h3>{w.demo.title}</h3><p>{w.demo.text}</p></div>
       <div class="actions"><a class="btn btn-primary" href={demoUrl}>{o.live.demo}</a></div>
     </div>
   </section>
+
+  <!-- the article: people, the system and the AI -->
+  <FactoryWork locale={locale} />
 
   <!-- the automation and its economics - their own pages -->
   <section id="pages" class="blueprint section top">
@@ -92,26 +117,21 @@ const demoUrl = demoLink(locale, "factory");
     </div>
   </section>
 
-  <!-- people -->
-  <section id="people" class="section top">
-    <div class="wrap stack">
-      <div class="head">
-        <div class="eyebrow">{o.people.eyebrow}</div>
-        <h2>{o.people.title}</h2>
-        <p class="lead">{o.people.lead}</p>
-      </div>
-      <ul class="checks">{o.people.points.map((x) => <li>{x}</li>)}</ul>
-      <FactorySources title={f.common.sources} items={FACTORY_SOURCES.overview} />
-    </div>
+  <section class="section top">
+    <div class="wrap"><FactorySources title={f.common.sources} items={FACTORY_SOURCES.overview} /></div>
   </section>
 </Site>
 
 <style>
   .page-hero { padding: 64px 0; }
-  .hero-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
-  .hero-text { flex: 1 1 520px; display: flex; flex-direction: column; gap: 16px; }
+  .hero-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; gap: 32px; }
+  .hero-text { display: flex; flex-direction: column; gap: 16px; }
   :global(.hero-pic) { width: 100%; max-width: 440px; height: auto; border-radius: var(--radius); }
   :global(.wide-pic) { display: block; width: 100%; height: auto; }
+  .demo-note { margin: 0; padding-left: 14px; border-left: 4px solid var(--amber); }
+  .simulated { border-left: 4px solid var(--amber); }
+  .simulated h3, .simulated p { margin: 0; }
+  .simulated p { line-height: 1.6; }
   .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
   .toc a { padding: 6px 14px; border: 1px solid var(--line-dark-strong); border-radius: 999px; text-decoration: none; color: var(--soft-on-dark); font-size: 15px; }
   @media (hover: hover) { .toc a:hover { color: var(--amber); border-color: var(--amber); } }
@@ -128,8 +148,20 @@ const demoUrl = demoLink(locale, "factory");
   .batch { margin: 0; font-size: 18px; }
   .two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
   .more { border-left: 4px solid var(--amber); }
-  .checks { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 32px; font-size: 16px; line-height: 1.6; }
-  .checks li { position: relative; padding-left: 22px; }
-  .checks li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--amber); }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 900px) { .hero-row { grid-template-columns: minmax(0, 1fr); } }
+  .plan { position: relative; }
+  .pin { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--amber); color: var(--ink); font-weight: 700; }
+  .plan .pin { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 3px rgba(11, 15, 20, 0.55); }
+  .walk-head { display: flex; flex-direction: column; gap: 10px; }
+  .walk-head h3 { margin: 0; font-size: 26px; }
+  .walk { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px 40px; }
+  .walk li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 16px; }
+  .walk h4 { margin: 0; font-size: 18px; line-height: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
+  .walk p { margin: 2px 0 0; line-height: 1.6; }
+  .who { padding: 1px 10px; border-radius: 99px; color: #fff; font-size: 13px; line-height: 1.6; font-weight: 600; }
+  .who.person { background: #2a7d36; }
+  .who.system { background: #007a6e; }
+  .reading { margin: 0; padding-left: 16px; border-left: 4px solid var(--amber); line-height: 1.6; }
+  @media (max-width: 700px) { .plan .pin { width: 20px; height: 20px; font-size: 12px; box-shadow: 0 0 0 1px rgba(11, 15, 20, 0.55); } }
 </style>

@@ -126,7 +126,7 @@ export const es: CostsContent = {
   ],
   proof: {
     eyebrow: "La prueba",
-    title: "Un mes en la demo: 22 636 € sin el sistema, 11 609 € pagados",
+    title: "Un mes en la demo: 42 649 € sin el sistema, 20 771 € pagados",
     lead: "El Energy Ledger desglosa cada día: de lo que la energía habría costado sin el sistema a lo que se pagó de verdad. El sitio de la demo - una casa, un edificio de oficinas, un taller y un hangar - en septiembre:",
     steps: { without: "Sin el sistema", heatPumps: "Bombas de calor", storage: "Almacén de calor", own: "Energía propia", sales: "Ventas", paid: "Pagado" },
     hints: {

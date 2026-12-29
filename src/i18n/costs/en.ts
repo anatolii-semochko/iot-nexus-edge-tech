@@ -126,7 +126,7 @@ export const en: CostsContent = {
   ],
   proof: {
     eyebrow: "The proof",
-    title: "A month in the demo: €22,636 without the system, €11,609 paid",
+    title: "A month in the demo: €42,649 without the system, €20,771 paid",
     lead: "The Energy Ledger takes every day apart - from what the energy would have cost without the system to what was really paid. The demo's site - a house, an office building, a workshop and a hangar - in September:",
     steps: { without: "Without the system", heatPumps: "Heat pumps", storage: "Heat storage", own: "Own energy", sales: "Sales", paid: "Paid" },
     hints: {

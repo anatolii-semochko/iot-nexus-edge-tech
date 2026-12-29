@@ -26,17 +26,17 @@ const en = {
     audience: {
       eyebrow: "What Rasbora is",
       title: "Any equipment. Any interface. One control system.",
-      lead: "Rasbora takes a whole site under one control - sensors and relays, machines and lines, heating, energy and aquariums - whatever bus they speak, from a node that costs a few euros to industrial equipment. Control runs on site, without the internet; people and the AI see the same data and act within set limits.",
-      cards: [
-        { tag: "Platform", title: "One platform for any physical device", text: "No limit on the bus or the vendor - wired or wireless, the gateway layer was made open from day one: CAN runs the aquarium project, MQTT the network nodes, the next interface is a transport, not a rewrite. A small site starts on cheap STM32 and ESP32 nodes and a Raspberry Pi; the same core runs complex industrial processes.", more: "Capabilities" },
-        { tag: "Integrations and AI", title: "Connected to everything around it", text: "Weather, energy prices and tariffs, calendars - and the systems you already have: accounting, reports - and MCP and an API to drive the whole site from outside, as one smart node of a bigger system. A Dashboard for every role. An AI assistant from installation to everyday control and servicing, within the rights you give it.", more: "Integrations and AI" },
-        { tag: "Your equipment", title: "A system for your equipment", text: "Old machines get new control instead of being replaced: sensors, drives and relays on presses, compressors, machine tools and farm equipment, brought into one system - at a fraction of the cost of new equipment. Or an integrated site built from scratch.", more: "Your equipment" },
+      lead: "Rasbora is an open-source automation platform. It has everything it takes to control equipment: board designs and firmware for the nodes, the control software, a panel in the browser and an AI assistant. It runs on a computer right on site: a Raspberry Pi is enough, a plant takes an industrial server.",
+      body: [
+        "Sensors, relays, meters, pumps and machines connect to that computer over CAN, Modbus, MQTT and other buses. Rasbora reads their data, keeps the history and decides every second what to switch on and what to switch off: charge the battery while power is cheap, hold the aquarium's temperature, take parts through a production line.",
+        "You see all of it in a browser or on a phone and can step in at any moment. The AI assistant explains what is going on and suggests changes, but acts only within the limits you set. The control itself runs without the internet.",
+        "Rasbora is neither a finished device nor a cloud service. It is the base for a system of your own: for a house, an aquarium, a greenhouse or a workshop. You can start with one sensor, or with no hardware at all, on the simulator.",
       ],
       facts: [
         "[STM32](/hardware/stm32/) / [ESP32](/hardware/esp32/) nodes, a [Raspberry Pi](/hardware/raspberry-pi/) or an [industrial server](/hardware/raspberry-pi/#server)",
         "[One stack from the node firmware to the AI](/platform/)",
         "[{n} device and process packages](/library/)",
-        "A [live demo](demo:home): [energy](demo:energy), [heating](demo:heating), [aquariums](demo:aquariums)",
+        "A [live demo](demo:home): [energy](demo:energy), [heating](demo:heating), [aquariums](demo:aquariums), [metal shop](demo:factory)",
         "4 languages",
       ],
       why: "Why Rasbora",
@@ -46,26 +46,6 @@ const en = {
     platformTitle: "Six layers, each with one job",
     platformLead: "The layers are isolated from each other: a new bus doesn't touch the processes, a new sensor doesn't touch the interface - and a package passes through all of them as one piece. That is what keeps a complex system simple.",
     platformAlt: "Six layers as steps: the nodes and devices, the gateway, the model, the bus and the history, the processes, the people and the AI",
-    layers: [
-      { tag: "01 / Field", title: "Simple devices, cheap nodes", text: "STM32 and ESP32 nodes with our own firmware, on CAN and MQTT. A sensor, a relay or a pump needs no controller of its own - the node serves it." },
-      { tag: "02 / Gateway", title: "Any device, one way in", text: "EdgeX Foundry and our own device-service. The outside sources come in here too: prices, weather, calendars. The next bus is a package, not a rewrite." },
-      {
-        tag: "03 / Model",
-        title: "The site as a model",
-        text: "Nodes, devices, processes and their groups. Any device can be real or simulated, switched live. A forbidden state is rejected before the command reaches the hardware.",
-      },
-      { tag: "04 / Bus and history", title: "A mirror of the physical buses", text: "Every value and every command travels one bus and shows on screen at once. The history and the logs remember what happened and who did it." },
-      {
-        tag: "05 / Processes",
-        title: "Control that doesn't wait for a person",
-        text: "Control loops, schedules and safety rules run on site, without the internet. No command can break a safety rule - not a person's, not the AI's.",
-      },
-      {
-        tag: "06 / People and AI",
-        title: "Everyone looks at the same data",
-        text: "A Dashboard per role, rights on every object, four languages. The AI assistant sees what the operator sees and acts only within what it is allowed.",
-      },
-    ],
     threadsTitle: "What every project gets out of the box",
     threads: [
       { title: "Savings you can prove", text: "Decisions against prices, forecasts and equipment wear - and a Ledger that shows every day what they saved." },
@@ -79,7 +59,7 @@ const en = {
       tag: "Energy - live in the demo",
       title: "Not \"charge the battery when the sun shines\"",
       text: "The grid, sun and wind, batteries and heat tanks are planned together - every fifteen minutes, against day-ahead prices and the weather forecast.",
-      figure: "€22,636 → €11,609",
+      figure: "€42,649 → €20,771",
       figureNote: "A month in the demo: what the energy would have cost without the system, and what was paid.",
       points: [
         { text: "A strategy for every kind of day - a working day, a weekend, a storm ahead", to: "#strategies" },
@@ -90,13 +70,12 @@ const en = {
     },
     slow: { eyebrow: "Slow processes, steered", title: "Results take weeks - control runs ahead", text: "A planted tank, beehives, a vertical farm, a paint line: what you do today shows only weeks later. A camera, computer vision, the AI and a plan for weeks ahead see a drift today - while it is still easy to correct.", more: "How slow processes are steered", alt: "A planted tank, beehives, a vertical farm and a paint line along a ribbon of weeks, a camera over each" },
     heating: {
-      tag: "Heating - live in the demo",
+      tag: "Heating",
       title: "Heat stored while it's cheap",
       text: "Heat pumps, tanks and rooms are planned together: the store fills when the price is low or the sun is out, and in the expensive hours the rooms live on it.",
     },
-    factory: { tag: "Metal shop - live in the demo", title: "A small factory, run to plan", text: "The CNC line, the anodizing baths, the oven and the chemistry on one plan: the orders, the quality control, the energy and the AI's view of the shop floor." },
     aquarium: {
-      tag: "Aquarium systems - live in the demo",
+      tag: "Aquarium systems",
       title: "Light counted in Wh per day",
       text: "Not brightness percentages but the amount of light the tank receives in a day; the spectrum and the curves are computed back from it. Alongside: CO2 by pH, dosing, water changes and calibration - a tank designed to run on its own for months.",
     },
@@ -475,17 +454,17 @@ const es: UiStrings = {
     audience: {
       eyebrow: "Qué es Rasbora",
       title: "Cualquier equipo. Cualquier interfaz. Un solo sistema de control.",
-      lead: "Rasbora pone todo un sitio bajo un solo control - sensores y relés, máquinas y líneas, calefacción, energía y acuarios - hablen el bus que hablen, desde un nodo de pocos euros hasta equipos industriales. El control corre en el sitio, sin internet; las personas y la IA ven los mismos datos y actúan dentro de límites fijados.",
-      cards: [
-        { tag: "Plataforma", title: "Una plataforma para cualquier dispositivo físico", text: "Sin límite de bus ni de fabricante - con cable o inalámbrico: la capa de pasarela se hizo abierta desde el primer día. CAN lleva el proyecto de acuarios, MQTT los nodos de red; la siguiente interfaz es un transporte, no una reescritura. Un sitio pequeño arranca con nodos STM32 y ESP32 baratos y una Raspberry Pi; el mismo núcleo lleva procesos industriales complejos.", more: "Capacidades" },
-        { tag: "Integraciones e IA", title: "Conectado con todo lo que lo rodea", text: "El tiempo, los precios y tarifas de la energía, los calendarios - y los sistemas que ya tiene: contabilidad, informes - y MCP y una API para manejar todo el sitio desde fuera, como un nodo inteligente de un sistema mayor. Un Dashboard para cada rol. Un asistente de IA desde la instalación hasta el control y el mantenimiento diarios, dentro de los permisos que usted le dé.", more: "Integraciones e IA" },
-        { tag: "Su equipo", title: "Un sistema para su equipo", text: "Las máquinas viejas reciben un control nuevo en lugar de sustituirse: sensores, accionamientos y relés en prensas, compresores, máquinas herramienta y maquinaria agrícola, reunidos en un solo sistema - por una fracción del precio de un equipo nuevo. O un sitio integrado desde cero.", more: "Su equipo" },
+      lead: "Rasbora es una plataforma de automatización de código abierto. Reúne todo lo necesario para controlar equipos: esquemas de placas y firmware para los nodos, el software de control, un panel en el navegador y un asistente de IA. Funciona en un ordenador en la propia instalación: basta una Raspberry Pi; para una fábrica, un servidor industrial.",
+      body: [
+        "A ese ordenador se conectan sensores, relés, contadores, bombas y máquinas por CAN, Modbus, MQTT y otros buses. Rasbora lee sus datos, guarda el historial y decide cada segundo qué encender y qué apagar: cargar la batería cuando la luz está barata, mantener la temperatura del acuario, llevar las piezas por una línea de producción.",
+        "Usted lo ve todo en el navegador o en el móvil y puede intervenir en cualquier momento. El asistente de IA explica qué ocurre y propone cambios, pero solo actúa dentro de los límites que usted fija. El control funciona sin internet.",
+        "Rasbora no es un aparato listo para usar ni un servicio en la nube. Es la base para montar su propio sistema: para una casa, un acuario, un invernadero o un taller. Se puede empezar con un solo sensor, o sin ningún equipo, en el simulador.",
       ],
       facts: [
         "Nodos [STM32](/hardware/stm32/) / [ESP32](/hardware/esp32/), una [Raspberry Pi](/hardware/raspberry-pi/) o un [servidor industrial](/hardware/raspberry-pi/#server)",
         "[Una sola pila del firmware del nodo a la IA](/platform/)",
         "[{n} paquetes de dispositivos y procesos](/library/)",
-        "Una [demo en vivo](demo:home): [energía](demo:energy), [calefacción](demo:heating), [acuarios](demo:aquariums)",
+        "Una [demo en vivo](demo:home): [energía](demo:energy), [calefacción](demo:heating), [acuarios](demo:aquariums), [taller de metal](demo:factory)",
         "4 idiomas",
       ],
       why: "Por qué Rasbora",
@@ -495,26 +474,6 @@ const es: UiStrings = {
     platformTitle: "Seis capas, cada una con su tarea",
     platformLead: "Las capas están aisladas entre sí: un bus nuevo no toca los procesos, un sensor nuevo no toca la interfaz, y un paquete atraviesa todas como una sola pieza. Eso es lo que mantiene simple un sistema complejo.",
     platformAlt: "Seis capas en escalones: los nodos y dispositivos, la pasarela, el modelo, el bus y el historial, los procesos, las personas y la IA",
-    layers: [
-      { tag: "01 / Campo", title: "Dispositivos simples, nodos baratos", text: "Nodos STM32 y ESP32 con nuestro propio firmware, en CAN y MQTT. Un sensor, un relé o una bomba no necesitan un controlador propio: el nodo los atiende." },
-      { tag: "02 / Pasarela", title: "Cualquier dispositivo, una sola entrada", text: "EdgeX Foundry y nuestro propio device-service. Por aquí entran también las fuentes externas: precios, tiempo, calendarios. El siguiente bus es un paquete, no una reescritura." },
-      {
-        tag: "03 / Modelo",
-        title: "La instalación como modelo",
-        text: "Nodos, dispositivos, procesos y sus grupos. Cualquier dispositivo puede ser real o simulado, con cambio en vivo. Un estado prohibido se rechaza antes de que la orden llegue al hardware.",
-      },
-      { tag: "04 / Bus e historial", title: "Un espejo de los buses físicos", text: "Cada valor y cada orden viajan por un bus y aparecen en pantalla al instante. El historial y los registros recuerdan qué pasó y quién lo hizo." },
-      {
-        tag: "05 / Procesos",
-        title: "Un control que no espera a nadie",
-        text: "Los lazos de control, los horarios y las reglas de seguridad funcionan en el sitio, sin internet. Ninguna orden puede romper una regla de seguridad: ni la de una persona ni la de la IA.",
-      },
-      {
-        tag: "06 / Personas e IA",
-        title: "Todos miran los mismos datos",
-        text: "Un Dashboard por rol, permisos en cada objeto, cuatro idiomas. El asistente de IA ve lo que ve el operador y actúa solo dentro de lo permitido.",
-      },
-    ],
     threadsTitle: "Lo que cada proyecto recibe de serie",
     threads: [
       { title: "Ahorro demostrable", text: "Decisiones según precios, previsiones y desgaste del equipo, y un Ledger que muestra cada día cuánto han ahorrado." },
@@ -528,7 +487,7 @@ const es: UiStrings = {
       tag: "Energía - en vivo en la demo",
       title: "No «carga la batería cuando brilla el sol»",
       text: "La red, el sol y el viento, las baterías y los depósitos de calor se planifican juntos, cada quince minutos, con los precios del día siguiente y la previsión del tiempo.",
-      figure: "22 636 € → 11 609 €",
+      figure: "42 649 € → 20 771 €",
       figureNote: "Un mes en la demo: lo que habría costado la energía sin el sistema y lo que se pagó.",
       points: [
         { text: "Una estrategia para cada tipo de día: laborable, fin de semana, tormenta a la vista", to: "#strategies" },
@@ -539,13 +498,12 @@ const es: UiStrings = {
     },
     slow: { eyebrow: "Procesos lentos, bajo control", title: "Resultados en semanas, control anticipado", text: "Un acuario plantado, colmenas, una granja vertical, una línea de pintura: lo que se hace hoy se ve semanas después. Una cámara, la visión artificial, la IA y un plan a semanas vista detectan la desviación hoy, cuando todavía es fácil corregirla.", more: "Cómo se dirigen los procesos lentos", alt: "Un acuario plantado, colmenas, una granja vertical y una línea de pintura a lo largo de una cinta de semanas, una cámara sobre cada uno" },
     heating: {
-      tag: "Calefacción - en vivo en la demo",
+      tag: "Calefacción",
       title: "Calor guardado mientras es barato",
       text: "Bombas de calor, depósitos y estancias se planifican juntos: el depósito se llena cuando el precio es bajo o hay sol, y en las horas caras las estancias viven de él.",
     },
-    factory: { tag: "Taller de metal - en vivo en la demo", title: "Una pequeña fábrica que sigue su plan", text: "La línea CNC, los baños de anodizado, el horno y la química en un solo plan: los pedidos, el control de calidad, la energía y la mirada de la IA sobre el taller." },
     aquarium: {
-      tag: "Sistemas de acuario - en vivo en la demo",
+      tag: "Sistemas de acuario",
       title: "Luz contada en Wh al día",
       text: "No porcentajes de brillo, sino la cantidad de luz que el acuario recibe en un día; el espectro y las curvas se calculan a partir de ella. Además: CO2 por pH, dosificación, cambios de agua y calibración: un acuario pensado para funcionar solo durante meses.",
     },
@@ -936,17 +894,17 @@ const de: UiStrings = {
     audience: {
       eyebrow: "Was Rasbora ist",
       title: "Jede Anlage. Jede Schnittstelle. Ein Steuerungssystem.",
-      lead: "Rasbora bringt eine ganze Anlage unter eine Steuerung - Sensoren und Relais, Maschinen und Linien, Heizung, Energie und Aquarien - egal welchen Bus sie sprechen, vom Knoten für ein paar Euro bis zur Industrieausrüstung. Die Steuerung läuft vor Ort, ohne Internet; Menschen und KI sehen dieselben Daten und handeln in festgelegten Grenzen.",
-      cards: [
-        { tag: "Plattform", title: "Eine Plattform für jedes physische Gerät", text: "Keine Grenze bei Bus oder Hersteller - kabelgebunden oder drahtlos: die Gateway-Schicht war vom ersten Tag an offen. CAN führt das Aquarienprojekt, MQTT die Netzwerkknoten; die nächste Schnittstelle ist ein Transport, kein Neuschreiben. Eine kleine Anlage startet mit günstigen STM32- und ESP32-Knoten und einem Raspberry Pi; derselbe Kern führt komplexe Industrieprozesse.", more: "Fähigkeiten" },
-        { tag: "Integrationen und KI", title: "Mit allem ringsum verbunden", text: "Wetter, Energiepreise und Tarife, Kalender - und die Systeme, die Sie schon haben: Buchhaltung, Berichte - und MCP und eine API, um die ganze Anlage von außen zu steuern, als intelligenten Knoten eines größeren Systems. Ein Dashboard für jede Rolle. Ein KI-Assistent von der Installation bis zur täglichen Steuerung und Wartung - in den Rechten, die Sie ihm geben.", more: "Integrationen und KI" },
-        { tag: "Ihre Ausrüstung", title: "Ein System für Ihre Ausrüstung", text: "Alte Maschinen bekommen eine neue Steuerung, statt ersetzt zu werden: Sensoren, Antriebe und Relais an Pressen, Kompressoren, Werkzeugmaschinen und Landtechnik, in einem System vereint - zu einem Bruchteil des Preises neuer Ausrüstung. Oder eine integrierte Anlage von Grund auf.", more: "Ihre Ausrüstung" },
+      lead: "Rasbora ist eine offene Automatisierungsplattform. Sie enthält alles, was man zum Steuern von Anlagen braucht: Schaltpläne und Firmware für die Knoten, die Steuerungssoftware, eine Oberfläche im Browser und einen KI-Assistenten. Sie läuft auf einem Rechner direkt vor Ort: Ein Raspberry Pi genügt, für ein Werk nimmt man einen Industrieserver.",
+      body: [
+        "An diesen Rechner werden Sensoren, Relais, Zähler, Pumpen und Maschinen angeschlossen, über CAN, Modbus, MQTT und andere Busse. Rasbora liest ihre Daten, speichert den Verlauf und entscheidet jede Sekunde, was ein- und was ausgeschaltet wird: die Batterie laden, wenn der Strom billig ist, die Temperatur im Aquarium halten, Teile durch eine Fertigungslinie führen.",
+        "Sie sehen das alles im Browser oder auf dem Handy und können jederzeit eingreifen. Der KI-Assistent erklärt, was gerade passiert, und schlägt Änderungen vor, handelt aber nur in den Grenzen, die Sie setzen. Die Steuerung selbst läuft auch ohne Internet.",
+        "Rasbora ist weder ein fertiges Gerät noch ein Cloud-Dienst. Sie ist die Grundlage für Ihr eigenes System: für ein Haus, ein Aquarium, ein Gewächshaus oder eine Werkstatt. Anfangen können Sie mit einem einzigen Sensor oder ganz ohne Hardware, im Simulator.",
       ],
       facts: [
         "[STM32](/hardware/stm32/)- / [ESP32](/hardware/esp32/)-Knoten, ein [Raspberry Pi](/hardware/raspberry-pi/) oder ein [Industrieserver](/hardware/raspberry-pi/#server)",
         "[Ein Stack von der Knoten-Firmware bis zur KI](/platform/)",
         "[{n} Geräte- und Prozesspakete](/library/)",
-        "Eine [Live-Demo](demo:home): [Energie](demo:energy), [Heizung](demo:heating), [Aquarien](demo:aquariums)",
+        "Eine [Live-Demo](demo:home): [Energie](demo:energy), [Heizung](demo:heating), [Aquarien](demo:aquariums), [Metallwerkstatt](demo:factory)",
         "4 Sprachen",
       ],
       why: "Warum Rasbora",
@@ -956,26 +914,6 @@ const de: UiStrings = {
     platformTitle: "Sechs Schichten, jede mit einer Aufgabe",
     platformLead: "Die Schichten sind voneinander isoliert: Ein neuer Bus berührt die Prozesse nicht, ein neuer Sensor nicht die Oberfläche - und ein Paket geht als Ganzes durch alle hindurch. Das hält ein komplexes System einfach.",
     platformAlt: "Sechs Schichten als Stufen: Knoten und Geräte, das Gateway, das Modell, der Bus und die Historie, die Prozesse, die Menschen und die KI",
-    layers: [
-      { tag: "01 / Feld", title: "Einfache Geräte, günstige Knoten", text: "STM32- und ESP32-Knoten mit unserer eigenen Firmware, an CAN und MQTT. Ein Sensor, ein Relais oder eine Pumpe braucht keinen eigenen Controller - der Knoten bedient sie." },
-      { tag: "02 / Gateway", title: "Jedes Gerät, ein Zugang", text: "EdgeX Foundry und unser eigener device-service. Auch die externen Quellen kommen hier herein: Preise, Wetter, Kalender. Der nächste Bus ist ein Paket, kein Umbau." },
-      {
-        tag: "03 / Modell",
-        title: "Die Anlage als Modell",
-        text: "Knoten, Geräte, Prozesse und ihre Gruppen. Jedes Gerät kann real oder simuliert sein, live umschaltbar. Ein verbotener Zustand wird abgelehnt, bevor der Befehl die Hardware erreicht.",
-      },
-      { tag: "04 / Bus und Historie", title: "Ein Spiegel der physischen Busse", text: "Jeder Wert und jeder Befehl läuft über einen Bus und erscheint sofort auf dem Bildschirm. Historie und Protokolle merken sich, was geschah und wer es tat." },
-      {
-        tag: "05 / Prozesse",
-        title: "Steuerung, die nicht auf einen Menschen wartet",
-        text: "Regelkreise, Zeitpläne und Sicherheitsregeln laufen vor Ort, ohne Internet. Kein Befehl kann eine Sicherheitsregel brechen - weder der eines Menschen noch der der KI.",
-      },
-      {
-        tag: "06 / Menschen und KI",
-        title: "Alle sehen dieselben Daten",
-        text: "Ein Dashboard je Rolle, Rechte auf jedem Objekt, vier Sprachen. Der KI-Assistent sieht, was der Bediener sieht, und handelt nur im erlaubten Rahmen.",
-      },
-    ],
     threadsTitle: "Was jedes Projekt von Haus aus bekommt",
     threads: [
       { title: "Einsparungen mit Beleg", text: "Entscheidungen nach Preisen, Prognosen und Verschleiß - und ein Ledger, das jeden Tag zeigt, was sie gespart haben." },
@@ -989,7 +927,7 @@ const de: UiStrings = {
       tag: "Energie - live in der Demo",
       title: "Nicht „Batterie laden, wenn die Sonne scheint“",
       text: "Netz, Sonne und Wind, Batterien und Wärmespeicher werden gemeinsam geplant - alle fünfzehn Minuten, mit den Day-Ahead-Preisen und der Wettervorhersage.",
-      figure: "22 636 € → 11 609 €",
+      figure: "42 649 € → 20 771 €",
       figureNote: "Ein Monat in der Demo: was die Energie ohne das System gekostet hätte und was bezahlt wurde.",
       points: [
         { text: "Eine Strategie für jede Art von Tag - Arbeitstag, Wochenende, Gewitter in Sicht", to: "#strategies" },
@@ -1000,13 +938,12 @@ const de: UiStrings = {
     },
     slow: { eyebrow: "Langsame Prozesse, gesteuert", title: "Ergebnis in Wochen - Steuerung vorausschauend", text: "Ein bepflanztes Aquarium, Bienenstöcke, eine vertikale Farm, eine Lackierlinie: Was man heute tut, zeigt sich erst Wochen später. Eine Kamera, Bildverarbeitung, die KI und ein Plan für Wochen erkennen eine Abweichung schon heute - solange sie sich noch leicht korrigieren lässt.", more: "Wie langsame Prozesse gesteuert werden", alt: "Ein bepflanztes Aquarium, Bienenstöcke, eine vertikale Farm und eine Lackierlinie entlang eines Wochenbands, über jedem eine Kamera" },
     heating: {
-      tag: "Heizung - live in der Demo",
+      tag: "Heizung",
       title: "Wärme speichern, solange sie billig ist",
       text: "Wärmepumpen, Speicher und Räume werden gemeinsam geplant: Der Speicher füllt sich, wenn der Preis niedrig ist oder die Sonne scheint, und in den teuren Stunden leben die Räume davon.",
     },
-    factory: { tag: "Metallwerkstatt - live in der Demo", title: "Eine kleine Fabrik nach Plan", text: "Die CNC-Linie, die Eloxalbäder, der Ofen und die Chemie in einem Plan: die Aufträge, die Qualitätskontrolle, die Energie und der Blick der KI auf die Halle." },
     aquarium: {
-      tag: "Aquariumsysteme - live in der Demo",
+      tag: "Aquariumsysteme",
       title: "Licht in Wh pro Tag gerechnet",
       text: "Keine Helligkeitsprozente, sondern die Lichtmenge, die das Becken am Tag bekommt; Spektrum und Kurven werden daraus berechnet. Dazu CO2 nach pH, Dosierung, Wasserwechsel und Kalibrierung - ein Becken, das monatelang allein läuft.",
     },
@@ -1392,17 +1329,17 @@ const uk: UiStrings = {
     audience: {
       eyebrow: "Що таке Rasbora",
       title: "Будь\u2011яке обладнання. Будь\u2011який інтерфейс. Одна система керування.",
-      lead: "Rasbora бере весь об'єкт під одне керування - датчики й реле, верстати й лінії, опалення, енергетику й акваріуми - якою б шиною вони не говорили, від вузла за кілька євро до промислового обладнання. Керування працює на місці, без інтернету; люди й ШІ бачать ті самі дані й діють у заданих межах.",
-      cards: [
-        { tag: "Платформа", title: "Одна платформа для будь-яких фізичних пристроїв", text: "Без обмежень за шиною чи виробником - дротові й бездротові: шар шлюзу від початку зроблено відкритим. CAN веде акваріумний проєкт, MQTT - мережеві вузли, наступний інтерфейс - це транспорт, а не переписування. Невеликий об'єкт стартує на дешевих вузлах STM32 і ESP32 та Raspberry Pi; те саме ядро веде складні промислові процеси.", more: "Можливості" },
-        { tag: "Інтеграції та ШІ", title: "Бачить усе, що діється довкола об'єкта", text: "Погода, ціни й тарифи на енергію, календарі - і системи, які у вас уже є: бухгалтерія, звітність - і MCP та API, щоб керувати всім об'єктом ззовні як одним розумним вузлом більшої системи. Dashboard для кожної ролі. ШІ-асистент від встановлення до щоденного керування й обслуговування - у межах прав, які ви дали.", more: "Інтеграції та ШІ" },
-        { tag: "Ваше обладнання", title: "Система підлаштовується під ваше обладнання", text: "Старе обладнання отримує нове керування замість заміни: датчики, приводи й реле на пресах, компресорах, верстатах і фермерській техніці, зведені в одну систему, - за частку ціни нового обладнання. Або інтегрований об'єкт з нуля.", more: "Ваше обладнання" },
+      lead: "Rasbora - відкрита платформа автоматизації. У ній є все, щоб керувати обладнанням: схеми плат і прошивки для вузлів, програми керування, панель у браузері та ШІ-асистент. Працює вона на комп'ютері прямо на об'єкті: вистачить Raspberry Pi, для заводу беруть промисловий сервер.",
+      body: [
+        "До цього комп'ютера під'єднують датчики, реле, лічильники, насоси й верстати: через CAN, Modbus, MQTT та інші шини. Rasbora читає їхні дані, зберігає історію і щосекунди вирішує, що ввімкнути, а що вимкнути: зарядити батарею, поки струм дешевий, втримати температуру в акваріумі, провести деталі виробничою лінією.",
+        "Ви бачите все це в браузері чи на телефоні й можете втрутитися будь-якої миті. ШІ-асистент пояснює, що відбувається, і пропонує зміни, але діє лише в межах, які задали ви. Саме керування працює й без інтернету.",
+        "Rasbora - не готовий прилад і не хмарний сервіс. Це основа, на якій ви збираєте власну систему: для будинку, акваріума, теплиці чи цеху. Почати можна з одного датчика або взагалі без обладнання, на симуляторі.",
       ],
       facts: [
         "Вузли [STM32](/hardware/stm32/) / [ESP32](/hardware/esp32/), [Raspberry Pi](/hardware/raspberry-pi/) або [промисловий сервер](/hardware/raspberry-pi/#server)",
         "[Один стек від прошивки вузла до ШІ](/platform/)",
         "[{n} пакетів пристроїв і процесів](/library/)",
-        "[Живе демо](demo:home): [енергетика](demo:energy), [опалення](demo:heating), [акваріуми](demo:aquariums)",
+        "[Живе демо](demo:home): [енергетика](demo:energy), [опалення](demo:heating), [акваріуми](demo:aquariums), [цех](demo:factory)",
         "4 мови",
       ],
       why: "Чому Rasbora",
@@ -1412,26 +1349,6 @@ const uk: UiStrings = {
     platformTitle: "Система складається з шести шарів, кожен зі своєю роботою",
     platformLead: "Шари ізольовані один від одного: нова шина не зачіпає процеси, новий датчик не зачіпає інтерфейс - а пакет проходить крізь усі шари одним цілим. Саме це тримає складну систему простою.",
     platformAlt: "Шість шарів сходинками: вузли й пристрої, шлюз, модель, шина й історія, процеси, люди й ШІ",
-    layers: [
-      { tag: "01 / Поле", title: "Простому пристрою вистачає дешевого вузла", text: "Вузли на STM32 і ESP32 з нашою прошивкою, на CAN і MQTT. Датчику, реле чи помпі не потрібен власний контролер - їх обслуговує вузол." },
-      { tag: "02 / Шлюз", title: "Будь-який пристрій заходить через один вхід", text: "EdgeX Foundry і наш власний device-service. Тут же входять зовнішні джерела: ціни, погода, календарі. Наступна шина - це пакет, а не переписування." },
-      {
-        tag: "03 / Модель",
-        title: "Об'єкт живе в системі як модель",
-        text: "Вузли, пристрої, процеси та їхні групи. Будь-який пристрій може бути реальним або симульованим, з перемиканням наживо. Заборонений стан відхиляється ще до того, як команда дійде до обладнання.",
-      },
-      { tag: "04 / Шина й історія", title: "Усе, що йде шинами, видно одразу", text: "Кожне значення й кожна команда йдуть однією шиною і одразу з'являються на екрані. Історія й журнали пам'ятають, що сталося і хто це зробив." },
-      {
-        tag: "05 / Процеси",
-        title: "Керування, що не чекає на людину",
-        text: "Контури керування, розклади й правила безпеки працюють на місці, без інтернету. Жодна команда не порушить правило безпеки - ні людини, ні ШІ.",
-      },
-      {
-        tag: "06 / Люди й ШІ",
-        title: "Усі дивляться на ті самі дані",
-        text: "Dashboard для кожної ролі, права на кожен об'єкт, чотири мови. ШІ-асистент бачить те саме, що й оператор, і діє лише в межах дозволеного.",
-      },
-    ],
     threadsTitle: "Що кожен проєкт отримує з коробки",
     threads: [
       { title: "Економія, підтверджена цифрами", text: "Рішення з огляду на ціни, прогнози й знос обладнання - і Ledger, який щодня показує, скільки це зекономило." },
@@ -1445,7 +1362,7 @@ const uk: UiStrings = {
       tag: "Енергетика - наживо в демо",
       title: "Не «заряджай батарею, коли світить сонце»",
       text: "Мережа, сонце й вітер, батареї й теплові баки плануються разом - щочверть години, з цінами на добу вперед і прогнозом погоди.",
-      figure: "€22 636 → €11 609",
+      figure: "€42 649 → €20 771",
       figureNote: "Місяць у демо: скільки коштувала б енергія без системи і скільки сплачено.",
       points: [
         { text: "Стратегія для кожного типу дня - робочого, вихідного, з грозою в прогнозі", to: "#strategies" },
@@ -1456,13 +1373,12 @@ const uk: UiStrings = {
     },
     slow: { eyebrow: "Керування повільними процесами", title: "Результат - через тижні, керування - на випередження", text: "Травник, вулики, вертикальна ферма, лінія фарбування: результат сьогоднішньої роботи видно лише за тижні. Камера, комп'ютерний зір, ШІ й план на тижні вперед помічають відхилення вже сьогодні - поки його легко виправити.", more: "Як керувати повільними процесами", alt: "Травник, вулики, вертикальна ферма й лінія фарбування вздовж стрічки тижнів, над кожним - камера" },
     heating: {
-      tag: "Опалення - наживо в демо",
+      tag: "Опалення",
       title: "Тепло запасається, коли воно дешеве",
       text: "Теплові помпи, баки й кімнати плануються разом: запас набирається, коли ціна низька або світить сонце, а в дорогі години кімнати живуть на ньому.",
     },
-    factory: { tag: "Металообробний цех - наживо в демо", title: "Невеликий завод, що працює за планом", text: "Лінія ЧПК, ванни анодування, піч і хімія в одному плані: замовлення, контроль якості, енергія і погляд ШІ на цех." },
     aquarium: {
-      tag: "Акваріумні системи - наживо в демо",
+      tag: "Акваріумні системи",
       title: "Світло, пораховане у Wh на добу",
       text: "Не відсотки яскравості, а кількість світла, яку акваріум отримує за день; спектр і криві обчислюються від неї. Поруч - CO2 за pH, дозування, підміни води й калібрування: акваріум, спроєктований місяцями жити сам.",
     },

@@ -14,7 +14,8 @@ import Site from "../layouts/Site.astro";
 import CompanyCards from "../components/CompanyCards.astro";
 import { aiControl } from "../i18n/ai-control";
 import { learning } from "../i18n/learning";
-import LinkBlocks from "../components/LinkBlocks.astro";
+import { homeBlocks } from "../i18n/home-blocks";
+import { DEFAULTS, compute } from "../data/factory-economics";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import { libraryItems } from "../lib/library";
@@ -22,8 +23,21 @@ import { OWNER, LICENSE_URL, AUTHOR_PROFILES } from "../lib/owner";
 import energyPic from "../assets/pictures/flows-island-3d.png";
 import heatingPic from "../assets/pictures/heating-seasons-3d.png";
 import aquariumPic from "../assets/pictures/autonomy-island-3d.png";
-import factoryPic from "../assets/pictures/factory/factory-island.png";
-import systemPic from "../assets/pictures/layers-stack-3d.png";
+import shopPic from "../assets/pictures/factory/factory-shop-live.webp";
+import layersPic from "../assets/pictures/home/layers.webp";
+import packagesPic from "../assets/pictures/home/packages.webp";
+import paybackPic from "../assets/pictures/home/payback.webp";
+import busPic from "../assets/pictures/capabilities-bus-3d.png";
+import hubPic from "../assets/pictures/integrations-hub-3d.png";
+import securityPic from "../assets/pictures/architectures/arch-security.webp";
+import savingPic from "../assets/pictures/learning/review.webp";
+import alonePic from "../assets/pictures/architectures/arch-standalone.webp";
+import twinPic from "../assets/platform/node-twin.webp";
+import scalePic from "../assets/pictures/capabilities-scale-3d.png";
+import loopPic from "../assets/pictures/learning/loop.webp";
+import gatesPic from "../assets/pictures/ai-control/gates.webp";
+import sizingPic from "../assets/pictures/sizing/curves.webp";
+import heatPlanPic from "../assets/pictures/sizing/heating.webp";
 import slowPic from "../assets/pictures/slow-panorama-3d.png";
 import industriesPic from "../assets/pictures/home-industries-3d.png";
 import RoleGlyph from "../components/architectures/RoleGlyph.astro";
@@ -42,18 +56,35 @@ const ROLE_KEYS: RoleKey[] = ["standalone", "controller", "supervised", "gateway
 // the demo - its page about this, in the role that opens it, in this page's language (lib/demo.ts)
 const demoUrl = demoLink(locale);
 const site = Astro.site?.href ?? "";
-// the Library teaser - the packages of the energy example first, then the heating and the AI
-const TEASER = ["process-energy-field", "process-energy-ledger", "process-heating-planner", "process-ai-analyzer"];
-const teaser = TEASER.map((slug) => libraryItems().find((i) => i.slug === slug)).filter((i) => i !== undefined);
 // a docs screenshot of the given theme (public/docs-screens, synced at build)
 const shot = (name: string, theme: "light" | "dark") => `/docs-screens/${name}-${theme}.webp`;
 // where each block leads (the page without the locale prefix)
 const go = (to: string) => localizePath(to, locale);
-// the six layers - their own sections on the Platform page, in the same order and numbering
-const layerLinks = ["/hardware/", "/platform/#gateway", "/platform/#model", "/platform/#bus", "/platform/#processes", "/platform/#people"];
-// the "what it is" cards' links: the capabilities, the integrations and the AI, your equipment
-const audienceLinks = [go("/capabilities/"), go("/integrations/"), go("/your-equipment/")];
-const threadLinks = ["/docs/modules/energy/ledger/", "/platform/#processes", "/platform/#model", "/docs/extending/"];
+// The links lead to the pages with the most to read and where to go on from, never straight into the docs (2026-12-29,
+// the user: a click from the home page must not end two clicks later in the documentation).
+// the six layers, in the order of the picture's six steps
+const layerLinks = ["/platform/#devices", "/protocols/", "/platform/#model", "/platform/#bus", "/processes/", "/ai-control/"];
+const b = homeBlocks(locale);
+const cards = [
+  { ...b.cards[0], to: "/protocols/", pic: busPic },
+  { ...b.cards[1], to: "/integrations/", pic: hubPic },
+  { ...b.cards[2], to: "/architectures/network-security/", pic: securityPic },
+];
+const threads = [
+  { to: "/solutions/energy-costs/#proof", pic: savingPic },
+  { to: "/architectures/standalone/", pic: alonePic },
+  { to: "/platform/#model", pic: twinPic },
+  { to: "/capabilities/#extend", pic: scalePic },
+];
+const calcs = [
+  { to: "/energy-sizing/#calculator", pic: sizingPic },
+  { to: "/heating-planning/#calculator", pic: heatPlanPic },
+  { to: "/solutions/factory/economics/#calculator", pic: paybackPic },
+];
+// the shop's figures - the ones its economics page counts
+const shop = compute(DEFAULTS);
+const nf = (v: number, d = 0) => new Intl.NumberFormat(locale, { maximumFractionDigits: d }).format(v);
+const shopText = (x: string) => x.replace("{freed}", nf(shop.savedH)).replace("{payback}", shop.paybackMonths === null ? "-" : nf(shop.paybackMonths, 0));
 
 const repoUrl = import.meta.env.PUBLIC_CORE_REPO_URL;
 const jsonLd = [
@@ -97,54 +128,57 @@ const jsonLd = [
           <div class="eyebrow">{h.audience.eyebrow}</div>
           <h2 class="audience-title">{h.audience.title}</h2>
           <p class="lead">{h.audience.lead}</p>
-          <div class="audience">
-            {h.audience.cards.map((c, i) => (
-              <a class="card link" href={audienceLinks[i] ?? go("/platform/")}>
-                <div class="tag">{c.tag}</div>
-                <h3>{c.title}</h3>
-                <p>{c.text}</p>
-                <span class="more">{c.more}</span>
-              </a>
-            ))}
-          </div>
+          {h.audience.body.map((t) => <p class="audience-body">{t}</p>)}
         </div>
         <div class="industries-side">
           <Image src={industriesPic} alt={h.audience.alt} widths={[680, 1064]} sizes="(max-width: 1000px) 92vw, 640px" class="pic industries-pic" />
         </div>
       </div>
+      <div class="audience">
+        {cards.map((c) => (
+          <a class="card link" href={go(c.to)}>
+            <Image src={c.pic} alt="" widths={[360, 720]} sizes="(max-width: 1000px) 92vw, 380px" class="card-pic" />
+            <div class="tag">{c.tag}</div>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+            <span class="more">{c.more}</span>
+          </a>
+        ))}
+      </div>
       <div class="facts">
         <ul>{h.audience.facts.map((f) => <li>{linkParts(f.replace("{n}", String(libraryItems().length)), locale).map((x) => (x.href ? <a href={x.href}>{x.text}</a> : x.text))}</li>)}</ul>
         <a class="more" href={go("/why/")}>{h.audience.why}</a>
       </div>
+      <CompanyCards locale={locale} />
     </div>
   </section>
 
   <!-- the platform -->
   <section class="blueprint section rule">
     <div class="wrap stack">
-      <div class="split">
-        <div class="head split-text">
-          <div class="eyebrow">{h.platformEyebrow}</div>
-          <h2><a class="title-link" href={go("/platform/")}>{h.platformTitle}</a></h2>
-          <p class="lead">{h.platformLead}</p>
-        </div>
-        <figure class="layers-fig">
-          <Image src={systemPic} alt={h.platformAlt} widths={[420, 840]} sizes="(max-width: 900px) 90vw, 480px" class="pic layers-pic" />
-        </figure>
+      <div class="head">
+        <div class="eyebrow">{h.platformEyebrow}</div>
+        <h2><a class="title-link" href={go("/platform/")}>{h.platformTitle}</a></h2>
+        <p class="lead">{h.platformLead}</p>
       </div>
-      <div class="grid-cards layers">
-        {h.layers.map((f, i) => (
-          <a class="card" href={go(layerLinks[i] ?? "/platform/")}>
-            <div class="tag">{f.tag}</div>
-            <h3>{f.title}</h3>
-            <p>{f.text}</p>
-          </a>
-        ))}
+      <!-- the picture's six steps stand over the six columns of the text (rendered so: `scene_layers_steps`) -->
+      <div class="steps">
+        <Image src={layersPic} alt={h.platformAlt} widths={[760, 1232, 2400]} sizes="(max-width: 1280px) 94vw, 1232px" class="steps-pic" />
+        <div class="layers">
+          {b.layers.map((f, i) => (
+            <a class="layer" href={go(layerLinks[i] ?? "/platform/")}>
+              <div class="tag">{f.tag}</div>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </a>
+          ))}
+        </div>
       </div>
       <h3 class="sub">{h.threadsTitle}</h3>
       <div class="threads">
         {h.threads.map((f, i) => (
-          <a class="thread block" href={go(threadLinks[i] ?? "/platform/")}>
+          <a class="thread block" href={go(threads[i]?.to ?? "/platform/")}>
+            {threads[i] && <Image src={threads[i].pic} alt="" widths={[260, 520]} sizes="(max-width: 560px) 60vw, 260px" class="thread-pic" />}
             <div class="thread-title">{f.title}</div>
             <p>{f.text}</p>
           </a>
@@ -188,35 +222,67 @@ const jsonLd = [
         </div>
         <Image src={energyPic} alt={picAlt(locale, "flows")} widths={[360, 720]} sizes="(max-width: 900px) 70vw, 400px" class="pic" />
       </div>
-      <LinkBlocks locale={locale} keys={["energy", "learning"]} />
+      <!-- the metal shop - the nearest example for an industrial company -->
+      <div class="card shop">
+        <a class="shop-view" href={go("/solutions/factory/")}><Image src={shopPic} alt={b.factory.alt} widths={[760, 1180, 2360]} sizes="(max-width: 1280px) 90vw, 1168px" class="panorama" /></a>
+        <div class="shop-text">
+          <div class="shop-col">
+            <div class="tag">{b.factory.tag}</div>
+            <h3 class="big"><a class="title-link" href={go("/solutions/factory/")}>{b.factory.title}</a></h3>
+            <p>{b.factory.text}</p>
+          </div>
+          <div class="shop-col">
+            <a class="shop-figure" href={go("/solutions/factory/economics/")}>{shopText(b.factory.figure)}</a>
+            <p class="figure-note">{shopText(b.factory.figureNote)}</p>
+            <ul class="proof-points">
+              <li><a href={go("/solutions/factory/automation/")}>{b.factory.points[0]}</a></li>
+              <li><a href={go("/solutions/factory/economics/")}>{b.factory.points[1]}</a></li>
+            </ul>
+            <div class="proof-ctas">
+              <a class="btn btn-primary" href={go("/solutions/factory/")}>{b.factory.more}</a>
+              <a class="btn btn-ghost" href={demoLink(locale, "factory")}>{b.factory.demo}</a>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="pair">
+        <!-- to the topic pages (2026-12-29, the user); the demo's button is there -->
         <a class="card" href={go("/heating-planning/")}>
-          <Image src={heatingPic} alt={picAlt(locale, "heating")} widths={[300, 600]} sizes="300px" class="pic small" />
+          <Image src={heatingPic} alt={picAlt(locale, "heating")} widths={[360, 720]} sizes="(max-width: 700px) 92vw, 260px" class="pair-pic" />
           <div class="tag">{h.heating.tag}</div>
           <h3>{h.heating.title}</h3>
           <p>{h.heating.text}</p>
         </a>
-        <a class="card" href={go("/solutions/aquarium/#light")}>
-          <Image src={aquariumPic} alt={picAlt(locale, "autonomy")} widths={[300, 600]} sizes="300px" class="pic small" />
+        <a class="card" href={go("/solutions/aquarium/")}>
+          <Image src={aquariumPic} alt={picAlt(locale, "autonomy")} widths={[360, 720]} sizes="(max-width: 700px) 92vw, 260px" class="pair-pic" />
           <div class="tag">{h.aquarium.tag}</div>
           <h3>{h.aquarium.title}</h3>
           <p>{h.aquarium.text}</p>
         </a>
-        <!-- the metal shop - the third of the solutions' big sections (2026-12-12: the home did not show it) -->
-        <a class="card" href={go("/solutions/factory/")}>
-          <Image src={factoryPic} alt={picAlt(locale, "factory-island")} widths={[300, 600]} sizes="300px" class="pic small" />
-          <div class="tag">{h.factory.tag}</div>
-          <h3>{h.factory.title}</h3>
-          <p>{h.factory.text}</p>
-        </a>
+      </div>
+      <!-- the calculators: a visitor's own figure -->
+      <div class="calcs">
+        <div class="head"><h3 class="big">{b.calcs.title}</h3><p class="lead">{b.calcs.lead}</p></div>
+        <div class="calc-row">
+          {b.calcs.items.map((x, i) => (
+            <a class="card link calc" href={go(calcs[i]!.to)}>
+              <Image src={calcs[i]!.pic} alt="" widths={[400, 800]} sizes="(max-width: 900px) 92vw, 400px" class="calc-pic" />
+              <span class="calc-text"><h3>{x.title}</h3><p>{x.text}</p></span>
+            </a>
+          ))}
+        </div>
       </div>
       <!-- slow processes and the other industries - one block: the article's teaser, the panorama, the list -->
       <div class="card proof slow">
+        <div class="slow-row">
+        <div class="shop-col">
         <div class="tag">{h.slow.eyebrow}</div>
         <a class="proof-title" href={go("/solutions/slow-processes/")}>{h.slow.title}</a>
         <p>{h.slow.text}</p>
         <a class="proof-more" href={go("/solutions/slow-processes/")}>{h.slow.more}</a>
-        <Image src={slowPic} alt={h.slow.alt} widths={[640, 1280]} sizes="(max-width: 1280px) 90vw, 1180px" class="panorama" />
+        </div>
+        <Image src={slowPic} alt={h.slow.alt} widths={[640, 1280]} sizes="(max-width: 1280px) 90vw, 700px" class="panorama" />
+        </div>
         <div class="industries">
           <div>
             <h3><a class="title-link" href={go("/solutions/#industries")}>{h.industriesTitle}</a></h3>
@@ -249,14 +315,20 @@ const jsonLd = [
         </dl>
         <a class="more-link" href={go("/learning-from-data/")}>{learning(locale).more}</a>
       </div>
-      <a class="shot-link split-img" href={go("/docs/modules/energy/ledger/")}><img src={shot("energy-ledger", "light")} {...sizeOf(shot("energy-ledger", "light"))} alt={h.ledgerAlt} class="shot" loading="lazy" /></a>
+      <a class="shot-link split-img scene-shot" href={go("/learning-from-data/")}>
+        <Image src={loopPic} alt="" widths={[600, 1200]} sizes="(max-width: 1100px) 92vw, 600px" class="scene" />
+        <img src={shot("energy-ledger-month", "light")} {...sizeOf(shot("energy-ledger-month", "light"))} alt={h.ledgerAlt} class="shot" loading="lazy" />
+      </a>
     </div>
   </section>
 
   <!-- the AI -->
   <section class="section">
     <div class="wrap split">
-      <a class="shot-link split-img" href={go("/docs/ai/")}><img src={shot("ai-assistant", "light")} {...sizeOf(shot("ai-assistant", "light"))} alt={h.shots.assistant} class="shot" loading="lazy" /></a>
+      <a class="shot-link split-img scene-shot" href={go("/ai-control/")}>
+        <Image src={gatesPic} alt="" widths={[600, 1200]} sizes="(max-width: 1100px) 92vw, 600px" class="scene" />
+        <img src={shot("ai-assistant", "light")} {...sizeOf(shot("ai-assistant", "light"))} alt={h.shots.assistant} class="shot" loading="lazy" />
+      </a>
       <div class="split-text">
         <div class="eyebrow">{h.aiEyebrow}</div>
         <h2><a class="title-link" href={go("/ai-control/")}>{h.aiTitle}</a></h2>
@@ -267,32 +339,17 @@ const jsonLd = [
     </div>
   </section>
 
-  <!-- the Library -->
-  <section class="section white">
-    <div class="wrap stack">
-      <div class="row bar-head">
-        <div>
-          <div class="eyebrow">{h.libraryEyebrow}</div>
-          <h2><a class="title-link" href={go("/library/")}>{h.libraryTitle}</a></h2>
-          <p class="lead">{h.libraryLead}</p>
-        </div>
-        <a class="more" href={localizePath("/library/", locale)}>{s.cta.library}</a>
-      </div>
-      <div class="grid-cards">
-        {teaser.map((i) => (
-          <a class="card link" href={localizePath(`/library/${i.slug}/`, locale)}>
-            <div class="tag">{i.kind}</div>
-            <h3>{i.name}</h3>
-            <p>{i.description}</p>
-          </a>
-        ))}
+  <!-- the Library: one row -->
+  <section class="section white library-sec">
+    <div class="wrap library-row">
+      <Image src={packagesPic} alt="" widths={[420, 840]} sizes="(max-width: 900px) 80vw, 420px" class="library-pic" />
+      <div class="head">
+        <div class="eyebrow">{h.libraryEyebrow}</div>
+        <h2><a class="title-link" href={go("/library/")}>{h.libraryTitle}</a></h2>
+        <p class="lead">{h.libraryLead}</p>
+        <a class="more" href={go("/library/")}>{s.cta.library}</a>
       </div>
     </div>
-  </section>
-
-  <!-- the two audience pages: the makers, the renovators -->
-  <section id="companies" class="section companies-sec">
-    <div class="wrap stack"><CompanyCards locale={locale} /></div>
   </section>
 
   <!-- the open core and the demo - the only call to action -->
@@ -323,16 +380,16 @@ const jsonLd = [
   .strip .side { flex: 0 0 280px; width: 280px; aspect-ratio: 3 / 4; opacity: 0.85; }
   @media (max-width: 1000px) { .strip .side { display: none; } }
   .rule { border-bottom: 1px solid var(--line); }
-  .companies-sec { padding: 48px 0; border-bottom: 1px solid var(--line); }
   .audience-sec { border-bottom: 1px solid var(--line); }
   .audience-title { margin: 0; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.25; }
-  /* the picture floats in the right column on a desktop, like the light chart on the aquarium page */
-  .audience-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .audience-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 48px; align-items: center; }
   @media (max-width: 1000px) { .audience-row { grid-template-columns: 1fr; } }
-  .industries-side { position: sticky; top: 24px; }
-  @media (max-width: 1000px) { .industries-side { position: static; max-width: 640px; margin: 0 auto; } }
+  @media (max-width: 1000px) { .industries-side { max-width: 480px; margin: 0 auto; } }
   .audience-text { display: flex; flex-direction: column; gap: 16px; }
-  .audience { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+  .audience-body { margin: 0; line-height: 1.65; }
+  .audience { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 900px) { .audience { grid-template-columns: minmax(0, 1fr); } }
+  :global(.card-pic) { display: block; width: 100%; height: 190px; object-fit: contain; margin-bottom: 6px; }
   .audience .card { gap: 6px; padding: 20px 24px; }
   .audience .card h3 { margin: 0; }
   /* the whole text - not clamped like the Library teaser's links */
@@ -343,7 +400,9 @@ const jsonLd = [
   /* a link - its arrow, no underline (the user, 2026-11-07: underlines overloaded the line) */
   .facts li a { color: var(--link); text-decoration: none; }
   .top { border-top: 1px solid var(--line); }
-  .stack { display: flex; flex-direction: column; gap: 40px; }
+  /* a long page: its sections a little closer than the site's other pages' */
+  .section { padding: 60px 0; }
+  .stack { display: flex; flex-direction: column; gap: 32px; }
   .head { display: flex; flex-direction: column; gap: 12px; }
   .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
   .bar-head > div { display: flex; flex-direction: column; gap: 12px; }
@@ -353,13 +412,26 @@ const jsonLd = [
   .split :global(.pic) { flex: 0 1 420px; }
   :global(.pic) { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; border-radius: var(--radius); }
   :global(.pic.small) { max-width: 220px; margin: 0 0 4px; }
-  /* six layers - two rows of three (the user, 2026-11-04: six, not five) */
-  .layers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  @media (max-width: 900px) { .layers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .layers { grid-template-columns: 1fr; } }
+  /* the six layers: six equal columns, each under its step of the picture */
+  .steps { display: flex; flex-direction: column; gap: 8px; }
+  :global(.steps-pic) { display: block; width: 100%; height: auto; }
+  .layers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .layer { display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 12px; border-top: 3px solid var(--amber); color: inherit; text-decoration: none; }
+  .layer .tag { font-size: 12px; }
+  .layer h3 { font-size: 17px; line-height: 1.3; }
+  .layer p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+  @media (hover: hover) { .layer:hover { color: inherit; background: var(--surface); } .layer:hover h3 { color: var(--link); } }
+  @media (max-width: 1000px) { .layers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 0; } }
+  @media (max-width: 560px) { .layers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .layer { padding: 12px 10px; } }
   .sub { font-size: 24px; }
   .threads { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
-  .thread { border-left: 3px solid var(--amber); padding-left: 16px; }
+  .thread { display: flex; flex-direction: column; }
+  :global(.thread-pic) { display: block; width: 100%; height: 130px; object-fit: contain; object-position: left bottom; margin-bottom: 12px; }
+  @media (max-width: 560px) {
+    .thread { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 16px; align-content: center; }
+    .thread > :global(*) { grid-column: 2; }
+    :global(.thread-pic) { grid-column: 1; grid-row: 1 / span 2; align-self: center; height: 72px; margin: 0; object-position: center; }
+  }
   /* the Architectures block-link: the text, the five roles' schemes, the arrow (moves on hover - transform only) */
   .arch { display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; gap: 24px; align-items: center; padding: 22px 24px; border: 1px solid color-mix(in srgb, var(--link) 35%, var(--line)); border-radius: var(--radius); background: var(--surface); text-decoration: none; color: inherit; }
   @media (hover: hover) { .arch:hover { border-color: var(--link); color: inherit; } }
@@ -399,16 +471,52 @@ const jsonLd = [
   .proof :global(.panorama) { display: block; width: 100%; height: auto; margin: 8px 0; }
   .proof .industries { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; border-top: 1px solid rgba(255, 255, 255, 0.25); padding-top: 20px; }
   .proof .chips li { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.35); color: var(--text-on-dark); }
-  .split :global(.layers-pic) { flex: 0 1 480px; max-width: 480px; }
-  .layers-fig { position: relative; flex: 0 1 480px; max-width: 480px; margin: 0; }
-  .layers-fig :global(.layers-pic) { max-width: 100%; }
   .proof .tag { color: var(--amber); }
   .proof-title, .proof a.proof-title { font-family: var(--mono); font-size: clamp(30px, 5vw, 52px); font-weight: 700; color: var(--amber); letter-spacing: -0.01em; text-decoration: none; }
   .proof p { margin: 0; color: var(--text-on-dark); font-size: 17px; line-height: 1.6; }
   .proof a.proof-more { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 9px 16px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.55); font-weight: 600; color: var(--text-on-dark); }
   .proof .industries h3 a.title-link::after { content: " \2192"; }
-  .proof.slow .proof-title { font-family: var(--sans, inherit); font-size: clamp(26px, 3.6vw, 40px); }
-  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .proof.slow .proof-title { font-family: var(--sans, inherit); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.25; }
+  /* the shop: its picture on the block's whole width; a light card - the block above is blue, two dark ones in a row
+     read heavy (2026-12-30, the user) */
+  .shop { gap: 12px; padding: 20px 32px 28px; }
+  .shop a { text-decoration: none; }
+  .shop :global(.panorama) { display: block; width: 100%; height: auto; margin: 8px 0; }
+  .shop p { font-size: 17px; line-height: 1.6; color: #2b3846; }
+  .shop .figure-note { font-size: 15px; color: var(--muted); }
+  .shop .proof-points a { background: var(--paper); border-color: var(--line); color: var(--text); }
+  .shop .proof-points a::after { color: var(--amber-on-light); }
+  @media (hover: hover) { .shop .title-link:hover { color: var(--link); } .shop .proof-points a:hover { background: var(--paper); border-color: var(--link); color: var(--link); } }
+  .shop .btn-ghost { border-color: var(--ink); color: var(--ink); }
+  .shop-view { display: block; }
+  .shop-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; }
+  @media (max-width: 900px) { .shop-text { grid-template-columns: minmax(0, 1fr); } }
+  .shop-col { display: flex; flex-direction: column; gap: 12px; }
+  .shop a.shop-figure { font-family: var(--mono); font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; line-height: 1.25; color: var(--amber-on-light); }
+  .slow-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: center; }
+  @media (max-width: 900px) { .slow-row { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+  .proof.slow { padding: 28px 32px; }
+  .calcs { display: flex; flex-direction: column; gap: 20px; }
+  .calc-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 900px) { .calc-row { grid-template-columns: minmax(0, 1fr); } }
+  .calc { padding: 0; overflow: hidden; gap: 0; }
+  :global(.calc-pic) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .calc-text { display: flex; flex-direction: column; gap: 6px; padding: 16px 20px 20px; }
+  .calc-text h3::after { content: " \2192"; color: var(--amber-on-light); }
+  .scene-shot { display: flex; flex-direction: column; }
+  :global(.scene) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); }
+  /* the screen laid over the scene's lower edge */
+  .scene-shot .shot { width: 88%; margin: -72px auto 0; position: relative; }
+  @media (max-width: 600px) { .scene-shot .shot { width: 94%; margin-top: -32px; } }
+  .library-sec { padding: 48px 0; }
+  .library-row { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 48px; align-items: center; }
+  :global(.library-pic) { display: block; width: 100%; height: auto; }
+  @media (max-width: 900px) { .library-row { grid-template-columns: minmax(0, 1fr); gap: 20px; } :global(.library-pic) { max-width: 420px; } }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+  .pair .card { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 6px 20px; align-content: center; }
+  .pair .card > :global(:not(img)) { grid-column: 2; }
+  :global(.pair-pic) { display: block; grid-column: 1; grid-row: 1 / span 3; align-self: center; width: 100%; height: auto; border-radius: 10px; }
+  @media (max-width: 560px) { .pair .card { grid-template-columns: minmax(0, 1fr); } .pair .card > :global(:not(img)) { grid-column: 1; } :global(.pair-pic) { grid-row: auto; } }
   .industries { flex-direction: row; flex-wrap: wrap; gap: 32px; justify-content: space-between; }
   .industries > div { flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }

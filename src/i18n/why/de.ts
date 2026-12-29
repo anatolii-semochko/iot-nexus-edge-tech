@@ -89,7 +89,7 @@ export const de: WhyContent = {
     title: "Der Beweis läuft",
     cards: [
       { title: "Eine Live-Demo", text: "Eine Energieanlage, die Heizung eines Hauses und eines Büros, drei Aquarien - alles auf der Plattform, jetzt.", to: "demo" },
-      { title: "22 636 € → 11 609 €", text: "Ein Monat der Energieanlage in der Demo: was die Energie ohne das System gekostet hätte und was bezahlt wurde.", to: "/solutions/energy-costs/#proof" },
+      { title: "42 649 € → 20 771 €", text: "Ein Monat der Energieanlage in der Demo: was die Energie ohne das System gekostet hätte und was bezahlt wurde.", to: "/solutions/energy-costs/#proof" },
       { title: "Ein Aquarium, das monatelang läuft", text: "Licht nach Wh pro Tag, CO2 nach pH, Dosierung und Wasserwechsel - das Aquarium pflegt das System, nicht das Gedächtnis.", to: "/solutions/aquarium/" },
       { title: "Dokumentiert", text: "Ein Benutzerhandbuch in vier Sprachen, eine Bibliothek von Paketen und ein MCP-Server für KI-Agenten.", to: "/docs/" },
     ],

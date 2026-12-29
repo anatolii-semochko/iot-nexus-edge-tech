@@ -4,6 +4,7 @@
 import CalcPage from "../components/CalcPage.astro";
 import HeatCalc from "../components/HeatCalc.astro";
 import type { Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
 import { heating } from "../i18n/heating";
 import { HEATING_SOURCES } from "../i18n/heating/sources";
 import hero from "../assets/pictures/sizing/heating.webp";
@@ -14,6 +15,6 @@ interface Props {
 const { locale } = Astro.props;
 const c = heating(locale);
 ---
-<CalcPage locale={locale} path="/heating-planning/" c={c} hero={hero} second="/docs/modules/heating/" related={["energy", "learning"]} sources={HEATING_SOURCES}>
+<CalcPage locale={locale} path="/heating-planning/" c={c} hero={hero} second="/docs/modules/heating/" demo={{ target: "heating", label: t(locale).cta.demoHeating }} related={["energy", "learning"]} sources={HEATING_SOURCES}>
   <HeatCalc locale={locale} t={c.calc} />
 </CalcPage>

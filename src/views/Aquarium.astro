@@ -10,6 +10,7 @@ import LightDayChart from "../components/LightDayChart.astro";
 import { Image } from "astro:assets";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
+import { demoLink } from "../lib/demo";
 import { aquarium, BUILD_SLUGS } from "../i18n/aquarium";
 import aquariumsPic from "../assets/pictures/aquariums-island-3d.png";
 import autonomyPic from "../assets/pictures/autonomy-island-3d.png";
@@ -60,6 +61,7 @@ const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fe
           <a href="#calibration">{a.calibration.eyebrow}</a>
           <a href={makers}>{a.toc.partners}</a>
         </nav>
+        <div class="actions"><a class="btn btn-primary" href={demoLink(locale, "aquarium")}>{t(locale).cta.demoAquarium}</a></div>
       </div>
       <Image src={aquariumsPic} alt={picAlt(locale, "aquariums")} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" />
     </div>

@@ -1,12 +1,14 @@
 ---
-// The audience pages as small cards low on the home page (2026-12-28, the user: the big ones at its top outweighed
-// the platform itself), the owners of equipment first (2026-12-29).
+// The audience pages as a compact row on the home page, right under "What Rasbora is" (2026-12-29, the user: the big
+// ones at its top outweighed the platform itself, low on the page nobody reached them): the owners of equipment first,
+// then the makers, the renovators and the integrators.
 import { Image } from "astro:assets";
 import { localizePath, type Locale } from "../i18n/config";
 import { companies } from "../i18n/companies";
-import makersPic from "../assets/pictures/aquariums-island-3d.png";
-import retrofit from "../assets/pictures/equipment-retrofit-3d.png";
-import gate from "../assets/pictures/renovators/gate.png";
+import ownersPic from "../assets/pictures/equipment-retrofit-3d.png";
+import makersPic from "../assets/pictures/home/makers.webp";
+import renovatorsPic from "../assets/pictures/home/renovators.webp";
+import integratorsPic from "../assets/pictures/home/integrators.webp";
 
 interface Props {
   locale: Locale;
@@ -14,28 +16,36 @@ interface Props {
 const { locale } = Astro.props;
 const c = companies(locale);
 const cards = [
-  { ...c.owners, to: "/your-equipment/", pic: retrofit },
+  { ...c.owners, to: "/your-equipment/", pic: ownersPic },
   { ...c.makers, to: "/solutions/aquarium/for-makers/", pic: makersPic },
-  { ...c.renovators, to: "/your-equipment/for-renovators/", pic: gate },
+  { ...c.renovators, to: "/your-equipment/for-renovators/", pic: renovatorsPic },
+  { ...c.integrators, to: "/architectures/", pic: integratorsPic },
 ];
 ---
-<h2 class="companies-title">{c.title}</h2>
-<div class="companies">
-  {cards.map((x) => (
-    <a class="card company" href={localizePath(x.to, locale)}>
-      <Image src={x.pic} alt="" widths={[180, 360]} sizes="180px" class="company-pic" />
-      <span class="company-text"><h3>{x.title}</h3><p>{x.text}</p></span>
-    </a>
-  ))}
+<div id="companies" class="companies-block">
+  <h2 class="companies-title">{c.title}</h2>
+  <div class="companies">
+    {cards.map((x) => (
+      <a class="card company" href={localizePath(x.to, locale)}>
+        <Image src={x.pic} alt="" widths={[280, 560]} sizes="(max-width: 560px) 40vw, 280px" class="company-pic" />
+        <span class="company-text"><h3>{x.title}</h3><p>{x.text}</p></span>
+      </a>
+    ))}
+  </div>
 </div>
 
 <style>
+  .companies-block { display: flex; flex-direction: column; gap: 18px; }
   .companies-title { margin: 0; font-size: 26px; }
-  .companies { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .company { flex-direction: row; align-items: center; gap: 18px; padding: 14px 18px 14px 14px; }
-  :global(.company-pic) { flex: 0 0 110px; width: 110px; height: 92px; object-fit: cover; border-radius: 8px; }
-  .company-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .companies { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .company { gap: 12px; padding: 16px 18px 18px; }
+  :global(.company-pic) { display: block; width: 100%; height: 132px; object-fit: contain; object-position: center bottom; }
+  .company-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .company h3 { font-size: 18px; }
-  @media (max-width: 1100px) { .companies { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 480px) { .company { gap: 14px; } :global(.company-pic) { flex-basis: 96px; width: 96px; height: 80px; } }
+  @media (max-width: 1100px) { .companies { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) {
+    .companies { grid-template-columns: minmax(0, 1fr); }
+    .company { flex-direction: row; align-items: center; gap: 14px; padding: 14px; }
+    :global(.company-pic) { flex: 0 0 104px; width: 104px; height: 80px; object-position: center; }
+  }
 </style>

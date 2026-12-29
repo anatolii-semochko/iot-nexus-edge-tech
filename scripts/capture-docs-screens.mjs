@@ -64,17 +64,23 @@ const only = process.argv.slice(2);
 const todo = only.length ? frames.filter((f) => only.includes(f.name)) : frames;
 if (!todo.length) throw new Error(`no such frame: ${only.join(", ")}`);
 
-// sign in once - the session cookie for every shot
-const login = await fetch(`${demoUrl}/api/auth/login`, {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ username: need("CAPTURE_DOCS_USER"), password: need("CAPTURE_DOCS_PASSWORD") }),
-});
-if (!login.ok) throw new Error(`sign-in failed: ${login.status}`);
-const cookie = login.headers.getSetCookie().map((c) => c.split(";")[0]).find((c) => c.startsWith("nexus_edge_session="));
+// sign in once - the session cookie for every shot; only guests' frames - no account needed (2026-12-29: the public
+// demo's own figures - CAPTURE_DEMO_URL set to it for the run)
+const signIn = todo.some((f) => !f.guest);
+let cookie = "";
+let before = null;
 const api = (p, init = {}) => fetch(`${demoUrl}/api${p}`, { ...init, headers: { "Content-Type": "application/json", Cookie: cookie, ...init.headers } });
-const before = (await (await api("/profile")).json()).language ?? null;
-await api("/profile", { method: "PATCH", body: JSON.stringify({ language: "en" }) });
+if (signIn) {
+  const login = await fetch(`${demoUrl}/api/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username: need("CAPTURE_DOCS_USER"), password: need("CAPTURE_DOCS_PASSWORD") }),
+  });
+  if (!login.ok) throw new Error(`sign-in failed: ${login.status}`);
+  cookie = login.headers.getSetCookie().map((c) => c.split(";")[0]).find((c) => c.startsWith("nexus_edge_session="));
+  before = (await (await api("/profile")).json()).language ?? null;
+  await api("/profile", { method: "PATCH", body: JSON.stringify({ language: "en" }) });
+}
 
 async function shoot(frame, theme) {
   const width = frame.width ?? (frame.phone ? 390 : 1440);
@@ -184,5 +190,5 @@ try {
       console.log(`${path.relative(core, out)} ${Math.round(fs.statSync(out).size / 1024)} KB`);
     }
 } finally {
-  await api("/profile", { method: "PATCH", body: JSON.stringify({ language: before }) });
+  if (signIn) await api("/profile", { method: "PATCH", body: JSON.stringify({ language: before }) });
 }

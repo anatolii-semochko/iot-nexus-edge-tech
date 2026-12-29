@@ -89,7 +89,7 @@ export const en: WhyContent = {
     title: "The proof is running",
     cards: [
       { title: "A live demo", text: "An energy site, heating for a house and an office, three aquariums - all on the platform, now.", to: "demo" },
-      { title: "€22,636 → €11,609", text: "A month of the energy site in the demo: what the energy would have cost without the system, and what was paid.", to: "/solutions/energy-costs/#proof" },
+      { title: "€42,649 → €20,771", text: "A month of the energy site in the demo: what the energy would have cost without the system, and what was paid.", to: "/solutions/energy-costs/#proof" },
       { title: "A tank that runs for months", text: "Light by Wh per day, CO2 by pH, dosing and water changes - the aquarium is serviced by the system, not by memory.", to: "/solutions/aquarium/" },
       { title: "Documented", text: "A user guide in four languages, a library of packages and an MCP server for AI agents.", to: "/docs/" },
     ],

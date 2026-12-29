@@ -126,7 +126,7 @@ export const de: CostsContent = {
   ],
   proof: {
     eyebrow: "Der Beweis",
-    title: "Ein Monat in der Demo: 22.636 € ohne das System, 11.609 € bezahlt",
+    title: "Ein Monat in der Demo: 42.649 € ohne das System, 20.771 € bezahlt",
     lead: "Der Energy Ledger zerlegt jeden Tag - von dem, was die Energie ohne das System gekostet hätte, bis zu dem, was wirklich bezahlt wurde. Der Standort der Demo - ein Haus, ein Bürogebäude, eine Werkstatt und ein Hangar - im September:",
     steps: { without: "Ohne das System", heatPumps: "Wärmepumpen", storage: "Wärmespeicher", own: "Eigene Energie", sales: "Verkauf", paid: "Bezahlt" },
     hints: {

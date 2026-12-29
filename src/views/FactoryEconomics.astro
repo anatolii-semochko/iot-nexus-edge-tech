@@ -4,6 +4,7 @@
 // Every figure comes from src/data/factory-economics.ts - the same the calculator counts with.
 import Site from "../layouts/Site.astro";
 import islandPic from "../assets/pictures/factory/factory-island.png";
+import LinkBlocks from "../components/LinkBlocks.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { calcLabels, factoryPages, FACTORY_SOURCES } from "../i18n/factory";
 import FactorySources from "../components/FactorySources.astro";
@@ -173,6 +174,7 @@ const profiles = (["small", "medium", "large"] as PresetKey[]).map((k) => ({ k, 
         <p class="plain">{e.calculator.lead}</p>
       </div>
       <FactoryCalculator locale={locale} />
+      <LinkBlocks locale={locale} keys={["energy", "learning"]} />
     </div>
   </section>
 

@@ -10,6 +10,8 @@ import { Image } from "astro:assets";
 import Site from "../layouts/Site.astro";
 import StackLine from "../components/StackLine.astro";
 import busPic from "../assets/pictures/bus-island-3d.png";
+import type { LinkBlock } from "../i18n/link-blocks";
+import LinkBlocks from "../components/LinkBlocks.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import type { ImageMetadata } from "astro";
@@ -34,6 +36,8 @@ const platPics = import.meta.glob<{ default: ImageMetadata }>("../assets/platfor
 const platPic = (name: string) => platPics[`../assets/platform/plat-${name}.webp`]?.default;
 const hw = hardware(locale);
 const n = p.node;
+// the topic pages under a layer they belong to
+const BLOCKS: Record<string, LinkBlock[] | undefined> = { gateway: ["protocols", "architectures"], processes: ["learning", "energy", "heating"], people: ["ai"] };
 ---
 <Site locale={locale} path="/platform/" title={p.title} description={pf.lead} ogImage={busPic}>
   <section class="dark page-hero">
@@ -152,6 +156,7 @@ const n = p.node;
           </a>
         )}
       </div>
+      {BLOCKS[x.id] && <div class="wrap blocks"><LinkBlocks locale={locale} keys={BLOCKS[x.id]!} /></div>}
     </section>
   ))}
 
@@ -242,6 +247,7 @@ const n = p.node;
   .journey-steps p { margin: 0; font-size: 15px; line-height: 1.6; }
   .journey-n { font-family: var(--mono); font-size: 13px; color: var(--amber-on-light); padding-top: 3px; }
   .split-text .plain { margin: 0; line-height: 1.7; }
+  .blocks { margin-top: 40px; }
   .pf-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
   .pf-links a { color: var(--link); text-decoration: none; font-weight: 600; }
   .stack-box { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }

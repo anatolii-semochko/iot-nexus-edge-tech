@@ -142,7 +142,6 @@ export const de: PlatformContent = {
       visual: "roles",
       alt: "Die Seite Rollen: was jede Rolle sehen und ändern darf",
       links: [
-        { label: "KI unter Kontrolle", to: "/ai-control/" },
         { label: "Integrationen und KI", to: "/integrations/" },
         { label: "Rollen in der Demo", to: "/docs/getting-started/roles/" },
         { label: "Der KI-Assistent in der Dokumentation", to: "/docs/ai/" },

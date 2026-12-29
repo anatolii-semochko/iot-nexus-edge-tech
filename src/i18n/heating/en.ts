@@ -1,0 +1,121 @@
+import type { HeatingContent } from "./types";
+
+export const en: HeatingContent = {
+  seoTitle: "Heating by plan: prices, weather, people - calculator",
+  description: "What a heating plan does better than a thermostat or a timetable: energy prices, the forecast, the sun, tanks and the warmth in the rooms. With a calculator.",
+  hero: {
+    eyebrow: "Heating planner",
+    title: "Heat stored while it's cheap",
+    lead: "A thermostat heats when it gets cold. A timetable heats when the clock says so. A plan looks a day ahead at prices, weather and people, and heats when it pays.",
+    facts: ["The same equipment, four ways to run it", "8736 real hours: a year of prices, sun and temperature", "It runs in your browser, no data leaves it"],
+    go: "To the calculator",
+    learn: "The heating module",
+    alt: "An island at night: a heat pump fills a tall tank, hot at the top and cool at the bottom, and the tank warms a house with lit windows. Above the island runs the price curve, its lowest stretch lit over the heat pump",
+  },
+  intro: {
+    eyebrow: "Where it starts",
+    title: "When you heat has a price too",
+    text: [
+      "Simple systems hold one temperature or follow a timetable. They don't know what energy costs right now, whether the sun will come out or whether anyone is coming in tomorrow. So they heat when heat is needed, and those are often the dearest hours.",
+      "But heat can be stored: in a tank of water and in the rooms themselves. Then you can make it in one hour and use it in another. What's left is to decide when, and that takes a plan.",
+    ],
+    cards: [
+      { title: "The grid", text: "On a market tariff the price changes every hour. Energy is usually cheaper at night and around noon, dearer in the morning and evening. The plan fills the store in the cheap hours." },
+      { title: "The air outside", text: "A heat pump takes most of its heat from the air and only the rest from the grid. The milder it is outside and the cooler the water in the system, the smaller that rest." },
+      { title: "The sun", text: "Spare solar energy at noon is worth little on the grid. In a tank it becomes the evening's heat." },
+      { title: "Tanks", text: "How much heat fits depends on the litres and on how hot the water may get. But hotter water costs the heat pump more, so overfilling a tank doesn't pay either." },
+      { title: "Rooms", text: "Walls, furniture and air hold heat as well. Let the temperature slip by half a degree in the dearest hour, and a 2000 m² office gives back more than two 800-litre tanks." },
+      { title: "People", text: "Empty rooms can be cooler, while people and computers add warmth of their own. What matters is when people arrive: by then it has to be warm." },
+    ],
+    halves: {
+      title: "Two approaches",
+      cards: [
+        { title: "A thermostat or a timetable", text: "It reacts to the temperature or the clock. Reliable, simple, and it needs no data. Prices and weather don't come into it." },
+        { title: "Rasbora's plan", text: "It takes the prices, the weather forecast, the expected sun, working hours, holidays and closed rooms. Every quarter of an hour it works out again how much heat to make now and how much to take from the store." },
+      ],
+      note: "The calculator below runs the same equipment through the same year in four ways. The only difference between them is the control.",
+    },
+  },
+  calcSection: {
+    title: "Calculator",
+    lead: "Start from the example closest to your site and put in your own numbers.",
+    note: "Equipment prices are rough, with installation and without grants. The cost of heating is the electricity for the heat pumps, averaged over the months of the year.",
+  },
+  calc: {
+    presetsLabel: "Example",
+    presets: { office: "Office", home: "Home", workshop: "Workshop" },
+    groups: { use: "Rooms", grid: "Grid", sun: "Sun", pump: "Heat pumps", tank: "Tanks" },
+    fields: {
+      profile: "When people are in", areaM2: "Heated area, m²", insulation: "Insulation", roomC: "Room temperature, °C",
+      setbackK: "Cooler when empty, by °C", marginK: "Allowed drop in the dear hours, °C",
+      tariff: "Tariff", extraCt: "Added to the market price, ct/kWh", buyCt: "Buying price, ct/kWh", sellCt: "Selling price, ct/kWh",
+      pumpCount: "How many", pumpKw: "Output of one, kW of heat", waterC: "Heating water, °C", pumpEurKw: "Price installed, € per kW", pumpYears: "Years in service",
+      tankCount: "How many", tankL: "Volume of one, l", tankMaxC: "Hottest water in the tank, °C", tankEurL: "Price installed, € per litre", tankYears: "Years in service",
+      sunKwp: "Panels, kW", otherKwh: "Other consumption a day, kWh", sunEurKwp: "Price installed, € per kW", sunYears: "Years in service",
+    },
+    profiles: { office: "Office, 7-19 on weekdays", workshop: "Workshop, 6-18 on weekdays", home: "Home: mornings, evenings, weekends", constant: "Round the clock" },
+    insulation: { new: "New building", renovated: "Insulated", old: "Old, not insulated" },
+    tariffs: { market: "Market price by the hour", fixed: "Fixed price" },
+    units: { tank: "l", pump: "kW", sun: "kW" },
+    total: "Total",
+    holds: "Holds {kwh} kWh",
+    failed: "The year's data couldn't be loaded. Reload the page.",
+    tiles: { simple: "Heating a month, simple control", plan: "Heating a month, planned", saving: "Saved in a year", air: "Of the heat comes from the air" },
+    over: "Hours a year when the heat pumps aren't enough and an electric heater helps: {h}.",
+    waysTitle: "Four ways to run it",
+    waysNote: "The first two are the simple ones; the totals use the cheaper of them. The plan's saving is cut by a fifth: that's our allowance for forecast errors.",
+    ways: { thermostat: "One temperature round the clock", timetable: "Timetable: cooler when empty", comfort: "\"Comfort\" plan: timetable and tanks", cost: "\"Least cost\" plan: the rooms' heat too" },
+    perMonth: "€ a month, the year's average",
+    chart: {
+      title: "How much to install?", axis: "What to change", saving: "Saves a month", cost: "Costs a month", net: "Difference",
+      best: "pays best", now: "yours", perMonth: "€ a month", table: "The same numbers as a table",
+    },
+    verdict: {
+      best: "About {size} {unit} pays best: {net} € a month over its own cost.",
+      even: "It only breaks even: the saving barely covers the cost. About {size} {unit} is the most that makes sense.",
+      more: "Even {size} {unit} pays. The limit here is space or money, not the benefit.",
+      none: "It doesn't pay at this price. It would start to below {price} € per {unit}.",
+    },
+  },
+  read: {
+    title: "How to read the result",
+    lead: "The bars compare the control, the chart compares the equipment.",
+    cards: [
+      { title: "The bars: the same equipment", text: "Only the control changes. In the office example the plan saves about 6% against the timetable. It isn't a fortune, but there is nothing to buy for it." },
+      { title: "The chart: different sizes", text: "The teal curve shows what a tank, a heat pump or panels bring in, the orange line what they cost. The best size is where the gap is widest." },
+      { title: "Heat pumps against a heater", text: "The heat pumps' curve shows the saving against plain electric heating. It climbs fast, then flattens: a pump bigger than the need adds nothing." },
+    ],
+  },
+  decides: {
+    eyebrow: "What decides",
+    title: "Where the money really is",
+    lead: "You can check each of these in the calculator, on the office example.",
+    cards: [
+      { title: "The water's temperature", text: "The biggest lever, and it's set at the design stage. If the rooms need water at 55 °C rather than 30 °C, heating costs nearly half as much again. This is where underfloor heating and large radiators earn their price." },
+      { title: "Half a degree in the rooms", text: "Tanks alone bring the office little. Let the plan drift by 0.5 °C, and the saving against the timetable goes from 1 to 6%. At 2 °C it reaches 12%, but people will notice that." },
+      { title: "Cooler nights don't always pay", text: "Give the office six heat pumps instead of eight. In the morning they can't warm the rooms in time, the electric heater steps in, and the timetable ends up dearer than one temperature round the clock." },
+      { title: "A tank needs a reason", text: "It earns on price swings and spare sun. On a fixed price and without panels, a bigger tank pays off neither in the office nor at home." },
+    ],
+  },
+  own: {
+    title: "How Rasbora does it",
+    lead: "In the demo the planner runs four heating systems: an office, a house, a hangar and a workshop.",
+    steps: [
+      { title: "It works out the need", text: "For every quarter of an hour ahead: each room's losses by the weather forecast, less the warmth of people and equipment. A holiday or a closed room only takes a note." },
+      { title: "It looks at prices and sun", text: "The plan of the whole site says when energy is cheap and when the panels will have some to spare. Heating gets its place there next to the batteries and the machines." },
+      { title: "It compares four strategies", text: "Least cost, gentle on the pumps, comfort, and sun. Pick one yourself, or let the system take the cheapest each time, or the balanced one that weighs money, wear and comfort." },
+      { title: "It carries out and corrects", text: "The pumps start one after another, tanks and rooms stay within their limits. When the weather or the price changes, the plan is worked out again. With no plan, ordinary control by the tank's temperature takes over." },
+    ],
+  },
+  honest: {
+    eyebrow: "Honestly",
+    title: "What isn't here",
+    cards: [
+      { title: "Your building", text: "Heat losses come from the area and three levels of insulation, the weather from Kassel. Sun through the windows isn't counted. A real project needs a heat loss calculation." },
+      { title: "Hot water and cooling", text: "The calculator covers heating only. Rasbora's planner itself can plan cooling too." },
+      { title: "A timetable for each room", text: "The planner knows working hours, holidays and rooms closed by a note. A weekly timetable for each room isn't there yet. The calculator uses one timetable for the whole site." },
+      { title: "Measured savings", text: "The demo's heating is simulated and these figures are calculated. For a sense of scale: in a field test by Purdue University, predictive control cut a house's heating energy by 19%. It was a different house in a colder climate." },
+    ],
+  },
+  sources: "Sources",
+};

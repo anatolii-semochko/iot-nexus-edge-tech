@@ -9,6 +9,7 @@ import Site from "../layouts/Site.astro";
 import costsPic from "../assets/pictures/flows-island-3d.png";
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import LinkBlocks from "../components/LinkBlocks.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { costs, PROOF_MONTH } from "../i18n/costs";
 import { demoLink } from "../lib/demo";
@@ -98,6 +99,7 @@ const savedPct = Math.round((1 - B.paid / B.without) * 100);
         {sec.quote && <p class="quote">{sec.quote}</p>}
         {sec.cards && <div class="grid-cards cards">{sec.cards.map((x) => <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>}
         {sec.id === "strategies" && <p class="more"><a class="title-link" href={go("/docs/modules/energy/strategies/")}>{c.cta.docs}</a></p>}
+        {sec.id === "strategies" && <LinkBlocks locale={locale} keys={["energy", "heating", "learning"]} />}
       </div>
     </section>
   ))}

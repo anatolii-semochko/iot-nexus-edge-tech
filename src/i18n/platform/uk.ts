@@ -142,7 +142,6 @@ export const uk: PlatformContent = {
       visual: "roles",
       alt: "Сторінка Ролі: що кожна роль може бачити й змінювати",
       links: [
-        { label: "ШІ під контролем", to: "/ai-control/" },
         { label: "Інтеграції та ШІ", to: "/integrations/" },
         { label: "Ролі в демо", to: "/docs/getting-started/roles/" },
         { label: "ШІ-асистент у документації", to: "/docs/ai/" },

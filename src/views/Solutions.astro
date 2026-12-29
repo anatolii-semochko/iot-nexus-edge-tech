@@ -6,6 +6,7 @@ import { picAlt } from "../i18n/picAlts";
 // statuses there), then the industries.
 import Site from "../layouts/Site.astro";
 import { demoLink } from "../lib/demo";
+import LinkBlocks from "../components/LinkBlocks.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import { aquarium } from "../i18n/aquarium";
@@ -103,6 +104,7 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
           </a>
         ))}
       </div>
+      <LinkBlocks locale={locale} keys={["energy", "heating", "learning"]} />
       <div class="shots">
         {p.energy.shots.map((x) => <a class="shot-link" href={go(shotLinks[x.name] ?? "/docs/modules/energy/")}><img src={shot(x.name, "light")} {...sizeOf(shot(x.name, "light"))} alt={x.alt} class="shot" loading="lazy" /></a>)}
       </div>

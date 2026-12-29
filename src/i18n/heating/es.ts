@@ -1,0 +1,121 @@
+import type { HeatingContent } from "./types";
+
+export const es: HeatingContent = {
+  seoTitle: "Calefacción con plan: precios, tiempo y personas",
+  description: "Qué hace mejor un plan de calefacción que un termostato o un horario: precios, previsión del tiempo, sol, depósitos y el calor de las estancias. Con calculadora.",
+  hero: {
+    eyebrow: "Plan de calefacción",
+    title: "Calor guardado mientras es barato",
+    lead: "El termostato calienta cuando hace frío. El horario, cuando toca. Un plan mira un día por delante los precios, el tiempo y las personas, y calienta cuando compensa.",
+    facts: ["El mismo equipo, cuatro formas de manejarlo", "8736 horas reales: precios, sol y temperatura de un año", "Se calcula en su navegador, ningún dato sale de él"],
+    go: "A la calculadora",
+    learn: "El módulo de calefacción",
+    alt: "Una isla de noche: una bomba de calor llena un depósito alto, caliente arriba y fresco abajo, que calienta una casa con las ventanas iluminadas. Sobre la isla pasa la curva del precio, con su tramo más bajo iluminado encima de la bomba",
+  },
+  intro: {
+    eyebrow: "Por dónde empieza todo",
+    title: "El momento de calentar también tiene precio",
+    text: [
+      "Los sistemas sencillos mantienen una temperatura o siguen un horario. No saben cuánto cuesta la energía ahora, si saldrá el sol ni si mañana vendrá alguien. Por eso calientan cuando hace falta, y suelen ser las horas más caras.",
+      "Pero el calor se puede guardar: en un depósito de agua y en las propias estancias. Así se produce en una hora y se gasta en otra. Queda decidir cuándo, y para eso hace falta un plan.",
+    ],
+    cards: [
+      { title: "La red", text: "Con tarifa de mercado el precio cambia cada hora. De noche y a mediodía la energía suele ser más barata; por la mañana y por la tarde, más cara. El plan llena la reserva en las horas baratas." },
+      { title: "El aire de fuera", text: "La bomba de calor toma del aire la mayor parte del calor y solo el resto de la red. Cuanto más suave es el tiempo y más fresca el agua del sistema, menor es ese resto." },
+      { title: "El sol", text: "A mediodía, la energía solar que sobra vale poco en la red. En un depósito se convierte en calor para la noche." },
+      { title: "Depósitos", text: "Cuánto calor cabe depende de los litros y de lo caliente que pueda estar el agua. Pero calentarla más le cuesta más a la bomba, así que llenar de más tampoco compensa." },
+      { title: "Estancias", text: "Las paredes, los muebles y el aire también guardan calor. Si se deja bajar medio grado en la hora más cara, una oficina de 2000 m² entrega más que dos depósitos de 800 litros." },
+      { title: "Personas", text: "Las estancias vacías pueden estar más frescas, y las personas y los ordenadores también calientan. Lo que importa es cuándo llega la gente: para entonces ya debe hacer calor." },
+    ],
+    halves: {
+      title: "Dos maneras",
+      cards: [
+        { title: "Termostato u horario", text: "Reacciona a la temperatura o al reloj. Es fiable, sencillo y no necesita datos. No tiene en cuenta ni el precio ni el tiempo." },
+        { title: "El plan de Rasbora", text: "Usa los precios, la previsión del tiempo, el sol esperado, el horario de trabajo, los festivos y las estancias cerradas. Cada cuarto de hora vuelve a calcular cuánto calor producir ahora y cuánto sacar de la reserva." },
+      ],
+      note: "La calculadora de abajo pasa el mismo equipo por el mismo año de cuatro formas. Lo único que cambia es el control.",
+    },
+  },
+  calcSection: {
+    title: "Calculadora",
+    lead: "Empiece por el ejemplo que más se parezca a su edificio y ponga sus números.",
+    note: "Los precios de los equipos son orientativos, con instalación y sin ayudas. El coste de la calefacción es la electricidad de las bombas de calor, en la media mensual del año.",
+  },
+  calc: {
+    presetsLabel: "Ejemplo",
+    presets: { office: "Oficina", home: "Casa", workshop: "Taller" },
+    groups: { use: "Estancias", grid: "Red", sun: "Sol", pump: "Bombas de calor", tank: "Depósitos" },
+    fields: {
+      profile: "Cuándo hay gente", areaM2: "Superficie calefactada, m²", insulation: "Aislamiento", roomC: "Temperatura interior, °C",
+      setbackK: "Más fresco sin gente, en °C", marginK: "Bajada permitida en horas caras, °C",
+      tariff: "Tarifa", extraCt: "Recargo sobre el precio de mercado, ct/kWh", buyCt: "Precio de compra, ct/kWh", sellCt: "Precio de venta, ct/kWh",
+      pumpCount: "Cantidad", pumpKw: "Potencia de cada una, kW de calor", waterC: "Agua de calefacción, °C", pumpEurKw: "Precio instalado, € por kW", pumpYears: "Años de servicio",
+      tankCount: "Cantidad", tankL: "Volumen de cada uno, l", tankMaxC: "Agua más caliente del depósito, °C", tankEurL: "Precio instalado, € por litro", tankYears: "Años de servicio",
+      sunKwp: "Paneles, kW", otherKwh: "Otro consumo al día, kWh", sunEurKwp: "Precio instalado, € por kW", sunYears: "Años de servicio",
+    },
+    profiles: { office: "Oficina, 7-19 laborables", workshop: "Taller, 6-18 laborables", home: "Casa: mañana, noche, fin de semana", constant: "Día y noche" },
+    insulation: { new: "Edificio nuevo", renovated: "Aislado", old: "Antiguo, sin aislar" },
+    tariffs: { market: "Precio de mercado por hora", fixed: "Precio fijo" },
+    units: { tank: "l", pump: "kW", sun: "kW" },
+    total: "Total",
+    holds: "Guarda {kwh} kWh",
+    failed: "No se han podido cargar los datos del año. Recargue la página.",
+    tiles: { simple: "Calefacción al mes, control sencillo", plan: "Calefacción al mes, con plan", saving: "Ahorro al año", air: "del calor viene del aire" },
+    over: "Horas al año en que las bombas de calor no bastan y ayuda una resistencia eléctrica: {h}.",
+    waysTitle: "Cuatro formas de manejarla",
+    waysNote: "Las dos primeras son las sencillas; se compara con la más barata. El ahorro del plan está rebajado en una quinta parte: es lo que reservamos para los errores de previsión.",
+    ways: { thermostat: "Una temperatura día y noche", timetable: "Horario: más fresco sin gente", comfort: "Plan «Confort»: horario y depósitos", cost: "Plan «Coste mínimo»: también el calor de las estancias" },
+    perMonth: "€ al mes, media del año",
+    chart: {
+      title: "¿Cuánto instalar?", axis: "Qué cambiar", saving: "Ahorra al mes", cost: "Cuesta al mes", net: "Diferencia",
+      best: "lo mejor", now: "lo suyo", perMonth: "€ al mes", table: "Los mismos números en tabla",
+    },
+    verdict: {
+      best: "Lo que más compensa son unos {size} {unit}: dan {net} € al mes por encima de su coste.",
+      even: "Se queda a cero: el ahorro apenas cubre el coste. Más de unos {size} {unit} no tiene sentido.",
+      more: "Compensan incluso {size} {unit}. Aquí el límite es el espacio o el dinero, no el beneficio.",
+      none: "A este precio no compensa. Empezaría a compensar por debajo de {price} € por {unit}.",
+    },
+  },
+  read: {
+    title: "Cómo leer el resultado",
+    lead: "Las barras comparan el control; el gráfico compara los equipos.",
+    cards: [
+      { title: "Barras: el mismo equipo", text: "Solo cambia el control. En el ejemplo de la oficina, el plan ahorra cerca de un 6 % frente al horario. No es una fortuna, pero no hay que comprar nada." },
+      { title: "Gráfico: distintos tamaños", text: "La curva turquesa muestra lo que aporta un depósito, una bomba o unos paneles; la línea naranja, lo que cuestan. Lo mejor está donde más se separan." },
+      { title: "Bombas frente a resistencia", text: "La curva de las bombas de calor muestra el ahorro frente a una calefacción eléctrica normal. Sube deprisa y luego se aplana: una bomba mayor de lo necesario ya no aporta nada." },
+    ],
+  },
+  decides: {
+    eyebrow: "Qué decide",
+    title: "Dónde está de verdad el dinero",
+    lead: "Todo esto se puede comprobar en la calculadora con el ejemplo de la oficina.",
+    cards: [
+      { title: "La temperatura del agua", text: "Es la palanca más grande y se fija en el proyecto. Si las estancias necesitan agua a 55 °C en vez de a 30 °C, calentar cuesta casi la mitad más. Aquí es donde se pagan el suelo radiante y los radiadores grandes." },
+      { title: "Medio grado en las estancias", text: "Los depósitos solos aportan poco a la oficina. Deje que el plan se desvíe 0,5 °C y el ahorro frente al horario pasa del 1 al 6 %. Con 2 °C llega al 12 %, pero eso la gente ya lo nota." },
+      { title: "Bajar de noche no siempre compensa", text: "Ponga en la oficina seis bombas en vez de ocho. Por la mañana no llegan a calentar a tiempo, entra la resistencia eléctrica y el horario sale más caro que una temperatura día y noche." },
+      { title: "Un depósito necesita un motivo", text: "Gana con los vaivenes del precio y con el sol que sobra. Con precio fijo y sin paneles, uno más grande no compensa ni en la oficina ni en casa." },
+    ],
+  },
+  own: {
+    title: "Cómo lo hace Rasbora",
+    lead: "En la demo, el planificador lleva cuatro sistemas de calefacción: una oficina, una casa, un hangar y un taller.",
+    steps: [
+      { title: "Calcula lo que hace falta", text: "Para cada cuarto de hora por delante: las pérdidas de cada estancia según la previsión, menos el calor de las personas y los aparatos. Para un festivo o una estancia cerrada basta una nota." },
+      { title: "Mira los precios y el sol", text: "El plan de toda la instalación dice cuándo la energía es barata y cuándo a los paneles les sobrará. La calefacción tiene ahí su sitio, junto a las baterías y las máquinas." },
+      { title: "Compara cuatro estrategias", text: "Coste mínimo, suave con las bombas, confort y sol. Elija una, o deje que el sistema tome cada vez la más barata o la equilibrada, que sopesa dinero, desgaste y confort." },
+      { title: "Ejecuta y corrige", text: "Las bombas arrancan una tras otra; los depósitos y las estancias se quedan en sus límites. Si cambia el tiempo o el precio, el plan se recalcula. Si no hay plan, funciona el control normal por la temperatura del depósito." },
+    ],
+  },
+  honest: {
+    eyebrow: "Con franqueza",
+    title: "Lo que no está aquí",
+    cards: [
+      { title: "Su edificio", text: "Las pérdidas salen de la superficie y de tres niveles de aislamiento; el tiempo es el de Kassel. El sol que entra por las ventanas no se cuenta. Un proyecto necesita un cálculo de pérdidas de calor." },
+      { title: "Agua caliente y refrigeración", text: "La calculadora solo cuenta la calefacción. El planificador de Rasbora también sabe planificar la refrigeración." },
+      { title: "Un horario para cada estancia", text: "El planificador conoce el horario de trabajo, los festivos y las estancias cerradas con una nota. Todavía no hay un horario semanal por estancia. La calculadora usa uno solo para todo el edificio." },
+      { title: "Ahorro medido", text: "La calefacción de la demo es simulada y estos números son un cálculo. Como referencia: en una prueba de campo de la Universidad Purdue, el control predictivo redujo un 19 % la energía de calefacción de una casa. Era otra casa y en un clima más frío." },
+    ],
+  },
+  sources: "Fuentes",
+};

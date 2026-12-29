@@ -1,0 +1,19 @@
+---
+// How much sun, wind and storage a site needs (/energy-sizing/, 2026-12-29, the user): the system's parts and how their
+// sizes work on the money, then the calculator. Texts - src/i18n/sizing/; the method - src/data/energy-sizing.ts.
+import CalcPage from "../components/CalcPage.astro";
+import EnergyCalc from "../components/EnergyCalc.astro";
+import type { Locale } from "../i18n/config";
+import { sizing } from "../i18n/sizing";
+import { SIZING_SOURCES } from "../i18n/sizing/sources";
+import hero from "../assets/pictures/sizing/curves.webp";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = sizing(locale);
+---
+<CalcPage locale={locale} path="/energy-sizing/" c={c} hero={hero} second="/learning-from-data/" related={["heating", "learning"]} sources={SIZING_SOURCES}>
+  <EnergyCalc locale={locale} t={c.calc} />
+</CalcPage>

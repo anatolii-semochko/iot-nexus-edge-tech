@@ -1,0 +1,137 @@
+// Spanish, written as the original.
+import type { FactoryWork } from "./work-types";
+
+export const work: FactoryWork = {
+  toc: { split: "Qué pasar al sistema", people: "Persona, sistema, IA", relay: "Quién espera a quién", call: "Qué, dónde y cuándo", stop: "Cuando algo falla", details: "Lo que se olvida" },
+  demo: {
+    short: "El taller de la demo es una simulación. Muestra lo que puede hacer el sistema y cómo es su interfaz.",
+    title: "Es una demostración, no una fábrica real",
+    text: "Las máquinas, los baños, los trabajadores y los pedidos de este taller son simulados, y el tiempo va más rápido para que se vea el movimiento. Lo real son los procesos de control, los paneles, los avisos, el historial y los informes: en un taller de verdad funcionarían los mismos, con sensores y botones reales.",
+  },
+  walk: {
+    title: "Qué verá en la demo: el camino de una pieza",
+    lead: "El número de cada paso es la zona del plano. En el taller trabajan tres personas: en las CNC, en la línea y en el embalaje. Del resto se ocupa el sistema.",
+    steps: [
+      { at: 1, who: "person", title: "Barras del almacén a la sierra", text: "Las barras largas de aluminio están en el estante del almacén. Cuando quedan pocas junto a la sierra, quien embala trae más." },
+      { at: 1, who: "system", title: "La sierra corta", text: "Hace avanzar la barra y corta un trozo de la longitud necesaria, que cae en la caja junto a las CNC. Mientras corta, hay una persona al lado." },
+      { at: 2, who: "both", title: "La CNC hace la pieza", text: "El operario sujeta el trozo y pulsa el botón verde. La puerta se cierra y la fresa talla la forma. La pieza terminada va a una bandeja." },
+      { at: 3, who: "person", title: "Las piezas van a la línea", text: "En la línea se cargan las piezas en una carretilla, se llevan a los baños y se cuelgan de un bastidor, una barra de cobre con ganchos." },
+      { at: 3, who: "system", title: "Ocho baños de anodizado", text: "La grúa lleva el bastidor de baño en baño: las piezas se limpian, se decapan, se anodizan, se tiñen y se sellan. Así el aluminio gana una capa dura que lo protege. Un temporizador indica cuánto falta." },
+      { at: 4, who: "both", title: "Secado en el horno", text: "Se retiran las piezas mojadas y se llevan al horno. La puerta se abre cuando alguien llega y se cierra después. El horno seca por tiempo y temperatura." },
+      { at: 5, who: "person", title: "Control del recubrimiento", text: "Las piezas secas pasan a un estante y se mide el espesor del recubrimiento. La medida queda en el lote y los rechazos se apartan." },
+      { at: 5, who: "person", title: "Embalaje y almacén", text: "Las piezas buenas van a cajas, y las cajas, a los palés del almacén. De allí se las lleva una carretilla elevadora." },
+    ],
+    behind: "Por las zonas 6 y 7 no pasan piezas. Mantienen la línea en marcha: aire comprimido, refrigeración, agua limpia, química para los baños y tratamiento de aguas.",
+    reading: "Cómo leer el plano: luz verde, todo va bien; amarilla intermitente, la unidad espera a una persona; roja, parada o avería. Pulse una zona para ver sus cifras y gráficos.",
+  },
+  split: {
+    eyebrow: "Principio 1",
+    title: "Al sistema, lo que puede hacer y merece la pena",
+    text: [
+      "En todo taller hay trabajo que una persona hace solo porque no hay nadie más. Estar junto al baño mirando el reloj. Recorrer todos los termómetros dos veces por turno. Copiar cifras del medidor al cuaderno. Es lo primero que sale mal cuando hay cansancio o prisa.",
+      "Ese trabajo pasa al sistema. Pero no todo de golpe: antes conviene hacerse tres preguntas sobre cada operación.",
+    ],
+    alt: "A la izquierda un carro sobre los baños y un reloj, a la derecha una persona en el banco con una pieza; entre ambos, tarjetas de tareas que van a dos lados",
+    questions: [
+      { title: "¿Se puede medir?", text: "El sistema controla lo que ve: temperatura, tiempo, posición, corriente. Si el resultado solo se juzga a ojo, primero hace falta un sensor o una persona." },
+      { title: "¿Se repite?", text: "Un bastidor se mueve cientos de veces al día, y ahí la automatización se paga. Lo que se hace dos veces al mes sale más barato a mano." },
+      { title: "¿Y si sale mal?", text: "Cuanto más caro es el error, más protección necesita: límites, la comprobación de un sensor, la confirmación de una persona. A veces por eso mismo el paso se deja a la persona." },
+    ],
+    head: ["Al sistema", "A la persona"],
+    system: ["Medir el tiempo y trasladar según la receta", "Mantener temperatura, nivel, presión y concentración", "Anotar qué, cuándo y cuánto", "Vigilar sin descanso, también de noche", "Calcular existencias, energía y plazos"],
+    person: ["Colgar, sujetar y retirar piezas de forma difícil", "Mirar una superficie y decidir si está bien", "Preparar la máquina para un pedido nuevo", "Resolver lo que nunca había pasado", "Responder de la decisión"],
+    note: "El objetivo no es que haya menos gente en el taller. Es que nadie pase el día haciendo de reloj y de libreta.",
+  },
+  team: {
+    eyebrow: "Principio 2",
+    title: "Persona, sistema e IA: cada uno en su papel",
+    text: [
+      "El sistema trabaja con precisión y siempre igual. La persona ve lo que no ven los sensores y responde del resultado. La IA lo lee todo a la vez - registros, gráficos, avisos, pedidos - y explica qué significa.",
+      "Mezclar esos papeles es arriesgado. La IA no debe cronometrar un baño: para eso hay un proceso sencillo y previsible. Y una persona no debería leer miles de líneas de registro para saber por qué hubo rechazos.",
+    ],
+    alt: "Una persona, una máquina CNC y un armario de control; encima la IA, cuya propuesta llega a la persona para que la apruebe",
+    cards: [
+      { title: "El sistema", text: "Hace", points: ["Lleva el proceso según la receta y dentro de los límites", "Llama a una persona cuando hace falta", "Registra cada paso de un lote", "Funciona sin internet y sin IA"] },
+      { title: "La persona", text: "Decide", points: ["Hace lo que pide manos y experiencia", "Fija recetas, límites y prioridades", "Acepta o rechaza las propuestas", "Puede parar cualquier unidad"] },
+      { title: "La IA", text: "Explica y propone", points: ["Redacta el informe del turno", "Muestra todo el recorrido de un lote", "Encuentra lo que se sale de lo normal", "Estudia el historial y propone cómo mejorar el proceso", "Propone un cambio, no lo hace a escondidas"] },
+    ],
+    note: "Un ejemplo: en el control, el recubrimiento sale demasiado fino. El sistema ya tiene todas las medidas del lote. La IA las compara y muestra en qué baño y cuándo hubo una desviación. La persona revisa el baño y decide qué hacer.",
+    more: "Cómo se limita la IA",
+  },
+  relay: {
+    eyebrow: "Principio 3",
+    title: "El trabajo como relevo: quién espera a quién",
+    text: [
+      "Un proceso de taller es una cadena en la que se alternan los pasos de las personas y los del sistema. El sistema no puede empezar hasta que alguien cuelga las piezas. La persona no puede retirarlas hasta que el sistema termina. Donde más tiempo se pierde es en esas uniones, no en las operaciones.",
+      "Por eso cada relevo necesita un \"listo\" claro. No un \"ya debería estar\" ni un \"han pasado cinco minutos\", sino un botón que alguien ha pulsado o un sensor que lo confirma. Este es el camino de un bastidor de piezas:",
+    ],
+    alt: "Una línea de anodizado: a la izquierda una persona cuelga las piezas, el carro las pasa por los baños, a la derecha otra las retira; encima, marcas de listo y un reloj",
+    who: { person: "Persona", system: "Sistema" },
+    head: ["Paso", "Quién", "Cómo sabe el otro que está listo", "Qué hace el otro mientras tanto"],
+    rows: [
+      { who: "person", step: "Colgar las piezas", done: "Botón verde de \"listo\" a mano", other: "El carro atiende otros bastidores" },
+      { who: "system", step: "Pasarlas por ocho baños", done: "Temporizador sobre el bastidor y luego luz amarilla", other: "La persona queda libre para otra tarea" },
+      { who: "person", step: "Retirar las piezas y cargar el horno", done: "Botón verde de \"listo\" junto a la bandeja y junto al horno", other: "El siguiente bastidor no sale hasta que el sitio quede libre" },
+      { who: "system", step: "Secar por tiempo y temperatura", done: "La luz del horno llama a quien embala", other: "Quien embala termina el lote anterior" },
+      { who: "person", step: "Comprobar el recubrimiento y embalar", done: "La medida queda guardada en el lote", other: "El horno recibe las piezas siguientes" },
+    ],
+    waitTitle: "Siempre habrá alguien esperando. Lo que importa es quién y cuánto",
+    wait: [
+      { title: "Una pequeña reserva entre pasos", text: "Una bandeja, un estante, una mesa con ruedas. Así una pausa en un paso no detiene el siguiente. Una reserva grande esconde los problemas, por eso conviene que sea pequeña." },
+      { title: "Se ve cuánto falta", text: "Con un temporizador sobre el bastidor, la persona sabe que tiene siete minutos y los aprovecha en lugar de quedarse al lado." },
+      { title: "La espera se cuenta", text: "Por separado para máquinas y personas. Si una máquina espera a su operario una hora al día, lo dicen las cifras y no solo la impresión." },
+    ],
+  },
+  call: {
+    eyebrow: "Principio 4",
+    title: "El sistema dice qué hacer, dónde y cuándo",
+    text: [
+      "Sin automatización, la persona recorre el taller buscando dónde hace falta. Cuando el sistema ve todo el taller, ocurre al revés: el trabajo avisa por sí mismo.",
+      "Un aviso útil responde a cinco preguntas. Si falta una respuesta, alguien tiene que ir a averiguarla y el tiempo se pierde otra vez.",
+    ],
+    alt: "Un tablero con tres tarjetas: piezas, un lugar en el plano y un reloj; al lado, una persona con tableta y un horno con luz amarilla",
+    parts: [
+      { title: "Qué", text: "Una acción, no un código de error." },
+      { title: "Dónde", text: "La zona y la unidad. En el sitio lo indica una luz." },
+      { title: "Cuándo", text: "Ahora, pronto o previsto. Y cuánto tiempo queda." },
+      { title: "Por qué", text: "La cifra y el límite que ha superado." },
+      { title: "Cómo cerrarlo", text: "Un botón de \"listo\" o un sensor que lo ve por sí solo." },
+    ],
+    badTitle: "Mal",
+    bad: "Error 217. Nivel bajo.",
+    goodTitle: "Bien",
+    good: "Química: pida concentrado de decapado. Queda para 3 días y la entrega tarda 2.",
+    note: "Los avisos deben ser pocos. Una referencia habitual para operadores industriales es una alarma cada diez minutos de media, como máximo. Cuando hay decenas, la gente deja de mirarlas todas, también las importantes. Por eso en Rasbora los avisos tienen niveles y grupos de destinatarios: cada uno ve los suyos.",
+  },
+  stop: {
+    eyebrow: "Principio 5",
+    title: "Cuando algo sale mal",
+    text: [
+      "En un día normal la automatización va bien. Se diseña para el otro: falla un sensor, se atasca un bastidor, se cae la red, alguien nota lo que el sistema no ve.",
+      "Aquí hay una trampa que la investigadora Lisanne Bainbridge describió ya en 1983. Cuanto mejor funciona la automatización, menos hace la persona ese trabajo con sus manos. Y tendrá que intervenir justo cuando sea más difícil. Así que el modo manual no solo tiene que existir: hay que usarlo de vez en cuando.",
+    ],
+    alt: "Una mano sobre el botón rojo de parada; la línea está detenida y su luz es roja",
+    points: [
+      "Cualquiera que esté cerca puede parar una unidad, sin permiso ni contraseña",
+      "Tras una parada nada arranca solo: una persona reanuda con el botón verde",
+      "Si se pierde la conexión, la unidad pasa sola a un estado seguro",
+      "El sistema muestra en qué paso se detuvo y por qué",
+      "El modo manual se conserva y la gente sabe usarlo",
+    ],
+    safety: "La parada de emergencia, los resguardos y los enclavamientos de las puertas son un circuito de seguridad aparte, en hardware y según las normas de máquinas. Rasbora ve su estado, pero no lo sustituye.",
+  },
+  details: {
+    eyebrow: "De la práctica",
+    title: "Lo que se suele olvidar",
+    lead: "Detalles de los que depende que la automatización arraigue en el taller.",
+    cards: [
+      { title: "Primero orden, luego automatización", text: "Si el proceso es un lío, la automatización solo acelera el lío. Los pasos inútiles se quitan antes de comprar equipos." },
+      { title: "El botón, donde están las manos", text: "Nadie con guantes va a buscar en un menú. Se confirma con un botón grande, fácil y rápido de alcanzar." },
+      { title: "No fiarse de una sola señal", text: "El botón dice \"puerta cerrada\" y un sensor lo comprueba. Si no coinciden, el sistema espera y pregunta." },
+      { title: "Registrar pasos, no vigilar personas", text: "El registro sirve para encontrar las causas de los defectos, analizar los procesos y mejorarlos: menos paradas, menos material, menos energía." },
+      { title: "El cambio de turno", text: "Qué está en marcha, qué está parado, qué se acaba. El sistema ya lo sabe, así que el turno nuevo empieza con un informe y no con preguntas." },
+      { title: "Preguntar a quien hace el trabajo", text: "Quien está en la máquina sabe dónde se va el tiempo y por qué \"según el manual\" no sale. Sin esa persona se automatiza lo que no toca." },
+    ],
+    more: "Cómo se implanta, paso a paso",
+  },
+};

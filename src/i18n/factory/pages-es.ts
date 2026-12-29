@@ -8,7 +8,7 @@ export const pages: FactoryContent = {
       "Un pequeño taller de metal que Rasbora gestiona de la barra al palé: sierra, CNC, una línea de anodizado con carro automático, química y aguas residuales, horno, control. En vivo en la demo, con la economía de su automatización.",
     eyebrow: "Soluciones",
     lead: "Un pequeño taller fabrica piezas de aluminio de la barra al palé. Corta las piezas en bruto, las mecaniza en CNC, las anodiza en una línea con carro automático, las seca, comprueba la capa y las embala. La línea trabaja día y noche y el CNC en dos turnos: más de mil piezas al día. Rasbora gestiona todo el taller, y la demo lo muestra en vivo.",
-    toc: { route: "El taller", live: "En vivo", pages: "Automatización y economía", people: "Personas" },
+    toc: { route: "El taller", live: "En vivo", pages: "Automatización y economía" },
     route: {
       eyebrow: "El taller",
       title: "Siete zonas y el recorrido de una pieza",
@@ -48,17 +48,6 @@ export const pages: FactoryContent = {
         title: "La economía de la automatización",
         text: "Las horas liberadas y lo que valen para el empleador, la inversión y su amortización, con una calculadora para su propio taller.",
       },
-    },
-    people: {
-      eyebrow: "Personas",
-      title: "Las personas se quedan, en el trabajo que las necesita",
-      lead: "La automatización se encarga de lo que se repite al ritmo del reloj: trasladar, vigilar los tiempos, anotar, hacer rondas. Lo que necesita manos y criterio queda en manos de las personas, y ahora tienen tiempo para ello.",
-      points: [
-        "Cargan y descargan los bastidores",
-        "Inspeccionan las piezas y miden la capa",
-        "Analizan los baños y deciden ante una desviación",
-        "Preparan las máquinas CNC y lanzan los pedidos nuevos",
-      ],
     },
   },
   automation: {
@@ -140,7 +129,7 @@ export const pages: FactoryContent = {
           "Proceso: anodizing-line - la receta, el horario del carro, los modelos de los baños",
           "El panel: el carro en movimiento y el temporizador de paso de cada bastidor",
         ],
-        handover: ["El operario cuelga las piezas en el bastidor en la estación de carga y pulsa el botón verde del poste izquierdo; solo entonces la grúa recoge el bastidor.", "Un bastidor terminado espera en la estación de descarga; la luz de la línea parpadea en amarillo hasta que el operario descuelga las piezas y pulsa el botón del poste derecho.", "En el horno, la puerta se abre cuando llega el operario con el carro y se cierra tras las piezas; el secado cuenta desde su pulsación.", "El pulsador rojo detiene la grúa; solo el verde de una persona la libera."],
+        handover: ["El operario cuelga las piezas en el bastidor en la estación de carga y pulsa el botón verde que tiene al lado; solo entonces la grúa recoge el bastidor.", "Un bastidor terminado espera en la estación de descarga; la luz de la línea parpadea en amarillo hasta que el operario descuelga las piezas y pulsa el botón que tiene al lado.", "En el horno, la puerta se abre cuando llega el operario con el carro y se cierra tras las piezas; el secado cuenta desde su pulsación.", "El pulsador rojo detiene la grúa; solo el verde de una persona la libera."],
         people: ["Cargar y descargar los bastidores", "Valorar los baños", "Decidir cuando algo sale mal"],
       },
       {

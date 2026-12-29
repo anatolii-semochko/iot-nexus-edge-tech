@@ -8,7 +8,7 @@ export const pages: FactoryContent = {
       "A small metal shop run by Rasbora from the bar stock to the pallet: the saw, the CNC, an anodizing line with an automatic hoist, the chemistry and the wastewater, the oven, QC. Live in the demo, with the economics of its automation.",
     eyebrow: "Solutions",
     lead: "A small shop makes aluminium parts from the bar to the pallet. It cuts the blanks, machines them on CNC, anodizes them on a line with an automatic hoist, dries them, checks the coating and packs them. The line runs round the clock, the CNC on two shifts - over a thousand parts a day. Rasbora runs the whole shop, and the demo shows it live.",
-    toc: { route: "The shop", live: "Live", pages: "Automation and economics", people: "People" },
+    toc: { route: "The shop", live: "Live", pages: "Automation and economics" },
     route: {
       eyebrow: "The shop",
       title: "Seven zones and one part's route",
@@ -48,17 +48,6 @@ export const pages: FactoryContent = {
         title: "The economics of the automation",
         text: "The hours freed and their money from the employer's side, the investment and its payback - with a calculator for your own shop.",
       },
-    },
-    people: {
-      eyebrow: "People",
-      title: "People stay - on the work that needs them",
-      lead: "The automation takes over the repeated work by the clock: carrying, timing, writing down, the rounds. What needs hands and judgement stays with people - and now they have the time for it.",
-      points: [
-        "Loading and unloading the bars",
-        "Looking over the parts and measuring the coating",
-        "The baths' analysis and the decision on a deviation",
-        "Setting up the CNC machines and the new orders",
-      ],
     },
   },
   automation: {
@@ -159,7 +148,7 @@ export const pages: FactoryContent = {
           "Process: anodizing-line - the recipe, the hoist's timeline, the baths' models",
           "The panel: the moving hoist and each bar's step timer",
         ],
-        handover: ["The worker hangs the parts on the bar in the load tray and presses the green button on the left post - only then the hoist takes the bar.", "A finished bar waits in the unload tray; the line's lamp blinks yellow until the worker takes the parts off and presses the right post's button.", "At the oven the door opens as the worker comes with the cart, and closes behind the parts; the drying counts from his button.", "The red button stops the hoist; only a person's green button releases it."],
+        handover: ["The worker hangs the parts on the bar in the load tray and presses the green button beside it - only then the hoist takes the bar.", "A finished bar waits in the unload tray; the line's lamp blinks yellow until the worker takes the parts off and presses the green button.", "At the oven the door opens as the worker comes with the cart, and closes behind the parts; the drying counts from his button.", "The red button stops the hoist; only a person's green button releases it."],
         people: ["Loading and unloading the bars", "The baths' titration", "The decision when something goes wrong"],
       },
       {

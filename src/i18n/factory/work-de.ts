@@ -1,0 +1,137 @@
+// German, written as the original.
+import type { FactoryWork } from "./work-types";
+
+export const work: FactoryWork = {
+  toc: { split: "Was das System übernimmt", people: "Mensch, System, KI", relay: "Wer auf wen wartet", call: "Was, wo und wann", stop: "Wenn etwas schiefgeht", details: "Oft vergessen" },
+  demo: {
+    short: "Die Werkstatt in der Demo ist eine Simulation. Sie zeigt, was das System kann und wie seine Oberfläche aussieht.",
+    title: "Das ist eine Demonstration, kein echter Betrieb",
+    text: "Maschinen, Bäder, Mitarbeitende und Aufträge dieser Werkstatt sind simuliert, und die Zeit läuft schneller, damit man die Bewegung sieht. Echt sind die Steuerungsprozesse, die Panels, die Warnungen, der Verlauf und die Berichte: In einem realen Betrieb liefen dieselben, nur mit echten Sensoren und Tastern.",
+  },
+  walk: {
+    title: "Was Sie in der Demo sehen: der Weg eines Teils",
+    lead: "Die Zahl am Schritt ist der Bereich auf dem Plan. In der Werkstatt arbeiten drei Personen: an den CNC-Maschinen, an der Linie und beim Verpacken. Den Rest macht das System.",
+    steps: [
+      { at: 1, who: "person", title: "Stangen aus dem Lager zur Säge", text: "Lange Aluminiumstangen liegen im Regal des Lagers. Werden sie an der Säge knapp, bringt die Person vom Verpacken neue." },
+      { at: 1, who: "system", title: "Die Säge schneidet Rohlinge", text: "Sie schiebt die Stange vor und schneidet ein Stück in der passenden Länge ab; es fällt in die Kiste bei den CNC-Maschinen. Beim Sägen steht jemand daneben." },
+      { at: 2, who: "both", title: "Die CNC-Maschine fertigt das Teil", text: "Der Rohling wird eingespannt und der grüne Taster gedrückt. Die Tür schließt, der Fräser arbeitet die Form heraus. Das fertige Teil kommt in eine Ablage." },
+      { at: 3, who: "person", title: "Die Teile kommen zur Linie", text: "An der Linie werden die Teile auf einen Wagen geladen, zu den Bädern gefahren und an einen Warenträger gehängt, eine Kupferstange mit Haken." },
+      { at: 3, who: "system", title: "Acht Bäder der Eloxallinie", text: "Der Transportwagen bringt den Warenträger von Bad zu Bad: Die Teile werden gereinigt, gebeizt, eloxiert, gefärbt und verdichtet. So bekommt das Aluminium eine harte Schutzschicht. Ein Timer darüber zeigt die Restzeit." },
+      { at: 4, who: "both", title: "Trocknen im Ofen", text: "Die nassen Teile werden abgenommen und zum Ofen gefahren. Die Tür öffnet sich, wenn jemand kommt, und schließt danach wieder. Der Ofen trocknet nach Zeit und Temperatur." },
+      { at: 5, who: "person", title: "Die Schicht prüfen", text: "Die trockenen Teile kommen ins Regal, dann wird die Schichtdicke gemessen. Der Wert steht in der Charge, Ausschuss wird aussortiert." },
+      { at: 5, who: "person", title: "Verpacken und Lager", text: "Gute Teile kommen in Kartons, die Kartons auf Paletten im Lager. Von dort holt sie ein Stapler ab." },
+    ],
+    behind: "Durch die Bereiche 6 und 7 läuft kein Teil. Sie versorgen die Linie: Druckluft, Kühlung, reines Wasser, Chemie für die Bäder und die Abwasserbehandlung.",
+    reading: "So liest man den Plan: Eine grüne Lampe heißt, alles in Ordnung, blinkendes Gelb - die Einheit wartet auf einen Menschen, Rot - Stopp oder Störung. Ein Klick auf einen Bereich zeigt seine Zahlen und Kurven.",
+  },
+  split: {
+    eyebrow: "Prinzip 1",
+    title: "Dem System geben, was es kann und was sich lohnt",
+    text: [
+      "In jeder Werkstatt gibt es Arbeit, die ein Mensch nur macht, weil es sonst niemand tut. Am Bad stehen und auf die Uhr schauen. Zweimal pro Schicht alle Thermometer ablaufen. Werte vom Messgerät ins Logbuch abschreiben. Wer müde ist oder es eilig hat, macht genau hier zuerst Fehler.",
+      "Diese Arbeit bekommt das System. Aber nicht alles auf einmal: Zuerst stellt man zu jedem Arbeitsgang drei Fragen.",
+    ],
+    alt: "Links ein Transportwagen über den Bädern und eine Uhr, rechts eine Person an der Werkbank mit einem Teil; dazwischen gehen Aufgabenkarten in zwei Richtungen",
+    questions: [
+      { title: "Lässt es sich messen?", text: "Das System steuert, was es sieht: Temperatur, Zeit, Position, Strom. Wird das Ergebnis nur nach Augenmaß beurteilt, braucht es erst einen Sensor oder eben einen Menschen." },
+      { title: "Wiederholt es sich?", text: "Ein Warenträger wird Hunderte Male am Tag umgesetzt, da lohnt sich Automatik. Was zweimal im Monat vorkommt, bleibt günstiger Handarbeit." },
+      { title: "Was, wenn es schiefgeht?", text: "Je teurer der Fehler, desto mehr Schutz: Grenzen, die Kontrolle durch einen Sensor, die Bestätigung durch einen Menschen. Manchmal bleibt der Schritt genau deshalb beim Menschen." },
+    ],
+    head: ["Dem System", "Dem Menschen"],
+    system: ["Zeiten einhalten und nach Rezept umsetzen", "Temperatur, Füllstand, Druck und Badkonzentration halten", "Aufschreiben: was, wann, wie viel", "Ohne Pause aufpassen, auch nachts", "Bestände, Energie und Termine rechnen"],
+    person: ["Teile mit schwieriger Form aufhängen, spannen, abnehmen", "Eine Oberfläche ansehen und beurteilen", "Die Maschine für einen neuen Auftrag einrichten", "Klären, was noch nie vorgekommen ist", "Für die Entscheidung geradestehen"],
+    note: "Ziel ist nicht, dass weniger Menschen in der Werkstatt arbeiten. Ziel ist, dass niemand den Tag damit verbringt, Uhr und Notizblock zu ersetzen.",
+  },
+  team: {
+    eyebrow: "Prinzip 2",
+    title: "Mensch, System und KI: Jeder hat seine Rolle",
+    text: [
+      "Das System arbeitet genau und jedes Mal gleich. Der Mensch sieht, was kein Sensor sieht, und steht für das Ergebnis ein. Die KI liest alles zugleich - Aufzeichnungen, Diagramme, Warnungen, Aufträge - und erklärt, was es bedeutet.",
+      "Diese Rollen zu vermischen ist riskant. Die KI soll nicht die Zeit im Bad stoppen: Das macht ein einfacher, berechenbarer Prozess. Und niemand soll Tausende Logzeilen lesen müssen, um die Ursache für Ausschuss zu finden.",
+    ],
+    alt: "Eine Person, eine CNC-Maschine und ein Schaltschrank; darüber die KI, ihr Vorschlag geht zur Bestätigung an die Person",
+    cards: [
+      { title: "Das System", text: "Führt aus", points: ["Fährt den Prozess nach Rezept und in festen Grenzen", "Ruft einen Menschen, wenn er gebraucht wird", "Zeichnet jeden Schritt einer Charge auf", "Läuft ohne Internet und ohne KI"] },
+      { title: "Der Mensch", text: "Entscheidet", points: ["Macht, was Hände und Erfahrung braucht", "Legt Rezepte, Grenzen und Prioritäten fest", "Nimmt Vorschläge an oder lehnt sie ab", "Kann jede Einheit stoppen"] },
+      { title: "Die KI", text: "Erklärt und schlägt vor", points: ["Schreibt den Schichtbericht", "Zeigt den ganzen Weg einer Charge", "Findet, was aus dem Rahmen fällt", "Wertet den Verlauf aus und schlägt vor, wie der Prozess besser wird", "Schlägt Änderungen vor, statt sie heimlich zu machen"] },
+    ],
+    note: "Ein Beispiel: Die Prüfung findet eine zu dünne Schicht. Das System hat schon alle Messwerte der Charge. Die KI vergleicht sie und zeigt, in welchem Bad und wann etwas abgewichen ist. Der Mensch prüft das Bad und entscheidet.",
+    more: "Wie die KI begrenzt ist",
+  },
+  relay: {
+    eyebrow: "Prinzip 3",
+    title: "Arbeit als Staffellauf: wer auf wen wartet",
+    text: [
+      "Ein Prozess in der Werkstatt ist eine Kette, in der sich Mensch und System abwechseln. Das System kann nicht beginnen, bevor die Teile hängen. Der Mensch kann sie nicht abnehmen, bevor das System fertig ist. Die meiste Zeit geht an diesen Übergängen verloren, nicht in den Arbeitsgängen selbst.",
+      "Deshalb braucht jede Übergabe ein klares \"fertig\". Nicht \"müsste so weit sein\" und nicht \"fünf Minuten sind um\", sondern einen Taster, den jemand gedrückt hat, oder einen Sensor, der es bestätigt. So läuft ein Warenträger durch:",
+    ],
+    alt: "Eine Eloxallinie: Links hängt eine Person die Teile auf, der Transportwagen bringt sie durch die Bäder, rechts nimmt eine Person sie ab; darüber Häkchen und eine Uhr",
+    who: { person: "Mensch", system: "System" },
+    head: ["Schritt", "Wer", "Woran der andere merkt, dass es fertig ist", "Was der andere solange macht"],
+    rows: [
+      { who: "person", step: "Teile aufhängen", done: "Grüner Taster \"fertig\" in Reichweite", other: "Der Transportwagen bedient die anderen Warenträger" },
+      { who: "system", step: "Durch acht Bäder bringen", done: "Timer über dem Warenträger, dann gelbe Lampe", other: "Die Person hat Zeit für andere Arbeit" },
+      { who: "person", step: "Teile abnehmen, Ofen beladen", done: "Grüner Taster \"fertig\" am Platz und am Ofen", other: "Der nächste Warenträger wartet, bis der Platz frei ist" },
+      { who: "system", step: "Nach Zeit und Temperatur trocknen", done: "Die Lampe am Ofen ruft zum Verpacken", other: "Beim Verpacken wird die vorige Charge fertig" },
+      { who: "person", step: "Schicht prüfen und verpacken", done: "Der Messwert steht in der Charge", other: "Der Ofen nimmt die nächsten Teile auf" },
+    ],
+    waitTitle: "Irgendwer wartet immer. Entscheidend ist, wer und wie lange",
+    wait: [
+      { title: "Ein kleiner Puffer zwischen den Schritten", text: "Eine Ablage, ein Regal, ein Wagen. Dann hält eine Pause an einer Stelle die nächste nicht auf. Ein großer Puffer verdeckt Probleme, also klein halten." },
+      { title: "Die Restzeit ist sichtbar", text: "Läuft über dem Warenträger ein Timer, weiß man: Es bleiben sieben Minuten. Die reichen für etwas anderes, statt danebenzustehen." },
+      { title: "Warten wird gezählt", text: "Für Maschinen und Menschen getrennt. Wartet eine Maschine eine Stunde am Tag auf ihren Bediener, zeigen das Zahlen und nicht nur ein Gefühl." },
+    ],
+  },
+  call: {
+    eyebrow: "Prinzip 4",
+    title: "Das System sagt, was zu tun ist, wo und wann",
+    text: [
+      "Ohne Automatik läuft man durch die Werkstatt und sucht, wo man gebraucht wird. Sieht das System die ganze Werkstatt, ist es umgekehrt: Die Arbeit meldet sich selbst.",
+      "Eine brauchbare Meldung beantwortet fünf Fragen. Fehlt eine Antwort, muss jemand hingehen und nachsehen, und die Zeit ist wieder weg.",
+    ],
+    alt: "Eine Tafel mit drei Karten: Teile, ein Ort auf dem Plan und eine Uhr; daneben eine Person mit Tablet und ein Ofen mit gelber Lampe",
+    parts: [
+      { title: "Was", text: "Eine Handlung, kein Fehlercode." },
+      { title: "Wo", text: "Bereich und Einheit. Vor Ort zeigt es eine Lampe." },
+      { title: "Wann", text: "Jetzt, bald oder geplant. Und wie viel Zeit bleibt." },
+      { title: "Warum", text: "Der Wert und die Grenze, die er überschritten hat." },
+      { title: "Wie erledigt", text: "Ein Taster \"fertig\" oder ein Sensor, der es selbst sieht." },
+    ],
+    badTitle: "Schlecht",
+    bad: "Fehler 217. Füllstand niedrig.",
+    goodTitle: "Gut",
+    good: "Chemie: Beizkonzentrat bestellen. Reicht noch 3 Tage, die Lieferung dauert 2.",
+    note: "Es sollten wenige Meldungen sein. Als Richtwert für Bediener in der Industrie gilt im Schnitt höchstens ein Alarm in zehn Minuten. Sind es Dutzende, schaut niemand mehr hin, auch nicht bei den wichtigen. Deshalb haben Meldungen in Rasbora Stufen und Empfängergruppen: Jeder sieht seine.",
+  },
+  stop: {
+    eyebrow: "Prinzip 5",
+    title: "Wenn etwas schiefgeht",
+    text: [
+      "An einem normalen Tag läuft Automatik gut. Entworfen wird sie für den anderen: Ein Sensor fällt aus, ein Warenträger klemmt, das Netz ist weg, jemand bemerkt, was das System nicht sieht.",
+      "Dabei gibt es eine Falle, die die Forscherin Lisanne Bainbridge schon 1983 beschrieben hat. Je besser die Automatik läuft, desto seltener macht ein Mensch die Arbeit selbst. Eingreifen muss er aber genau dann, wenn es am schwierigsten ist. Der Handbetrieb muss also nicht nur da sein, man muss ihn ab und zu auch nutzen.",
+    ],
+    alt: "Eine Hand auf dem roten Stopptaster; die Linie steht, ihre Lampe leuchtet rot",
+    points: [
+      "Wer in der Nähe ist, darf stoppen, ohne Erlaubnis und Passwort",
+      "Nach einem Stopp läuft nichts von selbst an: Weiter geht es mit dem grünen Taster",
+      "Reißt die Verbindung ab, geht die Einheit von selbst in den sicheren Zustand",
+      "Das System zeigt, bei welchem Schritt es steht und warum",
+      "Der Handbetrieb bleibt, und die Leute beherrschen ihn",
+    ],
+    safety: "Not-Halt, Schutzzäune und Türverriegelungen sind ein eigener Sicherheitskreis in Hardware nach den Maschinennormen. Rasbora sieht seinen Zustand, ersetzt ihn aber nicht.",
+  },
+  details: {
+    eyebrow: "Aus der Praxis",
+    title: "Was oft vergessen wird",
+    lead: "Kleinigkeiten, an denen sich entscheidet, ob die Automatik in der Werkstatt ankommt.",
+    cards: [
+      { title: "Erst Ordnung, dann Automatik", text: "Ist der Ablauf ein Durcheinander, macht Automatik das Durcheinander nur schneller. Unnötige Schritte streicht man, bevor man Technik kauft." },
+      { title: "Der Taster ist da, wo die Hände sind", text: "Mit Handschuhen sucht niemand in einem Menü. Bestätigt wird mit einem großen Taster, der schnell und bequem zu erreichen ist." },
+      { title: "Einem Signal allein nicht trauen", text: "Der Taster sagt \"Tür zu\", ein Sensor prüft es. Passt das nicht zusammen, wartet das System und fragt nach." },
+      { title: "Schritte aufzeichnen, nicht Menschen überwachen", text: "Das Protokoll hilft, Fehlerursachen zu finden, Abläufe auszuwerten und zu verbessern: weniger Stillstand, weniger Material, weniger Energie." },
+      { title: "Die Schichtübergabe", text: "Was läuft, was steht, was geht zur Neige. Das System weiß es schon, also beginnt die neue Schicht mit einem Bericht und nicht mit Nachfragen." },
+      { title: "Die fragen, die dort arbeiten", text: "Wer an der Maschine steht, weiß, wo die Zeit wirklich bleibt und warum es \"nach Vorschrift\" nicht klappt. Ohne dieses Wissen automatisiert man das Falsche." },
+    ],
+    more: "Wie man es einführt, Schritt für Schritt",
+  },
+};

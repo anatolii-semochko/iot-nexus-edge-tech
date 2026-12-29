@@ -958,7 +958,9 @@ The offer to companies as two pages, each also a PDF:
 ## The Factory pages and the demo's metal shop (2026-11-18 - 11-20)
 
 **The site:** `/solutions/factory/` (`views/Factory.astro` - the shop's seven zones and a part's route, live in
-the demo, the people), `/solutions/factory/automation/` (`views/FactoryAutomation.astro` - zone by zone: by hand /
+the demo - said to be a simulation; since 2026-12-29 the article on people, the system and the AI - five principles,
+`components/FactoryWork.astro`, texts `src/i18n/factory/work-<lang>.ts`, pictures PICTURES.md section 22; the plan at work with
+the zones' numbers - `PINS` - and the demo's steps by those numbers - `walk`), `/solutions/factory/automation/` (`views/FactoryAutomation.astro` - zone by zone: by hand /
 with Rasbora / with what / stays with people, each zone's picture), `/solutions/factory/economics/`
 (`views/FactoryEconomics.astro` - the method, the demo shop's month, the investment, the payback, three shops,
 `components/FactoryCalculator.astro`). Texts `src/i18n/factory/pages-{en,uk,de,es}.ts` (uk / de written as

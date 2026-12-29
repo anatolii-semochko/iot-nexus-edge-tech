@@ -8,7 +8,7 @@ export const pages: FactoryContent = {
       "Eine kleine Metallwerkstatt, die Rasbora vom Stangenmaterial bis zur Palette führt: Säge, CNC, Eloxallinie mit automatischem Transportwagen, Chemie und Abwasser, Ofen, Prüfung. Live in der Demo, mit der Wirtschaftlichkeit der Automatisierung.",
     eyebrow: "Lösungen",
     lead: "Eine kleine Werkstatt fertigt Aluminiumteile von der Stange bis zur Palette. Sie sägt die Rohlinge, bearbeitet sie auf CNC-Maschinen, eloxiert sie auf einer Linie mit automatischem Transportwagen, trocknet sie, prüft die Schicht und verpackt sie. Die Linie läuft rund um die Uhr, die CNC in zwei Schichten - über tausend Teile am Tag. Rasbora führt die ganze Werkstatt, und die Demo zeigt sie live.",
-    toc: { route: "Die Werkstatt", live: "Live", pages: "Automatisierung und Wirtschaftlichkeit", people: "Menschen" },
+    toc: { route: "Die Werkstatt", live: "Live", pages: "Automatisierung und Wirtschaftlichkeit" },
     route: {
       eyebrow: "Die Werkstatt",
       title: "Sieben Bereiche und der Weg eines Teils",
@@ -48,17 +48,6 @@ export const pages: FactoryContent = {
         title: "Die Wirtschaftlichkeit der Automatisierung",
         text: "Wie viele Stunden frei werden und was sie den Arbeitgeber kosten, welche Investition nötig ist und wann sie sich amortisiert - mit einem Rechner für den eigenen Betrieb.",
       },
-    },
-    people: {
-      eyebrow: "Menschen",
-      title: "Die Menschen bleiben - bei der Arbeit, für die sie gebraucht werden",
-      lead: "Die Automatisierung übernimmt, was sich nach der Uhr wiederholt: umsetzen, Zeiten überwachen, aufschreiben, Kontrollgänge. Was Hände und Urteil braucht, bleibt bei den Menschen - und jetzt haben sie Zeit dafür.",
-      points: [
-        "Sie beladen und entladen die Warenträger",
-        "Sie prüfen die Teile und messen die Schicht",
-        "Sie analysieren die Bäder und entscheiden bei einer Abweichung",
-        "Sie rüsten die CNC-Maschinen und starten neue Aufträge",
-      ],
     },
   },
   automation: {
@@ -140,7 +129,7 @@ export const pages: FactoryContent = {
           "Prozess: anodizing-line - das Rezept, der Fahrplan des Transportwagens, die Modelle der Bäder",
           "Das Panel: der fahrende Transportwagen und der Schritt-Timer über jedem Warenträger",
         ],
-        handover: ["Der Mitarbeiter steckt die Teile in der Beladestation auf den Warenträger und drückt den grünen Taster am linken Pfosten - erst dann holt der Kran den Warenträger.", "Ein fertiger Warenträger wartet in der Entladestation; die Leuchte der Linie blinkt gelb, bis der Mitarbeiter die Teile abnimmt und den Taster am rechten Pfosten drückt.", "Am Ofen öffnet sich die Tür, wenn der Mitarbeiter mit dem Wagen kommt, und schließt sich hinter den Teilen; die Trocknung zählt ab seinem Tastendruck.", "Der rote Taster stoppt den Kran; nur der grüne Taster eines Menschen hebt den Stopp auf."],
+        handover: ["Der Mitarbeiter steckt die Teile in der Beladestation auf den Warenträger und drückt den grünen Taster daneben - erst dann holt der Kran den Warenträger.", "Ein fertiger Warenträger wartet in der Entladestation; die Leuchte der Linie blinkt gelb, bis der Mitarbeiter die Teile abnimmt und den grünen Taster drückt.", "Am Ofen öffnet sich die Tür, wenn der Mitarbeiter mit dem Wagen kommt, und schließt sich hinter den Teilen; die Trocknung zählt ab seinem Tastendruck.", "Der rote Taster stoppt den Kran; nur der grüne Taster eines Menschen hebt den Stopp auf."],
         people: ["Warenträger be- und entladen", "Die Bäder titrieren", "Entscheiden, wenn etwas schiefgeht"],
       },
       {

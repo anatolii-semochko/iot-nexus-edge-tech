@@ -8,7 +8,7 @@ export const calc: CalcLabels = {
   fields: {
     lines: "Ліній анодування",
     barsPerDay: "Підвісок на добу (усі лінії)",
-    bathsPerBar: "Ванн у рецепті",
+    bathsPerBar: "Ванн у технологічній карті",
     lineDaysPerMonth: "Днів роботи лінії на місяць",
     lineShiftsPerDay: "Змін лінії на добу",
     shopDaysPerMonth: "Днів роботи ЧПК на місяць",

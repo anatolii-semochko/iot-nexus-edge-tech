@@ -34,7 +34,7 @@ import securityPic from "../assets/pictures/architectures/arch-security.webp";
 import corePic from "../assets/pictures/home/core.webp";
 import panelPic from "../assets/pictures/engineers/eng-dash.webp";
 import assistantPic from "../assets/pictures/architectures/sa-ai.webp";
-import equipmentPic from "../assets/pictures/protocols/proto-translate.webp";
+import equipmentPic from "../assets/pictures/home/equipment.webp";
 import docsPic from "../assets/pictures/engineers/eng-hero.webp";
 import alonePic from "../assets/pictures/architectures/arch-standalone.webp";
 import twinPic from "../assets/platform/node-twin.webp";
@@ -118,7 +118,7 @@ const jsonLd = [
   <section class="dark hero">
     <div class="wrap hero-text">
       <div class="eyebrow">{h.eyebrow}</div>
-      <h1>{h.title}</h1>
+      <h1 class="hero-title">{h.title}</h1>
       <p class="lead">{h.lead}</p>
       <div class="ctas">
         <a class="btn btn-primary" href={demoUrl}>{s.cta.demo}</a>
@@ -383,6 +383,8 @@ const jsonLd = [
 </Site>
 
 <style>
+  /* the title in lines of like length - no lone last word */
+  .hero-title { text-wrap: balance; }
   .hero { padding-top: 72px; overflow: hidden; }
   .hero-text { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; }
   .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 8px 0 40px; }

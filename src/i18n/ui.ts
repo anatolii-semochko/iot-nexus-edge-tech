@@ -7,14 +7,14 @@ const en = {
   meta: {
     tagline: "Open edge automation platform",
     description:
-      "Rasbora - an open, edge-first automation platform: devices on real buses, orchestrated processes, live dashboards, simulation and an AI assistant with an MCP server.",
+      "Rasbora - an open automation platform. It connects sensors, pumps, inverters and machine tools, runs them on site, plans ahead and has a simulator and an AI assistant with an MCP server.",
   },
   nav: { platform: "Platform", protocols: "Protocols", architectures: "Architectures", solutions: "Solutions", library: "Library", docs: "Docs", author: "Author", demo: "Live demo", demoShort: "Demo", language: "Language" },
   cta: { demo: "Open the live demo", docs: "Read the docs", library: "Browse the library", more: "Learn more", demoEnergy: "The energy in the demo", demoHeating: "The heating in the demo", demoAquarium: "The aquarium in the demo" },
   home: {
     eyebrow: "Open automation platform",
-    title: "Runs any equipment - from the sensor to the decision",
-    lead: "Rasbora puts sensors, relays, pumps and inverters on one network and controls them from one place. It records every value, learns from its own history, and works alongside an AI that stays within the limits you set.",
+    title: "From aquarium to workshop\u00a0- one\u00a0system",
+    lead: "Rasbora connects sensors, pumps, inverters and machine tools. It takes prices, the weather and the schedule into account, plans ahead and runs everything on site, even without the internet. The\u00a0AI suggests, you decide.",
     shots: {
       energy: "The energy field: generation, storage, the grid and the house, live",
       factory: "The metal shop live: the saw, the CNC, the anodizing line with its hoist, the oven, the people at work",
@@ -439,14 +439,14 @@ const es: UiStrings = {
   meta: {
     tagline: "Plataforma abierta de automatización en el edge",
     description:
-      "Rasbora - una plataforma de automatización abierta y edge-first: dispositivos en buses reales, procesos orquestados, paneles en vivo, simulación y un asistente de IA con servidor MCP.",
+      "Rasbora - una plataforma abierta de automatización. Conecta sensores, bombas, inversores y máquinas, los controla en el sitio, planifica por adelantado e incluye simulador y asistente de IA con servidor MCP.",
   },
   nav: { platform: "Plataforma", protocols: "Protocolos", architectures: "Arquitecturas", solutions: "Soluciones", library: "Biblioteca", docs: "Documentación", author: "Autor", demo: "Demo en vivo", demoShort: "Demo", language: "Idioma" },
   cta: { demo: "Abrir la demo en vivo", docs: "Leer la documentación", library: "Explorar la biblioteca", more: "Más información", demoEnergy: "La energía en la demo", demoHeating: "La calefacción en la demo", demoAquarium: "El acuario en la demo" },
   home: {
     eyebrow: "Plataforma de automatización abierta",
-    title: "Controla cualquier equipo - del sensor a la decisión",
-    lead: "Rasbora conecta sensores, relés, bombas e inversores en una sola red y los controla desde un solo lugar. Registra cada valor, aprende de su propia historia y trabaja junto a una IA que se queda dentro de los límites que usted fija.",
+    title: "Del acuario al taller\u00a0- un\u00a0solo\u00a0sistema",
+    lead: "Rasbora conecta sensores, bombas, inversores y máquinas. Tiene en cuenta los precios, el tiempo y los horarios, planifica por adelantado y lo controla todo en el sitio, incluso sin internet. La\u00a0IA propone, usted decide.",
     shots: {
       energy: "El campo energético: generación, almacenamiento, la red y la casa, en vivo",
       factory: "El taller de metal en vivo: la sierra, el CNC, la línea de anodizado con su grúa, el horno, las personas trabajando",
@@ -883,14 +883,14 @@ const de: UiStrings = {
   meta: {
     tagline: "Offene Edge-Automatisierungsplattform",
     description:
-      "Rasbora - eine offene, Edge-first Automatisierungsplattform: Geräte an echten Bussen, orchestrierte Prozesse, Live-Dashboards, Simulation und ein KI-Assistent mit MCP-Server.",
+      "Rasbora - eine offene Automatisierungsplattform. Sie verbindet Sensoren, Pumpen, Wechselrichter und Maschinen, steuert sie vor Ort, plant voraus und bringt Simulator und KI-Assistent mit MCP-Server mit.",
   },
   nav: { platform: "Plattform", protocols: "Protokolle", architectures: "Architekturen", solutions: "Lösungen", library: "Bibliothek", docs: "Dokumentation", author: "Autor", demo: "Live-Demo", demoShort: "Demo", language: "Sprache" },
   cta: { demo: "Live-Demo öffnen", docs: "Dokumentation lesen", library: "Bibliothek ansehen", more: "Mehr erfahren", demoEnergy: "Die Energie in der Demo", demoHeating: "Die Heizung in der Demo", demoAquarium: "Das Aquarium in der Demo" },
   home: {
     eyebrow: "Offene Automatisierungsplattform",
-    title: "Steuert jede Anlage - vom Sensor bis zur Entscheidung",
-    lead: "Rasbora bringt Sensoren, Relais, Pumpen und Wechselrichter in ein Netz und steuert sie von einem Ort aus. Es zeichnet jeden Wert auf, lernt aus der eigenen Geschichte und arbeitet mit einer KI, die in den Grenzen bleibt, die Sie setzen.",
+    title: "Vom Aquarium bis zur Werkhalle\u00a0- ein\u00a0System",
+    lead: "Rasbora verbindet Sensoren, Pumpen, Wechselrichter und Maschinen. Es berücksichtigt Preise, Wetter und Zeitpläne, plant voraus und steuert vor Ort, auch ohne Internet. Die\u00a0KI schlägt vor, Sie entscheiden.",
     shots: {
       energy: "Das Energiefeld: Erzeugung, Speicher, Netz und Haus, live",
       factory: "Die Metallwerkstatt live: Säge, CNC, Eloxallinie mit Kran, Ofen, die Menschen bei der Arbeit",
@@ -1322,14 +1322,14 @@ const uk: UiStrings = {
   meta: {
     tagline: "Відкрита платформа автоматизації на edge",
     description:
-      "Rasbora - відкрита edge-first платформа автоматизації: пристрої на реальних шинах, оркестровані процеси, живі панелі, симуляція та ШІ-асистент із MCP-сервером.",
+      "Rasbora - відкрита платформа автоматизації. Під'єднує датчики, помпи, інвертори й верстати, керує ними на місці, планує наперед, має симулятор і ШІ-асистента з MCP-сервером.",
   },
   nav: { platform: "Платформа", protocols: "Протоколи", architectures: "Архітектури", solutions: "Рішення", library: "Бібліотека", docs: "Документація", author: "Автор", demo: "Живе демо", demoShort: "Демо", language: "Мова" },
   cta: { demo: "Відкрити живе демо", docs: "Читати документацію", library: "Переглянути бібліотеку", more: "Детальніше", demoEnergy: "Енергетика в демо", demoHeating: "Опалення в демо", demoAquarium: "Акваріум у демо" },
   home: {
     eyebrow: "Відкрита платформа автоматизації",
-    title: "Керує будь-яким обладнанням - від датчика до рішення",
-    lead: "Rasbora з'єднує датчики, реле, помпи й інвертори в одну мережу і керує ними з одного місця. Записує кожне значення, вчиться на власній історії, а ШІ працює поруч - у межах, які ви йому дали.",
+    title: "Від акваріума до цеху\u00a0- одна\u00a0система",
+    lead: "Rasbora з'єднує датчики, помпи, інвертори й верстати. Вона зважає на ціни, погоду й розклад, планує наперед і керує на місці, навіть без інтернету. ШІ\u00a0пропонує, вирішуєте ви.",
     shots: {
       energy: "Енергетичне поле: генерація, накопичення, мережа й будинок наживо",
       factory: "Металообробний цех наживо: пила, ЧПК, лінія анодування з краном, піч, люди за роботою",

@@ -1,12 +1,12 @@
 // The core README's animation (iot AGENTS_TO_DO.md 2026-11-10, stage 8): a scripted walk through the demo -
 // the Dashboard, the navigator, the energy field, heating, the AI Assistant - as frames (~4 a second),
 // signed in, in English and the light theme, then one looping GIF:
-// NEXUS_EDGE_PATH/docs/readme/demo-walk.gif.
+// RASBORA_PATH/docs/readme/demo-walk.gif.
 //
 //   node scripts/capture-readme-gif.mjs
 //
 // Config (.env / the environment): CAPTURE_DEMO_URL, CAPTURE_CHROME_BIN, CAPTURE_DEBUG_PORT,
-// CAPTURE_DOCS_USER, CAPTURE_DOCS_PASSWORD (as capture-docs-screens.mjs - never printed), NEXUS_EDGE_PATH,
+// CAPTURE_DOCS_USER, CAPTURE_DOCS_PASSWORD (as capture-docs-screens.mjs - never printed), RASBORA_PATH,
 // CAPTURE_CONVERT_BIN - ImageMagick's convert. The account's interface language is set to English for the
 // walk and put back after. The walk follows the demo's own cards (the navigator, Office building, the
 // energy field's card 16) - change `walk` below when the demo changes.
@@ -36,7 +36,7 @@ const demoUrl = need("CAPTURE_DEMO_URL").replace(/\/$/, "");
 const chromeBin = need("CAPTURE_CHROME_BIN");
 const port = Number(need("CAPTURE_DEBUG_PORT"));
 const convertBin = need("CAPTURE_CONVERT_BIN");
-const core = path.resolve(root, process.env.NEXUS_EDGE_PATH ?? env.NEXUS_EDGE_PATH ?? "../nexus-edge");
+const core = path.resolve(root, process.env.RASBORA_PATH ?? process.env.NEXUS_EDGE_PATH ?? env.RASBORA_PATH ?? env.NEXUS_EDGE_PATH ?? "../nexus-edge");
 const out = path.join(core, "docs/readme/demo-walk.gif");
 const WIDTH = 1280;
 const HEIGHT = 760;
@@ -45,7 +45,7 @@ const FRAME_MS = 80; // between shots (a shot itself takes ~150 ms more)
 const GIF = { delay: "22", width: "960x", colors: "160", fuzz: "2%" };
 const THEME_KEY = "coreui-free-react-admin-template-theme";
 // the person's own theme choice - it wins over the stack's DEFAULT_THEME (as capture-docs-screens.mjs)
-const THEME_CHOSEN_KEY = "nexusedge.theme.chosen";
+const THEME_CHOSEN_KEY = "rasbora.theme.chosen";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const login = await fetch(`${demoUrl}/api/auth/login`, {
@@ -54,7 +54,7 @@ const login = await fetch(`${demoUrl}/api/auth/login`, {
   body: JSON.stringify({ username: need("CAPTURE_DOCS_USER"), password: need("CAPTURE_DOCS_PASSWORD") }),
 });
 if (!login.ok) throw new Error(`sign-in failed: ${login.status}`);
-const cookie = login.headers.getSetCookie().map((c) => c.split(";")[0]).find((c) => c.startsWith("nexus_edge_session="));
+const cookie = login.headers.getSetCookie().map((c) => c.split(";")[0]).find((c) => c.startsWith("rasbora_session="));
 const api = (p, init = {}) => fetch(`${demoUrl}/api${p}`, { ...init, headers: { "Content-Type": "application/json", Cookie: cookie, ...init.headers } });
 const before = (await (await api("/profile")).json()).language ?? null;
 await api("/profile", { method: "PATCH", body: JSON.stringify({ language: "en" }) });

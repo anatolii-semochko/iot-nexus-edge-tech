@@ -1,6 +1,6 @@
 // How the AI's access is limited (/ai-control/, 2026-12-28, the user): the principles, the layers a request passes,
 // one request's way, what it doesn't guarantee. Written in Ukrainian first; the other languages are texts of their
-// own. The facts - nexus-edge AGENTS.md "AI Assistant" (Proposals), section 6; the numbers - the aquarium's config
+// own. The facts - Rasbora AGENTS.md "AI Assistant" (Proposals), section 6; the numbers - the aquarium's config
 // rules (controlConfig.ts, co2Config.ts, dosingConfig.ts).
 import type { Locale } from "../config";
 import type { StepsPageContent } from "../steps-page";

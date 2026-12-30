@@ -1,6 +1,6 @@
 // How the system learns from its own data (/learning-from-data/, 2026-12-29, the user): the principles, the loop's seven
 // steps, the same idea outside the energy, three real days of the demo, how to start, the limits. Written in Ukrainian
-// first; the other languages are texts of their own. The facts - nexus-edge devices/processes/energy-ledger (learning.ts,
+// first; the other languages are texts of their own. The facts - Rasbora devices/processes/energy-ledger (learning.ts,
 // review.ts, similar.ts, notes.ts), the aquarium's maintenance.ts and co2.ts; the three days - the demo's ledger_days.
 import type { Locale } from "../config";
 import type { StepsPageContent } from "../steps-page";

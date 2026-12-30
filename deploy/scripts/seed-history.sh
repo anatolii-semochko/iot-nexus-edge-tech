@@ -20,7 +20,7 @@ trap 'rm -rf -- "$WORK"' EXIT
 sql() { docker exec -i "$POSTGRES" sh -c "psql -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" $*"; }
 generate() { # script input.json -> SQL on stdout
   docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e DAYS="${DAYS:-90}" -e RESEED="${RESEED:-}" \
-    -e NEXUS_EDGE_SOURCE_PATH=/nexus-edge -e AQUARIUM_PATH=/aquarium \
+    -e RASBORA_SOURCE_PATH=/nexus-edge -e AQUARIUM_PATH=/aquarium \
     -v "$BASE_DIR/nexus-edge:/nexus-edge:ro" -v "$BASE_DIR/nexus-edge-aquarium:/aquarium:ro" -v "$TECH/demo:/demo:ro" -v "$WORK:/work" \
     -w /work node:22-alpine sh -c "
       [ -d node_modules/tsx ] || { cp -r /demo/scripts /demo/plugins /work/ && echo '{\"type\": \"module\", \"private\": true}' > package.json &&

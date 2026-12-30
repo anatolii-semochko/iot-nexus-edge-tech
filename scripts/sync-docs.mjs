@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The docs' one source (iot AGENTS_TO_DO.md 2026-10-31): the user guide lives in the Rasbora repo
-// (NEXUS_EDGE_PATH/docs/guide - English; docs/guide/<lang>/ - its translations, the same tree) and is
+// (RASBORA_PATH/docs/guide - English; docs/guide/<lang>/ - its translations, the same tree) and is
 // copied here before every build / dev run into Starlight's docs (src/content/docs/docs/ and
 // src/content/docs/<lang>/docs/ - generated, gitignored). The guide is a tree: a folder is a section
 // (its index.md - the section's own page), any depth. A page's place among its siblings - its front
@@ -19,7 +19,7 @@ import { loadEnv } from "vite";
 
 Object.assign(process.env, { ...loadEnv(process.env.NODE_ENV ?? "production", process.cwd(), ""), ...process.env });
 const SITE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const CORE = path.resolve(SITE, process.env.NEXUS_EDGE_PATH ?? "../nexus-edge");
+const CORE = path.resolve(SITE, process.env.RASBORA_PATH ?? process.env.NEXUS_EDGE_PATH ?? "../nexus-edge");
 const GUIDE = path.join(CORE, "docs", "guide");
 const CONTENT = path.join(SITE, "src", "content", "docs");
 const LOCALES = ["uk", "de", "es"];
@@ -37,7 +37,7 @@ const PARTS = (process.env.GUIDE_PARTS ?? "")
   });
 
 if (!fs.existsSync(GUIDE)) {
-  console.error(`sync-docs: no guide at ${GUIDE} (NEXUS_EDGE_PATH)`);
+  console.error(`sync-docs: no guide at ${GUIDE} (RASBORA_PATH)`);
   process.exit(1);
 }
 

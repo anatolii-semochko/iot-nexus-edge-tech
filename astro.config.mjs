@@ -17,14 +17,14 @@ Object.assign(process.env, { ...loadEnv(process.env.NODE_ENV ?? "production", pr
 
 const site = process.env.SITE_URL ?? "http://localhost:4321";
 // the docs' sidebar - the user guide's tree in the Rasbora repo (scripts/sync-docs.mjs copies its pages)
-const docsSidebar = guideSidebar(path.resolve(process.env.NEXUS_EDGE_PATH ?? "../nexus-edge"));
+const docsSidebar = guideSidebar(path.resolve(process.env.RASBORA_PATH ?? process.env.NEXUS_EDGE_PATH ?? "../nexus-edge"));
 // closed to search engines unless PUBLIC_SEARCH_INDEXING is "on" (src/lib/indexing.ts)
 const searchIndexing = process.env.PUBLIC_SEARCH_INDEXING === "on";
 
 // the sitemap's lastmod (2026-12-01, SEO): a guide page's date - its source file's last commit in the Rasbora
 // repo (a language without its own file - the English one's); the site's own pages get none (one date for all would
 // be untrue, and the search engines then ignore lastmod everywhere). No git (or not a checkout) - no dates.
-const corePath = path.resolve(process.env.NEXUS_EDGE_PATH ?? "../nexus-edge");
+const corePath = path.resolve(process.env.RASBORA_PATH ?? process.env.NEXUS_EDGE_PATH ?? "../nexus-edge");
 const guideDir = path.join(corePath, "docs", "guide");
 // the dates may come ready-made (GUIDE_LASTMOD_FILE - a JSON {path in the repo: date}, written by the server's
 // deploy on the host - its build container runs without git)

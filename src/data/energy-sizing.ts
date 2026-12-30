@@ -1,6 +1,6 @@
 // The energy system's calculator (/energy-sizing/): a year of real hours - the day-ahead price (SMARD, DE-LU), the sun
 // and the wind (Open-Meteo, Kassel) - run against a site's consumption with its connection, panels, turbines and
-// batteries. The batteries follow the same method as the Energy Ledger's plan (nexus-edge energy-ledger/plan.ts): dynamic
+// batteries. The batteries follow the same method as the Energy Ledger's plan (Rasbora energy-ledger/plan.ts): dynamic
 // programming over the state of charge, coarser (an hour, 40 steps) so that a browser does a year in some tens of
 // milliseconds. The data - public/data/energy-year.json.
 

@@ -1,5 +1,5 @@
 // The engineers' page (/engineers/, 2026-12-30, the user): the repositories, the build, a package and what it gets, the ready
-// methods, the daily work, the first steps. Written in Ukrainian first. The facts - nexus-edge README.md, AGENTS.md sections 4, 10,
+// methods, the daily work, the first steps. Written in Ukrainian first. The facts - Rasbora README.md, AGENTS.md sections 4, 10,
 // 31, 33, "Several project roots", "DNP API and project migrations", docs/CREATING_A_TARGET_PROJECT.md, Makefile, scripts/new-project.sh,
 // .github/workflows of the core and the aquarium, apps/api/src/apiPlugins.ts, apps/orchestrator/src/{processPlugins,apiClient}.ts.
 export interface Card {

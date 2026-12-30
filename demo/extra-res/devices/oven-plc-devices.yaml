@@ -1,6 +1,6 @@
 # The demo's drying oven on its own PLC (2026-12-18, iot AGENTS_TO_DO - the Modbus plan's stage 4): the oven's
 # devices are physical devices of the Modbus transport at the OpenPLC runtime (service oven-plc, unit 1) - the
-# register map of nexus-edge devices/nodes/drying-oven/node.yaml (`modbus.registers`, the reference program
+# register map of Rasbora devices/nodes/drying-oven/node.yaml (`modbus.registers`, the reference program
 # demo/openplc/oven_control.st). The node stays simulated - its world (the chamber's physics) is: the drying-oven
 # process writes the temperature over the bus as the probe would; the PLC switches the heater and trips on
 # over-temperature; Rasbora writes the set point and reads the heater and the trip. New EdgeX names (-plc): the

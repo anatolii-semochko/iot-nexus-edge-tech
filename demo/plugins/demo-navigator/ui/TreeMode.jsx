@@ -19,7 +19,7 @@ const TreeMode = ({ tree, recent, onOpen }) => {
   const [q, setQ] = useState('')
   // the open folders kept in the browser (the user, 2026-11-10 - the tree opened fully every time); all
   // closed at the first visit
-  const [kept, setKept] = usePersistedState('nexusedge.navigator.tree', { open: [] })
+  const [kept, setKept] = usePersistedState('rasbora.navigator.tree', { open: [] })
   const open = useMemo(() => new Set(kept.open), [kept.open])
   const query = q.trim().toLowerCase()
   const nodes = useMemo(() => allNodes(tree.roots), [tree])

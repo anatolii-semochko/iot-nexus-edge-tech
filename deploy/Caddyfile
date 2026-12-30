@@ -19,7 +19,7 @@
 	}
 }
 
-# The presentations' names before the rename (2026-12-28, Nexus Edge -> Rasbora): the old links keep working
+# The presentations' names before the rename (2026-12-28, Rasbora -> Rasbora): the old links keep working
 (renamed-files) {
 	@renamed path_regexp renamed ^/presentations/nexus-edge-(.+\.pdf)$
 	redir @renamed https://{$SITE_DOMAIN}/presentations/rasbora-{re.renamed.1} permanent

@@ -1,6 +1,6 @@
 // Links into the live demo (the user, 2026-11-03): each leads to the demo's page the text is about, in
 // the role that opens it (the demo's guest roles - `?account=<link name>`, demo migration 033) and in the
-// visitor's language (`?lang=` - nexus-edge accountLink.js). The pages and roles live here only;
+// visitor's language (`?lang=` - Rasbora accountLink.js). The pages and roles live here only;
 // scripts/check-demo-links.mjs opens every one as a fresh visitor and checks it still works (the demo's
 // configuration may move a page).
 import type { Locale } from "../i18n/config";

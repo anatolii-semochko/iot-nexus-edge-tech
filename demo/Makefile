@@ -4,7 +4,7 @@
 COMPOSE       := docker compose -f docker-compose.yml
 COMPOSE_FULL  := docker compose -f docker-compose.yml -f docker-compose.edgex.yml
 
-# Version check (Фаза В extension points design, nexus-edge AGENTS_TO_DO.md
+# Version check (Фаза В extension points design, Rasbora AGENTS_TO_DO.md
 # 2026-07-29) - simple exact-version comparison, warns and continues
 # rather than blocking. Deliberately not a semver-range compatibility
 # check - premature without more than one real target project to learn
@@ -17,12 +17,12 @@ COMPOSE_FULL  := docker compose -f docker-compose.yml -f docker-compose.edgex.ym
 # just warned, for any project with a multi-word display name).
 check-version:
 	@if [ -f .env ]; then \
-	  NEXUS_EDGE_SOURCE_PATH=$$(grep -m1 '^NEXUS_EDGE_SOURCE_PATH=' .env | cut -d= -f2-); \
-	  NEXUS_EDGE_VERSION=$$(grep -m1 '^NEXUS_EDGE_VERSION=' .env | cut -d= -f2-); \
-	  if [ -n "$$NEXUS_EDGE_SOURCE_PATH" ] && [ -f "$$NEXUS_EDGE_SOURCE_PATH/package.json" ]; then \
-	    CURRENT=$$(grep -m1 '"version"' "$$NEXUS_EDGE_SOURCE_PATH/package.json" | sed -E 's/.*"version": *"([^"]+)".*/\1/'); \
-	    if [ -n "$$CURRENT" ] && [ "$$CURRENT" != "$$NEXUS_EDGE_VERSION" ]; then \
-	      echo "WARNING: nexus-edge at $$NEXUS_EDGE_SOURCE_PATH is version $$CURRENT, this project was generated/last updated against $$NEXUS_EDGE_VERSION - review nexus-edge's changes before building."; \
+	  RASBORA_SOURCE_PATH=$$(grep -E '^(RASBORA|NEXUS_EDGE)_SOURCE_PATH=' .env | sort -r | head -1 | cut -d= -f2-); \
+	  RASBORA_VERSION=$$(grep -E '^(RASBORA|NEXUS_EDGE)_VERSION=' .env | sort -r | head -1 | cut -d= -f2-); \
+	  if [ -n "$$RASBORA_SOURCE_PATH" ] && [ -f "$$RASBORA_SOURCE_PATH/package.json" ]; then \
+	    CURRENT=$$(grep -m1 '"version"' "$$RASBORA_SOURCE_PATH/package.json" | sed -E 's/.*"version": *"([^"]+)".*/\1/'); \
+	    if [ -n "$$CURRENT" ] && [ "$$CURRENT" != "$$RASBORA_VERSION" ]; then \
+	      echo "WARNING: Rasbora at $$RASBORA_SOURCE_PATH is version $$CURRENT, this project was generated/last updated against $$RASBORA_VERSION - review Rasbora's changes before building."; \
 	    fi; \
 	  fi; \
 	fi
@@ -77,9 +77,9 @@ restart:
 ## The Energy Ledger's simulated past (iot AGENTS_TO_DO.md 2026-10-25): DAYS (90) before the recorded ones -
 ## once, on a running stack (the recorded days are never touched; scripts/seed-ledger-history.ts)
 seed-ledger-history:
-	@SRC=$$(grep -m1 '^NEXUS_EDGE_SOURCE_PATH=' .env | cut -d= -f2-); SRC=$$(cd "$$SRC" && pwd); TMP=$$(mktemp -d); \
+	@SRC=$$(grep -E '^(RASBORA|NEXUS_EDGE)_SOURCE_PATH=' .env | sort -r | head -1 | cut -d= -f2-); SRC=$$(cd "$$SRC" && pwd); TMP=$$(mktemp -d); \
 	$(COMPOSE) exec -T postgres sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -At' < scripts/seed-ledger-history-input.sql > $$TMP/input.json && \
-	(cd "$$SRC/apps/api" && NEXUS_EDGE_SOURCE_PATH="$$SRC" DAYS=$${DAYS:-90} RESEED=$${RESEED:-} npx tsx $(CURDIR)/scripts/seed-ledger-history.ts $$TMP/input.json) > $$TMP/seed.sql && \
+	(cd "$$SRC/apps/api" && RASBORA_SOURCE_PATH="$$SRC" DAYS=$${DAYS:-90} RESEED=$${RESEED:-} npx tsx $(CURDIR)/scripts/seed-ledger-history.ts $$TMP/input.json) > $$TMP/seed.sql && \
 	$(COMPOSE) exec -T postgres sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -q -v ON_ERROR_STOP=1' < $$TMP/seed.sql; \
 	STATUS=$$?; rm -rf $$TMP; exit $$STATUS
 
@@ -87,7 +87,7 @@ seed-ledger-history:
 ## their series and the service visits' tests / calibrations, DAYS (90) before the first recorded sample; once
 ## (a marker), RESEED=1 - made again. On a running stack, after it has recorded a while.
 seed-demo-history: seed-ledger-history
-	@AQ=$$(grep -m1 '^AQUARIUM_PATH=' .env | cut -d= -f2-); AQ=$$(cd "$$AQ" && pwd); SRC=$$(grep -m1 '^NEXUS_EDGE_SOURCE_PATH=' .env | cut -d= -f2-); SRC=$$(cd "$$SRC" && pwd); TMP=$$(mktemp -d); \
+	@AQ=$$(grep -m1 '^AQUARIUM_PATH=' .env | cut -d= -f2-); AQ=$$(cd "$$AQ" && pwd); SRC=$$(grep -E '^(RASBORA|NEXUS_EDGE)_SOURCE_PATH=' .env | sort -r | head -1 | cut -d= -f2-); SRC=$$(cd "$$SRC" && pwd); TMP=$$(mktemp -d); \
 	$(COMPOSE) exec -T postgres sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -At' < scripts/seed-demo-history-input.sql > $$TMP/input.json && \
 	(cd "$$SRC/apps/api" && AQUARIUM_PATH="$$AQ" DAYS=$${DAYS:-90} RESEED=$${RESEED:-} npx tsx $(CURDIR)/scripts/seed-demo-history.ts $$TMP/input.json) > $$TMP/seed.sql && \
 	$(COMPOSE) exec -T postgres sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -q -v ON_ERROR_STOP=1' < $$TMP/seed.sql; \

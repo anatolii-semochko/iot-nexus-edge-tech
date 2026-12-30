@@ -12,7 +12,7 @@
  *   make seed-ledger-history            (DAYS=90 by default; RESEED=1 - the seeded days made again)
  *
  * Input: a JSON file (the Makefile's query - the processes' configs, the recorded days, the samples);
- * output: SQL on stdout. Run with tsx from the nexus-edge checkout (its packages' pure modules).
+ * output: SQL on stdout. Run with tsx from the Rasbora checkout (its packages' pure modules).
  */
 import fs from "node:fs";
 import { createRequire } from "node:module";
@@ -22,8 +22,8 @@ import type { Sample } from "../../../nexus-edge/devices/processes/energy-ledger
 import type { PlanLimits, PlanSlot } from "../../../nexus-edge/devices/processes/energy-ledger/plan.ts";
 import type { StrategyKey } from "../../../nexus-edge/devices/processes/energy-ledger/strategies.ts";
 
-// the nexus-edge checkout (the demo's .env NEXUS_EDGE_SOURCE_PATH - the Makefile passes it)
-const SOURCE = path.resolve(process.env.NEXUS_EDGE_SOURCE_PATH ?? "../../nexus-edge");
+// the Rasbora checkout (the demo's .env RASBORA_SOURCE_PATH - the Makefile passes it)
+const SOURCE = path.resolve(process.env.RASBORA_SOURCE_PATH ?? process.env.NEXUS_EDGE_SOURCE_PATH ?? "../../nexus-edge");
 const mod = (p: string) => import(pathToFileURL(path.join(SOURCE, p)).href);
 const { loadAt, pvPower, turbinePower, windAtHub } = await mod("devices/processes/energy-field/model.ts");
 const { accuracyOf } = await mod("devices/processes/energy-ledger/learning.ts");

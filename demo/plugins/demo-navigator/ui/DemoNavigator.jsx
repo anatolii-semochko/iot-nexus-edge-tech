@@ -45,7 +45,7 @@ const tabMatches = (tab, name) =>
  */
 export default function DemoNavigator() {
   // `chosen` - the person clicked a tab (only then is `mode` theirs; an older save without it - the default)
-  const [state, setState] = usePersistedState('nexusedge.navigator', {
+  const [state, setState] = usePersistedState('rasbora.navigator', {
     mode: 'tree',
     chosen: false,
     recent: [],

@@ -1,4 +1,4 @@
-# The demo's device emulator (nexus-edge device-service cmd/device-emulator; iot
+# The demo's device emulator (Rasbora device-service cmd/device-emulator; iot
 # PLAN_SIMULATION.md, 2026-12-21): the devices standing in for the real ones on
 # their real protocols, built from the node types' descriptions. A line's field
 # side - http://device-emulator:8090/lines/<name> - is its bus record's emulator

@@ -6,7 +6,7 @@
  * CO2 cylinder, the bio-filter, the circulation flow's calibration, the fertilizer bottles and a new dosing module's calibration (the bottles'
  * levels, then the pumps) - what is due before the next visit, or already in a warning.
  *
- * It acts for a person (nexus-edge: the process's "Acts as", set by an administrator - the demo's
+ * It acts for a person (Rasbora: the process's "Acts as", set by an administrator - the demo's
  * Markus Klein, the Service technician): its writes go through `apiClient.asPerson(processId)` - his
  * rights, his name on the tests, the calibrations and the commands. Reading the model's state - as the
  * process itself (the simulation is not his to see). The physical part of a job (pouring a portion, a
@@ -20,7 +20,7 @@
  * next one, the running visit.
  */
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- the orchestrator's types live in the nexus-edge package, not importable from a project's plugin (the aquarium's plugins - the same).
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- the orchestrator's types live in the Rasbora package, not importable from a project's plugin (the aquarium's plugins - the same).
 type Any = any;
 
 export interface Config {

@@ -1,5 +1,5 @@
 // The processes (/processes/, 2026-12-29, the user): what a process is, its second, the kinds, the tasks, what the platform
-// gives each one, the Library's, one's own, the limits. Written in Ukrainian first. The facts - nexus-edge AGENTS.md sections 10,
+// gives each one, the Library's, one's own, the limits. Written in Ukrainian first. The facts - Rasbora AGENTS.md sections 10,
 // 31, 52, 72, "Process config schemas", "Config section stamps", apps/orchestrator/src/server.ts, turns.ts.
 import type { Locale } from "../config";
 import { de } from "./de";

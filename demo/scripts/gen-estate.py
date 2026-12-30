@@ -124,11 +124,11 @@ SYSTEMS = {
 HANGAR_HEATERS = [(f"ht-hall{i:02d}", f"Hall heater {i}") for i in range(1, 5)]
 
 # --- the devices of each node type (as gen-heating.py) --------------------------------------------
-PROFILE = {"temperature": ("NexusEdge-Example-Temperature", "Temperature"), "humidity": ("NexusEdge-Humidity", "Humidity"),
-           "flow-rate": ("NexusEdge-FlowRate", "FlowRate"), "thermal-power": ("NexusEdge-ThermalPower", "ThermalPower"),
-           "thermal-energy": ("NexusEdge-ThermalEnergy", "ThermalEnergy"), "power": ("NexusEdge-Power", "Power"),
-           "energy": ("NexusEdge-Energy", "Energy"), "rotational-speed": ("NexusEdge-RotationalSpeed", "RotationalSpeed"),
-           "relay": ("NexusEdge-Relay", "Relay")}
+PROFILE = {"temperature": ("Rasbora-Example-Temperature", "Temperature"), "humidity": ("Rasbora-Humidity", "Humidity"),
+           "flow-rate": ("Rasbora-FlowRate", "FlowRate"), "thermal-power": ("Rasbora-ThermalPower", "ThermalPower"),
+           "thermal-energy": ("Rasbora-ThermalEnergy", "ThermalEnergy"), "power": ("Rasbora-Power", "Power"),
+           "energy": ("Rasbora-Energy", "Energy"), "rotational-speed": ("Rasbora-RotationalSpeed", "RotationalSpeed"),
+           "relay": ("Rasbora-Relay", "Relay")}
 CAPS = {"temperature": '"step": 0.1', "humidity": '"step": 0.1, "min": 0, "max": 100', "flow-rate": '"step": 0.1, "min": 0',
         "thermal-power": '"step": 0.01', "thermal-energy": '"step": 0.001, "min": 0', "power": '"step": 0.001',
         "energy": '"step": 0.001, "min": 0', "rotational-speed": '"step": 1, "min": 0'}

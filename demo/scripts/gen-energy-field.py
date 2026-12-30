@@ -21,10 +21,10 @@ BATTERIES = 4
 BATTERY = dict(capacityKwh=67, maxChargeKw=60, maxDischargeKw=60, nominalV=700)
 CONSUMER = dict(baseKw=35, weekdayPeakKw=150, weekendPeakKw=55, workFrom="07:00", workTo="19:00")
 
-PROFILE = {"power": ("NexusEdge-Power", "Power", 0), "energy": ("NexusEdge-Energy", "Energy", 0), "voltage": ("NexusEdge-Voltage", "Voltage", 0),
-           "relay": ("NexusEdge-Relay", "Relay", "false"), "state-of-charge": ("NexusEdge-StateOfCharge", "StateOfCharge", 60),
-           "current": ("NexusEdge-Current", "Current", 0), "temperature": ("NexusEdge-Example-Temperature", "Temperature", 22),
-           "rotational-speed": ("NexusEdge-RotationalSpeed", "RotationalSpeed", 0)}
+PROFILE = {"power": ("Rasbora-Power", "Power", 0), "energy": ("Rasbora-Energy", "Energy", 0), "voltage": ("Rasbora-Voltage", "Voltage", 0),
+           "relay": ("Rasbora-Relay", "Relay", "false"), "state-of-charge": ("Rasbora-StateOfCharge", "StateOfCharge", 60),
+           "current": ("Rasbora-Current", "Current", 0), "temperature": ("Rasbora-Example-Temperature", "Temperature", 22),
+           "rotational-speed": ("Rasbora-RotationalSpeed", "RotationalSpeed", 0)}
 CAPS = {"power": '"step": 0.01', "energy": '"step": 0.001, "min": 0', "voltage": '"step": 0.1, "min": 0', "state-of-charge": '"step": 0.1, "min": 0, "max": 100',
         "current": '"step": 0.1', "temperature": '"step": 0.1', "rotational-speed": '"step": 1, "min": 0'}
 DEVICES = {"pv-inverter": ["power", "energy", "voltage", "relay"], "wind-turbine": ["power", "energy", "rotational-speed", "relay"],

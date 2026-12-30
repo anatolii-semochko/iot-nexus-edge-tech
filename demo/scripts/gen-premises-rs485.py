@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HOST, PORT = "device-emulator", 5021
 # the power-meter node type's register map (Rasbora devices/nodes/power-meter/node.yaml)
-PLACE = {"power": ("NexusEdge-Power", "19026"), "energy": ("NexusEdge-Energy", "19068")}
+PLACE = {"power": ("Rasbora-Power", "19026"), "energy": ("Rasbora-Energy", "19068")}
 
 # (seed key, the meter's title) of each room, from the rooms' own device file
 names = re.findall(r'name: "(pm-[a-z0-9-]+)-power"\n.*\n\s+description: "(.+) - power"', (ROOT / "extra-res/devices/premises-meter-devices.yaml").read_text())

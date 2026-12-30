@@ -2,7 +2,7 @@
 # workshop; virtual, driven by the energy-field process (as energy-field-devices.yaml).
 deviceList:
   - name: "ef-small-wt01-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Small Wind 01 - power"
     labels: [ "sensor" ]
     protocols:
@@ -10,7 +10,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-small-wt01-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Small Wind 01 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -18,7 +18,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-small-wt01-rotational-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Small Wind 01 - rotational-speed"
     labels: [ "sensor" ]
     protocols:
@@ -26,7 +26,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ef-small-wt01-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Small Wind 01 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -34,7 +34,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-small-wt02-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Small Wind 02 - power"
     labels: [ "sensor" ]
     protocols:
@@ -42,7 +42,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-small-wt02-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Small Wind 02 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -50,7 +50,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-small-wt02-rotational-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Small Wind 02 - rotational-speed"
     labels: [ "sensor" ]
     protocols:
@@ -58,7 +58,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ef-small-wt02-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Small Wind 02 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -66,7 +66,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-small-wt03-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Small Wind 03 - power"
     labels: [ "sensor" ]
     protocols:
@@ -74,7 +74,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-small-wt03-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Small Wind 03 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -82,7 +82,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-small-wt03-rotational-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Small Wind 03 - rotational-speed"
     labels: [ "sensor" ]
     protocols:
@@ -90,7 +90,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ef-small-wt03-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Small Wind 03 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -98,7 +98,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-small-wt04-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Small Wind 04 - power"
     labels: [ "sensor" ]
     protocols:
@@ -106,7 +106,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-small-wt04-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Small Wind 04 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -114,7 +114,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-small-wt04-rotational-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Small Wind 04 - rotational-speed"
     labels: [ "sensor" ]
     protocols:
@@ -122,7 +122,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ef-small-wt04-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Small Wind 04 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -130,7 +130,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-small-wt05-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Small Wind 05 - power"
     labels: [ "sensor" ]
     protocols:
@@ -138,7 +138,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-small-wt05-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Small Wind 05 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -146,7 +146,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-small-wt05-rotational-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Small Wind 05 - rotational-speed"
     labels: [ "sensor" ]
     protocols:
@@ -154,7 +154,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ef-small-wt05-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Small Wind 05 - relay"
     labels: [ "actuator" ]
     protocols:

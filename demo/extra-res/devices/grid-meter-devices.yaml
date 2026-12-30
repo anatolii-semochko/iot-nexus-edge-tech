@@ -7,7 +7,7 @@
 # (host modbus-sim) stay registered on an existing stack, unused. Postgres rows - migrations/009, 086, 103.
 deviceList:
   - name: "grid-meter-voltage-l1-emu"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Grid meter - phase L1 voltage, V"
     labels:
       - "sensor"
@@ -24,7 +24,7 @@ deviceList:
         rawType: "float32"
 
   - name: "grid-meter-voltage-l2-emu"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Grid meter - phase L2 voltage, V"
     labels:
       - "sensor"
@@ -41,7 +41,7 @@ deviceList:
         rawType: "float32"
 
   - name: "grid-meter-voltage-l3-emu"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Grid meter - phase L3 voltage, V"
     labels:
       - "sensor"
@@ -58,7 +58,7 @@ deviceList:
         rawType: "float32"
 
   - name: "grid-meter-frequency-emu"
-    profileName: "NexusEdge-Frequency"
+    profileName: "Rasbora-Frequency"
     description: "Grid meter - frequency, Hz"
     labels:
       - "sensor"
@@ -75,7 +75,7 @@ deviceList:
         rawType: "float32"
 
   - name: "grid-meter-power-emu"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Grid meter - total active power, kW (+ import / - export)"
     labels:
       - "sensor"
@@ -93,7 +93,7 @@ deviceList:
         scale: "0.001"
 
   - name: "grid-meter-import-emu"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Grid meter - import register, kWh"
     labels:
       - "sensor"
@@ -111,7 +111,7 @@ deviceList:
         scale: "0.001"
 
   - name: "grid-meter-export-emu"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Grid meter - export register, kWh"
     labels:
       - "sensor"

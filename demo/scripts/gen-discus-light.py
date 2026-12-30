@@ -49,19 +49,19 @@ CURVE = [(h, w) for h, w in [(0, 2), (1, 2), (2, 2), (3, 2), (4, 2), (5, 2), (6,
 PERIODS = [(0, 420, "Moonlight"), (420, 540, "Sunrise"), (540, 1080, "Daylight"), (1080, 1260, "Sunset"), (1260, 1440, "Moonlight")]
 
 # the devices: (EdgeX name suffix, NE type, profile, resource, initial, capabilities)
-LIGHT_DEVICES = ([("heartbeat", "heartbeat", "NexusEdge-Heartbeat", "Heartbeat", 0, {"role": "light-heartbeat", "readOnly": True})]
+LIGHT_DEVICES = ([("heartbeat", "heartbeat", "Rasbora-Heartbeat", "Heartbeat", 0, {"role": "light-heartbeat", "readOnly": True})]
                  + [d for i, c in enumerate(CHANNELS) for d in (
-                     (f"main-{i}-target", "light-power-target", "NexusEdge-LightPowerTarget", "PowerTarget", 0.0,
+                     (f"main-{i}-target", "light-power-target", "Rasbora-LightPowerTarget", "PowerTarget", 0.0,
                       {"role": f"light-target-{i + 1}", "readOnly": False, "min": 0, "max": c["maxPowerWatts"], "step": 0.5}),
-                     (f"main-{i}-actual", "light-power-actual", "NexusEdge-LightPowerActual", "PowerActual", 0.0,
+                     (f"main-{i}-actual", "light-power-actual", "Rasbora-LightPowerActual", "PowerActual", 0.0,
                       {"role": f"light-actual-{i + 1}", "readOnly": True}))])
 PANEL_DEVICES = [
-    ("panel-heartbeat", "heartbeat", "NexusEdge-Heartbeat", "Heartbeat", 0, {"role": "panel-heartbeat", "readOnly": True}),
-    ("panel-display", "display", "NexusEdge-Display", "Text", '""', {"role": "panel-display", "readOnly": False}),
-    ("panel-buzzer", "passive-buzzer", "NexusEdge-ActiveBuzzer", "Buzzer", "false", {"role": "panel-buzzer", "readOnly": False}),
-    ("panel-button1-presses", "event-counter", "NexusEdge-EventCounter", "Count", 0, {"role": "panel-button-auto", "readOnly": True}),
-    ("panel-button2-short", "event-counter", "NexusEdge-EventCounter", "Count", 0, {"role": "panel-button-manual-short", "readOnly": True}),
-    ("panel-button2-long", "event-counter", "NexusEdge-EventCounter", "Count", 0, {"role": "panel-button-manual-long", "readOnly": True}),
+    ("panel-heartbeat", "heartbeat", "Rasbora-Heartbeat", "Heartbeat", 0, {"role": "panel-heartbeat", "readOnly": True}),
+    ("panel-display", "display", "Rasbora-Display", "Text", '""', {"role": "panel-display", "readOnly": False}),
+    ("panel-buzzer", "passive-buzzer", "Rasbora-ActiveBuzzer", "Buzzer", "false", {"role": "panel-buzzer", "readOnly": False}),
+    ("panel-button1-presses", "event-counter", "Rasbora-EventCounter", "Count", 0, {"role": "panel-button-auto", "readOnly": True}),
+    ("panel-button2-short", "event-counter", "Rasbora-EventCounter", "Count", 0, {"role": "panel-button-manual-short", "readOnly": True}),
+    ("panel-button2-long", "event-counter", "Rasbora-EventCounter", "Count", 0, {"role": "panel-button-manual-long", "readOnly": True}),
 ]
 
 q = lambda s: "'" + str(s).replace("'", "''") + "'"

@@ -4,7 +4,7 @@
 # the Janitza UMG 96-PA map of the core's power-meter node type.
 deviceList:
   - name: "pm-lobby-power-rs485"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Lobby meter (RS-485, unit 1) - power"
     labels: [ "sensor" ]
     protocols:
@@ -21,7 +21,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-lobby-energy-rs485"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Lobby meter (RS-485, unit 1) - energy"
     labels: [ "sensor" ]
     protocols:
@@ -38,7 +38,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-office-room-21-power-rs485"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Office room 21 meter (RS-485, unit 2) - power"
     labels: [ "sensor" ]
     protocols:
@@ -55,7 +55,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-office-room-21-energy-rs485"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Office room 21 meter (RS-485, unit 2) - energy"
     labels: [ "sensor" ]
     protocols:
@@ -72,7 +72,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-office-room-22-power-rs485"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Office room 22 meter (RS-485, unit 3) - power"
     labels: [ "sensor" ]
     protocols:
@@ -89,7 +89,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-office-room-22-energy-rs485"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Office room 22 meter (RS-485, unit 3) - energy"
     labels: [ "sensor" ]
     protocols:
@@ -106,7 +106,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-office-room-23-power-rs485"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Office room 23 meter (RS-485, unit 4) - power"
     labels: [ "sensor" ]
     protocols:
@@ -123,7 +123,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-office-room-23-energy-rs485"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Office room 23 meter (RS-485, unit 4) - energy"
     labels: [ "sensor" ]
     protocols:
@@ -140,7 +140,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-office-room-24-power-rs485"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Office room 24 meter (RS-485, unit 5) - power"
     labels: [ "sensor" ]
     protocols:
@@ -157,7 +157,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-office-room-24-energy-rs485"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Office room 24 meter (RS-485, unit 5) - energy"
     labels: [ "sensor" ]
     protocols:
@@ -174,7 +174,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-office-room-25-power-rs485"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Office room 25 meter (RS-485, unit 6) - power"
     labels: [ "sensor" ]
     protocols:
@@ -191,7 +191,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-office-room-25-energy-rs485"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Office room 25 meter (RS-485, unit 6) - energy"
     labels: [ "sensor" ]
     protocols:
@@ -208,7 +208,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-meeting-room-power-rs485"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Meeting room meter (RS-485, unit 7) - power"
     labels: [ "sensor" ]
     protocols:
@@ -225,7 +225,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-meeting-room-energy-rs485"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Meeting room meter (RS-485, unit 7) - energy"
     labels: [ "sensor" ]
     protocols:
@@ -242,7 +242,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-workshop-office-power-rs485"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Workshop office meter (RS-485, unit 8) - power"
     labels: [ "sensor" ]
     protocols:
@@ -259,7 +259,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-workshop-office-energy-rs485"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Workshop office meter (RS-485, unit 8) - energy"
     labels: [ "sensor" ]
     protocols:
@@ -276,7 +276,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-lab-power-rs485"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Lab meter (RS-485, unit 9) - power"
     labels: [ "sensor" ]
     protocols:
@@ -293,7 +293,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-lab-energy-rs485"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Lab meter (RS-485, unit 9) - energy"
     labels: [ "sensor" ]
     protocols:
@@ -310,7 +310,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-break-room-power-rs485"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Break room meter (RS-485, unit 10) - power"
     labels: [ "sensor" ]
     protocols:
@@ -327,7 +327,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-break-room-energy-rs485"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Break room meter (RS-485, unit 10) - energy"
     labels: [ "sensor" ]
     protocols:
@@ -344,7 +344,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-hangar-hall-power-rs485"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Hangar hall meter (RS-485, unit 11) - power"
     labels: [ "sensor" ]
     protocols:
@@ -361,7 +361,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-hangar-hall-energy-rs485"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Hangar hall meter (RS-485, unit 11) - energy"
     labels: [ "sensor" ]
     protocols:
@@ -378,7 +378,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-technical-room-power-rs485"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Technical room meter (RS-485, unit 12) - power"
     labels: [ "sensor" ]
     protocols:
@@ -395,7 +395,7 @@ deviceList:
         scale: "0.001"
 
   - name: "pm-technical-room-energy-rs485"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Technical room meter (RS-485, unit 12) - energy"
     labels: [ "sensor" ]
     protocols:

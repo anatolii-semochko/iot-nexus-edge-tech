@@ -40,11 +40,11 @@ OFFICE_ROOMS = [
 HANGAR_ROOMS = [
     ("Hangar hall", [f"ht-hall{i:02d}" for i in range(1, HALL_HEATERS + 1)], False),
 ]
-ROLES = [("temperature", "temperature", "NexusEdge-Example-Temperature", "Temperature", 14),
-         ("humidity", "humidity", "NexusEdge-Humidity", "Humidity", 50),
-         ("valve", "relay", "NexusEdge-Relay", "Relay", "false"),
-         ("power", "power", "NexusEdge-Power", "Power", 0),
-         ("fan-speed", "rotational-speed", "NexusEdge-RotationalSpeed", "RotationalSpeed", 0)]
+ROLES = [("temperature", "temperature", "Rasbora-Example-Temperature", "Temperature", 14),
+         ("humidity", "humidity", "Rasbora-Humidity", "Humidity", 50),
+         ("valve", "relay", "Rasbora-Relay", "Relay", "false"),
+         ("power", "power", "Rasbora-Power", "Power", 0),
+         ("fan-speed", "rotational-speed", "Rasbora-RotationalSpeed", "RotationalSpeed", 0)]
 CAPS = {"temperature": '"step": 0.1', "humidity": '"step": 0.1, "min": 0, "max": 100', "power": '"step": 0.001',
         "energy": '"step": 0.001, "min": 0', "rotational-speed": '"step": 1, "min": 0'}
 ROLE_KEY = {"temperature": "temperature", "humidity": "humidity", "valve": "valve", "power": "power", "fan-speed": "fanSpeed"}
@@ -74,8 +74,8 @@ for i in range(1, HALL_HEATERS + 1):
         device(key, name, suffix, dtype, prof, res, init)
 for key, name, _ in BUILDING_METERS:
     nodes.append((key, "power-meter", name))
-    device(key, name, "power", "power", "NexusEdge-Power", "Power", 0)
-    device(key, name, "energy", "energy", "NexusEdge-Energy", "Energy", 0)
+    device(key, name, "power", "power", "Rasbora-Power", "Power", 0)
+    device(key, name, "energy", "energy", "Rasbora-Energy", "Energy", 0)
 
 heaters = ",\n        ".join(
     f"jsonb_build_object('nodeId', {node(f'ht-hall{i:02d}')}, 'name', 'Hangar hall heater {i}', 'group', 'hall', "

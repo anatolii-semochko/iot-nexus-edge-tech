@@ -8,7 +8,7 @@
 # node's heartbeat (0x705, every CANOPEN_SIM_HEARTBEAT_MS - 1 s) silent longer -> the devices DOWN (PLAN_LIVENESS.md).
 deviceList:
   - name: "fs-compressor-pressure-canopen"
-    profileName: "NexusEdge-Pressure"
+    profileName: "Rasbora-Pressure"
     description: "Air compressor - pressure (CANopen node 5, 0x2001), bar"
     labels: [ "sensor" ]
     protocols:
@@ -16,7 +16,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "5", heartbeatTimeoutMs: "3000", index: "0x2001", dataType: "int16", scale: "0.01" }
 
   - name: "fs-compressor-power-canopen"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Air compressor - power (CANopen node 5, 0x2002), kW"
     labels: [ "sensor" ]
     protocols:
@@ -24,7 +24,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "5", heartbeatTimeoutMs: "3000", index: "0x2002", dataType: "int16", scale: "0.01" }
 
   - name: "fs-compressor-relay-canopen"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Air compressor - the motor's relay (CANopen node 5, 0x2003)"
     labels: [ "actuator" ]
     protocols:

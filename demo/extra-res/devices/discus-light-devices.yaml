@@ -3,7 +3,7 @@
 # simulated by its aquarium-light-simulation process.
 deviceList:
   - name: "discus-light-heartbeat"
-    profileName: "NexusEdge-Heartbeat"
+    profileName: "Rasbora-Heartbeat"
     description: "Discus Tank Light - heartbeat"
     labels: [ "sensor" ]
     protocols:
@@ -11,7 +11,7 @@ deviceList:
       virtual: { "initial.Heartbeat": 0 }
 
   - name: "discus-light-main-0-target"
-    profileName: "NexusEdge-LightPowerTarget"
+    profileName: "Rasbora-LightPowerTarget"
     description: "Discus Tank Light - main-0-target"
     labels: [ "actuator" ]
     protocols:
@@ -19,7 +19,7 @@ deviceList:
       virtual: { "initial.PowerTarget": 0.0 }
 
   - name: "discus-light-main-0-actual"
-    profileName: "NexusEdge-LightPowerActual"
+    profileName: "Rasbora-LightPowerActual"
     description: "Discus Tank Light - main-0-actual"
     labels: [ "sensor" ]
     protocols:
@@ -27,7 +27,7 @@ deviceList:
       virtual: { "initial.PowerActual": 0.0 }
 
   - name: "discus-light-main-1-target"
-    profileName: "NexusEdge-LightPowerTarget"
+    profileName: "Rasbora-LightPowerTarget"
     description: "Discus Tank Light - main-1-target"
     labels: [ "actuator" ]
     protocols:
@@ -35,7 +35,7 @@ deviceList:
       virtual: { "initial.PowerTarget": 0.0 }
 
   - name: "discus-light-main-1-actual"
-    profileName: "NexusEdge-LightPowerActual"
+    profileName: "Rasbora-LightPowerActual"
     description: "Discus Tank Light - main-1-actual"
     labels: [ "sensor" ]
     protocols:
@@ -43,7 +43,7 @@ deviceList:
       virtual: { "initial.PowerActual": 0.0 }
 
   - name: "discus-light-main-2-target"
-    profileName: "NexusEdge-LightPowerTarget"
+    profileName: "Rasbora-LightPowerTarget"
     description: "Discus Tank Light - main-2-target"
     labels: [ "actuator" ]
     protocols:
@@ -51,7 +51,7 @@ deviceList:
       virtual: { "initial.PowerTarget": 0.0 }
 
   - name: "discus-light-main-2-actual"
-    profileName: "NexusEdge-LightPowerActual"
+    profileName: "Rasbora-LightPowerActual"
     description: "Discus Tank Light - main-2-actual"
     labels: [ "sensor" ]
     protocols:
@@ -59,7 +59,7 @@ deviceList:
       virtual: { "initial.PowerActual": 0.0 }
 
   - name: "discus-light-panel-heartbeat"
-    profileName: "NexusEdge-Heartbeat"
+    profileName: "Rasbora-Heartbeat"
     description: "Discus Tank Light - panel-heartbeat"
     labels: [ "sensor" ]
     protocols:
@@ -67,7 +67,7 @@ deviceList:
       virtual: { "initial.Heartbeat": 0 }
 
   - name: "discus-light-panel-display"
-    profileName: "NexusEdge-Display"
+    profileName: "Rasbora-Display"
     description: "Discus Tank Light - panel-display"
     labels: [ "actuator" ]
     protocols:
@@ -75,7 +75,7 @@ deviceList:
       virtual: { "initial.Text": "" }
 
   - name: "discus-light-panel-buzzer"
-    profileName: "NexusEdge-ActiveBuzzer"
+    profileName: "Rasbora-ActiveBuzzer"
     description: "Discus Tank Light - panel-buzzer"
     labels: [ "actuator" ]
     protocols:
@@ -83,7 +83,7 @@ deviceList:
       virtual: { "initial.Buzzer": false }
 
   - name: "discus-light-panel-button1-presses"
-    profileName: "NexusEdge-EventCounter"
+    profileName: "Rasbora-EventCounter"
     description: "Discus Tank Light - panel-button1-presses"
     labels: [ "sensor" ]
     protocols:
@@ -91,7 +91,7 @@ deviceList:
       virtual: { "initial.Count": 0 }
 
   - name: "discus-light-panel-button2-short"
-    profileName: "NexusEdge-EventCounter"
+    profileName: "Rasbora-EventCounter"
     description: "Discus Tank Light - panel-button2-short"
     labels: [ "sensor" ]
     protocols:
@@ -99,7 +99,7 @@ deviceList:
       virtual: { "initial.Count": 0 }
 
   - name: "discus-light-panel-button2-long"
-    profileName: "NexusEdge-EventCounter"
+    profileName: "Rasbora-EventCounter"
     description: "Discus Tank Light - panel-button2-long"
     labels: [ "sensor" ]
     protocols:

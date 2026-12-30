@@ -4,7 +4,7 @@
 # "Drying oven temperature" is the PLC's own reading of it. Postgres row - migrations/100.
 deviceList:
   - name: "fs-oven-probe-io"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Drying oven - the chamber's probe (remote I/O module), C"
     labels: [ "sensor" ]
     protocols:

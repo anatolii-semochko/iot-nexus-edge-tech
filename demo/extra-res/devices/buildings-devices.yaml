@@ -3,7 +3,7 @@
 # buildings' meters (energy-field). Virtual: simulated.
 deviceList:
   - name: "ht-hall01-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Hangar hall heater 1 - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -11,7 +11,7 @@ deviceList:
       virtual: { "initial.Temperature": 14 }
 
   - name: "ht-hall01-humidity"
-    profileName: "NexusEdge-Humidity"
+    profileName: "Rasbora-Humidity"
     description: "Hangar hall heater 1 - humidity"
     labels: [ "sensor" ]
     protocols:
@@ -19,7 +19,7 @@ deviceList:
       virtual: { "initial.Humidity": 50 }
 
   - name: "ht-hall01-valve"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Hangar hall heater 1 - valve"
     labels: [ "actuator" ]
     protocols:
@@ -27,7 +27,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ht-hall01-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Hangar hall heater 1 - power"
     labels: [ "sensor" ]
     protocols:
@@ -35,7 +35,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ht-hall01-fan-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Hangar hall heater 1 - fan-speed"
     labels: [ "sensor" ]
     protocols:
@@ -43,7 +43,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ht-hall02-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Hangar hall heater 2 - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -51,7 +51,7 @@ deviceList:
       virtual: { "initial.Temperature": 14 }
 
   - name: "ht-hall02-humidity"
-    profileName: "NexusEdge-Humidity"
+    profileName: "Rasbora-Humidity"
     description: "Hangar hall heater 2 - humidity"
     labels: [ "sensor" ]
     protocols:
@@ -59,7 +59,7 @@ deviceList:
       virtual: { "initial.Humidity": 50 }
 
   - name: "ht-hall02-valve"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Hangar hall heater 2 - valve"
     labels: [ "actuator" ]
     protocols:
@@ -67,7 +67,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ht-hall02-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Hangar hall heater 2 - power"
     labels: [ "sensor" ]
     protocols:
@@ -75,7 +75,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ht-hall02-fan-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Hangar hall heater 2 - fan-speed"
     labels: [ "sensor" ]
     protocols:
@@ -83,7 +83,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ht-hall03-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Hangar hall heater 3 - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -91,7 +91,7 @@ deviceList:
       virtual: { "initial.Temperature": 14 }
 
   - name: "ht-hall03-humidity"
-    profileName: "NexusEdge-Humidity"
+    profileName: "Rasbora-Humidity"
     description: "Hangar hall heater 3 - humidity"
     labels: [ "sensor" ]
     protocols:
@@ -99,7 +99,7 @@ deviceList:
       virtual: { "initial.Humidity": 50 }
 
   - name: "ht-hall03-valve"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Hangar hall heater 3 - valve"
     labels: [ "actuator" ]
     protocols:
@@ -107,7 +107,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ht-hall03-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Hangar hall heater 3 - power"
     labels: [ "sensor" ]
     protocols:
@@ -115,7 +115,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ht-hall03-fan-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Hangar hall heater 3 - fan-speed"
     labels: [ "sensor" ]
     protocols:
@@ -123,7 +123,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ht-hall04-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Hangar hall heater 4 - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -131,7 +131,7 @@ deviceList:
       virtual: { "initial.Temperature": 14 }
 
   - name: "ht-hall04-humidity"
-    profileName: "NexusEdge-Humidity"
+    profileName: "Rasbora-Humidity"
     description: "Hangar hall heater 4 - humidity"
     labels: [ "sensor" ]
     protocols:
@@ -139,7 +139,7 @@ deviceList:
       virtual: { "initial.Humidity": 50 }
 
   - name: "ht-hall04-valve"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Hangar hall heater 4 - valve"
     labels: [ "actuator" ]
     protocols:
@@ -147,7 +147,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ht-hall04-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Hangar hall heater 4 - power"
     labels: [ "sensor" ]
     protocols:
@@ -155,7 +155,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ht-hall04-fan-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Hangar hall heater 4 - fan-speed"
     labels: [ "sensor" ]
     protocols:
@@ -163,7 +163,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "pm-office-building-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Office building meter - power"
     labels: [ "sensor" ]
     protocols:
@@ -171,7 +171,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "pm-office-building-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Office building meter - energy"
     labels: [ "sensor" ]
     protocols:
@@ -179,7 +179,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "pm-hangar-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Hangar meter - power"
     labels: [ "sensor" ]
     protocols:
@@ -187,7 +187,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "pm-hangar-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Hangar meter - energy"
     labels: [ "sensor" ]
     protocols:

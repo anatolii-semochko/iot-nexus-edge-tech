@@ -1,0 +1,74 @@
+---
+// A sequence scheme: the parts as boxes on top, a dotted line under each, the messages in order, numbered (data/data-flow.ts, the words -
+// i18n/data-flow/). Teal - data, amber - a command, red - a refusal. The look of architectures/SystemStack.astro (fig.css).
+import "../architectures/fig.css";
+import type { Step } from "../../data/data-flow";
+
+interface Props {
+  alt: string;
+  lanes: string[];
+  steps: Step[];
+  words: string[];
+}
+const { alt, lanes, steps, words } = Astro.props;
+const ROW = 42;
+const slot = 880 / lanes.length;
+const w = Math.min(slot - 14, 160);
+const x = (lane: number) => 10 + slot * (lane + 0.5);
+let y = 74;
+const rows = steps.map((s) => {
+  y += s.gap ? ROW + 22 : ROW;
+  return { ...s, y };
+});
+const height = y + 26;
+const gapY = rows.filter((r) => r.gap).map((r) => r.y - ROW + 4);
+---
+<figure class="afig" tabindex="0" role="region" aria-label={alt}>
+  <svg viewBox={`0 0 900 ${height}`} role="img" aria-label={alt} xmlns="http://www.w3.org/2000/svg">
+    {lanes.map((l, i) => (
+      <g>
+        <line x1={x(i)} x2={x(i)} y1="56" y2={height - 6} class="wire log" />
+        <rect x={x(i) - w / 2} y="12" width={w} height="44" rx="9" class={l === "API" ? "box ne" : "box"} />
+        <text x={x(i)} y="39" text-anchor="middle" class="label">{l}</text>
+      </g>
+    ))}
+    {gapY.map((g) => <line x1="10" x2="890" y1={g} y2={g} class="part" />)}
+    {rows.map((r, n) => {
+      const a = x(r.from);
+      const b = x(r.to);
+      const self = r.from === r.to;
+      const dir = b > a ? 1 : -1;
+      return (
+        <g class={r.kind}>
+          {self ? (
+            <>
+              <path d={`M${a} ${r.y - 12} h34 v18 h-22`} class="go" />
+              <path d={`M${a + 2} ${r.y + 6} l12 -6 v12 z`} class="tip" />
+              <text x={a + 46} y={r.y + 2} class="say">{words[n]}</text>
+            </>
+          ) : (
+            <>
+              <line x1={a} x2={b - dir * 12} y1={r.y} y2={r.y} class="go" />
+              <path d={`M${b} ${r.y} l${-dir * 13} -6.5 v13 z`} class="tip" />
+              <text x={(a + b) / 2 + dir * 4} y={r.y - 8} text-anchor="middle" class="say">{words[n]}</text>
+            </>
+          )}
+          <circle cx={a} cy={self ? r.y - 12 : r.y} r="10" class="num" />
+          <text x={a} y={(self ? r.y - 12 : r.y) + 4} text-anchor="middle" class="n">{n + 1}</text>
+        </g>
+      );
+    })}
+  </svg>
+</figure>
+<style>
+  .go { stroke: #1fa9a0; stroke-width: 2.5; fill: none; }
+  .tip, .num { fill: #1fa9a0; }
+  .down .go { stroke: #ffb000; }
+  .down .tip, .down .num { fill: #ffb000; }
+  .no .go { stroke: #c0392b; }
+  .no .tip, .no .num { fill: #c0392b; }
+  .n { font: 700 11px var(--sans); fill: #fff; }
+  .down .n { fill: var(--ink); }
+  .say { font: 13px var(--sans); fill: var(--text); paint-order: stroke; stroke: var(--paper); stroke-width: 5; stroke-linejoin: round; }
+  .part { stroke: var(--line); stroke-width: 1.5; }
+</style>

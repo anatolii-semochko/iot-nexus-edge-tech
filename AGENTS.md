@@ -958,6 +958,12 @@ The offer to companies as two pages, each also a PDF:
   (`CompanyCards.astro`, 2026-12-29; not on Solutions - the platform comes first), `/your-equipment/` and the aquarium pages.
 - **A topic page before the demo** (2026-12-29, the user): Home's cards of the heating and the aquarium lead to their topic
   pages (`/heating-planning/`, `/solutions/aquarium/`), the demo's button is there (`CalcPage` `demo`).
+- `/engineers/` (2026-12-30) - for integrators and engineers: `views/Engineers.astro`, texts `i18n/engineers/`, the code samples,
+  commands and code links `data/engineers.ts` (keep them in step with the core), schemes `components/engineers/`. The companies' card and
+  the footer lead here; `/engineers/data-flow/` - the exchange in schemes (`views/DataFlow.astro`, `i18n/data-flow/`; a sequence scheme - `Sequence.astro`,
+  its steps - `data/data-flow.ts`). `/architectures/` - from the footer's developers, Capabilities, Integrations, Your equipment (`LinkBlocks`).
+- **The base style of a scheme** (the user, 2026-12-30) - `components/architectures/SystemStack.astro` + `fig.css`: a bold label and one
+  muted line in a box, teal - the platform / values, amber - one's own / commands, a dashed frame - one computer.
 - `/processes/` (2026-12-29) - the technical page of the control logic: `views/Processes.astro`, texts `i18n/processes/`, the
   Library's kinds, the tasks' links and the code sample `data/processes.ts`, the tick's scheme `ProcessTick.astro`. A new
   process kind in the core's Library - add it there and correct "18" (`facts`, llms.txt).

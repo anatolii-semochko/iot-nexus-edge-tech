@@ -1,0 +1,113 @@
+---
+// How the parts exchange data (/engineers/data-flow/, 2026-12-30, the user): the map of the channels, a value, a command, a process's turn, an
+// alarm, a setting, the table. Texts - src/i18n/data-flow/, the steps - src/data/data-flow.ts, the schemes - components/engineers/.
+import { Image } from "astro:assets";
+import heroPic from "../assets/pictures/engineers/eng-flow.webp";
+import LinkBlocks from "../components/LinkBlocks.astro";
+import ChannelMap from "../components/engineers/ChannelMap.astro";
+import CommandGates from "../components/engineers/CommandGates.astro";
+import Sequence from "../components/engineers/Sequence.astro";
+import "../components/engineers/rows.css";
+import { SEQUENCES } from "../data/data-flow";
+import { localizePath, type Locale } from "../i18n/config";
+import { dataFlow } from "../i18n/data-flow";
+import type { ChannelKey, FlowKey, SequenceKey } from "../i18n/data-flow/types";
+import { engineers } from "../i18n/engineers";
+import Site from "../layouts/Site.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = dataFlow(locale);
+const e = engineers(locale);
+const go = (to: string) => localizePath(to, locale);
+const NAV: FlowKey[] = ["map", "value", "command", "turn", "alarm", "setting", "channels"];
+const CHANNELS: ChannelKey[] = ["value", "command", "oneShot", "state", "message", "setting", "history"];
+const AFTER: SequenceKey[] = ["turn", "alarm", "setting"];
+---
+<Site locale={locale} path="/engineers/data-flow/" title={c.seoTitle} description={c.description} ogImage={heroPic}>
+  <section class="dark page-hero">
+    <div class="wrap title-row">
+      <div class="hero-text">
+        <div class="eyebrow"><a class="title-link" href={go("/engineers/")}>{e.hero.eyebrow}</a> / {c.hero.eyebrow}</div>
+        <h1>{c.hero.title}</h1>
+        <p class="lead">{c.hero.lead}</p>
+        <nav class="toc" aria-label={e.hero.contents}>{NAV.map((k) => <a href={`#${k}`}>{c.nav[k]}</a>)}</nav>
+      </div>
+      <Image src={heroPic} alt={c.hero.alt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section id="map" class="section">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.map.eyebrow}</div><h2>{c.map.title}</h2><p class="lead">{c.map.lead}</p></div>
+      <div class="mid"><ChannelMap labels={c.map.figure} /></div>
+      <p class="plain">{c.map.note}</p>
+    </div>
+  </section>
+
+  <section id="value" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.value.eyebrow}</div><h2>{c.value.title}</h2><p class="lead">{c.value.lead}</p></div>
+      <div class="mid"><Sequence alt={c.value.alt} lanes={c.value.lanes} steps={SEQUENCES.value} words={c.value.steps} /></div>
+      <p class="plain">{c.value.note}</p>
+    </div>
+  </section>
+
+  <section id="command" class="section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.command.eyebrow}</div><h2>{c.command.title}</h2><p class="lead">{c.command.lead}</p></div>
+      <div class="mid"><CommandGates labels={c.command.figure} /></div>
+      <ul class="points">{c.command.points.map((x) => <li class="card"><h3>{x.title}</h3><p>{x.text}</p></li>)}</ul>
+    </div>
+  </section>
+
+  {AFTER.map((k, i) => (
+    <section id={k} class:list={["section top", { blueprint: i % 2 === 0 }]}>
+      <div class="wrap stack">
+        <div class="head"><div class="eyebrow">{c[k].eyebrow}</div><h2>{c[k].title}</h2><p class="lead">{c[k].lead}</p></div>
+        <div class="mid"><Sequence alt={c[k].alt} lanes={c[k].lanes} steps={SEQUENCES[k]} words={c[k].steps} /></div>
+        <p class="plain">{c[k].note}</p>
+      </div>
+    </section>
+  ))}
+
+  <section id="channels" class="section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.channels.eyebrow}</div><h2>{c.channels.title}</h2><p class="lead">{c.channels.lead}</p></div>
+      <table class="eng-rows four">
+        <thead><tr>{c.channels.cols.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>
+          {CHANNELS.map((k) => (
+            <tr>
+              <th scope="row">{c.channels.rows[k][0]}</th>
+              {[1, 2, 3].map((n) => <td><span class="cap">{c.channels.cols[n]}</span>{c.channels.rows[k][n]}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <a class="more" href={go("/engineers/")}>{c.back} &rarr;</a>
+      <LinkBlocks locale={locale} keys={["processes", "architectures", "protocols"]} />
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 64px 0; }
+  .section { padding: 80px 0; }
+  section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+  .top { border-top: 1px solid var(--line); }
+  .stack { display: flex; flex-direction: column; gap: 32px; }
+  .stack > * { min-width: 0; max-width: 100%; }
+  .head { display: flex; flex-direction: column; gap: 12px; }
+  h2, h3 { margin: 0; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc a { padding: 4px 12px; border: 1px solid var(--line-dark-strong); border-radius: 999px; color: var(--soft-on-dark); font-size: 14px; text-decoration: none; }
+  .toc a:hover, .toc a:focus-visible { border-color: var(--amber); color: #fff; }
+  .mid { display: flex; justify-content: center; }
+  .plain { margin: 0; line-height: 1.65; }
+  .more { align-self: flex-start; color: var(--link); font-weight: 600; text-decoration: none; }
+  .points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  @media (max-width: 700px) { .points { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,67 @@
+---
+// The build (/engineers/#build): five images from the core alone, the interface's from the core and the project, the project's folders
+// attached at start, the ready images beside. Teal - the core's, amber - the project's.
+import "../architectures/fig.css";
+import type { EngineersContent } from "../../i18n/engineers/types";
+
+interface Props {
+  labels: EngineersContent["build"]["figure"];
+}
+const { labels: l } = Astro.props;
+const five = ["api", "orchestrator", "device-service", "messaging-gateway", "interface-service"];
+const w = 118;
+const xs = five.map((_, i) => 40 + i * (w + 8));
+const own = 690;
+---
+<figure class="afig" tabindex="0" role="region" aria-label={l.alt}>
+  <svg viewBox="0 0 900 470" role="img" aria-label={l.alt} xmlns="http://www.w3.org/2000/svg">
+    <rect x="40" y="16" width="590" height="64" rx="10" class="box" />
+    <text x="335" y="42" text-anchor="middle" class="label">{l.core}</text>
+    <text x="335" y="63" text-anchor="middle" class="tiny">apps/ devices/</text>
+    <rect x={own} y="16" width="170" height="64" rx="10" class="box ne" />
+    <text x={own + 85} y="42" text-anchor="middle" class="label">{l.own}</text>
+    <text x={own + 85} y="63" text-anchor="middle" class="tiny">plugins/</text>
+
+    <rect x="20" y="142" width="860" height="312" rx="16" class="frame" />
+    {five.map((n, i) => (
+      <g>
+        <line x1={xs[i]! + w / 2} x2={xs[i]! + w / 2} y1="80" y2="172" class="wire" />
+        <path d={`M${xs[i]! + w / 2} 184 l-7 -12 h14 z`} class="tip" />
+        <rect x={xs[i]} y="184" width={w} height="52" rx="8" class="box" />
+        {n.split(/(?<=-)/).map((part, k, all) => <text x={xs[i]! + w / 2} y={(all.length > 1 ? 207 : 215) + k * 16} text-anchor="middle" class="img">{part}</text>)}
+      </g>
+    ))}
+    <path d="M630 48 H660 V112 H738 V172" class="wire" />
+    <path d="M738 184 l-7 -12 h14 z" class="tip" />
+    <path d="M810 80 V172" class="wire ne" />
+    <path d="M810 184 l-7 -12 h14 z" class="tip ne" />
+    <rect x={own} y="184" width="170" height="52" rx="8" class="box ne" />
+    <text x={own + 85} y="207" text-anchor="middle" class="img">ui</text>
+    <text x={own + 85} y="225" text-anchor="middle" class="sub">{l.ui}</text>
+    <text x="414" y="116" text-anchor="middle" class="head">{l.unchanged}</text>
+    <text x={own + 85} y="258" text-anchor="middle" class="head">{l.both}</text>
+
+    <path d="M860 48 H870 V323 H424" class="wire ne" />
+    <path d="M410 323 l14 -7 v14 z" class="tip ne" />
+    {[0, 1, 2].map((i) => (
+      <g>
+        <line x1={xs[i]! + w / 2} x2={xs[i]! + w / 2} y1="294" y2="248" class="wire ne" />
+        <path d={`M${xs[i]! + w / 2} 236 l-7 12 h14 z`} class="tip ne" />
+      </g>
+    ))}
+    <rect x="40" y="294" width="370" height="58" rx="8" class="box ne" />
+    <text x="225" y="318" text-anchor="middle" class="tiny">{l.folders}</text>
+    <text x="225" y="338" text-anchor="middle" class="sub">{l.mounted}</text>
+
+    <rect x="40" y="376" width="820" height="40" rx="8" class="box ready" />
+    <text x="450" y="401" text-anchor="middle" class="note">{l.ready}: PostgreSQL, Redis, RabbitMQ, EdgeX</text>
+    <text x="450" y="440" text-anchor="middle" class="head">{l.computer}</text>
+  </svg>
+</figure>
+<style>
+  .img { font: 600 12px var(--mono); fill: var(--text); }
+  .afig .box.ready { stroke: var(--line); stroke-dasharray: none; fill: var(--surface); }
+  .tip { fill: var(--cyan-on-light); }
+  .tip.ne { fill: var(--amber-on-light); }
+  .afig svg text.head { paint-order: stroke; stroke: var(--paper); stroke-width: 6; }
+</style>

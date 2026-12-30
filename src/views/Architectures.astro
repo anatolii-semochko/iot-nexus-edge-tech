@@ -4,6 +4,7 @@
 // to a plant, the network and security page. Before them (2026-12-29, the user) - what an engineer checks first: the system's scheme,
 // six properties, the failures, the figures; at the end - an integrator's first steps (hub-extra.ts). Texts - src/i18n/architectures/.
 import { Image } from "astro:assets";
+import LinkBlocks from "../components/LinkBlocks.astro";
 import Site from "../layouts/Site.astro";
 import FactorySources from "../components/FactorySources.astro";
 import RoleGlyph from "../components/architectures/RoleGlyph.astro";
@@ -195,7 +196,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
     </div>
   </section>
   <section class="section top">
-    <div class="wrap"><FactorySources title={c.sourcesTitle} items={[...c.sources, ...HUB_SOURCES]} /></div>
+    <div class="wrap stack"><LinkBlocks locale={locale} keys={["engineers", "protocols", "processes"]} /><FactorySources title={c.sourcesTitle} items={[...c.sources, ...HUB_SOURCES]} /></div>
   </section>
 </Site>
 <style>

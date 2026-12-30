@@ -2,6 +2,7 @@
 // them, instead of a long column in the footer. The title - the page's own short name, the line - what one finds there.
 import { aiControl } from "./ai-control";
 import type { Locale } from "./config";
+import { engineers } from "./engineers";
 import { heating } from "./heating";
 import { learning } from "./learning";
 import { processes } from "./processes";
@@ -16,10 +17,11 @@ export const LINK_BLOCKS = {
   energy: "/energy-sizing/",
   heating: "/heating-planning/",
   processes: "/processes/",
+  engineers: "/engineers/",
 } as const;
 export type LinkBlock = keyof typeof LINK_BLOCKS;
 
-const TEXTS: Record<Locale, Record<LinkBlock, string>> = {
+const TEXTS: Record<Locale, Record<Exclude<LinkBlock, "engineers">, string>> = {
   uk: {
     protocols: "Modbus, CANopen, MQTT, OPC UA: що підключити і як",
     architectures: "Де стоїть Rasbora: сама, поруч із PLC чи під SCADA",
@@ -68,6 +70,7 @@ export function linkBlock(locale: Locale, key: LinkBlock): { title: string; text
     energy: () => sizing(locale).hero.eyebrow,
     heating: () => heating(locale).hero.eyebrow,
     processes: () => processes(locale).hero.eyebrow,
+    engineers: () => engineers(locale).hero.eyebrow,
   }[key]();
-  return { title, text: TEXTS[locale][key], to: LINK_BLOCKS[key] };
+  return { title, text: key === "engineers" ? engineers(locale).short : TEXTS[locale][key], to: LINK_BLOCKS[key] };
 }

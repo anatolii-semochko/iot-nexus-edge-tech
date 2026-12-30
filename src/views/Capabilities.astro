@@ -2,6 +2,7 @@
 // Capabilities (/capabilities/, content-notices "Титульна сторінка", step 10-11): what Rasbora can do -
 // any bus and equipment, the price and the scale, reliability, extension, complex made simple. Every claim
 // carries its status (live / possible / planned). Texts - src/i18n/capabilities/.
+import LinkBlocks from "../components/LinkBlocks.astro";
 import Site from "../layouts/Site.astro";
 import ClaimRows from "../components/ClaimRows.astro";
 import { Image } from "astro:assets";
@@ -63,6 +64,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
           </div>
         ))}
       </div>
+      <LinkBlocks locale={locale} keys={["architectures"]} />
     </div>
   </section>
 
@@ -90,6 +92,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         {repoUrl && <a class="btn btn-primary" href={repoUrl}>{c.extend.repo}</a>}
         <a class="btn btn-outline" href={go("/library/")}>{c.extend.library}</a>
       </div>
+      <LinkBlocks locale={locale} keys={["engineers"]} />
     </div>
   </section>
 

@@ -45,6 +45,8 @@ const strings = (obj, at = "", out = []) => {
 const server = await createServer({ root: ROOT, logLevel: "error", server: { middlewareMode: true }, appType: "custom" });
 const MODULES = [
   ["ui", "/src/i18n/ui.ts", "t"],
+  ["data-flow", "/src/i18n/data-flow/index.ts", "dataFlow"],
+  ["engineers", "/src/i18n/engineers/index.ts", "engineers"],
   ["aquarium", "/src/i18n/aquarium/index.ts", "aquarium"],
   ["hardware", "/src/i18n/hardware/index.ts", "hardware"],
   ["capabilities", "/src/i18n/capabilities/index.ts", "capabilities"],

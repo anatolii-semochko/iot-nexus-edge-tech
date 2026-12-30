@@ -1,0 +1,46 @@
+---
+// The repositories (/engineers/#repos): the core at the bottom, the projects on it, the demo on the aquarium's packages. Drawn in the
+// look of architectures/SystemStack.astro (fig.css) - the site's base style of a scheme.
+import "../architectures/fig.css";
+import type { EngineersContent } from "../../i18n/engineers/types";
+
+interface Props {
+  labels: EngineersContent["repos"]["figure"];
+}
+const { labels: l } = Astro.props;
+const projects = [
+  { x: 40, name: "rasbora-aquarium", sub: l.aquarium, access: l.open, cls: "" },
+  { x: 325, name: "rasbora-smart-home", sub: l.home, access: l.closed, cls: "" },
+  { x: 610, name: l.own, sub: l.ownSub, access: l.yours, cls: "ne" },
+];
+---
+<figure class="afig" tabindex="0" role="region" aria-label={l.alt}>
+  <svg viewBox="0 0 900 400" role="img" aria-label={l.alt} xmlns="http://www.w3.org/2000/svg">
+    <rect x="40" y="16" width="250" height="78" rx="9" class="box" />
+    <text x="165" y="41" text-anchor="middle" class="label">rasbora-site</text>
+    <text x="165" y="61" text-anchor="middle" class="sub">{l.demo}</text>
+    <text x="165" y="81" text-anchor="middle" class="head">{l.open}</text>
+    {projects.map((p) => (
+      <g>
+        <rect x={p.x} y="152" width="250" height="78" rx="9" class={`box ${p.cls}`} />
+        <text x={p.x + 125} y="177" text-anchor="middle" class="label">{p.name}</text>
+        <text x={p.x + 125} y="197" text-anchor="middle" class="sub">{p.sub}</text>
+        <text x={p.x + 125} y="217" text-anchor="middle" class="head">{p.access}</text>
+        <line x1={p.x + 125} x2={p.x + 125} y1="230" y2="288" class={`wire ${p.cls}`} />
+        <path d={`M${p.x + 125} 302 l-8 -14 h16 z`} class={p.cls ? "tip ne" : "tip"} />
+      </g>
+    ))}
+    <line x1="165" x2="165" y1="94" y2="138" class="wire" />
+    <path d="M165 152 l-8 -14 h16 z" class="tip" />
+    <text x="179" y="127" class="note">{l.on}</text>
+    <text x="464" y="270" class="note">{l.on}</text>
+    <rect x="40" y="302" width="820" height="82" rx="10" class="box" />
+    <text x="450" y="328" text-anchor="middle" class="label">{l.core}</text>
+    <text x="450" y="349" text-anchor="middle" class="sub">{l.coreSub}</text>
+    <text x="450" y="371" text-anchor="middle" class="head">{l.open}</text>
+  </svg>
+</figure>
+<style>
+  .tip { fill: var(--cyan-on-light); }
+  .tip.ne { fill: var(--amber-on-light); }
+</style>

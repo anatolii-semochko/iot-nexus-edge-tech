@@ -22,6 +22,8 @@ interface Props {
 const { locale } = Astro.props;
 const s = t(locale);
 const a = s.author;
+// "open to cooperation" (ui.ts author.open) - hidden for now (2026-12-30, the user); true shows it again
+const SHOW_OPEN = false;
 // the documents' page (the diploma, the awards) - its block under the education
 const docs = authorDocs(locale).card;
 // the demo - its page about this, in the role that opens it, in this page's language (lib/demo.ts)
@@ -54,7 +56,7 @@ const jsonLd = [
       <div class="role">{a.role}</div>
       <p class="lead">{a.tagline}</p>
       <div class="meta">{a.location}</div>
-      <p class="open">{a.open}</p>
+      {SHOW_OPEN && <p class="open">{a.open}</p>}
       <div class="links">
         {AUTHOR_LINKEDIN && <a class="btn btn-primary" href={AUTHOR_LINKEDIN} rel="me noopener" target="_blank">{a.links.linkedin}</a>}
         {AUTHOR_EMAIL && <a class="btn btn-ghost" href={`mailto:${AUTHOR_EMAIL}`}>{AUTHOR_EMAIL}</a>}

@@ -1,18 +1,20 @@
 ---
 import { sizeOf } from "../lib/shotSize";
 import { picAlt } from "../i18n/picAlts";
-// Energy costs, optimised (/solutions/energy-costs/, the user 2026-11-03 - content-notices "Page Оптимізація
-// Витрат"): the owner's story in pictures (picture | text blocks), what can and can't be controlled, the
-// factors, the strategies, one process with the AI, the proof - a month's bridge from the demo's Ledger.
+// For the owners of buildings (/solutions/energy-costs/; the user 2026-11-03, rewritten 2026-12-30 as an offer in the
+// style of the other companies' pages): what it gives, the proof - a month's bridge from the demo's Ledger, where to
+// start, what is controlled, the factors, the strategies, one system with the AI, the steps to a start. The anchors
+// (#proof, #control, #factors, #strategies, #platform) are linked from other pages - keep them.
 // Texts - src/i18n/costs/; pictures - src/assets/pictures/costs/ (the library's tech/energy-costs).
 import Site from "../layouts/Site.astro";
-import costsPic from "../assets/pictures/flows-island-3d.png";
+import heroPic from "../assets/pictures/costs/after.png";
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import LinkBlocks from "../components/LinkBlocks.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { costs, PROOF_MONTH } from "../i18n/costs";
 import { demoLink } from "../lib/demo";
+import { t } from "../i18n/ui";
 
 interface Props {
   locale: Locale;
@@ -20,10 +22,11 @@ interface Props {
 const { locale } = Astro.props;
 const c = costs(locale);
 const go = (to: string) => localizePath(to, locale);
-// the pictures present (a picture not yet made - its block shows the text alone)
 const PICS = import.meta.glob<{ default: ImageMetadata }>("../assets/pictures/costs/*.png", { eager: true });
 const pic = (name: string) => PICS[`../assets/pictures/costs/${name}.png`]?.default;
 const shot = (name: string) => `/docs-screens/${name}-light.webp`;
+// where each "start" card leads, by position in the texts
+const START_LINKS = ["/heating-planning/", "/heating-planning/#calculator", "/energy-sizing/#calculator", "/protocols/modbus/"];
 // the bridge: each step a bar from where the last one ended, the scale - the cost without the system
 const B = PROOF_MONTH;
 const steps = [
@@ -38,74 +41,32 @@ const pct = (v: number) => `${((v / B.without) * 100).toFixed(2)}%`;
 const eur = (v: number) => `${v < 0 ? "−" : ""}€${Math.abs(v).toLocaleString("en-US").replace(/,/g, locale === "en" ? "," : " ")}`;
 const savedPct = Math.round((1 - B.paid / B.without) * 100);
 ---
-<Site locale={locale} path="/solutions/energy-costs/" title={c.title} description={c.description} ogImage={costsPic}>
+<Site locale={locale} path="/solutions/energy-costs/" title={c.title} description={c.description} ogImage={heroPic}>
   <section class="dark page-hero">
-    <div class="wrap hero">
-      <div class="eyebrow"><a class="title-link" href={go("/solutions/")}>{c.eyebrow}</a></div>
-      <h1>{c.title}</h1>
-      <p class="lead">{c.lead}</p>
-      <nav class="toc" aria-label={c.title}>
-        <a href="#story">{c.toc.story}</a>
-        <a href="#control">{c.toc.control}</a>
-        <a href="#factors">{c.toc.factors}</a>
-        <a href="#strategies">{c.toc.strategies}</a>
-        <a href="#platform">{c.toc.platform}</a>
-        <a href="#proof">{c.toc.proof}</a>
-      </nav>
-    </div>
-  </section>
-
-  <!-- the story: picture | text blocks -->
-  <section id="story" class="blueprint section">
-    <div class="wrap stack">
-      {c.story.map((s) => (
-        <div class={`story ${s.side} ${s.small ? "small" : ""}`}>
-          <figure class="story-pic">
-            {pic(s.picture) && <Image src={pic(s.picture)!} alt={picAlt(locale, s.picture)} widths={s.small ? [320, 640] : [560, 1120]} sizes={s.small ? "320px" : "(max-width: 900px) 92vw, 560px"} class="pic" />}
-            <figcaption>{s.caption}</figcaption>
-          </figure>
-          <div class="story-text">
-            <h2>{s.title}</h2>
-            {s.text.map((p) => <p>{p}</p>)}
-          </div>
+    <div class="wrap title-row">
+      <div class="hero-text">
+        <div class="eyebrow"><a class="title-link" href={go("/solutions/")}>{t(locale).nav.solutions}</a> / {c.hero.eyebrow}</div>
+        <h1>{c.hero.title}</h1>
+        <p class="lead">{c.hero.lead}</p>
+        <ul class="facts">{c.hero.facts.map((x) => <li>{x}</li>)}</ul>
+        <div class="actions">
+          <a class="btn btn-primary" href={demoLink(locale, "energy")}>{c.hero.demo}</a>
+          <a class="btn btn-ghost" href={go("/author/")}>{c.hero.contact}</a>
         </div>
-      ))}
-    </div>
-  </section>
-
-  {c.sections.map((sec, i) => (
-    <section id={sec.id} class={`section top ${i % 2 ? "blueprint" : ""}`}>
-      <div class="wrap stack">
-        <div class={`head-row ${pic(sec.picture ?? "") ? "" : "solo"}`}>
-          <div class="head">
-            <div class="eyebrow">{sec.eyebrow}</div>
-            <h2>{sec.title}</h2>
-            {sec.lead && <p class="lead">{sec.lead}</p>}
-            {sec.text?.map((p) => <p class="plain">{p}</p>)}
-          </div>
-          {sec.picture && pic(sec.picture) && <Image src={pic(sec.picture)!} alt={picAlt(locale, sec.picture)} widths={[440, 880]} sizes="(max-width: 900px) 92vw, 480px" class="pic side-pic" />}
-        </div>
-        {sec.columns && (
-          <div class="columns">
-            {sec.columns.map((col) => (
-              <div class={`col ${col.tone}`}>
-                <h3>{col.title}</h3>
-                {col.items.map((x) => <div class="item"><div class="item-title">{x.title}</div><p>{x.text}</p></div>)}
-              </div>
-            ))}
-          </div>
-        )}
-        {sec.points && <ol class="rules">{sec.points.map((p) => <li>{p}</li>)}</ol>}
-        {sec.quote && <p class="quote">{sec.quote}</p>}
-        {sec.cards && <div class="grid-cards cards">{sec.cards.map((x) => <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>}
-        {sec.id === "strategies" && <p class="more"><a class="title-link" href={go("/docs/modules/energy/strategies/")}>{c.cta.docs}</a></p>}
-        {sec.id === "strategies" && <LinkBlocks locale={locale} keys={["energy", "heating", "learning"]} />}
       </div>
-    </section>
-  ))}
+      <Image src={heroPic} alt={picAlt(locale, "after")} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" />
+    </div>
+  </section>
+
+  <section id="gain" class="blueprint section rule">
+    <div class="wrap stack">
+      <div class="head"><h2>{c.gain.title}</h2><p class="lead">{c.gain.lead}</p></div>
+      <div class="four">{c.gain.cards.map((x) => <div class="card accent"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+    </div>
+  </section>
 
   <!-- the proof: a month's bridge from the demo's Ledger -->
-  <section id="proof" class="section top">
+  <section id="proof" class="section">
     <div class="wrap stack">
       <div class="head">
         <div class="eyebrow">{c.proof.eyebrow}</div>
@@ -123,7 +84,52 @@ const savedPct = Math.round((1 - B.paid / B.without) * 100);
         <div class="saved"><b>−{savedPct} %</b> {c.proof.saved}</div>
         <p class="note">{c.proof.note}</p>
       </div>
-      <a class="shot-link" href={demoLink(locale, "ledger")}><img src={shot("energy-ledger")} {...sizeOf(shot("energy-ledger"))} alt={c.proof.shotAlt} class="shot" loading="lazy" /></a>
+      <a class="shot-link" href={demoLink(locale, "ledger")}><img src={shot("energy-ledger-month")} {...sizeOf(shot("energy-ledger-month"))} alt={c.proof.shotAlt} class="shot" loading="lazy" /></a>
+    </div>
+  </section>
+
+  <section id="start" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.start.eyebrow}</div><h2>{c.start.title}</h2><p class="lead">{c.start.lead}</p></div>
+      <div class="two">{c.start.cards.map((x, i) => <a class="card start-card" href={go(START_LINKS[i]!)}><h3>{x.title}</h3><p>{x.text}</p></a>)}</div>
+    </div>
+  </section>
+
+  {c.sections.map((sec, i) => (
+    <section id={sec.id} class={`section top ${i % 2 ? "blueprint" : ""}`}>
+      <div class="wrap stack">
+        <div class="head-row">
+          <div class="head">
+            <div class="eyebrow">{sec.eyebrow}</div>
+            <h2>{sec.title}</h2>
+            {sec.lead && <p class="lead">{sec.lead}</p>}
+          </div>
+          {sec.picture && pic(sec.picture) && <Image src={pic(sec.picture)!} alt={picAlt(locale, sec.picture)} widths={[440, 880]} sizes="(max-width: 900px) 92vw, 440px" class="pic side-pic" />}
+        </div>
+        {sec.columns && (
+          <div class="columns">
+            {sec.columns.map((col) => (
+              <div class={`col ${col.tone}`}>
+                <h3>{col.title}</h3>
+                {col.items.map((x) => <div class="item"><div class="item-title">{x.title}</div><p>{x.text}</p></div>)}
+              </div>
+            ))}
+          </div>
+        )}
+        {sec.rules && <dl class="rules">{sec.rules.map((r) => <div class="rule-row"><dt>{r.when}</dt><dd>{r.does}</dd></div>)}</dl>}
+        {sec.text && <p class="plain">{sec.text}</p>}
+        {sec.quote && <p class="quote">{sec.quote}</p>}
+        {sec.cards && <div class={sec.cards.length === 5 ? "cards five" : "cards"}>{sec.cards.map((x) => <div class="card accent"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>}
+        {sec.id === "strategies" && <p class="more"><a class="title-link" href={go("/docs/modules/energy/strategies/")}>{c.cta.docs}</a></p>}
+        {sec.id === "strategies" && <LinkBlocks locale={locale} keys={["energy", "heating", "learning"]} />}
+      </div>
+    </section>
+  ))}
+
+  <section id="work" class="section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.work.eyebrow}</div><h2>{c.work.title}</h2><p class="lead">{c.work.lead}</p></div>
+      <ol class="four steps">{c.work.steps.map((x) => <li class="card"><h3>{x.title}</h3><p>{x.text}</p></li>)}</ol>
     </div>
   </section>
 
@@ -134,7 +140,8 @@ const savedPct = Math.round((1 - B.paid / B.without) * 100);
         <p class="lead">{c.cta.lead}</p>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href={demoLink(locale, "energy")}>{c.cta.energy}</a>
+        <a class="btn btn-primary" href={go("/author/")}>{c.cta.contact}</a>
+        <a class="btn btn-ghost" href={demoLink(locale, "energy")}>{c.cta.energy}</a>
         <a class="btn btn-ghost" href={demoLink(locale, "ledger")}>{c.cta.ledger}</a>
       </div>
     </div>
@@ -143,28 +150,28 @@ const savedPct = Math.round((1 - B.paid / B.without) * 100);
 
 <style>
   .page-hero { padding: 64px 0; }
-  .hero { display: flex; flex-direction: column; gap: 16px; }
-  .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-  .toc a { padding: 6px 14px; border: 1px solid var(--line-dark-strong); border-radius: 999px; text-decoration: none; color: var(--soft-on-dark); font-size: 15px; }
-  @media (hover: hover) { .toc a:hover { color: var(--amber); border-color: var(--amber); } }
+  .facts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--soft-on-dark); }
+  .facts li { padding-left: 20px; position: relative; }
+  .facts li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+  .rule { border-bottom: 1px solid var(--line); }
+  .accent { border-top: 4px solid var(--amber); }
+  .two, .four, .cards { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .start-card { text-decoration: none; color: inherit; }
+  .steps { counter-reset: s; }
+  .steps li { counter-increment: s; }
+  .steps h3::before { content: counter(s) ". "; color: var(--link); }
+  @media (max-width: 1000px) { .four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .two, .four { grid-template-columns: minmax(0, 1fr); } }
   .top { border-top: 1px solid var(--line); }
-  .stack { display: flex; flex-direction: column; gap: 40px; }
+  .stack { display: flex; flex-direction: column; gap: 32px; }
   .head { display: flex; flex-direction: column; gap: 12px; }
   .head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
   .head-row .head { flex: 1 1 460px; }
   .plain { margin: 0; color: #2b3846; line-height: 1.7; }
   :global(.pic) { display: block; width: 100%; height: auto; border-radius: var(--radius); }
-  :global(.side-pic) { flex: 0 1 480px; max-width: 480px; }
-
-  /* the story - a comic strip down the page: the picture on one side, the text on the other */
-  .story { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
-  .story.left { flex-direction: row-reverse; }
-  .story-pic { flex: 1 1 460px; max-width: 560px; margin: 0; display: flex; flex-direction: column; gap: 10px; }
-  .story.small .story-pic { flex: 0 1 300px; max-width: 320px; }
-  .story-pic figcaption { font-family: var(--mono); font-size: 14px; letter-spacing: 0.04em; color: var(--amber-on-light); text-transform: uppercase; }
-  .story-text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px; }
-  .story-text h2 { margin: 0; }
-  .story-text p { margin: 0; font-size: 17px; line-height: 1.75; color: #2b3846; }
+  :global(.side-pic) { flex: 0 1 440px; max-width: 440px; }
 
   .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
   .col { padding: 24px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: 14px; }
@@ -173,10 +180,18 @@ const savedPct = Math.round((1 - B.paid / B.without) * 100);
   .col h3 { margin: 0; font-size: 19px; }
   .item-title { font-weight: 600; }
   .item p { margin: 4px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
-  .rules { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 10px; line-height: 1.65; }
-  .rules li::marker { font-family: var(--mono); color: var(--amber-on-light); font-weight: 600; }
+  /* a situation - what the system does then */
+  .rules { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .rule-row { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 6px 28px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+  .rule-row:last-child { border-bottom: 0; }
+  .rule-row dt { font-weight: 600; }
+  .rule-row dd { margin: 0; color: #2b3846; line-height: 1.6; }
+  @media (max-width: 700px) { .rule-row { grid-template-columns: minmax(0, 1fr); } }
   .quote { margin: 0; font-size: 20px; line-height: 1.5; border-left: 4px solid var(--amber); padding-left: 18px; }
-  .cards { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cards.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  @media (max-width: 1100px) { .cards, .cards.five { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .cards, .cards.five { grid-template-columns: minmax(0, 1fr); } }
   .more { margin: 0; font-weight: 600; }
   .more .title-link { color: var(--link); text-decoration: none; }
 

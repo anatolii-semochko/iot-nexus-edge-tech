@@ -4,7 +4,7 @@ and migrations/028_demo_cichlid_light.sql: the tank was the "Cichlid Tank" until
 2026-12-27, the applied 028 keeps the old names and 105_demo_discus_tank renames
 its rows (iot AGENTS_TO_DO.md
 2026-10-23: the cichlid 450 l tank at the office's reception - "a light, 3
-channels, no plant"; every aquarium an isolated system - nexus-edge-aquarium
+channels, no plant"; every aquarium an isolated system - rasbora-aquarium
 migration 045 gave each light process its own library). Like the planted
 tank's: a light node (a child of the tank's node - the aquarium finds its
 light by it) with its channels' devices by role, its button panel, the

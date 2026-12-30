@@ -1,7 +1,7 @@
 // The demo factory's automation economics (the Factory section, /solutions/factory/ - the user, 2026-11-19: the
 // person-hours a month the automation takes over and their money at the German average labour cost). One source
 // for the page's figures, its text and its calculator: the calculator starts from DEFAULTS, a visitor puts in
-// their own. The volumes are the demo shop's (nexus-edge-tech/demo migrations 062-066); the minutes per
+// their own. The volumes are the demo shop's (rasbora-site/demo migrations 062-066); the minutes per
 // operation are estimates - each with its basis in `basis` (the page shows them), the money's rate from Destatis.
 // The user's decisions (2026-11-19): the employer's side (the labour cost, the gross earnings beside it); the
 // investment and the payback; the freed hours as people moved to other work (with the freed share); an extended

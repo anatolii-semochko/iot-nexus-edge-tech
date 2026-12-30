@@ -1,11 +1,11 @@
 {
-  "name": "nexus-edge-ops-mcp",
+  "name": "rasbora-ops-mcp",
   "version": "1.0.0",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
   "description": "MCP server for operating the Rasbora site and demo: status, logs, read-only DB, API reads, EdgeX keeper, HTTP checks, the link crawl, deploys",
-  "bin": { "nexus-edge-ops-mcp": "./server.mjs" },
+  "bin": { "rasbora-ops-mcp": "./server.mjs" },
   "scripts": {
     "start": "node server.mjs",
     "check": "node --check server.mjs && node --check lib/run.mjs && node --check lib/crawl.mjs && node --check lib/http.mjs"

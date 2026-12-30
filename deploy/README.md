@@ -11,10 +11,10 @@ Ledger's journal, the learning and the AI's daily report accumulate.
 |---|---|
 | `docker-compose.prod.yml` | the production override of `demo/`'s compose: no host ports, `restart: unless-stopped`, the `caddy` service |
 | `Caddyfile` | the site (`/srv/site` - the Astro build), `www` -> the site, the demo (`ui:80` - its nginx proxies `/api`, `/ws`) |
-| `deploy.env.example` | the deployment's settings (repositories, branches, domains, TLS contact, search indexing, backups) -> `/opt/nexus-edge/deploy.env` |
+| `deploy.env.example` | the deployment's settings (repositories, branches, domains, TLS contact, search indexing, backups) -> `/opt/rasbora/deploy.env` |
 | `scripts/server-setup.sh` | once, as root, on a fresh Ubuntu 24.04: updates, firewall, fail2ban, swap, Docker, the `nexus` user, the GitHub deploy keys (one per repository) |
 | `scripts/make-env.sh` | once: `demo/.env` from `demo/.env.example` - secrets generated, the production values set (called by deploy.sh) |
-| `scripts/deploy.sh` | each deployment: the repositories to their branches, the site built (its public values - the author's profiles and e-mail, the core's repository - from `.env.example`, a server's own `nexus-edge-tech/.env` over them), the stack built and started |
+| `scripts/deploy.sh` | each deployment: the repositories to their branches, the site built (its public values - the author's profiles and e-mail, the core's repository - from `.env.example`, a server's own `rasbora-site/.env` over them), the stack built and started |
 | `scripts/backup.sh` | nightly: the demo's database and media - every night's kept 14 days, a week's first 13 weeks, a month's first 12 months; listed in the demo's Service -> Database |
 
 ## 1. The server and the names
@@ -30,7 +30,7 @@ Ledger's journal, the learning and the AI's daily report accumulate.
 ## 2. The repositories
 
 The server pulls the three repositories over SSH with read-only deploy keys,
-one per repository. `nexus-edge-tech` has no remote yet - create a private GitHub
+one per repository. `rasbora-site` has no remote yet - create a private GitHub
 repository `rasbora-site` and push it (`main` and `development`).
 Push the branches `deploy.env` names (`CORE_BRANCH`, `AQUARIUM_BRANCH`,
 `TECH_BRANCH`).
@@ -52,15 +52,15 @@ key in one repository only). Each sits behind an SSH host alias
 
 ```sh
 ssh nexus@SERVER
-git clone git@github-tech:anatolii-semochko/rasbora-site.git /opt/nexus-edge/nexus-edge-tech
-cp /opt/nexus-edge/nexus-edge-tech/deploy/deploy.env.example /opt/nexus-edge/deploy.env
-nano /opt/nexus-edge/deploy.env          # branches, domains, e-mail
-/opt/nexus-edge/nexus-edge-tech/deploy/scripts/deploy.sh
+git clone git@github-tech:anatolii-semochko/rasbora-site.git /opt/rasbora/rasbora-site
+cp /opt/rasbora/rasbora-site/deploy/deploy.env.example /opt/rasbora/deploy.env
+nano /opt/rasbora/deploy.env          # branches, domains, e-mail
+/opt/rasbora/rasbora-site/deploy/scripts/deploy.sh
 ```
 
 The first run creates `demo/.env` (secrets generated, mode 600). Then:
 
-- `nano /opt/nexus-edge/nexus-edge-tech/demo/.env` - set `OPENAI_API_KEY`
+- `nano /opt/rasbora/rasbora-site/demo/.env` - set `OPENAI_API_KEY`
   (and `OPENAI_MODEL`); run `deploy.sh` again (or `docker compose ... up -d
   api`).
 - The admin's first password - `grep ^ADMIN_DEFAULT_PASSWORD demo/.env`;
@@ -96,10 +96,10 @@ the Ledger's journal and samples):
 ```sh
 # on the laptop
 docker exec rasbora-demo-postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > demo.dump
-grep ^AI_SECRETS_KEY nexus-edge-tech/demo/.env      # the stored AI keys are encrypted with it
+grep ^AI_SECRETS_KEY rasbora-site/demo/.env      # the stored AI keys are encrypted with it
 scp demo.dump nexus@SERVER:/tmp/
 # on the server (after the first deploy)
-cd /opt/nexus-edge/nexus-edge-tech/demo
+cd /opt/rasbora/rasbora-site/demo
 C="docker compose -f docker-compose.yml -f docker-compose.edgex.yml -f ../deploy/docker-compose.prod.yml"
 $C stop api orchestrator
 docker exec -i rasbora-demo-postgres sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --no-owner' < /tmp/demo.dump
@@ -111,7 +111,7 @@ $C up -d api orchestrator
 
 ```sh
 crontab -e     # as nexus
-30 2 * * * /opt/nexus-edge/nexus-edge-tech/deploy/scripts/backup.sh >> /opt/nexus-edge/backup.log 2>&1
+30 2 * * * /opt/rasbora/rasbora-site/deploy/scripts/backup.sh >> /opt/rasbora/backup.log 2>&1
 ```
 
 Copy them off the server too (the provider's snapshot / backup option, or
@@ -120,7 +120,7 @@ folder to) - one disk is no backup. A week's and a month's first backups are
 hard links in `weekly/` and `monthly/` (no second copy on the disk); the API
 mounts the folder read only and lists it in Service -> Database.
 
-`BACKUP_DIR` - a folder the deploy user owns (`/opt/nexus-edge/backups`;
+`BACKUP_DIR` - a folder the deploy user owns (`/opt/rasbora/backups`;
 `/var/backups` is root's - the backup could not be written there, and none
 was made until 2026-11-07).
 
@@ -129,7 +129,7 @@ back, the TimescaleDB jobs too; the role must exist first - the stack's
 `POSTGRES_USER`):
 
 ```sh
-D=$(ls -t /opt/nexus-edge/backups/demo-db_*.dump | head -1)
+D=$(ls -t /opt/rasbora/backups/demo-db_*.dump | head -1)
 P="docker exec -i rasbora-demo-postgres sh -c"
 $P 'psql -U "$POSTGRES_USER" -d postgres -c "DROP DATABASE $POSTGRES_DB WITH (FORCE)" -c "CREATE DATABASE $POSTGRES_DB"'
 $P 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "CREATE EXTENSION timescaledb" -c "SELECT timescaledb_pre_restore()"'
@@ -152,7 +152,7 @@ The site's and the demo's visits are counted by Umami on this server (`umami`, `
 2. Deploy - `make-env.sh` generates `UMAMI_DB_PASSWORD` and `UMAMI_APP_SECRET` into `demo/.env`.
 3. Open `https://stats.<SITE_DOMAIN>`, sign in as `admin` / `umami` and change the password at once.
 4. Settings -> Websites: add the site (`<SITE_DOMAIN>`) and the demo (`<DEMO_DOMAIN>`); their website ids go to
-   `nexus-edge-tech/.env` `PUBLIC_UMAMI_WEBSITE_ID` (the site) and `demo/.env` `UMAMI_DEMO_WEBSITE_ID` (the demo).
+   `rasbora-site/.env` `PUBLIC_UMAMI_WEBSITE_ID` (the site) and `demo/.env` `UMAMI_DEMO_WEBSITE_ID` (the demo).
 5. Deploy again - the site's pages and the demo's UI load the tracker (`script.js` from the stats domain).
 
 The demo's own guest report (Logs -> Visits, the administrator only) works without Umami.
@@ -160,7 +160,7 @@ The demo's own guest report (Logs -> Visits, the administrator only) works witho
 ## 7. Operations
 
 ```sh
-cd /opt/nexus-edge/nexus-edge-tech/demo
+cd /opt/rasbora/rasbora-site/demo
 C="docker compose -f docker-compose.yml -f docker-compose.edgex.yml -f ../deploy/docker-compose.prod.yml"
 $C ps                 # the state
 $C logs -f api        # a service's log

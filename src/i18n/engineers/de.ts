@@ -154,12 +154,12 @@ export const de: EngineersContent = {
     title: "Kern und Pakete aktualisiert man getrennt",
     lead: "Ein Projekt steht auf der Version des Kerns, die Sie gewählt haben, und bleibt dort, solange Sie wollen. Ein neuer Kern berührt Ihre Anlage erst, wenn Sie selbst umsteigen.",
     figure: {
-      alt: "Die Linie des Kerns mit den Marken v1.0.0, v1.1.0 und main; Ihr Projekt steht auf v1.0.0 und wechselt auf v1.1.0, wenn Sie bereit sind; die Datenbank darunter geht nur vorwärts; auf main wird der Kern entwickelt",
+      alt: "Die Linie des Kerns mit den Marken v1.1.0, v2.0.0 und main; Ihr Projekt steht auf v1.1.0 und wechselt auf v2.0.0, wenn Sie bereit sind; die Datenbank darunter geht nur vorwärts; auf main wird der Kern entwickelt",
       core: "Der Kern", today: "Ihr Projekt heute", next: "Nach dem Update", packages: "Ihre Pakete", main: "Entwicklung des Kerns", mainSub: "das Neueste, noch kein Release", move: "wenn Sie bereit sind", database: "Datenbank des Projekts", databaseSub: "Migrationen laufen nur vorwärts",
     },
     cols: ["Was", "Wie es gekennzeichnet ist", "Was das für Sie heißt"],
     rows: {
-      core: ["Kern", "Git-Tag und Release auf GitHub: v1.0.0, v1.1.0. Die Änderungen stehen in CHANGELOG.md", "Für eine Anlage nehmen Sie einen Tag. Der Branch main ist für die Entwicklung"],
+      core: ["Kern", "Git-Tag und Release auf GitHub: v1.1.0, v2.0.0. Die Änderungen stehen in CHANGELOG.md", "Für eine Anlage nehmen Sie einen Tag. Der Branch main ist für die Entwicklung"],
       images: ["Fertige Images", "Name des Branches, daneben der Branch mit der Nummer des Commits", "Damit sich ein Image nicht von selbst ändert, nennen Sie das mit dem Commit"],
       library: ["Pakete der Bibliothek", "Sie liegen im Kern. Viele haben ein eigenes CHANGELOG.md", "Kommen zusammen mit dem Kern"],
       own: ["Ihre Pakete", "Das Feld version in library.json oder plugin.json, Tags in Ihrem Repository", "Sie veröffentlichen im eigenen Tempo. Ohne Angabe zeigt das System 0"],
@@ -171,7 +171,7 @@ export const de: EngineersContent = {
       { title: "Änderungen lesen", text: "CHANGELOG.md zeigt, was neu ist und was Sie in Ihren Paketen anpassen müssen." },
       { title: "In der Simulation prüfen", text: "Aktualisieren Sie zuerst eine Kopie des Projekts mit virtuellen Geräten und erst danach die Anlage." },
       { title: "Datenbank sichern", text: "Das ist der einzige Weg zurück, wenn etwas schiefgeht." },
-      { title: "Auf den Tag wechseln", text: "Der Kern geht auf die gewählte Version, und daraus wird alles neu gebaut. Läuft es, notieren Sie die Version in der README Ihres Projekts." },
+      { title: "Auf den Tag wechseln", text: "Der Kern geht auf die gewählte Version, und daraus wird alles neu gebaut. Tragen Sie die Version als RASBORA_VERSION in die .env ein: make warnt Sie, sobald daneben ein anderer Kern liegt." },
     ],
     back: { title: "Wenn Sie zurückmüssen", text: "Gehen Sie auf den vorigen Tag des Kerns und spielen Sie die Datenbank aus der Kopie ein. Der Tag allein reicht nicht: Ein alter Kern kennt den neuen Aufbau der Datenbank nicht." },
     limit: { title: "Was noch fehlt", text: "Das System prüft nicht, ob ein Paket zur Version des Kerns passt. Vorerst tun Sie das: anhand der Änderungen und in der Simulation. Mehrere Versionen des Kerns können nebeneinanderliegen, jedes Projekt nimmt seine." },

@@ -5,7 +5,7 @@ import { SYSTEM } from "./system";
 import { AUTONOMY } from "./autonomy";
 
 // The calibration pages, the light setup guide and the processes with the demo's popups
-// (the user, 2026-11-01). Facts from nexus-edge-aquarium (the wizards, the light control).
+// (the user, 2026-11-01). Facts from rasbora-aquarium (the wizards, the light control).
 export const moreDe: AqMore = {
   calibration: {
     eyebrow: "Kalibrierung",

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// nexus-edge-ops - an MCP server (stdio) for operating the Rasbora site and
+// rasbora-ops - an MCP server (stdio) for operating the Rasbora site and
 // demo: this machine's stack and the server's. Typed tools only - no free shell:
 // containers' status and logs, restarts, read-only SQL, the API's reads (the
 // service token stays on the target), the EdgeX keeper, HTTP / TLS checks, the
@@ -399,7 +399,7 @@ log=$(ls -t ${q(d.logDir)}/seed-history-*.log 2>/dev/null | head -1)
 const byName = new Map(tools.map((t) => [t.name, t]));
 
 const server = new Server(
-  { name: "nexus-edge-ops", version: "1.0.0" },
+  { name: "rasbora-ops", version: "1.0.0" },
   {
     capabilities: { tools: {} },
     instructions:

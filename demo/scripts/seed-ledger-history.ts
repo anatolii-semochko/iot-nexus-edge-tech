@@ -18,12 +18,12 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import type { Sample } from "../../../nexus-edge/devices/processes/energy-ledger/learning.ts";
-import type { PlanLimits, PlanSlot } from "../../../nexus-edge/devices/processes/energy-ledger/plan.ts";
-import type { StrategyKey } from "../../../nexus-edge/devices/processes/energy-ledger/strategies.ts";
+import type { Sample } from "../../../rasbora/devices/processes/energy-ledger/learning.ts";
+import type { PlanLimits, PlanSlot } from "../../../rasbora/devices/processes/energy-ledger/plan.ts";
+import type { StrategyKey } from "../../../rasbora/devices/processes/energy-ledger/strategies.ts";
 
 // the Rasbora checkout (the demo's .env RASBORA_SOURCE_PATH - the Makefile passes it)
-const SOURCE = path.resolve(process.env.RASBORA_SOURCE_PATH ?? process.env.NEXUS_EDGE_SOURCE_PATH ?? "../../nexus-edge");
+const SOURCE = path.resolve(process.env.RASBORA_SOURCE_PATH ?? process.env.NEXUS_EDGE_SOURCE_PATH ?? "../../rasbora");
 const mod = (p: string) => import(pathToFileURL(path.join(SOURCE, p)).href);
 const { loadAt, pvPower, turbinePower, windAtHub } = await mod("devices/processes/energy-field/model.ts");
 const { accuracyOf } = await mod("devices/processes/energy-ledger/learning.ts");

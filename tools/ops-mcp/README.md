@@ -1,4 +1,4 @@
-# nexus-edge-ops - the operations MCP server
+# rasbora-ops - the operations MCP server
 
 An MCP server (stdio) for operating the Rasbora site and demo: the demo
 stack on this machine and the server behind rasbora.org. It runs on
@@ -36,10 +36,10 @@ Container names are given with or without the stack prefix (`api`,
 ## Setup
 
 ```bash
-cd nexus-edge-tech/tools/ops-mcp
+cd rasbora-site/tools/ops-mcp
 npm install
 cp targets.example.json targets.json      # then set the server's address (gitignored)
-claude mcp add nexus-edge-ops --scope local -- node "$PWD/server.mjs"
+claude mcp add rasbora-ops --scope local -- node "$PWD/server.mjs"
 ```
 
 `targets.json` (or the file `NE_OPS_TARGETS` names): `maxChars`,

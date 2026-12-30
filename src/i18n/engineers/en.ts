@@ -154,12 +154,12 @@ export const en: EngineersContent = {
     title: "The core and the packages are updated separately",
     lead: "A project stands on the version of the core you chose and stays on it as long as you need. A new core does not touch your site until you move to it yourself.",
     figure: {
-      alt: "The core's line with the marks v1.0.0, v1.1.0 and main; your project stands on v1.0.0 and moves to v1.1.0 when you are ready; the database under it only goes forward; the core is developed on main",
+      alt: "The core's line with the marks v1.1.0, v2.0.0 and main; your project stands on v1.1.0 and moves to v2.0.0 when you are ready; the database under it only goes forward; the core is developed on main",
       core: "The core", today: "Your project today", next: "After the update", packages: "your packages", main: "The core's development", mainSub: "the newest, not a release yet", move: "when you are ready", database: "The project's database", databaseSub: "migrations only go forward",
     },
     cols: ["What", "How it is marked", "What it means for you"],
     rows: {
-      core: ["The core", "A git tag and a release on GitHub: v1.0.0, v1.1.0. The changes are in CHANGELOG.md", "Take a tag for a site. The main branch is for development"],
+      core: ["The core", "A git tag and a release on GitHub: v1.1.0, v2.0.0. The changes are in CHANGELOG.md", "Take a tag for a site. The main branch is for development"],
       images: ["Ready images", "The branch's name, and beside it the branch with the commit's number", "To keep an image from changing by itself, name the one with the commit"],
       library: ["The Library's packages", "They live in the core. Many have a CHANGELOG.md of their own", "Updated together with the core"],
       own: ["Your packages", "The version field in library.json or plugin.json, tags in your repository", "You release them at your own pace. With no version given the system shows 0"],
@@ -171,7 +171,7 @@ export const en: EngineersContent = {
       { title: "Read the changes", text: "CHANGELOG.md shows what is new and what to correct in your packages." },
       { title: "Check it on a simulation", text: "First update a copy of the project with virtual devices, and only then the site." },
       { title: "Save the database", text: "It is the only way back if something goes wrong." },
-      { title: "Switch to the tag", text: "The core moves to the chosen version, and the stack is built from it. Once it runs, write that version into your project's README." },
+      { title: "Switch to the tag", text: "The core moves to the chosen version, and the stack is built from it. Write that version into .env as RASBORA_VERSION: make warns you when the core beside it is a different one." },
     ],
     back: { title: "If you have to go back", text: "Return to the core's previous tag and restore the database from the copy. The tag alone is not enough: an old core is not made for the new structure of the database." },
     limit: { title: "What is not there yet", text: "The system does not check whether a package suits the core's version. For now you do it: by the list of changes and on a simulation. Several versions of the core can lie side by side, and each project takes its own." },

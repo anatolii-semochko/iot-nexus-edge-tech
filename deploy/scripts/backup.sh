@@ -9,7 +9,8 @@
 # from extra-res. BACKUP_REMOTE set - the folder mirrored off the server
 # (one disk is no backup). The demo's Service -> Database lists them.
 set -euo pipefail
-DEPLOY_ENV=${DEPLOY_ENV:-/opt/nexus-edge/deploy.env}
+# the settings - deploy.env in the base folder, three above this script
+DEPLOY_ENV=${DEPLOY_ENV:-$(cd "$(dirname "$0")/../../.." && pwd)/deploy.env}
 # shellcheck disable=SC1090
 . "$DEPLOY_ENV"
 KEEP_DAYS=${BACKUP_KEEP_DAYS:-14}

@@ -10,7 +10,7 @@
 set -euo pipefail
 
 DEPLOY_USER=nexus
-BASE_DIR=/opt/nexus-edge
+BASE_DIR=/opt/rasbora
 
 apt-get update
 DEBIAN_FRONTEND=noninteractive apt-get -y upgrade
@@ -66,7 +66,7 @@ DEPLOY_KEYS="core aquarium tech"
 SSH_CONFIG="/home/$DEPLOY_USER/.ssh/config"
 for name in $DEPLOY_KEYS; do
   key="/home/$DEPLOY_USER/.ssh/deploy_$name"
-  [ -f "$key" ] || sudo -u "$DEPLOY_USER" ssh-keygen -q -t ed25519 -N "" -C "nexus-edge-deploy-$name@$(hostname)" -f "$key"
+  [ -f "$key" ] || sudo -u "$DEPLOY_USER" ssh-keygen -q -t ed25519 -N "" -C "rasbora-deploy-$name@$(hostname)" -f "$key"
   if ! grep -qs "^Host github-$name\$" "$SSH_CONFIG"; then
     printf 'Host github-%s\n  HostName github.com\n  User git\n  IdentityFile %s\n  IdentitiesOnly yes\n\n' "$name" "$key" >> "$SSH_CONFIG"
   fi

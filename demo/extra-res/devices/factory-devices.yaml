@@ -2,7 +2,7 @@
 # Modbus transport yet; simulated, driven by the anodizing-line process.
 deviceList:
   - name: "fs-bath01-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Degrease - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -10,7 +10,7 @@ deviceList:
       virtual: { "initial.Temperature": 58 }
 
   - name: "fs-bath01-level"
-    profileName: "NexusEdge-Level"
+    profileName: "Rasbora-Level"
     description: "Degrease - level"
     labels: [ "sensor" ]
     protocols:
@@ -18,7 +18,7 @@ deviceList:
       virtual: { "initial.Level": 92 }
 
   - name: "fs-bath01-heater"
-    profileName: "NexusEdge-Example-Heater"
+    profileName: "Rasbora-Example-Heater"
     description: "Degrease - heater"
     labels: [ "actuator" ]
     protocols:
@@ -26,7 +26,7 @@ deviceList:
       virtual: { "initial.Heater": false }
 
   - name: "fs-bath02-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Rinse 1 - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -34,7 +34,7 @@ deviceList:
       virtual: { "initial.Temperature": 20 }
 
   - name: "fs-bath02-level"
-    profileName: "NexusEdge-Level"
+    profileName: "Rasbora-Level"
     description: "Rinse 1 - level"
     labels: [ "sensor" ]
     protocols:
@@ -42,7 +42,7 @@ deviceList:
       virtual: { "initial.Level": 92 }
 
   - name: "fs-bath03-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Etch - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -50,7 +50,7 @@ deviceList:
       virtual: { "initial.Temperature": 54 }
 
   - name: "fs-bath03-level"
-    profileName: "NexusEdge-Level"
+    profileName: "Rasbora-Level"
     description: "Etch - level"
     labels: [ "sensor" ]
     protocols:
@@ -58,7 +58,7 @@ deviceList:
       virtual: { "initial.Level": 92 }
 
   - name: "fs-bath03-heater"
-    profileName: "NexusEdge-Example-Heater"
+    profileName: "Rasbora-Example-Heater"
     description: "Etch - heater"
     labels: [ "actuator" ]
     protocols:
@@ -66,7 +66,7 @@ deviceList:
       virtual: { "initial.Heater": false }
 
   - name: "fs-bath04-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Rinse 2 - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -74,7 +74,7 @@ deviceList:
       virtual: { "initial.Temperature": 20 }
 
   - name: "fs-bath04-level"
-    profileName: "NexusEdge-Level"
+    profileName: "Rasbora-Level"
     description: "Rinse 2 - level"
     labels: [ "sensor" ]
     protocols:
@@ -82,7 +82,7 @@ deviceList:
       virtual: { "initial.Level": 92 }
 
   - name: "fs-bath05-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Anodize - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -90,7 +90,7 @@ deviceList:
       virtual: { "initial.Temperature": 20 }
 
   - name: "fs-bath05-level"
-    profileName: "NexusEdge-Level"
+    profileName: "Rasbora-Level"
     description: "Anodize - level"
     labels: [ "sensor" ]
     protocols:
@@ -98,7 +98,7 @@ deviceList:
       virtual: { "initial.Level": 92 }
 
   - name: "fs-bath05-cooler"
-    profileName: "NexusEdge-Example-Cooler"
+    profileName: "Rasbora-Example-Cooler"
     description: "Anodize - cooler"
     labels: [ "actuator" ]
     protocols:
@@ -106,7 +106,7 @@ deviceList:
       virtual: { "initial.Cooler": false }
 
   - name: "fs-bath06-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Rinse 3 - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -114,7 +114,7 @@ deviceList:
       virtual: { "initial.Temperature": 20 }
 
   - name: "fs-bath06-level"
-    profileName: "NexusEdge-Level"
+    profileName: "Rasbora-Level"
     description: "Rinse 3 - level"
     labels: [ "sensor" ]
     protocols:
@@ -122,7 +122,7 @@ deviceList:
       virtual: { "initial.Level": 92 }
 
   - name: "fs-bath07-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Dye - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -130,7 +130,7 @@ deviceList:
       virtual: { "initial.Temperature": 55 }
 
   - name: "fs-bath07-level"
-    profileName: "NexusEdge-Level"
+    profileName: "Rasbora-Level"
     description: "Dye - level"
     labels: [ "sensor" ]
     protocols:
@@ -138,7 +138,7 @@ deviceList:
       virtual: { "initial.Level": 92 }
 
   - name: "fs-bath07-heater"
-    profileName: "NexusEdge-Example-Heater"
+    profileName: "Rasbora-Example-Heater"
     description: "Dye - heater"
     labels: [ "actuator" ]
     protocols:
@@ -146,7 +146,7 @@ deviceList:
       virtual: { "initial.Heater": false }
 
   - name: "fs-bath08-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Seal - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -154,7 +154,7 @@ deviceList:
       virtual: { "initial.Temperature": 96 }
 
   - name: "fs-bath08-level"
-    profileName: "NexusEdge-Level"
+    profileName: "Rasbora-Level"
     description: "Seal - level"
     labels: [ "sensor" ]
     protocols:
@@ -162,7 +162,7 @@ deviceList:
       virtual: { "initial.Level": 92 }
 
   - name: "fs-bath08-heater"
-    profileName: "NexusEdge-Example-Heater"
+    profileName: "Rasbora-Example-Heater"
     description: "Seal - heater"
     labels: [ "actuator" ]
     protocols:
@@ -170,7 +170,7 @@ deviceList:
       virtual: { "initial.Heater": false }
 
   - name: "fs-hoist-position"
-    profileName: "NexusEdge-Position"
+    profileName: "Rasbora-Position"
     description: "Line hoist - position"
     labels: [ "sensor" ]
     protocols:
@@ -178,7 +178,7 @@ deviceList:
       virtual: { "initial.Position": 0 }
 
   - name: "fs-hoist-lift"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Line hoist - lift"
     labels: [ "actuator" ]
     protocols:
@@ -186,7 +186,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "fs-rectifier-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Anodize rectifier - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -194,7 +194,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "fs-rectifier-current"
-    profileName: "NexusEdge-Current"
+    profileName: "Rasbora-Current"
     description: "Anodize rectifier - current"
     labels: [ "sensor" ]
     protocols:
@@ -202,7 +202,7 @@ deviceList:
       virtual: { "initial.Current": 0 }
 
   - name: "fs-rectifier-output"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Anodize rectifier - output"
     labels: [ "actuator" ]
     protocols:
@@ -210,7 +210,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "fs-oven-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Drying oven - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -218,7 +218,7 @@ deviceList:
       virtual: { "initial.Temperature": 82 }
 
   - name: "fs-oven-heater"
-    profileName: "NexusEdge-Example-Heater"
+    profileName: "Rasbora-Example-Heater"
     description: "Drying oven - heater"
     labels: [ "actuator" ]
     protocols:
@@ -226,7 +226,7 @@ deviceList:
       virtual: { "initial.Heater": false }
 
   - name: "fs-oven-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Drying oven - power"
     labels: [ "sensor" ]
     protocols:
@@ -234,7 +234,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "fs-qc-gauge-thickness"
-    profileName: "NexusEdge-Thickness"
+    profileName: "Rasbora-Thickness"
     description: "QC coating gauge - thickness"
     labels: [ "sensor" ]
     protocols:
@@ -242,7 +242,7 @@ deviceList:
       virtual: { "initial.Thickness": 0 }
 
   - name: "fs-compressor-pressure"
-    profileName: "NexusEdge-Pressure"
+    profileName: "Rasbora-Pressure"
     description: "Air compressor - pressure"
     labels: [ "sensor" ]
     protocols:
@@ -250,7 +250,7 @@ deviceList:
       virtual: { "initial.Pressure": 7 }
 
   - name: "fs-compressor-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Air compressor - power"
     labels: [ "sensor" ]
     protocols:
@@ -258,7 +258,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "fs-compressor-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Air compressor - relay"
     labels: [ "actuator" ]
     protocols:
@@ -266,7 +266,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "fs-chiller-supply"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Process chiller - supply"
     labels: [ "sensor" ]
     protocols:
@@ -274,7 +274,7 @@ deviceList:
       virtual: { "initial.Temperature": 9 }
 
   - name: "fs-chiller-return"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Process chiller - return"
     labels: [ "sensor" ]
     protocols:
@@ -282,7 +282,7 @@ deviceList:
       virtual: { "initial.Temperature": 9 }
 
   - name: "fs-chiller-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Process chiller - power"
     labels: [ "sensor" ]
     protocols:
@@ -290,7 +290,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "fs-chiller-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Process chiller - relay"
     labels: [ "actuator" ]
     protocols:
@@ -298,7 +298,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "fs-wastewater-ph"
-    profileName: "NexusEdge-Ph"
+    profileName: "Rasbora-Ph"
     description: "Wastewater treatment - ph"
     labels: [ "sensor" ]
     protocols:
@@ -306,7 +306,7 @@ deviceList:
       virtual: { "initial.PH": 7.2 }
 
   - name: "fs-wastewater-flow"
-    profileName: "NexusEdge-FlowRate"
+    profileName: "Rasbora-FlowRate"
     description: "Wastewater treatment - flow"
     labels: [ "sensor" ]
     protocols:
@@ -314,7 +314,7 @@ deviceList:
       virtual: { "initial.FlowRate": 0 }
 
   - name: "fs-wastewater-naoh"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Wastewater treatment - naoh"
     labels: [ "actuator" ]
     protocols:
@@ -322,7 +322,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "fs-wastewater-acid"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Wastewater treatment - acid"
     labels: [ "actuator" ]
     protocols:
@@ -330,7 +330,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "fs-di-conductivity"
-    profileName: "NexusEdge-Conductivity"
+    profileName: "Rasbora-Conductivity"
     description: "DI water - conductivity"
     labels: [ "sensor" ]
     protocols:
@@ -338,7 +338,7 @@ deviceList:
       virtual: { "initial.Conductivity": 1.5 }
 
   - name: "fs-di-regeneration"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "DI water - regeneration"
     labels: [ "actuator" ]
     protocols:
@@ -346,7 +346,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "fs-saw-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Band saw - power"
     labels: [ "sensor" ]
     protocols:
@@ -354,7 +354,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "fs-saw-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Band saw - speed"
     labels: [ "sensor" ]
     protocols:
@@ -362,7 +362,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "fs-saw-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Band saw - relay"
     labels: [ "actuator" ]
     protocols:
@@ -370,7 +370,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "fs-cnc1-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "CNC 1 - power"
     labels: [ "sensor" ]
     protocols:
@@ -378,7 +378,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "fs-cnc1-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "CNC 1 - speed"
     labels: [ "sensor" ]
     protocols:
@@ -386,7 +386,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "fs-cnc1-cycle"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "CNC 1 - cycle"
     labels: [ "actuator" ]
     protocols:
@@ -394,7 +394,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "fs-cnc2-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "CNC 2 - power"
     labels: [ "sensor" ]
     protocols:
@@ -402,7 +402,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "fs-cnc2-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "CNC 2 - speed"
     labels: [ "sensor" ]
     protocols:
@@ -410,7 +410,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "fs-cnc2-cycle"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "CNC 2 - cycle"
     labels: [ "actuator" ]
     protocols:
@@ -418,7 +418,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "fs-tank-acid-level"
-    profileName: "NexusEdge-Level"
+    profileName: "Rasbora-Level"
     description: "Sulphuric acid tank - level"
     labels: [ "sensor" ]
     protocols:
@@ -426,7 +426,7 @@ deviceList:
       virtual: { "initial.Level": 64 }
 
   - name: "fs-tank-acid-pump"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Sulphuric acid tank - pump"
     labels: [ "actuator" ]
     protocols:
@@ -434,7 +434,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "fs-tank-caustic-level"
-    profileName: "NexusEdge-Level"
+    profileName: "Rasbora-Level"
     description: "Caustic soda tank - level"
     labels: [ "sensor" ]
     protocols:
@@ -442,7 +442,7 @@ deviceList:
       virtual: { "initial.Level": 41 }
 
   - name: "fs-tank-caustic-pump"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Caustic soda tank - pump"
     labels: [ "actuator" ]
     protocols:
@@ -450,7 +450,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "fs-tank-degreaser-level"
-    profileName: "NexusEdge-Level"
+    profileName: "Rasbora-Level"
     description: "Degreaser tank - level"
     labels: [ "sensor" ]
     protocols:
@@ -458,7 +458,7 @@ deviceList:
       virtual: { "initial.Level": 78 }
 
   - name: "fs-tank-degreaser-pump"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Degreaser tank - pump"
     labels: [ "actuator" ]
     protocols:
@@ -466,7 +466,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "fs-tank-dye-level"
-    profileName: "NexusEdge-Level"
+    profileName: "Rasbora-Level"
     description: "Dye concentrate tank - level"
     labels: [ "sensor" ]
     protocols:
@@ -474,7 +474,7 @@ deviceList:
       virtual: { "initial.Level": 22 }
 
   - name: "fs-tank-dye-pump"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Dye concentrate tank - pump"
     labels: [ "actuator" ]
     protocols:
@@ -482,7 +482,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "fs-tank-seal-level"
-    profileName: "NexusEdge-Level"
+    profileName: "Rasbora-Level"
     description: "Sealing additive tank - level"
     labels: [ "sensor" ]
     protocols:
@@ -490,7 +490,7 @@ deviceList:
       virtual: { "initial.Level": 55 }
 
   - name: "fs-tank-seal-pump"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Sealing additive tank - pump"
     labels: [ "actuator" ]
     protocols:
@@ -498,7 +498,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "fs-wastewater-level"
-    profileName: "NexusEdge-Level"
+    profileName: "Rasbora-Level"
     description: "Wastewater treatment - level"
     labels: [ "sensor" ]
     protocols:
@@ -506,7 +506,7 @@ deviceList:
       virtual: { "initial.Level": 30 }
 
   - name: "fs-wastewater-sludge"
-    profileName: "NexusEdge-Level"
+    profileName: "Rasbora-Level"
     description: "Wastewater treatment - sludge"
     labels: [ "sensor" ]
     protocols:
@@ -514,7 +514,7 @@ deviceList:
       virtual: { "initial.Level": 10 }
 
   - name: "fs-wastewater-pump"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Wastewater treatment - pump"
     labels: [ "actuator" ]
     protocols:
@@ -522,7 +522,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "fs-wastewater-press"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Wastewater treatment - press"
     labels: [ "actuator" ]
     protocols:
@@ -530,7 +530,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "pm-metal-shop-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Metal shop meter - power"
     labels: [ "sensor" ]
     protocols:
@@ -538,7 +538,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "pm-metal-shop-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Metal shop meter - energy"
     labels: [ "sensor" ]
     protocols:

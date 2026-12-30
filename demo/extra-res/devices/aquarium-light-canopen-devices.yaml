@@ -5,7 +5,7 @@
 # SDO; heartbeatTimeoutMs - CiA 301's consumer heartbeat time. New EdgeX names (-canopen); rows - migration 102.
 deviceList:
   - name: "aquarium-light-heartbeat-canopen"
-    profileName: "NexusEdge-Heartbeat"
+    profileName: "Rasbora-Heartbeat"
     description: "Light node - seconds since its start (0x2000)"
     labels: [ "sensor" ]
     protocols:
@@ -13,7 +13,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2000", dataType: "uint32" }
 
   - name: "aquarium-light-main-0-target-canopen"
-    profileName: "NexusEdge-LightPowerTarget"
+    profileName: "Rasbora-LightPowerTarget"
     description: "Main channel 0 (Plant 1) - target power, W (0x2100 sub 1)"
     labels: [ "actuator" ]
     protocols:
@@ -21,7 +21,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2100", subindex: "1", dataType: "real32" }
 
   - name: "aquarium-light-main-1-target-canopen"
-    profileName: "NexusEdge-LightPowerTarget"
+    profileName: "Rasbora-LightPowerTarget"
     description: "Main channel 1 (Plant 2) - target power, W (0x2100 sub 2)"
     labels: [ "actuator" ]
     protocols:
@@ -29,7 +29,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2100", subindex: "2", dataType: "real32" }
 
   - name: "aquarium-light-main-2-target-canopen"
-    profileName: "NexusEdge-LightPowerTarget"
+    profileName: "Rasbora-LightPowerTarget"
     description: "Main channel 2 (Warm white) - target power, W (0x2100 sub 3)"
     labels: [ "actuator" ]
     protocols:
@@ -37,7 +37,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2100", subindex: "3", dataType: "real32" }
 
   - name: "aquarium-light-main-3-target-canopen"
-    profileName: "NexusEdge-LightPowerTarget"
+    profileName: "Rasbora-LightPowerTarget"
     description: "Main channel 3 (Cold white) - target power, W (0x2100 sub 4)"
     labels: [ "actuator" ]
     protocols:
@@ -45,7 +45,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2100", subindex: "4", dataType: "real32" }
 
   - name: "aquarium-light-main-4-target-canopen"
-    profileName: "NexusEdge-LightPowerTarget"
+    profileName: "Rasbora-LightPowerTarget"
     description: "Main channel 4 (Red) - target power, W (0x2100 sub 5)"
     labels: [ "actuator" ]
     protocols:
@@ -53,7 +53,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2100", subindex: "5", dataType: "real32" }
 
   - name: "aquarium-light-main-5-target-canopen"
-    profileName: "NexusEdge-LightPowerTarget"
+    profileName: "Rasbora-LightPowerTarget"
     description: "Main channel 5 (Green) - target power, W (0x2100 sub 6)"
     labels: [ "actuator" ]
     protocols:
@@ -61,7 +61,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2100", subindex: "6", dataType: "real32" }
 
   - name: "aquarium-light-main-6-target-canopen"
-    profileName: "NexusEdge-LightPowerTarget"
+    profileName: "Rasbora-LightPowerTarget"
     description: "Main channel 6 (Blue) - target power, W (0x2100 sub 7)"
     labels: [ "actuator" ]
     protocols:
@@ -69,7 +69,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2100", subindex: "7", dataType: "real32" }
 
   - name: "aquarium-light-main-7-target-canopen"
-    profileName: "NexusEdge-LightPowerTarget"
+    profileName: "Rasbora-LightPowerTarget"
     description: "Main channel 7 (Reserve) - target power, W (0x2100 sub 8)"
     labels: [ "actuator" ]
     protocols:
@@ -77,7 +77,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2100", subindex: "8", dataType: "real32" }
 
   - name: "aquarium-light-main-0-actual-canopen"
-    profileName: "NexusEdge-LightPowerActual"
+    profileName: "Rasbora-LightPowerActual"
     description: "Main channel 0 (Plant 1) - measured power, W (0x2101 sub 1, TPDO1)"
     labels: [ "sensor" ]
     protocols:
@@ -85,7 +85,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2101", subindex: "1", dataType: "uint16", scale: "0.01", pdo: "1", pdoOffset: "0" }
 
   - name: "aquarium-light-main-1-actual-canopen"
-    profileName: "NexusEdge-LightPowerActual"
+    profileName: "Rasbora-LightPowerActual"
     description: "Main channel 1 (Plant 2) - measured power, W (0x2101 sub 2, TPDO1)"
     labels: [ "sensor" ]
     protocols:
@@ -93,7 +93,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2101", subindex: "2", dataType: "uint16", scale: "0.01", pdo: "1", pdoOffset: "2" }
 
   - name: "aquarium-light-main-2-actual-canopen"
-    profileName: "NexusEdge-LightPowerActual"
+    profileName: "Rasbora-LightPowerActual"
     description: "Main channel 2 (Warm white) - measured power, W (0x2101 sub 3, TPDO1)"
     labels: [ "sensor" ]
     protocols:
@@ -101,7 +101,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2101", subindex: "3", dataType: "uint16", scale: "0.01", pdo: "1", pdoOffset: "4" }
 
   - name: "aquarium-light-main-3-actual-canopen"
-    profileName: "NexusEdge-LightPowerActual"
+    profileName: "Rasbora-LightPowerActual"
     description: "Main channel 3 (Cold white) - measured power, W (0x2101 sub 4, TPDO1)"
     labels: [ "sensor" ]
     protocols:
@@ -109,7 +109,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2101", subindex: "4", dataType: "uint16", scale: "0.01", pdo: "1", pdoOffset: "6" }
 
   - name: "aquarium-light-main-4-actual-canopen"
-    profileName: "NexusEdge-LightPowerActual"
+    profileName: "Rasbora-LightPowerActual"
     description: "Main channel 4 (Red) - measured power, W (0x2101 sub 5, TPDO2)"
     labels: [ "sensor" ]
     protocols:
@@ -117,7 +117,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2101", subindex: "5", dataType: "uint16", scale: "0.01", pdo: "2", pdoOffset: "0" }
 
   - name: "aquarium-light-main-5-actual-canopen"
-    profileName: "NexusEdge-LightPowerActual"
+    profileName: "Rasbora-LightPowerActual"
     description: "Main channel 5 (Green) - measured power, W (0x2101 sub 6, TPDO2)"
     labels: [ "sensor" ]
     protocols:
@@ -125,7 +125,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2101", subindex: "6", dataType: "uint16", scale: "0.01", pdo: "2", pdoOffset: "2" }
 
   - name: "aquarium-light-main-6-actual-canopen"
-    profileName: "NexusEdge-LightPowerActual"
+    profileName: "Rasbora-LightPowerActual"
     description: "Main channel 6 (Blue) - measured power, W (0x2101 sub 7, TPDO2)"
     labels: [ "sensor" ]
     protocols:
@@ -133,7 +133,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2101", subindex: "7", dataType: "uint16", scale: "0.01", pdo: "2", pdoOffset: "4" }
 
   - name: "aquarium-light-main-7-actual-canopen"
-    profileName: "NexusEdge-LightPowerActual"
+    profileName: "Rasbora-LightPowerActual"
     description: "Main channel 7 (Reserve) - measured power, W (0x2101 sub 8, TPDO2)"
     labels: [ "sensor" ]
     protocols:
@@ -141,7 +141,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2101", subindex: "8", dataType: "uint16", scale: "0.01", pdo: "2", pdoOffset: "6" }
 
   - name: "aquarium-light-external-0-canopen"
-    profileName: "NexusEdge-LightDimmer"
+    profileName: "Rasbora-LightDimmer"
     description: "External channel 0 (Red) - PWM level, % (0x2104 sub 1)"
     labels: [ "actuator" ]
     protocols:
@@ -149,7 +149,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2104", subindex: "1", dataType: "real32" }
 
   - name: "aquarium-light-external-1-canopen"
-    profileName: "NexusEdge-LightDimmer"
+    profileName: "Rasbora-LightDimmer"
     description: "External channel 1 (Green) - PWM level, % (0x2104 sub 2)"
     labels: [ "actuator" ]
     protocols:
@@ -157,7 +157,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2104", subindex: "2", dataType: "real32" }
 
   - name: "aquarium-light-external-2-canopen"
-    profileName: "NexusEdge-LightDimmer"
+    profileName: "Rasbora-LightDimmer"
     description: "External channel 2 (Blue) - PWM level, % (0x2104 sub 3)"
     labels: [ "actuator" ]
     protocols:
@@ -165,7 +165,7 @@ deviceList:
       transport: { type: "canopen", bus: "tcp://can-hub:7000", nodeId: "10", heartbeatTimeoutMs: "3000", index: "0x2104", subindex: "3", dataType: "real32" }
 
   - name: "aquarium-light-external-3-canopen"
-    profileName: "NexusEdge-LightDimmer"
+    profileName: "Rasbora-LightDimmer"
     description: "External channel 3 (Spare) - PWM level, % (0x2104 sub 4)"
     labels: [ "actuator" ]
     protocols:

@@ -7,7 +7,7 @@
 # virtual ones of before stay registered on an existing stack, unused. Postgres rows - migrations/063 and 090.
 deviceList:
   - name: "fs-oven-temperature-plc"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Drying oven - temperature (the PLC's probe register), C"
     labels: [ "sensor" ]
     protocols:
@@ -15,7 +15,7 @@ deviceList:
       transport: { type: "modbus", mode: "tcp", host: "oven-plc", unitId: "1", table: "holding", register: "1024", rawType: "int16", scale: "0.1" }
 
   - name: "fs-oven-setpoint-plc"
-    profileName: "NexusEdge-Setpoint"
+    profileName: "Rasbora-Setpoint"
     description: "Drying oven - the PLC's set point, C"
     labels: [ "actuator" ]
     protocols:
@@ -23,7 +23,7 @@ deviceList:
       transport: { type: "modbus", mode: "tcp", host: "oven-plc", unitId: "1", table: "holding", register: "1025", rawType: "int16", scale: "0.1" }
 
   - name: "fs-oven-heater-plc"
-    profileName: "NexusEdge-Example-Heater"
+    profileName: "Rasbora-Example-Heater"
     description: "Drying oven - heater (switched by the PLC)"
     labels: [ "actuator" ]
     protocols:
@@ -31,7 +31,7 @@ deviceList:
       transport: { type: "modbus", mode: "tcp", host: "oven-plc", unitId: "1", table: "coil", register: "0" }
 
   - name: "fs-oven-trip-plc"
-    profileName: "NexusEdge-Example-Switch"
+    profileName: "Rasbora-Example-Switch"
     description: "Drying oven - the PLC's over-temperature trip"
     labels: [ "sensor" ]
     protocols:

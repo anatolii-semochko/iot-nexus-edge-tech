@@ -3,7 +3,7 @@
 # by the energy-field process (its consumer's subMeters).
 deviceList:
   - name: "pm-lobby-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Lobby meter - power"
     labels: [ "sensor" ]
     protocols:
@@ -11,7 +11,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "pm-lobby-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Lobby meter - energy"
     labels: [ "sensor" ]
     protocols:
@@ -19,7 +19,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "pm-office-room-21-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Office room 21 meter - power"
     labels: [ "sensor" ]
     protocols:
@@ -27,7 +27,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "pm-office-room-21-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Office room 21 meter - energy"
     labels: [ "sensor" ]
     protocols:
@@ -35,7 +35,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "pm-office-room-22-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Office room 22 meter - power"
     labels: [ "sensor" ]
     protocols:
@@ -43,7 +43,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "pm-office-room-22-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Office room 22 meter - energy"
     labels: [ "sensor" ]
     protocols:
@@ -51,7 +51,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "pm-office-room-23-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Office room 23 meter - power"
     labels: [ "sensor" ]
     protocols:
@@ -59,7 +59,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "pm-office-room-23-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Office room 23 meter - energy"
     labels: [ "sensor" ]
     protocols:
@@ -67,7 +67,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "pm-office-room-24-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Office room 24 meter - power"
     labels: [ "sensor" ]
     protocols:
@@ -75,7 +75,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "pm-office-room-24-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Office room 24 meter - energy"
     labels: [ "sensor" ]
     protocols:
@@ -83,7 +83,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "pm-office-room-25-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Office room 25 meter - power"
     labels: [ "sensor" ]
     protocols:
@@ -91,7 +91,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "pm-office-room-25-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Office room 25 meter - energy"
     labels: [ "sensor" ]
     protocols:
@@ -99,7 +99,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "pm-meeting-room-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Meeting room meter - power"
     labels: [ "sensor" ]
     protocols:
@@ -107,7 +107,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "pm-meeting-room-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Meeting room meter - energy"
     labels: [ "sensor" ]
     protocols:
@@ -115,7 +115,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "pm-workshop-office-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Workshop office meter - power"
     labels: [ "sensor" ]
     protocols:
@@ -123,7 +123,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "pm-workshop-office-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Workshop office meter - energy"
     labels: [ "sensor" ]
     protocols:
@@ -131,7 +131,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "pm-lab-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Lab meter - power"
     labels: [ "sensor" ]
     protocols:
@@ -139,7 +139,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "pm-lab-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Lab meter - energy"
     labels: [ "sensor" ]
     protocols:
@@ -147,7 +147,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "pm-break-room-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Break room meter - power"
     labels: [ "sensor" ]
     protocols:
@@ -155,7 +155,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "pm-break-room-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Break room meter - energy"
     labels: [ "sensor" ]
     protocols:
@@ -163,7 +163,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "pm-hangar-hall-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Hangar hall meter - power"
     labels: [ "sensor" ]
     protocols:
@@ -171,7 +171,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "pm-hangar-hall-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Hangar hall meter - energy"
     labels: [ "sensor" ]
     protocols:
@@ -179,7 +179,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "pm-technical-room-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Technical room meter - power"
     labels: [ "sensor" ]
     protocols:
@@ -187,7 +187,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "pm-technical-room-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Technical room meter - energy"
     labels: [ "sensor" ]
     protocols:

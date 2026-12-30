@@ -3,7 +3,7 @@
 # by the heating-control process.
 deviceList:
   - name: "ht-pump01-flow-temp"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Heat Pump 01 - flow-temp"
     labels: [ "sensor" ]
     protocols:
@@ -11,7 +11,7 @@ deviceList:
       virtual: { "initial.Temperature": 40 }
 
   - name: "ht-pump01-return-temp"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Heat Pump 01 - return-temp"
     labels: [ "sensor" ]
     protocols:
@@ -19,7 +19,7 @@ deviceList:
       virtual: { "initial.Temperature": 40 }
 
   - name: "ht-pump01-outdoor-temp"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Heat Pump 01 - outdoor-temp"
     labels: [ "sensor" ]
     protocols:
@@ -27,7 +27,7 @@ deviceList:
       virtual: { "initial.Temperature": 8 }
 
   - name: "ht-pump01-flow-rate"
-    profileName: "NexusEdge-FlowRate"
+    profileName: "Rasbora-FlowRate"
     description: "Heat Pump 01 - flow-rate"
     labels: [ "sensor" ]
     protocols:
@@ -35,7 +35,7 @@ deviceList:
       virtual: { "initial.FlowRate": 0 }
 
   - name: "ht-pump01-heat-power"
-    profileName: "NexusEdge-ThermalPower"
+    profileName: "Rasbora-ThermalPower"
     description: "Heat Pump 01 - heat-power"
     labels: [ "sensor" ]
     protocols:
@@ -43,7 +43,7 @@ deviceList:
       virtual: { "initial.ThermalPower": 0 }
 
   - name: "ht-pump01-heat-energy"
-    profileName: "NexusEdge-ThermalEnergy"
+    profileName: "Rasbora-ThermalEnergy"
     description: "Heat Pump 01 - heat-energy"
     labels: [ "sensor" ]
     protocols:
@@ -51,7 +51,7 @@ deviceList:
       virtual: { "initial.ThermalEnergy": 0 }
 
   - name: "ht-pump01-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Heat Pump 01 - power"
     labels: [ "sensor" ]
     protocols:
@@ -59,7 +59,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ht-pump01-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Heat Pump 01 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -67,7 +67,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ht-pump01-fan-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Heat Pump 01 - fan-speed"
     labels: [ "sensor" ]
     protocols:
@@ -75,7 +75,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ht-pump01-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Heat Pump 01 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -83,7 +83,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ht-pump02-flow-temp"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Heat Pump 02 - flow-temp"
     labels: [ "sensor" ]
     protocols:
@@ -91,7 +91,7 @@ deviceList:
       virtual: { "initial.Temperature": 40 }
 
   - name: "ht-pump02-return-temp"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Heat Pump 02 - return-temp"
     labels: [ "sensor" ]
     protocols:
@@ -99,7 +99,7 @@ deviceList:
       virtual: { "initial.Temperature": 40 }
 
   - name: "ht-pump02-outdoor-temp"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Heat Pump 02 - outdoor-temp"
     labels: [ "sensor" ]
     protocols:
@@ -107,7 +107,7 @@ deviceList:
       virtual: { "initial.Temperature": 8 }
 
   - name: "ht-pump02-flow-rate"
-    profileName: "NexusEdge-FlowRate"
+    profileName: "Rasbora-FlowRate"
     description: "Heat Pump 02 - flow-rate"
     labels: [ "sensor" ]
     protocols:
@@ -115,7 +115,7 @@ deviceList:
       virtual: { "initial.FlowRate": 0 }
 
   - name: "ht-pump02-heat-power"
-    profileName: "NexusEdge-ThermalPower"
+    profileName: "Rasbora-ThermalPower"
     description: "Heat Pump 02 - heat-power"
     labels: [ "sensor" ]
     protocols:
@@ -123,7 +123,7 @@ deviceList:
       virtual: { "initial.ThermalPower": 0 }
 
   - name: "ht-pump02-heat-energy"
-    profileName: "NexusEdge-ThermalEnergy"
+    profileName: "Rasbora-ThermalEnergy"
     description: "Heat Pump 02 - heat-energy"
     labels: [ "sensor" ]
     protocols:
@@ -131,7 +131,7 @@ deviceList:
       virtual: { "initial.ThermalEnergy": 0 }
 
   - name: "ht-pump02-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Heat Pump 02 - power"
     labels: [ "sensor" ]
     protocols:
@@ -139,7 +139,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ht-pump02-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Heat Pump 02 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -147,7 +147,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ht-pump02-fan-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Heat Pump 02 - fan-speed"
     labels: [ "sensor" ]
     protocols:
@@ -155,7 +155,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ht-pump02-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Heat Pump 02 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -163,7 +163,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ht-pump03-flow-temp"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Heat Pump 03 - flow-temp"
     labels: [ "sensor" ]
     protocols:
@@ -171,7 +171,7 @@ deviceList:
       virtual: { "initial.Temperature": 40 }
 
   - name: "ht-pump03-return-temp"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Heat Pump 03 - return-temp"
     labels: [ "sensor" ]
     protocols:
@@ -179,7 +179,7 @@ deviceList:
       virtual: { "initial.Temperature": 40 }
 
   - name: "ht-pump03-outdoor-temp"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Heat Pump 03 - outdoor-temp"
     labels: [ "sensor" ]
     protocols:
@@ -187,7 +187,7 @@ deviceList:
       virtual: { "initial.Temperature": 8 }
 
   - name: "ht-pump03-flow-rate"
-    profileName: "NexusEdge-FlowRate"
+    profileName: "Rasbora-FlowRate"
     description: "Heat Pump 03 - flow-rate"
     labels: [ "sensor" ]
     protocols:
@@ -195,7 +195,7 @@ deviceList:
       virtual: { "initial.FlowRate": 0 }
 
   - name: "ht-pump03-heat-power"
-    profileName: "NexusEdge-ThermalPower"
+    profileName: "Rasbora-ThermalPower"
     description: "Heat Pump 03 - heat-power"
     labels: [ "sensor" ]
     protocols:
@@ -203,7 +203,7 @@ deviceList:
       virtual: { "initial.ThermalPower": 0 }
 
   - name: "ht-pump03-heat-energy"
-    profileName: "NexusEdge-ThermalEnergy"
+    profileName: "Rasbora-ThermalEnergy"
     description: "Heat Pump 03 - heat-energy"
     labels: [ "sensor" ]
     protocols:
@@ -211,7 +211,7 @@ deviceList:
       virtual: { "initial.ThermalEnergy": 0 }
 
   - name: "ht-pump03-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Heat Pump 03 - power"
     labels: [ "sensor" ]
     protocols:
@@ -219,7 +219,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ht-pump03-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Heat Pump 03 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -227,7 +227,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ht-pump03-fan-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Heat Pump 03 - fan-speed"
     labels: [ "sensor" ]
     protocols:
@@ -235,7 +235,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ht-pump03-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Heat Pump 03 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -243,7 +243,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ht-pump04-flow-temp"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Heat Pump 04 - flow-temp"
     labels: [ "sensor" ]
     protocols:
@@ -251,7 +251,7 @@ deviceList:
       virtual: { "initial.Temperature": 40 }
 
   - name: "ht-pump04-return-temp"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Heat Pump 04 - return-temp"
     labels: [ "sensor" ]
     protocols:
@@ -259,7 +259,7 @@ deviceList:
       virtual: { "initial.Temperature": 40 }
 
   - name: "ht-pump04-outdoor-temp"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Heat Pump 04 - outdoor-temp"
     labels: [ "sensor" ]
     protocols:
@@ -267,7 +267,7 @@ deviceList:
       virtual: { "initial.Temperature": 8 }
 
   - name: "ht-pump04-flow-rate"
-    profileName: "NexusEdge-FlowRate"
+    profileName: "Rasbora-FlowRate"
     description: "Heat Pump 04 - flow-rate"
     labels: [ "sensor" ]
     protocols:
@@ -275,7 +275,7 @@ deviceList:
       virtual: { "initial.FlowRate": 0 }
 
   - name: "ht-pump04-heat-power"
-    profileName: "NexusEdge-ThermalPower"
+    profileName: "Rasbora-ThermalPower"
     description: "Heat Pump 04 - heat-power"
     labels: [ "sensor" ]
     protocols:
@@ -283,7 +283,7 @@ deviceList:
       virtual: { "initial.ThermalPower": 0 }
 
   - name: "ht-pump04-heat-energy"
-    profileName: "NexusEdge-ThermalEnergy"
+    profileName: "Rasbora-ThermalEnergy"
     description: "Heat Pump 04 - heat-energy"
     labels: [ "sensor" ]
     protocols:
@@ -291,7 +291,7 @@ deviceList:
       virtual: { "initial.ThermalEnergy": 0 }
 
   - name: "ht-pump04-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Heat Pump 04 - power"
     labels: [ "sensor" ]
     protocols:
@@ -299,7 +299,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ht-pump04-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Heat Pump 04 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -307,7 +307,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ht-pump04-fan-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Heat Pump 04 - fan-speed"
     labels: [ "sensor" ]
     protocols:
@@ -315,7 +315,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ht-pump04-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Heat Pump 04 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -323,7 +323,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ht-tank01-top-temp"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Buffer 1 - top-temp"
     labels: [ "sensor" ]
     protocols:
@@ -331,7 +331,7 @@ deviceList:
       virtual: { "initial.Temperature": 49 }
 
   - name: "ht-tank01-middle-temp"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Buffer 1 - middle-temp"
     labels: [ "sensor" ]
     protocols:
@@ -339,7 +339,7 @@ deviceList:
       virtual: { "initial.Temperature": 46 }
 
   - name: "ht-tank01-bottom-temp"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Buffer 1 - bottom-temp"
     labels: [ "sensor" ]
     protocols:
@@ -347,7 +347,7 @@ deviceList:
       virtual: { "initial.Temperature": 43 }
 
   - name: "ht-tank02-top-temp"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Buffer 2 - top-temp"
     labels: [ "sensor" ]
     protocols:
@@ -355,7 +355,7 @@ deviceList:
       virtual: { "initial.Temperature": 49 }
 
   - name: "ht-tank02-middle-temp"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Buffer 2 - middle-temp"
     labels: [ "sensor" ]
     protocols:
@@ -363,7 +363,7 @@ deviceList:
       virtual: { "initial.Temperature": 46 }
 
   - name: "ht-tank02-bottom-temp"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Buffer 2 - bottom-temp"
     labels: [ "sensor" ]
     protocols:
@@ -371,7 +371,7 @@ deviceList:
       virtual: { "initial.Temperature": 43 }
 
   - name: "ht-coil01-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Office room 21 - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -379,7 +379,7 @@ deviceList:
       virtual: { "initial.Temperature": 20.5 }
 
   - name: "ht-coil01-humidity"
-    profileName: "NexusEdge-Humidity"
+    profileName: "Rasbora-Humidity"
     description: "Office room 21 - humidity"
     labels: [ "sensor" ]
     protocols:
@@ -387,7 +387,7 @@ deviceList:
       virtual: { "initial.Humidity": 45 }
 
   - name: "ht-coil01-valve"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Office room 21 - valve"
     labels: [ "actuator" ]
     protocols:
@@ -395,7 +395,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ht-coil01-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Office room 21 - power"
     labels: [ "sensor" ]
     protocols:
@@ -403,7 +403,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ht-coil01-fan-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Office room 21 - fan-speed"
     labels: [ "sensor" ]
     protocols:
@@ -411,7 +411,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ht-coil02-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Office room 22 - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -419,7 +419,7 @@ deviceList:
       virtual: { "initial.Temperature": 20.5 }
 
   - name: "ht-coil02-humidity"
-    profileName: "NexusEdge-Humidity"
+    profileName: "Rasbora-Humidity"
     description: "Office room 22 - humidity"
     labels: [ "sensor" ]
     protocols:
@@ -427,7 +427,7 @@ deviceList:
       virtual: { "initial.Humidity": 45 }
 
   - name: "ht-coil02-valve"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Office room 22 - valve"
     labels: [ "actuator" ]
     protocols:
@@ -435,7 +435,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ht-coil02-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Office room 22 - power"
     labels: [ "sensor" ]
     protocols:
@@ -443,7 +443,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ht-coil02-fan-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Office room 22 - fan-speed"
     labels: [ "sensor" ]
     protocols:
@@ -451,7 +451,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ht-coil03-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Office room 23 - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -459,7 +459,7 @@ deviceList:
       virtual: { "initial.Temperature": 20.5 }
 
   - name: "ht-coil03-humidity"
-    profileName: "NexusEdge-Humidity"
+    profileName: "Rasbora-Humidity"
     description: "Office room 23 - humidity"
     labels: [ "sensor" ]
     protocols:
@@ -467,7 +467,7 @@ deviceList:
       virtual: { "initial.Humidity": 45 }
 
   - name: "ht-coil03-valve"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Office room 23 - valve"
     labels: [ "actuator" ]
     protocols:
@@ -475,7 +475,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ht-coil03-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Office room 23 - power"
     labels: [ "sensor" ]
     protocols:
@@ -483,7 +483,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ht-coil03-fan-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Office room 23 - fan-speed"
     labels: [ "sensor" ]
     protocols:
@@ -491,7 +491,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ht-coil04-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Office room 24 - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -499,7 +499,7 @@ deviceList:
       virtual: { "initial.Temperature": 20.5 }
 
   - name: "ht-coil04-humidity"
-    profileName: "NexusEdge-Humidity"
+    profileName: "Rasbora-Humidity"
     description: "Office room 24 - humidity"
     labels: [ "sensor" ]
     protocols:
@@ -507,7 +507,7 @@ deviceList:
       virtual: { "initial.Humidity": 45 }
 
   - name: "ht-coil04-valve"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Office room 24 - valve"
     labels: [ "actuator" ]
     protocols:
@@ -515,7 +515,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ht-coil04-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Office room 24 - power"
     labels: [ "sensor" ]
     protocols:
@@ -523,7 +523,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ht-coil04-fan-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Office room 24 - fan-speed"
     labels: [ "sensor" ]
     protocols:
@@ -531,7 +531,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ht-coil05-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Office room 25 - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -539,7 +539,7 @@ deviceList:
       virtual: { "initial.Temperature": 20.5 }
 
   - name: "ht-coil05-humidity"
-    profileName: "NexusEdge-Humidity"
+    profileName: "Rasbora-Humidity"
     description: "Office room 25 - humidity"
     labels: [ "sensor" ]
     protocols:
@@ -547,7 +547,7 @@ deviceList:
       virtual: { "initial.Humidity": 45 }
 
   - name: "ht-coil05-valve"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Office room 25 - valve"
     labels: [ "actuator" ]
     protocols:
@@ -555,7 +555,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ht-coil05-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Office room 25 - power"
     labels: [ "sensor" ]
     protocols:
@@ -563,7 +563,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ht-coil05-fan-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Office room 25 - fan-speed"
     labels: [ "sensor" ]
     protocols:
@@ -571,7 +571,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ht-coil06-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Meeting room - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -579,7 +579,7 @@ deviceList:
       virtual: { "initial.Temperature": 20.5 }
 
   - name: "ht-coil06-humidity"
-    profileName: "NexusEdge-Humidity"
+    profileName: "Rasbora-Humidity"
     description: "Meeting room - humidity"
     labels: [ "sensor" ]
     protocols:
@@ -587,7 +587,7 @@ deviceList:
       virtual: { "initial.Humidity": 45 }
 
   - name: "ht-coil06-valve"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Meeting room - valve"
     labels: [ "actuator" ]
     protocols:
@@ -595,7 +595,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ht-coil06-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Meeting room - power"
     labels: [ "sensor" ]
     protocols:
@@ -603,7 +603,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ht-coil06-fan-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Meeting room - fan-speed"
     labels: [ "sensor" ]
     protocols:
@@ -611,7 +611,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ht-coil07-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Workshop office - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -619,7 +619,7 @@ deviceList:
       virtual: { "initial.Temperature": 20.5 }
 
   - name: "ht-coil07-humidity"
-    profileName: "NexusEdge-Humidity"
+    profileName: "Rasbora-Humidity"
     description: "Workshop office - humidity"
     labels: [ "sensor" ]
     protocols:
@@ -627,7 +627,7 @@ deviceList:
       virtual: { "initial.Humidity": 45 }
 
   - name: "ht-coil07-valve"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Workshop office - valve"
     labels: [ "actuator" ]
     protocols:
@@ -635,7 +635,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ht-coil07-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Workshop office - power"
     labels: [ "sensor" ]
     protocols:
@@ -643,7 +643,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ht-coil07-fan-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Workshop office - fan-speed"
     labels: [ "sensor" ]
     protocols:
@@ -651,7 +651,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ht-coil08-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Lab - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -659,7 +659,7 @@ deviceList:
       virtual: { "initial.Temperature": 20.5 }
 
   - name: "ht-coil08-humidity"
-    profileName: "NexusEdge-Humidity"
+    profileName: "Rasbora-Humidity"
     description: "Lab - humidity"
     labels: [ "sensor" ]
     protocols:
@@ -667,7 +667,7 @@ deviceList:
       virtual: { "initial.Humidity": 45 }
 
   - name: "ht-coil08-valve"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Lab - valve"
     labels: [ "actuator" ]
     protocols:
@@ -675,7 +675,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ht-coil08-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Lab - power"
     labels: [ "sensor" ]
     protocols:
@@ -683,7 +683,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ht-coil08-fan-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Lab - fan-speed"
     labels: [ "sensor" ]
     protocols:
@@ -691,7 +691,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ht-coil09-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Break room - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -699,7 +699,7 @@ deviceList:
       virtual: { "initial.Temperature": 20.5 }
 
   - name: "ht-coil09-humidity"
-    profileName: "NexusEdge-Humidity"
+    profileName: "Rasbora-Humidity"
     description: "Break room - humidity"
     labels: [ "sensor" ]
     protocols:
@@ -707,7 +707,7 @@ deviceList:
       virtual: { "initial.Humidity": 45 }
 
   - name: "ht-coil09-valve"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Break room - valve"
     labels: [ "actuator" ]
     protocols:
@@ -715,7 +715,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ht-coil09-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Break room - power"
     labels: [ "sensor" ]
     protocols:
@@ -723,7 +723,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ht-coil09-fan-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Break room - fan-speed"
     labels: [ "sensor" ]
     protocols:

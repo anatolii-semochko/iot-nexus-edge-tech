@@ -29,15 +29,15 @@ BATHS = [
 RECIPE = [(0, 5), (1, 1), (2, 3), (3, 1), (4, 45), (5, 1), (6, 10), (7, 30)]
 LINE = dict(pitchMm=900, speedMmS=250, liftS=20, dripS=15, loadEveryMin=48, barAreaDm2=1900, partsPerBar=40, densityAdm2=1.5, ambientC=18)
 
-PROFILE = {"temperature": ("NexusEdge-Example-Temperature", "Temperature"), "level": ("NexusEdge-Level", "Level"),
-           "heater": ("NexusEdge-Example-Heater", "Heater"), "cooler": ("NexusEdge-Example-Cooler", "Cooler"),
-           "position": ("NexusEdge-Position", "Position"), "relay": ("NexusEdge-Relay", "Relay"),
-           "voltage": ("NexusEdge-Voltage", "Voltage"), "current": ("NexusEdge-Current", "Current"),
-           "power": ("NexusEdge-Power", "Power"), "thickness": ("NexusEdge-Thickness", "Thickness"),
-           "pressure": ("NexusEdge-Pressure", "Pressure"), "ph": ("NexusEdge-Ph", "PH"),
-           "flow-rate": ("NexusEdge-FlowRate", "FlowRate"), "conductivity": ("NexusEdge-Conductivity", "Conductivity"),
-           "rotational-speed": ("NexusEdge-RotationalSpeed", "RotationalSpeed"),
-           "energy": ("NexusEdge-Energy", "Energy")}
+PROFILE = {"temperature": ("Rasbora-Example-Temperature", "Temperature"), "level": ("Rasbora-Level", "Level"),
+           "heater": ("Rasbora-Example-Heater", "Heater"), "cooler": ("Rasbora-Example-Cooler", "Cooler"),
+           "position": ("Rasbora-Position", "Position"), "relay": ("Rasbora-Relay", "Relay"),
+           "voltage": ("Rasbora-Voltage", "Voltage"), "current": ("Rasbora-Current", "Current"),
+           "power": ("Rasbora-Power", "Power"), "thickness": ("Rasbora-Thickness", "Thickness"),
+           "pressure": ("Rasbora-Pressure", "Pressure"), "ph": ("Rasbora-Ph", "PH"),
+           "flow-rate": ("Rasbora-FlowRate", "FlowRate"), "conductivity": ("Rasbora-Conductivity", "Conductivity"),
+           "rotational-speed": ("Rasbora-RotationalSpeed", "RotationalSpeed"),
+           "energy": ("Rasbora-Energy", "Energy")}
 CAPS = {"temperature": '"step": 0.1', "level": '"step": 0.1, "min": 0, "max": 100', "position": '"step": 1, "min": 0',
         "voltage": '"step": 0.01, "min": 0', "current": '"step": 0.1, "min": 0',
         "power": '"step": 0.01, "min": 0', "thickness": '"step": 0.1, "min": 0',

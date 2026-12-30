@@ -3,7 +3,7 @@
 # by the energy-field process.
 deviceList:
   - name: "ef-field1-pv01-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 1 PV 01 - power"
     labels: [ "sensor" ]
     protocols:
@@ -11,7 +11,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field1-pv01-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 1 PV 01 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -19,7 +19,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field1-pv01-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 1 PV 01 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -27,7 +27,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field1-pv01-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 1 PV 01 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -35,7 +35,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field1-pv02-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 1 PV 02 - power"
     labels: [ "sensor" ]
     protocols:
@@ -43,7 +43,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field1-pv02-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 1 PV 02 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -51,7 +51,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field1-pv02-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 1 PV 02 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -59,7 +59,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field1-pv02-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 1 PV 02 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -67,7 +67,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field1-pv03-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 1 PV 03 - power"
     labels: [ "sensor" ]
     protocols:
@@ -75,7 +75,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field1-pv03-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 1 PV 03 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -83,7 +83,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field1-pv03-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 1 PV 03 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -91,7 +91,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field1-pv03-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 1 PV 03 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -99,7 +99,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field1-pv04-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 1 PV 04 - power"
     labels: [ "sensor" ]
     protocols:
@@ -107,7 +107,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field1-pv04-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 1 PV 04 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -115,7 +115,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field1-pv04-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 1 PV 04 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -123,7 +123,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field1-pv04-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 1 PV 04 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -131,7 +131,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field1-pv05-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 1 PV 05 - power"
     labels: [ "sensor" ]
     protocols:
@@ -139,7 +139,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field1-pv05-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 1 PV 05 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -147,7 +147,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field1-pv05-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 1 PV 05 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -155,7 +155,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field1-pv05-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 1 PV 05 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -163,7 +163,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field1-pv06-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 1 PV 06 - power"
     labels: [ "sensor" ]
     protocols:
@@ -171,7 +171,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field1-pv06-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 1 PV 06 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -179,7 +179,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field1-pv06-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 1 PV 06 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -187,7 +187,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field1-pv06-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 1 PV 06 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -195,7 +195,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field1-pv07-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 1 PV 07 - power"
     labels: [ "sensor" ]
     protocols:
@@ -203,7 +203,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field1-pv07-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 1 PV 07 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -211,7 +211,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field1-pv07-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 1 PV 07 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -219,7 +219,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field1-pv07-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 1 PV 07 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -227,7 +227,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field1-pv08-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 1 PV 08 - power"
     labels: [ "sensor" ]
     protocols:
@@ -235,7 +235,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field1-pv08-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 1 PV 08 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -243,7 +243,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field1-pv08-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 1 PV 08 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -251,7 +251,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field1-pv08-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 1 PV 08 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -259,7 +259,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field1-pv09-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 1 PV 09 - power"
     labels: [ "sensor" ]
     protocols:
@@ -267,7 +267,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field1-pv09-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 1 PV 09 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -275,7 +275,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field1-pv09-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 1 PV 09 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -283,7 +283,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field1-pv09-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 1 PV 09 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -291,7 +291,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field1-pv10-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 1 PV 10 - power"
     labels: [ "sensor" ]
     protocols:
@@ -299,7 +299,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field1-pv10-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 1 PV 10 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -307,7 +307,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field1-pv10-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 1 PV 10 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -315,7 +315,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field1-pv10-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 1 PV 10 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -323,7 +323,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field1-pv11-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 1 PV 11 - power"
     labels: [ "sensor" ]
     protocols:
@@ -331,7 +331,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field1-pv11-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 1 PV 11 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -339,7 +339,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field1-pv11-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 1 PV 11 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -347,7 +347,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field1-pv11-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 1 PV 11 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -355,7 +355,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field1-pv12-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 1 PV 12 - power"
     labels: [ "sensor" ]
     protocols:
@@ -363,7 +363,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field1-pv12-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 1 PV 12 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -371,7 +371,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field1-pv12-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 1 PV 12 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -379,7 +379,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field1-pv12-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 1 PV 12 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -387,7 +387,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field1-pv13-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 1 PV 13 - power"
     labels: [ "sensor" ]
     protocols:
@@ -395,7 +395,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field1-pv13-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 1 PV 13 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -403,7 +403,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field1-pv13-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 1 PV 13 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -411,7 +411,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field1-pv13-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 1 PV 13 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -419,7 +419,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field1-pv14-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 1 PV 14 - power"
     labels: [ "sensor" ]
     protocols:
@@ -427,7 +427,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field1-pv14-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 1 PV 14 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -435,7 +435,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field1-pv14-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 1 PV 14 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -443,7 +443,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field1-pv14-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 1 PV 14 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -451,7 +451,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field2-pv01-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 2 PV 01 - power"
     labels: [ "sensor" ]
     protocols:
@@ -459,7 +459,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field2-pv01-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 2 PV 01 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -467,7 +467,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field2-pv01-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 2 PV 01 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -475,7 +475,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field2-pv01-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 2 PV 01 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -483,7 +483,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field2-pv02-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 2 PV 02 - power"
     labels: [ "sensor" ]
     protocols:
@@ -491,7 +491,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field2-pv02-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 2 PV 02 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -499,7 +499,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field2-pv02-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 2 PV 02 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -507,7 +507,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field2-pv02-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 2 PV 02 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -515,7 +515,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field2-pv03-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 2 PV 03 - power"
     labels: [ "sensor" ]
     protocols:
@@ -523,7 +523,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field2-pv03-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 2 PV 03 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -531,7 +531,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field2-pv03-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 2 PV 03 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -539,7 +539,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field2-pv03-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 2 PV 03 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -547,7 +547,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field2-pv04-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 2 PV 04 - power"
     labels: [ "sensor" ]
     protocols:
@@ -555,7 +555,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field2-pv04-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 2 PV 04 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -563,7 +563,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field2-pv04-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 2 PV 04 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -571,7 +571,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field2-pv04-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 2 PV 04 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -579,7 +579,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field2-pv05-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 2 PV 05 - power"
     labels: [ "sensor" ]
     protocols:
@@ -587,7 +587,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field2-pv05-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 2 PV 05 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -595,7 +595,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field2-pv05-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 2 PV 05 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -603,7 +603,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field2-pv05-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 2 PV 05 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -611,7 +611,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field2-pv06-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 2 PV 06 - power"
     labels: [ "sensor" ]
     protocols:
@@ -619,7 +619,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field2-pv06-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 2 PV 06 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -627,7 +627,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field2-pv06-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 2 PV 06 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -635,7 +635,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field2-pv06-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 2 PV 06 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -643,7 +643,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field2-pv07-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 2 PV 07 - power"
     labels: [ "sensor" ]
     protocols:
@@ -651,7 +651,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field2-pv07-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 2 PV 07 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -659,7 +659,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field2-pv07-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 2 PV 07 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -667,7 +667,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field2-pv07-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 2 PV 07 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -675,7 +675,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field2-pv08-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 2 PV 08 - power"
     labels: [ "sensor" ]
     protocols:
@@ -683,7 +683,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field2-pv08-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 2 PV 08 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -691,7 +691,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field2-pv08-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Field 2 PV 08 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -699,7 +699,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-field2-pv08-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 2 PV 08 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -707,7 +707,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-roof-pv01-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Workshop roof PV 01 - power"
     labels: [ "sensor" ]
     protocols:
@@ -715,7 +715,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-roof-pv01-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Workshop roof PV 01 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -723,7 +723,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-roof-pv01-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Workshop roof PV 01 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -731,7 +731,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-roof-pv01-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Workshop roof PV 01 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -739,7 +739,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-roof-pv02-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Workshop roof PV 02 - power"
     labels: [ "sensor" ]
     protocols:
@@ -747,7 +747,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-roof-pv02-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Workshop roof PV 02 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -755,7 +755,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-roof-pv02-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Workshop roof PV 02 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -763,7 +763,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-roof-pv02-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Workshop roof PV 02 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -771,7 +771,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-roof-pv03-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Workshop roof PV 03 - power"
     labels: [ "sensor" ]
     protocols:
@@ -779,7 +779,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-roof-pv03-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Workshop roof PV 03 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -787,7 +787,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-roof-pv03-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Workshop roof PV 03 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -795,7 +795,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-roof-pv03-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Workshop roof PV 03 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -803,7 +803,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-roof-pv04-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Workshop roof PV 04 - power"
     labels: [ "sensor" ]
     protocols:
@@ -811,7 +811,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-roof-pv04-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Workshop roof PV 04 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -819,7 +819,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-roof-pv04-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Workshop roof PV 04 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -827,7 +827,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-roof-pv04-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Workshop roof PV 04 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -835,7 +835,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-roof-pv05-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Workshop roof PV 05 - power"
     labels: [ "sensor" ]
     protocols:
@@ -843,7 +843,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-roof-pv05-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Workshop roof PV 05 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -851,7 +851,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-roof-pv05-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Workshop roof PV 05 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -859,7 +859,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-roof-pv05-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Workshop roof PV 05 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -867,7 +867,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-roof-pv06-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Workshop roof PV 06 - power"
     labels: [ "sensor" ]
     protocols:
@@ -875,7 +875,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-roof-pv06-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Workshop roof PV 06 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -883,7 +883,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-roof-pv06-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Workshop roof PV 06 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -891,7 +891,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-roof-pv06-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Workshop roof PV 06 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -899,7 +899,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field1-wt01-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 1 Wind 01 - power"
     labels: [ "sensor" ]
     protocols:
@@ -907,7 +907,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field1-wt01-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 1 Wind 01 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -915,7 +915,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field1-wt01-rotational-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Field 1 Wind 01 - rotational-speed"
     labels: [ "sensor" ]
     protocols:
@@ -923,7 +923,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ef-field1-wt01-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 1 Wind 01 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -931,7 +931,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field1-wt02-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 1 Wind 02 - power"
     labels: [ "sensor" ]
     protocols:
@@ -939,7 +939,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field1-wt02-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 1 Wind 02 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -947,7 +947,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field1-wt02-rotational-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Field 1 Wind 02 - rotational-speed"
     labels: [ "sensor" ]
     protocols:
@@ -955,7 +955,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ef-field1-wt02-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 1 Wind 02 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -963,7 +963,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field1-wt03-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 1 Wind 03 - power"
     labels: [ "sensor" ]
     protocols:
@@ -971,7 +971,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field1-wt03-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 1 Wind 03 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -979,7 +979,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field1-wt03-rotational-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Field 1 Wind 03 - rotational-speed"
     labels: [ "sensor" ]
     protocols:
@@ -987,7 +987,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ef-field1-wt03-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 1 Wind 03 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -995,7 +995,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-field2-wt01-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Field 2 Wind 01 - power"
     labels: [ "sensor" ]
     protocols:
@@ -1003,7 +1003,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-field2-wt01-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Field 2 Wind 01 - energy"
     labels: [ "sensor" ]
     protocols:
@@ -1011,7 +1011,7 @@ deviceList:
       virtual: { "initial.Energy": 0 }
 
   - name: "ef-field2-wt01-rotational-speed"
-    profileName: "NexusEdge-RotationalSpeed"
+    profileName: "Rasbora-RotationalSpeed"
     description: "Field 2 Wind 01 - rotational-speed"
     labels: [ "sensor" ]
     protocols:
@@ -1019,7 +1019,7 @@ deviceList:
       virtual: { "initial.RotationalSpeed": 0 }
 
   - name: "ef-field2-wt01-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Field 2 Wind 01 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -1027,7 +1027,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-battery01-state-of-charge"
-    profileName: "NexusEdge-StateOfCharge"
+    profileName: "Rasbora-StateOfCharge"
     description: "Battery 01 - state-of-charge"
     labels: [ "sensor" ]
     protocols:
@@ -1035,7 +1035,7 @@ deviceList:
       virtual: { "initial.StateOfCharge": 60 }
 
   - name: "ef-battery01-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Battery 01 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -1043,7 +1043,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-battery01-current"
-    profileName: "NexusEdge-Current"
+    profileName: "Rasbora-Current"
     description: "Battery 01 - current"
     labels: [ "sensor" ]
     protocols:
@@ -1051,7 +1051,7 @@ deviceList:
       virtual: { "initial.Current": 0 }
 
   - name: "ef-battery01-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Battery 01 - power"
     labels: [ "sensor" ]
     protocols:
@@ -1059,7 +1059,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-battery01-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Battery 01 - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -1067,7 +1067,7 @@ deviceList:
       virtual: { "initial.Temperature": 22 }
 
   - name: "ef-battery01-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Battery 01 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -1075,7 +1075,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-battery02-state-of-charge"
-    profileName: "NexusEdge-StateOfCharge"
+    profileName: "Rasbora-StateOfCharge"
     description: "Battery 02 - state-of-charge"
     labels: [ "sensor" ]
     protocols:
@@ -1083,7 +1083,7 @@ deviceList:
       virtual: { "initial.StateOfCharge": 60 }
 
   - name: "ef-battery02-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Battery 02 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -1091,7 +1091,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-battery02-current"
-    profileName: "NexusEdge-Current"
+    profileName: "Rasbora-Current"
     description: "Battery 02 - current"
     labels: [ "sensor" ]
     protocols:
@@ -1099,7 +1099,7 @@ deviceList:
       virtual: { "initial.Current": 0 }
 
   - name: "ef-battery02-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Battery 02 - power"
     labels: [ "sensor" ]
     protocols:
@@ -1107,7 +1107,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-battery02-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Battery 02 - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -1115,7 +1115,7 @@ deviceList:
       virtual: { "initial.Temperature": 22 }
 
   - name: "ef-battery02-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Battery 02 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -1123,7 +1123,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-battery03-state-of-charge"
-    profileName: "NexusEdge-StateOfCharge"
+    profileName: "Rasbora-StateOfCharge"
     description: "Battery 03 - state-of-charge"
     labels: [ "sensor" ]
     protocols:
@@ -1131,7 +1131,7 @@ deviceList:
       virtual: { "initial.StateOfCharge": 60 }
 
   - name: "ef-battery03-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Battery 03 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -1139,7 +1139,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-battery03-current"
-    profileName: "NexusEdge-Current"
+    profileName: "Rasbora-Current"
     description: "Battery 03 - current"
     labels: [ "sensor" ]
     protocols:
@@ -1147,7 +1147,7 @@ deviceList:
       virtual: { "initial.Current": 0 }
 
   - name: "ef-battery03-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Battery 03 - power"
     labels: [ "sensor" ]
     protocols:
@@ -1155,7 +1155,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-battery03-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Battery 03 - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -1163,7 +1163,7 @@ deviceList:
       virtual: { "initial.Temperature": 22 }
 
   - name: "ef-battery03-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Battery 03 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -1171,7 +1171,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-battery04-state-of-charge"
-    profileName: "NexusEdge-StateOfCharge"
+    profileName: "Rasbora-StateOfCharge"
     description: "Battery 04 - state-of-charge"
     labels: [ "sensor" ]
     protocols:
@@ -1179,7 +1179,7 @@ deviceList:
       virtual: { "initial.StateOfCharge": 60 }
 
   - name: "ef-battery04-voltage"
-    profileName: "NexusEdge-Voltage"
+    profileName: "Rasbora-Voltage"
     description: "Battery 04 - voltage"
     labels: [ "sensor" ]
     protocols:
@@ -1187,7 +1187,7 @@ deviceList:
       virtual: { "initial.Voltage": 0 }
 
   - name: "ef-battery04-current"
-    profileName: "NexusEdge-Current"
+    profileName: "Rasbora-Current"
     description: "Battery 04 - current"
     labels: [ "sensor" ]
     protocols:
@@ -1195,7 +1195,7 @@ deviceList:
       virtual: { "initial.Current": 0 }
 
   - name: "ef-battery04-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Battery 04 - power"
     labels: [ "sensor" ]
     protocols:
@@ -1203,7 +1203,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-battery04-temperature"
-    profileName: "NexusEdge-Example-Temperature"
+    profileName: "Rasbora-Example-Temperature"
     description: "Battery 04 - temperature"
     labels: [ "sensor" ]
     protocols:
@@ -1211,7 +1211,7 @@ deviceList:
       virtual: { "initial.Temperature": 22 }
 
   - name: "ef-battery04-relay"
-    profileName: "NexusEdge-Relay"
+    profileName: "Rasbora-Relay"
     description: "Battery 04 - relay"
     labels: [ "actuator" ]
     protocols:
@@ -1219,7 +1219,7 @@ deviceList:
       virtual: { "initial.Relay": false }
 
   - name: "ef-consumption-power"
-    profileName: "NexusEdge-Power"
+    profileName: "Rasbora-Power"
     description: "Site consumption - power"
     labels: [ "sensor" ]
     protocols:
@@ -1227,7 +1227,7 @@ deviceList:
       virtual: { "initial.Power": 0 }
 
   - name: "ef-consumption-energy"
-    profileName: "NexusEdge-Energy"
+    profileName: "Rasbora-Energy"
     description: "Site consumption - energy"
     labels: [ "sensor" ]
     protocols:

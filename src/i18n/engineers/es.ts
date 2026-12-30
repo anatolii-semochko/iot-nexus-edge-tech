@@ -154,12 +154,12 @@ export const es: EngineersContent = {
     title: "El núcleo y los paquetes se actualizan por separado",
     lead: "Un proyecto está en la versión del núcleo que usted eligió y sigue en ella todo el tiempo que haga falta. Un núcleo nuevo no toca su instalación hasta que usted mismo dé el paso.",
     figure: {
-      alt: "La línea del núcleo con las marcas v1.0.0, v1.1.0 y main; su proyecto está en v1.0.0 y pasa a v1.1.0 cuando usted está listo; la base de datos solo avanza; en main se desarrolla el núcleo",
+      alt: "La línea del núcleo con las marcas v1.1.0, v2.0.0 y main; su proyecto está en v1.1.0 y pasa a v2.0.0 cuando usted está listo; la base de datos solo avanza; en main se desarrolla el núcleo",
       core: "El núcleo", today: "Su proyecto hoy", next: "Tras actualizar", packages: "sus paquetes", main: "Desarrollo del núcleo", mainSub: "lo más nuevo, aún sin publicar", move: "cuando usted quiera", database: "Base de datos del proyecto", databaseSub: "las migraciones solo avanzan",
     },
     cols: ["Qué", "Cómo se marca", "Qué significa para usted"],
     rows: {
-      core: ["Núcleo", "Una etiqueta git y una publicación en GitHub: v1.0.0, v1.1.0. Los cambios están en CHANGELOG.md", "Para una instalación use una etiqueta. La rama main es para desarrollar"],
+      core: ["Núcleo", "Una etiqueta git y una publicación en GitHub: v1.1.0, v2.0.0. Los cambios están en CHANGELOG.md", "Para una instalación use una etiqueta. La rama main es para desarrollar"],
       images: ["Imágenes listas", "El nombre de la rama y, al lado, la rama con el número del commit", "Para que una imagen no cambie sola, indique la que lleva el commit"],
       library: ["Paquetes de la Biblioteca", "Viven en el núcleo. Muchos tienen su propio CHANGELOG.md", "Se actualizan junto con el núcleo"],
       own: ["Sus paquetes", "El campo version en library.json o plugin.json, etiquetas en su repositorio", "Los publica a su ritmo. Si no indica la versión, el sistema muestra 0"],
@@ -171,7 +171,7 @@ export const es: EngineersContent = {
       { title: "Lea los cambios", text: "CHANGELOG.md muestra qué hay de nuevo y qué corregir en sus paquetes." },
       { title: "Compruebe en simulación", text: "Actualice primero una copia del proyecto con dispositivos virtuales y solo después la instalación." },
       { title: "Guarde la base de datos", text: "Es el único camino de vuelta si algo sale mal." },
-      { title: "Pase a la etiqueta", text: "El núcleo cambia a la versión elegida y todo se compila con ella. Cuando funcione, anote esa versión en el README de su proyecto." },
+      { title: "Pase a la etiqueta", text: "El núcleo cambia a la versión elegida y todo se compila con ella. Anote esa versión en .env como RASBORA_VERSION: make le avisa cuando el núcleo de al lado es otro." },
     ],
     back: { title: "Si hay que volver", text: "Regrese a la etiqueta anterior del núcleo y restaure la base de datos desde la copia. La etiqueta sola no basta: un núcleo antiguo no conoce la nueva estructura de la base." },
     limit: { title: "Lo que aún no hay", text: "El sistema no comprueba si un paquete encaja con la versión del núcleo. De momento lo hace usted: con la lista de cambios y en simulación. Varias versiones del núcleo pueden estar una junto a otra, y cada proyecto toma la suya." },

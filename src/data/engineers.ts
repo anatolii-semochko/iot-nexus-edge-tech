@@ -133,7 +133,7 @@ docker compose exec -T postgres sh -c \\
 
 cd ../rasbora
 git fetch --tags
-git checkout v1.1.0
+git checkout v2.0.0
 
 cd ../my-plant
 make up-all`;

@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 BACKUP=.factory-fast-backup.json
 DB_USER=$(grep -E '^POSTGRES_USER=' .env | cut -d= -f2)
 DB_NAME=$(grep -E '^POSTGRES_DB=' .env | cut -d= -f2)
-psql_() { docker exec -i nexus-edge-demo-postgres psql -U "$DB_USER" -d "$DB_NAME" -At -v ON_ERROR_STOP=1 "$@"; }
+psql_() { docker exec -i rasbora-demo-postgres psql -U "$DB_USER" -d "$DB_NAME" -At -v ON_ERROR_STOP=1 "$@"; }
 # the shift round the clock, every day (the user's test profile, 2026-11-26) - the stock delivered every 10 min instead
 DAY='{"fromH": 0, "toH": 24, "days": [0, 1, 2, 3, 4, 5, 6, 7]}'
 TYPES="'machining','anodizing-line','drying-oven','quality-control','metal-shop','shop-utilities','chem-wastewater'"

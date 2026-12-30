@@ -1,5 +1,5 @@
 # seed-ledger-history - see below
-.PHONY: ui-dev seed-ledger-history up down up-all down-all build logs ps restart edgex-up edgex-down sh check-version check-ports
+.PHONY: rename-stack ui-dev seed-ledger-history up down up-all down-all build logs ps restart edgex-up edgex-down sh check-version check-ports
 
 COMPOSE       := docker compose -f docker-compose.yml
 COMPOSE_FULL  := docker compose -f docker-compose.yml -f docker-compose.edgex.yml
@@ -38,21 +38,25 @@ ui-dev:
 	@./scripts/ui-dev.sh
 
 ## Platform services only (postgres, redis, rabbitmq, orchestrator, api, ui)
-up: check-version check-ports
+up: rename-stack check-version check-ports
 	$(COMPOSE) up -d --build
 
 down:
 	$(COMPOSE) down
 
+## A stack started before 2026-12-30 ran as "nexus-edge-demo": its data is moved to the new name once, before the start
+rename-stack:
+	@SRC=$$(grep -E '^(RASBORA|NEXUS_EDGE)_SOURCE_PATH=' .env | sort -r | head -1 | cut -d= -f2-); "$$SRC/scripts/rename-stack.sh" nexus-edge-demo rasbora-demo
+
 ## Platform + EdgeX Foundry stack
-up-all: check-version check-ports
+up-all: rename-stack check-version check-ports
 	$(COMPOSE_FULL) up -d --build
 
 down-all:
 	$(COMPOSE_FULL) down
 
 ## EdgeX Foundry stack only
-edgex-up:
+edgex-up: rename-stack
 	docker compose -f docker-compose.edgex.yml up -d
 
 edgex-down:

@@ -13,7 +13,7 @@ DEPLOY_ENV=${DEPLOY_ENV:-/opt/nexus-edge/deploy.env}
 # shellcheck disable=SC1090
 . "$DEPLOY_ENV"
 TECH="$BASE_DIR/nexus-edge-tech"
-POSTGRES=${POSTGRES_CONTAINER:-nexus-edge-demo-postgres}
+POSTGRES=${POSTGRES_CONTAINER:-rasbora-demo-postgres}
 WORK=$(mktemp -d)
 trap 'rm -rf -- "$WORK"' EXIT
 

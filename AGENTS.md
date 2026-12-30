@@ -692,7 +692,7 @@ no git of its own - part of this repo) built on `nexus-edge-aquarium`
   database (the VPS) made again the same way. Now: "Installation status",
   "Planted Tank health", "Today's light plan".
 - The demo database is disposable: recreating its volume
-  (`nexus-edge-demo_postgres-data`) replays every migration. Known: on that
+  (`rasbora-demo_postgres-data`) replays every migration. Known: on that
   first start a few `POST /series/declare` 500s - the orchestrator ticks the
   aquarium's seeded processes before `001` removes them; they stop by
   themselves.
@@ -1074,7 +1074,7 @@ emulator's field side; Rasbora only reads it over Modbus. No simulated twin. Env
   never on the public address of the prod VPS.
 - Sparkplug B (migration 088): the `Unified Namespace (Sparkplug B)` process (System, kind sparkplug-b, acts as
   m.klein) - edge node `spBv1.0/RasboraDemo/*/MetalShop` on the demo's device broker (compose default
-  `SPARKPLUG_BROKER_URL=tcp://device-mqtt-broker:1883`, client id `nexus-edge-demo-<process id>`): devices
+  `SPARKPLUG_BROKER_URL=tcp://device-mqtt-broker:1883`, client id `rasbora-demo-<process id>`): devices
   GridMeter (Power, Voltage/L1-L3, Frequency, Energy/Import, Energy/Export), DryingOven (Temperature, Power,
   Heater), AirCompressor (Pressure, Power, Relay - writable, commands off). The broker's host port
   (DEVICE_MQTT_HOST_PORT) is published on the host - on prod keep it closed to the outside (as now).

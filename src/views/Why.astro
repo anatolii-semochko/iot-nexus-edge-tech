@@ -3,6 +3,7 @@
 // engineering document rather than a memoir - the problem (the author's story, moved here from the home
 // page), the requirements, what existed and why it didn't fit, the decisions, what they gave, what is
 // next. Texts - src/i18n/why/.
+import LinkBlocks from "../components/LinkBlocks.astro";
 import Site from "../layouts/Site.astro";
 import { Image } from "astro:assets";
 import { localizePath, type Locale } from "../i18n/config";
@@ -122,6 +123,7 @@ const TOC = ["problem", "requirements", "options", "decisions", "results", "next
       </div>
       <ul class="chips">{c.next.chips.map((x) => <li>{x}</li>)}</ul>
       <a class="more" href={go("/solutions/slow-processes/")}>{c.next.more}</a>
+      <LinkBlocks locale={locale} keys={["equipment", "engineers", "architectures"]} />
     </div>
   </section>
 

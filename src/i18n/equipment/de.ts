@@ -123,7 +123,7 @@ export const de: EquipmentContent = {
     title: "Derselbe Kern, in der Live-Demo",
     cards: [
       { title: "Energie", text: "Sonne, Wind, Batterien und Netz nach Preisen - ein Monat, der die Hälfte kostete.", to: "/solutions/energy-costs/" },
-      { title: "Heizung", text: "Wärmepumpen und Speicher für ein Haus und ein Büro, nach Wetter und Tarifen.", to: "/docs/modules/heating/" },
+      { title: "Heizung", text: "Wärmepumpen und Speicher für ein Haus und ein Büro, nach Wetter und Tarifen.", to: "/heating-planning/" },
       { title: "Aquarien", text: "Licht nach Wh pro Tag, CO2 nach pH, Dosierung - ein Aquarium, das monatelang läuft.", to: "/solutions/aquarium/" },
       { title: "Langsame Prozesse", text: "Bienenstöcke, vertikale Farmen, Lackierlinien - wo sich das Ergebnis erst Wochen später zeigt.", to: "/solutions/slow-processes/" },
     ],

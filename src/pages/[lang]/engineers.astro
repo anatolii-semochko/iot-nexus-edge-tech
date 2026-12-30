@@ -1,0 +1,10 @@
+---
+import Engineers from "../../views/Engineers.astro";
+import { prefixedLocales } from "../../i18n/config";
+
+export function getStaticPaths() {
+  return prefixedLocales();
+}
+const { locale } = Astro.props;
+---
+<Engineers locale={locale} />

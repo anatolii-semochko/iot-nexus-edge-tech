@@ -45,6 +45,8 @@ const strings = (obj, at = "", out = []) => {
 const server = await createServer({ root: ROOT, logLevel: "error", server: { middlewareMode: true }, appType: "custom" });
 const MODULES = [
   ["ui", "/src/i18n/ui.ts", "t"],
+  ["data-flow", "/src/i18n/data-flow/index.ts", "dataFlow"],
+  ["engineers", "/src/i18n/engineers/index.ts", "engineers"],
   ["aquarium", "/src/i18n/aquarium/index.ts", "aquarium"],
   ["hardware", "/src/i18n/hardware/index.ts", "hardware"],
   ["capabilities", "/src/i18n/capabilities/index.ts", "capabilities"],
@@ -64,6 +66,9 @@ const MODULES = [
   ["processes", "/src/i18n/processes/index.ts", "processes"],
   ["architectures", "/src/i18n/architectures/index.ts", "architectures"],
   ["makers", "/src/i18n/aquarium/makers/index.ts", "makersPage"],
+  ["link-blocks", "/src/i18n/link-blocks.ts", "linkBlocks"],
+  ["card-alts", "/src/i18n/cardAlts.ts", "cardAlts"],
+  ["seo-titles", "/src/i18n/seoTitles.ts", "seoTitles"],
   ["light-dose", "/src/i18n/aquarium/dose.ts", "lightDose"],
   ["renovators", "/src/i18n/renovators/index.ts", "renovators"],
   ["companies", "/src/i18n/companies.ts", "companies"],

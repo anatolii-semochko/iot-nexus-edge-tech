@@ -1,7 +1,7 @@
 import type { LearningContent } from "./index";
 
 export const de: LearningContent = {
-  seoTitle: "Ein System, das aus eigenen Daten lernt: So nutzt Rasbora seine Protokolle",
+  seoTitle: "Ein System, das aus eigenen Daten lernt",
   description: "Rasbora hält fest, was erwartet wurde und was geschah, wertet den Tag am Ende aus und schaut am Morgen auf ähnliche Tage. Ein Kreislauf in sieben Schritten, drei echte Tage aus der Demo und die ehrlichen Grenzen.",
   hero: {
     eyebrow: "Lernt aus eigenen Daten",
@@ -59,7 +59,7 @@ export const de: LearningContent = {
           "Verglichen wird mit der Prognose vor der Korrektur - sonst würde das System das Gelernte selbst wieder löschen",
         ],
         alt: "Solarmodule im Schatten eines Baums, ein Windrad und ein Haus, darüber je ein Schild mit der Korrektur: -12 %, +7 %, +38 kW",
-        more: "Was das Ledger lernt",
+        more: "Preise, Wetter und andere Faktoren",
       },
       {
         id: "review",
@@ -118,7 +118,7 @@ export const de: LearningContent = {
           "Ladegrenzen, Reserve und das Limit des Netzanschlusses gelten bei jeder von ihnen",
         ],
         alt: "Eine Batterie und ein Tagesfahrplan: grüne Balken fürs Laden, orange fürs Abgeben, oben und unten rote Grenzen und ein Schloss",
-        more: "Wie der Plan entsteht",
+        more: "Die Strategien einfach erklärt",
       },
       {
         id: "reads",

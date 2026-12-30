@@ -1,0 +1,46 @@
+---
+// A package's files (/engineers/#package): the file, the part of the system that reads it, what to do after a change.
+import "../architectures/fig.css";
+import type { EngineersContent } from "../../i18n/engineers/types";
+
+interface Props {
+  labels: EngineersContent["package"]["figure"];
+}
+const { labels: l } = Astro.props;
+const rows: [file: string, reader: string, after: string, own: boolean][] = [
+  ["library.json, icon.svg", l.catalog, l.restartApi, false],
+  ["contract.schema.ts, safety.yaml", l.api, l.restartApi, false],
+  ["node.yaml", l.api, l.restartApi, false],
+  ["edgex-device-profile.yaml", l.gateway, l.restartGateway, false],
+  ["process.ts, model.ts", l.orchestrator, l.restartOrchestrator, true],
+  ["api.ts", l.api, l.restartApi, true],
+  ["migrations/001_name.sql", l.database, l.once, true],
+  ["ui/register.js, *.jsx", l.browser, l.rebuild, true],
+  ["docs/*.md", l.assistant, l.restartApi, false],
+];
+const y = (i: number) => 48 + i * 50;
+---
+<figure class="afig" tabindex="0" role="region" aria-label={l.alt}>
+  <svg viewBox="0 0 900 500" role="img" aria-label={l.alt} xmlns="http://www.w3.org/2000/svg">
+    <text x="165" y="26" text-anchor="middle" class="head">{l.file}</text>
+    <text x="480" y="26" text-anchor="middle" class="head">{l.reader}</text>
+    <text x="755" y="26" text-anchor="middle" class="head">{l.after}</text>
+    {rows.map(([file, reader, after, own], i) => (
+      <g>
+        <rect x="20" y={y(i)} width="290" height="38" rx="8" class={own ? "box ne" : "box"} />
+        <text x="165" y={y(i) + 24} text-anchor="middle" class="file">{file}</text>
+        <line x1="310" x2="376" y1={y(i) + 19} y2={y(i) + 19} class={own ? "wire ne" : "wire"} />
+        <path d={`M390 ${y(i) + 19} l-14 -7 v14 z`} class={own ? "tip ne" : "tip"} />
+        <rect x="390" y={y(i)} width="180" height="38" rx="8" class="box" />
+        <text x="480" y={y(i) + 24} text-anchor="middle" class="label">{reader}</text>
+        <line x1="570" x2="630" y1={y(i) + 19} y2={y(i) + 19} class="wire log" />
+        <text x="755" y={y(i) + 24} text-anchor="middle" class="note">{after}</text>
+      </g>
+    ))}
+  </svg>
+</figure>
+<style>
+  .file { font: 600 13px var(--mono); fill: var(--text); }
+  .tip { fill: var(--cyan-on-light); }
+  .tip.ne { fill: var(--amber-on-light); }
+</style>

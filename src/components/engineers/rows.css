@@ -1,0 +1,26 @@
+/* The tables of /engineers/ and /engineers/data-flow/: rows on a wide screen, blocks on a phone. Global (imported by the pages). */
+.eng-rows { width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--surface); border: 1px solid var(--line); font-size: 15px; line-height: 1.55; }
+.eng-rows th, .eng-rows td { padding: 14px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.eng-rows thead th { border-top: 0; color: var(--muted); font-size: 13px; }
+.eng-rows th:first-child { width: 22%; }
+.eng-rows th:nth-child(3) { width: 27%; }
+.eng-rows.kit th:first-child { width: 42%; }
+.eng-rows a { color: var(--link); text-decoration: none; }
+.eng-rows .cap { display: none; }
+.eng-rows .names { display: flex; flex-wrap: wrap; gap: 6px; }
+.eng-rows .names code { padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); font-family: var(--mono); font-size: 13px; font-weight: 400; }
+.eng-rows.ver th { width: 20%; }
+.eng-rows.ver th:nth-child(n + 2) { width: 40%; }
+.eng-rows.four th { width: 20%; }
+.eng-rows.four th:nth-child(2) { width: 28%; }
+.eng-rows.four th:nth-child(3) { width: 24%; }
+.eng-rows.four th:nth-child(4) { width: auto; }
+@media (max-width: 800px) {
+  .eng-rows, .eng-rows tbody, .eng-rows tr, .eng-rows th, .eng-rows td { display: block; width: auto; }
+  .eng-rows thead { display: none; }
+  .eng-rows tr { padding: 14px 16px; border-top: 1px solid var(--line); }
+  .eng-rows tr:first-child { border-top: 0; }
+  .eng-rows th, .eng-rows td { padding: 0 0 8px; border: 0; }
+  .eng-rows th:first-child, .eng-rows.kit th:first-child, .eng-rows.four th:first-child, .eng-rows.ver th:first-child { width: auto; font-size: 17px; }
+  .eng-rows .cap { display: block; color: var(--muted); font-size: 13px; }
+}

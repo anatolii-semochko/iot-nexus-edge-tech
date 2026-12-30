@@ -10,23 +10,23 @@ export const es: IndustriesContent = {
       text: "Según estimaciones del sector, la mayoría de las máquinas de las fábricas aún no tiene ningún vínculo con el mundo digital. Rasbora no pide sustituirlas: sensores de corriente, presión y temperatura y un nodo de pocos euros junto a la máquina le dan estado, registro, alarmas y control; un torno de los años 90 funciona en el mismo sistema que uno nuevo.",
       links: [
         { label: "Tus equipos", to: "/your-equipment/" },
-        { label: "Nodos STM32", to: "/hardware/stm32/" },
+        { label: "Ejemplo: un compresor de 15 kW", to: "/your-equipment/#example" },
       ],
     },
     {
       title: "Reúne equipos de distintos fabricantes y estándares en un solo sistema",
       text: "Modbus, CAN, MQTT, protocolos propios, servicios externos: cada dispositivo entra por una sola pasarela y pasa a formar parte de un único modelo de la instalación. El compresor de un fabricante, el inversor de otro y los sensores de un tercero se controlan desde un mismo lugar con las mismas reglas.",
       links: [
-        { label: "Integraciones", to: "/integrations/" },
-        { label: "Plataforma", to: "/platform/" },
+        { label: "Buses y protocolos", to: "/protocols/" },
+        { label: "Todos los buses en un modelo", to: "/architectures/controller/#star" },
       ],
     },
     {
       title: "Construye la automatización desde cero",
       text: "Desde un nodo STM32 o ESP32 de pocos euros hasta un servidor industrial: una sola pila del firmware a la interfaz. El sistema se puede montar y comprobar en el simulador antes de comprar el primer sensor, y después pasar parte por parte al hardware real.",
       links: [
-        { label: "Hardware", to: "/solutions/#hardware" },
-        { label: "Raspberry Pi o un servidor", to: "/hardware/raspberry-pi/" },
+        { label: "La unidad de control", to: "/hardware/control-unit/" },
+        { label: "Por dónde empieza un ingeniero", to: "/engineers/#start" },
       ],
     },
     {
@@ -34,6 +34,7 @@ export const es: IndustriesContent = {
       text: "Planes para el día siguiente según los precios y la previsión del tiempo, estrategias para distintos tipos de días, la elección según los días más parecidos del historial, y el Ledger, que muestra cada día en dinero lo que ha aportado.",
       links: [
         { label: "Cómo bajan los costes", to: "/solutions/energy-costs/" },
+        { label: "Aprende de sus propios datos", to: "/learning-from-data/" },
         { label: "La energía en la demo", to: "demo:energy" },
       ],
     },
@@ -41,7 +42,7 @@ export const es: IndustriesContent = {
       title: "Usa la IA, dentro de los límites que tú fijas",
       text: "El asistente explica, comprueba, planifica y propone cambios, para todo el sistema o para un solo paquete. Para cada área decide una persona: solo lectura, cada cambio con confirmación o acciones propias con registro. A través de MCP, las mismas herramientas están abiertas a tus propios agentes.",
       links: [
-        { label: "Capacidades", to: "/capabilities/" },
+        { label: "IA bajo control", to: "/ai-control/" },
         { label: "El asistente de IA en la demo", to: "demo:ai" },
       ],
     },
@@ -50,7 +51,7 @@ export const es: IndustriesContent = {
       text: "Edificio - planta - sala - dispositivo, muchas instalaciones en una sola interfaz, roles y permisos en cada objeto. La seguridad vive en el nodo: un flotador para la bomba incluso sin conexión con el servidor, y el servidor ve lo que ha pasado.",
       links: [
         { label: "El nodo y su firmware", to: "/platform/#node" },
-        { label: "Por qué Rasbora", to: "/why/" },
+        { label: "Permisos de personas y programas", to: "/architectures/network-security/#rights" },
       ],
     },
   ],
@@ -70,6 +71,7 @@ export const es: IndustriesContent = {
       ],
       links: [
         { label: "Cómo bajan los costes", to: "/solutions/energy-costs/" },
+        { label: "Calculadora: paneles y baterías", to: "/energy-sizing/#calculator" },
         { label: "La energía en la demo", to: "demo:energy" },
       ],
       image: "Un diorama: dos aerogeneradores, paneles solares, una casa y tres baterías, un gráfico de precios en un panel; de cada uno, un rayo fino al armario Rasbora.",
@@ -84,8 +86,9 @@ export const es: IndustriesContent = {
         "Energía según la tarifa: el trabajo pesado en las horas baratas",
       ],
       links: [
+        { label: "El taller de la demo", to: "/solutions/factory/" },
+        { label: "Calcular la amortización", to: "/solutions/factory/economics/#calculator" },
         { label: "Tus equipos", to: "/your-equipment/" },
-        { label: "Integraciones", to: "/integrations/" },
       ],
       image: "Una nave: un torno antiguo y un compresor, cada uno con un pequeño nodo, rayos al armario Rasbora; un operario con casco.",
     },
@@ -99,8 +102,8 @@ export const es: IndustriesContent = {
         "La calefacción como parte de la energía: un solo sistema ve el calor y la electricidad",
       ],
       links: [
+        { label: "Calculadora de calefacción", to: "/heating-planning/#calculator" },
         { label: "La calefacción en la demo", to: "demo:heating" },
-        { label: "Cómo bajan los costes", to: "/solutions/energy-costs/" },
       ],
       image: "Un edificio en sección: dos plantas con un radiador y un contador cada una, abajo un depósito de inercia, tuberías calientes y frías por la pared, fuera una bomba de calor, rayos al armario Rasbora.",
     },
@@ -114,8 +117,8 @@ export const es: IndustriesContent = {
         "La IA detecta una cámara que empieza a mantener peor el frío, antes de la avería",
       ],
       links: [
-        { label: "Plataforma", to: "/platform/" },
-        { label: "Capacidades", to: "/capabilities/" },
+        { label: "La vida de una alarma", to: "/engineers/data-flow/#alarm" },
+        { label: "Funciona sin internet", to: "/architectures/standalone/#internet" },
       ],
       image: "Un almacén frigorífico: cuatro cámaras con escarcha en las puertas, una puerta iluminada en ámbar, dos unidades condensadoras, un gráfico de temperaturas en un panel; un operario.",
     },
@@ -129,8 +132,8 @@ export const es: IndustriesContent = {
         "Muchas instalaciones: una interfaz con permisos para cada una",
       ],
       links: [
-        { label: "Integraciones", to: "/integrations/" },
-        { label: "Nodos ESP32", to: "/hardware/esp32/" },
+        { label: "Todos los buses en un modelo", to: "/architectures/controller/#star" },
+        { label: "Varias instalaciones juntas", to: "/architectures/multisite/" },
       ],
       image: "Un almacén: estanterías con palés, una carretilla cargando, una lámpara brillante y otra tenue, paneles solares en la pared del fondo sobre una puerta enrollable, rayos al armario Rasbora.",
     },
@@ -145,7 +148,7 @@ export const es: IndustriesContent = {
       ],
       links: [
         { label: "Procesos lentos", to: "/solutions/slow-processes/" },
-        { label: "Nodos ESP32", to: "/hardware/esp32/" },
+        { label: "Aprende de sus propios datos", to: "/learning-from-data/" },
       ],
       image: "Un invernadero junto a un campo en hileras, un dron con cámara encima, tres colmenas, pequeños sensores solares en el suelo, rayos al armario Rasbora.",
     },
@@ -160,7 +163,7 @@ export const es: IndustriesContent = {
       ],
       links: [
         { label: "El nodo y su firmware", to: "/platform/#node" },
-        { label: "Nodos STM32", to: "/hardware/stm32/" },
+        { label: "Qué queda en el nodo y el PLC", to: "/architectures/controller/#levels" },
       ],
       image: "Una estación de bombeo: un depósito con indicador de nivel, dos bombas con tuberías, manómetros en las salidas, rayos al armario Rasbora.",
     },
@@ -174,8 +177,8 @@ export const es: IndustriesContent = {
         "La IA vigila las curvas y explica una desviación",
       ],
       links: [
-        { label: "Capacidades", to: "/capabilities/" },
-        { label: "Plataforma", to: "/platform/" },
+        { label: "El camino de una orden, paso a paso", to: "/engineers/data-flow/#command" },
+        { label: "Permisos de personas y programas", to: "/architectures/network-security/#rights" },
       ],
       image: "Tres depósitos de fermentación de acero inoxidable, una mesa de laboratorio con matraces y una pantalla con curvas, un operario; rayos al armario Rasbora.",
     },
@@ -190,6 +193,7 @@ export const es: IndustriesContent = {
       ],
       links: [
         { label: "Automatización de sistemas de acuario", to: "/solutions/aquarium/" },
+        { label: "Un acuario que funciona solo un año", to: "/solutions/aquarium/autonomy/" },
         { label: "El acuario en la demo", to: "demo:aquarium" },
       ],
       image: "Un acuario plantado con peces y su lámpara, al lado una bombona de CO2 y botellas de fertilizante, rayos al armario Rasbora.",

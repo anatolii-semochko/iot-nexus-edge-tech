@@ -123,7 +123,7 @@ export const es: EquipmentContent = {
     title: "El mismo núcleo, en la demo en vivo",
     cards: [
       { title: "Energía", text: "Sol, viento, baterías y la red por precios - un mes que costó la mitad.", to: "/solutions/energy-costs/" },
-      { title: "Calefacción", text: "Bombas de calor y acumulación para una casa y una oficina, por el tiempo y las tarifas.", to: "/docs/modules/heating/" },
+      { title: "Calefacción", text: "Bombas de calor y acumulación para una casa y una oficina, por el tiempo y las tarifas.", to: "/heating-planning/" },
       { title: "Acuarios", text: "Luz por Wh al día, CO2 por pH, dosificación - un acuario que funciona durante meses.", to: "/solutions/aquarium/" },
       { title: "Procesos lentos", text: "Colmenas, granjas verticales, líneas de pintura - donde el resultado se ve semanas después.", to: "/solutions/slow-processes/" },
     ],

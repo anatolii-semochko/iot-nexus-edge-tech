@@ -193,7 +193,7 @@ export const uk: ProtocolsContent = {
       ],
       links: [
         { label: "Сторінка «Зв'язок» у посібнику", to: "/docs/platform/devices/communication/" },
-        { label: "Усі шини й протоколи", to: "/protocols/" },
+        { label: "Приклад: компресор 15 кВт", to: "/your-equipment/#example" },
       ],
     },
     sourcesTitle: "Джерела",
@@ -304,7 +304,7 @@ export const uk: ProtocolsContent = {
       ],
       links: [
         { label: "Сторінка «Зв'язок» у посібнику", to: "/docs/platform/devices/communication/" },
-        { label: "Усі шини й протоколи", to: "/protocols/" },
+        { label: "Кілька об'єктів разом", to: "/architectures/multisite/" },
       ],
     },
     sourcesTitle: "Джерела",
@@ -408,7 +408,7 @@ export const uk: ProtocolsContent = {
       ],
       links: [
         { label: "Сторінка «Зв'язок» у посібнику", to: "/docs/platform/devices/communication/" },
-        { label: "Усі шини й протоколи", to: "/protocols/" },
+        { label: "Вузол під SCADA чи MES", to: "/architectures/supervised/" },
       ],
     },
     sourcesTitle: "Джерела",
@@ -538,7 +538,7 @@ export const uk: ProtocolsContent = {
       ],
       links: [
         { label: "Сторінка «Зв'язок» у посібнику", to: "/docs/platform/devices/communication/" },
-        { label: "Усі шини й протоколи", to: "/protocols/" },
+        { label: "Усі шини в одній моделі", to: "/architectures/controller/#star" },
       ],
     },
     sourcesTitle: "Джерела",

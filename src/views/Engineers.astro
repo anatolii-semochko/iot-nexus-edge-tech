@@ -1,0 +1,330 @@
+---
+// For integrators and engineers (/engineers/, 2026-12-30, the user): the repositories, the build, a package, the sample code, the ready
+// methods, the daily work, the first steps. Texts - src/i18n/engineers/, the code and the commands - src/data/engineers.ts, the
+// schemes - components/engineers/, the pictures - src/assets/pictures/engineers/.
+import { cardAlt } from "../i18n/cardAlts";
+import { Image } from "astro:assets";
+import buildPic from "../assets/pictures/engineers/eng-build.webp";
+import dashPic from "../assets/pictures/engineers/eng-dash.webp";
+import flowPic from "../assets/pictures/engineers/eng-flow.webp";
+import heroPic from "../assets/pictures/engineers/eng-hero.webp";
+import reposPic from "../assets/pictures/engineers/eng-repos.webp";
+import packagesPic from "../assets/pictures/home/packages.webp";
+import LinkBlocks from "../components/LinkBlocks.astro";
+import BuildFlow from "../components/engineers/BuildFlow.astro";
+import PackageMap from "../components/engineers/PackageMap.astro";
+import RepoMap from "../components/engineers/RepoMap.astro";
+import VersionMap from "../components/engineers/VersionMap.astro";
+import { COMMANDS, DASHBOARD_SAMPLE, KIT, LAYERS, SAMPLES, UPDATE } from "../data/engineers";
+import { localizePath, type Locale } from "../i18n/config";
+import { engineers } from "../i18n/engineers";
+import type { RepoKey, SectionKey, StartKey, VersionKey, WorkKey } from "../i18n/engineers/types";
+import { dataFlow } from "../i18n/data-flow";
+import { homeBlocks } from "../i18n/home-blocks";
+import { demoLink } from "../lib/demo";
+import { sizeOf } from "../lib/shotSize";
+import Site from "../layouts/Site.astro";
+import "../components/engineers/rows.css";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = engineers(locale);
+const flow = dataFlow(locale);
+const shot = "/docs-screens/dashboard-light.webp";
+const layers = homeBlocks(locale).layers;
+const go = (to: string) => localizePath(to, locale);
+const repo = import.meta.env.PUBLIC_CORE_REPO_URL;
+const branch = import.meta.env.PUBLIC_CORE_REPO_BRANCH ?? "main";
+// a file or a folder in the core's repository (GitHub answers both under /tree/)
+const code = (path: string) => repo && `${repo}/tree/${branch}/${path}`;
+const owner = repo?.replace(/\/[^/]+\/?$/, "");
+// the private and the reader's own - without a link
+const REPO_LINKS: Record<RepoKey, string | undefined> = {
+  core: repo,
+  aquarium: owner && `${owner}/rasbora-aquarium`,
+  home: undefined,
+  site: owner && `${owner}/rasbora-site`,
+  own: undefined,
+};
+const NAV: SectionKey[] = ["repos", "layers", "build", "package", "code", "dashboard", "kit", "rules", "versions", "work", "start"];
+const REPOS: RepoKey[] = ["core", "aquarium", "home", "site", "own"];
+const WORK: WorkKey[] = ["simulate", "test", "frames", "logs", "agent", "update"];
+const VERSIONS: VersionKey[] = ["core", "images", "library", "own", "database", "settings"];
+const START: StartKey[] = ["clone", "create", "process", "run", "add"];
+---
+<Site locale={locale} path="/engineers/" title={c.seoTitle} description={c.description} ogImage={heroPic}>
+  <section class="dark page-hero">
+    <div class="wrap title-row">
+      <div class="hero-text">
+        <div class="eyebrow">{c.hero.eyebrow}</div>
+        <h1>{c.hero.title}</h1>
+        <p class="lead">{c.hero.lead}</p>
+        <nav class="toc" aria-label={c.hero.contents}>{NAV.map((k) => <a href={`#${k}`}>{c.nav[k]}</a>)}</nav>
+        <div class="actions"><a class="btn btn-primary" href="#start">{c.nav.start}</a>{repo && <a class="btn btn-ghost" href={repo}>{c.hero.code}</a>}</div>
+      </div>
+      <Image src={heroPic} alt={c.hero.alt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section id="repos" class="section">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.repos.eyebrow}</div><h2>{c.repos.title}</h2><p class="lead">{c.repos.lead}</p></div>
+      <Image src={reposPic} alt={c.repos.alt} widths={[640, 960, 1400]} sizes="(max-width: 900px) 92vw, 700px" class="scene" />
+      <div class="mid"><RepoMap labels={c.repos.figure} /></div>
+      <table class="eng-rows">
+        <thead><tr>{c.repos.cols.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>
+          {REPOS.map((k) => {
+            const [name, text, access] = c.repos.rows[k];
+            return (
+              <tr>
+                <th scope="row" translate={k === "own" ? undefined : "no"}>{REPO_LINKS[k] ? <a href={REPO_LINKS[k]}>{name}</a> : name}</th>
+                <td>{text}</td>
+                <td><span class="cap">{c.repos.cols[2]}</span>{access}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p class="plain">{c.repos.note}</p>
+    </div>
+  </section>
+
+  <section id="layers" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.layers.eyebrow}</div><h2>{c.layers.title}</h2><p class="lead">{c.layers.lead}</p></div>
+      <ul class="grid three">
+        {LAYERS.map((x, i) => (
+          <li class="card accent layer">
+            <div class="tag">{layers[i]!.tag}</div>
+            <h3>{layers[i]!.title}</h3>
+            <p>{c.layers.texts[i]}</p>
+            <div class="ends">
+              <a href={go(x.to)}>{c.layers.more} &rarr;</a>
+              {repo && <a class="path" href={code(x.code)} translate="no" aria-label={`${c.layers.code}: ${x.code}`}>{x.code}</a>}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <a class="card flowlink" href={go("/engineers/data-flow/")}>
+        <Image src={flowPic} alt={cardAlt(locale, flowPic)} widths={[280, 560]} sizes="280px" class="flow-pic" />
+        <span class="flow-text"><strong>{c.layers.exchange}</strong><span>{flow.hero.lead}</span></span>
+        <span aria-hidden="true" class="flow-go">&rarr;</span>
+      </a>
+      <a class="more" href={go("/architectures/#system")}>{c.layers.scheme} &rarr;</a>
+    </div>
+  </section>
+
+  <section id="build" class="section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.build.eyebrow}</div><h2>{c.build.title}</h2><p class="lead">{c.build.lead}</p></div>
+      <Image src={buildPic} alt={c.build.alt} widths={[640, 960, 1400]} sizes="(max-width: 900px) 92vw, 700px" class="scene" />
+      <div class="mid"><BuildFlow labels={c.build.figure} /></div>
+      <ul class="grid two">{c.build.ways.map((x) => <li class="card accent"><h3>{x.title}</h3><p>{x.text}</p></li>)}</ul>
+      <p class="plain">{c.build.note}</p>
+    </div>
+  </section>
+
+  <section id="package" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.package.eyebrow}</div><h2>{c.package.title}</h2><p class="lead">{c.package.lead}</p></div>
+      <Image src={packagesPic} alt={c.package.alt} widths={[640, 960, 1400]} sizes="(max-width: 900px) 92vw, 700px" class="scene" />
+      <div class="mid"><PackageMap labels={c.package.figure} /></div>
+      <p class="plain">{c.package.note}</p>
+      <div class="card free">
+        <h3>{c.package.free}</h3>
+        <ul>{c.package.freeItems.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="code" class="dark section">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.code.eyebrow}</div><h2>{c.code.title}</h2><p class="lead">{c.code.lead}</p></div>
+      {SAMPLES.map((s, i) => (
+        <div class="sample">
+          <div class="about">
+            <h3><span class="n">{i + 1}</span>{c.code.items[s.key].title}</h3>
+            <p>{c.code.items[s.key].text}</p>
+            {repo && <a href={code(s.source)}>{s.whole ? c.code.source : c.code.example} &rarr;</a>}
+          </div>
+          <figure class="code"><figcaption translate="no">{s.file}</figcaption><pre translate="no" tabindex="0"><code>{s.code}</code></pre></figure>
+        </div>
+      ))}
+      <p class="soft">{c.code.note}</p>
+    </div>
+  </section>
+
+  <section id="dashboard" class="section">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.dashboard.eyebrow}</div><h2>{c.dashboard.title}</h2><p class="lead">{c.dashboard.lead}</p></div>
+      <Image src={dashPic} alt={c.dashboard.alt} widths={[640, 960, 1400]} sizes="(max-width: 900px) 92vw, 620px" class="scene dash" />
+      <ul class="grid three">{c.dashboard.items.map((x) => <li class="card accent"><h3>{x.title}</h3><p>{x.text}</p></li>)}</ul>
+      <figure class="dashshot"><img src={shot} alt={c.dashboard.shot} {...sizeOf(shot)} loading="lazy" /><figcaption>{c.dashboard.shot}</figcaption></figure>
+      <p class="plain">{c.dashboard.own}</p>
+      <figure class="code light"><figcaption translate="no">{DASHBOARD_SAMPLE.file}</figcaption><pre translate="no" tabindex="0"><code>{DASHBOARD_SAMPLE.code}</code></pre></figure>
+      <p class="plain">{c.dashboard.rights}</p>
+      <div class="links">
+        {repo && <a class="more" href={code(DASHBOARD_SAMPLE.source)}>{c.dashboard.source} &rarr;</a>}
+        <a class="more" href={go("/docs/platform/dashboard/")}>{c.dashboard.guide} &rarr;</a>
+        <a class="more" href={demoLink(locale, "home")}>{c.dashboard.demo} &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="kit" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.kit.eyebrow}</div><h2>{c.kit.title}</h2><p class="lead">{c.kit.lead}</p></div>
+      <table class="eng-rows kit">
+        <thead><tr>{c.kit.cols.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>
+          {KIT.map((k) => (
+            <tr>
+              <th scope="row" translate="no"><span class="names">{k.names.map((n) => <code>{n}</code>)}</span></th>
+              <td>{c.kit.rows[k.key]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="plain">{c.kit.note}</p>
+    </div>
+  </section>
+
+  <section id="rules" class="section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.rules.eyebrow}</div><h2>{c.rules.title}</h2><p class="lead">{c.rules.lead}</p></div>
+      <ol class="grid three">{c.rules.items.map((x, i) => <li class="card accent"><h3><span class="n">{i + 1}</span>{x.title}</h3><p>{x.text}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section id="versions" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.versions.eyebrow}</div><h2>{c.versions.title}</h2><p class="lead">{c.versions.lead}</p></div>
+      <div class="mid"><VersionMap labels={c.versions.figure} /></div>
+      <table class="eng-rows ver">
+        <thead><tr>{c.versions.cols.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>
+          {VERSIONS.map((k) => (
+            <tr>
+              <th scope="row">{c.versions.rows[k][0]}</th>
+              {[1, 2].map((n) => <td><span class="cap">{c.versions.cols[n]}</span>{c.versions.rows[k][n]}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <h3 class="sub-title">{c.versions.update}</h3>
+      <div class="upd">
+        <ol>{c.versions.steps.map((x, i) => <li><span class="n">{i + 1}</span><div><h4>{x.title}</h4><p>{x.text}</p></div></li>)}</ol>
+        <div class="code"><pre translate="no" tabindex="0"><code>{UPDATE}</code></pre></div>
+      </div>
+      <ul class="grid two">{[c.versions.back, c.versions.limit].map((x) => <li class="card warn"><h3>{x.title}</h3><p>{x.text}</p></li>)}</ul>
+      {repo && <div class="links"><a class="more" href={`${repo}/releases`}>{c.versions.releases} &rarr;</a><a class="more" href={code("CHANGELOG.md")}>{c.versions.changes} &rarr;</a></div>}
+    </div>
+  </section>
+
+  <section id="work" class="section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.work.eyebrow}</div><h2>{c.work.title}</h2><p class="lead">{c.work.lead}</p></div>
+      <ul class="grid three">{WORK.map((k) => <li class="card"><h3>{c.work.items[k].title}</h3><p>{c.work.items[k].text}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section id="start" class="dark section">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.start.eyebrow}</div><h2>{c.start.title}</h2><p class="lead">{c.start.lead} {c.start.need}</p></div>
+      <ol class="first">
+        {START.map((k, i) => (
+          <li>
+            <span class="n">{i + 1}</span>
+            <div class="step"><h3>{c.start.items[k].title}</h3><p>{c.start.items[k].text}</p></div>
+            {COMMANDS[k] && <div class="code"><pre translate="no" tabindex="0"><code>{COMMANDS[k]}</code></pre></div>}
+          </li>
+        ))}
+      </ol>
+      <div class="actions">
+        <a class="btn btn-primary" href={go("/docs/extending/")}>{c.start.docs}</a>
+        {repo && <a class="btn btn-ghost" href={code("docs/CREATING_A_TARGET_PROJECT.md")}>{c.start.guide}</a>}
+      </div>
+      <a class="talk" href={go("/author/")}>{c.start.talk} &rarr;</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack">
+      <h2>{c.further}</h2>
+      <LinkBlocks locale={locale} keys={["architectures", "protocols", "processes"]} />
+    </div>
+  </section>
+</Site>
+
+<style>
+  .page-hero { padding: 64px 0; }
+  .section { padding: 80px 0; }
+  section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+  .top { border-top: 1px solid var(--line); }
+  .stack { display: flex; flex-direction: column; gap: 32px; }
+  .stack > * { min-width: 0; max-width: 100%; }
+  .head { display: flex; flex-direction: column; gap: 12px; }
+  h2, h3 { margin: 0; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc a { padding: 4px 12px; border: 1px solid var(--line-dark-strong); border-radius: 999px; color: var(--soft-on-dark); font-size: 14px; text-decoration: none; }
+  .toc a:hover, .toc a:focus-visible { border-color: var(--amber); color: #fff; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  :global(.scene) { display: block; width: 100%; max-width: 700px; height: auto; margin: 0 auto; }
+  .mid { display: flex; justify-content: center; }
+  .plain, .soft { margin: 0; line-height: 1.65; }
+  .soft { color: var(--soft-on-dark); }
+  .more { align-self: flex-start; color: var(--link); font-weight: 600; text-decoration: none; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px 26px; }
+  :global(.scene.dash) { max-width: 620px; }
+  .dashshot { margin: 0 auto; max-width: 980px; display: flex; flex-direction: column; gap: 8px; }
+  .dashshot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+  .dashshot figcaption, .code.light figcaption { color: var(--muted); font-size: 14px; }
+  .card.flowlink { display: grid; grid-template-columns: 280px minmax(0, 1fr) 20px; gap: 24px; align-items: center; color: var(--text); text-decoration: none; }
+  .card.flowlink:hover, .card.flowlink:focus-visible { border-color: var(--link); }
+  :global(.flow-pic) { display: block; width: 100%; height: auto; }
+  .flow-text { display: flex; flex-direction: column; gap: 6px; line-height: 1.55; }
+  .flow-text strong { color: var(--link); font-size: 20px; }
+  .flow-go { color: var(--link); font-weight: 600; }
+  @media (max-width: 700px) { .card.flowlink { grid-template-columns: minmax(0, 1fr); } .flow-go { display: none; } }
+  .grid { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 1000px) { .three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .two, .three { grid-template-columns: minmax(0, 1fr); } }
+  .card.warn { border-top: 4px solid #e0483c; }
+  .sub-title { font-size: 24px; }
+  .upd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; align-items: center; }
+  @media (max-width: 1000px) { .upd { grid-template-columns: minmax(0, 1fr); } }
+  .upd ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; }
+  .upd li { display: flex; }
+  .upd h4 { margin: 0; font-size: 17px; }
+  .upd p { margin: 4px 0 0; line-height: 1.55; }
+  .card.accent { border-top: 4px solid var(--amber); }
+  .n { display: inline-grid; place-items: center; flex: 0 0 28px; width: 28px; height: 28px; margin-right: 10px; border-radius: 50%; background: var(--amber); color: var(--ink); font-size: 15px; font-weight: 700; }
+  .layer { display: flex; flex-direction: column; }
+  .layer p { flex: 1 1 auto; }
+  .ends { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; font-size: 14px; }
+  .ends a { color: var(--link); font-weight: 600; text-decoration: none; }
+  .ends .path { font-family: var(--mono); font-weight: 400; font-size: 13px; }
+  .free ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 32px; }
+  @media (max-width: 640px) { .free ul { grid-template-columns: minmax(0, 1fr); } }
+  .free li { position: relative; padding-left: 20px; line-height: 1.5; }
+  .free li::before { content: ""; position: absolute; left: 0; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: #1fa9a0; }
+  .sample { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 16px 40px; align-items: start; }
+  @media (max-width: 1000px) { .sample { grid-template-columns: minmax(0, 1fr); } }
+  .about { display: flex; flex-direction: column; gap: 10px; }
+  .about p { margin: 0; color: var(--soft-on-dark); line-height: 1.6; }
+  .about a, .talk { align-self: flex-start; color: var(--amber); font-weight: 600; text-decoration: none; }
+  .code { margin: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .code figcaption { color: var(--muted-on-dark); font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
+  .code pre { margin: 0; padding: 18px 20px; overflow-x: auto; border: 1px solid var(--line-dark-strong); border-radius: var(--radius); background: #0a0f15; color: #dce6ef; font-family: var(--mono); font-size: 14px; line-height: 1.6; }
+  .first { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .first li { display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px 18px; align-items: center; padding: 18px; border: 1px solid var(--line-dark-strong); border-radius: var(--radius); }
+  .first .n { margin: 0; align-self: start; }
+  .first p { margin: 6px 0 0; color: var(--soft-on-dark); line-height: 1.55; }
+  .first li > .step:last-child { grid-column: 2 / -1; }
+  @media (max-width: 800px) { .first li { grid-template-columns: 28px minmax(0, 1fr); } .first .code { grid-column: 1 / -1; } }
+</style>

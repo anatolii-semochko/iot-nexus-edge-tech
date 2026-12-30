@@ -1,0 +1,48 @@
+---
+// The versions (/engineers/#versions): the core's line with its tags, the project pinned to one and moved to the next when its owner is
+// ready, the database that only goes forward. The look of architectures/SystemStack.astro (fig.css).
+import "../architectures/fig.css";
+import type { EngineersContent } from "../../i18n/engineers/types";
+
+interface Props {
+  labels: EngineersContent["versions"]["figure"];
+}
+const { labels: l } = Astro.props;
+const cols = [
+  { x: 160, tag: "v1.0.0", name: l.today, sub: `${l.packages} 0.3.0`, cls: "ne" },
+  { x: 450, tag: "v1.1.0", name: l.next, sub: `${l.packages} 0.4.0`, cls: "ne" },
+  { x: 740, tag: "main", name: l.main, sub: l.mainSub, cls: "" },
+];
+---
+<figure class="afig" tabindex="0" role="region" aria-label={l.alt}>
+  <svg viewBox="0 0 900 330" role="img" aria-label={l.alt} xmlns="http://www.w3.org/2000/svg">
+    <text x="20" y="24" class="head">{l.core}</text>
+    <line x1="20" x2="866" y1="74" y2="74" class="line" />
+    <path d="M882 74 l-16 -9 v18 z" class="tip" />
+    {cols.map((c) => (
+      <g>
+        <circle cx={c.x} cy="74" r="11" class="dot2" />
+        <text x={c.x} y="52" text-anchor="middle" class="tag">{c.tag}</text>
+        <line x1={c.x} x2={c.x} y1="86" y2="142" class={`wire ${c.cls}`} />
+        <rect x={c.x - 110} y="142" width="220" height="64" rx="9" class={`box ${c.cls}`} />
+        <text x={c.x} y="169" text-anchor="middle" class="label">{c.name}</text>
+        <text x={c.x} y="190" text-anchor="middle" class="sub">{c.sub}</text>
+      </g>
+    ))}
+    <line x1="270" x2="326" y1="174" y2="174" class="move" />
+    <path d="M340 174 l-15 -8 v16 z" class="mtip" />
+    <text x="305" y="128" text-anchor="middle" class="note">{l.move}</text>
+    <rect x="50" y="250" width="510" height="60" rx="9" class="box" />
+    <text x="305" y="276" text-anchor="middle" class="label">{l.database}</text>
+    <text x="305" y="297" text-anchor="middle" class="sub">{l.databaseSub}</text>
+    <path d="M584 280 l-14 -9 v18 z" class="tip" />
+    {[160, 450].map((x) => <line x1={x} x2={x} y1="206" y2="250" class="wire log" />)}
+  </svg>
+</figure>
+<style>
+  .line { stroke: #1fa9a0; stroke-width: 4; }
+  .tip, .dot2 { fill: #1fa9a0; }
+  .tag { font: 600 15px var(--mono); fill: var(--text); }
+  .move { stroke: #ffb000; stroke-width: 4; }
+  .mtip { fill: #ffb000; }
+</style>

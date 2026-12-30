@@ -1,4 +1,5 @@
 ---
+import { cardAlt } from "../i18n/cardAlts";
 import { sizeOf } from "../lib/shotSize";
 import { picAlt } from "../i18n/picAlts";
 // The home page - design "B Blueprint" (chosen 2026-10-17), the content by
@@ -137,7 +138,7 @@ const jsonLd = [
       <div class="audience">
         {cards.map((c) => (
           <a class="card link" href={go(c.to)}>
-            <Image src={c.pic} alt="" widths={[360, 720]} sizes="(max-width: 1000px) 92vw, 380px" class="card-pic" />
+            <Image src={c.pic} alt={cardAlt(locale, c.pic)} widths={[360, 720]} sizes="(max-width: 1000px) 92vw, 380px" class="card-pic" />
             <div class="tag">{c.tag}</div>
             <h3>{c.title}</h3>
             <p>{c.text}</p>
@@ -178,7 +179,7 @@ const jsonLd = [
       <div class="threads">
         {h.threads.map((f, i) => (
           <a class="thread block" href={go(threads[i]?.to ?? "/platform/")}>
-            {threads[i] && <Image src={threads[i].pic} alt="" widths={[260, 520]} sizes="(max-width: 560px) 60vw, 260px" class="thread-pic" />}
+            {threads[i] && <Image src={threads[i].pic} alt={cardAlt(locale, threads[i].pic)} widths={[260, 520]} sizes="(max-width: 560px) 60vw, 260px" class="thread-pic" />}
             <div class="thread-title">{f.title}</div>
             <p>{f.text}</p>
           </a>
@@ -266,7 +267,7 @@ const jsonLd = [
         <div class="calc-row">
           {b.calcs.items.map((x, i) => (
             <a class="card link calc" href={go(calcs[i]!.to)}>
-              <Image src={calcs[i]!.pic} alt="" widths={[400, 800]} sizes="(max-width: 900px) 92vw, 400px" class="calc-pic" />
+              <Image src={calcs[i]!.pic} alt={cardAlt(locale, calcs[i]!.pic)} widths={[400, 800]} sizes="(max-width: 900px) 92vw, 400px" class="calc-pic" />
               <span class="calc-text"><h3>{x.title}</h3><p>{x.text}</p></span>
             </a>
           ))}
@@ -316,7 +317,7 @@ const jsonLd = [
         <a class="more-link" href={go("/learning-from-data/")}>{learning(locale).more}</a>
       </div>
       <a class="shot-link split-img scene-shot" href={go("/learning-from-data/")}>
-        <Image src={loopPic} alt="" widths={[600, 1200]} sizes="(max-width: 1100px) 92vw, 600px" class="scene" />
+        <Image src={loopPic} alt={cardAlt(locale, loopPic)} widths={[600, 1200]} sizes="(max-width: 1100px) 92vw, 600px" class="scene" />
         <img src={shot("energy-ledger-month", "light")} {...sizeOf(shot("energy-ledger-month", "light"))} alt={h.ledgerAlt} class="shot" loading="lazy" />
       </a>
     </div>
@@ -326,7 +327,7 @@ const jsonLd = [
   <section class="section">
     <div class="wrap split">
       <a class="shot-link split-img scene-shot" href={go("/ai-control/")}>
-        <Image src={gatesPic} alt="" widths={[600, 1200]} sizes="(max-width: 1100px) 92vw, 600px" class="scene" />
+        <Image src={gatesPic} alt={cardAlt(locale, gatesPic)} widths={[600, 1200]} sizes="(max-width: 1100px) 92vw, 600px" class="scene" />
         <img src={shot("ai-assistant", "light")} {...sizeOf(shot("ai-assistant", "light"))} alt={h.shots.assistant} class="shot" loading="lazy" />
       </a>
       <div class="split-text">
@@ -342,7 +343,7 @@ const jsonLd = [
   <!-- the Library: one row -->
   <section class="section white library-sec">
     <div class="wrap library-row">
-      <Image src={packagesPic} alt="" widths={[420, 840]} sizes="(max-width: 900px) 80vw, 420px" class="library-pic" />
+      <Image src={packagesPic} alt={cardAlt(locale, packagesPic)} widths={[420, 840]} sizes="(max-width: 900px) 80vw, 420px" class="library-pic" />
       <div class="head">
         <div class="eyebrow">{h.libraryEyebrow}</div>
         <h2><a class="title-link" href={go("/library/")}>{h.libraryTitle}</a></h2>

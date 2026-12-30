@@ -22,9 +22,9 @@ const go = (to: string) => localizePath(to, locale);
 const PICS = import.meta.glob<{ default: ImageMetadata }>("../assets/pictures/slow/*.png", { eager: true });
 const pic = (name?: string) => (name ? PICS[`../assets/pictures/slow/${name}.png`]?.default : undefined);
 // where each group of other slow processes leads (by position, the same in every language)
-const groupLinks = [null, "/solutions/aquarium/", "/solutions/energy-costs/", null];
+const groupLinks = [null, "/solutions/aquarium/", "/solutions/energy-costs/", "/solutions/factory/"];
 // the platform's cards - the gallery and the history to the AI Analyzer's package, the AI to its docs
-const platformLinks = ["/library/process-ai-analyzer/", "/library/process-ai-analyzer/", "/docs/ai/", "/docs/ai/", "/solutions/aquarium/fertilizers/", "/docs/ai/"];
+const platformLinks = ["/library/process-ai-analyzer/", "/library/process-ai-analyzer/", "/docs/ai/", "/learning-from-data/", "/solutions/aquarium/fertilizers/", "/ai-control/"];
 ---
 <Site locale={locale} path="/solutions/slow-processes/" title={c.title} description={c.description} ogImage={slowPic}>
   <section class="dark page-hero">
@@ -100,7 +100,7 @@ const platformLinks = ["/library/process-ai-analyzer/", "/library/process-ai-ana
   ))}
 
   <section class="section top">
-    <div class="wrap"><LinkBlocks locale={locale} keys={["heating", "learning"]} /></div>
+    <div class="wrap"><LinkBlocks locale={locale} keys={["dose", "learning", "ai"]} /></div>
   </section>
 
   <section class="dark section cta">

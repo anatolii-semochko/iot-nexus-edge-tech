@@ -266,7 +266,7 @@ export const uk: ArchitecturesContent = {
       links: [
         { label: "Живе демо", to: "/demo/" },
         { label: "OPC UA і PLC", to: "/protocols/opcua/#plc" },
-        { label: "Зв'язок у посібнику", to: "/docs/platform/devices/communication/" },
+        { label: "Шлях команди крок за кроком", to: "/engineers/data-flow/#command" },
       ],
     },
     sourcesTitle: "Джерела",
@@ -382,7 +382,7 @@ export const uk: ArchitecturesContent = {
       links: [
         { label: "MQTT і Sparkplug B", to: "/protocols/mqtt/" },
         { label: "OPC UA", to: "/protocols/opcua/" },
-        { label: "Зв'язок у посібнику", to: "/docs/platform/devices/communication/" },
+        { label: "Що саме бачить система згори", to: "/architectures/gateway/#maps" },
       ],
     },
     sourcesTitle: "Джерела",
@@ -513,8 +513,8 @@ export const uk: ArchitecturesContent = {
       ],
       links: [
         { label: "Ролі в посібнику", to: "/docs/platform/configuration/users/roles/" },
-        { label: "Рівні доступу ШІ", to: "/docs/ai/access/" },
-        { label: "Архітектури", to: "/architectures/" },
+        { label: "ШІ під контролем", to: "/ai-control/" },
+        { label: "Шлях команди крок за кроком", to: "/engineers/data-flow/#command" },
       ],
     },
     sourcesTitle: "Джерела",

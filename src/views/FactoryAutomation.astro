@@ -4,6 +4,7 @@
 // automation as one line, zone by zone (what a person did by hand, what Rasbora does now, with which nodes and
 // processes, where the person and the automation meet, what stays with people; the zone's own picture), the rollout
 // and the questions.
+import LinkBlocks from "../components/LinkBlocks.astro";
 import Site from "../layouts/Site.astro";
 import { picAlt } from "../i18n/picAlts";
 import { Image } from "astro:assets";
@@ -165,6 +166,7 @@ const PICS = { line: linePic, chem: chemPic, machining: cncPic, ovenQc: ovenPic,
         <a class="btn btn-primary" href={demoLink(locale, "factory")}>{f.common.demo}</a>
         <a class="btn btn-dark" href={go("/solutions/factory/economics/")}>{f.overview.pages.economics.title}</a>
       </div>
+      <LinkBlocks locale={locale} keys={["controller", "equipment", "protocols"]} />
       <FactorySources title={f.common.sources} items={FACTORY_SOURCES.automation} />
     </div>
   </section>

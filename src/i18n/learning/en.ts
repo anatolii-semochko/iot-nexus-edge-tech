@@ -1,7 +1,7 @@
 import type { LearningContent } from "./index";
 
 export const en: LearningContent = {
-  seoTitle: "A system that learns from its own data: how Rasbora uses its logs",
+  seoTitle: "A system that learns from its own data",
   description: "Rasbora records what it expected and what happened, reviews the day when it ends and looks at similar days the next morning. One loop in seven steps, three real days from the demo, and the honest limits.",
   hero: {
     eyebrow: "Learning from its own data",
@@ -59,7 +59,7 @@ export const en: LearningContent = {
           "The fact is compared with the forecast before correction - otherwise the system would wipe out what it had learned",
         ],
         alt: "Solar panels in a tree's shade, a wind turbine and a house, each with a correction over it: -12 %, +7 %, +38 kW",
-        more: "What the Ledger learns",
+        more: "Prices, weather and other factors",
       },
       {
         id: "review",
@@ -118,7 +118,7 @@ export const en: LearningContent = {
           "The charge limits, the reserve and the grid connection's limit hold under every one of them",
         ],
         alt: "A battery and a day's schedule: green bars for charging, orange for giving back, red limits above and below and a padlock",
-        more: "How the plan is made",
+        more: "The strategies in plain words",
       },
       {
         id: "reads",

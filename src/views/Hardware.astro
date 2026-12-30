@@ -3,6 +3,8 @@
 // specifications side by side, its interfaces, uses and variants, the datasheets, its job in Rasbora,
 // the packages that run on it (the Library), the other hardware. Texts - src/i18n/hardware/; the pictures -
 // src/assets/hardware/ (the user's, trimmed).
+import LinkBlocks from "../components/LinkBlocks.astro";
+import type { LinkBlock } from "../i18n/link-blocks";
 import Site from "../layouts/Site.astro";
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
@@ -19,6 +21,12 @@ const { locale, page } = Astro.props;
 const c = hardware(locale);
 const p = c.pages[page];
 const go = (to: string) => localizePath(to, locale);
+// where each board's subject goes on (2026-12-30)
+const NEXT: Record<HardwarePage, LinkBlock[]> = {
+  stm32: ["protocols", "engineers"],
+  esp32: ["protocols", "slow"],
+  "raspberry-pi": ["standalone", "architectures"],
+};
 const others = HARDWARE_PAGES.filter((x) => x !== page);
 // the pictures by their file's name
 const files = import.meta.glob<{ default: ImageMetadata }>("../assets/hardware/*.webp", { eager: true });
@@ -197,6 +205,7 @@ const pic = (img: HardwareImage) => files[`../assets/hardware/${img.key}.webp`]?
           <p>{controlUnit(locale).card.text}</p>
         </a>
       </div>
+      <LinkBlocks locale={locale} keys={NEXT[page]} />
     </div>
   </section>
 </Site>

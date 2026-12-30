@@ -2,6 +2,7 @@
 // A system for your equipment (/your-equipment/, content-notices "Титульна сторінка", step 13): five kinds
 // of work (modernise, upgrade, adapt, unite, build), new vs modernised, an example estimate, how it works,
 // how a project goes, what already runs, the contact. Texts - src/i18n/equipment/.
+import LinkBlocks from "../components/LinkBlocks.astro";
 import Site from "../layouts/Site.astro";
 import ClaimRows from "../components/ClaimRows.astro";
 import { Image } from "astro:assets";
@@ -111,6 +112,7 @@ const SOURCES_TITLE: Record<string, string> = { en: "Sources", uk: "Джерел
         ))}
       </div>
       <ClaimRows items={c.how.gets} status={c.status} locale={locale} wide />
+      <LinkBlocks locale={locale} keys={["architectures", "protocols", "economics"]} />
     </div>
   </section>
 

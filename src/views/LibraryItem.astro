@@ -14,7 +14,7 @@ interface Props {
 const { locale, item } = Astro.props;
 const s = t(locale);
 ---
-<Site locale={locale} path={`/library/${item.slug}/`} title={item.name} description={item.description}>
+<Site locale={locale} path={`/library/${item.slug}/`} title={`${item.name} - ${s.library.title}`} description={item.description.length < 70 ? `${item.name} - ${s.library.title} Rasbora. ${item.description}` : item.description}>
   <section class="dark page-hero">
     <div class="wrap">
       <a class="back" href={localizePath("/library/", locale)}>{s.library.back}</a>

@@ -1,7 +1,7 @@
 import type { AiControlContent } from "./index";
 
 export const de: AiControlContent = {
-  seoTitle: "KI unter Kontrolle: So begrenzt Rasbora den Zugriff des Assistenten auf Anlagen",
+  seoTitle: "KI unter Kontrolle: Grenzen für den Anlagenzugriff",
   description: "Die KI schlägt vor, das System prüft, ein Mensch entscheidet. Sieben Ebenen zwischen Assistent und Ventil: Rollen, Off / Confirm / Auto, Vorschläge mit Ablaufzeit, Wertgrenzen, Handbetrieb, sicherer Knoten, Protokoll.",
   hero: {
     eyebrow: "KI unter Kontrolle",
@@ -42,7 +42,7 @@ export const de: AiControlContent = {
           "Was die KI liest, sind Daten und keine Befehle: So ist sie angewiesen, und vergisst sie es, halten die übrigen Ebenen",
         ],
         alt: "Die Anfrage der KI geht zu einer Prüfstelle mit Schild und erst von dort zu Kompressor und Aquarium; die Linie zum Heizkessel unter der dunklen Kuppel mit Schloss ist gesperrt",
-        more: "Zugriff des Assistenten",
+        more: "Rechte für Menschen und Programme",
       },
       {
         id: "levels",
@@ -100,7 +100,7 @@ export const de: AiControlContent = {
           "Ein neu gestarteter Knoten bekommt sofort den gültigen Wert, nicht den alten",
         ],
         alt: "Ein Mensch hält den Hebel an einem Schaltschrank mit der Aufschrift MANUAL, die KI wartet hinter einer Schranke",
-        more: "So funktioniert die Steuerung",
+        more: "Der Weg eines Befehls, Schritt für Schritt",
       },
       {
         id: "valve",

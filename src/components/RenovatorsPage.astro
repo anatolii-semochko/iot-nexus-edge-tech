@@ -1,6 +1,7 @@
 ---
 // The equipment renovators' presentation as a page (2026-12-27, the user) - texts in src/i18n/renovators/. The anchors
 // (#gain, #machine, #levels, #machines, #architecture, #ai, #work, #safety, #status) are for letters and the PDF - keep them.
+import { cardAlt } from "../i18n/cardAlts";
 import { Image } from "astro:assets";
 import { renovatorsLinks } from "../lib/deckLinks";
 import type { Locale } from "../i18n/config";
@@ -85,7 +86,7 @@ const MACHINES = [compressor, boilers, pumps, dryer, moulding, line];
     <div class="three">
       {c.levels.cards.map((x, i) => (
         <a class="card accent" href={L.levels[i]}>
-          <Image src={LEVELS[i]} alt="" widths={[400, 800]} sizes="(max-width: 1000px) 92vw, 400px" class="level-pic" />
+          <Image src={LEVELS[i]} alt={cardAlt(locale, LEVELS[i])} widths={[400, 800]} sizes="(max-width: 1000px) 92vw, 400px" class="level-pic" />
           <h3>{i + 1}. {x.title}</h3><p>{x.text}</p>
         </a>
       ))}
@@ -99,7 +100,7 @@ const MACHINES = [compressor, boilers, pumps, dryer, moulding, line];
     <div class="three">
       {c.machines.cards.map((x, i) => (
         <a class="card" href={L.machines[i]}>
-          <Image src={MACHINES[i]} alt="" widths={[360, 720]} sizes="(max-width: 1000px) 92vw, 360px" class="machine-card-pic" />
+          <Image src={MACHINES[i]} alt={cardAlt(locale, MACHINES[i])} widths={[360, 720]} sizes="(max-width: 1000px) 92vw, 360px" class="machine-card-pic" />
           <h3>{x.title}</h3><p>{x.text}</p>
         </a>
       ))}
@@ -111,7 +112,7 @@ const MACHINES = [compressor, boilers, pumps, dryer, moulding, line];
 <section id="architecture" class="dark section">
   <div class="wide stack">
     <div class="head"><div class="eyebrow">{c.architecture.eyebrow}</div><h2>{c.architecture.title}</h2><p class="lead">{c.architecture.lead}</p></div>
-    <ArchitectureScheme c={c.architecture} link={L.addDevice} floors={RENOVATOR_FLOORS} />
+    <ArchitectureScheme locale={locale} c={c.architecture} link={L.addDevice} floors={RENOVATOR_FLOORS} />
   </div>
 </section>
 
@@ -159,7 +160,7 @@ const MACHINES = [compressor, boilers, pumps, dryer, moulding, line];
           <DownloadDeck deck="machine-renovators" locale={locale} />
         </div>
       </div>
-      <Image src={compressor} alt="" widths={[420, 840]} sizes="(max-width: 1000px) 80vw, 420px" class="wide-img" />
+      <Image src={compressor} alt={cardAlt(locale, compressor)} widths={[420, 840]} sizes="(max-width: 1000px) 80vw, 420px" class="wide-img" />
     </div>
     <div class="sources"><h3>{c.sources}</h3><ul>{REN_SOURCES.map((x) => <li><a href={x.href} target="_blank" rel="noopener nofollow">{x.label}</a></li>)}</ul></div>
   </div>

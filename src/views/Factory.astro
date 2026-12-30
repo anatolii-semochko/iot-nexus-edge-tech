@@ -4,6 +4,7 @@
 // the article on people, the system and the AI (components/FactoryWork.astro), the pages on the automation and its
 // economics.
 // Texts - src/i18n/factory/pages-*.ts.
+import LinkBlocks from "../components/LinkBlocks.astro";
 import Site from "../layouts/Site.astro";
 import { picAlt } from "../i18n/picAlts";
 import { Image } from "astro:assets";
@@ -118,7 +119,7 @@ const demoUrl = demoLink(locale, "factory");
   </section>
 
   <section class="section top">
-    <div class="wrap"><FactorySources title={f.common.sources} items={FACTORY_SOURCES.overview} /></div>
+    <div class="wrap stack"><LinkBlocks locale={locale} keys={["equipment", "controller", "processes"]} /><FactorySources title={f.common.sources} items={FACTORY_SOURCES.overview} /></div>
   </section>
 </Site>
 

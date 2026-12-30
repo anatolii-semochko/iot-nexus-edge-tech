@@ -1,4 +1,5 @@
 ---
+import { cardAlt } from "../i18n/cardAlts";
 import { aquarium } from "../i18n/aquarium";
 import { picAlt } from "../i18n/picAlts";
 // The hardware hub (/hardware/, the user 2026-12-12): above the boards' own pages - the two layers and how to
@@ -55,13 +56,13 @@ const makers = aquarium(locale).partners;
       <div class="grid-cards boards">
         {HARDWARE_PAGES.map((x) => (
           <a class="card" href={go(`/hardware/${x}/`)}>
-            <Image src={pics[x]} alt="" widths={[260, 520]} sizes="260px" class="board-pic" />
+            <Image src={pics[x]} alt={cardAlt(locale, pics[x])} widths={[260, 520]} sizes="260px" class="board-pic" />
             <h3>{hw.pages[x].title}</h3>
             <p>{p.cards[x]}</p>
           </a>
         ))}
         <a class="card" href={go(CONTROL_UNIT_PATH)}>
-          <Image src={controlUnitPic} alt="" widths={[260, 520]} sizes="260px" class="board-pic" />
+          <Image src={controlUnitPic} alt={cardAlt(locale, controlUnitPic)} widths={[260, 520]} sizes="260px" class="board-pic" />
           <h3>{cu.card.title}</h3>
           <p>{cu.card.text}</p>
         </a>

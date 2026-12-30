@@ -266,7 +266,7 @@ export const en: ArchitecturesContent = {
       links: [
         { label: "The live demo", to: "/demo/" },
         { label: "OPC UA and the PLC", to: "/protocols/opcua/#plc" },
-        { label: "Communication in the guide", to: "/docs/platform/devices/communication/" },
+        { label: "A command's way, step by step", to: "/engineers/data-flow/#command" },
       ],
     },
     sourcesTitle: "Sources",
@@ -382,7 +382,7 @@ export const en: ArchitecturesContent = {
       links: [
         { label: "MQTT and Sparkplug B", to: "/protocols/mqtt/" },
         { label: "OPC UA", to: "/protocols/opcua/" },
-        { label: "Communication in the guide", to: "/docs/platform/devices/communication/" },
+        { label: "What the system above sees", to: "/architectures/gateway/#maps" },
       ],
     },
     sourcesTitle: "Sources",
@@ -513,8 +513,8 @@ export const en: ArchitecturesContent = {
       ],
       links: [
         { label: "Roles in the guide", to: "/docs/platform/configuration/users/roles/" },
-        { label: "AI access levels", to: "/docs/ai/access/" },
-        { label: "Architectures", to: "/architectures/" },
+        { label: "AI under control", to: "/ai-control/" },
+        { label: "A command's way, step by step", to: "/engineers/data-flow/#command" },
       ],
     },
     sourcesTitle: "Sources",

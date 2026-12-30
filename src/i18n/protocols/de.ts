@@ -193,7 +193,7 @@ export const de: ProtocolsContent = {
       ],
       links: [
         { label: "Die Seite Kommunikation im Handbuch", to: "/docs/platform/devices/communication/" },
-        { label: "Alle Busse und Protokolle", to: "/protocols/" },
+        { label: "Beispiel: ein Kompressor mit 15 kW", to: "/your-equipment/#example" },
       ],
     },
     sourcesTitle: "Quellen",
@@ -304,7 +304,7 @@ export const de: ProtocolsContent = {
       ],
       links: [
         { label: "Die Seite Kommunikation im Handbuch", to: "/docs/platform/devices/communication/" },
-        { label: "Alle Busse und Protokolle", to: "/protocols/" },
+        { label: "Mehrere Anlagen zusammen", to: "/architectures/multisite/" },
       ],
     },
     sourcesTitle: "Quellen",
@@ -408,7 +408,7 @@ export const de: ProtocolsContent = {
       ],
       links: [
         { label: "Die Seite Kommunikation im Handbuch", to: "/docs/platform/devices/communication/" },
-        { label: "Alle Busse und Protokolle", to: "/protocols/" },
+        { label: "Ein Knoten unter SCADA oder MES", to: "/architectures/supervised/" },
       ],
     },
     sourcesTitle: "Quellen",
@@ -538,7 +538,7 @@ export const de: ProtocolsContent = {
       ],
       links: [
         { label: "Die Seite Kommunikation im Handbuch", to: "/docs/platform/devices/communication/" },
-        { label: "Alle Busse und Protokolle", to: "/protocols/" },
+        { label: "Alle Busse in einem Modell", to: "/architectures/controller/#star" },
       ],
     },
     sourcesTitle: "Quellen",

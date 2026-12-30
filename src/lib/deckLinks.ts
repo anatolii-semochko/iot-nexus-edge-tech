@@ -31,7 +31,7 @@ export function makersLinks(locale: Locale) {
       extra: [go("/docs/platform/devices/simulator/"), go("/solutions/aquarium/#directions")],
     },
     ai: go("/docs/ai/"),
-    aiAccess: go("/docs/ai/access/"),
+    aiAccess: go("/ai-control/"),
     slow: go("/solutions/slow-processes/"),
     camera: aq("camera-and-nodes"),
     system: aq("system"),
@@ -49,11 +49,11 @@ export function renovatorsLinks(locale: Locale) {
     contact: go("/author/"),
     github: "https://github.com/anatolii-semochko/rasbora",
     demo: demoLink(locale, "factory"),
-    levels: [go("/docs/adding-devices/"), go("/docs/platform/processes/"), go("/architectures/")],
-    machines: ["#machine", go("/docs/modules/heating/"), go("/protocols/modbus/"), go("/protocols/opcua/#plc"), go("/your-equipment/"), go("/solutions/factory/")],
+    levels: [go("/your-equipment/#how"), go("/processes/"), go("/architectures/controller/")],
+    machines: ["#machine", go("/heating-planning/"), go("/protocols/modbus/"), go("/protocols/opcua/#plc"), go("/your-equipment/"), go("/solutions/factory/")],
     addDevice: go("/docs/adding-devices/"),
     ai: go("/docs/ai/"),
-    aiAccess: go("/docs/ai/access/"),
+    aiAccess: go("/ai-control/"),
   };
 }
 

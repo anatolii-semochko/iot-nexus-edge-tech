@@ -10,23 +10,23 @@ export const de: IndustriesContent = {
       text: "Nach Schätzungen der Branche hat der größte Teil der Maschinen in den Werken bis heute keine Verbindung zur digitalen Welt. Rasbora verlangt nicht, sie zu ersetzen: Strom-, Druck- und Temperatursensoren und ein Knoten für ein paar Euro neben der Maschine geben ihr Zustand, Protokoll, Alarme und Steuerung - eine Drehmaschine aus den 1990ern läuft in einem System mit einer neuen.",
       links: [
         { label: "Ihre Anlagen", to: "/your-equipment/" },
-        { label: "STM32-Knoten", to: "/hardware/stm32/" },
+        { label: "Beispiel: ein Kompressor mit 15 kW", to: "/your-equipment/#example" },
       ],
     },
     {
       title: "Sie bringt Geräte verschiedener Hersteller und Standards in ein System",
       text: "Modbus, CAN, MQTT, eigene Protokolle, externe Dienste - jedes Gerät kommt über ein Gateway herein und wird Teil eines Modells des Standorts. Der Kompressor des einen Herstellers, der Wechselrichter des zweiten und die Sensoren des dritten werden von einer Stelle aus nach denselben Regeln gesteuert.",
       links: [
-        { label: "Integrationen", to: "/integrations/" },
-        { label: "Plattform", to: "/platform/" },
+        { label: "Busse und Protokolle", to: "/protocols/" },
+        { label: "Alle Busse in einem Modell", to: "/architectures/controller/#star" },
       ],
     },
     {
       title: "Sie baut Automatisierung von Grund auf",
       text: "Vom STM32- oder ESP32-Knoten für ein paar Euro bis zum Industrieserver - ein Stack von der Firmware bis zur Oberfläche. Das System lässt sich im Simulator aufbauen und prüfen, bevor der erste Sensor gekauft ist, und dann Teil für Teil auf echte Hardware umstellen.",
       links: [
-        { label: "Hardware", to: "/solutions/#hardware" },
-        { label: "Raspberry Pi oder Server", to: "/hardware/raspberry-pi/" },
+        { label: "Die Steuereinheit", to: "/hardware/control-unit/" },
+        { label: "Wo Ingenieure anfangen", to: "/engineers/#start" },
       ],
     },
     {
@@ -34,6 +34,7 @@ export const de: IndustriesContent = {
       text: "Pläne für den nächsten Tag nach Preisen und Wetterprognose, Strategien für verschiedene Arten von Tagen, die Wahl nach den ähnlichsten Tagen der Geschichte - und das Ledger, das jeden Tag in Geld zeigt, was es gebracht hat.",
       links: [
         { label: "Wie die Kosten sinken", to: "/solutions/energy-costs/" },
+        { label: "Lernt aus eigenen Daten", to: "/learning-from-data/" },
         { label: "Die Energie in der Demo", to: "demo:energy" },
       ],
     },
@@ -41,7 +42,7 @@ export const de: IndustriesContent = {
       title: "Sie nutzt KI - in den Grenzen, die Sie setzen",
       text: "Der Assistent erklärt, prüft, plant und schlägt Änderungen vor - für das ganze System oder ein einzelnes Paket. Für jeden Bereich entscheidet ein Mensch: nur lesen, jede Änderung mit Bestätigung oder eigenständig mit Protokoll. Über MCP stehen dieselben Werkzeuge Ihren eigenen Agenten offen.",
       links: [
-        { label: "Fähigkeiten", to: "/capabilities/" },
+        { label: "KI unter Kontrolle", to: "/ai-control/" },
         { label: "Der KI-Assistent in der Demo", to: "demo:ai" },
       ],
     },
@@ -50,7 +51,7 @@ export const de: IndustriesContent = {
       text: "Gebäude - Etage - Raum - Gerät, viele Standorte in einer Oberfläche, Rollen und Rechte auf jedem Objekt. Die Sicherheit sitzt im Knoten: Ein Schwimmerschalter stoppt die Pumpe auch ohne Verbindung zum Server, und der Server sieht, was passiert ist.",
       links: [
         { label: "Der Knoten und seine Firmware", to: "/platform/#node" },
-        { label: "Warum Rasbora", to: "/why/" },
+        { label: "Rechte für Menschen und Programme", to: "/architectures/network-security/#rights" },
       ],
     },
   ],
@@ -70,6 +71,7 @@ export const de: IndustriesContent = {
       ],
       links: [
         { label: "Wie die Kosten sinken", to: "/solutions/energy-costs/" },
+        { label: "Rechner: Module und Batterien", to: "/energy-sizing/#calculator" },
         { label: "Die Energie in der Demo", to: "demo:energy" },
       ],
       image: "Ein Diorama: zwei Windräder, Solarmodule, ein Haus und drei Batterien, ein Preisdiagramm auf einer Tafel; von jedem ein feiner Strahl zum Rasbora-Schrank.",
@@ -84,8 +86,9 @@ export const de: IndustriesContent = {
         "Energie nach Tarif: schwere Arbeit in den günstigen Stunden",
       ],
       links: [
+        { label: "Die Werkstatt in der Demo", to: "/solutions/factory/" },
+        { label: "Amortisation berechnen", to: "/solutions/factory/economics/#calculator" },
         { label: "Ihre Anlagen", to: "/your-equipment/" },
-        { label: "Integrationen", to: "/integrations/" },
       ],
       image: "Eine Werkhalle: eine alte Drehmaschine und ein Kompressor, jeweils mit einem kleinen Knoten, Strahlen zum Rasbora-Schrank; ein Bediener mit Helm.",
     },
@@ -99,8 +102,8 @@ export const de: IndustriesContent = {
         "Heizung als Teil der Energie: Ein System sieht Wärme und Strom zugleich",
       ],
       links: [
+        { label: "Heizungsrechner", to: "/heating-planning/#calculator" },
         { label: "Die Heizung in der Demo", to: "demo:heating" },
-        { label: "Wie die Kosten sinken", to: "/solutions/energy-costs/" },
       ],
       image: "Ein Gebäude im Schnitt: zwei Etagen mit je einem Heizkörper und einem Zähler, unten ein Pufferspeicher, warme und kalte Rohre an der Wand, draußen eine Wärmepumpe, Strahlen zum Rasbora-Schrank.",
     },
@@ -114,8 +117,8 @@ export const de: IndustriesContent = {
         "Die KI bemerkt eine Zelle, die die Kälte schlechter hält, vor dem Ausfall",
       ],
       links: [
-        { label: "Plattform", to: "/platform/" },
-        { label: "Fähigkeiten", to: "/capabilities/" },
+        { label: "Der Weg eines Alarms", to: "/engineers/data-flow/#alarm" },
+        { label: "Läuft ohne Internet", to: "/architectures/standalone/#internet" },
       ],
       image: "Ein Kühllager: vier Kühlräume mit Reif an den Türen, eine Tür gelb beleuchtet, zwei Verflüssiger, ein Temperaturdiagramm auf einer Tafel; ein Bediener.",
     },
@@ -129,8 +132,8 @@ export const de: IndustriesContent = {
         "Viele Standorte - eine Oberfläche mit Rechten für jeden",
       ],
       links: [
-        { label: "Integrationen", to: "/integrations/" },
-        { label: "ESP32-Knoten", to: "/hardware/esp32/" },
+        { label: "Alle Busse in einem Modell", to: "/architectures/controller/#star" },
+        { label: "Mehrere Anlagen zusammen", to: "/architectures/multisite/" },
       ],
       image: "Ein Lager: Palettenregale, ein Gabelstapler an der Ladestation, eine helle und eine gedimmte Leuchte, PV-Module an der Rückwand über einem Rolltor, Strahlen zum Rasbora-Schrank.",
     },
@@ -145,7 +148,7 @@ export const de: IndustriesContent = {
       ],
       links: [
         { label: "Langsame Prozesse", to: "/solutions/slow-processes/" },
-        { label: "ESP32-Knoten", to: "/hardware/esp32/" },
+        { label: "Lernt aus eigenen Daten", to: "/learning-from-data/" },
       ],
       image: "Ein Gewächshaus neben einem Feld in Reihen, darüber eine Kameradrohne, drei Bienenstöcke, kleine solarbetriebene Bodensensoren, Strahlen zum Rasbora-Schrank.",
     },
@@ -160,7 +163,7 @@ export const de: IndustriesContent = {
       ],
       links: [
         { label: "Der Knoten und seine Firmware", to: "/platform/#node" },
-        { label: "STM32-Knoten", to: "/hardware/stm32/" },
+        { label: "Was bei Knoten und SPS bleibt", to: "/architectures/controller/#levels" },
       ],
       image: "Eine Pumpstation: ein Behälter mit Füllstandsanzeige, zwei Pumpen mit Rohren, Manometer an den Ausgängen, Strahlen zum Rasbora-Schrank.",
     },
@@ -174,8 +177,8 @@ export const de: IndustriesContent = {
         "Die KI beobachtet die Kurven und erklärt eine Abweichung",
       ],
       links: [
-        { label: "Fähigkeiten", to: "/capabilities/" },
-        { label: "Plattform", to: "/platform/" },
+        { label: "Der Weg eines Befehls, Schritt für Schritt", to: "/engineers/data-flow/#command" },
+        { label: "Rechte für Menschen und Programme", to: "/architectures/network-security/#rights" },
       ],
       image: "Drei Gärtanks aus Edelstahl, ein Labortisch mit Kolben und einem Bildschirm mit Kurven, ein Bediener; Strahlen zum Rasbora-Schrank.",
     },
@@ -190,6 +193,7 @@ export const de: IndustriesContent = {
       ],
       links: [
         { label: "Automatisierung von Aquariensystemen", to: "/solutions/aquarium/" },
+        { label: "Ein Aquarium, das ein Jahr allein läuft", to: "/solutions/aquarium/autonomy/" },
         { label: "Das Aquarium in der Demo", to: "demo:aquarium" },
       ],
       image: "Ein bepflanztes Aquarium mit Fischen und Leuchte, daneben eine CO2-Flasche und Düngerflaschen, Strahlen zum Rasbora-Schrank.",

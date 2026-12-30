@@ -50,7 +50,7 @@ const TANKS = [{ name: "Planted Aquascape", pic: tankPlanted }, { name: "Discus 
   <div class="g4">{c.control.cards.map((x, i) => <a class="box" href={abs(L.control[i])}><h3>{x.title}</h3><p>{x.text}</p><span class="more">{x.more}</span></a>)}</div>
 </Slide>
 <Slide n={5} dark title={c.architecture.title} link={`${page}#architecture`}>
-  <div class="scheme-fit"><ArchitectureScheme c={c.architecture} link={abs(L.addDevice)} /></div>
+  <div class="scheme-fit"><ArchitectureScheme locale={locale} c={c.architecture} link={abs(L.addDevice)} /></div>
 </Slide>
 <Slide n={6} eyebrow={c.line.eyebrow} title={c.line.title} lead={c.line.lead} link={`${page}#line`}>
   <div class="line">

@@ -15,13 +15,13 @@ const { locale } = Astro.props;
 const PICS = import.meta.glob<{ default: ImageMetadata }>("../assets/pictures/ai-control/*.webp", { eager: true });
 const pics = Object.fromEntries(Object.entries(PICS).map(([file, m]) => [file.split("/").pop()!.replace(".webp", ""), m.default]));
 const LINKS: Record<AiLayerId, string> = {
-  sees: "/docs/ai/access/",
+  sees: "/architectures/network-security/#rights",
   levels: "/docs/ai/access/",
   person: "/docs/ai/conversations/",
   range: "/solutions/aquarium/safety/#the-safety-matrix",
-  manual: "/docs/concepts/",
+  manual: "/engineers/data-flow/#command",
   valve: "/platform/#node",
   log: "/docs/ai/access/",
 };
 ---
-<StepsPage locale={locale} path="/ai-control/" content={aiControl(locale)} hero={hero} pics={pics} links={LINKS} docs="/docs/ai/" sources={AI_CONTROL_SOURCES} related={["learning", "architectures"]} />
+<StepsPage locale={locale} path="/ai-control/" content={aiControl(locale)} hero={hero} pics={pics} links={LINKS} docs="/docs/ai/" sources={AI_CONTROL_SOURCES} related={["security", "learning", "slow"]} />

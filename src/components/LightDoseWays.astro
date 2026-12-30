@@ -1,6 +1,7 @@
 ---
 // The way on from the light-dose article (2026-12-27, the user): the solution in the software and in the hardware,
 // each card to its place in the guides, then where to start. Texts - src/i18n/aquarium/dose.ts.
+import { cardAlt } from "../i18n/cardAlts";
 import { Image } from "astro:assets";
 import { demoLink } from "../lib/demo";
 import { sizeOf } from "../lib/shotSize";
@@ -32,7 +33,7 @@ const START = [aq("light-setup/"), aq("for-makers/#device"), demoLink(locale, "a
     <div class="soft">
       {c.soft.map((x, i) => (
         <a class="card" href={SOFT[i].to}>
-          <img src={SOFT[i].shot} {...sizeOf(SOFT[i].shot)} alt="" class="crop" loading="lazy" />
+          <img src={SOFT[i].shot} {...sizeOf(SOFT[i].shot)} alt={cardAlt(locale, SOFT[i].shot)} class="crop" loading="lazy" />
           <h4>{x.title}</h4>
           <p>{x.text}</p>
           <span class="more">{x.more}</span>

@@ -797,7 +797,8 @@ card goes to the page.
   guide, the services, the calibrations (28 pages); a link at a page's end that repeated the pager was removed. On
   a phone the side list comes after the article; the system page's part cards two in a row, a full scheme's
   legend in two columns; the CO2 station calculator's scheme fits the width. The large pictures' alt texts - one
-  dictionary `i18n/picAlts.ts` (four languages; thumbnails in cards with a title beside them keep alt=""). SEO
+  dictionary `i18n/picAlts.ts` (four languages; the pictures in cards - `i18n/cardAlts.ts` by the file's name, a missing one stops the build; only the flags
+  keep alt=""); the titles for the search of pages with a one-word name - `i18n/seoTitles.ts`. SEO
   before indexing: the makers' page's head title `partners.seoTitle`, the legal pages' own descriptions
   (`views/Legal.astro`).
 - Second round (2026-11-01): the calibration pages (`calibration`,
@@ -851,7 +852,7 @@ card goes to the page.
   AqSection `gallery` - cut-out photos in a row with a caption (the light node's prototype on the light page's
   "Equipment and connection", `light-node-prototype-*.png`).
 - The equipment overview `/solutions/aquarium/system/` (2026-12-10; `i18n/aquarium/system.ts`, all four languages,
-  first of the articles; the main page's first hero link `systemLabel`): the scheme with the legend 1-48, the order
+  first of the articles; the main page's first hero link `systemLabel`): the short "where the system starts" above the scheme, under it the principles of building it (2026-12-30, `partsGrid` - cards; which configuration suits which type of tank and goal, with the `matrix` table - `camera-and-nodes#choosing-the-set-for-a-tank`; the card on `/solutions/` shows the page's `short`), the scheme with the legend 1-48, the order
   of the processes, the layout's rules (branches from the top, the drain 6 from below, no air locks), the optional
   parts, links to the service pages by number ranges.
 - Stage 3 of the system article (2026-12-10; `i18n/aquarium/build-en.ts`, English first): new articles `water-path`,
@@ -914,6 +915,9 @@ batteries, the 37 m turbines, the fixed price) - check them. Linked from `/learn
 
 ## The block-links (`components/LinkBlocks.astro`, 2026-12-29)
 
+What to link to - `../ne-development/link-map.md` (the pages and anchors by topic and value): the most exact anchor, our own pages
+before the guide, at most three blocks in a row (2026-12-30: 12 more keys, on every topic page).
+
 The topic pages (protocols, architectures, AI control, learning, the two calculators) are offered by block-links with an
 icon where a text leads to them - the footer's Product column stays at four links (no longer than its neighbours). Texts and
 paths - `i18n/link-blocks.ts`. In: the home (energy), `/platform/` (`BLOCKS` by the layer), `/solutions/` and
@@ -958,6 +962,12 @@ The offer to companies as two pages, each also a PDF:
   (`CompanyCards.astro`, 2026-12-29; not on Solutions - the platform comes first), `/your-equipment/` and the aquarium pages.
 - **A topic page before the demo** (2026-12-29, the user): Home's cards of the heating and the aquarium lead to their topic
   pages (`/heating-planning/`, `/solutions/aquarium/`), the demo's button is there (`CalcPage` `demo`).
+- `/engineers/` (2026-12-30) - for integrators and engineers: `views/Engineers.astro`, texts `i18n/engineers/`, the code samples,
+  commands and code links `data/engineers.ts` (keep them in step with the core), schemes `components/engineers/`. The companies' card and
+  the footer lead here; `/engineers/data-flow/` - the exchange in schemes (`views/DataFlow.astro`, `i18n/data-flow/`; a sequence scheme - `Sequence.astro`,
+  its steps - `data/data-flow.ts`). `/architectures/` - from the footer's developers, Capabilities, Integrations, Your equipment (`LinkBlocks`).
+- **The base style of a scheme** (the user, 2026-12-30) - `components/architectures/SystemStack.astro` + `fig.css`: a bold label and one
+  muted line in a box, teal - the platform / values, amber - one's own / commands, a dashed frame - one computer.
 - `/processes/` (2026-12-29) - the technical page of the control logic: `views/Processes.astro`, texts `i18n/processes/`, the
   Library's kinds, the tasks' links and the code sample `data/processes.ts`, the tick's scheme `ProcessTick.astro`. A new
   process kind in the core's Library - add it there and correct "18" (`facts`, llms.txt).

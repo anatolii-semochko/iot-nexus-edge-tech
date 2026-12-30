@@ -1,0 +1,58 @@
+---
+// A command's way (/engineers/data-flow/#command): four sources, one API with its four checks, the gateway, the node with its own limits.
+import "../architectures/fig.css";
+import type { DataFlowContent } from "../../i18n/data-flow/types";
+
+interface Props {
+  labels: DataFlowContent["command"]["figure"];
+}
+const { labels: l } = Astro.props;
+const src = (i: number) => 50 + i * 210;
+const gate = (i: number) => 58 + i * 201;
+---
+<figure class="afig" tabindex="0" role="region" aria-label={l.alt}>
+  <svg viewBox="0 0 900 376" role="img" aria-label={l.alt} xmlns="http://www.w3.org/2000/svg">
+    {l.sources.map((s, i) => (
+      <g>
+        <rect x={src(i)} y="12" width="170" height="44" rx="9" class="box" />
+        <text x={src(i) + 85} y="39" text-anchor="middle" class="label">{s}</text>
+        <line x1={src(i) + 85} x2={src(i) + 85} y1="56" y2="86" class="flow" />
+        <path d={`M${src(i) + 85} 100 l-8 -14 h16 z`} class="tip" />
+      </g>
+    ))}
+    <rect x="30" y="100" width="840" height="126" rx="14" class="box ne" />
+    <text x="450" y="125" text-anchor="middle" class="label">{l.api}</text>
+    {l.gates.map((g, i) => (
+      <g>
+        <rect x={gate(i)} y="142" width="180" height="62" rx="9" class="gate" />
+        <circle cx={gate(i) + 20} cy="173" r="11" class="num" />
+        <text x={gate(i) + 20} y="177" text-anchor="middle" class="n">{i + 1}</text>
+        <text x={gate(i) + 38} y="178" class="note">{g}</text>
+        {i < 3 && <path d={`M${gate(i) + 197} 173 l-12 -7 v14 z`} class="tip" />}
+      </g>
+    ))}
+    {[0, 2].map((i) => (
+      <g>
+        <line x1={gate(i) + 90} x2={gate(i) + 90} y1="204" y2="252" class="wire no" />
+        <path d={`M${gate(i) + 90} 264 l-6 -12 h12 z`} class="arrow no" />
+        <text x={gate(i) + 90} y="282" text-anchor="middle" class="refused">{l.refused}</text>
+      </g>
+    ))}
+    <line x1={gate(3) + 90} x2={gate(3) + 90} y1="204" y2="296" class="flow" />
+    <path d={`M${gate(3) + 90} 310 l-8 -14 h16 z`} class="tip" />
+    <rect x={gate(3) - 10} y="310" width="200" height="44" rx="9" class="box" />
+    <text x={gate(3) + 90} y="337" text-anchor="middle" class="label">{l.gateway}</text>
+    <path d={`M${gate(3) - 10} 332 H494`} class="flow" />
+    <path d="M480 332 l14 -8 v16 z" class="tip" />
+    <rect x="150" y="304" width="330" height="60" rx="9" class="box" />
+    <text x="315" y="329" text-anchor="middle" class="label">{l.node}</text>
+    <text x="315" y="349" text-anchor="middle" class="sub">{l.nodeSub}</text>
+  </svg>
+</figure>
+<style>
+  .gate { fill: var(--surface); stroke: var(--amber-on-light); stroke-width: 1.5; }
+  .num { fill: #ffb000; }
+  .n { font: 700 12px var(--sans); fill: var(--ink); }
+  .flow { stroke: #ffb000; stroke-width: 4; fill: none; }
+  .tip { fill: #ffb000; }
+</style>

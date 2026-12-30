@@ -2,6 +2,7 @@
 // Integrations and AI (/integrations/, content-notices "Титульна сторінка", step 12): the outside services,
 // the site's other systems, the people, the AI assistant from installation to servicing, MCP. Every claim
 // carries its status (live / possible / planned). Texts - src/i18n/integrations/.
+import LinkBlocks from "../components/LinkBlocks.astro";
 import Site from "../layouts/Site.astro";
 import ClaimRows from "../components/ClaimRows.astro";
 import { Image } from "astro:assets";
@@ -51,6 +52,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         <p class="lead">{c.systems.lead}</p>
       </div>
       <ClaimRows items={c.systems.items} status={c.status} locale={locale} wide />
+      <LinkBlocks locale={locale} keys={["dataflow", "protocols", "architectures"]} />
     </div>
   </section>
 
@@ -83,7 +85,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
       <div class="split">
         <div class="split-text">
           <div class="eyebrow">{c.ai.eyebrow}</div>
-          <h2><a class="title-link" href={go("/docs/ai/")}>{c.ai.title}</a></h2>
+          <h2><a class="title-link" href={go("/ai-control/")}>{c.ai.title}</a></h2>
           <p class="lead">{c.ai.lead}</p>
           <ClaimRows items={c.ai.limits} status={c.status} locale={locale} />
           <a class="more-link" href={go("/docs/ai/")}>{c.ai.more}</a>

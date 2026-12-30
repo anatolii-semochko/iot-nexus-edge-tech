@@ -1,0 +1,87 @@
+---
+// The map of the channels (/engineers/data-flow/#map): who talks to whom and in what protocol. Solid - requests and data, dashed - the
+// events a part subscribes to. The look of architectures/SystemStack.astro.
+import "../architectures/fig.css";
+import type { DataFlowContent } from "../../i18n/data-flow/types";
+
+interface Props {
+  labels: DataFlowContent["map"]["figure"];
+}
+const { labels: l } = Astro.props;
+const top = [[40, 250, l.browser, l.browserSub], [330, 210, l.programs, l.programsSub], [650, 210, l.plant, l.plantSub]] as const;
+const stores = [["Redis", l.live], ["RabbitMQ", l.events], ["PostgreSQL", l.history]] as const;
+---
+<figure class="afig" tabindex="0" role="region" aria-label={l.alt}>
+  <svg viewBox="0 0 900 590" role="img" aria-label={l.alt} xmlns="http://www.w3.org/2000/svg">
+    {top.map(([x, w, a, b]) => (
+      <g>
+        <rect x={x} y="12" width={w} height="60" rx="9" class="box" />
+        <text x={x + w / 2} y="38" text-anchor="middle" class="label">{a}</text>
+        <text x={x + w / 2} y="58" text-anchor="middle" class="sub">{b}</text>
+      </g>
+    ))}
+    <line x1="115" x2="115" y1="138" y2="86" class="wire" /><path d="M115 72 l-7 13 h14 z" class="tip" />
+    <text x="126" y="110" class="note">WebSocket</text>
+    <line x1="262" x2="262" y1="72" y2="124" class="wire ne" /><path d="M262 138 l-7 -13 h14 z" class="tip ne" />
+    <text x="273" y="110" class="note">HTTP</text>
+    <line x1="435" x2="435" y1="72" y2="124" class="wire ne" /><path d="M435 138 l-7 -13 h14 z" class="tip ne" />
+    <text x="446" y="110" class="note">HTTP</text>
+    <line x1="755" x2="755" y1="86" y2="124" class="wire" /><path d="M755 138 l-7 -13 h14 z" class="tip" /><path d="M755 72 l-7 13 h14 z" class="tip" />
+
+    <rect x="30" y="138" width="180" height="60" rx="9" class="box" />
+    <text x="120" y="163" text-anchor="middle" class="svc">messaging-gateway</text>
+    <text x="120" y="183" text-anchor="middle" class="sub">{l.push}</text>
+    <rect x="246" y="138" width="404" height="60" rx="10" class="box ne" />
+    <text x="448" y="163" text-anchor="middle" class="label">{l.api}</text>
+    <text x="448" y="183" text-anchor="middle" class="sub">{l.apiSub}</text>
+    <rect x="690" y="138" width="180" height="60" rx="9" class="box" />
+    <text x="780" y="163" text-anchor="middle" class="svc">interface-service</text>
+    <text x="780" y="183" text-anchor="middle" class="sub">{l.outside}</text>
+    <line x1="690" x2="664" y1="168" y2="168" class="wire ne" /><path d="M650 168 l13 -7 v14 z" class="tip ne" />
+
+    {stores.map(([a, b], i) => (
+      <g>
+        <line x1={305 + i * 120} x2={305 + i * 120} y1="198" y2="258" class="wire" />
+        <path d={`M${305 + i * 120} 272 l-7 -13 h14 z`} class="tip" />
+        <rect x={250 + i * 120} y="272" width="110" height="56" rx="8" class="box store" />
+        <text x={305 + i * 120} y="296" text-anchor="middle" class="note">{a}</text>
+        <text x={305 + i * 120} y="315" text-anchor="middle" class="sub">{b}</text>
+      </g>
+    ))}
+    <rect x="690" y="268" width="180" height="60" rx="9" class="box" />
+    <text x="780" y="293" text-anchor="middle" class="svc">{l.orchestrator}</text>
+    <text x="780" y="313" text-anchor="middle" class="sub">{l.orchestratorSub}</text>
+    <path d="M690 298 H638 V212" class="wire ne" /><path d="M638 198 l-7 13 h14 z" class="tip ne" />
+    <text x="650" y="238" class="note">HTTP</text>
+    <path d="M250 300 H120 V212" class="wire opt" /><path d="M120 198 l-7 13 h14 z" class="tip log" />
+    <path d="M425 328 V352 H70 V212" class="wire opt" /><path d="M70 198 l-7 13 h14 z" class="tip log" />
+    <path d="M425 352 H780 V342" class="wire opt" /><path d="M780 328 l-7 13 h14 z" class="tip log" />
+
+    <line x1="604" x2="604" y1="198" y2="238" class="flow down" />
+    <line x1="604" x2="604" y1="238" y2="398" class="flow down" /><path d="M604 412 l-8 -14 h16 z" class="down-t" />
+    <line x1="222" x2="222" y1="412" y2="184" class="flow up" /><path d="M222 184 H232" class="flow up" /><path d="M246 184 l-14 -8 v16 z" class="up-t" />
+    <text x="236" y="384" class="note">MQTT, HTTP</text>
+    <text x="590" y="384" text-anchor="end" class="note">HTTP</text>
+    <rect x="30" y="412" width="840" height="54" rx="10" class="box" />
+    <text x="450" y="444" text-anchor="middle" class="label">{l.gateway}</text>
+    <line x1="222" x2="222" y1="518" y2="480" class="flow up" /><path d="M222 466 l-8 14 h16 z" class="up-t" />
+    <line x1="604" x2="604" y1="466" y2="504" class="flow down" /><path d="M604 518 l-8 -14 h16 z" class="down-t" />
+    <text x="413" y="497" text-anchor="middle" class="note">CAN, Modbus, MQTT</text>
+    <rect x="30" y="518" width="840" height="60" rx="10" class="box" />
+    <text x="450" y="543" text-anchor="middle" class="label">{l.field}</text>
+    <text x="450" y="563" text-anchor="middle" class="sub">{l.fieldSub}</text>
+  </svg>
+</figure>
+<style>
+  .afig .box.store { fill: var(--surface); stroke: var(--muted); }
+  .svc { font: 600 13.5px var(--mono); fill: var(--text); }
+  .tip { fill: var(--cyan-on-light); }
+  .tip.ne { fill: var(--amber-on-light); }
+  .tip.log { fill: var(--muted); }
+  .flow { stroke-width: 4; fill: none; }
+  .up { stroke: #1fa9a0; }
+  .up-t { fill: #1fa9a0; }
+  .down { stroke: #ffb000; }
+  .down-t { fill: #ffb000; }
+  .afig svg text.note { paint-order: stroke; stroke: var(--paper); stroke-width: 5; }
+</style>

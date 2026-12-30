@@ -94,7 +94,17 @@ export const AQ_SOURCES: Record<string, AqSource[]> = {
     { label: "CSIRO Environmental Chemistry - Photodegradation of iron(III)-EDTA", href: "https://www.publish.csiro.au/en/EN04025" },
     { label: "UKAPS - Should I use a UV sterilizer with EI dosing?", href: "https://www.ukaps.org/forum/threads/should-i-use-a-uv-sterilizer-with-ei-dosing.50482" },
   ],
+  "camera-and-nodes": [
+    { label: "OATA - How to look after discus", href: "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-look-after-discus/" },
+    { label: "Aquarium Co-Op - Care guide for discus fish", href: "https://www.aquariumcoop.com/blogs/aquarium/discus-care-guide" },
+    { label: "OATA - African Malawi cichlids, care sheet", href: "https://ornamentalfish.org/wp-content/uploads/African-Malawi-cichlids-Sept-2022.pdf" },
+    { label: "Aqueon - Freshwater shrimp care guide", href: "https://aqueon.com/resources/care-guides/shrimp-freshwater" },
+    { label: "Practical Fishkeeping - The low-tech planted aquarium", href: "https://www.practicalfishkeeping.co.uk/features/the-low-tech-planted-aquarium/" },
+  ],
   system: [
+    { label: "Reef Builders - What you need to know about aquariums and electrical safety", href: "https://reefbuilders.com/2024/05/13/what-you-need-to-know-about-aquariums-and-electrical-safety" },
+    { label: "Aqueon - The drip loop", href: "https://www.aqueon.com/-/media/project/oneweb/aqueon/files/us/driploop.pdf" },
+    { label: "Bulk Reef Supply - Aquarium heater failure", href: "https://www.bulkreefsupply.com/content/post/aquarium-heater-failure" },
     { label: "Pumps & Systems - Suction piping, NPSH and cavitation", href: "https://www.pumpsandsystems.com/suction-piping-npsh-cavitation" },
     { label: "Michael Smith Engineers - Suction pipeline design", href: "https://www.michael-smith-engineers.co.uk/resources/useful-info/suction-pipeline-design" },
     { label: "WaterWorld - Considerations for designing piping adjacent to a centrifugal pump", href: "https://www.waterworld.com/drinking-water/distribution/article/16190795/considerations-for-designing-piping-adjacent-to-a-centrifugal-pump" },

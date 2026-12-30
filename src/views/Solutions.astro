@@ -1,4 +1,5 @@
 ---
+import { cardAlt } from "../i18n/cardAlts";
 import { sizeOf } from "../lib/shotSize";
 import { picAlt } from "../i18n/picAlts";
 // Solutions (CONTENT_BRIEF.md 3.2, 3.6, 3.7, 4): green energy with heating
@@ -67,7 +68,7 @@ const indHref = (to: string) => (to.startsWith("demo:") ? demoLink(locale, to.sl
 const go = (to: string) => localizePath(to, locale);
 // each hardware card's small picture - one board (the user, 2026-11-09)
 const hwPics: Record<string, ImageMetadata> = { stm32: stm32Pic, esp32: esp32Pic, "raspberry-pi": rpiPic };
-const groupLinks = ["/docs/modules/energy/strategies/", "/solutions/energy-costs/#factors", "/docs/modules/heating/", "/docs/modules/energy/ledger/"];
+const groupLinks = ["/solutions/energy-costs/#strategies", "/solutions/energy-costs/#factors", "/heating-planning/", "/solutions/energy-costs/#proof"];
 const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/energy/ledger/", "heating-overview": "/docs/modules/heating/", aquarium: "/docs/modules/aquarium/" };
 ---
 <Site locale={locale} path="/solutions/" title={p.seoTitle} description={p.lead} ogImage={factoryPic}>
@@ -158,9 +159,9 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
       <div class="cols">
         <!-- the physical build's overview with its 3D picture, the light with its day chart (2026-12-11) -->
         <a class="card aq-card" href={go("/solutions/aquarium/system/")}>
-          <Image src={systemPic} alt="" widths={[600, 1200]} sizes="(max-width: 900px) 90vw, 600px" class="aq-pic" />
+          <Image src={systemPic} alt={cardAlt(locale, systemPic)} widths={[600, 1200]} sizes="(max-width: 900px) 90vw, 600px" class="aq-pic" />
           <h3>{aqSystem.title}</h3>
-          <p>{aqSystem.lead}</p>
+          <p>{aqSystem.short}</p>
         </a>
         <a class="card aq-card" href={go("/solutions/aquarium/#light")}>
           <LightDayChart labels={s.solutions.aquarium.chart} />
@@ -196,7 +197,7 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
           <a class="card" href={go(`/hardware/${x}/`)}>
             <div class="hw-head">
               <h3>{hw.pages[x].title}</h3>
-              {hwPics[x] && <Image src={hwPics[x]} alt="" width={240} class="hw-pic" />}
+              {hwPics[x] && <Image src={hwPics[x]} alt={cardAlt(locale, hwPics[x])} width={240} class="hw-pic" />}
             </div>
             <p>{p.hardware.cards[x]}</p>
           </a>
@@ -204,7 +205,7 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
         <a class="card" href={go(CONTROL_UNIT_PATH)}>
           <div class="hw-head">
             <h3>{controlUnit(locale).card.title}</h3>
-            <Image src={controlUnitPic} alt="" width={240} class="hw-pic" />
+            <Image src={controlUnitPic} alt={cardAlt(locale, controlUnitPic)} width={240} class="hw-pic" />
           </div>
           <p>{controlUnit(locale).card.text}</p>
         </a>
@@ -250,7 +251,7 @@ const shotLinks: Record<string, string> = { "energy-ledger": "/docs/modules/ener
           </article>
         ))}
       </div>
-      <h3><a class="title-link" href={go("/docs/ai/")}>{p.industries.aiTitle}</a></h3>
+      <h3><a class="title-link" href={go("/ai-control/")}>{p.industries.aiTitle}</a></h3>
       <div class="roles">
         {p.industries.ai.map((r) => <div class="role"><strong>{r.title}</strong> <span>{r.text}</span></div>)}
       </div>

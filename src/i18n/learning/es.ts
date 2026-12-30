@@ -1,7 +1,7 @@
 import type { LearningContent } from "./index";
 
 export const es: LearningContent = {
-  seoTitle: "Un sistema que aprende de sus propios datos: cómo usa Rasbora sus registros",
+  seoTitle: "Un sistema que aprende de sus propios datos",
   description: "Rasbora anota lo que esperaba y lo que ocurrió, repasa el día cuando termina y por la mañana se fija en días parecidos. Un ciclo de siete pasos, tres días reales de la demo y sus límites, sin adornos.",
   hero: {
     eyebrow: "Aprende de sus propios datos",
@@ -59,7 +59,7 @@ export const es: LearningContent = {
           "El dato real se compara con la previsión sin corregir; si no, el sistema borraría lo que acaba de aprender",
         ],
         alt: "Paneles solares a la sombra de un árbol, un aerogenerador y una casa, cada uno con su corrección encima: -12 %, +7 %, +38 kW",
-        more: "Lo que aprende el Ledger",
+        more: "Precios, tiempo y otros factores",
       },
       {
         id: "review",
@@ -118,7 +118,7 @@ export const es: LearningContent = {
           "Los límites de carga, la reserva y el límite de la conexión valen con cualquiera de ellas",
         ],
         alt: "Una batería y el horario de un día: barras verdes para cargar, naranjas para devolver energía, límites rojos arriba y abajo y un candado",
-        more: "Cómo se hace el plan",
+        more: "Las estrategias en palabras sencillas",
       },
       {
         id: "reads",

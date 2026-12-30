@@ -62,7 +62,7 @@ services:
   caddy:
     logging: *logging
     image: caddy:2-alpine
-    container_name: nexus-edge-demo-caddy
+    container_name: rasbora-demo-caddy
     restart: unless-stopped
     ports:
       - "80:80"
@@ -87,14 +87,14 @@ services:
       - ui
       - umami
     networks:
-      - nexus-edge-demo-network
+      - rasbora-demo-network
 
   # the visits' statistics (2026-12-01): Umami on this server - no cookies, no IP address kept; its own database;
   # Caddy serves it at STATS_DOMAIN. Its first admin is admin / umami - the password changed at the first sign-in.
   umami-db:
     logging: *logging
     image: postgres:16-alpine
-    container_name: nexus-edge-umami-db
+    container_name: rasbora-umami-db
     restart: unless-stopped
     environment:
       POSTGRES_DB: umami
@@ -103,12 +103,12 @@ services:
     volumes:
       - umami-db:/var/lib/postgresql/data
     networks:
-      - nexus-edge-demo-network
+      - rasbora-demo-network
 
   umami:
     logging: *logging
     image: ghcr.io/umami-software/umami:3.4.1
-    container_name: nexus-edge-umami
+    container_name: rasbora-umami
     restart: unless-stopped
     environment:
       DATABASE_URL: postgresql://umami:${UMAMI_DB_PASSWORD}@umami-db:5432/umami
@@ -117,7 +117,7 @@ services:
     depends_on:
       - umami-db
     networks:
-      - nexus-edge-demo-network
+      - rasbora-demo-network
 
 volumes:
   caddy-data:

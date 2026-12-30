@@ -108,13 +108,15 @@ COMPOSE=(docker compose -f docker-compose.yml -f docker-compose.edgex.yml -f ../
 # it takes the EdgeX containers of the split compose files too). modbus-sim / canopen-sim - the device emulator
 # plays their devices since 2026-12-21 (iot PLAN_SIMULATION.md); a canopen-sim left running would be a second
 # node 5 on the CAN bus. A name already gone is skipped.
-RETIRED=(nexus-edge-demo-modbus-sim nexus-edge-demo-canopen-sim)
+RETIRED=(rasbora-demo-modbus-sim rasbora-demo-canopen-sim)
 for c in "${RETIRED[@]}"; do
   if docker container inspect "$c" >/dev/null 2>&1; then
     echo "a retired service: $c - removed"
     docker rm -f "$c" >/dev/null
   fi
 done
+# the stack of before 2026-12-30 (nexus-edge-demo): its data moved to the new name, once
+"$BASE_DIR/nexus-edge/scripts/rename-stack.sh" nexus-edge-demo rasbora-demo
 "${COMPOSE[@]}" up -d
 read -r AQUARIUM_BEFORE TECH_BEFORE <<<"$MOUNTED_BEFORE"
 changed() { [ "$2" = none ] || ! git -C "$1" diff --quiet "$2" HEAD -- "${@:3}"; }

@@ -95,14 +95,14 @@ the Ledger's journal and samples):
 
 ```sh
 # on the laptop
-docker exec nexus-edge-demo-postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > demo.dump
+docker exec rasbora-demo-postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > demo.dump
 grep ^AI_SECRETS_KEY nexus-edge-tech/demo/.env      # the stored AI keys are encrypted with it
 scp demo.dump nexus@SERVER:/tmp/
 # on the server (after the first deploy)
 cd /opt/nexus-edge/nexus-edge-tech/demo
 C="docker compose -f docker-compose.yml -f docker-compose.edgex.yml -f ../deploy/docker-compose.prod.yml"
 $C stop api orchestrator
-docker exec -i nexus-edge-demo-postgres sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --no-owner' < /tmp/demo.dump
+docker exec -i rasbora-demo-postgres sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --no-owner' < /tmp/demo.dump
 nano .env                                  # AI_SECRETS_KEY = the laptop's
 $C up -d api orchestrator
 ```
@@ -130,12 +130,12 @@ back, the TimescaleDB jobs too; the role must exist first - the stack's
 
 ```sh
 D=$(ls -t /opt/nexus-edge/backups/demo-db_*.dump | head -1)
-P="docker exec -i nexus-edge-demo-postgres sh -c"
+P="docker exec -i rasbora-demo-postgres sh -c"
 $P 'psql -U "$POSTGRES_USER" -d postgres -c "DROP DATABASE $POSTGRES_DB WITH (FORCE)" -c "CREATE DATABASE $POSTGRES_DB"'
 $P 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "CREATE EXTENSION timescaledb" -c "SELECT timescaledb_pre_restore()"'
 $P 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < "$D"
 $P 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT timescaledb_post_restore()"'
-docker restart nexus-edge-demo-api nexus-edge-demo-orchestrator
+docker restart rasbora-demo-api rasbora-demo-orchestrator
 ```
 
 The raw samples older than `SAMPLES_RETENTION_DAYS` are dropped by the

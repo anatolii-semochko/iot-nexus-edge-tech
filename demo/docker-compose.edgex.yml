@@ -10,7 +10,7 @@
 #   docker compose -f docker-compose.yml -f docker-compose.edgex.yml up
 # or: make up-all
 
-name: nexus-edge-demo
+name: rasbora-demo
 
 # Container logs (json-file) are capped per service: max-size per file, max-file
 # files kept (.env DOCKER_LOG_MAX_SIZE / DOCKER_LOG_MAX_FILE). Unbounded, the
@@ -24,7 +24,7 @@ x-logging: &logging
 services:
   edgex-postgres:
     logging: *logging
-    container_name: nexus-edge-demo-edgex-postgres
+    container_name: rasbora-demo-edgex-postgres
     hostname: edgex-postgres
     image: postgres:16.3-alpine
     restart: always
@@ -41,11 +41,11 @@ services:
     volumes:
       - edgex-db-data:/var/lib/postgresql/data
     networks:
-      - nexus-edge-demo-network
+      - rasbora-demo-network
 
   edgex-mqtt-broker:
     logging: *logging
-    container_name: nexus-edge-demo-edgex-mqtt-broker
+    container_name: rasbora-demo-edgex-mqtt-broker
     hostname: edgex-mqtt-broker
     image: eclipse-mosquitto:2.0.22
     command:
@@ -58,7 +58,7 @@ services:
       - no-new-privileges:true
     user: "2002:2001"
     networks:
-      - nexus-edge-demo-network
+      - rasbora-demo-network
 
   # Device broker (AGENTS.md section 79) - MQTT for network nodes, served
   # by device-service's MQTT transport. Separate from edgex-mqtt-broker
@@ -67,7 +67,7 @@ services:
   # authorization task - LAN only.
   device-mqtt-broker:
     logging: *logging
-    container_name: nexus-edge-demo-device-mqtt-broker
+    container_name: rasbora-demo-device-mqtt-broker
     hostname: device-mqtt-broker
     image: eclipse-mosquitto:2.0.22
     restart: unless-stopped
@@ -82,14 +82,14 @@ services:
     ports:
       - "${DEVICE_MQTT_HOST_PORT}:1883"
     networks:
-      - nexus-edge-demo-network
+      - rasbora-demo-network
 
   # EdgeX's records under the names of before 2026-12-30 (NexusEdge-* profiles, device-nexus-edge) renamed in its
   # database before its services read them (Rasbora's apps/api/edgex/rasbora-names.sql) - runs once per `up` and ends;
   # nothing to rename - nothing done.
   edgex-names:
     logging: *logging
-    container_name: nexus-edge-demo-edgex-names
+    container_name: rasbora-demo-edgex-names
     build:
       context: ${RASBORA_SOURCE_PATH:-${NEXUS_EDGE_SOURCE_PATH}}
       dockerfile: apps/api/Dockerfile
@@ -104,11 +104,11 @@ services:
       PGDATABASE: edgex_db
     command: ["sh", "-c", "until pg_isready -q; do sleep 1; done; psql -q -f edgex/rasbora-names.sql"]
     networks:
-      - nexus-edge-demo-network
+      - rasbora-demo-network
 
   edgex-core-common-config-bootstrapper:
     logging: *logging
-    container_name: nexus-edge-demo-edgex-core-common-config-bootstrapper
+    container_name: rasbora-demo-edgex-core-common-config-bootstrapper
     hostname: edgex-core-common-config-bootstrapper
     image: edgexfoundry/core-common-config-bootstrapper:4.0.2
     command:
@@ -143,11 +143,11 @@ services:
       DEVICE_SERVICES_CLIENTS_CORE_METADATA_HOST: edgex-core-metadata
       EDGEX_SECURITY_SECRET_STORE: "false"
     networks:
-      - nexus-edge-demo-network
+      - rasbora-demo-network
 
   edgex-core-keeper:
     logging: *logging
-    container_name: nexus-edge-demo-edgex-core-keeper
+    container_name: rasbora-demo-edgex-core-keeper
     hostname: edgex-core-keeper
     image: edgexfoundry/core-keeper:4.0.2
     restart: always
@@ -180,11 +180,11 @@ services:
       MESSAGEBUS_TYPE: mqtt
       SERVICE_HOST: edgex-core-keeper
     networks:
-      - nexus-edge-demo-network
+      - rasbora-demo-network
 
   edgex-core-metadata:
     logging: *logging
-    container_name: nexus-edge-demo-edgex-core-metadata
+    container_name: rasbora-demo-edgex-core-metadata
     hostname: edgex-core-metadata
     image: edgexfoundry/core-metadata:4.0.2
     command:
@@ -223,11 +223,11 @@ services:
       # value in .env if running several target projects side by side.
       - "127.0.0.1:${EDGEX_METADATA_HOST_PORT}:59881"
     networks:
-      - nexus-edge-demo-network
+      - rasbora-demo-network
 
   edgex-core-data:
     logging: *logging
-    container_name: nexus-edge-demo-edgex-core-data
+    container_name: rasbora-demo-edgex-core-data
     hostname: edgex-core-data
     image: edgexfoundry/core-data:4.0.2
     command:
@@ -266,11 +266,11 @@ services:
       # one: keeper key edgex/v4/core-data/Writable/PersistData = false.
       WRITABLE_PERSISTDATA: "false"
     networks:
-      - nexus-edge-demo-network
+      - rasbora-demo-network
 
   edgex-core-command:
     logging: *logging
-    container_name: nexus-edge-demo-edgex-core-command
+    container_name: rasbora-demo-edgex-core-command
     hostname: edgex-core-command
     image: edgexfoundry/core-command:4.0.2
     command:
@@ -308,7 +308,7 @@ services:
       EXTERNALMQTT_URL: tcp://edgex-mqtt-broker:1883
       SERVICE_HOST: edgex-core-command
     networks:
-      - nexus-edge-demo-network
+      - rasbora-demo-network
 
   # Rasbora's own device-service, reused via build context (not an
   # npm dependency - Go binaries aren't consumed that way). EXTRA_RES_DIR
@@ -319,7 +319,7 @@ services:
   # extra-res/ at generation time is fine - a no-op until you add one.
   device-service:
     logging: *logging
-    container_name: nexus-edge-demo-device-service
+    container_name: rasbora-demo-device-service
     build:
       context: ${RASBORA_SOURCE_PATH:-${NEXUS_EDGE_SOURCE_PATH}}
       dockerfile: apps/device-service/Dockerfile
@@ -373,7 +373,7 @@ services:
       - ${AQUARIUM_PATH}/extra-res:/extra-res-aquarium:ro
       - ./extra-res:/extra-res:ro
     networks:
-      - nexus-edge-demo-network
+      - rasbora-demo-network
 
   # The device emulator (Rasbora device-service cmd/device-emulator; iot PLAN_SIMULATION.md): the devices
   # standing in for the real ones on their real protocols, from the node types' descriptions - the lines in
@@ -383,7 +383,7 @@ services:
   # reached only inside the network.
   device-emulator:
     logging: *logging
-    container_name: nexus-edge-demo-device-emulator
+    container_name: rasbora-demo-device-emulator
     build:
       context: ${RASBORA_SOURCE_PATH:-${NEXUS_EDGE_SOURCE_PATH}}
       dockerfile: apps/device-service/Dockerfile
@@ -409,7 +409,7 @@ services:
       - can-hub
       - device-mqtt-broker
     networks:
-      - nexus-edge-demo-network
+      - rasbora-demo-network
 
   # The software CAN bus (2026-12-18, the CANopen step; the device-service's cmd/can-hub): a CAN bus for a stack
   # without a CAN interface or the right to create a virtual one - the transports name it "tcp://can-hub:7000".
@@ -417,7 +417,7 @@ services:
   # (a bridge to a vcan interface, study/06); the frames are the 16 bytes of a SocketCAN can_frame.
   can-hub:
     logging: *logging
-    container_name: nexus-edge-demo-can-hub
+    container_name: rasbora-demo-can-hub
     build:
       context: ${RASBORA_SOURCE_PATH:-${NEXUS_EDGE_SOURCE_PATH}}
       dockerfile: apps/device-service/Dockerfile
@@ -429,7 +429,7 @@ services:
     ports:
       - "${CAN_HUB_BIND:-127.0.0.1}:${CAN_HUB_HOST_PORT:-7000}:7000"
     networks:
-      - nexus-edge-demo-network
+      - rasbora-demo-network
 
   # The drying oven's own PLC (2026-12-18, the Modbus plan's stage 4): OpenPLC Runtime v3 (an IEC 61131-3 soft
   # PLC) built from its official sources with the oven's Structured Text program (openplc/oven_control.st) -
@@ -437,7 +437,7 @@ services:
   # network (the device-service's Modbus transport); its web editor (8080) is not published.
   oven-plc:
     logging: *logging
-    container_name: nexus-edge-demo-oven-plc
+    container_name: rasbora-demo-oven-plc
     build:
       context: ./openplc
     restart: unless-stopped
@@ -447,10 +447,10 @@ services:
     depends_on:
       - device-emulator
     networks:
-      - nexus-edge-demo-network
+      - rasbora-demo-network
 
 networks:
-  nexus-edge-demo-network: {}
+  rasbora-demo-network: {}
 
 volumes:
   edgex-db-data:

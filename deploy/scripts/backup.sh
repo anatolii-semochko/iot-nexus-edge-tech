@@ -18,13 +18,13 @@ KEEP_MONTHS=${BACKUP_KEEP_MONTHS:-12}
 
 STAMP=$(date +%Y-%m-%d_%H%M)
 mkdir -p "$BACKUP_DIR/weekly" "$BACKUP_DIR/monthly"
-docker exec nexus-edge-demo-postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > "$BACKUP_DIR/demo-db_$STAMP.dump"
+docker exec rasbora-demo-postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > "$BACKUP_DIR/demo-db_$STAMP.dump"
 # the visit statistics (Umami, 2026-12-01) - its own database, when it runs
-if docker ps --format '{{.Names}}' | grep -qx nexus-edge-umami-db; then
-  docker exec nexus-edge-umami-db sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > "$BACKUP_DIR/demo-umami_$STAMP.dump"
+if docker ps --format '{{.Names}}' | grep -qx rasbora-umami-db; then
+  docker exec rasbora-umami-db sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > "$BACKUP_DIR/demo-umami_$STAMP.dump"
 fi
 for volume in api-media api-avatars; do
-  docker run --rm -v "nexus-edge-demo_$volume:/v:ro" -v "$BACKUP_DIR:/b" alpine \
+  docker run --rm -v "rasbora-demo_$volume:/v:ro" -v "$BACKUP_DIR:/b" alpine \
     tar czf "/b/demo-${volume}_$STAMP.tgz" -C /v . 2>/dev/null || echo "volume $volume not found - skipped"
 done
 

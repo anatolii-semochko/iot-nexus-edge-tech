@@ -297,7 +297,7 @@ export const pages: FactoryContent = {
         large: "2 lines of 10 baths round the clock, 64 bars a day; 6 CNC on 3 shifts",
       },
     },
-    calculator: { title: "Count it for your shop", lead: "Pick a profile to see the order of the figures, then put in your volumes, rates and minutes." },
+    calculator: { title: "Automation payback calculator", lead: "Pick a profile to see the order of the figures, then put in your volumes, rates and minutes." },
   },
   common: { back: "Factory", sources: "Sources", demo: "Open the shop in the demo", months: "months" },
 };

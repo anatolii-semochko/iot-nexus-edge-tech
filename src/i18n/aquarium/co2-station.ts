@@ -487,7 +487,7 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         ],
       },
       {
-        title: "Калькулятор",
+        title: "Калькулятор станції CO2",
         text: ["Калькулятор рахує станцію під балон зрідженого CO2, з яким її порівнюють: скільки балонів для зберігання потрібно, скільки сесій заправить їх від порожніх до повних, скільки реактивів піде і скільки це коштує. Схема під таблицею малюється за розрахунком."],
         calc: "co2-station",
       },
@@ -723,7 +723,7 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         ],
       },
       {
-        title: "Calculator",
+        title: "CO2 station calculator",
         text: ["The calculator sizes the station for the liquid CO2 cylinder it is compared with: how many storage cylinders it takes, how many sessions fill them from empty to full, how much reagent goes in and what it costs. The scheme under the table is drawn for the result."],
         calc: "co2-station",
       },
@@ -959,7 +959,7 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         ],
       },
       {
-        title: "Rechner",
+        title: "Rechner für die CO2-Station",
         text: ["Der Rechner legt die Station für die Flüssig-CO2-Flasche aus, mit der sie verglichen wird: wie viele Speicherflaschen nötig sind, wie viele Sitzungen sie von leer bis voll füllen, wie viel Reagenzien hineingehen und was das kostet. Das Schema unter der Tabelle wird nach dem Ergebnis gezeichnet."],
         calc: "co2-station",
       },
@@ -1195,7 +1195,7 @@ export const CO2_STATION: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         ],
       },
       {
-        title: "Calculadora",
+        title: "Calculadora de la estación de CO2",
         text: ["La calculadora dimensiona la estación para la botella de CO2 líquido con la que se compara: cuántas botellas de almacenamiento hacen falta, cuántas sesiones las llenan de vacío a lleno, cuántos reactivos se usan y cuánto cuestan. El esquema bajo la tabla se dibuja según el resultado."],
         calc: "co2-station",
       },

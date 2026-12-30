@@ -37,7 +37,7 @@ export const en: SizingContent = {
     },
   },
   calcSection: {
-    title: "The calculator",
+    title: "Solar, wind and battery calculator",
     lead: "Start from the example closest to your site and put in your own figures. The workshop is the site from our demo.",
     note: "Already have some of it? Set its price to 0, and only what's new is counted. The equipment prices in the examples are rough figures from the German market in 2026. Upkeep adds 2 % of the panels' price and 3 % of the turbines' price a year.",
   },

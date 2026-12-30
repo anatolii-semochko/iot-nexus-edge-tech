@@ -58,7 +58,7 @@ LASTMOD="$TECH/.guide-lastmod.json"
 SITE_ENV=(--env-file "$TECH/.env.example")
 if [ -f "$TECH/.env" ]; then SITE_ENV+=(--env-file "$TECH/.env"); fi
 docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp "${SITE_ENV[@]}" \
-  -e SITE_URL="https://$SITE_DOMAIN" -e PUBLIC_DEMO_URL="https://$DEMO_DOMAIN/" -e NEXUS_EDGE_PATH=/nexus-edge \
+  -e SITE_URL="https://$SITE_DOMAIN" -e PUBLIC_DEMO_URL="https://$DEMO_DOMAIN/" -e RASBORA_PATH=/nexus-edge \
   -e GUIDE_LASTMOD_FILE=/site/.guide-lastmod.json -e GUIDE_PARTS=/aquarium/docs/guide -e PUBLIC_SEARCH_INDEXING="${SEARCH_INDEXING:-off}" \
   -e PUBLIC_UMAMI_SRC="https://${STATS_DOMAIN:-stats.$SITE_DOMAIN}/script.js" \
   -e SITE_OUT_DIR=./dist-next \

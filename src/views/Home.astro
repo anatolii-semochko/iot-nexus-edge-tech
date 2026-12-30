@@ -7,7 +7,7 @@ import { picAlt } from "../i18n/picAlts";
 // green energy first, heating, the aquarium lower, other industries; the
 // learning from its own data; the AI; the Library; the open core; the demo -
 // the only call to action. The screens are the docs' screenshots (one
-// English set, nexus-edge docs/guide/_screens, copied by scripts/sync-docs.mjs).
+// English set, Rasbora docs/guide/_screens, copied by scripts/sync-docs.mjs).
 import { Image } from "astro:assets";
 import { demoLink } from "../lib/demo";
 import { linkParts } from "../lib/linkText";
@@ -31,7 +31,11 @@ import paybackPic from "../assets/pictures/home/payback.webp";
 import busPic from "../assets/pictures/capabilities-bus-3d.png";
 import hubPic from "../assets/pictures/integrations-hub-3d.png";
 import securityPic from "../assets/pictures/architectures/arch-security.webp";
-import savingPic from "../assets/pictures/learning/review.webp";
+import corePic from "../assets/pictures/home/core.webp";
+import panelPic from "../assets/pictures/engineers/eng-dash.webp";
+import assistantPic from "../assets/pictures/architectures/sa-ai.webp";
+import equipmentPic from "../assets/pictures/protocols/proto-translate.webp";
+import docsPic from "../assets/pictures/engineers/eng-hero.webp";
 import alonePic from "../assets/pictures/architectures/arch-standalone.webp";
 import twinPic from "../assets/platform/node-twin.webp";
 import scalePic from "../assets/pictures/capabilities-scale-3d.png";
@@ -71,12 +75,19 @@ const cards = [
   { ...b.cards[1], to: "/integrations/", pic: hubPic },
   { ...b.cards[2], to: "/architectures/network-security/", pic: securityPic },
 ];
+// the eight strongest things out of the box (2026-12-30, the user), in the order of ui.ts home.threads
 const threads = [
-  { to: "/solutions/energy-costs/#proof", pic: savingPic },
+  { to: "/engineers/", pic: docsPic },
+  { to: "/platform/", pic: corePic },
+  { to: "/engineers/#dashboard", pic: panelPic },
+  { to: "/engineers/#assistant", pic: assistantPic },
+  { to: "/library/", pic: equipmentPic },
+  { to: "/capabilities/#extend", pic: scalePic },
   { to: "/architectures/standalone/", pic: alonePic },
   { to: "/platform/#model", pic: twinPic },
-  { to: "/capabilities/#extend", pic: scalePic },
 ];
+// "more than N packages" - the Library's own count, rounded down to tens
+const libraryRound = String(Math.floor((libraryItems().length - 1) / 10) * 10);
 const calcs = [
   { to: "/energy-sizing/#calculator", pic: sizingPic },
   { to: "/heating-planning/#calculator", pic: heatPlanPic },
@@ -181,7 +192,7 @@ const jsonLd = [
           <a class="thread block" href={go(threads[i]?.to ?? "/platform/")}>
             {threads[i] && <Image src={threads[i].pic} alt={cardAlt(locale, threads[i].pic)} widths={[260, 520]} sizes="(max-width: 560px) 60vw, 260px" class="thread-pic" />}
             <div class="thread-title">{f.title}</div>
-            <p>{f.text}</p>
+            <p>{f.text.replace("{n}", libraryRound)}</p>
           </a>
         ))}
       </div>
@@ -425,7 +436,9 @@ const jsonLd = [
   @media (max-width: 1000px) { .layers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 0; } }
   @media (max-width: 560px) { .layers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .layer { padding: 12px 10px; } }
   .sub { font-size: 24px; }
-  .threads { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .threads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  @media (max-width: 1100px) { .threads { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .threads { grid-template-columns: minmax(0, 1fr); } }
   .thread { display: flex; flex-direction: column; }
   :global(.thread-pic) { display: block; width: 100%; height: 130px; object-fit: contain; object-position: left bottom; margin-bottom: 12px; }
   @media (max-width: 560px) {

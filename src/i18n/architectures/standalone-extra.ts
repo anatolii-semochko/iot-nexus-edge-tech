@@ -1,6 +1,6 @@
 // The standalone page's blocks of 2026-12-29 (the user): what such a site is, the AI on the site's own hardware, the computer it
 // all stands on. The accelerators' figures - their makers' pages (SOURCES below); what Rasbora speaks - a server with OpenAI's API
-// (nexus-edge AGENTS.md "Connections and clients"); no accelerator was tried with it yet - say so.
+// (Rasbora AGENTS.md "Connections and clients"); no accelerator was tried with it yet - say so.
 import type { Locale } from "../config";
 import type { FSource } from "../factory/types";
 import type { ArchSection } from "./types";

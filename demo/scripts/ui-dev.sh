@@ -1,16 +1,17 @@
 #!/bin/bash
-# The demo's UI with live reload (iot AGENTS_TO_DO.md 2026-11-09): Vite's dev server over nexus-edge's
+# The demo's UI with live reload (iot AGENTS_TO_DO.md 2026-11-09): Vite's dev server over Rasbora's
 # apps/ui with this stack's plugins - the aquarium's, then this project's own on top, linked into one
 # folder the way apps/ui/Dockerfile copies them - and /api, /ws sent to the running stack's UI (its nginx).
 # A change in apps/ui, devices/ or a plugin shows in the browser at once; no image rebuild. The stack
 # itself (`make up`) must be running. The aquarium's guide part - on the Docs page too. Settings - .env: UI_DEV_PORT (the dev server, default 8092),
-# UI_PORT (the stack's UI it proxies to), NEXUS_EDGE_SOURCE_PATH, AQUARIUM_PATH.
+# UI_PORT (the stack's UI it proxies to), RASBORA_SOURCE_PATH, AQUARIUM_PATH.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 env_get() { grep -m1 "^$1=" .env | cut -d= -f2- || true; }
 
-NEXUS=$(realpath "$(env_get NEXUS_EDGE_SOURCE_PATH)")
+CORE=$(env_get RASBORA_SOURCE_PATH)
+NEXUS=$(realpath "${CORE:-$(env_get NEXUS_EDGE_SOURCE_PATH)}")
 AQUARIUM=$(realpath "$(env_get AQUARIUM_PATH)")
 UI_PORT=$(env_get UI_PORT)
 DEV_PORT=$(env_get UI_DEV_PORT)

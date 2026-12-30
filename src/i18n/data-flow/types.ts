@@ -1,5 +1,5 @@
 // How the parts exchange data (/engineers/data-flow/, 2026-12-30, the user): the map of the channels, a value's way up, a command's way
-// down, a process's turn, an alarm, a changed setting, the table of the channels. Written in Ukrainian first. The facts - nexus-edge
+// down, a process's turn, an alarm, a changed setting, the table of the channels. Written in Ukrainian first. The facts - Rasbora
 // apps/api/src/{messaging,edgexPushBridge,dualDevicesModel,entityChanges,valueReassert,processMessages}.ts, routes/devices.ts,
 // apps/orchestrator/src/{server,busEvents}.ts, apps/messaging-gateway/src/server.ts, AGENTS.md sections 24, 80, "Time series",
 // "Change events", "Config section stamps and process commands".

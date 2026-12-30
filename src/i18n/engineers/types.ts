@@ -1,5 +1,5 @@
 // The engineers' page (/engineers/, 2026-12-30, the user): the repositories, the build, a package and what it gets, the ready
-// methods, the daily work, the first steps. Written in Ukrainian first. The facts - nexus-edge README.md, AGENTS.md sections 4, 10,
+// methods, the daily work, the first steps. Written in Ukrainian first. The facts - Rasbora README.md, AGENTS.md sections 4, 10,
 // 31, 33, "Several project roots", "DNP API and project migrations", docs/CREATING_A_TARGET_PROJECT.md, Makefile, scripts/new-project.sh,
 // .github/workflows of the core and the aquarium, apps/api/src/apiPlugins.ts, apps/orchestrator/src/{processPlugins,apiClient}.ts.
 export interface Card {
@@ -11,12 +11,14 @@ export interface Head {
   title: string;
   lead: string;
 }
-export type SectionKey = "repos" | "layers" | "build" | "package" | "code" | "dashboard" | "kit" | "rules" | "versions" | "work" | "start";
+export type SectionKey = "repos" | "layers" | "build" | "package" | "code" | "dashboard" | "kit" | "rules" | "versions" | "work" | "start" | "assistant";
 export type RepoKey = "core" | "aquarium" | "home" | "site" | "own";
 export type SampleKey = "node" | "contract" | "process" | "api" | "ui";
 export type KitKey = "read" | "write" | "show" | "alarm" | "time" | "load" | "simulate" | "config" | "ai" | "ui";
 export type WorkKey = "simulate" | "test" | "frames" | "logs" | "agent" | "update";
 export type VersionKey = "core" | "images" | "library" | "own" | "database" | "settings";
+// what the assistant does - each checked in real conversations on the local demo (2026-12-30)
+export type AssistantKey = "state" | "install" | "config" | "advice" | "rules" | "control" | "improve" | "report" | "docs";
 export type StartKey = "clone" | "create" | "process" | "run" | "add";
 
 export interface EngineersContent {
@@ -64,5 +66,6 @@ export interface EngineersContent {
   };
   work: Head & { items: Record<WorkKey, Card> };
   start: Head & { items: Record<StartKey, Card>; need: string; docs: string; guide: string; talk: string };
+  assistant: Head & { shot: string; stepsTitle: string; steps: [Card, Card, Card]; canTitle: string; can: Record<AssistantKey, Card>; limit: Card; control: string; docs: string; demo: string };
   further: string;
 }

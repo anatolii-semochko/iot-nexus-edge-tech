@@ -18,7 +18,7 @@ import VersionMap from "../components/engineers/VersionMap.astro";
 import { COMMANDS, DASHBOARD_SAMPLE, KIT, LAYERS, SAMPLES, UPDATE } from "../data/engineers";
 import { localizePath, type Locale } from "../i18n/config";
 import { engineers } from "../i18n/engineers";
-import type { RepoKey, SectionKey, StartKey, VersionKey, WorkKey } from "../i18n/engineers/types";
+import type { AssistantKey, RepoKey, SectionKey, StartKey, VersionKey, WorkKey } from "../i18n/engineers/types";
 import { dataFlow } from "../i18n/data-flow";
 import { homeBlocks } from "../i18n/home-blocks";
 import { demoLink } from "../lib/demo";
@@ -33,6 +33,7 @@ const { locale } = Astro.props;
 const c = engineers(locale);
 const flow = dataFlow(locale);
 const shot = "/docs-screens/dashboard-light.webp";
+const aiShot = "/docs-screens/ai-assistant-light.webp";
 const layers = homeBlocks(locale).layers;
 const go = (to: string) => localizePath(to, locale);
 const repo = import.meta.env.PUBLIC_CORE_REPO_URL;
@@ -48,10 +49,11 @@ const REPO_LINKS: Record<RepoKey, string | undefined> = {
   site: owner && `${owner}/rasbora-site`,
   own: undefined,
 };
-const NAV: SectionKey[] = ["repos", "layers", "build", "package", "code", "dashboard", "kit", "rules", "versions", "work", "start"];
+const NAV: SectionKey[] = ["repos", "layers", "build", "package", "code", "dashboard", "kit", "rules", "versions", "work", "start", "assistant"];
 const REPOS: RepoKey[] = ["core", "aquarium", "home", "site", "own"];
 const WORK: WorkKey[] = ["simulate", "test", "frames", "logs", "agent", "update"];
 const VERSIONS: VersionKey[] = ["core", "images", "library", "own", "database", "settings"];
+const ASSISTANT: AssistantKey[] = ["state", "install", "config", "advice", "rules", "control", "improve", "report", "docs"];
 const START: StartKey[] = ["clone", "create", "process", "run", "add"];
 ---
 <Site locale={locale} path="/engineers/" title={c.seoTitle} description={c.description} ogImage={heroPic}>
@@ -251,7 +253,28 @@ const START: StartKey[] = ["clone", "create", "process", "run", "add"];
     </div>
   </section>
 
-  <section class="section">
+  <section id="assistant" class="section">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.assistant.eyebrow}</div><h2>{c.assistant.title}</h2><p class="lead">{c.assistant.lead}</p></div>
+      <div class="ai-row">
+        <div class="ai-steps">
+          <h3 class="sub-title">{c.assistant.stepsTitle}</h3>
+          <ol>{c.assistant.steps.map((x, i) => <li><span class="n">{i + 1}</span><div><h4>{x.title}</h4><p>{x.text}</p></div></li>)}</ol>
+        </div>
+        <figure class="dashshot"><img src={aiShot} alt={c.assistant.shot} {...sizeOf(aiShot)} loading="lazy" /><figcaption>{c.assistant.shot}</figcaption></figure>
+      </div>
+      <h3 class="sub-title">{c.assistant.canTitle}</h3>
+      <ul class="grid three">{ASSISTANT.map((k) => <li class="card accent"><h3>{c.assistant.can[k].title}</h3><p>{c.assistant.can[k].text}</p></li>)}</ul>
+      <div class="card warn"><h3>{c.assistant.limit.title}</h3><p>{c.assistant.limit.text}</p></div>
+      <div class="links">
+        <a class="more" href={go("/ai-control/")}>{c.assistant.control} &rarr;</a>
+        <a class="more" href={go("/docs/ai/")}>{c.assistant.docs} &rarr;</a>
+        <a class="more" href={demoLink(locale, "ai")}>{c.assistant.demo} &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section top">
     <div class="wrap stack">
       <h2>{c.further}</h2>
       <LinkBlocks locale={locale} keys={["architectures", "protocols", "processes"]} />
@@ -298,10 +321,13 @@ const START: StartKey[] = ["clone", "create", "process", "run", "add"];
   .sub-title { font-size: 24px; }
   .upd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; align-items: center; }
   @media (max-width: 1000px) { .upd { grid-template-columns: minmax(0, 1fr); } }
-  .upd ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; }
-  .upd li { display: flex; }
-  .upd h4 { margin: 0; font-size: 17px; }
-  .upd p { margin: 4px 0 0; line-height: 1.55; }
+  .ai-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px 40px; align-items: center; }
+  @media (max-width: 1000px) { .ai-row { grid-template-columns: minmax(0, 1fr); } }
+  .ai-steps { display: flex; flex-direction: column; gap: 18px; }
+  .upd ol, .ai-steps ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; }
+  .upd li, .ai-steps li { display: flex; }
+  .upd h4, .ai-steps h4 { margin: 0; font-size: 17px; }
+  .upd p, .ai-steps p { margin: 4px 0 0; line-height: 1.55; }
   .card.accent { border-top: 4px solid var(--amber); }
   .n { display: inline-grid; place-items: center; flex: 0 0 28px; width: 28px; height: 28px; margin-right: 10px; border-radius: 50%; background: var(--amber); color: var(--ink); font-size: 15px; font-weight: 700; }
   .layer { display: flex; flex-direction: column; }

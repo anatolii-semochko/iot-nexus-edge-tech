@@ -49,7 +49,7 @@ set_var() {
 
 set_var NODE_ENV production
 set_var TZ Europe/Berlin
-set_var NEXUS_EDGE_SOURCE_PATH "$BASE_DIR/nexus-edge"
+set_var RASBORA_SOURCE_PATH "$BASE_DIR/nexus-edge"
 set_var AQUARIUM_PATH "$BASE_DIR/nexus-edge-aquarium"
 set_var POSTGRES_PASSWORD "$(secret)"
 set_var JWT_SECRET "$(secret 48 64)"

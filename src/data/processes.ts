@@ -1,4 +1,4 @@
-// The processes' page (/processes/): the Library's kinds by group (nexus-edge devices/processes/, names as in the interface), what
+// The processes' page (/processes/): the Library's kinds by group (Rasbora devices/processes/, names as in the interface), what
 // each task leads to, a complete process as the code sample - the same calls as the Library's template (example-threshold-monitor).
 import type { LibGroup, TaskKey } from "../i18n/processes";
 

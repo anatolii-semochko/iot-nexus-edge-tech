@@ -1,5 +1,5 @@
 // The user guide's screenshots (iot AGENTS_TO_DO.md 2026-10-31): every frame of the guide's
-// docs/guide/_screens/screens.json (the Rasbora repo, NEXUS_EDGE_PATH) taken from the demo, signed in
+// docs/guide/_screens/screens.json (the Rasbora repo, RASBORA_PATH) taken from the demo, signed in
 // (the platform's own pages need a person's rights), in English, in the light and the dark theme, into
 // docs/guide/_screens/<name>-light.webp and -dark.webp - one English set for every language of the guide.
 //
@@ -7,7 +7,7 @@
 //
 // Config (.env / the environment): CAPTURE_DEMO_URL, CAPTURE_CHROME_BIN, CAPTURE_DEBUG_PORT;
 // CAPTURE_DOCS_USER, CAPTURE_DOCS_PASSWORD - the account the shots are taken as
-// (never printed); NEXUS_EDGE_PATH. The account's interface language is set to English for the shots and
+// (never printed); RASBORA_PATH. The account's interface language is set to English for the shots and
 // put back after.
 // A frame: { name, path, width?, height?, click?: [texts to click in turn], js?: run before the shot,
 // waitMs?, scale?: the clip rendered that many times larger (a small element, sharp - default 1),
@@ -43,7 +43,7 @@ const need = (key) => {
 const demoUrl = need("CAPTURE_DEMO_URL").replace(/\/$/, "");
 const chromeBin = need("CAPTURE_CHROME_BIN");
 const port = Number(need("CAPTURE_DEBUG_PORT"));
-const core = path.resolve(root, process.env.NEXUS_EDGE_PATH ?? env.NEXUS_EDGE_PATH ?? "../nexus-edge");
+const core = path.resolve(root, process.env.RASBORA_PATH ?? process.env.NEXUS_EDGE_PATH ?? env.RASBORA_PATH ?? env.NEXUS_EDGE_PATH ?? "../nexus-edge");
 const outDir = path.join(core, "docs/guide/_screens");
 // the projects' guide parts (GUIDE_PARTS, as sync-docs.mjs): their frames - their own screens.json, their
 // shots saved beside it
@@ -56,7 +56,7 @@ const parts = (process.env.GUIDE_PARTS ?? env.GUIDE_PARTS ?? "")
   .filter((d) => fs.existsSync(path.join(d, "screens.json")));
 const THEME_KEY = "coreui-free-react-admin-template-theme";
 // the person's own theme choice (the core's src/theme.js, 2026-12-01) - it wins over the stack's DEFAULT_THEME
-const THEME_CHOSEN_KEY = "nexusedge.theme.chosen";
+const THEME_CHOSEN_KEY = "rasbora.theme.chosen";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const frames = [outDir, ...parts].flatMap((dir) => JSON.parse(fs.readFileSync(path.join(dir, "screens.json"), "utf8")).map((f) => ({ ...f, dir })));
@@ -77,7 +77,7 @@ if (signIn) {
     body: JSON.stringify({ username: need("CAPTURE_DOCS_USER"), password: need("CAPTURE_DOCS_PASSWORD") }),
   });
   if (!login.ok) throw new Error(`sign-in failed: ${login.status}`);
-  cookie = login.headers.getSetCookie().map((c) => c.split(";")[0]).find((c) => c.startsWith("nexus_edge_session="));
+  cookie = login.headers.getSetCookie().map((c) => c.split(";")[0]).find((c) => c.startsWith("rasbora_session="));
   before = (await (await api("/profile")).json()).language ?? null;
   await api("/profile", { method: "PATCH", body: JSON.stringify({ language: "en" }) });
 }

@@ -13,7 +13,7 @@ const t = packageT('demo-navigator')
 const StripMode = ({ tree, onOpen }) => {
   // the chosen folder on each level (ids, from the top) - kept in the browser, as the tree's open folders
   // (the user, 2026-11-10)
-  const [kept, setKept] = usePersistedState('nexusedge.navigator.zones', { chain: [] })
+  const [kept, setKept] = usePersistedState('rasbora.navigator.zones', { chain: [] })
   const chain = kept.chain
   // back on the tab - each strip scrolled to its chosen tile (sideways only, the page stays where it is)
   const box = useRef(null)

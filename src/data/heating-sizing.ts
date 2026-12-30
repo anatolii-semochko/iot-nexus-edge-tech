@@ -1,6 +1,6 @@
 // The heating's calculator (/heating-planning/): the same year of real hours as the energy system's, with its outdoor
 // temperature - the rooms' need, the heat pumps, the panels' surplus, the tanks and the rooms' own margin. Four ways to run
-// the same equipment: one temperature all day, a timetable, and the plan of nexus-edge's heating-planner (model.ts) with
+// the same equipment: one temperature all day, a timetable, and the plan of Rasbora's heating-planner (model.ts) with
 // its Comfort strategy (the tanks alone) and Least cost (the rooms' margin too). The heat pump's model and the store (the
 // rooms' margin at the bottom, the tanks above it) are the planner's; coarser - an hour, STEPS levels, no starts or
 // units - so that a browser does a year in some tens of milliseconds.

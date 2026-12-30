@@ -1,6 +1,6 @@
 // The site's texts checked by LanguageTool (iot AGENTS_TO_DO.md, long task 17, 2026-11-09): every Ukrainian and
 // German string of the site's pages (src/i18n - a string the same as the English one is the English fallback,
-// skipped) and of the guide (NEXUS_EDGE_PATH/docs/guide/<lang>/), sent to a LOCAL LanguageTool - never an
+// skipped) and of the guide (RASBORA_PATH/docs/guide/<lang>/), sent to a LOCAL LanguageTool - never an
 // outside service (docker: erikvl87/languagetool on 127.0.0.1:LANGUAGETOOL_PORT). It only reports - nothing is
 // changed; the report (rule by rule, the text, the suggestion) goes to the iot materials library
 // (ne-development/content-notices/languagetool-report.md) and a summary to the console.
@@ -17,7 +17,7 @@ const env = { ...loadEnv("", ROOT, ""), ...process.env };
 const PORT = env.LANGUAGETOOL_PORT;
 if (!PORT) throw new Error("LANGUAGETOOL_PORT is not set (.env)");
 const LT = `http://127.0.0.1:${PORT}/v2/check`;
-const GUIDE = path.resolve(ROOT, env.NEXUS_EDGE_PATH ?? "../nexus-edge", "docs/guide");
+const GUIDE = path.resolve(ROOT, env.RASBORA_PATH ?? env.NEXUS_EDGE_PATH ?? "../nexus-edge", "docs/guide");
 const REPORT = path.resolve(ROOT, "../ne-development/content-notices/languagetool-report.md");
 const LANGS = process.argv.slice(2).filter((a) => ["uk", "de"].includes(a));
 const langs = LANGS.length ? LANGS : ["uk", "de"];

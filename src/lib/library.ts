@@ -46,7 +46,7 @@ const DOC_FILES: { rel: string; id: string }[] = [
 // the files served from the package itself; anything else (code, folders) links to the source repo
 const ASSET_EXT = /\.(png|jpe?g|webp|svg|gif|pdf|zip|csv)$/i;
 
-const corePath = () => path.resolve(import.meta.env.NEXUS_EDGE_PATH ?? "../nexus-edge");
+const corePath = () => path.resolve(import.meta.env.RASBORA_PATH ?? import.meta.env.NEXUS_EDGE_PATH ?? "../nexus-edge");
 const sourceBase = () => import.meta.env.PUBLIC_CORE_REPO_URL as string | undefined;
 const sourceBranch = () => (import.meta.env.PUBLIC_CORE_REPO_BRANCH as string | undefined) ?? "main";
 
@@ -129,7 +129,7 @@ export function libraryAssets(): LibraryAsset[] {
 export function libraryItems(): LibraryItem[] {
   if (cache) return cache;
   const root = path.join(corePath(), "devices");
-  if (!existsSync(root)) throw new Error(`the Rasbora CORE repo is not at ${corePath()} (NEXUS_EDGE_PATH)`);
+  if (!existsSync(root)) throw new Error(`the Rasbora CORE repo is not at ${corePath()} (RASBORA_PATH)`);
   const folders: string[] = [];
   walk(root, root, folders);
   const items: LibraryItem[] = [];

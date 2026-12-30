@@ -1,7 +1,6 @@
 ---
-// The audience pages as a compact row on the home page, right under "What Rasbora is" (2026-12-29, the user: the big
-// ones at its top outweighed the platform itself, low on the page nobody reached them): the integrators and
-// engineers first (2026-12-30), then the owners of equipment, the makers and the renovators.
+// The audiences on the home page, right under "What Rasbora is" (2026-12-29, the user: low on the page nobody reached
+// them), as two equal rows of four block-links (2026-12-30): the companies, then the integrators and engineers.
 import { cardAlt } from "../i18n/cardAlts";
 import { Image } from "astro:assets";
 import { localizePath, type Locale } from "../i18n/config";
@@ -9,31 +8,50 @@ import { companies } from "../i18n/companies";
 import ownersPic from "../assets/pictures/equipment-retrofit-3d.png";
 import makersPic from "../assets/pictures/home/makers.webp";
 import renovatorsPic from "../assets/pictures/home/renovators.webp";
+import buildingsPic from "../assets/pictures/home/buildings.webp";
 import integratorsPic from "../assets/pictures/home/integrators.webp";
+import rolesPic from "../assets/pictures/architectures/arch-hub.webp";
+import protocolsPic from "../assets/pictures/protocols/proto-hub.webp";
+import processPic from "../assets/pictures/processes/proc-own.webp";
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const c = companies(locale);
-const cards = [
-  { ...c.integrators, to: "/engineers/", pic: integratorsPic },
-  { ...c.owners, to: "/your-equipment/", pic: ownersPic },
-  { ...c.makers, to: "/solutions/aquarium/for-makers/", pic: makersPic },
-  { ...c.renovators, to: "/your-equipment/for-renovators/", pic: renovatorsPic },
+const engineers = [
+  { to: "/engineers/", pic: integratorsPic },
+  { to: "/architectures/", pic: rolesPic },
+  { to: "/protocols/", pic: protocolsPic },
+  { to: "/processes/", pic: processPic },
+];
+const rows = [
+  {
+    id: "companies",
+    title: c.title,
+    cards: [
+      { ...c.owners, to: "/your-equipment/", pic: ownersPic },
+      { ...c.buildings, to: "/solutions/energy-costs/", pic: buildingsPic },
+      { ...c.makers, to: "/solutions/aquarium/for-makers/", pic: makersPic },
+      { ...c.renovators, to: "/your-equipment/for-renovators/", pic: renovatorsPic },
+    ],
+  },
+  { id: "integrators", title: c.integrators.title, cards: c.integrators.cards.map((x, i) => ({ ...x, ...engineers[i]! })) },
 ];
 ---
-<div id="companies" class="companies-block">
-  <h2 class="companies-title">{c.title}</h2>
-  <div class="companies">
-    {cards.map((x) => (
-      <a class="card company" href={localizePath(x.to, locale)}>
-        <Image src={x.pic} alt={cardAlt(locale, x.pic)} widths={[280, 560]} sizes="(max-width: 560px) 40vw, 280px" class="company-pic" />
-        <span class="company-text"><h3>{x.title}</h3><p>{x.text}</p></span>
-      </a>
-    ))}
+{rows.map((row) => (
+  <div id={row.id} class="companies-block">
+    <h2 class="companies-title">{row.title}</h2>
+    <div class="companies">
+      {row.cards.map((x) => (
+        <a class="card company" href={localizePath(x.to, locale)}>
+          <Image src={x.pic} alt={cardAlt(locale, x.pic)} widths={[280, 560]} sizes="(max-width: 560px) 40vw, 280px" class="company-pic" />
+          <span class="company-text"><h3>{x.title}</h3><p>{x.text}</p></span>
+        </a>
+      ))}
+    </div>
   </div>
-</div>
+))}
 
 <style>
   .companies-block { display: flex; flex-direction: column; gap: 18px; }

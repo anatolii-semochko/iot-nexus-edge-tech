@@ -19,7 +19,7 @@ El nivel superior de la demo, según lo que hace la instalación:
 - **Heating** - la calefacción de los cuatro edificios, el plan del
   planificador, la vista general;
 - **Aquariums** - tres tanques;
-- **Premises** - según dónde está cada cosa: **Owner's house** (planta baja y
+- **Premises** - según dónde está cada cosa: **Residential Building** (planta baja y
   primera, su calefacción y su electricidad), **Office building** (plantas 1-3,
   doce unidades alquiladas en las plantas 2-3), **Workshop**, **Hangar**,
   **Energy Field** con el tiempo;
@@ -44,7 +44,7 @@ se sube allí.
 Bajo el nivel superior, la demo añade un **componente** propio: un navegador
 sobre el mismo árbol, para una instalación con muchos lugares:
 
-- **las pestañas de los edificios** (Owner's house, Office building, Workshop,
+- **las pestañas de los edificios** (Residential Building, Office building, Workshop,
   Hangar): las plantas como bloques 3D una al lado de otra; una sala o un acuario
   de la imagen abre su tarjeta y el nombre de la planta, la de la planta; el
   estado de cada sala en su centro (verde, todo bien; amarillo, un aviso; rojo,

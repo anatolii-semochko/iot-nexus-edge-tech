@@ -18,7 +18,7 @@ The demo's top level - by what the site does:
 - **Energy** - the field, the Ledger, the overview;
 - **Heating** - the four buildings' heating, the planner's plan, the overview;
 - **Aquariums** - three tanks;
-- **Premises** - by where things are: the **Owner's house** (ground and upper
+- **Premises** - by where things are: the **Residential Building** (ground and upper
   floor, its heating and electricity), the **Office building** (floors 1-3,
   twelve rented units on floors 2-3), the **Workshop**, the **Hangar**, the
   **Energy Field** with the weather;
@@ -42,7 +42,7 @@ a folder's own picture (the islands, the buildings) is uploaded there.
 Under the top level the demo adds a **component** of its own - a navigator
 over the same tree, for a site with many places:
 
-- **the buildings' tabs** (Owner's house, Office building, Workshop, Hangar):
+- **the buildings' tabs** (Residential Building, Office building, Workshop, Hangar):
   the storeys as 3D blocks side by side; a room or an aquarium on the picture
   opens its card, the storey's name - the storey's; every room's status at its
   middle (green - all well, yellow - a warning, red - an error);

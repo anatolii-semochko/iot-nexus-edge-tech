@@ -18,7 +18,7 @@ Die oberste Ebene der Demo - nach dem, was der Standort tut:
 - **Heating** - die Heizung der vier Gebäude, der Plan des Planers, die
   Übersicht;
 - **Aquariums** - drei Becken;
-- **Premises** - nach dem, wo etwas steht: **Owner's house** (Erd- und
+- **Premises** - nach dem, wo etwas steht: **Residential Building** (Erd- und
   Obergeschoss, Heizung und Strom), **Office building** (Etagen 1-3, zwölf
   vermietete Einheiten in den Etagen 2-3), **Workshop**, **Hangar**, **Energy
   Field** mit dem Wetter;
@@ -43,7 +43,7 @@ wird dort hochgeladen.
 Unter der obersten Ebene fügt die Demo eine eigene **Komponente** hinzu - einen
 Navigator über denselben Baum, für einen Standort mit vielen Orten:
 
-- **die Registerkarten der Gebäude** (Owner's house, Office building, Workshop,
+- **die Registerkarten der Gebäude** (Residential Building, Office building, Workshop,
   Hangar): die Etagen als 3D-Blöcke nebeneinander; ein Raum oder ein Aquarium im
   Bild öffnet seine Karte, der Name der Etage die der Etage; der Zustand jedes
   Raums in seiner Mitte (grün - alles gut, gelb - eine Warnung, rot - ein

@@ -1,6 +1,9 @@
 ---
 // The live demo - what it is, and the ways in: each place of the demo opened in the role that shows it
 // (2026-12-12: the page had no way in from the site - linked from the footer and the home's demo card now).
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { cardAlt } from "../i18n/cardAlts";
 import LinkBlocks from "../components/LinkBlocks.astro";
 import Site from "../layouts/Site.astro";
 import { demoLink, type DemoTargetKey } from "../lib/demo";
@@ -14,6 +17,13 @@ const { locale } = Astro.props;
 const s = t(locale);
 // the demo - its page about this, in the role that opens it, in this page's language (lib/demo.ts)
 const demoUrl = demoLink(locale);
+// what opens there - a part of that page's screen, by the target's name (from the guide's screenshots, light)
+const pics = import.meta.glob<{ default: ImageMetadata }>("../assets/pictures/demo/*.webp", { eager: true });
+const pic = (target: string) => {
+  const x = pics[`../assets/pictures/demo/demo-${target}.webp`];
+  if (!x) throw new Error(`demo page: no picture for ${target}`);
+  return x.default;
+};
 ---
 <Site locale={locale} path="/demo/" title={s.demo.title} description={s.demo.lead}>
   <section class="dark page-hero">
@@ -30,6 +40,7 @@ const demoUrl = demoLink(locale);
       <div class="grid-cards places">
         {s.demo.places.map((x) => (
           <a class="card place" href={demoLink(locale, x.target as DemoTargetKey)}>
+            <Image src={pic(x.target)} alt={cardAlt(locale, pic(x.target))} widths={[320, 640]} sizes="(max-width: 600px) 92vw, 320px" class="place-pic" />
             <h3>{x.title}</h3>
             <p>{x.text}</p>
           </a>
@@ -46,5 +57,6 @@ const demoUrl = demoLink(locale);
   .stack { display: flex; flex-direction: column; gap: 24px; }
   .places { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   .place h3 { margin: 0; }
+  .place-pic { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; object-position: left top; border: 1px solid var(--line); border-radius: 8px; }
   ul { margin: 0; padding-left: 20px; color: var(--soft-on-dark); line-height: 1.9; }
 </style>

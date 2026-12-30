@@ -1,6 +1,6 @@
 // The overview of the automated planted tank's equipment (/solutions/aquarium/system/; the user's
 // notes ne-development/content-notices/Aquarium description.txt, 2026-12-10): the scheme with its
-// numbered legend, the order of the processes, the layout's rules, where each part is explained.
+// numbered legend, the principles of building it (2026-12-30, above the scheme), the order of the processes, the layout's rules, where each part is explained.
 // uk / de / es written as originals.
 import type { AqDirection } from "./types";
 
@@ -14,15 +14,35 @@ export const SYSTEM: Record<"en" | "uk" | "de" | "es", AqDirection> = {
     group: "article",
     title: "Designing and building an automated aquarium maintenance system: approaches, problems, solutions",
     seoTitle: "Aquarium automation: how to design the system",
-    short: "The whole automated planted tank on one scheme: the order of the processes, every device by its number, and where each part is explained.",
+    short: "A tank that looks after itself starts with a scheme of the whole system, not with the control program. Eight principles of building it and the installation rules. How to choose the configuration your tank needs. Adapting and automating an existing aquarium. Where to start.",
     lead: "An automated planted tank is a chain of processes tightly bound together: each one affects the others, so the equipment is laid out in the order these processes demand - from the bottom intake to the AI camera. The system can be designed in its full configuration or with only what a particular tank needs.",
     sections: [
+      {
+        title: "Where the system starts",
+        text: ["An automated aquarium starts not with the control program but with a scheme of the whole system. First you define the processes and their order, then choose the hardware for them - hardware with a physical interface, so that it can be controlled over a wire. Every device has its own place, a separate measurement confirms its work, and any failure ends in a safe state. Water and electricity are kept apart, and any part of the loop comes out for cleaning without disturbing the tank. Such a system is easy to start small and to extend later."],
+        links: [{ label: "The principles in detail", page: "system#the-principles-of-building-the-system" }, { label: "The rules behind the layout", page: "system#the-rules-behind-the-layout" }],
+      },
       {
         title: "The scheme",
         figure: figure("The equipment scheme of an automated planted tank, positions 1 to 48", "The equipment of an automated planted tank. Author: Anatolii Semochko"),
         demo: [{ label: "The full configuration live: Planted Aquascape", target: "aquarium" }],
         text: [
           "Blue is the water taken from the tank, orange is the treated water on its way back, green is fresh water, grey is the drain. The numbers stay the same on every page of this section - a part named there by its number is the one on this scheme.",
+        ],
+      },
+      {
+        title: "The principles of building the system",
+        text: ["Eight rules for designing the scheme. They suit a large planted tank and a small aquarium with one pump alike."],
+        partsGrid: "numbered",
+        parts: [
+          { title: "The scheme repeats the processes", text: ["Describe what has to happen to the water, the gas, the light and the fertilizers, and in what order. The scheme repeats that order, and every device stands where its work does not disturb the next one."] },
+          { title: "Every part has a place and a name", text: ["A device has a number on the scheme, a label on its pipe or cable and a name in the program. A year later you find the right valve at once, and so does someone who sees the system for the first time."] },
+          { title: "The hardware has a physical interface", text: ["Choose devices that can be controlled over a wire: a relay, 0-10 V, PWM, RS-485, CAN. One that only knows its maker's app depends on someone else's server. No interface? Add one: a driver in place of the stock controller, or a relay in the supply if the device starts by itself when power returns."], link: { label: "The nodes", page: "camera-and-nodes#the-nodes" } },
+          { title: "A measurement confirms every action", text: ["The command \"pump on\" does not yet mean that water flows. Flow, level, pressure, current and temperature are measured apart from the device that carries out the command."], link: { label: "Is the probe right?", page: "water-quality#is-the-probe-right" } },
+          { title: "Any failure ends safely", text: ["For every device answer three questions: what if it sticks on, what if it stops, what if the power goes. That is why springs close the fresh water and CO2 valves, and why it is better to leave the heater its own thermostat as a second line of defence."], link: { label: "When the power goes", page: "safety#when-the-power-goes" } },
+          { title: "Water is kept apart from electricity", text: ["Boards and power supplies stand above the pipes and filters, away from the joints, and every cable hangs in a loop below its socket so that drops do not run into it. The mains line has a 30 mA residual current device. Whatever can run on low voltage, does."], link: { label: "Water where it does not belong", page: "safety#water-where-it-does-not-belong" } },
+          { title: "The loop is serviced in parts", text: ["A filter, a pump or a probe comes out after closing the valves, without touching the fish and plants. What is cleaned often stands where a hand reaches it."], link: { label: "Plumbing rules", page: "water-path#plumbing-rules" } },
+          { title: "The system grows step by step", text: ["The base node with temperature, flow and level is already useful. The rest is added one by one, so leave free channels and space in the cabinet. Try each step in the simulator first, and always keep manual control."], link: { label: "Which configuration suits your tank", page: "camera-and-nodes#choosing-the-set-for-a-tank" } },
         ],
       },
       {
@@ -59,6 +79,18 @@ export const SYSTEM: Record<"en" | "uk" | "de" | "es", AqDirection> = {
           "The core is the water path, the filters, the pump, the probes, the heater, the fresh water, the fertilizers and CO2. The rest is optional and the system works without it: the UV sterilizer (10), the upflow filter with its bypass (14, 15), the water meter (22), the rain (43, 44), the bottom aeration (45, 46), the AI camera (48). A device added later only needs its node's channel and a line in the configuration.",
         ],
         demo: [{ label: "A simple tank: Calm Tank", target: "calmTank" }, { label: "Without CO2 and fertilizers: Discus Tank", target: "discusTank" }],
+        links: [{ label: "Which configuration suits your tank", page: "camera-and-nodes#choosing-the-set-for-a-tank" }],
+      },
+      {
+        title: "An existing aquarium: where to start",
+        text: ["A running tank does not have to be taken apart. Automation is added in steps, and the fish, the plants and the mature filter stay where they are."],
+        steps: [
+          "Write down what you have: the volume, the equipment, how it is powered and what you do by hand each week. Draw the scheme and give every device a number.",
+          "Start by measuring only. The base node with temperature, level and a leak sensor controls nothing for the first week or two, but shows how the tank lives and what is normal for it.",
+          "Connect the equipment you already own. The heater, the pump and the air compressor go through relays, a light with a dimmer input through an external channel. The heater keeps its own thermostat.",
+          "Hand over one job at a time and watch it for a few days before the next one. Until then you do the rest by hand, as before.",
+          "Cut the probes, fresh water and fertilizers into the hose of the external filter on the day you clean it anyway. Leave the biofilter as it is: the bacteria in it took weeks to grow.",
+        ],
       },
       {
         title: "Where each part is explained",
@@ -80,6 +112,7 @@ export const SYSTEM: Record<"en" | "uk" | "de" | "es", AqDirection> = {
       },
       {
         title: "An aquarium that runs itself for a year",
+        page: "autonomy",
         figure: { pic: "autonomy-island-3d", alt: "An island with an aquarium, a calendar and reserves - a year of autonomy", layout: "side" },
         text: ["Everything on this scheme serves one goal: a tank the owner only trims and now and then feeds for a whole year. What that takes - reserves sized for a year, each counted in days, what wears out on its own and a system that fails safely - is its own article."],
       },
@@ -90,15 +123,35 @@ export const SYSTEM: Record<"en" | "uk" | "de" | "es", AqDirection> = {
     group: "article",
     title: "Проєктування й побудова автоматизованих систем обслуговування акваріума: підходи, проблеми, рішення",
     seoTitle: "Автоматизація акваріума: як спроєктувати систему",
-    short: "Увесь автоматизований травник на одній схемі: порядок процесів, кожен пристрій під своїм номером і де про кожну частину написано докладно.",
+    short: "Акваріум, який сам себе обслуговує, починається зі схеми всієї системи, а не з програми керування. Вісім принципів побудови й правила монтажу. Як вибрати конфігурацію, потрібну вашому акваріуму. Адаптація й автоматизація наявних акваріумів. З чого почати.",
     lead: "Автоматизований травник - це ланцюжок процесів, тісно пов'язаних між собою: кожен впливає на інші, тому обладнання компонують у порядку, якого вимагають ці процеси, - від донного водозабірника до ШІ-камери. Систему можна спроєктувати в максимальній конфігурації або лише з тим, що потрібно конкретному акваріуму.",
     sections: [
+      {
+        title: "З чого починається система",
+        text: ["Автоматизований акваріум починається не з програми керування, а зі схеми всієї системи. Спершу визначають процеси та їхній порядок, потім добирають під них обладнання - з фізичним інтерфейсом, щоб ним можна було керувати дротом. Кожен пристрій має своє місце, його роботу підтверджує окремий вимір, а будь-яка відмова закінчується безпечним станом. Воду й електрику розводять, а кожну частину контуру можна зняти для чищення, не турбуючи акваріум. Таку систему легко почати з малого й розширити згодом."],
+        links: [{ label: "Принципи докладно", page: "system#the-principles-of-building-the-system" }, { label: "Правила монтажу", page: "system#the-rules-behind-the-layout" }],
+      },
       {
         title: "Схема",
         figure: figure("Схема обладнання автоматизованого травника, позиції від 1 до 48", "Обладнання автоматизованого травника. Автор: Анатолій Семочко"),
         demo: [{ label: "Повна конфігурація наживо: Planted Aquascape", target: "aquarium" }],
         text: [
           "Синім позначено воду, забрану з акваріума, помаранчевим - очищену воду, що повертається, зеленим - свіжу воду, сірим - злив. Номери однакові на всіх сторінках розділу: пристрій, названий там номером, - той самий, що на цій схемі.",
+        ],
+      },
+      {
+        title: "Принципи побудови системи",
+        text: ["Вісім правил проєктування схеми. Вони однаково підходять великому травнику й невеликому акваріуму з однією помпою."],
+        partsGrid: "numbered",
+        parts: [
+          { title: "Схема повторює процеси", text: ["Опишіть, що має відбуватися з водою, газом, світлом і добривами та в якому порядку. Схема повторює цей порядок, і кожен пристрій стоїть там, де його робота не заважає наступному."] },
+          { title: "Кожен елемент має своє місце та ім'я", text: ["У пристрою є номер на схемі, підпис на трубі чи кабелі й назва в програмі. Через рік ви одразу знайдете потрібний кран, і його знайде навіть той, хто бачить систему вперше."] },
+          { title: "Залізо має фізичний інтерфейс", text: ["Обирайте пристрої, якими можна керувати дротом: реле, 0-10 В, ШІМ, RS-485, CAN. Той, що вміє лише застосунок виробника, залежить від чужого сервера. Інтерфейсу немає? Додайте його: драйвер замість заводського контролера або реле в коло живлення, якщо пристрій сам запускається, коли з'являється струм."], link: { label: "Ноди", page: "camera-and-nodes#the-nodes" } },
+          { title: "Кожну дію підтверджує вимір", text: ["Команда «увімкнути помпу» ще не означає, що вода тече. Потік, рівень, тиск, струм і температуру міряють окремо від пристрою, який виконує команду."], link: { label: "Чи правий зонд?", page: "water-quality#is-the-probe-right" } },
+          { title: "Будь-яка відмова закінчується безпечно", text: ["Для кожного пристрою дайте відповідь на три питання: що буде, якщо він залипне увімкненим, якщо зупиниться і якщо зникне живлення. Саме тому клапани свіжої води й CO2 закривають пружини, а нагрівачу краще лишити його власний термостат як другий рубіж захисту."], link: { label: "Коли зникає живлення", page: "safety#when-the-power-goes" } },
+          { title: "Воду відокремлено від електрики", text: ["Плати й блоки живлення стоять вище за труби й фільтри, подалі від з'єднань, а кожен кабель провисає петлею нижче розетки, щоб краплі не стікали в неї. Мережеву лінію захищає ПЗВ на 30 мА. Усе, що може працювати від низької напруги, від неї і працює."], link: { label: "Вода там, де їй не місце", page: "safety#water-where-it-does-not-belong" } },
+          { title: "Контур обслуговують частинами", text: ["Фільтр, помпу чи зонд знімають, перекривши крани й не чіпаючи риб і рослин. Те, що чистять часто, стоїть там, куди легко дістати рукою."], link: { label: "Правила проводки", page: "water-path#plumbing-rules" } },
+          { title: "Система росте поступово", text: ["Базова нода з температурою, потоком і рівнем уже корисна. Решту додають поступово, тож залиште вільні канали й місце в тумбі. Кожен крок спершу перевірте на симуляторі, а ручне керування збережіть завжди."], link: { label: "Яка конфігурація підійде вашому акваріуму", page: "camera-and-nodes#choosing-the-set-for-a-tank" } },
         ],
       },
       {
@@ -120,7 +173,7 @@ export const SYSTEM: Record<"en" | "uk" | "de" | "es", AqDirection> = {
         ],
       },
       {
-        title: "Правила компонування",
+        title: "Правила монтажу",
         points: [
           "Відгалуження входять у магістраль зверху - колектор зондів 9, свіжа вода 23, добрива 29: бруд, важчий за воду, не осідає в їхніх клапанах і датчиках. Виняток один - злив 6: він підключений знизу, тож кожна зворотна промивка заодно виносить осад із найнижчої точки магістралі.",
           "Жодних повітряних пробок - давнього головного болю після чистки зовнішнього фільтра. Під час заповнення вода піднімається знизу вгору крізь усі частини контуру, а повітря виходить через вхід і вихід в акваріумі та автоматичні повітровідвідники у верхніх точках (9, 30, 39). Коли контур спускають, вода лишається тільки в колбах.",
@@ -135,6 +188,18 @@ export const SYSTEM: Record<"en" | "uk" | "de" | "es", AqDirection> = {
           "Основа - тракт води, фільтри, помпа, зонди, нагрівач, свіжа вода, добрива і CO2. Решта - на вибір, і система працює без неї: УФ-стерилізатор (10), висхідний фільтр з байпасом (14, 15), лічильник води (22), дощ (43, 44), донна аерація (45, 46), ШІ-камера (48). Пристрою, доданому пізніше, потрібен лише канал ноди й рядок у конфігурації.",
         ],
         demo: [{ label: "Простий акваріум: Calm Tank", target: "calmTank" }, { label: "Без CO2 і добрив: Discus Tank", target: "discusTank" }],
+        links: [{ label: "Яка конфігурація підійде вашому акваріуму", page: "camera-and-nodes#choosing-the-set-for-a-tank" }],
+      },
+      {
+        title: "Наявний акваріум: з чого почати",
+        text: ["Акваріум, який уже працює, не треба розбирати. Автоматику додають кроками, а риби, рослини й дозрілий фільтр лишаються на місці."],
+        steps: [
+          "Запишіть, що маєте: об'єм, обладнання, від чого воно живиться і що ви щотижня робите руками. Намалюйте схему й дайте кожному пристрою номер.",
+          "Спершу лише вимірюйте. Базова нода з температурою, рівнем і датчиком протікання перші тиждень-два нічим не керує, зате показує, як живе акваріум і що для нього нормально.",
+          "Підключіть обладнання, яке вже є: нагрівач, помпу й компресор - через реле, світильник із входом диммера - через зовнішній канал. Нагрівачу лишіть його власний термостат.",
+          "Передавайте системі по одній справі й кілька днів спостерігайте, перш ніж братися за наступну. Решту доти робіть руками, як і раніше.",
+          "Зонди, свіжу воду й добрива врізайте в шланг зовнішнього фільтра того дня, коли все одно його чистите. Біофільтр не чіпайте: бактерії в ньому росли тижнями.",
+        ],
       },
       {
         title: "Де про кожну частину докладно",
@@ -156,6 +221,7 @@ export const SYSTEM: Record<"en" | "uk" | "de" | "es", AqDirection> = {
       },
       {
         title: "Акваріум, що рік працює сам",
+        page: "autonomy",
         figure: { pic: "autonomy-island-3d", alt: "Острів з акваріумом, календарем і запасами - рік автономності", layout: "side" },
         text: ["Усе на цій схемі служить одній меті: акваріуму, який власник цілий рік лише підрізає й іноді годує. Що для цього потрібно - запаси на рік, кожен порахований у днях, те, що зношується саме, і система, яка відмовляє безпечно, - окрема стаття."],
       },
@@ -166,15 +232,35 @@ export const SYSTEM: Record<"en" | "uk" | "de" | "es", AqDirection> = {
     group: "article",
     title: "Planung und Bau automatisierter Aquarium-Wartungssysteme: Ansätze, Probleme, Lösungen",
     seoTitle: "Aquarium-Automatisierung: das System planen",
-    short: "Das ganze automatisierte Pflanzenaquarium auf einem Schema: die Reihenfolge der Prozesse, jedes Gerät mit seiner Nummer und wo jeder Teil ausführlich beschrieben ist.",
+    short: "Ein Aquarium, das sich selbst versorgt, beginnt mit einem Schema des ganzen Systems und nicht mit dem Steuerprogramm. Acht Grundsätze für den Aufbau und die Regeln für die Montage. So wählen Sie die Ausstattung, die Ihr Becken braucht. Bestehende Aquarien anpassen und automatisieren. Womit man anfängt.",
     lead: "Ein automatisiertes Pflanzenaquarium ist eine Kette eng miteinander verbundener Prozesse: Jeder wirkt auf die anderen, deshalb wird die Technik in der Reihenfolge angeordnet, die diese Prozesse verlangen - von der Bodenansaugung bis zur KI-Kamera. Das System lässt sich in voller Ausstattung planen oder nur mit dem, was ein bestimmtes Becken braucht.",
     sections: [
+      {
+        title: "Womit das System beginnt",
+        text: ["Ein automatisiertes Aquarium beginnt nicht mit dem Steuerprogramm, sondern mit einem Schema des ganzen Systems. Zuerst legt man die Prozesse und ihre Reihenfolge fest, dann wählt man die passende Technik - mit physischer Schnittstelle, damit sie sich über ein Kabel steuern lässt. Jedes Gerät hat seinen Platz, eine eigene Messung bestätigt seine Arbeit, und jeder Ausfall endet in einem sicheren Zustand. Wasser und Strom bleiben getrennt, und jeder Teil des Kreislaufs lässt sich zum Reinigen ausbauen, ohne das Becken zu stören. So ein System kann klein anfangen und später wachsen."],
+        links: [{ label: "Die Grundsätze im Einzelnen", page: "system#the-principles-of-building-the-system" }, { label: "Die Regeln der Anordnung", page: "system#the-rules-behind-the-layout" }],
+      },
       {
         title: "Das Schema",
         figure: figure("Technikschema eines automatisierten Pflanzenaquariums, Positionen 1 bis 48", "Die Technik eines automatisierten Pflanzenaquariums. Autor: Anatolii Semochko"),
         demo: [{ label: "Die volle Ausstattung live: Planted Aquascape", target: "aquarium" }],
         text: [
           "Blau ist das dem Becken entnommene Wasser, orange das aufbereitete auf dem Rückweg, grün das Frischwasser, grau das Abwasser. Die Nummern gelten auf allen Seiten dieses Bereichs: ein dort mit Nummer genanntes Gerät ist das auf diesem Schema.",
+        ],
+      },
+      {
+        title: "Grundsätze für den Aufbau",
+        text: ["Acht Regeln für die Planung des Schemas. Sie passen zu einem großen Pflanzenaquarium ebenso wie zu einem kleinen Becken mit einer Pumpe."],
+        partsGrid: "numbered",
+        parts: [
+          { title: "Das Schema folgt den Prozessen", text: ["Beschreiben Sie, was mit Wasser, Gas, Licht und Dünger geschehen soll und in welcher Reihenfolge. Das Schema folgt dieser Reihenfolge, und jedes Gerät steht dort, wo es das nächste nicht stört."] },
+          { title: "Jedes Teil hat Platz und Namen", text: ["Ein Gerät hat eine Nummer im Schema, ein Schild an Rohr oder Kabel und einen Namen im Programm. So finden Sie auch nach einem Jahr sofort den richtigen Hahn, und jemand, der das System zum ersten Mal sieht, findet ihn ebenso."] },
+          { title: "Die Technik hat eine physische Schnittstelle", text: ["Wählen Sie Geräte, die sich über ein Kabel steuern lassen: Relais, 0-10 V, PWM, RS-485, CAN. Was nur die App des Herstellers kennt, hängt an einem fremden Server. Keine Schnittstelle? Dann rüsten Sie eine nach: einen Treiber statt des Originalreglers oder ein Relais in der Stromzufuhr, wenn das Gerät nach dem Einschalten von selbst anläuft."], link: { label: "Die Knoten", page: "camera-and-nodes#the-nodes" } },
+          { title: "Eine Messung bestätigt jede Aktion", text: ["Der Befehl „Pumpe ein“ heißt noch nicht, dass Wasser fließt. Durchfluss, Pegel, Druck, Strom und Temperatur werden getrennt von dem Gerät gemessen, das den Befehl ausführt."], link: { label: "Stimmt die Sonde?", page: "water-quality#is-the-probe-right" } },
+          { title: "Jeder Ausfall endet sicher", text: ["Beantworten Sie für jedes Gerät drei Fragen: Was passiert, wenn es eingeschaltet hängen bleibt, wenn es stehen bleibt und wenn der Strom ausfällt? Deshalb schließen Federn die Ventile für Frischwasser und CO2, und deshalb behält der Heizer besser seinen eigenen Thermostat als zweite Sicherung."], link: { label: "Wenn der Strom ausfällt", page: "safety#when-the-power-goes" } },
+          { title: "Wasser und Strom sind getrennt", text: ["Platinen und Netzteile sitzen höher als Rohre und Filter und abseits der Verbindungen, und jedes Kabel hängt in einer Schlaufe unter der Steckdose, damit keine Tropfen hineinlaufen. Die Netzleitung sichert ein FI-Schalter mit 30 mA. Was mit Kleinspannung laufen kann, läuft damit."], link: { label: "Wasser, wo es nicht hingehört", page: "safety#water-where-it-does-not-belong" } },
+          { title: "Der Kreislauf wird in Teilen gewartet", text: ["Filter, Pumpe oder Sonde lassen sich ausbauen, sobald die Hähne geschlossen sind, ohne Fische und Pflanzen zu berühren. Was oft gereinigt wird, steht dort, wo man gut hinkommt."], link: { label: "Regeln der Verrohrung", page: "water-path#plumbing-rules" } },
+          { title: "Das System wächst Schritt für Schritt", text: ["Der Basisknoten mit Temperatur, Durchfluss und Pegel ist schon nützlich. Der Rest kommt nach und nach, also lassen Sie Kanäle und Platz im Schrank frei. Probieren Sie jeden Schritt zuerst im Simulator aus und behalten Sie immer die Handsteuerung."], link: { label: "Welche Ausstattung zu Ihrem Becken passt", page: "camera-and-nodes#choosing-the-set-for-a-tank" } },
         ],
       },
       {
@@ -211,6 +297,18 @@ export const SYSTEM: Record<"en" | "uk" | "de" | "es", AqDirection> = {
           "Der Kern sind Wasserweg, Filter, Pumpe, Sonden, Heizer, Frischwasser, Dünger und CO2. Der Rest ist optional, das System läuft auch ohne: UV-Klärer (10), Upflow-Filter mit Bypass (14, 15), Wasserzähler (22), Regen (43, 44), Bodenbelüftung (45, 46), KI-Kamera (48). Ein später ergänztes Gerät braucht nur einen Kanal seines Knotens und eine Zeile in der Konfiguration.",
         ],
         demo: [{ label: "Ein einfaches Becken: Calm Tank", target: "calmTank" }, { label: "Ohne CO2 und Dünger: Discus Tank", target: "discusTank" }],
+        links: [{ label: "Welche Ausstattung zu Ihrem Becken passt", page: "camera-and-nodes#choosing-the-set-for-a-tank" }],
+      },
+      {
+        title: "Ein bestehendes Aquarium: womit man anfängt",
+        text: ["Ein laufendes Becken muss man nicht zerlegen. Die Automatik kommt schrittweise dazu, und Fische, Pflanzen und der eingefahrene Filter bleiben, wo sie sind."],
+        steps: [
+          "Schreiben Sie auf, was da ist: das Volumen, die Geräte, ihre Stromversorgung und was Sie jede Woche von Hand erledigen. Zeichnen Sie das Schema und geben Sie jedem Gerät eine Nummer.",
+          "Messen Sie zuerst nur. Der Basisknoten mit Temperatur, Wasserstand und Leckagesensor steuert in den ersten ein, zwei Wochen nichts, zeigt aber, wie das Becken lebt und was für es normal ist.",
+          "Schließen Sie die vorhandenen Geräte an: Heizer, Pumpe und Luftkompressor über Relais, eine Leuchte mit Dimmereingang über einen externen Kanal. Der Heizer behält seinen eigenen Thermostat.",
+          "Übergeben Sie dem System eine Aufgabe nach der anderen und beobachten Sie jede ein paar Tage. Den Rest machen Sie so lange wie bisher von Hand.",
+          "Sonden, Frischwasser und Dünger setzen Sie an dem Tag in den Schlauch des Außenfilters, an dem Sie ihn ohnehin reinigen. Den Biofilter lassen Sie in Ruhe: Seine Bakterien sind über Wochen gewachsen.",
+        ],
       },
       {
         title: "Wo jeder Teil erklärt ist",
@@ -232,6 +330,7 @@ export const SYSTEM: Record<"en" | "uk" | "de" | "es", AqDirection> = {
       },
       {
         title: "Ein Aquarium, das ein Jahr allein läuft",
+        page: "autonomy",
         figure: { pic: "autonomy-island-3d", alt: "Eine Insel mit Aquarium, Kalender und Vorräten - ein Jahr Autonomie", layout: "side" },
         text: ["Alles in diesem Schema dient einem Ziel: einem Becken, das der Besitzer ein ganzes Jahr nur schneidet und ab und zu füttert. Was es dafür braucht - Vorräte für ein Jahr, jeder in Tagen gezählt, was sich von selbst abnutzt, und ein System, das sicher ausfällt -, steht in einem eigenen Artikel."],
       },
@@ -242,15 +341,35 @@ export const SYSTEM: Record<"en" | "uk" | "de" | "es", AqDirection> = {
     group: "article",
     title: "Diseño y construcción de sistemas automatizados de mantenimiento del acuario: enfoques, problemas, soluciones",
     seoTitle: "Automatización del acuario: cómo diseñar el sistema",
-    short: "Todo el acuario plantado automatizado en un esquema: el orden de los procesos, cada equipo con su número y dónde se explica cada parte.",
+    short: "Un acuario que se cuida solo empieza por el esquema de todo el sistema, no por el programa de control. Ocho principios de construcción y las reglas de montaje. Cómo elegir la configuración que necesita su acuario. Adaptar y automatizar un acuario que ya existe. Por dónde empezar.",
     lead: "Un acuario plantado automatizado es una cadena de procesos estrechamente ligados: cada uno influye en los demás, por eso el equipo se dispone en el orden que esos procesos exigen, desde la toma de fondo hasta la cámara con IA. El sistema puede diseñarse en su configuración completa o solo con lo que necesita un acuario concreto.",
     sections: [
+      {
+        title: "Por dónde empieza el sistema",
+        text: ["Un acuario automatizado no empieza por el programa de control, sino por el esquema de todo el sistema. Primero se definen los procesos y su orden, y después se eligen los equipos: con interfaz física, para poder controlarlos por cable. Cada equipo tiene su sitio, una medida aparte confirma su trabajo y cualquier fallo termina en un estado seguro. El agua y la electricidad van separadas, y cada parte del circuito se puede retirar para limpiarla sin molestar al acuario. Un sistema así puede empezar siendo pequeño y crecer después."],
+        links: [{ label: "Los principios en detalle", page: "system#the-principles-of-building-the-system" }, { label: "Las reglas de la disposición", page: "system#the-rules-behind-the-layout" }],
+      },
       {
         title: "El esquema",
         figure: figure("Esquema del equipo de un acuario plantado automatizado, posiciones 1 a 48", "El equipo de un acuario plantado automatizado. Autor: Anatolii Semochko"),
         demo: [{ label: "La configuración completa en vivo: Planted Aquascape", target: "aquarium" }],
         text: [
           "En azul, el agua tomada del acuario; en naranja, el agua tratada que vuelve; en verde, el agua nueva; en gris, el desagüe. Los números son los mismos en todas las páginas de esta sección: un equipo citado allí por su número es el de este esquema.",
+        ],
+      },
+      {
+        title: "Los principios de construcción",
+        text: ["Ocho reglas para diseñar el esquema. Valen igual para un gran acuario plantado que para uno pequeño con una sola bomba."],
+        partsGrid: "numbered",
+        parts: [
+          { title: "El esquema repite los procesos", text: ["Describa qué debe ocurrir con el agua, el gas, la luz y los abonos, y en qué orden. El esquema repite ese orden y cada equipo está donde su trabajo no estorba al siguiente."] },
+          { title: "Cada elemento tiene sitio y nombre", text: ["Un equipo tiene un número en el esquema, una etiqueta en el tubo o el cable y un nombre en el programa. Un año después encontrará enseguida la llave que busca, y también quien vea el sistema por primera vez."] },
+          { title: "Los equipos tienen interfaz física", text: ["Elija equipos que se puedan controlar por cable: relé, 0-10 V, PWM, RS-485, CAN. El que solo entiende la aplicación del fabricante depende de un servidor ajeno. ¿No tiene interfaz? Añádasela: un driver en lugar del controlador original o un relé en la alimentación, si el equipo arranca solo al recibir corriente."], link: { label: "Los nodos", page: "camera-and-nodes#the-nodes" } },
+          { title: "Una medida confirma cada acción", text: ["La orden «encender la bomba» todavía no significa que el agua circule. El caudal, el nivel, la presión, la corriente y la temperatura se miden aparte del equipo que ejecuta la orden."], link: { label: "¿Mide bien la sonda?", page: "water-quality#is-the-probe-right" } },
+          { title: "Cualquier fallo termina de forma segura", text: ["Responda a tres preguntas para cada equipo: qué pasa si se queda encendido, si se para y si se va la luz. Por eso unos muelles cierran las válvulas de agua nueva y de CO2, y por eso conviene dejar al calentador su propio termostato como segunda barrera."], link: { label: "Cuando se va la luz", page: "safety#when-the-power-goes" } },
+          { title: "El agua va separada de la electricidad", text: ["Las placas y las fuentes de alimentación van más altas que los tubos y los filtros, lejos de las uniones, y cada cable cuelga formando un bucle por debajo del enchufe para que las gotas no lleguen a él. Un diferencial de 30 mA protege la línea de red. Lo que puede funcionar con baja tensión, funciona con ella."], link: { label: "Agua donde no debe estar", page: "safety#water-where-it-does-not-belong" } },
+          { title: "El circuito se mantiene por partes", text: ["Un filtro, una bomba o una sonda se retiran cerrando las llaves, sin tocar los peces ni las plantas. Lo que se limpia a menudo está donde la mano llega bien."], link: { label: "Reglas de la tubería", page: "water-path#plumbing-rules" } },
+          { title: "El sistema crece paso a paso", text: ["El nodo básico con temperatura, caudal y nivel ya es útil. Lo demás se añade poco a poco, así que deje canales libres y sitio en el mueble. Pruebe cada paso primero en el simulador y conserve siempre el control manual."], link: { label: "Qué configuración conviene a su acuario", page: "camera-and-nodes#choosing-the-set-for-a-tank" } },
         ],
       },
       {
@@ -287,6 +406,18 @@ export const SYSTEM: Record<"en" | "uk" | "de" | "es", AqDirection> = {
           "El núcleo es el circuito del agua, los filtros, la bomba, las sondas, el calentador, el agua nueva, los abonos y el CO2. Lo demás es opcional y el sistema funciona sin ello: el esterilizador UV (10), el filtro ascendente con su bypass (14, 15), el contador de agua (22), la lluvia (43, 44), la aireación de fondo (45, 46), la cámara con IA (48). Un equipo añadido después solo necesita un canal de su nodo y una línea en la configuración.",
         ],
         demo: [{ label: "Un acuario sencillo: Calm Tank", target: "calmTank" }, { label: "Sin CO2 ni abonos: Discus Tank", target: "discusTank" }],
+        links: [{ label: "Qué configuración conviene a su acuario", page: "camera-and-nodes#choosing-the-set-for-a-tank" }],
+      },
+      {
+        title: "Un acuario que ya existe: por dónde empezar",
+        text: ["No hace falta desmontar un acuario en marcha. La automatización se añade por pasos, y los peces, las plantas y el filtro maduro se quedan donde están."],
+        steps: [
+          "Anote lo que tiene: el volumen, los equipos, cómo se alimentan y qué hace a mano cada semana. Dibuje el esquema y dé un número a cada equipo.",
+          "Al principio, solo mida. El nodo básico con temperatura, nivel y sensor de fugas no controla nada durante la primera o las dos primeras semanas, pero muestra cómo vive el acuario y qué es normal en él.",
+          "Conecte los equipos que ya tiene: el calentador, la bomba y el compresor de aire mediante relés; una lámpara con entrada de regulación, por un canal externo. El calentador conserva su propio termostato.",
+          "Pase las tareas al sistema de una en una y observe cada una unos días antes de la siguiente. Mientras tanto, haga el resto a mano, como antes.",
+          "Intercale las sondas, el agua nueva y los abonos en la manguera del filtro externo el día en que de todos modos lo limpie. No toque el biofiltro: sus bacterias tardaron semanas en crecer.",
+        ],
       },
       {
         title: "Dónde se explica cada parte",
@@ -308,6 +439,7 @@ export const SYSTEM: Record<"en" | "uk" | "de" | "es", AqDirection> = {
       },
       {
         title: "Un acuario que funciona solo durante un año",
+        page: "autonomy",
         figure: { pic: "autonomy-island-3d", alt: "Una isla con un acuario, un calendario y reservas: un año de autonomía", layout: "side" },
         text: ["Todo en este esquema sirve a una meta: un acuario que su dueño solo poda y de vez en cuando alimenta durante un año entero. Lo que hace falta - reservas para un año, cada una contada en días, lo que se desgasta solo y un sistema que falla de forma segura - es un artículo aparte."],
       },

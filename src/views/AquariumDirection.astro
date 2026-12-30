@@ -120,17 +120,21 @@ const headTitle = d.seoTitle
   <section class="blueprint section">
     <div class="wrap layout">
       <div class="body">
-        {d.sections.map((sec, i) => (
-          <section class="card part" id={anchors[i]}>
+        {d.sections.map((sec, i) => {
+          // a section that leads to another page is one link, as the cards elsewhere on the site
+          const Block = sec.page ? "a" : "section";
+          const Zoom = sec.page ? "div" : "a";
+          return (
+          <Block class="card part" id={anchors[i]} href={sec.page && cardLink(sec.page)}>
             <h2>{sec.title}</h2>
             {sec.chart === "siesta" && <SiestaChart labels={a.articles.siestaChart} />}
             {sec.chart === "co2-volume" && <Co2VolumeChart labels={co2Labels.volume} />}
             {sec.figure && (
               <figure class={`fig fig-${sec.figure.layout}${pic(sec)!.height > pic(sec)!.width ? " fig-portrait" : ""}`}>
-                <a href={FULL[sec.figure.pic]} target="_blank" rel="noopener">
+                <Zoom {...(sec.page ? {} : { href: FULL[sec.figure.pic], target: "_blank", rel: "noopener" })}>
                   <Image src={pic(sec)!} alt={sec.figure.alt} widths={sec.figure.layout === "full" ? [640, 1000, 1600] : [300, 600]}
                     sizes={sec.figure.layout === "full" ? "(max-width: 1000px) 92vw, 820px" : "(max-width: 700px) 70vw, 300px"} class="fig-pic" />
-                </a>
+                </Zoom>
                 {sec.figure.caption && <figcaption>{sec.figure.caption}</figcaption>}
                 {sec.figure.legend && (
                   <ol class="legend">
@@ -153,7 +157,7 @@ const headTitle = d.seoTitle
             {sec.text?.map((x) => <p>{x}</p>)}
             {sec.steps && <ol class="steps">{sec.steps.map((x) => <li>{x}</li>)}</ol>}
             {sec.points && <ul class="points">{sec.points.map((x) => <li>{x}</li>)}</ul>}
-            {sec.parts?.map((x) => (
+            {sec.parts && <div class={sec.partsGrid ? `parts-grid ${sec.partsGrid}` : "parts-list"}>{sec.parts.map((x) => (
               <div class="sub">
                 <h3>{x.title}</h3>
                 {x.text?.map((y) => <p>{y}</p>)}
@@ -161,7 +165,26 @@ const headTitle = d.seoTitle
                 {x.points && <ul class="points">{x.points.map((y) => <li>{y}</li>)}</ul>}
                 {x.link && <div class="sec-links"><a href={cardLink(x.link.page)}>{x.link.label}</a></div>}
               </div>
-            ))}
+            ))}</div>}
+            {sec.matrix && (
+              <div class="matrix">
+                <h3 id={`${anchors[i]}-table`}>{sec.matrix.caption}</h3>
+                <p class="matrix-legend" aria-hidden="true">
+                  {[2, 1, 0].map((v) => <span><i class={`mark m${v}`} />{sec.matrix!.levels[v]}</span>)}
+                </p>
+                <div class="matrix-scroll" tabindex="0" role="region" aria-labelledby={`${anchors[i]}-table`}>
+                  <table>
+                    <thead><tr><td />{sec.matrix.head.map((x) => <th scope="col">{x}</th>)}</tr></thead>
+                    <tbody>
+                      {sec.matrix.rows.map((r) => (
+                        <tr><th scope="row">{r.label}</th>{r.cells.map((v) => <td><i class={`mark m${v}`} role="img" aria-label={sec.matrix!.levels[v]} title={sec.matrix!.levels[v]} /></td>)}</tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {sec.matrix.note && <p class="matrix-note">{sec.matrix.note}</p>}
+              </div>
+            )}
             {sec.warning && (
               <div class="warning" role="note">
                 <strong>{sec.warning.title}</strong>
@@ -221,11 +244,12 @@ const headTitle = d.seoTitle
             )}
             {sec.links && (
               <div class="sec-links">
-                {sec.links.map((l) => <a href={l.page ? page(l.page) : go(l.to ?? "/")}>{l.label}</a>)}
+                {sec.links.map((l) => <a href={l.page ? cardLink(l.page) : go(l.to ?? "/")}>{l.label}</a>)}
               </div>
             )}
-          </section>
-        ))}
+          </Block>
+          );
+        })}
         {sources.length > 0 && (
           <section class="card part sources">
             <h2>{SOURCES_TITLE[locale] ?? SOURCES_TITLE.en}</h2>
@@ -270,9 +294,35 @@ const headTitle = d.seoTitle
   .part { padding: 28px; gap: 12px; }
   @media (max-width: 600px) { .part { padding: 22px 18px; } }
   .part h2 { font-size: 22px; margin: 0; }
+  @media (hover: hover) { a.part:hover h2 { color: var(--amber-on-light); } }
   .part p { margin: 0; font-size: 16px; line-height: 1.7; color: #2b3846; }
   .sub { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
   .sub h3 { margin: 0; font-size: 18px; font-weight: 600; }
+  .parts-list { display: contents; }
+  .parts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 6px; counter-reset: principle; }
+  @media (max-width: 760px) { .parts-grid { grid-template-columns: minmax(0, 1fr); } }
+  .parts-grid .sub { margin: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); counter-increment: principle; }
+  .parts-grid .sub h3 { display: flex; gap: 10px; }
+  .parts-grid.numbered .sub h3::before { content: counter(principle); font-family: var(--mono); color: var(--amber-on-light); }
+  .parts-grid .sub p { font-size: 15px; line-height: 1.6; }
+  .parts-grid .sec-links { margin-top: auto; }
+  .matrix { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; min-width: 0; }
+  .matrix h3 { margin: 0; font-size: 18px; font-weight: 600; }
+  .matrix-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; }
+  .matrix-legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .matrix-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  .matrix table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.35; }
+  .matrix th, .matrix td { padding: 10px 8px; text-align: center; border-bottom: 1px solid var(--line); }
+  .matrix tbody tr:last-child > * { border-bottom: 0; }
+  .matrix thead { background: var(--paper); }
+  .matrix th { font-weight: 600; }
+  .matrix th[scope="row"] { text-align: left; padding-left: 14px; min-width: 130px; position: sticky; left: 0; background: #fff; }
+  .matrix thead th { min-width: 84px; }
+  .mark { display: inline-block; box-sizing: border-box; width: 16px; height: 16px; border-radius: 50%; vertical-align: middle; }
+  .mark.m2 { background: var(--amber-on-light); }
+  .mark.m1 { border: 2px solid var(--amber-on-light); }
+  .mark.m0 { height: 2px; width: 12px; border-radius: 1px; background: #b8c2cc; }
+  .matrix-note { color: var(--muted); }
   .points { margin: 0; padding-left: 20px; line-height: 1.7; color: #2b3846; display: flex; flex-direction: column; gap: 6px; }
   .steps { margin: 0; padding-left: 22px; line-height: 1.7; color: #2b3846; display: flex; flex-direction: column; gap: 8px; }
   .steps li::marker { font-family: var(--mono); color: var(--amber-on-light); font-weight: 600; }

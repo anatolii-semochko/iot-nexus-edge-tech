@@ -851,7 +851,7 @@ card goes to the page.
   AqSection `gallery` - cut-out photos in a row with a caption (the light node's prototype on the light page's
   "Equipment and connection", `light-node-prototype-*.png`).
 - The equipment overview `/solutions/aquarium/system/` (2026-12-10; `i18n/aquarium/system.ts`, all four languages,
-  first of the articles; the main page's first hero link `systemLabel`): the scheme with the legend 1-48, the order
+  first of the articles; the main page's first hero link `systemLabel`): the short "where the system starts" above the scheme, under it the principles of building it (2026-12-30, `partsGrid` - cards; which configuration suits which type of tank and goal, with the `matrix` table - `camera-and-nodes#choosing-the-set-for-a-tank`; the card on `/solutions/` shows the page's `short`), the scheme with the legend 1-48, the order
   of the processes, the layout's rules (branches from the top, the drain 6 from below, no air locks), the optional
   parts, links to the service pages by number ranges.
 - Stage 3 of the system article (2026-12-10; `i18n/aquarium/build-en.ts`, English first): new articles `water-path`,

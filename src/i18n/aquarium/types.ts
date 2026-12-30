@@ -60,7 +60,14 @@ export interface AqPart {
 
 export interface AqSection {
   title: string;
+  // the whole section is one link to another aquarium page (its slug, or "slug#anchor") - no links inside then
+  page?: string;
   parts?: AqPart[];
+  // the parts as cards in two columns: "numbered" - the system page's principles, "plain" - the types of tanks and
+  // the owner's goals (2026-12-30)
+  partsGrid?: "numbered" | "plain";
+  // a comparison table: what each type of tank needs. A cell - an index of `levels` (0 - not needed)
+  matrix?: { caption: string; levels: [string, string, string]; head: string[]; rows: { label: string; cells: number[] }[]; note?: string };
   figure?: AqFigure;
   stub?: AqStub;
   text?: string[];
@@ -88,7 +95,7 @@ export interface AqSection {
   // `page` - a page's slug, or "slug#anchor" (a section of it - the page's scheme, 2026-12-12)
   // `text` - a line under the label, what is worth reading there (2026-12-27)
   cards?: { label: string; text?: string; page: string; pic: string }[];
-  // links under the section - another aquarium page (`page`: its slug) or a site path (`to`)
+  // links under the section - another aquarium page (`page`: its slug, or "slug#anchor") or a site path (`to`)
   links?: { label: string; page?: string; to?: string }[];
 }
 

@@ -23,7 +23,7 @@ const TreeMode = ({ tree, recent, onOpen }) => {
   const open = useMemo(() => new Set(kept.open), [kept.open])
   const query = q.trim().toLowerCase()
   const nodes = useMemo(() => allNodes(tree.roots), [tree])
-  const found = query ? nodes.filter((n) => n.card.title.toLowerCase().includes(query)) : null
+  const found = query ? nodes.filter((n) => n.label.toLowerCase().includes(query)) : null
   const recentNodes = recent.map((id) => tree.byId.get(id)).filter(Boolean)
   const toggle = (id) =>
     setKept({ open: open.has(id) ? kept.open.filter((x) => x !== id) : [...kept.open, id] })
@@ -52,7 +52,7 @@ const TreeMode = ({ tree, recent, onOpen }) => {
         <button type="button" className="nav-row" onClick={() => onOpen(node)}>
           <CardThumb card={node.card} />
           <span className="nav-title">
-            <Marked text={node.card.title} q={query} />
+            <Marked text={node.label} q={query} />
             {withPath && node.path.length > 1 && (
               <div className="nav-path">{node.path.slice(0, -1).join(' / ')}</div>
             )}

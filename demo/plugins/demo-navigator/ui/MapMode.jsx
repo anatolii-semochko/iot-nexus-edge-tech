@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { cardImageUrl } from 'src/views/dashboard/Dashboard'
 import { packageT } from 'src/i18n'
 import { ITEM_COMPONENTS } from './maps'
-import { findByPath, STATUS_COLOR } from './navTree'
+import { nodeAt, STATUS_COLOR } from './navTree'
 import { CardThumb, StatusDot, STATUS_WORD } from './parts'
 
 const t = packageT('demo-navigator')
@@ -21,30 +21,30 @@ const Label = ({ node, onOpen }) => (
   <div className="nav-pic-label">
     <StatusDot status={node.status} />
     <button type="button" className="btn btn-link btn-sm p-0" onClick={() => onOpen(node)}>
-      {node.card.title}
+      {node.label}
     </button>
   </div>
 )
 
 /** One storey: its picture, the rooms and the items over it - a hover names one, a click opens its card. */
-const Storey = ({ storey, node, onOpen }) => {
+const Storey = ({ storey, node, at, onOpen }) => {
   const [tip, setTip] = useState(null)
   const spots = [
     ...storey.spots.rooms.map((r) => ({
       ...r,
-      node: node && findByPath(node.children, [r.title]),
+      node: at(r.title),
     })),
     ...storey.spots.items.map((it) => {
-      const room = node && it.room ? findByPath(node.children, [it.room]) : null
+      const room = it.room ? at(it.room) : null
       const card = room?.children.find((c) => c.card.componentKey === ITEM_COMPONENTS[it.kind])
-      return { ...it, item: true, node: card ?? null, title: card?.card.title ?? it.kind }
+      return { ...it, item: true, node: card ?? null, title: card?.label ?? it.kind }
     }),
   ].filter((s) => s.node)
   return (
     <div className="position-relative">
       <img
         src={storey.image}
-        alt={storey.title}
+        alt={node.label}
         style={{ width: '100%', height: 'auto', display: 'block', pointerEvents: 'none' }}
       />
       <svg
@@ -61,7 +61,7 @@ const Storey = ({ storey, node, onOpen }) => {
             points={s.poly.map((p) => p.join(',')).join(' ')}
             tabIndex={0}
             role="link"
-            aria-label={s.node.card.title}
+            aria-label={s.node.label}
             onMouseEnter={() => setTip(s)}
             onMouseLeave={() => setTip((x) => (x === s ? null : x))}
             onFocus={() => setTip(s)}
@@ -99,7 +99,7 @@ const Storey = ({ storey, node, onOpen }) => {
           }}
         >
           <span className="nav-dot" style={{ background: STATUS_COLOR[tip.node.status] }} />
-          {tip.node.card.title}
+          {tip.node.label}
           <span className="text-body-secondary small">· {t(STATUS_WORD[tip.node.status])}</span>
         </span>
       )}
@@ -116,7 +116,7 @@ const ZoneBlock = ({ node, onOpen }) => {
         type="button"
         className="nav-pic-button"
         onClick={() => onOpen(node)}
-        aria-label={node.card.title}
+        aria-label={node.label}
       >
         {own ? (
           <img src={own} alt="" style={{ width: '100%', height: 'auto', display: 'block' }} />
@@ -136,10 +136,9 @@ const ZoneBlock = ({ node, onOpen }) => {
  * user, 2026-11-10) - a room or an aquarium opens its card, a storey's name the storey's; a zone with no
  * storeys - its one picture.
  */
-export const BuildingMap = ({ zone, onOpen }) => {
-  const storeys = (zone.storeys ?? [])
-    .map((s) => ({ ...s, node: findByPath(zone.node.children, [s.title]) }))
-    .filter((s) => s.node)
+export const BuildingMap = ({ zone, tree, places, onOpen }) => {
+  const at = (key) => nodeAt(tree, places, key)
+  const storeys = (zone.storeys ?? []).map((s) => ({ ...s, node: at(s.key) })).filter((s) => s.node)
   if (storeys.length === 0)
     return (
       <div className="mx-auto" style={{ maxWidth: 640 }}>
@@ -149,8 +148,8 @@ export const BuildingMap = ({ zone, onOpen }) => {
   return (
     <div className="nav-pic-grid">
       {storeys.map((s) => (
-        <div key={s.title} className="nav-pic-card">
-          <Storey storey={s} node={s.node} onOpen={onOpen} />
+        <div key={s.key} className="nav-pic-card">
+          <Storey storey={s} node={s.node} at={at} onOpen={onOpen} />
           <Label node={s.node} onOpen={onOpen} />
         </div>
       ))}

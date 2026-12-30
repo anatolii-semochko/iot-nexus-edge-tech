@@ -441,15 +441,15 @@ no git of its own - part of this repo) built on `rasbora-aquarium`
   `.ui-dev/plugins` (as the Dockerfile copies them), `/api` and `/ws` through the running stack's UI
   (`UI_PORT`). A change in apps/ui, devices/ or a plugin shows at once - rebuild the `ui` image only to
   ship. Rasbora's `vite.config.mjs` reads `UI_PLUGINS_DIR`, `UI_DEV_PROXY`, `UI_DEV_PORT`.
-- The navigator's tab before a person chose one (2026-12-01): `NAVIGATOR_DEFAULT_TABS` in `demo/.env`
-  (the `VITE_NAVIGATOR_DEFAULT_TABS` build arg) - comma-separated by priority, each a building's title,
-  `tree` or `zones`; the first one the person has, else the tree (the demo: the owner's house first). A tab
+- The navigator's tab before a person chose one: the first building the person sees (the residential building
+  first), else the tree. A tab
   the person clicked is kept (`chosen` in `rasbora.navigator`) and wins. The demo's UI theme - `dark`
   (`DEFAULT_THEME`, the core's AGENTS.md).
 - The Dashboard navigator (2026-11-09, `plugins/demo-navigator`, `demo.navigator`, migration 047 - under
   the root's cards, for every role): one component, three modes kept in the browser - a tree with a
   part-of-a-word filter and the 5 recent cards, the zones as strips, a map of the buildings' storeys
-  (`maps.js`: a building by its titles in the tree, its storeys top first). A storey is a picture of its
+  (`maps.js`: places with keys, storeys top first; which card stands at a place -
+  by id in the navigator card's `params.places`, migration 113, so a card is renamed freely - 2026-12-31). A storey is a picture of its
   block (iot `images/dashboard/v2` `storey_block()`, scenes `storey-*`) with its hot spots - the rooms'
   floors and the aquariums projected by the same render into a JSON beside it; a hover names a room, a click
   opens its card (an aquarium - its room's `aquarium.dashboard` card). Status dots - the worst of a card's

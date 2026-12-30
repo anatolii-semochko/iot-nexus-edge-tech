@@ -50,8 +50,6 @@ ENV VITE_SIMULATION_BADGE=$VITE_SIMULATION_BADGE
 ARG VITE_DEFAULT_THEME=auto
 ENV VITE_DEFAULT_THEME=$VITE_DEFAULT_THEME
 # the demo navigator's tabs by priority when the person has not chosen one (demo-navigator; 2026-12-01)
-ARG VITE_NAVIGATOR_DEFAULT_TABS=
-ENV VITE_NAVIGATOR_DEFAULT_TABS=$VITE_NAVIGATOR_DEFAULT_TABS
 # the visits' statistics - the Umami tracker and the demo's website id (index.html; empty - none; 2026-12-01)
 ARG VITE_UMAMI_SRC=
 ENV VITE_UMAMI_SRC=$VITE_UMAMI_SRC

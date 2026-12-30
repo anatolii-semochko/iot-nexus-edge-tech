@@ -30,7 +30,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { calibrationData, DEFAULTS, dueBefore, fixed, share, visitOn, daysToNext, type Config } from "../plugins/demo-maintenance/process.ts";
 
-const AQUARIUM = path.resolve(process.env.AQUARIUM_PATH ?? "../../nexus-edge-aquarium");
+const AQUARIUM = path.resolve(process.env.AQUARIUM_PATH ?? "../../rasbora-aquarium");
 const mod = (p: string) => import(pathToFileURL(path.join(AQUARIUM, p)).href);
 const { withControlDefaults } = await mod("plugins/aquarium/controlConfig.ts");
 const { withDosingDefaults } = await mod("plugins/aquarium/dosingConfig.ts");

@@ -13,7 +13,7 @@
 #
 # The demo is built on the aquarium project's packages (B2 - iot
 # AGENTS_TO_DO.md 2026-10-17): AQUARIUM_PATH (.env) - the
-# nexus-edge-aquarium checkout; its plugins, migrations and EdgeX device
+# rasbora-aquarium checkout; its plugins, migrations and EdgeX device
 # lists are the first root ("aquarium"), this project's own the second
 # ("demo") - Rasbora reads every *_DIR below as a comma-separated list.
 #

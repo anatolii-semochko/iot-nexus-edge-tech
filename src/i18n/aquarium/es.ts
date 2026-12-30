@@ -1,6 +1,6 @@
 import type { AqContent } from "./types";
 
-// Facts from nexus-edge-aquarium AGENTS.md (the modules, their settings, calibrations and guards).
+// Facts from rasbora-aquarium AGENTS.md (the modules, their settings, calibrations and guards).
 export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
   title: "Automatización de sistemas de acuario",
   description:

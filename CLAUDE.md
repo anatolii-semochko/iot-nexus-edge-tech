@@ -1,4 +1,4 @@
-# nexus-edge-tech
+# rasbora-site
 
 The public website of Rasbora (rasbora.org). Read `AGENTS.md`
 (living technical reference) and `../AGENTS_TO_DO.md` (the shared journal

@@ -43,7 +43,7 @@ const need = (key) => {
 const demoUrl = need("CAPTURE_DEMO_URL").replace(/\/$/, "");
 const chromeBin = need("CAPTURE_CHROME_BIN");
 const port = Number(need("CAPTURE_DEBUG_PORT"));
-const core = path.resolve(root, process.env.RASBORA_PATH ?? process.env.NEXUS_EDGE_PATH ?? env.RASBORA_PATH ?? env.NEXUS_EDGE_PATH ?? "../nexus-edge");
+const core = path.resolve(root, process.env.RASBORA_PATH ?? process.env.NEXUS_EDGE_PATH ?? env.RASBORA_PATH ?? env.NEXUS_EDGE_PATH ?? "../rasbora");
 const outDir = path.join(core, "docs/guide/_screens");
 // the projects' guide parts (GUIDE_PARTS, as sync-docs.mjs): their frames - their own screens.json, their
 // shots saved beside it

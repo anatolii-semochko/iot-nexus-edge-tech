@@ -19,7 +19,7 @@ import { loadEnv } from "vite";
 
 Object.assign(process.env, { ...loadEnv(process.env.NODE_ENV ?? "production", process.cwd(), ""), ...process.env });
 const SITE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const CORE = path.resolve(SITE, process.env.RASBORA_PATH ?? process.env.NEXUS_EDGE_PATH ?? "../nexus-edge");
+const CORE = path.resolve(SITE, process.env.RASBORA_PATH ?? process.env.NEXUS_EDGE_PATH ?? "../rasbora");
 const GUIDE = path.join(CORE, "docs", "guide");
 const CONTENT = path.join(SITE, "src", "content", "docs");
 const LOCALES = ["uk", "de", "es"];

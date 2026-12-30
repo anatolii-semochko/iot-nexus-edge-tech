@@ -4,13 +4,13 @@
 # to it with the example's value, the existing ones never touched): every secret generated, the production values
 # set (the time zone, secure cookies, the map tiles' contact), the paths to
 # the checked-out repositories. The OpenAI key is the only thing left to add by hand.
-#   deploy/scripts/make-env.sh /opt/nexus-edge/deploy.env
+#   deploy/scripts/make-env.sh /opt/rasbora/deploy.env
 set -euo pipefail
-DEPLOY_ENV=${1:-/opt/nexus-edge/deploy.env}
+DEPLOY_ENV=${1:-$(cd "$(dirname "$0")/../../.." && pwd)/deploy.env}
 # shellcheck disable=SC1090
 . "$DEPLOY_ENV"
 
-TECH="$BASE_DIR/nexus-edge-tech"
+TECH="$BASE_DIR/rasbora-site"
 ENV_FILE="$TECH/demo/.env"
 if [ -f "$ENV_FILE" ]; then
   # the settings .env.example gained since (e.g. ORCHESTRATOR_TICK_CONCURRENCY) - appended with the
@@ -49,8 +49,8 @@ set_var() {
 
 set_var NODE_ENV production
 set_var TZ Europe/Berlin
-set_var RASBORA_SOURCE_PATH "$BASE_DIR/nexus-edge"
-set_var AQUARIUM_PATH "$BASE_DIR/nexus-edge-aquarium"
+set_var RASBORA_SOURCE_PATH "$BASE_DIR/rasbora"
+set_var AQUARIUM_PATH "$BASE_DIR/rasbora-aquarium"
 set_var POSTGRES_PASSWORD "$(secret)"
 set_var JWT_SECRET "$(secret 48 64)"
 set_var SERVICE_API_TOKEN "$(secret 48 64)"

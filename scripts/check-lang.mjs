@@ -17,7 +17,7 @@ const env = { ...loadEnv("", ROOT, ""), ...process.env };
 const PORT = env.LANGUAGETOOL_PORT;
 if (!PORT) throw new Error("LANGUAGETOOL_PORT is not set (.env)");
 const LT = `http://127.0.0.1:${PORT}/v2/check`;
-const GUIDE = path.resolve(ROOT, env.RASBORA_PATH ?? env.NEXUS_EDGE_PATH ?? "../nexus-edge", "docs/guide");
+const GUIDE = path.resolve(ROOT, env.RASBORA_PATH ?? env.NEXUS_EDGE_PATH ?? "../rasbora", "docs/guide");
 const REPORT = path.resolve(ROOT, "../ne-development/content-notices/languagetool-report.md");
 const LANGS = process.argv.slice(2).filter((a) => ["uk", "de"].includes(a));
 const langs = LANGS.length ? LANGS : ["uk", "de"];

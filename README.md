@@ -73,7 +73,7 @@ npm run preview
 ```
 
 The docs (`/docs`) are the Rasbora user guide. Before `npm run dev` / `build`, the scripts copy it from the
-Rasbora repository (`RASBORA_PATH`, default `../nexus-edge`, `docs/guide/`) together with its
+Rasbora repository (`RASBORA_PATH`, default `../rasbora`, `docs/guide/`) together with its
 screenshots, and then add the projects' own guide parts (`GUIDE_PARTS`, the aquarium package's pages). The
 site's own docs pages, the demo's roles and the system examples, live in `docs-overlay/`. The screenshots are
 taken from a local demo by `scripts/capture-docs-screens.mjs`.

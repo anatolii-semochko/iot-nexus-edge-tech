@@ -8,7 +8,7 @@ place.
 
 The public demo of rasbora.org (`demo.rasbora.org`): one NE
 instance built on the aquarium project's packages (`AQUARIUM_PATH` - the
-`nexus-edge-aquarium` checkout, the first root of every `EXTRA_*_DIR`;
+`rasbora-aquarium` checkout, the first root of every `EXTRA_*_DIR`;
 this project's own `plugins/`, `migrations/`, `extra-res/` - the second).
 Visitors open it as the core's read-only guest (switched on by
 `migrations/032_demo_guest.sql`); the simulation is internal, nothing is
@@ -36,7 +36,7 @@ make up-all     # build + start everything, including EdgeX Foundry
 Full walkthrough, one section per extension point:
 [`docs/CREATING_A_TARGET_PROJECT.md`](https://github.com/anatolii-semochko/rasbora/blob/main/docs/CREATING_A_TARGET_PROJECT.md)
 (or, on the machine this project was generated on:
-`../../nexus-edge/docs/CREATING_A_TARGET_PROJECT.md`).
+`../../rasbora/docs/CREATING_A_TARGET_PROJECT.md`).
 
 ## Makefile targets
 

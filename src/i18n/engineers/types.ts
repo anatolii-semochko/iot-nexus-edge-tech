@@ -11,12 +11,14 @@ export interface Head {
   title: string;
   lead: string;
 }
-export type SectionKey = "repos" | "layers" | "build" | "package" | "code" | "dashboard" | "kit" | "rules" | "versions" | "work" | "start";
+export type SectionKey = "repos" | "layers" | "build" | "package" | "code" | "dashboard" | "kit" | "rules" | "versions" | "work" | "start" | "assistant";
 export type RepoKey = "core" | "aquarium" | "home" | "site" | "own";
 export type SampleKey = "node" | "contract" | "process" | "api" | "ui";
 export type KitKey = "read" | "write" | "show" | "alarm" | "time" | "load" | "simulate" | "config" | "ai" | "ui";
 export type WorkKey = "simulate" | "test" | "frames" | "logs" | "agent" | "update";
 export type VersionKey = "core" | "images" | "library" | "own" | "database" | "settings";
+// what the assistant does - each checked in real conversations on the local demo (2026-12-30)
+export type AssistantKey = "state" | "install" | "config" | "advice" | "rules" | "control" | "improve" | "report" | "docs";
 export type StartKey = "clone" | "create" | "process" | "run" | "add";
 
 export interface EngineersContent {
@@ -64,5 +66,6 @@ export interface EngineersContent {
   };
   work: Head & { items: Record<WorkKey, Card> };
   start: Head & { items: Record<StartKey, Card>; need: string; docs: string; guide: string; talk: string };
+  assistant: Head & { shot: string; stepsTitle: string; steps: [Card, Card, Card]; canTitle: string; can: Record<AssistantKey, Card>; limit: Card; control: string; docs: string; demo: string };
   further: string;
 }

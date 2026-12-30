@@ -1,7 +1,7 @@
 ---
 // The audience pages as a compact row on the home page, right under "What Rasbora is" (2026-12-29, the user: the big
-// ones at its top outweighed the platform itself, low on the page nobody reached them): the owners of equipment first,
-// then the makers, the renovators and the integrators.
+// ones at its top outweighed the platform itself, low on the page nobody reached them): the integrators and
+// engineers first (2026-12-30), then the owners of equipment, the makers and the renovators.
 import { cardAlt } from "../i18n/cardAlts";
 import { Image } from "astro:assets";
 import { localizePath, type Locale } from "../i18n/config";
@@ -17,10 +17,10 @@ interface Props {
 const { locale } = Astro.props;
 const c = companies(locale);
 const cards = [
+  { ...c.integrators, to: "/engineers/", pic: integratorsPic },
   { ...c.owners, to: "/your-equipment/", pic: ownersPic },
   { ...c.makers, to: "/solutions/aquarium/for-makers/", pic: makersPic },
   { ...c.renovators, to: "/your-equipment/for-renovators/", pic: renovatorsPic },
-  { ...c.integrators, to: "/engineers/", pic: integratorsPic },
 ];
 ---
 <div id="companies" class="companies-block">

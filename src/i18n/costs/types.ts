@@ -1,7 +1,7 @@
-// The energy-costs page (/solutions/energy-costs/, the user 2026-11-03 - content-notices "Page Оптимізація
-// Витрат"): the owner's story in pictures, then how the costs are cut - what can and can't be controlled,
-// the factors, the strategies, one process with the AI, the proof from the demo's Ledger. English is the
-// source; uk derived; es / de - the English until translated.
+// The page for the owners of buildings (/solutions/energy-costs/; the user 2026-11-03, rewritten 2026-12-30: an offer in
+// the style of the other companies' pages instead of a story): what the owner gets, the proof from the demo's Ledger,
+// where to start, what is controlled, the factors, the strategies, one process with the AI, the way to a start.
+// Uk is the source; the others are written as originals.
 
 export interface CostsCard {
   title: string;
@@ -9,43 +9,31 @@ export interface CostsCard {
 }
 
 // a picture of the page (src/assets/pictures/costs/<name>.png - the library's tech/energy-costs)
-export type CostsPicture = "before" | "after" | "doubt" | "controls" | "week" | "hub";
-
-export interface CostsStory {
-  picture: CostsPicture;
-  // the picture's side on a wide screen
-  side: "left" | "right";
-  // small - a portrait beside the text, not a scene
-  small?: boolean;
-  caption: string;
-  title: string;
-  text: string[];
-}
+export type CostsPicture = "after" | "controls" | "week" | "hub";
 
 export interface CostsSection {
   id: string;
   eyebrow: string;
   title: string;
   lead?: string;
-  text?: string[];
+  text?: string;
   picture?: CostsPicture;
   // two columns of cards (what can't / can be controlled)
   columns?: { title: string; tone: "fixed" | "ours"; items: CostsCard[] }[];
   cards?: CostsCard[];
-  points?: string[];
-  // a short highlighted line (a slogan)
+  // a situation and what the system does then
+  rules?: { when: string; does: string }[];
+  // a short highlighted line
   quote?: string;
-  // a tip beside the text
-  tip?: CostsCard;
 }
 
 export interface CostsContent {
   title: string;
   description: string;
-  eyebrow: string;
-  lead: string;
-  toc: { story: string; control: string; factors: string; strategies: string; platform: string; proof: string };
-  story: CostsStory[];
+  hero: { eyebrow: string; title: string; lead: string; facts: string[]; demo: string; contact: string };
+  gain: { title: string; lead: string; cards: CostsCard[] };
+  // where the owner stands today - four cards, their links in the view (START_LINKS)
+  start: { eyebrow: string; title: string; lead: string; cards: CostsCard[] };
   sections: CostsSection[];
   proof: {
     eyebrow: string;
@@ -58,5 +46,6 @@ export interface CostsContent {
     note: string;
     shotAlt: string;
   };
-  cta: { title: string; lead: string; energy: string; ledger: string; docs: string };
+  work: { eyebrow: string; title: string; lead: string; steps: CostsCard[] };
+  cta: { title: string; lead: string; contact: string; energy: string; ledger: string; docs: string };
 }

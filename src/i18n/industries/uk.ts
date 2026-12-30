@@ -10,23 +10,23 @@ export const uk: IndustriesContent = {
       text: "За оцінками галузі, більшість машин на виробництвах досі не має жодного зв'язку з цифровим світом. Rasbora не вимагає їх міняти: датчики струму, тиску, температури й вузол за кілька євро поруч з машиною дають їй стан, журнал, тривоги й керування - верстат 1990-х працює в одній системі з новим.",
       links: [
         { label: "Ваше обладнання", to: "/your-equipment/" },
-        { label: "Вузли STM32", to: "/hardware/stm32/" },
+        { label: "Приклад: компресор 15 кВт", to: "/your-equipment/#example" },
       ],
     },
     {
       title: "Зводить обладнання різних виробників і стандартів в одну систему",
       text: "Modbus, CAN, MQTT, власні протоколи, зовнішні сервіси - кожен пристрій заходить через один шлюз і стає частиною однієї моделі об'єкта. Компресор одного виробника, інвертор іншого й датчики третього керуються з одного місця за одними правилами.",
       links: [
-        { label: "Інтеграції", to: "/integrations/" },
-        { label: "Платформа", to: "/platform/" },
+        { label: "Шини й протоколи", to: "/protocols/" },
+        { label: "Усі шини в одній моделі", to: "/architectures/controller/#star" },
       ],
     },
     {
       title: "Будує автоматизацію з нуля",
       text: "Від вузла STM32 чи ESP32 за кілька євро до промислового сервера - один стек від прошивки до інтерфейсу. Систему можна зібрати й перевірити на симуляторі ще до того, як куплено перший датчик, а потім перемкнути частину за частиною на справжнє залізо.",
       links: [
-        { label: "Обладнання", to: "/solutions/#hardware" },
-        { label: "Raspberry Pi або сервер", to: "/hardware/raspberry-pi/" },
+        { label: "Блок керування", to: "/hardware/control-unit/" },
+        { label: "З чого почати інженеру", to: "/engineers/#start" },
       ],
     },
     {
@@ -34,6 +34,7 @@ export const uk: IndustriesContent = {
       text: "Плани на добу вперед за цінами й прогнозом погоди, стратегії для різних типів днів, вибір за найсхожішими днями з історії - і Ledger, який щодня показує в грошах, що це дало.",
       links: [
         { label: "Як зменшуються витрати", to: "/solutions/energy-costs/" },
+        { label: "Вчиться на власних даних", to: "/learning-from-data/" },
         { label: "Енергетика в демо", to: "demo:energy" },
       ],
     },
@@ -41,7 +42,7 @@ export const uk: IndustriesContent = {
       title: "Використовує ШІ - у межах, які задаєте ви",
       text: "Асистент пояснює, перевіряє, планує й пропонує зміни - для всієї системи або для одного пакета. Для кожної області людина вирішує сама: лише читання, кожна зміна з підтвердженням чи самостійні дії з журналом. Через MCP ті самі інструменти доступні вашим власним агентам.",
       links: [
-        { label: "Можливості", to: "/capabilities/" },
+        { label: "ШІ під контролем", to: "/ai-control/" },
         { label: "ШІ-асистент у демо", to: "demo:ai" },
       ],
     },
@@ -50,7 +51,7 @@ export const uk: IndustriesContent = {
       text: "Будівля - поверх - кімната - пристрій, парк об'єктів в одному інтерфейсі, ролі й права на кожен об'єкт. Безпека живе на рівні вузла: поплавець зупиняє помпу навіть без зв'язку з сервером, а сервер бачить, що сталося.",
       links: [
         { label: "Вузол і його прошивка", to: "/platform/#node" },
-        { label: "Чому Rasbora", to: "/why/" },
+        { label: "Права людей і програм", to: "/architectures/network-security/#rights" },
       ],
     },
   ],
@@ -70,6 +71,7 @@ export const uk: IndustriesContent = {
       ],
       links: [
         { label: "Як зменшуються витрати", to: "/solutions/energy-costs/" },
+        { label: "Калькулятор: панелі й батареї", to: "/energy-sizing/#calculator" },
         { label: "Енергетика в демо", to: "demo:energy" },
       ],
       image: "Діорама: два вітряки, сонячні панелі, будинок і три батареї, графік цін на табличці; від кожного - тонкий промінь до шафи Rasbora.",
@@ -84,8 +86,9 @@ export const uk: IndustriesContent = {
         "Енергія за тарифом: важкі операції - у дешеві години",
       ],
       links: [
+        { label: "Цех, що працює в демо", to: "/solutions/factory/" },
+        { label: "Порахувати окупність", to: "/solutions/factory/economics/#calculator" },
         { label: "Ваше обладнання", to: "/your-equipment/" },
-        { label: "Інтеграції", to: "/integrations/" },
       ],
       image: "Цех: старий токарний верстат і компресор, на кожному - маленький вузол, промені до шафи Rasbora; оператор у касці.",
     },
@@ -99,8 +102,8 @@ export const uk: IndustriesContent = {
         "Опалення як частина енергетики: одна система бачить і тепло, і струм",
       ],
       links: [
+        { label: "Калькулятор опалення", to: "/heating-planning/#calculator" },
         { label: "Опалення в демо", to: "demo:heating" },
-        { label: "Як зменшуються витрати", to: "/solutions/energy-costs/" },
       ],
       image: "Будівля в розрізі: два поверхи, на кожному радіатор і лічильник, унизу буферний бак, теплі й холодні труби вздовж стіни, надворі теплова помпа, промені до шафи Rasbora.",
     },
@@ -114,8 +117,8 @@ export const uk: IndustriesContent = {
         "ШІ помічає камеру, яка почала гірше тримати холод, до аварії",
       ],
       links: [
-        { label: "Платформа", to: "/platform/" },
-        { label: "Можливості", to: "/capabilities/" },
+        { label: "Життя тривоги", to: "/engineers/data-flow/#alarm" },
+        { label: "Працює без інтернету", to: "/architectures/standalone/#internet" },
       ],
       image: "Холодильний склад: чотири камери з інеєм на дверях, одні двері підсвічені жовтим, два зовнішні блоки, графік температур на табличці; оператор.",
     },
@@ -129,8 +132,8 @@ export const uk: IndustriesContent = {
         "Багато об'єктів - один інтерфейс з правами для кожного майданчика",
       ],
       links: [
-        { label: "Інтеграції", to: "/integrations/" },
-        { label: "Вузли ESP32", to: "/hardware/esp32/" },
+        { label: "Усі шини в одній моделі", to: "/architectures/controller/#star" },
+        { label: "Кілька об'єктів разом", to: "/architectures/multisite/" },
       ],
       image: "Склад: стелажі з палетами, навантажувач на зарядці, яскрава й тьмяна лампи, сонячні панелі на задній стіні над рулонними воротами, промені до шафи Rasbora.",
     },
@@ -145,7 +148,7 @@ export const uk: IndustriesContent = {
       ],
       links: [
         { label: "Повільні процеси", to: "/solutions/slow-processes/" },
-        { label: "Вузли ESP32", to: "/hardware/esp32/" },
+        { label: "Вчиться на власних даних", to: "/learning-from-data/" },
       ],
       image: "Теплиця поруч із полем у рядах, над ним дрон із камерою, три вулики, маленькі сонячні датчики в ґрунті, промені до шафи Rasbora.",
     },
@@ -160,7 +163,7 @@ export const uk: IndustriesContent = {
       ],
       links: [
         { label: "Вузол і його прошивка", to: "/platform/#node" },
-        { label: "Вузли STM32", to: "/hardware/stm32/" },
+        { label: "Що лишити вузлу й PLC", to: "/architectures/controller/#levels" },
       ],
       image: "Помпова станція: резервуар із рівнеміром, дві помпи з трубами, манометри на виходах, промені до шафи Rasbora.",
     },
@@ -174,8 +177,8 @@ export const uk: IndustriesContent = {
         "ШІ стежить за кривими й пояснює відхилення",
       ],
       links: [
-        { label: "Можливості", to: "/capabilities/" },
-        { label: "Платформа", to: "/platform/" },
+        { label: "Шлях команди крок за кроком", to: "/engineers/data-flow/#command" },
+        { label: "Права людей і програм", to: "/architectures/network-security/#rights" },
       ],
       image: "Три ферментаційні ємності з нержавійки, лабораторний стіл із колбами й екраном із кривими, оператор; промені до шафи Rasbora.",
     },
@@ -190,6 +193,7 @@ export const uk: IndustriesContent = {
       ],
       links: [
         { label: "Автоматизація акваріумних систем", to: "/solutions/aquarium/" },
+        { label: "Акваріум, що рік працює сам", to: "/solutions/aquarium/autonomy/" },
         { label: "Акваріум у демо", to: "demo:aquarium" },
       ],
       image: "Травник із рибами й лампою, поруч балон CO2 і пляшки добрив, промені до шафи Rasbora.",

@@ -193,7 +193,7 @@ export const en: ProtocolsContent = {
       ],
       links: [
         { label: "The Communication page in the guide", to: "/docs/platform/devices/communication/" },
-        { label: "All buses and protocols", to: "/protocols/" },
+        { label: "An example: a 15 kW compressor", to: "/your-equipment/#example" },
       ],
     },
     sourcesTitle: "Sources",
@@ -304,7 +304,7 @@ export const en: ProtocolsContent = {
       ],
       links: [
         { label: "The Communication page in the guide", to: "/docs/platform/devices/communication/" },
-        { label: "All buses and protocols", to: "/protocols/" },
+        { label: "Several sites together", to: "/architectures/multisite/" },
       ],
     },
     sourcesTitle: "Sources",
@@ -408,7 +408,7 @@ export const en: ProtocolsContent = {
       ],
       links: [
         { label: "The Communication page in the guide", to: "/docs/platform/devices/communication/" },
-        { label: "All buses and protocols", to: "/protocols/" },
+        { label: "A node under SCADA or MES", to: "/architectures/supervised/" },
       ],
     },
     sourcesTitle: "Sources",
@@ -538,7 +538,7 @@ export const en: ProtocolsContent = {
       ],
       links: [
         { label: "The Communication page in the guide", to: "/docs/platform/devices/communication/" },
-        { label: "All buses and protocols", to: "/protocols/" },
+        { label: "All buses in one model", to: "/architectures/controller/#star" },
       ],
     },
     sourcesTitle: "Sources",

@@ -1,7 +1,7 @@
 import type { EngineersContent } from "./types";
 
 export const de: EngineersContent = {
-  seoTitle: "Für Ingenieure: Repositories, Build, Pakete, Code - Rasbora",
+  seoTitle: "Für Ingenieure: Repositories, Build, Pakete, Code",
   description: "Wie ein Rasbora-Projekt innen aufgebaut ist: Repositories, Bau der Container, Aufbau eines Pakets, fertige Methoden, Codebeispiele und die ersten Befehle.",
   short: "Repositories, Build, Pakete, Codebeispiele und die ersten Befehle",
   hero: {

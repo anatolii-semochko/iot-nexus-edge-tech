@@ -1,7 +1,7 @@
 import type { SizingContent } from "./types";
 
 export const es: SizingContent = {
-  seoTitle: "Cuántos paneles, aerogeneradores y baterías: calculadora",
+  seoTitle: "Calculadora: paneles, aerogeneradores y baterías",
   description: "Calcule su sistema de energía con un año real de precios, sol y viento: red, paneles, aerogeneradores, baterías y consumo. Vea hasta dónde compensa ampliar.",
   hero: {
     eyebrow: "Dimensionar la energía",

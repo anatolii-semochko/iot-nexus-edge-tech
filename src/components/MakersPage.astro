@@ -1,6 +1,7 @@
 ---
 // The equipment makers' page as the presentation (2026-12-27, the user) - texts in src/i18n/aquarium/makers.ts. The
 // anchors (#device, #control, #line, #ai, #build) are linked from letters and the PDF - keep them.
+import { cardAlt } from "../i18n/cardAlts";
 import { Image } from "astro:assets";
 import { makersLinks } from "../lib/deckLinks";
 import type { Locale } from "../i18n/config";
@@ -64,7 +65,7 @@ const shot = "/docs-screens/ai-panel-light.webp";
     <div class="solutions">
       {c.solutions.cards.map((x, i) => (
         <a class="card solution" href={L.solutions[i]}>
-          <Image src={SOLUTIONS[i].pic} alt="" widths={[400, 800, 1200]} sizes={SOLUTIONS[i].pic === tanks ? "1000px" : "(max-width: 900px) 92vw, 400px"} class:list={["sol-pic", SOLUTIONS[i].fit]} />
+          <Image src={SOLUTIONS[i].pic} alt={cardAlt(locale, SOLUTIONS[i].pic)} widths={[400, 800, 1200]} sizes={SOLUTIONS[i].pic === tanks ? "1000px" : "(max-width: 900px) 92vw, 400px"} class:list={["sol-pic", SOLUTIONS[i].fit]} />
           <h3>{i + 1}. {x.title}</h3>
           <p>{x.text}</p>
         </a>
@@ -80,7 +81,7 @@ const shot = "/docs-screens/ai-panel-light.webp";
     <div class="two">
       {c.device.cards.map((x, i) => (
         <a class="card row" href={L.device[i]}>
-          <Image src={DEVICE[i]} alt="" widths={[260, 520]} sizes="260px" class="row-pic" />
+          <Image src={DEVICE[i]} alt={cardAlt(locale, DEVICE[i])} widths={[260, 520]} sizes="260px" class="row-pic" />
           <span class="body"><h3>{x.title}</h3><p>{x.text}</p><span class="more">{x.more}</span></span>
         </a>
       ))}
@@ -96,7 +97,7 @@ const shot = "/docs-screens/ai-panel-light.webp";
       <div class="tanks">
         {TANKS.map((x, i) => (
           <a class="tank" href={L.tanks[i]}>
-            <Image src={x.pic} alt="" class="wide-img" />
+            <Image src={x.pic} alt={cardAlt(locale, x.pic)} class="wide-img" />
             <span class="tank-name">{x.name}</span>
             <span class="tank-text">{c.control.tanks[i]}</span>
           </a>
@@ -113,7 +114,7 @@ const shot = "/docs-screens/ai-panel-light.webp";
 <section id="architecture" class="dark section">
   <div class="wide stack">
     <div class="head"><div class="eyebrow">{c.architecture.eyebrow}</div><h2>{c.architecture.title}</h2><p class="lead">{c.architecture.lead}</p></div>
-    <ArchitectureScheme c={c.architecture} link={L.addDevice} />
+    <ArchitectureScheme locale={locale} c={c.architecture} link={L.addDevice} />
   </div>
 </section>
 

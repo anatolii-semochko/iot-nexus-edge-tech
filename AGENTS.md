@@ -797,7 +797,8 @@ card goes to the page.
   guide, the services, the calibrations (28 pages); a link at a page's end that repeated the pager was removed. On
   a phone the side list comes after the article; the system page's part cards two in a row, a full scheme's
   legend in two columns; the CO2 station calculator's scheme fits the width. The large pictures' alt texts - one
-  dictionary `i18n/picAlts.ts` (four languages; thumbnails in cards with a title beside them keep alt=""). SEO
+  dictionary `i18n/picAlts.ts` (four languages; the pictures in cards - `i18n/cardAlts.ts` by the file's name, a missing one stops the build; only the flags
+  keep alt=""); the titles for the search of pages with a one-word name - `i18n/seoTitles.ts`. SEO
   before indexing: the makers' page's head title `partners.seoTitle`, the legal pages' own descriptions
   (`views/Legal.astro`).
 - Second round (2026-11-01): the calibration pages (`calibration`,
@@ -913,6 +914,9 @@ log), the chart `lib/sizing-chart.ts` (the same string at the build and in the b
 batteries, the 37 m turbines, the fixed price) - check them. Linked from `/learning-from-data/#check`, the block-links, llms.txt.
 
 ## The block-links (`components/LinkBlocks.astro`, 2026-12-29)
+
+What to link to - `../ne-development/link-map.md` (the pages and anchors by topic and value): the most exact anchor, our own pages
+before the guide, at most three blocks in a row (2026-12-30: 12 more keys, on every topic page).
 
 The topic pages (protocols, architectures, AI control, learning, the two calculators) are offered by block-links with an
 icon where a text leads to them - the footer's Product column stays at four links (no longer than its neighbours). Texts and

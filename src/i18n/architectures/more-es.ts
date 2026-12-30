@@ -99,7 +99,7 @@ export const moreEs: ArchMore = {
       links: [
         { label: "La demo en vivo", to: "/demo/" },
         { label: "OPC UA", to: "/protocols/opcua/" },
-        { label: "Comunicación en la guía", to: "/docs/platform/devices/communication/" },
+        { label: "Qué va por cada canal", to: "/engineers/data-flow/#channels" },
       ],
     },
     sourcesTitle: "Fuentes",

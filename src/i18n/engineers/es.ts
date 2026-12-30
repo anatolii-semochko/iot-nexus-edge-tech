@@ -1,7 +1,7 @@
 import type { EngineersContent } from "./types";
 
 export const es: EngineersContent = {
-  seoTitle: "Para ingenieros: repositorios, compilación y código - Rasbora",
+  seoTitle: "Para ingenieros: repositorios, compilación y código",
   description: "Cómo es por dentro un proyecto de Rasbora: los repositorios, la compilación de los contenedores, un paquete, los métodos listos, ejemplos de código y los primeros comandos.",
   short: "Repositorios, compilación, paquetes, ejemplos de código y primeros comandos",
   hero: {

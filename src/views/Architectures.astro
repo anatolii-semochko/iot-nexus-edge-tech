@@ -3,6 +3,7 @@
 // implemented / possible / planned, a row with its own page is a link as a whole), four sizes of a system from a room
 // to a plant, the network and security page. Before them (2026-12-29, the user) - what an engineer checks first: the system's scheme,
 // six properties, the failures, the figures; at the end - an integrator's first steps (hub-extra.ts). Texts - src/i18n/architectures/.
+import { cardAlt } from "../i18n/cardAlts";
 import { Image } from "astro:assets";
 import LinkBlocks from "../components/LinkBlocks.astro";
 import Site from "../layouts/Site.astro";
@@ -32,7 +33,7 @@ const PROPERTIES: [PropertyKey, string][] = [
   ["model", "/protocols/"],
   ["command", "/architectures/controller/#command"],
   ["node", "/platform/#node"],
-  ["extend", "/docs/extending/"],
+  ["extend", "/engineers/#package"],
   ["simulate", "/platform/#node-twin"],
   ["open", "/architectures/gateway/"],
 ];
@@ -71,7 +72,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
       <Image src={layersPic} alt={x.system.alt} widths={[560, 1120]} sizes="(max-width: 700px) 92vw, 640px" class="scene layers" />
       <div class="mid"><SystemStack labels={x.system.labels} /></div>
       <p class="plain">{x.system.note}</p>
-      <a class="more" href={go("/platform/#flow")}>{x.system.more} &rarr;</a>
+      <a class="more" href={go("/engineers/data-flow/")}>{x.system.more} &rarr;</a>
     </div>
   </section>
   <section id="properties" class="blueprint section top">
@@ -175,7 +176,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   <section id="security" class="section top">
     <div class="wrap stack">
       <a class="role link wide" href={go(c.security.link.to)}>
-        <Image src={securityPic} alt="" widths={[200, 400]} sizes="200px" class="sec-pic" />
+        <Image src={securityPic} alt={cardAlt(locale, securityPic)} widths={[200, 400]} sizes="200px" class="sec-pic" />
         <span class="role-text">
           <span class="eyebrow">{c.security.eyebrow}</span>
           <strong class="big">{c.security.title}</strong>

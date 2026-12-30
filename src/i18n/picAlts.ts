@@ -1,5 +1,5 @@
 // The large pictures' descriptions (alt) on the site's pages (2026-12-13: Bing flagged them as missing alt - they
-// carry content, unlike the thumbnails in cards with a title beside them, which keep alt=""). uk / de / es written
+// carry content; the pictures in cards - cardAlts.ts). uk / de / es written
 // as originals. Keys: the picture's file name (the islands, the cost and slow-process scenes) or "zone-<key>" for
 // the metal shop's zones.
 import type { Locale } from "./config";

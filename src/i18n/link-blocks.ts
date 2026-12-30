@@ -18,10 +18,22 @@ export const LINK_BLOCKS = {
   heating: "/heating-planning/",
   processes: "/processes/",
   engineers: "/engineers/",
+  dataflow: "/engineers/data-flow/",
+  standalone: "/architectures/standalone/",
+  security: "/architectures/network-security/",
+  controller: "/architectures/controller/",
+  factory: "/solutions/factory/",
+  economics: "/solutions/factory/economics/#calculator",
+  costs: "/solutions/energy-costs/",
+  slow: "/solutions/slow-processes/",
+  equipment: "/your-equipment/",
+  unit: "/hardware/control-unit/",
+  dose: "/solutions/aquarium/light-dose/",
+  autonomy: "/solutions/aquarium/autonomy/",
 } as const;
 export type LinkBlock = keyof typeof LINK_BLOCKS;
 
-const TEXTS: Record<Locale, Record<Exclude<LinkBlock, "engineers">, string>> = {
+const TEXTS: Record<Locale, Record<Exclude<LinkBlock, "engineers" | OwnTitle>, string>> = {
   uk: {
     protocols: "Modbus, CANopen, MQTT, OPC UA: що підключити і як",
     architectures: "Де стоїть Rasbora: сама, поруч із PLC чи під SCADA",
@@ -60,7 +72,89 @@ const TEXTS: Record<Locale, Record<Exclude<LinkBlock, "engineers">, string>> = {
   },
 };
 
+// [title, line] by language (2026-12-30: the pages worth reading next, wherever a text touches their subject)
+type OwnTitle = "dataflow" | "standalone" | "security" | "controller" | "factory" | "economics" | "costs" | "slow" | "equipment" | "unit" | "dose" | "autonomy";
+const PAGES: Record<OwnTitle, Record<Locale, [string, string]>> = {
+  dataflow: {
+    uk: ["Обмін даними", "Шість схем: хто, що й кому передає всередині системи"],
+    en: ["Data exchange", "Six schemes: who passes what to whom inside the system"],
+    de: ["Datenaustausch", "Sechs Schemata: wer im System wem was übergibt"],
+    es: ["Intercambio de datos", "Seis esquemas: quién pasa qué a quién dentro del sistema"],
+  },
+  standalone: {
+    uk: ["Автономний об'єкт", "Що працює без інтернету і хто за цим стежить"],
+    en: ["A standalone site", "What works without the internet and who watches over it"],
+    de: ["Autarke Anlage", "Was ohne Internet läuft und wer darauf achtet"],
+    es: ["Instalación autónoma", "Qué funciona sin internet y quién lo vigila"],
+  },
+  security: {
+    uk: ["Мережа і безпека", "Зони, порти, права і віддалений доступ"],
+    en: ["Network and security", "Zones, ports, rights and remote access"],
+    de: ["Netzwerk und Sicherheit", "Zonen, Ports, Rechte und Fernzugriff"],
+    es: ["Red y seguridad", "Zonas, puertos, permisos y acceso remoto"],
+  },
+  controller: {
+    uk: ["Центр керування", "Як система працює поруч із PLC і хто за що відповідає"],
+    en: ["The control centre", "How the system works beside a PLC and who answers for what"],
+    de: ["Leitzentrale", "Wie das System neben einer SPS arbeitet und wer wofür zuständig ist"],
+    es: ["Centro de control", "Cómo trabaja el sistema junto a un PLC y quién responde de qué"],
+  },
+  factory: {
+    uk: ["Фабрика", "Металообробний цех у демо: хто що робить і де чекає"],
+    en: ["The factory", "A metal shop in the demo: who does what and who waits"],
+    de: ["Fabrik", "Eine Metallwerkstatt in der Demo: wer was tut und wer wartet"],
+    es: ["Fábrica", "Un taller de metal en la demo: quién hace qué y quién espera"],
+  },
+  economics: {
+    uk: ["Окупність автоматизації", "Калькулятор: скільки годин звільниться і коли повернуться гроші"],
+    en: ["Automation payback", "Calculator: the hours freed and when the money comes back"],
+    de: ["Amortisation der Automatisierung", "Rechner: wie viele Stunden frei werden und wann sich das Geld lohnt"],
+    es: ["Amortización de la automatización", "Calculadora: cuántas horas se liberan y cuándo vuelve el dinero"],
+  },
+  costs: {
+    uk: ["Витрати на енергію", "Стратегії на кожен день і економія, порахована в грошах"],
+    en: ["Energy costs", "A strategy for each day and the savings counted in money"],
+    de: ["Energiekosten", "Eine Strategie für jeden Tag und die Ersparnis in Geld"],
+    es: ["Costes de energía", "Una estrategia para cada día y el ahorro contado en dinero"],
+  },
+  slow: {
+    uk: ["Повільні процеси", "Коли результат видно за тижні: камера, ШІ й обережні кроки"],
+    en: ["Slow processes", "When the result shows in weeks: a camera, the AI and careful steps"],
+    de: ["Langsame Prozesse", "Wenn sich das Ergebnis erst nach Wochen zeigt: Kamera, KI, kleine Schritte"],
+    es: ["Procesos lentos", "Cuando el resultado se ve en semanas: cámara, IA y pasos prudentes"],
+  },
+  equipment: {
+    uk: ["Ваше обладнання", "Купити нове чи дати старій машині нове керування"],
+    en: ["Your equipment", "Buy a new machine or give the old one new control"],
+    de: ["Ihre Maschinen", "Neu kaufen oder der alten Maschine eine neue Steuerung geben"],
+    es: ["Su equipo", "Comprar una máquina nueva o dar a la vieja un control nuevo"],
+  },
+  unit: {
+    uk: ["Блок керування", "Raspberry Pi з живленням 24 В, сторожем і CAN на одній платі"],
+    en: ["The control unit", "A Raspberry Pi with 24 V power, a watchdog and CAN on one board"],
+    de: ["Steuereinheit", "Raspberry Pi mit 24 V, Watchdog und CAN auf einer Platine"],
+    es: ["Unidad de control", "Raspberry Pi con 24 V, watchdog y CAN en una placa"],
+  },
+  dose: {
+    uk: ["Світло як доза", "Чому для рослин рахують Wh на добу, а не відсотки"],
+    en: ["Light as a dose", "Why plants need Wh per day, not percent"],
+    de: ["Licht als Dosis", "Warum für Pflanzen Wh pro Tag zählen und nicht Prozent"],
+    es: ["La luz como dosis", "Por qué a las plantas se les cuentan Wh al día y no porcentajes"],
+  },
+  autonomy: {
+    uk: ["Рік без рутини", "Акваріум, що сам живе рік: вода, добрива, CO2"],
+    en: ["A year without routine", "A tank that lives a year by itself: water, fertilizers, CO2"],
+    de: ["Ein Jahr ohne Routine", "Ein Aquarium, das ein Jahr allein lebt: Wasser, Dünger, CO2"],
+    es: ["Un año sin rutina", "Un acuario que vive un año solo: agua, abonos, CO2"],
+  },
+};
+
 export function linkBlock(locale: Locale, key: LinkBlock): { title: string; text: string; to: string } {
+  if (key in PAGES) {
+    const [title, text] = PAGES[key as OwnTitle][locale];
+    return { title, text, to: LINK_BLOCKS[key] };
+  }
+  const own = key as Exclude<LinkBlock, OwnTitle>;
   const nav = t(locale).nav;
   const title = {
     protocols: () => nav.protocols,
@@ -71,6 +165,9 @@ export function linkBlock(locale: Locale, key: LinkBlock): { title: string; text
     heating: () => heating(locale).hero.eyebrow,
     processes: () => processes(locale).hero.eyebrow,
     engineers: () => engineers(locale).hero.eyebrow,
-  }[key]();
-  return { title, text: key === "engineers" ? engineers(locale).short : TEXTS[locale][key], to: LINK_BLOCKS[key] };
+  }[own]();
+  return { title, text: own === "engineers" ? engineers(locale).short : TEXTS[locale][own], to: LINK_BLOCKS[key] };
 }
+
+/** All of them in a language - for scripts/check-lang.mjs. */
+export const linkBlocks = (locale: Locale) => (Object.keys(LINK_BLOCKS) as LinkBlock[]).map((k) => linkBlock(locale, k));

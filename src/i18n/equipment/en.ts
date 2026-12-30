@@ -123,7 +123,7 @@ export const en: EquipmentContent = {
     title: "The same core, in the live demo",
     cards: [
       { title: "Energy", text: "Solar, wind, batteries and the grid by prices - a month that cost half.", to: "/solutions/energy-costs/" },
-      { title: "Heating", text: "Heat pumps and storage for a house and an office, by weather and tariffs.", to: "/docs/modules/heating/" },
+      { title: "Heating", text: "Heat pumps and storage for a house and an office, by weather and tariffs.", to: "/heating-planning/" },
       { title: "Aquariums", text: "Light by Wh per day, CO2 by pH, dosing - a tank that runs for months.", to: "/solutions/aquarium/" },
       { title: "Slow processes", text: "Beehives, vertical farms, painting lines - where results show weeks later.", to: "/solutions/slow-processes/" },
     ],

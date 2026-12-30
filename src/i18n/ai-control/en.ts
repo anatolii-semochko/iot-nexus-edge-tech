@@ -1,7 +1,7 @@
 import type { AiControlContent } from "./index";
 
 export const en: AiControlContent = {
-  seoTitle: "AI under control: how Rasbora limits what the assistant can do to equipment",
+  seoTitle: "AI under control: limits on access to equipment",
   description: "The AI proposes, the system checks, a person decides. Seven layers between the assistant and a valve: roles, Off / Confirm / Auto, proposals that expire, value limits, manual control, a fail-safe node, the log.",
   hero: {
     eyebrow: "AI under control",
@@ -42,7 +42,7 @@ export const en: AiControlContent = {
           "Whatever the AI reads is data, not orders: that is how it is instructed, and the other layers hold if it forgets",
         ],
         alt: "The AI's request goes to a check with a shield and only from there to a compressor and an aquarium; the line to a boiler under a dark dome with a padlock is stopped",
-        more: "The assistant's access",
+        more: "Rights of people and programs",
       },
       {
         id: "levels",
@@ -100,7 +100,7 @@ export const en: AiControlContent = {
           "A node that has restarted gets the current value at once, not the old one",
         ],
         alt: "A person holding the lever of a cabinet marked MANUAL, the AI waiting behind a barrier",
-        more: "How control works",
+        more: "A command's way, step by step",
       },
       {
         id: "valve",

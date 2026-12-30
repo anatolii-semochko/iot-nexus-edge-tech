@@ -1,6 +1,7 @@
 ---
 // The live demo - what it is, and the ways in: each place of the demo opened in the role that shows it
 // (2026-12-12: the page had no way in from the site - linked from the footer and the home's demo card now).
+import LinkBlocks from "../components/LinkBlocks.astro";
 import Site from "../layouts/Site.astro";
 import { demoLink, type DemoTargetKey } from "../lib/demo";
 import type { Locale } from "../i18n/config";
@@ -34,6 +35,7 @@ const demoUrl = demoLink(locale);
           </a>
         ))}
       </div>
+      <LinkBlocks locale={locale} keys={["costs", "factory", "autonomy"]} />
     </div>
   </section>
 </Site>

@@ -64,7 +64,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
           </div>
         ))}
       </div>
-      <LinkBlocks locale={locale} keys={["architectures"]} />
+      <LinkBlocks locale={locale} keys={["architectures", "economics"]} />
     </div>
   </section>
 
@@ -92,7 +92,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         {repoUrl && <a class="btn btn-primary" href={repoUrl}>{c.extend.repo}</a>}
         <a class="btn btn-outline" href={go("/library/")}>{c.extend.library}</a>
       </div>
-      <LinkBlocks locale={locale} keys={["engineers"]} />
+      <LinkBlocks locale={locale} keys={["engineers", "dataflow"]} />
     </div>
   </section>
 

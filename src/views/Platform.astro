@@ -39,7 +39,7 @@ const platPic = (name: string) => platPics[`../assets/platform/plat-${name}.webp
 const hw = hardware(locale);
 const n = p.node;
 // the topic pages under a layer they belong to
-const BLOCKS: Record<string, LinkBlock[] | undefined> = { gateway: ["protocols", "architectures"], processes: ["learning", "energy", "heating"], people: ["ai"] };
+const BLOCKS: Record<string, LinkBlock[] | undefined> = { gateway: ["protocols", "architectures"], processes: ["learning", "energy", "heating"], people: ["ai"], bus: ["dataflow"], operations: ["standalone", "security"] };
 ---
 <Site locale={locale} path="/platform/" title={p.title} description={pf.lead} ogImage={busPic}>
   <section class="dark page-hero">

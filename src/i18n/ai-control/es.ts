@@ -1,7 +1,7 @@
 import type { AiControlContent } from "./index";
 
 export const es: AiControlContent = {
-  seoTitle: "IA bajo control: cómo limita Rasbora el acceso del asistente a los equipos",
+  seoTitle: "IA bajo control: límites de acceso a los equipos",
   description: "La IA propone, el sistema comprueba, una persona decide. Siete niveles entre el asistente y una válvula: roles, Off / Confirm / Auto, propuestas que caducan, límites de valores, control manual, nodo seguro, registro.",
   hero: {
     eyebrow: "IA bajo control",
@@ -42,7 +42,7 @@ export const es: AiControlContent = {
           "Lo que la IA lee son datos, no órdenes: así está instruida, y si lo olvida, los demás niveles siguen ahí",
         ],
         alt: "La petición de la IA llega a un control con un escudo y solo desde ahí a un compresor y a un acuario; la línea hacia la caldera, bajo una cúpula oscura con candado, está cortada",
-        more: "El acceso del asistente",
+        more: "Permisos de personas y programas",
       },
       {
         id: "levels",
@@ -100,7 +100,7 @@ export const es: AiControlContent = {
           "Un nodo que se ha reiniciado recibe enseguida el valor vigente, no el antiguo",
         ],
         alt: "Una persona sujeta la palanca de un armario con el rótulo MANUAL y la IA espera tras una barrera",
-        more: "Cómo funciona el control",
+        more: "El camino de una orden, paso a paso",
       },
       {
         id: "valve",

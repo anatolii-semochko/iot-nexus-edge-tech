@@ -2,6 +2,7 @@
 // The audience pages as a compact row on the home page, right under "What Rasbora is" (2026-12-29, the user: the big
 // ones at its top outweighed the platform itself, low on the page nobody reached them): the owners of equipment first,
 // then the makers, the renovators and the integrators.
+import { cardAlt } from "../i18n/cardAlts";
 import { Image } from "astro:assets";
 import { localizePath, type Locale } from "../i18n/config";
 import { companies } from "../i18n/companies";
@@ -27,7 +28,7 @@ const cards = [
   <div class="companies">
     {cards.map((x) => (
       <a class="card company" href={localizePath(x.to, locale)}>
-        <Image src={x.pic} alt="" widths={[280, 560]} sizes="(max-width: 560px) 40vw, 280px" class="company-pic" />
+        <Image src={x.pic} alt={cardAlt(locale, x.pic)} widths={[280, 560]} sizes="(max-width: 560px) 40vw, 280px" class="company-pic" />
         <span class="company-text"><h3>{x.title}</h3><p>{x.text}</p></span>
       </a>
     ))}

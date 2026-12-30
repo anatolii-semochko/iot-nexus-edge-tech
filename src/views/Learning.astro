@@ -16,12 +16,12 @@ const PICS = import.meta.glob<{ default: ImageMetadata }>("../assets/pictures/le
 const pics = Object.fromEntries(Object.entries(PICS).map(([file, m]) => [file.split("/").pop()!.replace(".webp", ""), m.default]));
 const LINKS: Record<LearningStepId, string> = {
   record: "/docs/platform/logs/logs/",
-  forecast: "/docs/modules/energy/ledger/",
+  forecast: "/solutions/energy-costs/#factors",
   review: "/docs/modules/energy/ledger/",
   notes: "/docs/modules/energy/",
   similar: "/docs/modules/energy/strategies/",
-  plan: "/docs/modules/energy/strategies/",
+  plan: "/solutions/energy-costs/#strategies",
   reads: "/ai-control/",
 };
 ---
-<StepsPage locale={locale} path="/learning-from-data/" content={learning(locale)} hero={hero} pics={pics} links={LINKS} docs="/docs/modules/energy/ledger/" sources={LEARNING_SOURCES} related={["heating", "ai"]} />
+<StepsPage locale={locale} path="/learning-from-data/" content={learning(locale)} hero={hero} pics={pics} links={LINKS} docs="/docs/modules/energy/ledger/" sources={LEARNING_SOURCES} related={["costs", "heating", "ai"]} />

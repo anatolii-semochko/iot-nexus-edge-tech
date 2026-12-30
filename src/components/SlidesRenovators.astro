@@ -53,7 +53,7 @@ const MACHINES = [compressor, boilers, pumps, dryer, moulding, line];
   <p class="quote">{c.machines.note}</p>
 </Slide>
 <Slide n={6} dark title={c.architecture.title} link={`${page}#architecture`}>
-  <div class="scheme-fit big"><ArchitectureScheme c={c.architecture} link={abs(L.addDevice)} floors={RENOVATOR_FLOORS} /></div>
+  <div class="scheme-fit big"><ArchitectureScheme locale={locale} c={c.architecture} link={abs(L.addDevice)} floors={RENOVATOR_FLOORS} /></div>
 </Slide>
 <Slide n={7} eyebrow={c.ai.eyebrow} title={c.ai.title} lead={c.ai.lead} link={`${page}#ai`}>
   <div class="g4">{c.ai.cards.map((x) => <div class="box"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>

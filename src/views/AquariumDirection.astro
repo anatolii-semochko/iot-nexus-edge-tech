@@ -1,4 +1,7 @@
 ---
+import { cardAlt } from "../i18n/cardAlts";
+import LinkBlocks from "../components/LinkBlocks.astro";
+import type { LinkBlock } from "../i18n/link-blocks";
 import { sizeOf } from "../lib/shotSize";
 // One service of the aquarium (/solutions/aquarium/<slug>/) - what it does, equipment,
 // installation, configuration, calibration, maintenance, protection (src/i18n/aquarium/).
@@ -105,6 +108,17 @@ const itemLink = (to?: string) => {
 };
 // the CO2 station's chart and calculator labels in this language
 const co2Labels = CO2_STATION_LABELS[locale] ?? CO2_STATION_LABELS.en;
+// where an article's subject goes on outside the aquarium pages (2026-12-30)
+const NEXT: Record<string, LinkBlock[] | undefined> = {
+  system: ["unit", "processes"],
+  autonomy: ["standalone", "slow"],
+  "camera-and-nodes": ["ai", "slow"],
+  "light-setup": ["dose"],
+  "light-templates": ["dose"],
+  siesta: ["dose"],
+  light: ["dose"],
+  safety: ["ai", "dataflow"],
+};
 const headTitle = d.seoTitle
   ?? (`${d.title} - ${AQ_WORD[locale]} - Rasbora`.length <= 65 ? `${d.title} - ${AQ_WORD[locale]}` : d.title);
 ---
@@ -229,7 +243,7 @@ const headTitle = d.seoTitle
                 {sec.cards.map((c) => (
                   <li>
                     <a href={cardLink(c.page)}>
-                      <Image src={PICS[c.pic]} alt="" widths={[240, 480]} sizes="(max-width: 700px) 45vw, 200px" class="part-card-pic" />
+                      <Image src={PICS[c.pic]} alt={cardAlt(locale, PICS[c.pic])} widths={[240, 480]} sizes="(max-width: 700px) 45vw, 200px" class="part-card-pic" />
                       <span>{c.label}</span>
                       {c.text && <span class="part-card-text">{c.text}</span>}
                     </a>
@@ -260,6 +274,7 @@ const headTitle = d.seoTitle
         )}
         {d.docs && <p class="guide"><a class="title-link" href={go(d.docs)}>{a.directions.guide}</a></p>}
         {SLOW_PAGES.includes(slug) && <p class="guide"><a class="title-link" href={go("/solutions/slow-processes/")}>{slow(locale).title}</a></p>}
+        {NEXT[slug] && <LinkBlocks locale={locale} keys={NEXT[slug]!} />}
         {(prevPage || nextPage) && (
           <nav class="pager" aria-label={a.systemLabel}>
             {prevPage ? <a class="pager-link prev" rel="prev" href={page(prevPage.slug)}><span class="pager-hint">{a.directions.prev}</span><span class="pager-title">{prevPage.title}</span></a> : <span />}

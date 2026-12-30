@@ -136,7 +136,7 @@ export const de: PlatformContent = {
       alt: "Live-Ereignisse: Werte, Befehle und Meldungen in dem Moment, in dem sie geschehen",
       picture: { name: "bus", alt: "Der Ereignisring: Werte und Befehle laufen auf ihm um; ein Prozess, die Verlaufsdatenbank, die Protokolle und ein Bildschirm hören mit, ein Knoten am Bus speist ihn" },
       links: [
-        { label: "Kommunikation", to: "/docs/platform/devices/communication/" },
+        { label: "Was über welchen Kanal geht", to: "/engineers/data-flow/#channels" },
         { label: "Protokolle", to: "/docs/platform/logs/logs/" },
       ],
     },

@@ -15,6 +15,6 @@ interface Props {
 const { locale } = Astro.props;
 const c = sizing(locale);
 ---
-<CalcPage locale={locale} path="/energy-sizing/" c={c} hero={hero} second="/learning-from-data/" demo={{ target: "energy", label: t(locale).cta.demoEnergy }} related={["heating", "learning"]} sources={SIZING_SOURCES}>
+<CalcPage locale={locale} path="/energy-sizing/" c={c} hero={hero} second="/learning-from-data/" demo={{ target: "energy", label: t(locale).cta.demoEnergy }} related={["costs", "heating", "learning"]} sources={SIZING_SOURCES}>
   <EnergyCalc locale={locale} t={c.calc} />
 </CalcPage>

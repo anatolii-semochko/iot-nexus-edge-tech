@@ -266,7 +266,7 @@ export const de: ArchitecturesContent = {
       links: [
         { label: "Die Live-Demo", to: "/demo/" },
         { label: "OPC UA und die SPS", to: "/protocols/opcua/#plc" },
-        { label: "Kommunikation im Handbuch", to: "/docs/platform/devices/communication/" },
+        { label: "Der Weg eines Befehls, Schritt für Schritt", to: "/engineers/data-flow/#command" },
       ],
     },
     sourcesTitle: "Quellen",
@@ -382,7 +382,7 @@ export const de: ArchitecturesContent = {
       links: [
         { label: "MQTT und Sparkplug B", to: "/protocols/mqtt/" },
         { label: "OPC UA", to: "/protocols/opcua/" },
-        { label: "Kommunikation im Handbuch", to: "/docs/platform/devices/communication/" },
+        { label: "Was das übergeordnete System sieht", to: "/architectures/gateway/#maps" },
       ],
     },
     sourcesTitle: "Quellen",
@@ -513,8 +513,8 @@ export const de: ArchitecturesContent = {
       ],
       links: [
         { label: "Rollen im Handbuch", to: "/docs/platform/configuration/users/roles/" },
-        { label: "KI-Zugriffsstufen", to: "/docs/ai/access/" },
-        { label: "Architekturen", to: "/architectures/" },
+        { label: "KI unter Kontrolle", to: "/ai-control/" },
+        { label: "Der Weg eines Befehls, Schritt für Schritt", to: "/engineers/data-flow/#command" },
       ],
     },
     sourcesTitle: "Quellen",

@@ -2,6 +2,7 @@
 // For integrators and engineers (/engineers/, 2026-12-30, the user): the repositories, the build, a package, the sample code, the ready
 // methods, the daily work, the first steps. Texts - src/i18n/engineers/, the code and the commands - src/data/engineers.ts, the
 // schemes - components/engineers/, the pictures - src/assets/pictures/engineers/.
+import { cardAlt } from "../i18n/cardAlts";
 import { Image } from "astro:assets";
 import buildPic from "../assets/pictures/engineers/eng-build.webp";
 import dashPic from "../assets/pictures/engineers/eng-dash.webp";
@@ -108,7 +109,7 @@ const START: StartKey[] = ["clone", "create", "process", "run", "add"];
         ))}
       </ul>
       <a class="card flowlink" href={go("/engineers/data-flow/")}>
-        <Image src={flowPic} alt="" widths={[280, 560]} sizes="280px" class="flow-pic" />
+        <Image src={flowPic} alt={cardAlt(locale, flowPic)} widths={[280, 560]} sizes="280px" class="flow-pic" />
         <span class="flow-text"><strong>{c.layers.exchange}</strong><span>{flow.hero.lead}</span></span>
         <span aria-hidden="true" class="flow-go">&rarr;</span>
       </a>

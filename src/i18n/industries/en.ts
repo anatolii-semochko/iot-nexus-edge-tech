@@ -10,23 +10,23 @@ export const en: IndustriesContent = {
       text: "By industry estimates, most machines on factory floors still have no link to the digital world. Rasbora doesn't ask to replace them: current, pressure and temperature sensors and a node for a few euros beside the machine give it a state, a log, alarms and control - a 1990s machine tool runs in one system with a new one.",
       links: [
         { label: "Your equipment", to: "/your-equipment/" },
-        { label: "STM32 nodes", to: "/hardware/stm32/" },
+        { label: "An example: a 15 kW compressor", to: "/your-equipment/#example" },
       ],
     },
     {
       title: "It brings equipment of different makers and standards into one system",
       text: "Modbus, CAN, MQTT, proprietary protocols, outside services - every device comes in through one gateway and becomes part of one model of the site. One maker's compressor, another's inverter and a third's sensors are run from one place by the same rules.",
       links: [
-        { label: "Integrations", to: "/integrations/" },
-        { label: "Platform", to: "/platform/" },
+        { label: "Buses and protocols", to: "/protocols/" },
+        { label: "All buses in one model", to: "/architectures/controller/#star" },
       ],
     },
     {
       title: "It builds automation from scratch",
       text: "From an STM32 or ESP32 node for a few euros to an industrial server - one stack from the firmware to the interface. The system can be built and checked on the simulator before the first sensor is bought, then switched to real hardware part by part.",
       links: [
-        { label: "Hardware", to: "/solutions/#hardware" },
-        { label: "Raspberry Pi or a server", to: "/hardware/raspberry-pi/" },
+        { label: "The control unit", to: "/hardware/control-unit/" },
+        { label: "Where an engineer starts", to: "/engineers/#start" },
       ],
     },
     {
@@ -34,6 +34,7 @@ export const en: IndustriesContent = {
       text: "Day-ahead plans by the prices and the weather forecast, strategies for different kinds of days, a choice by the most similar days in the history - and the Ledger showing every day, in money, what it gave.",
       links: [
         { label: "How costs come down", to: "/solutions/energy-costs/" },
+        { label: "Learns from its own data", to: "/learning-from-data/" },
         { label: "The energy in the demo", to: "demo:energy" },
       ],
     },
@@ -41,7 +42,7 @@ export const en: IndustriesContent = {
       title: "It uses AI - within the limits you set",
       text: "The assistant explains, checks, plans and proposes changes - for the whole system or one package. For each area a person decides: read only, every change confirmed, or actions on its own with a log. Through MCP the same tools are open to your own agents.",
       links: [
-        { label: "Capabilities", to: "/capabilities/" },
+        { label: "AI under control", to: "/ai-control/" },
         { label: "The AI Assistant in the demo", to: "demo:ai" },
       ],
     },
@@ -50,7 +51,7 @@ export const en: IndustriesContent = {
       text: "Building - floor - room - device, a fleet of sites in one interface, roles and rights on every object. Safety lives at the node: a float switch stops a pump even with no link to the server, and the server sees what happened.",
       links: [
         { label: "The node and its firmware", to: "/platform/#node" },
-        { label: "Why Rasbora", to: "/why/" },
+        { label: "Rights of people and programs", to: "/architectures/network-security/#rights" },
       ],
     },
   ],
@@ -70,6 +71,7 @@ export const en: IndustriesContent = {
       ],
       links: [
         { label: "How costs come down", to: "/solutions/energy-costs/" },
+        { label: "Calculator: panels and batteries", to: "/energy-sizing/#calculator" },
         { label: "The energy in the demo", to: "demo:energy" },
       ],
       image: "A diorama: two wind turbines, solar panels, a house and three batteries, a price chart on a board; a faint ray from each to the Rasbora cabinet.",
@@ -84,8 +86,9 @@ export const en: IndustriesContent = {
         "Energy by the tariff: heavy work in the cheap hours",
       ],
       links: [
+        { label: "The shop running in the demo", to: "/solutions/factory/" },
+        { label: "Work out the payback", to: "/solutions/factory/economics/#calculator" },
         { label: "Your equipment", to: "/your-equipment/" },
-        { label: "Integrations", to: "/integrations/" },
       ],
       image: "A shop floor: an old lathe and a compressor, each with a small node, rays to the Rasbora cabinet; an operator in a hard hat.",
     },
@@ -99,8 +102,8 @@ export const en: IndustriesContent = {
         "Heating as part of the energy: one system sees both the heat and the power",
       ],
       links: [
+        { label: "The heating calculator", to: "/heating-planning/#calculator" },
         { label: "The heating in the demo", to: "demo:heating" },
-        { label: "How costs come down", to: "/solutions/energy-costs/" },
       ],
       image: "A building in section: two floors with a radiator and a meter each, a buffer tank below, warm and cool pipes up the wall, a heat pump outside, rays to the Rasbora cabinet.",
     },
@@ -114,8 +117,8 @@ export const en: IndustriesContent = {
         "The AI notices a room that started to hold the cold worse, before a failure",
       ],
       links: [
-        { label: "Platform", to: "/platform/" },
-        { label: "Capabilities", to: "/capabilities/" },
+        { label: "An alarm's life", to: "/engineers/data-flow/#alarm" },
+        { label: "Works without the internet", to: "/architectures/standalone/#internet" },
       ],
       image: "A cold store: four cold rooms with frost on the doors, one door lit amber, two condensing units, a temperature chart on a board; an operator.",
     },
@@ -129,8 +132,8 @@ export const en: IndustriesContent = {
         "Many sites - one interface with rights for each",
       ],
       links: [
-        { label: "Integrations", to: "/integrations/" },
-        { label: "ESP32 nodes", to: "/hardware/esp32/" },
+        { label: "All buses in one model", to: "/architectures/controller/#star" },
+        { label: "Several sites together", to: "/architectures/multisite/" },
       ],
       image: "A warehouse: pallet racks, a forklift on charge, a bright and a dim light bar, PV panels on the back wall over a roller door, rays to the Rasbora cabinet.",
     },
@@ -145,7 +148,7 @@ export const en: IndustriesContent = {
       ],
       links: [
         { label: "Slow processes", to: "/solutions/slow-processes/" },
-        { label: "ESP32 nodes", to: "/hardware/esp32/" },
+        { label: "Learns from its own data", to: "/learning-from-data/" },
       ],
       image: "A greenhouse beside a field in rows, a camera drone over it, three beehives, small solar soil sensors, rays to the Rasbora cabinet.",
     },
@@ -160,7 +163,7 @@ export const en: IndustriesContent = {
       ],
       links: [
         { label: "The node and its firmware", to: "/platform/#node" },
-        { label: "STM32 nodes", to: "/hardware/stm32/" },
+        { label: "What stays with the node and the PLC", to: "/architectures/controller/#levels" },
       ],
       image: "A pumping station: a reservoir with a level gauge, two pumps with pipes, pressure gauges on the outlets, rays to the Rasbora cabinet.",
     },
@@ -174,8 +177,8 @@ export const en: IndustriesContent = {
         "The AI watches the curves and explains a drift",
       ],
       links: [
-        { label: "Capabilities", to: "/capabilities/" },
-        { label: "Platform", to: "/platform/" },
+        { label: "A command's way, step by step", to: "/engineers/data-flow/#command" },
+        { label: "Rights of people and programs", to: "/architectures/network-security/#rights" },
       ],
       image: "Three stainless fermentation tanks, a lab bench with flasks and a screen of curves, an operator; rays to the Rasbora cabinet.",
     },
@@ -190,6 +193,7 @@ export const en: IndustriesContent = {
       ],
       links: [
         { label: "Aquarium systems automation", to: "/solutions/aquarium/" },
+        { label: "A tank that runs by itself for a year", to: "/solutions/aquarium/autonomy/" },
         { label: "The aquarium in the demo", to: "demo:aquarium" },
       ],
       image: "A planted aquarium with fish and its lamp, a CO2 cylinder and fertiliser bottles beside it, rays to the Rasbora cabinet.",

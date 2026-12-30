@@ -1,7 +1,7 @@
 import type { DataFlowContent } from "./types";
 
 export const es: DataFlowContent = {
-  seoTitle: "Intercambio de datos en Rasbora: valores, órdenes, alarmas",
+  seoTitle: "Intercambio de datos: valores, órdenes y alarmas",
   description: "Seis esquemas: los canales entre las partes de Rasbora, el camino de un valor del sensor a la pantalla y el de una orden de vuelta, el turno de un proceso, una alarma y un ajuste cambiado.",
   hero: { eyebrow: "Intercambio de datos", title: "Quién pasa qué y a quién", lead: "Los valores suben, las órdenes bajan y todo se encuentra en la API. Seis esquemas muestran cada camino por separado: del sensor a la pantalla, del botón a la válvula, de la alarma al registro.", alt: "Cuentas turquesa vuelan en arco desde un nodo con bomba hasta el armario de Rasbora y de ahí a una pantalla junto a un ingeniero; cuentas ámbar vuelven por la mesa y un escudo verde las recibe delante del armario" },
   nav: { map: "Canales", value: "Un valor", command: "Una orden", turn: "Turno de un proceso", alarm: "Una alarma", setting: "Un ajuste", channels: "Todo en una tabla" },

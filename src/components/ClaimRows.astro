@@ -4,6 +4,8 @@
 // the widest badge, so a longer status word ("Реалізовано") never shifts its text - each claim a block; a
 // claim with a page (`to`, without the locale - localized here) is a link as a whole, the border and the
 // arrow mark it, the arrow moves on hover (transform only).
+import { Image } from "astro:assets";
+import { cardAlt } from "../i18n/cardAlts";
 import { localizePath, type Locale } from "../i18n/config";
 import type { CapStatus } from "../i18n/capabilities";
 
@@ -13,20 +15,23 @@ interface Props {
   locale: Locale;
   // the list as wide as a page's text block, not the narrow column beside a picture
   wide?: boolean;
+  // a picture before each claim, in the order of the items (2026-12-30)
+  pics?: ImageMetadata[];
   // the text as shown (a placeholder filled)
   fill?: (text: string) => string;
 }
 
-const { items, status, locale, wide = false, fill = (x: string) => x } = Astro.props;
+const { items, status, locale, wide = false, pics, fill = (x: string) => x } = Astro.props;
 const go = (to: string) => localizePath(to, locale);
 ---
 
-<ul class:list={["rows", { wide }]}>
-  {items.map((x) => {
+<ul class:list={["rows", { wide, pictured: !!pics }]}>
+  {items.map((x, i) => {
     const body = (
       <>
+        {pics?.[i] && <Image src={pics[i]} alt={cardAlt(locale, pics[i])} widths={[200, 400]} sizes="200px" class="claim-pic" />}
         <span class={`badge ${x.status}`}>{status[x.status]}</span>
-        <span>{fill(x.text)}</span>
+        <span class="text">{fill(x.text)}</span>
         <span class="go" aria-hidden="true">{x.to ? "→" : ""}</span>
       </>
     );
@@ -46,12 +51,24 @@ const go = (to: string) => localizePath(to, locale);
   .rows .link:hover, .rows .link:focus-visible { border-color: var(--link); }
   .rows .go { color: var(--link); font-weight: 600; justify-self: end; transition: transform 0.15s ease; }
   .rows .link:hover .go { transform: translateX(3px); }
+  /* with pictures: the picture, then the status over the text */
+  .rows.pictured { grid-template-columns: 200px minmax(0, 1fr) 16px; column-gap: 28px; }
+  .pictured .row { align-items: center; padding: 14px 24px 14px 18px; grid-template-rows: auto auto; row-gap: 6px; font-size: 18px; }
+  .pictured .row :global(.claim-pic) { grid-column: 1; grid-row: 1 / span 2; display: block; width: 100%; height: 104px; object-fit: contain; }
+  .pictured .badge { grid-column: 2; grid-row: 1; justify-self: start; align-self: end; }
+  .pictured .text { grid-column: 2; grid-row: 2; align-self: start; }
+  .pictured .go { grid-column: 3; grid-row: 1 / span 2; }
   /* a phone: the status over the text, the text the row's whole width */
   @media (max-width: 600px) {
     .rows { grid-template-columns: minmax(0, 1fr) 16px; column-gap: 10px; }
     .rows .row { padding: 10px 12px; row-gap: 4px; }
     .rows .badge { grid-column: 1; grid-row: 1; justify-self: start; }
-    .rows .row > span:nth-child(2) { grid-column: 1; grid-row: 2; }
+    .rows .text { grid-column: 1; grid-row: 2; }
     .rows .go { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+    .rows.pictured { grid-template-columns: 92px minmax(0, 1fr) 14px; column-gap: 12px; }
+    .pictured .row { font-size: 15.5px; line-height: 1.5; }
+    .pictured .row :global(.claim-pic) { height: 72px; }
+    .pictured .badge, .pictured .text { grid-column: 2; }
+    .pictured .go { grid-column: 3; }
   }
 </style>

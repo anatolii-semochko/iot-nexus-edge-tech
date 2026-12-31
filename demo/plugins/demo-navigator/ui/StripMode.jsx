@@ -66,7 +66,7 @@ const StripMode = ({ tree, onOpen }) => {
               >
                 <StatusDot status={node.status} />
                 <CardThumb card={node.card} size={48} />
-                <span className="nav-tile-title">{node.card.title}</span>
+                <span className="nav-tile-title">{node.label}</span>
                 {node.children.length > 0 && (
                   <span className="small text-body-secondary">
                     {t('{{n}} cards', { n: node.children.length })}

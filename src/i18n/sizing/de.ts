@@ -37,7 +37,7 @@ export const de: SizingContent = {
     },
   },
   calcSection: {
-    title: "Der Rechner",
+    title: "Rechner für Module, Windräder und Batterien",
     lead: "Beginnen Sie mit dem Beispiel, das Ihrem Standort am nächsten kommt, und tragen Sie Ihre Zahlen ein. Die Werkstatt ist der Standort aus unserer Demo.",
     note: "Etwas davon steht schon? Setzen Sie den Preis auf 0, dann zählt nur das Neue. Die Gerätepreise in den Beispielen sind Richtwerte vom deutschen Markt 2026. Für den Unterhalt kommen jährlich 2 % des Preises der Module und 3 % des Preises der Windräder dazu.",
   },

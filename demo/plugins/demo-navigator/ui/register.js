@@ -11,5 +11,5 @@ dashboardRegistry.registerComponent({
   key: 'demo.navigator',
   title: t('Navigator'),
   description: t('Find a card: a tree with a filter, a strip of zones, a map of the storeys'),
-  Component: () => React.createElement(DemoNavigator),
+  Component: ({ params }) => React.createElement(DemoNavigator, { params }),
 })

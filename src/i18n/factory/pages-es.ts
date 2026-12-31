@@ -278,7 +278,7 @@ export const pages: FactoryContent = {
         large: "2 líneas de 10 baños día y noche, 64 bastidores al día; 6 CNC en 3 turnos",
       },
     },
-    calculator: { title: "Haga la cuenta para su taller", lead: "Elija un perfil para ver el orden de magnitud y luego introduzca sus propios volúmenes, tarifas y minutos." },
+    calculator: { title: "Calculadora de amortización de la automatización", lead: "Elija un perfil para ver el orden de magnitud y luego introduzca sus propios volúmenes, tarifas y minutos." },
   },
   common: { back: "Fábrica", sources: "Fuentes", demo: "Abrir el taller en la demo", months: "meses" },
 };

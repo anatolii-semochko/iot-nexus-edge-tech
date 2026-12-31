@@ -278,7 +278,7 @@ export const pages: FactoryContent = {
         large: "2 Linien mit je 10 Bädern rund um die Uhr, 64 Warenträger am Tag; 6 CNC in 3 Schichten",
       },
     },
-    calculator: { title: "Rechnen Sie es für Ihren Betrieb aus", lead: "Wählen Sie ein Profil, um die Größenordnung zu sehen, und setzen Sie dann Ihre eigenen Mengen, Sätze und Minuten ein." },
+    calculator: { title: "Amortisationsrechner für die Automatisierung", lead: "Wählen Sie ein Profil, um die Größenordnung zu sehen, und setzen Sie dann Ihre eigenen Mengen, Sätze und Minuten ein." },
   },
   common: { back: "Fabrik", sources: "Quellen", demo: "Die Werkstatt in der Demo öffnen", months: "Monate" },
 };

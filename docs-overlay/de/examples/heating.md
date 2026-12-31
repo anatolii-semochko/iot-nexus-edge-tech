@@ -17,7 +17,7 @@ denselben Blöcken - seinen Gruppen:
 
 | Gebäude | Wärmepumpen | Pufferspeicher | Räume / Heizgeräte |
 |---|---|---|---|
-| Owner's house | 1 | 1 (Hauswirtschaftsraum) | 7 - Erd- und Obergeschoss |
+| Residential Building | 1 | 1 (Hauswirtschaftsraum) | 7 - Erd- und Obergeschoss |
 | Office building | 6 | 2 (Technikraum) | 16 - Etage 1 und die zwölf Einheiten |
 | Workshop | 5 | 3 (Technikraum) | 6 Infrarotstrahler in der Halle |
 | Hangar | 3 | 2 (Technikraum) | 4 Wandheizer in der Halle |

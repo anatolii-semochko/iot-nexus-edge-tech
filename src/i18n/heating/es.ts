@@ -37,7 +37,7 @@ export const es: HeatingContent = {
     },
   },
   calcSection: {
-    title: "Calculadora",
+    title: "Calculadora del gasto en calefacción",
     lead: "Empiece por el ejemplo que más se parezca a su edificio y ponga sus números.",
     note: "Los precios de los equipos son orientativos, con instalación y sin ayudas. El coste de la calefacción es la electricidad de las bombas de calor, en la media mensual del año.",
   },

@@ -17,7 +17,7 @@ mismos bloques, sus grupos:
 
 | Edificio | Bombas de calor | Depósitos de inercia | Salas / emisores |
 |---|---|---|---|
-| Owner's house | 1 | 1 (lavadero) | 7 - planta baja y primera |
+| Residential Building | 1 | 1 (lavadero) | 7 - planta baja y primera |
 | Office building | 6 | 2 (sala técnica) | 16 - planta 1 y las doce unidades |
 | Workshop | 5 | 3 (sala técnica) | 6 calefactores radiantes en la nave |
 | Hangar | 3 | 2 (sala técnica) | 4 calefactores murales en la nave |

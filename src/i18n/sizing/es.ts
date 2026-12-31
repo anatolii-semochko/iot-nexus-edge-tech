@@ -37,7 +37,7 @@ export const es: SizingContent = {
     },
   },
   calcSection: {
-    title: "La calculadora",
+    title: "Calculadora de paneles, aerogeneradores y baterías",
     lead: "Parta del ejemplo que más se parezca a su instalación y ponga sus propias cifras. El taller es la instalación de nuestra demo.",
     note: "¿Ya tiene una parte? Póngale precio 0 y solo contará lo nuevo. Los precios de los equipos son orientativos, del mercado alemán de 2026. El mantenimiento suma cada año un 2 % del precio de los paneles y un 3 % del de los aerogeneradores.",
   },

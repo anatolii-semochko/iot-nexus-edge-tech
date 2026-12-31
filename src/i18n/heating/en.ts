@@ -37,7 +37,7 @@ export const en: HeatingContent = {
     },
   },
   calcSection: {
-    title: "Calculator",
+    title: "Heating cost calculator",
     lead: "Start from the example closest to your site and put in your own numbers.",
     note: "Equipment prices are rough, with installation and without grants. The cost of heating is the electricity for the heat pumps, averaged over the months of the year.",
   },

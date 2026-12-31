@@ -37,7 +37,7 @@ export const de: HeatingContent = {
     },
   },
   calcSection: {
-    title: "Rechner",
+    title: "Heizkostenrechner",
     lead: "Beginnen Sie mit dem Beispiel, das Ihrem Gebäude am nächsten kommt, und tragen Sie Ihre Zahlen ein.",
     note: "Die Gerätepreise sind Richtwerte mit Einbau, ohne Förderung. Heizkosten sind hier der Strom für die Wärmepumpen, gemittelt über die Monate des Jahres.",
   },

@@ -18,7 +18,7 @@ the same blocks - its groups:
 
 | Building | Heat pumps | Buffer tanks | Rooms / heaters |
 |---|---|---|---|
-| Owner's house | 1 | 1 (utility room) | 7 - ground and upper floor |
+| Residential Building | 1 | 1 (utility room) | 7 - ground and upper floor |
 | Office building | 6 | 2 (technical room) | 16 - floor 1 and the twelve units |
 | Workshop | 5 | 3 (technical room) | 6 radiant heaters in the hall |
 | Hangar | 3 | 2 (technical room) | 4 wall heaters in the hall |

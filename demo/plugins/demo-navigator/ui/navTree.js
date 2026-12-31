@@ -1,3 +1,5 @@
+import { cardTitle } from 'src/views/dashboard/pageTitle'
+
 // The navigator's data (iot AGENTS_TO_DO.md, long task 14): the Dashboard's cards the person sees as a
 // tree, each with its path and its status - the worst of its own process's and its descendants'.
 
@@ -21,15 +23,15 @@ const processStatus = (live, processId) => {
 }
 
 /**
- * The tree: { roots, byId } - each node { card, children, parent, path (titles from the root), depth,
- * status }. A component card at a level (the navigator itself among them) is left out - it is not a place
+ * The tree: { roots, byId } - each node { card, label (the title in the viewer's language), children, parent,
+ * path (the labels from the root), depth, status }. A component card at a level (the navigator itself among them) is left out - it is not a place
  * to go to.
  */
 export const buildTree = (cards, live) => {
   const byId = new Map()
   for (const card of cards) {
     if (card.type === 'component') continue
-    byId.set(card.id, { card, children: [], parent: null })
+    byId.set(card.id, { card, label: cardTitle(card), children: [], parent: null })
   }
   const roots = []
   for (const node of byId.values()) {
@@ -43,7 +45,7 @@ export const buildTree = (cards, live) => {
   const walk = (list, path, depth) => {
     order(list)
     for (const node of list) {
-      node.path = [...path, node.card.title]
+      node.path = [...path, node.label]
       node.depth = depth
       walk(node.children, node.path, depth + 1)
       node.status = node.children.reduce(
@@ -56,17 +58,8 @@ export const buildTree = (cards, live) => {
   return { roots, byId }
 }
 
-/** A node by its titles from the root, or null. */
-export const findByPath = (roots, titles) => {
-  let list = roots
-  let node = null
-  for (const title of titles) {
-    node = list.find((n) => n.card.title === title) ?? null
-    if (!node) return null
-    list = node.children
-  }
-  return node
-}
+/** The card at a place of the map (maps.js) - by its id, so a renamed or moved card keeps its place - or null. */
+export const nodeAt = (tree, places, key) => tree.byId.get(places?.[key]) ?? null
 
 /** Every node, depth first. */
 export const allNodes = (roots) => {

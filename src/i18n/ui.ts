@@ -395,7 +395,7 @@ const en = {
     contactTitle: "Get in touch",
     contactText: "The quickest way is LinkedIn; the code is on GitHub; the system itself is in the live demo.",
   },
-  footer: { tagline: "Open edge automation. Made in Ukraine.", product: "Product", developers: "Developers", legal: "Legal notice", privacy: "Privacy" },
+  footer: { tagline: "Open edge automation. Made in Ukraine.", product: "Product", developers: "Developers", ai: "AI permissions", legal: "Legal notice", privacy: "Privacy" },
 };
 
 export type UiStrings = typeof en;
@@ -806,7 +806,7 @@ const es: UiStrings = {
     contactTitle: "Contacto",
     contactText: "Lo más rápido es LinkedIn; el código está en GitHub; el sistema, en la demo en vivo.",
   },
-  footer: { tagline: "Automatización abierta en el edge. Hecho en Ucrania.", product: "Producto", developers: "Desarrolladores", legal: "Aviso legal", privacy: "Privacidad" },
+  footer: { tagline: "Automatización abierta en el edge. Hecho en Ucrania.", product: "Producto", developers: "Desarrolladores", ai: "Permisos de la IA", legal: "Aviso legal", privacy: "Privacidad" },
 };
 
 const de: UiStrings = {
@@ -1210,7 +1210,7 @@ const de: UiStrings = {
     contactTitle: "Kontakt",
     contactText: "Am schnellsten über LinkedIn; der Code liegt auf GitHub; das System selbst in der Live-Demo.",
   },
-  footer: { tagline: "Offene Edge-Automatisierung. Made in Ukraine.", product: "Produkt", developers: "Entwickler", legal: "Impressum", privacy: "Datenschutz" },
+  footer: { tagline: "Offene Edge-Automatisierung. Made in Ukraine.", product: "Produkt", developers: "Entwickler", ai: "Befugnisse der KI", legal: "Impressum", privacy: "Datenschutz" },
 };
 
 const uk: UiStrings = {
@@ -1609,7 +1609,7 @@ const uk: UiStrings = {
     contactTitle: "Зв'язатися",
     contactText: "Найшвидше - через LinkedIn; код - на GitHub; сама система - у живому демо.",
   },
-  footer: { tagline: "Відкрита edge-автоматизація. Зроблено в Україні.", product: "Продукт", developers: "Розробникам", legal: "Правова інформація", privacy: "Конфіденційність" },
+  footer: { tagline: "Відкрита edge-автоматизація. Зроблено в Україні.", product: "Продукт", developers: "Розробникам", ai: "Повноваження ШІ", legal: "Правова інформація", privacy: "Конфіденційність" },
 };
 
 const STRINGS: Record<Locale, UiStrings> = { en, es, de, uk };

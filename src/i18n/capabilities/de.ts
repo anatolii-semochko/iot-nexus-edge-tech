@@ -19,7 +19,7 @@ export const de: CapabilitiesContent = {
       { status: "live", text: "Von außen gesehen: ein Modbus-TCP-Server, ein Sparkplug-B-Edge-Node und ein OPC-UA-Server - für ein SCADA, ein MES oder einen Unified Namespace, mit denselben Rechten und Verriegelungen wie für einen Menschen.", to: "/architectures/supervised/" },
       { status: "possible", text: "BACnet, SNMP, GPIO, REST - ein neuer Transport im Device-Service oder ein fertiger EdgeX-Service.", to: "/protocols/" },
       { status: "live", text: "Keine Herstellerbindung: ein Gerät wird durch ein Paket beschrieben - sein Modell, seine Logik, seine Oberfläche, seine Dokumentation und seine KI-Werkzeuge.", to: "/your-equipment/" },
-      { status: "live", text: "Jedes Gerät ist echt oder simuliert - ein digitaler Zwilling, live umgeschaltet: Eine Anlage läuft, bevor ihre Hardware da ist.", to: "/platform/#node-twin" },
+      { status: "live", text: "Jedes Gerät ist echt oder simuliert - ein digitaler Zwilling, live umgeschaltet: Eine Anlage läuft, bevor ihre Hardware da ist.", to: "/platform/#model" },
       { status: "live", text: "Von einem Aquarium bis zu einer Energieanlage mit Solarfeldern, Windrädern und Batterien - beides in der Live-Demo.", to: "/architectures/#sizes" },
     ],
     alt: "Eine alte Presse, ein Kompressor, ein Aquarium und ein Solarwechselrichter mit Kabeln verschiedener Farben, eine Wärmepumpe und Bienenstöcke per WLAN - alles in einen Rasbora-Schrank",

@@ -1,6 +1,7 @@
 // llms.txt (llmstxt.org) - a short map of the site for AI assistants:
 // what Rasbora is and where the canonical pages are.
 import type { APIRoute } from "astro";
+import { solutions } from "../i18n/solutions";
 import { t } from "../i18n/ui";
 
 export const GET: APIRoute = ({ site }) => {
@@ -26,7 +27,7 @@ export const GET: APIRoute = ({ site }) => {
     `- [Learning from its own data](${url("/learning-from-data/")}): one loop in seven steps - the forecast and the fact recorded, the forecasts corrected, the day reviewed in money, day notes, similar days, the plan, the AI reading the log; three real days from the demo; what it does not do`,
     `- [Energy system calculator](${url("/energy-sizing/")}): how many panels, turbines and batteries a site needs - the grid connection, the tariff and the consumption with a real year of hourly prices, sun and wind; the best size, the payback, what decides, the limits`,
     `- [Heating planned ahead](${url("/heating-planning/")}): a thermostat and a timetable against a plan over prices, weather, sun, tanks, the rooms' own warmth and people; a calculator over a real year - four ways to run the same equipment, how many litres / heat pumps / panels pay; the limits`,
-    `- [Solutions](${url("/solutions/")}): ${s.solutions.lead}`,
+    `- [Solutions](${url("/solutions/")}): ${solutions("en").lead}`,
     `- [Hardware](${url("/hardware/")}): ${s.solutions.hardware.lead[0]}`,
     `- [Aquarium systems](${url("/solutions/aquarium/")}): every service of a planted tank, the physical build, the light by Wh per day, a year of autonomy`,
     `- [Wh a day: the light as a dose](${url("/solutions/aquarium/light-dose/")}): why aquarium light is counted as a daily energy dose, independent of the fixture`,

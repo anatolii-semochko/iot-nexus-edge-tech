@@ -130,7 +130,7 @@ const en = {
           title: "It reads the world",
           text: [
             "A node lives next to what it watches - in a cabinet by a machine, under an aquarium, on a greenhouse post. It reads its sensors many times a second: analog ones through the chip's 12-bit converters (a pH probe, a photoresistor), digital ones directly, smart sensors over I2C or 1-Wire - an AHT20 for humidity, a BMP280 for pressure, a DS18B20 in the water.",
-            "Raw readings are noisy, so the node filters and averages them, turns them into units and sends what matters: a change beyond a threshold, and a heartbeat every second, so the platform knows that silence means \"nothing changed\", not \"something broke\". A bus with dozens of nodes stays calm until something really happens.",
+            "Raw readings are noisy, so the node filters and averages them, turns them into units and sends what matters: a change beyond a threshold, and a heartbeat every second, so the platform can tell \"nothing changed\" from \"something broke\". A bus with dozens of nodes stays calm until something really happens.",
           ],
           built: ["12-bit ADC", "I2C: AHT20, BMP280", "1-Wire: DS18B20", "Filters and thresholds", "Heartbeat 1/s"],
           alt: "A node board in the middle, a pH probe in water, a thermometer, a light sensor under the sun and a weather box sending glowing lines into it",
@@ -163,7 +163,7 @@ const en = {
             "Wireless nodes - ESP32 on Wi-Fi - speak MQTT to the platform's broker. On the computer a device service of our own (EdgeX Foundry has none for CAN) turns every frame and every message into the same thing: a value of a device, with its node, its time and its unit. From there on, the platform doesn't care which wire - or which air - it came by.",
             "Ready equipment needs no node: meters, inverters and controllers connect over Modbus (RS-485 or Ethernet), and CANopen machines join the CAN bus. Towards the outside, for a SCADA or an MES, the system itself speaks OPC UA and Sparkplug B.",
           ],
-          built: [{ label: "CAN 2.0, SocketCAN", to: "/protocols/can/" }, { label: "CANopen", to: "/protocols/can/#canopen" }, { label: "Modbus RTU / TCP", to: "/protocols/modbus/" }, { label: "RS-485", to: "/protocols/modbus/#rs485" }, { label: "MQTT over Wi-Fi", to: "/protocols/mqtt/" }, { label: "USB-CAN adapter", to: "/protocols/can/#equipment" }, { label: "Outwards: OPC UA", to: "/protocols/opcua/" }, { label: "Outwards: Sparkplug B", to: "/protocols/mqtt/#sparkplug" }, { label: "EdgeX device service (Go)", to: "#gateway" }],
+          built: [{ label: "CAN 2.0, SocketCAN", to: "/protocols/can/" }, { label: "CANopen", to: "/protocols/can/#canopen" }, { label: "Modbus RTU / TCP", to: "/protocols/modbus/" }, { label: "RS-485", to: "/protocols/modbus/#rs485" }, { label: "MQTT over Wi-Fi", to: "/protocols/mqtt/" }, { label: "USB-CAN adapter", to: "/protocols/can/#equipment" }, { label: "Outwards: OPC UA", to: "/protocols/opcua/" }, { label: "Outwards: Sparkplug B", to: "/protocols/mqtt/#sparkplug" }, { label: "EdgeX device service (Go)", to: "/platform/#gateway" }],
           alt: "Nodes tapped onto one orange CAN cable with glowing messages travelling to the computer; a wireless node sending over Wi-Fi",
         },
         {
@@ -200,32 +200,12 @@ const en = {
       ["AI", "OpenAI, Anthropic, local models (Ollama, LM Studio, vLLM), MCP"],
     ],
     nextTitle: "Where it goes next",
-    next: ["NMEA 2000: Rasbora as a node on a yacht's CAN bus", "An automated test suite beyond the unit tests", "More industries in the demo: a paint shop, an open field, a greenhouse"],
+    next: ["NMEA 2000: Rasbora as a node on a yacht's CAN bus", "More industries in the demo: a paint shop, an open field, a greenhouse"],
     guide: "The platform in the guide",
   },
   solutions: {
-    title: "Solutions",
-    seoTitle: "Solutions: energy, heating, aquariums, factory",
-    lead: "What runs on Rasbora today - green energy with heating, and aquariums - and what the same platform gives other industries.",
     status: { live: "Implemented", partly: "Partly", planned: "Planned" },
-    toc: { energy: "Energy and heating", aquarium: "Aquarium system automation", hardware: "Hardware", industries: "Industries" },
-    energy: {
-      eyebrow: "Green energy and heating",
-      title: "All the resources together - by strategy",
-      lead: "Not \"charge the battery when the sun shines\": the grid, PV and wind, the batteries and the heat storage planned together, against day-ahead prices and weather forecasts - and every day checked by the figures.",
-      groups: [
-        { title: "Strategies", points: ["Least cost, self-sufficiency, reserve (e.g. before a storm), peak shaving (a business's capacity charge), sales above a price", "Kept fixed, or chosen each morning by similar days", "A cheaper strategy proposed on new day-ahead prices - applied at once or awaiting Accept, by the AI's access level"] },
-        { title: "Prices and forecasts", points: ["Day-ahead market prices for the bidding zone, tariff zones, buy and sell", "Weather to generation and consumption; a 15-minute plan ahead", "Forecasts corrected by what the panels, the turbines and the consumption really did", "The batteries' wear counted in the plan"] },
-        { title: "Heating as part of energy", points: ["Heat pumps with staged starts", "Tanks as heat storage: store when cheap or sunny, hold off when dear (SG-Ready)", "The heating planner - least cost, gentle, comfort, the sun - using the rooms' comfort margin in the dear hours"] },
-        { title: "The Ledger", points: ["Saved and paid - a day, a month, a year", "The savings bridge: without the system, with it", "Accounts: private, business, tenants", "The day's review: each day against the best strategy on the day as it was"] },
-      ],
-      shots: [
-        { name: "energy-ledger", alt: "The Energy Ledger: the plan, the day's review and the savings" },
-        { name: "heating-overview", alt: "The heating: heat pumps, tanks and rooms" },
-      ],
-      island: "Island mode, outage reserve and day notes (holidays, outages, maintenance) - the site carries itself.",
-      note: "In the demo all of this runs on simulated equipment; real inverter, battery and heat pump drivers are added per project.",
-    },
+    energyShot: "The Energy Ledger: the plan, the day's review and the savings",
     aquarium: {
       eyebrow: "Aquarium system automation",
       title: "The light, counted the right way",
@@ -326,10 +306,6 @@ const en = {
       cards: { "stm32": "The wired workhorse: a response in microseconds, CAN in the chip, industrial temperatures, a few euros a node.", "esp32": "Wi-Fi and Bluetooth in the chip: battery sensors, cameras, drones - wherever a wire can't go.", "raspberry-pi": "The computer the platform runs on - from a board in a DIN-rail case to a server for many buildings." },
     },
     industries: {
-      eyebrow: "Industries",
-      title: "All of this can be organised here",
-      lead: "The packages shipped today are energy, heating, weather and aquariums. For other industries the platform gives the control, the history, the alarms, the simulation and the AI; a project adds its own devices and processes as packages.",
-      aiTitle: "What the AI does there",
       ai: [
         { title: "Expert", text: "explains a curve" },
         { title: "Consultant", text: "proposes a setting" },
@@ -567,7 +543,7 @@ const es: UiStrings = {
           title: "Lee el mundo",
           text: [
             "Un nodo vive junto a lo que vigila - en un armario junto a una máquina, bajo un acuario, en un poste del invernadero. Lee sus sensores muchas veces por segundo: los analógicos con los convertidores de 12 bits del chip (una sonda de pH, una fotorresistencia), los digitales directamente, los sensores inteligentes por I2C o 1-Wire - un AHT20 para la humedad, un BMP280 para la presión, un DS18B20 en el agua.",
-            "Las lecturas en bruto tienen ruido, así que el nodo las filtra y promedia, las convierte a unidades y envía lo que importa: un cambio por encima de un umbral y un latido cada segundo, para que la plataforma sepa que el silencio significa \"nada cambió\" y no \"algo se rompió\". Un bus con decenas de nodos sigue tranquilo hasta que de verdad pasa algo.",
+            "Las lecturas en bruto tienen ruido, así que el nodo las filtra y promedia, las convierte a unidades y envía lo que importa: un cambio por encima de un umbral y un latido cada segundo, para que la plataforma distinga \"nada cambió\" de \"algo se rompió\". Un bus con decenas de nodos sigue tranquilo hasta que de verdad pasa algo.",
           ],
           built: ["ADC de 12 bits", "I2C: AHT20, BMP280", "1-Wire: DS18B20", "Filtros y umbrales", "Latido 1/s"],
           alt: "Una placa de nodo en el centro; una sonda de pH en agua, un termómetro, un sensor de luz bajo el sol y una caja meteorológica le envían líneas luminosas",
@@ -600,7 +576,7 @@ const es: UiStrings = {
             "Los nodos inalámbricos - ESP32 por Wi-Fi - hablan MQTT con el broker de la plataforma. En el ordenador, un device service propio (EdgeX Foundry no tiene uno para CAN) convierte cada trama y cada mensaje en lo mismo: un valor de un dispositivo, con su nodo, su hora y su unidad. A partir de ahí a la plataforma le da igual por qué cable - o por qué aire - llegó.",
             "Los equipos ya hechos no necesitan nodo: contadores, inversores y controladores se conectan por Modbus (RS-485 o Ethernet), y las máquinas con CANopen, al bus CAN. Hacia fuera, para un SCADA o un MES, el propio sistema habla OPC UA y Sparkplug B.",
           ],
-          built: [{ label: "CAN 2.0, SocketCAN", to: "/protocols/can/" }, { label: "CANopen", to: "/protocols/can/#canopen" }, { label: "Modbus RTU / TCP", to: "/protocols/modbus/" }, { label: "RS-485", to: "/protocols/modbus/#rs485" }, { label: "MQTT por Wi-Fi", to: "/protocols/mqtt/" }, { label: "Adaptador USB-CAN", to: "/protocols/can/#equipment" }, { label: "Hacia fuera: OPC UA", to: "/protocols/opcua/" }, { label: "Hacia fuera: Sparkplug B", to: "/protocols/mqtt/#sparkplug" }, { label: "EdgeX device service (Go)", to: "#gateway" }],
+          built: [{ label: "CAN 2.0, SocketCAN", to: "/protocols/can/" }, { label: "CANopen", to: "/protocols/can/#canopen" }, { label: "Modbus RTU / TCP", to: "/protocols/modbus/" }, { label: "RS-485", to: "/protocols/modbus/#rs485" }, { label: "MQTT por Wi-Fi", to: "/protocols/mqtt/" }, { label: "Adaptador USB-CAN", to: "/protocols/can/#equipment" }, { label: "Hacia fuera: OPC UA", to: "/protocols/opcua/" }, { label: "Hacia fuera: Sparkplug B", to: "/protocols/mqtt/#sparkplug" }, { label: "EdgeX device service (Go)", to: "/platform/#gateway" }],
           alt: "Nodos conectados a un cable CAN naranja con mensajes luminosos viajando al ordenador; un nodo inalámbrico transmite por Wi-Fi",
         },
         {
@@ -637,33 +613,13 @@ const es: UiStrings = {
       ["IA", "OpenAI, Anthropic, modelos locales (Ollama, LM Studio, vLLM), MCP"],
     ],
     nextTitle: "Hacia dónde va",
-    next: ["NMEA 2000: Rasbora como nodo en el bus CAN de un yate", "Pruebas automatizadas más allá de las unitarias", "Más sectores en la demo: un taller de pintura, un campo abierto, un invernadero"],
+    next: ["NMEA 2000: Rasbora como nodo en el bus CAN de un yate", "Más sectores en la demo: un taller de pintura, un campo abierto, un invernadero"],
     guide: "La plataforma en la guía",
   },
   // Solutions - English until the light article is approved
   solutions: {
-    title: "Soluciones",
-    seoTitle: "Soluciones: energía, calefacción, acuarios, taller",
-    lead: "Lo que funciona hoy en Rasbora - energía verde con calefacción, y acuarios - y lo que la misma plataforma ofrece a otras industrias.",
     status: { live: "Implementado", partly: "En parte", planned: "Previsto" },
-    toc: { energy: "Energía y calefacción", aquarium: "Automatización de sistemas de acuario", hardware: "Hardware", industries: "Industrias" },
-    energy: {
-      eyebrow: "Energía verde y calefacción",
-      title: "Todos los recursos juntos - por estrategia",
-      lead: "No \"cargar la batería cuando brilla el sol\": la red, la fotovoltaica y el viento, las baterías y el almacenamiento térmico se planifican juntos, según los precios del mercado diario y las previsiones meteorológicas - y cada día se comprueba con las cifras.",
-      groups: [
-        { title: "Estrategias", points: ["Menor coste, autosuficiencia, reserva (p. ej. antes de una tormenta), recorte de picos (el término de potencia de una empresa), venta por encima de un precio", "Fija, o elegida cada mañana por días similares", "Con nuevos precios del mercado diario se propone una estrategia más barata - aplicada al momento o pendiente de Aceptar, según el nivel de acceso de la IA"] },
-        { title: "Precios y previsiones", points: ["Precios del mercado diario de la zona de oferta, zonas tarifarias, compra y venta", "El tiempo convertido en generación y consumo; un plan de 15 minutos por delante", "Previsiones corregidas por lo que los paneles, las turbinas y el consumo hicieron de verdad", "El desgaste de las baterías, contado en el plan"] },
-        { title: "La calefacción como parte de la energía", points: ["Bombas de calor con arranques escalonados", "Depósitos como almacenamiento térmico: acumular cuando es barato o hay sol, esperar cuando es caro (SG-Ready)", "El planificador de calefacción - menor coste, suave, confort, el sol - usa el margen de confort de las estancias en las horas caras"] },
-        { title: "El Ledger", points: ["Ahorrado y pagado - un día, un mes, un año", "El puente de ahorro: sin el sistema, con él", "Cuentas: particulares, empresas, inquilinos", "La revisión del día: cada día frente a la mejor estrategia para el día tal como fue"] },
-      ],
-      shots: [
-        { name: "energy-ledger", alt: "El Ledger de energía: el plan, la revisión del día y el ahorro" },
-        { name: "heating-overview", alt: "La calefacción: bombas de calor, depósitos y estancias" },
-      ],
-      island: "Modo isla, reserva ante cortes y notas del día (festivos, cortes, mantenimiento) - la instalación se sostiene sola.",
-      note: "En la demo todo esto funciona con equipos simulados; los controladores reales de inversores, baterías y bombas de calor se añaden en cada proyecto.",
-    },
+    energyShot: "El Ledger de energía: el plan, la revisión del día y el ahorro",
     aquarium: {
       eyebrow: "Automatización de sistemas de acuario",
       title: "La luz, contada como es debido",
@@ -764,10 +720,6 @@ const es: UiStrings = {
       cards: { "stm32": "El caballo de batalla cableado: respuesta en microsegundos, CAN en el chip, temperaturas industriales, unos euros por nodo.", "esp32": "Wi-Fi y Bluetooth en el chip: sensores con batería, cámaras, drones - donde no llega un cable.", "raspberry-pi": "El ordenador en el que funciona la plataforma - desde una placa en caja de carril DIN hasta un servidor para muchos edificios." },
     },
     industries: {
-      eyebrow: "Industrias",
-      title: "Todo esto se puede organizar aquí",
-      lead: "Los paquetes que se entregan hoy son energía, calefacción, meteorología y acuarios. Para otras industrias la plataforma aporta el control, el historial, las alarmas, la simulación y la IA; un proyecto añade sus propios dispositivos y procesos como paquetes.",
-      aiTitle: "Lo que hace allí la IA",
       ai: [
         { title: "Experto", text: "explica una curva" },
         { title: "Consultor", text: "propone un ajuste" },
@@ -1006,7 +958,7 @@ const de: UiStrings = {
           title: "Er liest die Welt",
           text: [
             "Ein Knoten sitzt neben dem, was er beobachtet - im Schaltschrank an der Maschine, unter einem Aquarium, an einem Pfosten im Gewächshaus. Er liest seine Sensoren viele Male pro Sekunde: analoge über die 12-Bit-Wandler des Chips (eine pH-Sonde, ein Fotowiderstand), digitale direkt, intelligente Sensoren über I2C oder 1-Wire - ein AHT20 für die Feuchte, ein BMP280 für den Druck, ein DS18B20 im Wasser.",
-            "Rohe Messwerte rauschen, also filtert und mittelt der Knoten sie, rechnet sie in Einheiten um und sendet, was zählt: eine Änderung über einer Schwelle und jede Sekunde einen Heartbeat - damit die Plattform weiß, dass Stille \"nichts geändert\" heißt und nicht \"etwas ist kaputt\". Ein Bus mit Dutzenden Knoten bleibt ruhig, bis wirklich etwas passiert.",
+            "Rohe Messwerte rauschen, also filtert und mittelt der Knoten sie, rechnet sie in Einheiten um und sendet, was zählt: eine Änderung über einer Schwelle und jede Sekunde einen Heartbeat - damit die Plattform \"nichts geändert\" von \"etwas ist kaputt\" unterscheiden kann. Ein Bus mit Dutzenden Knoten bleibt ruhig, bis wirklich etwas passiert.",
           ],
           built: ["12-Bit-ADC", "I2C: AHT20, BMP280", "1-Wire: DS18B20", "Filter und Schwellen", "Heartbeat 1/s"],
           alt: "Ein Knoten-Board in der Mitte, eine pH-Sonde im Wasser, ein Thermometer, ein Lichtsensor unter der Sonne und eine Wetterbox senden leuchtende Linien hinein",
@@ -1039,7 +991,7 @@ const de: UiStrings = {
             "Drahtlose Knoten - ESP32 im WLAN - sprechen MQTT mit dem Broker der Plattform. Auf dem Rechner macht ein eigener Device-Service (EdgeX Foundry hat keinen für CAN) aus jedem Frame und jeder Nachricht dasselbe: einen Wert eines Geräts, mit seinem Knoten, seiner Zeit und seiner Einheit. Ab da ist es der Plattform egal, über welchen Draht - oder durch welche Luft - er kam.",
             "Fertige Anlagen brauchen keinen Knoten: Zähler, Wechselrichter und Steuerungen kommen über Modbus dazu (RS-485 oder Ethernet), Maschinen mit CANopen hängen am CAN-Bus. Nach außen, zu SCADA oder MES, spricht das System selbst OPC UA und Sparkplug B.",
           ],
-          built: [{ label: "CAN 2.0, SocketCAN", to: "/protocols/can/" }, { label: "CANopen", to: "/protocols/can/#canopen" }, { label: "Modbus RTU / TCP", to: "/protocols/modbus/" }, { label: "RS-485", to: "/protocols/modbus/#rs485" }, { label: "MQTT über WLAN", to: "/protocols/mqtt/" }, { label: "USB-CAN-Adapter", to: "/protocols/can/#equipment" }, { label: "Nach außen: OPC UA", to: "/protocols/opcua/" }, { label: "Nach außen: Sparkplug B", to: "/protocols/mqtt/#sparkplug" }, { label: "EdgeX Device-Service (Go)", to: "#gateway" }],
+          built: [{ label: "CAN 2.0, SocketCAN", to: "/protocols/can/" }, { label: "CANopen", to: "/protocols/can/#canopen" }, { label: "Modbus RTU / TCP", to: "/protocols/modbus/" }, { label: "RS-485", to: "/protocols/modbus/#rs485" }, { label: "MQTT über WLAN", to: "/protocols/mqtt/" }, { label: "USB-CAN-Adapter", to: "/protocols/can/#equipment" }, { label: "Nach außen: OPC UA", to: "/protocols/opcua/" }, { label: "Nach außen: Sparkplug B", to: "/protocols/mqtt/#sparkplug" }, { label: "EdgeX Device-Service (Go)", to: "/platform/#gateway" }],
           alt: "Knoten an einem orangefarbenen CAN-Kabel, leuchtende Nachrichten laufen zum Rechner; ein drahtloser Knoten sendet über WLAN",
         },
         {
@@ -1076,33 +1028,13 @@ const de: UiStrings = {
       ["KI", "OpenAI, Anthropic, lokale Modelle (Ollama, LM Studio, vLLM), MCP"],
     ],
     nextTitle: "Wie es weitergeht",
-    next: ["NMEA 2000: Rasbora als Knoten am CAN-Bus einer Yacht", "Automatisierte Tests über die Unit-Tests hinaus", "Mehr Branchen in der Demo: eine Lackiererei, ein offenes Feld, ein Gewächshaus"],
+    next: ["NMEA 2000: Rasbora als Knoten am CAN-Bus einer Yacht", "Mehr Branchen in der Demo: eine Lackiererei, ein offenes Feld, ein Gewächshaus"],
     guide: "Die Plattform im Handbuch",
   },
   // Solutions - English until the light article is approved
   solutions: {
-    title: "Lösungen",
-    seoTitle: "Lösungen: Energie, Heizung, Aquarien, Fertigung",
-    lead: "Auf Rasbora laufen heute grüne Energie samt Heizung und Aquarien. Hier steht, wie das funktioniert und was dieselbe Plattform anderen Branchen bieten kann.",
     status: { live: "Umgesetzt", partly: "Teilweise", planned: "Geplant" },
-    toc: { energy: "Energie und Heizung", aquarium: "Automatisierung von Aquariensystemen", hardware: "Hardware", industries: "Branchen" },
-    energy: {
-      eyebrow: "Grüne Energie und Heizung",
-      title: "Alle Ressourcen zusammen - nach Strategie",
-      lead: "Das System lädt nicht einfach „die Batterie, wenn die Sonne scheint“. Es plant Netz, PV und Wind, Batterien und Wärmespeicher gemeinsam, nach Day-Ahead-Preisen und Wetterprognosen, und prüft danach jeden Tag an den Zahlen.",
-      groups: [
-        { title: "Strategien", points: ["Geringste Kosten, Autarkie, Reserve (z. B. vor einem Sturm), Lastspitzenkappung (der Leistungspreis eines Betriebs), Verkauf, sobald der Preis über einer Schwelle liegt", "Die Strategie ist fest eingestellt, oder das System wählt sie jeden Morgen nach ähnlichen Tagen", "Kommen neue Day-Ahead-Preise, schlägt die KI eine günstigere Strategie vor; je nach ihrer Zugriffsstufe gilt sie sofort oder wartet auf die Bestätigung"] },
-        { title: "Preise und Prognosen", points: ["Day-Ahead-Marktpreise der eigenen Gebotszone, Tarifzonen, Kauf und Verkauf getrennt", "Das Wetter fließt in die Prognose von Erzeugung und Verbrauch ein; geplant wird in 15-Minuten-Schritten", "Die Prognosen werden nach dem korrigiert, was Paneele, Turbinen und Verbraucher tatsächlich geleistet haben", "Der Verschleiß der Batterien fließt in den Plan ein"] },
-        { title: "Die Heizung arbeitet als Teil der Energie", points: ["Die Wärmepumpen laufen gestaffelt an", "Die Speicher sammeln Wärme: Sie laden, wenn Energie günstig ist oder die Sonne scheint, und halten sich zurück, wenn sie teuer ist (SG-Ready)", "Der Heizungsplaner kennt die Strategien „geringste Kosten“, „schonend“, „Komfort“ und „Sonne“; in teuren Stunden nutzt er den Komfortspielraum der Räume"] },
-        { title: "Das Ledger", points: ["Was gespart und was bezahlt wurde - pro Tag, Monat und Jahr", "Die Ersparnisbrücke zeigt die Kosten ohne das System und mit ihm", "Getrennte Konten: privat, gewerblich, Mieter", "Die Tagesbilanz misst jeden Tag an der besten Strategie für den Tag, wie er tatsächlich war"] },
-      ],
-      shots: [
-        { name: "energy-ledger", alt: "Das Energie-Ledger: der Plan, die Tagesbilanz und die Ersparnis" },
-        { name: "heating-overview", alt: "Die Heizung: Wärmepumpen, Speicher und Räume" },
-      ],
-      island: "Inselbetrieb, Ausfallreserve und Tagesnotizen (Feiertage, Ausfälle, Wartung) sorgen dafür, dass der Standort sich selbst trägt.",
-      note: "In der Demo läuft all das auf simulierter Ausrüstung; echte Treiber für Wechselrichter, Batterien und Wärmepumpen kommen pro Projekt hinzu.",
-    },
+    energyShot: "Das Energie-Ledger: der Plan, die Tagesbilanz und die Ersparnis",
     aquarium: {
       eyebrow: "Automatisierung von Aquariensystemen",
       title: "Das Licht, richtig gerechnet",
@@ -1203,10 +1135,6 @@ const de: UiStrings = {
       cards: { "stm32": "Das verkabelte Arbeitstier: Antwort in Mikrosekunden, CAN im Chip, industrielle Temperaturen, ein paar Euro pro Knoten.", "esp32": "WLAN und Bluetooth im Chip: Batteriesensoren, Kameras, Drohnen - überall, wo kein Kabel hinkommt.", "raspberry-pi": "Der Rechner, auf dem die Plattform läuft - vom Board im Hutschienengehäuse bis zum Server für viele Gebäude." },
     },
     industries: {
-      eyebrow: "Branchen",
-      title: "All das lässt sich hier organisieren",
-      lead: "Heute gehören die Pakete Energie, Heizung, Wetter und Aquarien zum Lieferumfang. Für andere Branchen bringt die Plattform Steuerung, Verlauf, Alarme, Simulation und KI schon mit, und ein Projekt ergänzt eigene Geräte und Prozesse als Pakete.",
-      aiTitle: "Was die KI dort tut",
       ai: [
         { title: "Experte", text: "erklärt eine Kurve" },
         { title: "Berater", text: "schlägt eine Einstellung vor" },
@@ -1450,7 +1378,7 @@ const uk: UiStrings = {
           title: "Він читає світ",
           text: [
             "Вузол живе поруч із тим, за чим стежить, - у шафі біля машини, під акваріумом, на стійці теплиці. Він читає датчики багато разів на секунду: аналогові - через 12-бітні перетворювачі чипа (pH-зонд, фоторезистор), цифрові - напряму, розумні датчики - по I2C чи 1-Wire: AHT20 для вологості, BMP280 для тиску, DS18B20 у воді.",
-            "Сирі виміри шумні, тож вузол фільтрує й усереднює їх, переводить в одиниці й надсилає те, що важливо: зміну понад поріг і heartbeat щосекунди - щоб платформа знала, що тиша означає \"нічого не змінилось\", а не \"щось зламалось\". Шина з десятками вузлів лишається спокійною, доки справді щось не станеться.",
+            "Сирі виміри шумні, тож вузол фільтрує й усереднює їх, переводить в одиниці й надсилає те, що важливо: зміну понад поріг і heartbeat щосекунди - щоб платформа відрізняла \"нічого не змінилось\" від \"щось зламалось\". Шина з десятками вузлів лишається спокійною, доки справді щось не станеться.",
           ],
           built: ["12-бітний АЦП", "I2C: AHT20, BMP280", "1-Wire: DS18B20", "Фільтри й пороги", "Heartbeat 1/с"],
           alt: "Плата вузла посередині, pH-зонд у воді, термометр, датчик світла під сонцем і погодна коробка шлють до неї світні лінії",
@@ -1459,7 +1387,7 @@ const uk: UiStrings = {
           id: "acts",
           title: "Він діє в реальному часі",
           text: [
-            "Платформа вирішує, яка дія має відбутися, - добова крива світла, доза добрива, уставка нагрівача. Вузол виконує це біля машини з точністю до мілісекунди: апаратні таймери дають ШІМ для LED-драйверів (PCA9685 - шістнадцять 12-бітних каналів), дозувальна помпа працює рівно відлічений час, реле вмикає нагрівач без брязкоту.",
+            "Платформа вирішує, яка дія має відбутися, - добова крива світла, доза добрива, температура нагрівача. Вузол виконує це біля машини з точністю до мілісекунди: апаратні таймери дають ШІМ для LED-драйверів (PCA9685 - шістнадцять 12-бітних каналів), дозувальна помпа працює рівно відлічений час, реле вмикає нагрівач без брязкоту.",
             "Вузол не чекає команди щосекунди. Плавну зміну яскравості каналу світла веде сам вузол, крок за кроком, хоч би що робила мережа. І він повідомляє, що сталося насправді, - INA226 на кожному каналі світла вимірює реальну потужність, - тож платформа порівнює результат із планом і помічає, що світлодіод згасає чи помпу заклинило.",
           ],
           built: ["Апаратні таймери, ШІМ", "PCA9685: 16 каналів LED", "INA226: потужність каналу", "Реле, MOSFET", "Плавні зміни на вузлі"],
@@ -1483,7 +1411,7 @@ const uk: UiStrings = {
             "Бездротові вузли - ESP32 по Wi-Fi - говорять з брокером платформи по MQTT. На комп'ютері власний device service (для CAN в EdgeX Foundry його немає) перетворює кожен кадр і кожне повідомлення на одне й те саме: значення пристрою з його вузлом, часом і одиницею. Далі платформі байдуже, яким дротом - чи яким повітрям - воно прийшло.",
             "Готовому обладнанню вузол не потрібен: лічильники, інвертори й контролери під'єднуються по Modbus (RS-485 або Ethernet), а машини з CANopen - до шини CAN. Назовні, для SCADA чи MES, система сама говорить OPC UA і Sparkplug B.",
           ],
-          built: [{ label: "CAN 2.0, SocketCAN", to: "/protocols/can/" }, { label: "CANopen", to: "/protocols/can/#canopen" }, { label: "Modbus RTU / TCP", to: "/protocols/modbus/" }, { label: "RS-485", to: "/protocols/modbus/#rs485" }, { label: "MQTT по Wi-Fi", to: "/protocols/mqtt/" }, { label: "USB-CAN адаптер", to: "/protocols/can/#equipment" }, { label: "Назовні: OPC UA", to: "/protocols/opcua/" }, { label: "Назовні: Sparkplug B", to: "/protocols/mqtt/#sparkplug" }, { label: "EdgeX device service (Go)", to: "#gateway" }],
+          built: [{ label: "CAN 2.0, SocketCAN", to: "/protocols/can/" }, { label: "CANopen", to: "/protocols/can/#canopen" }, { label: "Modbus RTU / TCP", to: "/protocols/modbus/" }, { label: "RS-485", to: "/protocols/modbus/#rs485" }, { label: "MQTT по Wi-Fi", to: "/protocols/mqtt/" }, { label: "USB-CAN адаптер", to: "/protocols/can/#equipment" }, { label: "Назовні: OPC UA", to: "/protocols/opcua/" }, { label: "Назовні: Sparkplug B", to: "/protocols/mqtt/#sparkplug" }, { label: "EdgeX device service (Go)", to: "/platform/#gateway" }],
           alt: "Вузли на одному помаранчевому кабелі CAN, світні повідомлення біжать до комп'ютера; бездротовий вузол шле по Wi-Fi",
         },
         {
@@ -1520,32 +1448,12 @@ const uk: UiStrings = {
       ["ШІ", "OpenAI, Anthropic, локальні моделі (Ollama, LM Studio, vLLM), MCP"],
     ],
     nextTitle: "Куди далі",
-    next: ["NMEA 2000: Rasbora як вузол на шині CAN яхти", "Автоматичні тести понад модульні", "Більше галузей у демо: фарбувальний цех, відкрите поле, теплиця"],
+    next: ["NMEA 2000: Rasbora як вузол на шині CAN яхти", "Більше галузей у демо: фарбувальний цех, відкрите поле, теплиця"],
     guide: "Платформа в документації",
   },
   solutions: {
-    title: "Рішення",
-    seoTitle: "Рішення: енергія, опалення, акваріуми, цех",
-    lead: "На Rasbora уже працюють зелена енергетика разом з опаленням і акваріуми. Тут - як саме, і що та сама платформа може дати іншим галузям.",
     status: { live: "Реалізовано", partly: "Частково", planned: "Заплановано" },
-    toc: { energy: "Енергетика й опалення", aquarium: "Автоматизація акваріумних систем", hardware: "Обладнання", industries: "Галузі" },
-    energy: {
-      eyebrow: "Зелена енергетика й опалення",
-      title: "Керування всіма ресурсами разом - чітко за стратегією",
-      lead: "Система не просто «заряджає батарею, коли світить сонце». Вона планує разом мережу, сонце й вітер, заряд батарей і запас тепла - з огляду на ціни на добу наперед і прогноз погоди, - а потім перевіряє кожен день цифрами.",
-      groups: [
-        { title: "Стратегії", points: ["Найменша вартість, самозабезпечення, резерв (наприклад, перед грозою), зрізання піків, за які бізнес платить як за потужність, продаж, коли ціна вища за поріг", "Стратегію задають наперед, або система щоранку обирає її за схожими днями", "Коли приходять нові ціни на добу наперед, ШІ пропонує дешевшу стратегію; залежно від його рівня доступу вона застосовується одразу або чекає на Accept"] },
-        { title: "Ціни й прогнози", points: ["Біржові ціни на добу наперед для своєї торгової зони, тарифні зони, окремо купівля й продаж", "Погода входить у прогноз генерації й споживання; план складається з кроком 15 хвилин", "Прогнози виправляються тим, що панелі, турбіни й споживачі дали насправді", "План враховує зношення батарей"] },
-        { title: "Опалення працює як частина енергетики", points: ["Теплові помпи вмикаються поетапно", "Баки накопичують тепло: запасають його, коли енергія дешева чи світить сонце, і стримуються, коли вона дорога (SG-Ready)", "Планувальник опалення має стратегії «найменша вартість», «м'яка», «комфорт» і «сонце»; у дорогі години він використовує запас комфорту кімнат"] },
-        { title: "Ledger", points: ["Скільки заощаджено й сплачено - за день, місяць і рік", "Місток економії показує витрати без системи й із нею", "Окремі рахунки: приватні, бізнесові, орендарів", "Огляд дня порівнює кожен день із найкращою стратегією для такого дня, яким він видався"] },
-      ],
-      shots: [
-        { name: "energy-ledger", alt: "Energy Ledger: план, огляд дня й економія" },
-        { name: "heating-overview", alt: "Опалення: теплові помпи, баки й кімнати" },
-      ],
-      island: "Острівний режим, резерв на випадок відключення й нотатки дня (свята, відключення, обслуговування) дають об'єкту триматися самому.",
-      note: "У демо все це працює на симульованому обладнанні; драйвери справжніх інверторів, батарей і теплових помп додаються в кожному проєкті.",
-    },
+    energyShot: "Energy Ledger: план, огляд дня й економія",
     aquarium: {
       eyebrow: "Автоматизація акваріумних систем",
       title: "Світло, пораховане правильно",
@@ -1646,10 +1554,6 @@ const uk: UiStrings = {
       cards: { "stm32": "Дротова робоча конячка: відповідь за мікросекунди, CAN у чипі, промислові температури, кілька євро за вузол.", "esp32": "Wi-Fi і Bluetooth у чипі: датчики на батареях, камери, дрони - всюди, куди не дотягнеш дріт.", "raspberry-pi": "Комп'ютер, на якому працює платформа, - від плати в корпусі на DIN-рейку до сервера для багатьох будівель." },
     },
     industries: {
-      eyebrow: "Галузі",
-      title: "Усе це можна організувати тут",
-      lead: "Сьогодні в комплекті є пакети енергетики, опалення, погоди й акваріумів. Для інших галузей платформа вже дає керування, історію, тривоги, симуляцію й ШІ, а проєкт додає власні пристрої й процеси як пакети.",
-      aiTitle: "Що там робить ШІ",
       ai: [
         { title: "Експерт", text: "пояснює криву" },
         { title: "Консультант", text: "пропонує налаштування" },

@@ -19,7 +19,7 @@ export const en: CapabilitiesContent = {
       { status: "live", text: "Seen from outside: a Modbus TCP server, a Sparkplug B edge node and an OPC UA server - for a SCADA, an MES or a Unified Namespace, with the same rights and interlocks as a person.", to: "/architectures/supervised/" },
       { status: "possible", text: "BACnet, SNMP, GPIO, REST - a new transport in the device-service or a ready EdgeX service.", to: "/protocols/" },
       { status: "live", text: "No vendor lock-in: a device is described by a package - its model, logic, interface, documentation and AI tools.", to: "/your-equipment/" },
-      { status: "live", text: "Every device is real or simulated - a digital twin, switched live: a site runs before its hardware arrives.", to: "/platform/#node-twin" },
+      { status: "live", text: "Every device is real or simulated - a digital twin, switched live: a site runs before its hardware arrives.", to: "/platform/#model" },
       { status: "live", text: "From one aquarium to an energy site with solar fields, wind turbines and batteries - both in the live demo.", to: "/architectures/#sizes" },
     ],
     alt: "An old press, a compressor, an aquarium and a solar inverter wired by cables of different colours, a heat pump and beehives on Wi-Fi - all into one Rasbora cabinet",

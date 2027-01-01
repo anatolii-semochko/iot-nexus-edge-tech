@@ -6,6 +6,7 @@ import { picAlt } from "../i18n/picAlts";
 // choose (ui.ts solutions.hardware), the four boards as cards, side by side, the prototypes on perfboard, the
 // ways on. Its texts - i18n/hardware/hub.ts.
 import Site from "../layouts/Site.astro";
+import NodeParts from "../components/NodeParts.astro";
 import { Image } from "astro:assets";
 import { companies } from "../i18n/companies";
 import { localizePath, type Locale } from "../i18n/config";
@@ -32,7 +33,7 @@ const h = hardwareHub(locale);
 const cu = controlUnit(locale);
 const pics = { stm32: stm32Pic, esp32: esp32Pic, "raspberry-pi": rpiPic };
 const protoLinks = [CONTROL_UNIT_PATH, "/solutions/aquarium/light/#equipment-and-connection"];
-const moreLinks = ["/your-equipment/", "/library/", "/platform/#node"];
+const moreLinks = ["/your-equipment/", "/library/", "/platform/"];
 const makers = aquarium(locale).partners;
 ---
 <Site locale={locale} path={HARDWARE_HUB_PATH} title={p.title} description={p.lead[0]} ogImage={controlUnitPic}>
@@ -86,7 +87,9 @@ const makers = aquarium(locale).partners;
     </div>
   </section>
 
-  <section class="section blueprint">
+  <NodeParts locale={locale} />
+
+  <section class="section blueprint top">
     <div class="wrap stack">
       <div class="head">
         <h2>{h.protoTitle}</h2>
@@ -126,6 +129,7 @@ const makers = aquarium(locale).partners;
   .stack { display: flex; flex-direction: column; gap: 24px; }
   .head { display: flex; flex-direction: column; gap: 10px; }
   .head h2 { margin: 0; }
+  .top { border-top: 1px solid var(--line); }
   .plain { margin: 0; color: var(--muted); }
   .points { margin: 0; padding-left: 20px; line-height: 1.7; color: #2b3846; }
   .white { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }

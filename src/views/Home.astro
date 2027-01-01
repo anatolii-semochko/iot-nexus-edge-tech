@@ -219,7 +219,7 @@ const jsonLd = [
         <h2><a class="title-link" href={go("/solutions/")}>{h.possibleTitle}</a></h2>
       </div>
       <!-- energy: the summary of the energy-costs article - its figure, three links into it -->
-      <div class="card feature proof">
+      <div class="card feature story">
         <div class="feature-text">
           <div class="tag">{h.energy.tag}</div>
           <h3 class="big"><a class="title-link" href={go("/solutions/energy-costs/")}>{h.energy.title}</a></h3>
@@ -235,7 +235,7 @@ const jsonLd = [
         <Image src={energyPic} alt={picAlt(locale, "flows")} widths={[360, 720]} sizes="(max-width: 900px) 70vw, 400px" class="pic" />
       </div>
       <!-- the metal shop - the nearest example for an industrial company -->
-      <div class="card shop">
+      <div class="card shop story">
         <a class="shop-view" href={go("/solutions/factory/")}><Image src={shopPic} alt={b.factory.alt} widths={[760, 1180, 2360]} sizes="(max-width: 1280px) 90vw, 1168px" class="panorama" /></a>
         <div class="shop-text">
           <div class="shop-col">
@@ -272,20 +272,32 @@ const jsonLd = [
           <p>{h.aquarium.text}</p>
         </a>
       </div>
-      <!-- the calculators: a visitor's own figure -->
-      <div class="calcs">
-        <div class="head"><h3 class="big">{b.calcs.title}</h3><p class="lead">{b.calcs.lead}</p></div>
-        <div class="calc-row">
-          {b.calcs.items.map((x, i) => (
-            <a class="card link calc" href={go(calcs[i]!.to)}>
-              <Image src={calcs[i]!.pic} alt={cardAlt(locale, calcs[i]!.pic)} widths={[400, 800]} sizes="(max-width: 900px) 92vw, 400px" class="calc-pic" />
-              <span class="calc-text"><h3>{x.title}</h3><p>{x.text}</p></span>
-            </a>
-          ))}
-        </div>
+    </div>
+  </section>
+
+  <!-- the calculators: a visitor's own figure - the page's one dark band under the hero, on the whole width (2026-12-31,
+       the user's idea: a pause in the long light page, kept for the one thing to do here; the pictures are night scenes) -->
+  <section id="calculators" class="dark band">
+    <div class="wrap stack">
+      <div class="band-head">
+        <h2>{b.calcs.title}</h2>
+        <p class="lead">{b.calcs.lead}</p>
       </div>
+      <div class="calc-row">
+        {b.calcs.items.map((x, i) => (
+          <a class="calc" href={go(calcs[i]!.to)}>
+            <Image src={calcs[i]!.pic} alt={cardAlt(locale, calcs[i]!.pic)} widths={[400, 800]} sizes="(max-width: 900px) 92vw, 400px" class="calc-pic" />
+            <span class="calc-text"><h3>{x.title}</h3><p>{x.text}</p></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack">
       <!-- slow processes and the other industries - one block: the article's teaser, the panorama, the list -->
-      <div class="card proof slow">
+      <div class="card story slow">
         <div class="slow-row">
         <div class="shop-col">
         <div class="tag">{h.slow.eyebrow}</div>
@@ -467,58 +479,43 @@ const jsonLd = [
   .feature-text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px; }
   .feature :global(.pic) { flex: 0 1 400px; }
   .big { font-size: clamp(24px, 3vw, 32px); }
-  /* the proof blocks (2026-12-13, the user): a blue gradient, lighter at its end, instead of the flat bright blue
-     (two screens of it read heavy), the links white on their own small tiles and buttons (light blue on blue was
-     barely seen) */
-  .proof { background: linear-gradient(135deg, #1d4a86 0%, #2560b0 55%, #3478cc 100%); color: var(--text-on-dark); border-color: #2560b0; padding: 32px; gap: 12px; }
-  .proof a { color: var(--link-on-dark); text-decoration: none; }
-  .proof h3 a.title-link { color: var(--text-on-dark); }
-  .proof a.btn-ghost { color: var(--text-on-dark); }
-  @media (hover: hover) { .proof .title-link:hover, .proof a:hover { color: var(--amber); } }
-  .proof h3 { color: var(--text-on-dark); }
-  .proof .figure-note { font-size: 15px; color: var(--soft-on-dark); }
+  /* the solutions' blocks - energy, the shop, the slow processes: light cards of one look (2026-12-31, the user: no blue
+     fill any more) */
+  .story { gap: 12px; padding: 28px 32px 32px; }
+  .story a { text-decoration: none; }
+  .story p { font-size: 17px; line-height: 1.6; color: #2b3846; }
+  .story .figure-note { font-size: 15px; color: var(--muted); }
+  .story :global(.panorama) { display: block; width: 100%; height: auto; margin: 8px 0; }
+  .shop { padding-top: 20px; }
+  .proof-title { font-family: var(--mono); font-size: clamp(30px, 5vw, 52px); font-weight: 700; line-height: 1.2; color: var(--amber-on-light); letter-spacing: -0.01em; }
+  .slow .proof-title { font-family: var(--sans, inherit); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.25; color: var(--text); }
   .proof-points { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.4; }
-  .proof-points a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.28); color: var(--text-on-dark); font-weight: 500; text-decoration: none; }
-  .proof-points a::after, .proof a.proof-more::after, .proof .industries h3 a.title-link::after { content: "\2192"; color: var(--amber); font-weight: 700; }
-  @media (hover: hover) { .proof-points a:hover { background: rgba(255, 255, 255, 0.18); } }
+  .proof-points a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); color: var(--text); font-weight: 500; }
+  .proof-points a::after, .proof-more::after, .slow .industries h3 a::after { content: "\2192"; color: var(--amber-on-light); font-weight: 700; }
+  .slow .industries h3 a::after { content: " \2192"; }
+  @media (hover: hover) { .proof-points a:hover, .proof-more:hover { border-color: var(--link); color: var(--link); } .story .title-link:hover, .proof-title:hover { color: var(--link); } }
   .proof-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-  .proof .btn-primary { color: var(--ink); }
-  .btn-ghost { border: 1px solid rgba(255, 255, 255, 0.55); color: var(--text-on-dark); }
-  .proof :global(.panorama) { display: block; width: 100%; height: auto; margin: 8px 0; }
-  .proof .industries { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; border-top: 1px solid rgba(255, 255, 255, 0.25); padding-top: 20px; }
-  .proof .chips li { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.35); color: var(--text-on-dark); }
-  .proof .tag { color: var(--amber); }
-  .proof-title, .proof a.proof-title { font-family: var(--mono); font-size: clamp(30px, 5vw, 52px); font-weight: 700; color: var(--amber); letter-spacing: -0.01em; text-decoration: none; }
-  .proof p { margin: 0; color: var(--text-on-dark); font-size: 17px; line-height: 1.6; }
-  .proof a.proof-more { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 9px 16px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.55); font-weight: 600; color: var(--text-on-dark); }
-  .proof .industries h3 a.title-link::after { content: " \2192"; }
-  .proof.slow .proof-title { font-family: var(--sans, inherit); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.25; }
-  /* the shop: its picture on the block's whole width; a light card - the block above is blue, two dark ones in a row
-     read heavy (2026-12-30, the user) */
-  .shop { gap: 12px; padding: 20px 32px 28px; }
-  .shop a { text-decoration: none; }
-  .shop :global(.panorama) { display: block; width: 100%; height: auto; margin: 8px 0; }
-  .shop p { font-size: 17px; line-height: 1.6; color: #2b3846; }
-  .shop .figure-note { font-size: 15px; color: var(--muted); }
-  .shop .proof-points a { background: var(--paper); border-color: var(--line); color: var(--text); }
-  .shop .proof-points a::after { color: var(--amber-on-light); }
-  @media (hover: hover) { .shop .title-link:hover { color: var(--link); } .shop .proof-points a:hover { background: var(--paper); border-color: var(--link); color: var(--link); } }
-  .shop .btn-ghost { border-color: var(--ink); color: var(--ink); }
+  .btn-ghost { border: 1px solid var(--ink); color: var(--ink); }
+  .proof-more { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--ink); font-weight: 600; color: var(--ink); }
+  .slow .industries { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 20px; }
   .shop-view { display: block; }
   .shop-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; }
   @media (max-width: 900px) { .shop-text { grid-template-columns: minmax(0, 1fr); } }
   .shop-col { display: flex; flex-direction: column; gap: 12px; }
-  .shop a.shop-figure { font-family: var(--mono); font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; line-height: 1.25; color: var(--amber-on-light); }
+  .shop-figure { font-family: var(--mono); font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; line-height: 1.25; color: var(--amber-on-light); }
   .slow-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: center; }
   @media (max-width: 900px) { .slow-row { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
-  .proof.slow { padding: 28px 32px; }
-  .calcs { display: flex; flex-direction: column; gap: 20px; }
-  .calc-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  @media (max-width: 900px) { .calc-row { grid-template-columns: minmax(0, 1fr); } }
-  .calc { padding: 0; overflow: hidden; gap: 0; }
+  /* the dark band on the page's whole width */
+  .band { padding: 72px 0 76px; }
+  .band-head { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .calc-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .calc { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line-dark-strong); border-radius: var(--radius); background: #131c26; color: var(--text-on-dark); text-decoration: none; transition: border-color 0.15s; }
+  @media (hover: hover) { .calc:hover { border-color: var(--amber); color: var(--text-on-dark); } }
   :global(.calc-pic) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-  .calc-text { display: flex; flex-direction: column; gap: 6px; padding: 16px 20px 20px; }
-  .calc-text h3::after { content: " \2192"; color: var(--amber-on-light); }
+  .calc-text { display: flex; flex-direction: column; gap: 6px; padding: 18px 22px 22px; }
+  .calc-text p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--soft-on-dark); }
+  .calc-text h3::after { content: " \2192"; color: var(--amber); }
+  @media (max-width: 900px) { .calc-row { grid-template-columns: minmax(0, 1fr); } .band { padding: 52px 0; } }
   .scene-shot { display: flex; flex-direction: column; }
   :global(.scene) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); }
   /* the screen laid over the scene's lower edge */
@@ -544,6 +541,7 @@ const jsonLd = [
   .defs dt { font-weight: 600; }
   .defs dd { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
   .white { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .more-link { align-self: flex-start; font-weight: 600; color: var(--link); text-decoration: none; }
   .more { font-weight: 600; color: var(--link); text-decoration: none; white-space: nowrap; }
   .link { text-decoration: none; color: inherit; }
   @media (hover: hover) { .link:hover { border-color: var(--amber-on-light); color: inherit; } }

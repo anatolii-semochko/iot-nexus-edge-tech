@@ -54,6 +54,7 @@ const MODULES = [
   ["equipment", "/src/i18n/equipment/index.ts", "equipment"],
   ["integrations", "/src/i18n/integrations/index.ts", "integrations"],
   ["slow", "/src/i18n/slow/index.ts", "slow"],
+  ["solutions", "/src/i18n/solutions/index.ts", "solutions"],
   ["why", "/src/i18n/why/index.ts", "why"],
   ["documents", "/src/i18n/documents.ts", "authorDocs"],
   ["hardware-hub", "/src/i18n/hardware/hub.ts", "hardwareHub"],

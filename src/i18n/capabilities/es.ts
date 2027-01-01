@@ -19,7 +19,7 @@ export const es: CapabilitiesContent = {
       { status: "live", text: "Vista desde fuera: un servidor Modbus TCP, un nodo Sparkplug B y un servidor OPC UA - para un SCADA, un MES o un Unified Namespace, con los mismos permisos y enclavamientos que una persona.", to: "/architectures/supervised/" },
       { status: "possible", text: "BACnet, SNMP, GPIO, REST - un transporte nuevo en el device-service o un servicio EdgeX ya hecho.", to: "/protocols/" },
       { status: "live", text: "Sin atarse a un fabricante: un dispositivo se describe con un paquete - su modelo, su lógica, su interfaz, su documentación y sus herramientas de IA.", to: "/your-equipment/" },
-      { status: "live", text: "Cada dispositivo es real o simulado - un gemelo digital que se cambia en vivo: un sitio funciona antes de que llegue su hardware.", to: "/platform/#node-twin" },
+      { status: "live", text: "Cada dispositivo es real o simulado - un gemelo digital que se cambia en vivo: un sitio funciona antes de que llegue su hardware.", to: "/platform/#model" },
       { status: "live", text: "Desde un acuario hasta un sitio energético con campos solares, aerogeneradores y baterías - ambos en la demo en vivo.", to: "/architectures/#sizes" },
     ],
     alt: "Una prensa vieja, un compresor, un acuario y un inversor solar con cables de colores distintos, una bomba de calor y colmenas por Wi-Fi - todo a un armario de Rasbora",

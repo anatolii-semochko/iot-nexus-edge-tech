@@ -356,17 +356,18 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   `../images/dashboard/v2/make_folder_renders.py stages-<kind>`; the webp cut by the alpha bbox (4 %)
   with the edges' alpha faded (the shadow catcher's faint pixels otherwise show a rectangle). The page's
   sections are tighter than the product pages' (40px; no paragraph margins at a block's edges).
-  `/platform/#node` - "The node and its firmware" (layer 0, right after the value's way): six parts (reads,
-  acts, stays safe, talks over a bus, firmware, a twin) - two paragraphs and component chips each, facts
+  `/hardware/#node` - "The node and its firmware" (`NodeParts.astro`; on `/platform/` until 2026-12-31): six parts
+  (reads, acts, stays safe, talks over a bus, firmware, a twin) - two paragraphs and component chips each, facts
   from the nodes' firmware (AHT20 / BMP280 / DS18B20, PCA9685 + INA226, the watchdog's 2 s); a 3D
   diorama per part (`make_folder_renders.py node-<id>`, `src/assets/platform/node-<id>.webp`, cut and
-  faded like the stages), the three hardware cards under them (`ui.ts` `platform.node`).
-  The rest of `/platform/` (2026-11-11) - its texts in `src/i18n/platform/` (`types.ts`, uk the original,
-  en / de / es, `sources.ts`): the value's way with every step a link (devices -> /your-equipment/, nodes
-  #node, buses #node-bus, gateway #gateway, the bus #bus; the readers - #processes #model #people,
-  /integrations/#ai), one value's journey (25.8 C in an aquarium), the layers #gateway #model #bus
-  #processes #people in the home's order and numbers (the home's `layerLinks` lead to the same anchors),
-  #operations with the stack box (containers by groups, outside / people) instead of a screenshot, Sources.
+  faded like the stages); texts - `ui.ts` `platform.node`.
+  `/platform/` (shortened 2026-12-31) - its texts in `src/i18n/platform/` (`types.ts`, uk the original, en / de / es,
+  `sources.ts`): one numbering everywhere - the home's six layers: the value's way (each step a link to its section),
+  the example's six steps (25.8 C in an aquarium), `#devices` and `#node` (01, the node in four short cards), `#gateway
+  #model #bus #processes #people` (the home's `layerLinks` lead to the same anchors), `#operations` with the stack box.
+  A section - a short text, three points, one picture (3D, or a large piece of the screenshot - `PIECE`); its detail and
+  the whole screenshot are folded under "More detail" (`details`). A demo card, the stack, what is next, the sources.
+  In Ukrainian a set point is "задана температура" / "задане значення", never "уставка" (2026-12-31, the user).
   `/solutions/#hardware` - "What Rasbora runs on": the two layers, how to choose, the three pages
   (`ui.ts` `solutions.hardware`).
   Links inside a translated text - `lib/linkText.ts` `linkParts`: `[words](/site/path/)` (localized) or
@@ -852,7 +853,7 @@ card goes to the page.
   AqSection `gallery` - cut-out photos in a row with a caption (the light node's prototype on the light page's
   "Equipment and connection", `light-node-prototype-*.png`).
 - The equipment overview `/solutions/aquarium/system/` (2026-12-10; `i18n/aquarium/system.ts`, all four languages,
-  first of the articles; the main page's first hero link `systemLabel`): the short "where the system starts" above the scheme, under it the principles of building it (2026-12-30, `partsGrid` - cards; which configuration suits which type of tank and goal, with the `matrix` table - `camera-and-nodes#choosing-the-set-for-a-tank`; the card on `/solutions/` shows the page's `short`), the scheme with the legend 1-48, the order
+  first of the articles; the main page's first hero link `systemLabel`): the short "where the system starts" above the scheme, under it the principles of building it (2026-12-30, `partsGrid` - cards; which configuration suits which type of tank and goal, with the `matrix` table - `camera-and-nodes#choosing-the-set-for-a-tank`), the scheme with the legend 1-48, the order
   of the processes, the layout's rules (branches from the top, the drain 6 from below, no air locks), the optional
   parts, links to the service pages by number ranges.
 - Stage 3 of the system article (2026-12-10; `i18n/aquarium/build-en.ts`, English first): new articles `water-path`,
@@ -987,7 +988,7 @@ The offer to companies as two pages, each also a PDF:
   `PROOF_MONTH`, `ui.ts` home.energy, `i18n/why` and the screen `energy-ledger-month` go together (the screen: `CAPTURE_DEMO_URL` =
   the public demo, a guest's frame - no account).
 - `/your-equipment/` itself is the first card of that group and the first of its footer links ("Equipment owners", 2026-12-29); the
-  Platform's step "Devices" leads to that page's own block `#devices` (`i18n/platform` `devices`, pictures `dev-*.webp`), as "Nodes" to `#node`.
+  Platform's step "Field" leads to that page's own block `#devices` (`i18n/platform` `devices`, pictures `dev-*.webp`).
   A chip under a node's or a device's part is a word or a link (`PfChip`).
 - `/solutions/aquarium/light-dose/` goes on after the article: how the software and the light node do it, where to
   start (`LightDoseWays.astro`, `i18n/aquarium/dose.ts`).
@@ -1006,7 +1007,7 @@ Every figure - `src/data/factory-economics.ts` (operations with their minutes by
 investment items `CAPEX` per bath / line / machine / site; `compute` - freed hours, their money, the useful share
 `usefulSharePct` (default 80 %), the payback; three `PRESETS`) - the pages' tables and texts (`{name}` filled) and
 the calculator count with the same. Pictures `src/assets/pictures/factory/` (published to the iot library
-`ne-development/images/current/site/solutions/factory/`). The factory's block on `/solutions/`; the demo link
+`ne-development/images/current/site/solutions/factory/`). `/solutions/` itself (rebuilt 2026-12-31, `src/i18n/solutions/`): five solutions, one block each, the calculators, the industries without a block of their own (`src/i18n/industries/`), what it stands on. The factory's block on `/solutions/`; the demo link
 `lib/demo.ts` `factory` (Factory/Metal shop, the visitor).
 
 **The demo's seed:** `demo/scripts/gen-factory.py` generates migrations 062-067, 070 and 073 (the line, the oven, QC,

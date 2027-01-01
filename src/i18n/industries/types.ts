@@ -1,15 +1,9 @@
-// The Solutions page's industries (the user, 2026-11-10): what Rasbora brings to any industry, then the
-// industries by the market's demand - the problem, what the platform does that is out of the ordinary, the
-// links to the site's other pages - each with its picture (images/industries, the alt - its brief). A link `to`: a site path, or `demo:<target>` (lib/demo.ts DEMO_TARGETS).
+// The Solutions page's other industries (the user, 2026-11-10; since 2026-12-31 only those without a block of their own
+// there): the problem, what the platform does, the links to the site's other pages - each with its picture
+// (images/industries, the alt - its brief). A link `to`: a site path, or `demo:<target>` (lib/demo.ts DEMO_TARGETS).
 export interface IndLink {
   label: string;
   to: string;
-}
-
-export interface IndCapability {
-  title: string;
-  text: string;
-  links: IndLink[];
 }
 
 export interface IndIndustry {
@@ -22,11 +16,6 @@ export interface IndIndustry {
 }
 
 export interface IndustriesContent {
-  capsTitle: string;
-  capsLead: string;
-  caps: IndCapability[];
-  listTitle: string;
-  listLead: string;
   problem: string;
   does: string;
   items: IndIndustry[];

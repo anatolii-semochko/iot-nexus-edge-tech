@@ -3,6 +3,9 @@
 import { demoLink } from "./demo";
 import { localizePath, type Locale } from "../i18n/config";
 
+/** The format an aquarium's controller reports in to the park - the core's docs. */
+export const PARK_FORMAT = "https://github.com/anatolii-semochko/rasbora/blob/main/docs/LINK.md";
+
 export function makersLinks(locale: Locale) {
   const go = (to: string) => localizePath(to, locale);
   // "slug" or "slug#anchor" of an aquarium page

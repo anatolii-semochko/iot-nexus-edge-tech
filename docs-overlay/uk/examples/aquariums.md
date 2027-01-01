@@ -89,8 +89,8 @@ Fe і мікро - дозують у мілілітрах на добу, кан�
 
 Програми й ціль світла, діапазон pH для CO2, план дозування, межі обладнання -
 у вікні **Service** акваріума (Панель -> акваріум -> Service: Control, Devices,
-Main Light, Dosing, Calibration, Profile, Settings); тест води чи калібрування
-- там же. Роль
+Main Light, Dosing, Calibration, Profile, Settings); тест води чи
+калібрування - там же. Роль
 акваріуміста керує акваріумами й нічим більше.
 
 Більше про модуль - [Акваріум](/uk/docs/modules/aquarium/).

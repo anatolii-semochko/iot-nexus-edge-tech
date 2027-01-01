@@ -14,6 +14,5 @@ const { line, locale } = Astro.props;
   <>{k > 0 && ", "}{it.to ? <a href={localizePath(it.to, locale)}>{it.text}</a> : it.text}</>
 ))}
 <style>
-  a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-  @media (hover: hover) { a:hover { color: var(--amber-on-light); text-decoration-color: currentColor; } }
+  a { color: var(--link); }
 </style>

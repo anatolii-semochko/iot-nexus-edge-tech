@@ -16,6 +16,8 @@ site runs; only the physics is played): an owner's house, an office building
 for rent, a workshop and a hangar, an energy field with the grid, heating in
 every building, a weather station and three aquariums.
 
+![The demo's Dashboard: the energy, the heating, the aquariums, the buildings, the factory and the weather](screen:dashboard)
+
 - **[The site](site/)** - the zones, the buildings and the storeys, how the
   Dashboard's tree and its navigator are built.
 - **[Energy](energy/)** - PV, wind, batteries and the grid by the day-ahead
@@ -35,3 +37,7 @@ every building, a weather station and three aquariums.
 New examples join as the demo grows.
 
 **[Open the demo](demo:?account=owner)**
+
+![The energy field from the first example](screen:energy-overview)
+
+![The metal shop from the factory's example](screen:factory-shop)

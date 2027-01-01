@@ -89,6 +89,19 @@ export const en: CostsContent = {
         { when: "A heavy machine starts in the workshop", does: "The batteries take the spike, and the draw from the grid stays under the limit." },
       ],
       text: "You choose the strategy: lowest cost, self-sufficiency, a reserve, peak shaving or selling at a high price. The system makes the day's plan by it and refines the plan when prices or the weather change.",
+      batteries: {
+        title: "Some batteries are newer, some older: how they share the work",
+        lead: "The plan decides how much to take from the batteries and when. How to split that work between them is your choice.",
+        rules: [
+          { when: "They are all alike", does: "Each works by the energy it holds. The system does this until you decide otherwise." },
+          { when: "You want to replace them all together", does: "The less worn work more, so the batteries reach replacement at about the same time." },
+          { when: "An old one should last longer", does: "The stronger ones take more of the work, and the weak one is spared." },
+          { when: "The old ones will soon be replaced", does: "They work first, and the new ones stay fresh." },
+        ],
+        text: "The owner or the operator chooses on the energy screen, with one click. The same place shows each battery's cycles, real capacity and time left to replacement. The assistant can propose another way too, if you allow it.",
+        link: "How it works",
+        anchor: "#how-the-batteries-share-the-work",
+      },
     },
     {
       id: "platform",

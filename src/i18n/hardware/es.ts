@@ -360,15 +360,6 @@ export const es: HardwareContent = {
       title: "Raspberry Pi o un servidor industrial",
       description:
         "El ordenador en el que funciona Rasbora: desde una placa Raspberry Pi hasta un controlador en carril DIN, un PC industrial y un servidor - las variantes, lo que puede hacer una Raspberry Pi, sus especificaciones y hojas de datos.",
-      lead: "La plataforma misma - la pasarela, los procesos, la base de datos, la interfaz, el asistente de IA - funciona en un ordenador en el sitio: desde una Raspberry Pi de unas decenas de euros hasta un servidor industrial. El mismo Rasbora en todos.",
-      hero: [{ key: "rpi4-board", alt: "Una placa Raspberry Pi 4 Model B", caption: "Raspberry Pi 4 Model B" }],
-      what: {
-        title: "Una Raspberry Pi",
-        paragraphs: [
-          "Una Raspberry Pi es un ordenador de placa única del tamaño de una tarjeta: Linux en un procesador Arm de cuatro núcleos, memoria, red y USB en una placa. No es un microcontrolador - ejecuta un sistema operativo completo y, sobre él, Rasbora.",
-          "Basta para una casa, una sala de acuarios o un taller: decenas de nodos en el bus, meses de historial, la interfaz en cualquier móvil de la red local. Cuando el sitio crece, la plataforma pasa sin cambios a un hardware mayor.",
-        ],
-      },
       specs: {
         title: "Raspberry Pi 4 y Raspberry Pi 5",
         columns: ["Raspberry Pi 4 Model B", "Raspberry Pi 5"],
@@ -397,24 +388,6 @@ export const es: HardwareContent = {
       },
       sections: [
         {
-          "title": "Del ordenador del aula a la fábrica",
-          "paragraphs": [
-            "La Raspberry Pi nació en 2012 por una razón: dar a los niños un ordenador de 35 dólares con el que aprender a programar. Funcionó mejor de lo que nadie esperaba - se han vendido más de 75 millones.",
-            "Y entonces pasó lo inesperado: los ingenieros se la llevaron al trabajo. Hoy cerca del 70 % de las ventas de Raspberry Pi va a clientes industriales y de sistemas embebidos - dentro de máquinas, quioscos, bancos de pruebas y armarios de control."
-          ]
-        },
-        {
-          id: "variants",
-          title: "De una placa económica a un servidor",
-          cards: [
-            { title: "Una placa sola", text: "Una Raspberry Pi 4 o 5, una fuente de alimentación, una tarjeta SD o un SSD - de unas decenas a unos cien euros. Una casa, un taller, un laboratorio, un piloto.", image: { key: "rpi4-board", alt: "Una placa Raspberry Pi 4" } },
-            { title: "En una caja para carril DIN", text: "La misma Pi en una caja para el cuadro eléctrico, con alimentación de 12 - 24 V, entradas y salidas protegidas y relés. Un edificio, un invernadero, una estación de bombeo.", image: { key: "rpi-din-case", alt: "Un controlador basado en Raspberry Pi en una caja para carril DIN" } },
-            { title: "Un controlador industrial", text: "Un PLC basado en el Raspberry Pi Compute Module: entradas y salidas de 24 V, RS-485, CAN, reloj de tiempo real, amplio rango de temperatura, certificación. Una línea de producción.", image: { key: "rpi-industrial-plc", alt: "Un PLC industrial basado en Raspberry Pi en carril DIN" } },
-            { title: "Un PC industrial", text: "Una caja metálica sin ventilador con SSD y más memoria - cerca de las máquinas, con polvo y vibración.", image: { key: "rpi-industrial-box", alt: "Una Raspberry Pi en una caja metálica sin ventilador" } },
-            { title: "Un servidor", text: "Un servidor en rack o torre, o una máquina virtual - muchos edificios, cientos de nodos, años de historial, muchas personas a la vez.", image: { key: "servers", alt: "Servidores en rack y torre" } },
-          ],
-        },
-        {
           title: "Lo que puede hacer una Raspberry Pi",
           chips: ["GPIO de 40 pines", "I2C", "SPI", "UART", "PWM", "cámara (CSI)", "pantalla (DSI)", "USB 3.0", "Gigabit Ethernet", "PoE", "Wi-Fi", "Bluetooth", "PCIe (Pi 5)", "SSD NVMe", "acelerador de IA"],
           wide: true,
@@ -425,42 +398,6 @@ export const es: HardwareContent = {
             "Alimentación por Ethernet con un HAT - un solo cable para la red y la alimentación.",
           ],
         },
-        {
-          title: "Por qué no solo una Raspberry Pi",
-          paragraphs: [
-            "Linux no es un sistema de tiempo real, una tarjeta SD se desgasta con escrituras constantes, un ordenador se reinicia para actualizarse. Por eso en Rasbora el ordenador ejecuta la plataforma - el plan, el historial, la interfaz, la IA - y los nodos hacen el trabajo en tiempo real junto a las máquinas y lo siguen haciendo mientras el ordenador se reinicia. Un SSD en lugar de la tarjeta SD y un nodo vigilante a su lado.",
-          ],
-        },
-        {
-          "title": "Cuál elegir",
-          "points": [
-            "Una casa o un taller pequeño - una Raspberry Pi 4 o 5 con 4 GB basta para Rasbora con unas decenas de nodos. Probamos una Raspberry Pi 4 con toda la demo: 750 dispositivos, 154 nodos y 39 procesos, la mayoría simulados.",
-            "Un sitio mayor con historiales largos y las herramientas de IA - una Raspberry Pi 5 con 8 GB y un SSD NVMe: más rápida, más espacio, sin tarjeta SD que se desgaste.",
-            "Muchos edificios, cientos de nodos, muchas personas a la vez - un PC industrial o un servidor; el mismo Rasbora, sin cambios.",
-            "El trabajo en tiempo real lo hacen los nodos, así que el ordenador se elige por el tamaño de la instalación y su historial, no por la velocidad de las máquinas.",
-            "Donde la alimentación puede caer, un SAI o un HAT de respaldo, para que la base de datos se cierre limpiamente."
-          ]
-        },
-        {
-          "title": "Cuide el almacenamiento y la alimentación",
-          "paragraphs": [
-            "El punto débil de una Raspberry Pi no es el procesador - es la tarjeta SD. Las escrituras constantes la desgastan y un corte de luz repentino puede dañarla. Un SSD resuelve lo primero; un pequeño SAI - un HAT con batería o un SAI de continua en el armario - lo segundo, dando tiempo al ordenador para apagarse bien. Y aunque caiga, los nodos mantienen las máquinas en marcha hasta que vuelva."
-          ]
-        },
-        {
-          "title": "Manténgala fresca",
-          "paragraphs": [
-            "Con carga, la Raspberry Pi 5 necesita su refrigerador activo, y una Pi en un armario cerrado necesita una forma de perder calor - una caja metálica que haga de disipador, una ventilación, algo de espacio. Por encima de unos 80 °C el procesador se frena solo para protegerse; nada se rompe, pero va más lento."
-          ]
-        },
-        {
-          "title": "Segura en el sitio",
-          "points": [
-            "Por defecto ningún puerto abierto a internet - a la instalación se llega desde la red local o por una VPN.",
-            "El sistema y las imágenes Docker se actualizan como en cualquier servidor.",
-            "En Rasbora - roles y permisos para cada persona, y cada orden en el registro con su autor."
-          ]
-        },
       ],
       datasheets: {
         title: "Hojas de datos",
@@ -469,26 +406,6 @@ export const es: HardwareContent = {
           { label: "Raspberry Pi 5 - resumen del producto (raspberrypi.com)", href: "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf" },
           { label: "Compute Module 5 - hoja de datos (raspberrypi.com)", href: "https://datasheets.raspberrypi.com/cm5/cm5-datasheet.pdf" },
         ],
-      },
-      role: {
-        title: "En Rasbora",
-        points: [
-          "Toda la pila en contenedores Docker - las mismas imágenes en una Raspberry Pi y en un servidor.",
-          "Funciona sin internet: el control se queda en el sitio; los servicios externos (el tiempo, los precios, la IA) se suman encima.",
-          "Vigilada por un nodo propio: el nodo de control en el bus CAN reinicia un ordenador bloqueado.",
-        ],
-      },
-      extra: {
-        id: "server",
-        title: "O un servidor industrial",
-        paragraphs: [
-          "Para una nave industrial, una granja o varios edificios - un PC industrial o un servidor: más nodos, más procesos, años de historial, muchas personas a la vez.",
-          "En la plataforma no cambia nada: el mismo código y los mismos paquetes, solo el hardware debajo es mayor.",
-        ],
-      },
-      examples: {
-        title: "A su lado",
-        items: [{ name: "Nodo de control", text: "Un nodo STM32 en el bus CAN de la caja: el watchdog del ordenador y el clima dentro de la caja.", slug: "node-control-node" }],
       },
     },
   },

@@ -1,5 +1,6 @@
 ---
 import Hardware from "../../../views/Hardware.astro";
+import RaspberryPi from "../../../views/RaspberryPi.astro";
 import { prefixedLocales } from "../../../i18n/config";
 import { HARDWARE_PAGES, type HardwarePage } from "../../../i18n/hardware";
 
@@ -8,4 +9,4 @@ export const getStaticPaths = () =>
 const { locale } = Astro.props;
 const page = Astro.params.page as HardwarePage;
 ---
-<Hardware locale={locale} page={page} />
+{page === "raspberry-pi" ? <RaspberryPi locale={locale} /> : <Hardware locale={locale} page={page} />}

@@ -1,0 +1,70 @@
+import type { RaspberryText } from "./types";
+
+export const es: RaspberryText = {
+  eyebrow: "Hardware - el ordenador",
+  title: "Raspberry Pi: todo el sistema en un solo ordenador",
+  lead: "El control, el historial, la pantalla y el asistente de IA funcionan en la propia instalación. Empiece con una Raspberry Pi por 60-140 €. Cuando la instalación crezca, pase a un servidor: Rasbora sigue siendo la misma.",
+  heroAlt: "Una gran placa Raspberry Pi bajo el logotipo de Rasbora: un acuario y un compresor están conectados a ella y los datos se ven en una pantalla y un teléfono",
+  install: "Instalar gratis",
+  demo: "Abrir la demo en vivo",
+  facts: [
+    { title: "750 dispositivos", text: "Los que tiene nuestra demo, con 154 nodos y 39 procesos. La ejecutamos entera en una Raspberry Pi 4; la mayoría de los dispositivos son simulados." },
+    { title: "Sin internet", text: "El control se queda en la instalación. El tiempo, los precios y un modelo de IA en la nube se añaden cuando hay conexión." },
+    { title: "Unos pocos vatios", text: "El ordenador gasta menos que una bombilla, así que una batería pequeña lo mantiene durante horas." },
+    { title: "Hasta 2034", text: "Como mínimo hasta entonces se fabricará la Raspberry Pi 4, así que será fácil encontrar una placa de repuesto." },
+  ],
+  split: {
+    eyebrow: "Quién hace qué",
+    title: "El ordenador planifica, el nodo actúa",
+    lead: "Linux no es un sistema de tiempo real, y un ordenador se reinicia de vez en cuando, tras una actualización o un fallo. Por eso junto a las máquinas hay nodos con microcontroladores. Siguen trabajando sin él.",
+    alt: "A la izquierda el ordenador se reinicia y su conexión está cortada; a la derecha el nodo, bajo un escudo verde, sigue controlando el compresor",
+    computer: { title: "El ordenador", points: ["Hace los planes y calcula las reglas de toda la instalación", "Guarda el historial y anota quién cambió qué", "Lo muestra todo en el navegador y en el teléfono", "Da trabajo al asistente de IA"] },
+    node: { title: "El nodo", points: ["Lee los sensores y acciona al momento relés y válvulas", "Para por sí mismo una bomba o un calentador si hay peligro", "No espera al ordenador mientras se reinicia"] },
+    more: "Cómo es un nodo por dentro",
+    guard: "El nodo que reinicia un ordenador bloqueado",
+  },
+  choose: {
+    eyebrow: "Qué elegir",
+    title: "Un ordenador a la medida de la instalación",
+    lead: "La velocidad de las máquinas no cuenta aquí: de eso se encargan los nodos. Fíjese en cuántos nodos hay, cuánto historial se guarda y cuántas personas trabajan a la vez.",
+    cards: [
+      { title: "La placa sola", where: "Casa, taller, primera prueba", text: "Una Raspberry Pi 4 o 5 con 4 GB de memoria. Basta para unas decenas de nodos.", alt: "Una placa Raspberry Pi 4" },
+      { title: "Caja para carril DIN", where: "Edificio, invernadero, estación de bombeo", text: "La misma Pi para un cuadro eléctrico: 12-24 V, entradas y salidas protegidas, relés.", alt: "Un controlador con Raspberry Pi en caja para carril DIN" },
+      { title: "Controlador industrial", where: "Línea de producción", text: "Un PLC con Compute Module: entradas y salidas de 24 V, RS-485, CAN, amplio rango de temperatura, certificados.", alt: "Un PLC industrial basado en Raspberry Pi en carril DIN" },
+      { title: "Ordenador industrial", where: "Nave, polvo y vibraciones", text: "Una caja metálica sin ventilador, un SSD y más memoria.", alt: "Una Raspberry Pi en una caja metálica sin ventilador" },
+      { title: "Servidor", where: "Varios edificios, cientos de nodos", text: "En rack, de torre o como máquina virtual: años de historial y muchas personas a la vez.", alt: "Servidores en rack y de torre" },
+    ],
+    note: "Para una instalación mayor con mucho historial, elija una Raspberry Pi 5 con 8 GB y un SSD NVMe.",
+  },
+  unit: {
+    title: "Una unidad de control que puede dejar sola de noche",
+    text: "Una Raspberry Pi, alimentación de 24 V con batería y una placa que vigila ambas. Aguanta un corte de luz y se reinicia sola si se bloquea. En total 140-325 €, con todos los esquemas abiertos.",
+    alt: "La Raspberry Control Board con una Raspberry Pi 4 y el nodo de control",
+    go: "Cómo montarla",
+  },
+  grow: {
+    eyebrow: "Cuando la instalación crece",
+    title: "Hardware más potente, la misma Rasbora",
+    lead: "Rasbora funciona en contenedores Docker, igual en una Raspberry Pi que en un servidor. Usted traslada la base de datos y el archivo de ajustes; los procesos, los nodos y las pantallas quedan como estaban.",
+    alt: "La misma Rasbora en una Raspberry Pi, en un ordenador industrial y en servidores en rack",
+    when: "Necesita un servidor cuando:",
+    points: ["hay cientos de nodos o varios edificios", "hay que guardar durante años un historial detallado", "muchas personas trabajan con el sistema a la vez"],
+    more: "Copias de seguridad y actualizaciones",
+  },
+  care: {
+    eyebrow: "Para que dure años",
+    title: "Tres cosas que conviene cuidar",
+    lead: "El procesador casi nunca falla. Fallan la tarjeta de memoria, la alimentación, el calor y un acceso abierto.",
+    cards: [
+      { title: "Disco y alimentación", text: "Escribir sin parar desgasta la tarjeta SD, y un corte repentino puede dañarla. Ponga un SSD y una batería pequeña: el ordenador tendrá tiempo de apagarse bien.", alt: "Una Raspberry Pi entre un SSD y una batería" },
+      { title: "Refrigeración", text: "A partir de unos 80 °C el procesador se frena solo. Una Raspberry Pi 5 necesita un disipador con ventilador, y una placa en un armario cerrado, una caja metálica o ventilación.", alt: "Un ventilador sopla sobre una caja metálica con aletas" },
+      { title: "Cerrado desde fuera", text: "No hay ningún puerto abierto a internet: se entra desde la red local o por VPN. Cada persona tiene sus permisos, y el registro muestra quién dio cada orden.", alt: "Un escudo entre internet y el armario de control" },
+    ],
+  },
+  story: {
+    title: "Del pupitre al armario de control",
+    text: "La Raspberry Pi apareció en 2012 para que los niños tuvieran con qué aprender a programar, y costaba 35 dólares. Después los ingenieros se la llevaron al trabajo. En 2025, cerca del 75 % de las placas y módulos fue para empresas industriales y fabricantes de dispositivos.",
+  },
+  details: { eyebrow: "Datos técnicos", title: "La Raspberry Pi en detalle", interfaces: "Conectores e interfaces" },
+  sources: "Hojas de datos y fuentes",
+};

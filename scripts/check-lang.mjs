@@ -54,6 +54,7 @@ const MODULES = [
   ["equipment", "/src/i18n/equipment/index.ts", "equipment"],
   ["integrations", "/src/i18n/integrations/index.ts", "integrations"],
   ["slow", "/src/i18n/slow/index.ts", "slow"],
+  ["solutions", "/src/i18n/solutions/index.ts", "solutions"],
   ["why", "/src/i18n/why/index.ts", "why"],
   ["documents", "/src/i18n/documents.ts", "authorDocs"],
   ["hardware-hub", "/src/i18n/hardware/hub.ts", "hardwareHub"],
@@ -78,6 +79,7 @@ const MODULES = [
   ["factory-work", "/src/i18n/factory/index.ts", "factoryWork"],
   ["heating", "/src/i18n/heating/index.ts", "heating"],
   ["platform", "/src/i18n/platform/index.ts", "platformPage"],
+  ["raspberry", "/src/i18n/raspberry/index.ts", "raspberry"],
   ["home-blocks", "/src/i18n/home-blocks.ts", "homeBlocks"],
 ];
 const texts = Object.fromEntries(langs.map((l) => [l, []]));
@@ -108,7 +110,7 @@ for (const lang of langs) for (const base of GUIDES) {
       const f = path.join(d, e.name);
       if (e.isDirectory()) walk(f);
       else if (e.name.endsWith(".md")) {
-        const body = fs.readFileSync(f, "utf8").replace(/^---[\s\S]*?---/, "").replace(/```[\s\S]*?```/g, "");
+        const body = fs.readFileSync(f, "utf8").replace(/^---[\s\S]*?---/, "").replace(/```[\s\S]*?```/g, "").replace(/<!--[\s\S]*?-->/g, "");
         const paras = body
           .split(/\n\s*\n/)
           .map((p) => p.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[*_`#>]/g, "").replace(/\s+/g, " ").trim())

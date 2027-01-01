@@ -1,0 +1,578 @@
+{
+ "key": "school",
+ "process": "School Biotope",
+ "reportSeconds": 20,
+ "roomTemp": 21,
+ "drift": {
+  "no3": 0.9
+ },
+ "issues": [],
+ "nodes": [
+  {
+   "id": 2,
+   "type": "aquarium-water-quality",
+   "name": "School Biotope Water Quality",
+   "parent_id": 1,
+   "location": null
+  },
+  {
+   "id": 1,
+   "type": "aquarium-control",
+   "name": "School Biotope",
+   "parent_id": null,
+   "location": "Lilliput school, biology room"
+  }
+ ],
+ "processes": [
+  {
+   "id": 1,
+   "name": "School Biotope Control",
+   "kind": "aquarium-control",
+   "node_id": 1,
+   "config": {
+    "pump": {
+     "targetFlowLph": 1000,
+     "calibrationMinutes": 3,
+     "calibrationLagSeconds": 4
+    },
+    "filters": [
+     {
+      "type": "external",
+      "name": "Canister",
+      "volumeL": 6,
+      "efficiency": "middle",
+      "optional": false
+     }
+    ],
+    "equipment": {
+     "volumeL": 240,
+     "pumpWatts": 50,
+     "pumpMaxLph": 1600,
+     "heaterWatts": 300,
+     "waterDepthCm": 45,
+     "surfaceWidthCm": 45,
+     "surfaceLengthCm": 120
+    },
+    "optionalFilter": {
+     "inLine": false,
+     "present": true
+    },
+    "heater": {
+     "onBelow": 24.3,
+     "offAbove": 24.7
+    }
+   },
+   "config_stamps": {},
+   "metrics": {
+    "services": {
+     "testsDue": [],
+     "calibrationDue": [],
+     "lastTests": {
+      "Fe": {
+       "value": 0.08,
+       "at": "2026-12-30T19:55:34.990Z"
+      },
+      "GH": {
+       "value": 9,
+       "at": "2026-12-30T19:55:34.990Z"
+      },
+      "KH": {
+       "value": 6,
+       "at": "2026-12-30T19:55:34.990Z"
+      },
+      "NH4": {
+       "value": 0.03,
+       "at": "2026-12-30T19:55:34.990Z"
+      },
+      "NO2": {
+       "value": 0.02,
+       "at": "2026-12-30T19:55:34.990Z"
+      },
+      "NO3": {
+       "value": 14,
+       "at": "2026-12-30T19:55:34.990Z"
+      },
+      "PO4": {
+       "value": 0.4,
+       "at": "2026-12-30T19:55:34.990Z"
+      },
+      "pH": {
+       "value": 7.2,
+       "at": "2026-12-30T19:55:34.990Z"
+      }
+     },
+     "lastCalibrations": {
+      "do": "2026-12-28T19:55:34.990Z",
+      "ec": "2026-12-28T19:55:34.990Z",
+      "nh4": "2026-12-28T19:55:34.990Z",
+      "no3": "2026-12-28T19:55:34.990Z"
+     },
+     "probes": [
+      "ec",
+      "no3",
+      "nh4",
+      "do"
+     ],
+     "testIntervals": {
+      "KH": 7,
+      "GH": 14,
+      "pH": 7,
+      "NO3": 7,
+      "NO2": 14,
+      "NH4": 7,
+      "PO4": 14,
+      "Fe": 14
+     },
+     "calibrationIntervals": {
+      "ec": 60,
+      "no3": 14,
+      "nh4": 14,
+      "do": 90
+     }
+    },
+    "waterTemp": 24.5,
+    "roomTemp": 21.990000000000002,
+    "heaterOn": false,
+    "heaterBlocked": null,
+    "flowLph": 570,
+    "targetFlowLph": 1600,
+    "pumpMaxLph": 2400,
+    "pumpPower": 41.1,
+    "clogPercent": 34,
+    "calibration": null,
+    "curves": {
+     "clean": 1794211417035,
+     "optional": null
+    },
+    "aerationOn": false,
+    "aerationBy": "schedule",
+    "uvOn": false,
+    "uvLampHoursLeft": 7300,
+    "uvLampSetupNeeded": false,
+    "filterCleanedAt": null,
+    "level": "normal",
+    "supplyBar": 2.98,
+    "freshTotalL": 3394.69,
+    "cartridges": [
+     {
+      "name": "Mesh",
+      "capacityL": 3000,
+      "setupNeeded": false,
+      "leftL": 2600,
+      "percent": 0.7,
+      "zone": "ok",
+      "warnPercent": 15,
+      "errorPercent": 5,
+      "daysLeft": 0
+     },
+     {
+      "name": "Pleated",
+      "capacityL": 4000,
+      "setupNeeded": false,
+      "leftL": 1900,
+      "percent": 62.5,
+      "zone": "ok",
+      "warnPercent": 15,
+      "errorPercent": 5,
+      "daysLeft": 71
+     },
+     {
+      "name": "Carbon",
+      "capacityL": 6000,
+      "setupNeeded": false,
+      "leftL": 4700,
+      "percent": 15,
+      "zone": "ok",
+      "warnPercent": 15,
+      "errorPercent": 5,
+      "daysLeft": 25
+     }
+    ],
+    "dose": null,
+    "dosePerSlotL": 8.8,
+    "waterChangeToday": {
+     "doneL": 40.7,
+     "planL": 35
+    },
+    "optionalFilterInLine": false,
+    "installedRoles": [
+     "aeration",
+     "buzzer",
+     "circulation-flow",
+     "circulation-pump",
+     "fresh-water-counter",
+     "fresh-water-pressure",
+     "fresh-water-valve",
+     "heartbeat",
+     "heater",
+     "level-high",
+     "level-low",
+     "room-temperature",
+     "uv",
+     "water-temperature",
+     "ammonium",
+     "conductivity",
+     "do-concentration",
+     "do-saturation",
+     "nitrate"
+    ],
+    "gates": {
+     "light": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "filtration": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "heating": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "aeration": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "waterExchange": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "co2": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "nutrition": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "uv": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "internalFilter1": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "internalFilter2": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "internalFilter3": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "internalFilter4": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     }
+    },
+    "safety": {
+     "active": [],
+     "hits": []
+    },
+    "internalFilters": [],
+    "values": {
+     "temp.main": 25.11,
+     "temp.heating": 0,
+     "ec.main": 395,
+     "ec.tds": 253,
+     "o2.main": 103.9,
+     "o2.aeration": 0,
+     "flow.main": 525,
+     "flow.power": 38.3,
+     "supply.main": 2.98,
+     "no3.main": 7.1,
+     "nh4.main": 0.003,
+     "roomTemp.main": 22.03,
+     "bottle1.level": 5,
+     "bottle2.level": 60,
+     "bottle3.level": 35,
+     "bottle4.level": 75,
+     "bottle5.level": 45,
+     "pump1.on": 0,
+     "pump2.on": 0,
+     "pump3.on": 0,
+     "pump4.on": 0,
+     "pump5.on": 0,
+     "cartridge1.level": 0.7,
+     "cartridge2.level": 62.5,
+     "cartridge3.level": 15,
+     "uv.on": 0,
+     "power.heater": 0,
+     "power.pump": 7.342,
+     "power.aerator": 0,
+     "power.uv": 0,
+     "power.dosing": 0,
+     "counter.freshL": 3394.69,
+     "counter.dosed1": 1080,
+     "counter.dosed2": 270,
+     "counter.dosed3": 540,
+     "counter.dosed4": 162,
+     "counter.dosed5": 275
+    },
+    "maintenance": [
+     {
+      "id": "cartridge1",
+      "title": "Water filter: Mesh cartridge",
+      "detail": "20 L left",
+      "i18n": {
+       "title": {
+        "template": "Water filter: {{name}} cartridge",
+        "params": {
+         "name": "Mesh"
+        }
+       },
+       "detail": {
+        "template": "{{n}} L left",
+        "params": {
+         "n": 20
+        }
+       }
+      },
+      "days": 0,
+      "zone": "error",
+      "popup": true
+     },
+     {
+      "id": "waterChange",
+      "title": "Water change (automatic)",
+      "detail": "8.8 L at 4 times a day",
+      "i18n": {
+       "title": {
+        "template": "Water change (automatic)",
+        "params": {}
+       },
+       "detail": {
+        "template": "{{litres}} L at {{n}} times a day",
+        "params": {
+         "litres": "8.8",
+         "n": 4
+        }
+       }
+      },
+      "days": 0.21041666666666667
+     },
+     {
+      "id": "bottle1",
+      "title": "Fertilizer N",
+      "detail": "Bottle 5 % of 2 L",
+      "i18n": {
+       "title": {
+        "template": "Fertilizer {{name}}",
+        "params": {
+         "name": "N"
+        }
+       },
+       "detail": {
+        "template": "Bottle {{percent}} % of {{litres}} L",
+        "params": {
+         "percent": 5,
+         "litres": 2
+        }
+       }
+      },
+      "days": 4,
+      "color": "#2f7fe6",
+      "zone": "error",
+      "popup": true
+     },
+     {
+      "id": "cartridge3",
+      "title": "Water filter: Carbon cartridge",
+      "detail": "900 L left",
+      "i18n": {
+       "title": {
+        "template": "Water filter: {{name}} cartridge",
+        "params": {
+         "name": "Carbon"
+        }
+       },
+       "detail": {
+        "template": "{{n}} L left",
+        "params": {
+         "n": 900
+        }
+       }
+      },
+      "days": 25,
+      "zone": "warning",
+      "popup": true
+     },
+     {
+      "id": "bottle3",
+      "title": "Fertilizer K",
+      "detail": "Bottle 35 % of 2 L",
+      "i18n": {
+       "title": {
+        "template": "Fertilizer {{name}}",
+        "params": {
+         "name": "K"
+        }
+       },
+       "detail": {
+        "template": "Bottle {{percent}} % of {{litres}} L",
+        "params": {
+         "percent": 35,
+         "litres": 2
+        }
+       }
+      },
+      "days": 69,
+      "color": "#8e44ad",
+      "zone": null,
+      "popup": true
+     },
+     {
+      "id": "cartridge2",
+      "title": "Water filter: Pleated cartridge",
+      "detail": "2500 L left",
+      "i18n": {
+       "title": {
+        "template": "Water filter: {{name}} cartridge",
+        "params": {
+         "name": "Pleated"
+        }
+       },
+       "detail": {
+        "template": "{{n}} L left",
+        "params": {
+         "n": 2500
+        }
+       }
+      },
+      "days": 71,
+      "zone": null,
+      "popup": true
+     },
+     {
+      "id": "bottle5",
+      "title": "Fertilizer Micro",
+      "detail": "Bottle 45 % of 2 L",
+      "i18n": {
+       "title": {
+        "template": "Fertilizer {{name}}",
+        "params": {
+         "name": "Micro"
+        }
+       },
+       "detail": {
+        "template": "Bottle {{percent}} % of {{litres}} L",
+        "params": {
+         "percent": 45,
+         "litres": 2
+        }
+       }
+      },
+      "days": 180,
+      "color": "#16a085",
+      "zone": null,
+      "popup": true
+     },
+     {
+      "id": "bottle2",
+      "title": "Fertilizer P",
+      "detail": "Bottle 60 % of 2 L",
+      "i18n": {
+       "title": {
+        "template": "Fertilizer {{name}}",
+        "params": {
+         "name": "P"
+        }
+       },
+       "detail": {
+        "template": "Bottle {{percent}} % of {{litres}} L",
+        "params": {
+         "percent": 60,
+         "litres": 2
+        }
+       }
+      },
+      "days": 240,
+      "color": "#f39c12",
+      "zone": null,
+      "popup": true
+     },
+     {
+      "id": "bottle4",
+      "title": "Fertilizer Fe",
+      "detail": "Bottle 75 % of 2 L",
+      "i18n": {
+       "title": {
+        "template": "Fertilizer {{name}}",
+        "params": {
+         "name": "Fe"
+        }
+       },
+       "detail": {
+        "template": "Bottle {{percent}} % of {{litres}} L",
+        "params": {
+         "percent": 75,
+         "litres": 2
+        }
+       }
+      },
+      "days": 499,
+      "color": "#a0522d",
+      "zone": null,
+      "popup": true
+     },
+     {
+      "id": "uvLamp",
+      "title": "UV lamp replacement",
+      "detail": "5800 lamp hours left",
+      "i18n": {
+       "title": {
+        "template": "UV lamp replacement",
+        "params": {}
+       },
+       "detail": {
+        "template": "{{n}} lamp hours left",
+        "params": {
+         "n": 5800
+        }
+       }
+      },
+      "days": 2900,
+      "zone": null,
+      "popup": true
+     }
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "name": "School Biotope Water Quality",
+   "kind": "aquarium-water-quality",
+   "node_id": 2,
+   "config": {},
+   "config_stamps": {},
+   "metrics": {
+    "o2": 103.2,
+    "o2mgl": 8.45,
+    "ec": 399,
+    "no3": 28.2,
+    "nh4": 0.002,
+    "tds": 255,
+    "installed": [
+     "o2",
+     "o2mgl",
+     "ec",
+     "no3",
+     "nh4"
+    ]
+   }
+  }
+ ]
+}

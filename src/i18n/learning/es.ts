@@ -133,7 +133,7 @@ export const es: LearningContent = {
           "Usted fija cuánto puede hacer: Off, Confirm o Auto",
         ],
         alt: "La IA sobre un libro de registro abierto, una línea que va a la tarjeta de una propuesta con botones y una persona al lado",
-        more: "IA bajo control: siete niveles",
+        more: "Permisos de la IA: siete niveles",
       },
     ],
   },

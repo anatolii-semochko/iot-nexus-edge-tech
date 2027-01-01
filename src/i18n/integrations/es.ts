@@ -29,7 +29,7 @@ export const es: IntegrationsContent = {
       { status: "live", text: "Alarmas y mensajes por nivel y por grupo - quién recibe qué, con sonido y los LED del nodo de un operador." },
       { status: "live", text: "La API REST detrás de la interfaz - cada acción con los mismos permisos que una persona." },
       { status: "possible", text: "Exportación a sistemas de contabilidad e informes - archivos o un envío programado." },
-      { status: "planned", text: "Una API pública y documentada y webhooks para manejar el sitio desde fuera; avisos por correo y mensajería." },
+      { status: "planned", text: "Una API pública y documentada y webhooks para manejar el sitio desde fuera." },
     ],
   },
   external: {
@@ -55,6 +55,26 @@ export const es: IntegrationsContent = {
       { status: "live", text: "El centro de notificaciones: mensajes nuevos, avisos y errores activos - y el objeto al que se refieren." },
     ],
     more: "Los roles en la guía",
+  },
+  notify: {
+    eyebrow: "Notificaciones",
+    title: "El problema encuentra a la persona adecuada",
+    alt: "Un compresor con una lámpara roja; desde su armario el aviso llega a una carta, a un teléfono y a una pantalla junto a una persona",
+    lead: "La plataforma decide sola de qué avisar, a quién y cuándo: según el rol, el nivel, las horas de silencio y si alguien ya se ocupa. Usted solo elige el canal.",
+    head: ["Canal", "Qué necesita", "Qué se puede hacer"],
+    rows: [
+      ["La interfaz", "Nada, ya está incluida", "Leer, asumir el problema, abrir el objeto, preguntar a la IA"],
+      ["Sonido y luz en un nodo", "Un nodo con zumbador o LED", "Notarlo en la sala, sin pantalla"],
+      ["Correo", "Un servidor de correo (SMTP)", "Leerlo, abrir el objeto con el enlace; el resumen del día"],
+      ["Telegram", "Un bot propio, sin puertos abiertos", "Asumir el problema con un botón; el resumen del día"],
+      ["Webhook", "Una dirección de su sistema", "Lo que quiera: un tique, un SMS, un turno de guardia"],
+    ],
+    notes: [
+      "Un webhook es un POST con JSON por cada evento: el problema apareció, alguien lo asumió, terminó. Va firmado con su clave (HMAC-SHA256) y, si su sistema no responde, se repite, durante horas si hace falta.",
+      "Si nadie asume un error a tiempo, se avisa a las personas de reserva, sea la hora que sea.",
+    ],
+    demo: "La demo prepara estos mensajes y los muestra en una lista, pero no envía nada.",
+    more: "Todos los canales y el formato del webhook",
   },
   ai: {
     eyebrow: "El asistente de IA",

@@ -1,6 +1,6 @@
 ---
 title: "Wetter"
-description: "Die Wetterstation der Demo - ihre Sensoren, die Vorhersage für Kassel und die Systeme, die sie lesen."
+description: "Die Wetterstation der Demo - ihre Sensoren, die Vorhersage für ihren Ort und die Systeme, die sie lesen."
 ---
 
 ![Die Wetterstation](screen:weather)
@@ -14,10 +14,11 @@ pro System.
 Der Prozess **Weather Node** (`weather-control`) auf seinem Knoten mit acht
 Geräten - Temperatur, Luftfeuchte, Luftdruck, Windgeschwindigkeit, Regen,
 Helligkeit, Einstrahlung, ein Heartbeat. Die **Vorhersage** - drei Tage für
-Kassel (51,31 N, 9,48 E), stündlich aktualisiert; die **Zonen** des Lichts
+Schilda, den Ort aus dem alten Buch, mit dem echten Wetter aus der Mitte
+Deutschlands (51,31 N, 9,48 E), stündlich aktualisiert; die **Zonen** des Lichts
 (dunkel, Dämmerung, bedeckt, mittel, sonnig, sehr sonnig - jede mit Schwelle und
 Farbe). In der Demo sind die Sensoren simuliert und **folgen der Vorhersage**
-alle fünf Minuten, sodass der Tag des Standorts wie der echte Tag über Kassel
+alle fünf Minuten, sodass der Tag des Standorts wie der echte Tag in der Mitte Deutschlands
 aussieht.
 
 Wer sie liest: das **Energy Field** (Einstrahlung und Wind - die Erzeugung), der
@@ -31,6 +32,8 @@ Der Avatar **Weather** auf der obersten Ebene des Dashboards und **Premises ->
 Energy Field -> Weather**: jetzt, die nächsten Stunden, die drei Tage, das
 Anemometer, das sich mit dem Wind dreht.
 
+![Die nächsten 24 Stunden und die kommenden Tage](screen:weather-forecast)
+
 ## Was man ändert
 
 Die **Einstellungen** des Prozesses (Prozesse -> Weather Node -> die Schaltfläche
@@ -40,3 +43,5 @@ Zonen des Lichts; an einem echten Standort - seine Geräte statt der Simulation.
 Mehr zum Modul - [Wetter](/de/docs/modules/weather/).
 
 **[Demo öffnen - das Wetter](demo:?account=owner#/dashboard?at=Weather)**
+
+![Die Einstellungen: Ort, Prognose, Lichtzonen](screen:config-weather)

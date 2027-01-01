@@ -1,10 +1,10 @@
 import type { AiControlContent } from "./index";
 
 export const en: AiControlContent = {
-  seoTitle: "AI under control: limits on access to equipment",
+  seoTitle: "AI permissions and safeguards",
   description: "The AI proposes, the system checks, a person decides. Seven layers between the assistant and a valve: roles, Off / Confirm / Auto, proposals that expire, value limits, manual control, a fail-safe node, the log.",
   hero: {
-    eyebrow: "AI under control",
+    eyebrow: "AI permissions and safeguards",
     title: "The AI proposes. The system checks. You decide",
     lead: "A language model can be wrong, and it sounds convincing when it is. So Rasbora doesn't count on the AI behaving well. Seven layers stand between its advice and a valve, and each of them can say no.",
     facts: [

@@ -17,7 +17,8 @@ export interface PfSection {
   id: string; // the anchor - the home page's layer cards lead here
   eyebrow: string;
   title: string;
-  text: string[];
+  text: string;
+  details: string[]; // under "More detail", folded
   points: string[];
   // the docs' screenshot (/docs-screens/<shot>-<theme>.webp) or "stack" - the on-site diagram
   visual: string;
@@ -40,18 +41,21 @@ export interface PfDevices {
   eyebrow: string;
   title: string;
   lead: string;
-  parts: { id: string; title: string; text: string[]; built: PfChip[]; alt: string }[];
+  parts: { id: string; title: string; text: string; built: PfChip[]; alt: string }[];
   twin: { text: string; label: string; to: string };
 }
 
 export interface PlatformContent {
+  title: string; // the h1; the page's name (ui.ts platform.title) stands over it
   lead: string;
   diagramTitle: string;
   diagramLead: string;
-  steps: PfStep[]; // 01-05
-  consumers: { title: string; text: string; items: PfLink[] }; // 06
+  steps: PfStep[]; // the six layers, 01-06; the journey's steps go by the same six
   journey: { title: string; lead: string; picture: PfPicture; steps: string[] };
   devices: PfDevices;
+  // the node in short: a line under each of the first four parts of ui.ts platform.node (told in full on /hardware/#node)
+  node: { lead: string; parts: string[]; more: string };
+  more: string;
   sections: PfSection[];
   // the stack box's outside lines: a label and its items, each to its page (`to` - without the locale) or plain
   stackBox: { title: string; site: string; groups: { title: string; items: string[] }[]; outside: SbLine; people: SbLine[] };

@@ -22,7 +22,7 @@ Simulation.
   PV nach der Einstrahlung, ein Windrad nach dem Wind, das Wasser eines
   Aquariums, das sich verändert - jeweils ein Prozess seines Pakets (z. B.
   Planted Aquascape Simulation), im selben Takt wie die Steuerung.
-- **Das Wetter folgt der Vorhersage**, also ist der Tag der echte Tag über Kassel.
+- **Das Wetter folgt der Vorhersage**, also ist der Tag der echte Tag in der Mitte Deutschlands.
 - **Historie.** Die Vergangenheit der Demo (Monate an Reihen, die Tage des
   Ledgers) ist einmal aus denselben Modellen erzeugt, sodass Diagramme und KI vom
   ersten Besuch an eine Historie haben.
@@ -30,6 +30,8 @@ Simulation.
   Administrator), sieht den blauen Ton simulierter Zeilen und das Kennzeichen
   Simulation im Kopf; Eigentümer, Bediener und Servicetechniker sehen die Geräte
   wie echte.
+
+![Die aufgeklappte Simulation des Planted Aquascape: die Werte des Modells, zuschaltbare Fehler, die Handgriffe eines Menschen](screen:simulator-tank)
 
 ## Die Servicebesuche
 
@@ -43,3 +45,5 @@ aufzeichnet - genau wie ein Mensch, der diese Arbeit macht. Manche Besuche komme
 einen Tag zu spät, manche Punkte warten auf den nächsten - wie im Leben.
 
 **[Demo als Ingenieur öffnen - der Simulator](demo:?account=engineer#/simulator)**
+
+![Was an einem Becken fällig ist: die Liste des Technikers](screen:aq-maintenance-list)

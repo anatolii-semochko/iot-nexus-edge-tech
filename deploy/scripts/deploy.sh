@@ -147,6 +147,12 @@ if changed "$BASE_DIR/rasbora-aquarium" "$AQUARIUM_BEFORE" extra-res ||
   echo "the devices' files changed - the device-service restarted"
   "${COMPOSE[@]}" restart device-service
 fi
+# the demo's remote systems read their code and the aquarium's package at their start (2027-01-01)
+if changed "$BASE_DIR/rasbora-aquarium" "$AQUARIUM_BEFORE" plugins/aquarium ||
+  changed "$TECH" "$TECH_BEFORE" demo/remote-sites; then
+  echo "the remote systems' files changed - remote-sites restarted"
+  "${COMPOSE[@]}" restart remote-sites
+fi
 # the Caddyfile is a mounted file - a new one (a pull replaces the file) needs Caddy recreated (2026-12-01)
 if changed "$TECH" "$TECH_BEFORE" deploy/Caddyfile; then
   echo "the Caddyfile changed - Caddy recreated"

@@ -98,7 +98,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
       <div class="grid-cards three">
         {x.choose.items.map((q, i) => (
           <a class="card pick" href={go(CHOOSE_LINKS[i]!)}>
-            <h3>{q.title}</h3><span class="take">{q.take}</span><p>{q.text}</p><span class="more">{x.choose.more} &rarr;</span>
+            <h3>{q.title}</h3><span class="take">{q.take}</span><p>{q.text}</p><span class="link-more">{x.choose.more}</span>
           </a>
         ))}
       </div>
@@ -145,8 +145,8 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         <p class="lead">{x.secure.lead}</p>
       </div>
       <div class="grid-cards three">{x.secure.items.map((q) => <div class="card"><h3>{q.title}</h3><p>{q.text}</p></div>)}</div>
-      <a class="sec-more" href={go("/architectures/network-security/")}>{x.secure.more} &rarr;</a>
-      <LinkBlocks locale={locale} keys={["dataflow", "architectures", "equipment"]} />
+      <a class="link-more" href={go("/architectures/network-security/")}>{x.secure.more}</a>
+      <LinkBlocks locale={locale} keys={["device", "errors", "dataflow", "equipment"]} />
     </div>
   </section>
   <section class="section top">
@@ -154,11 +154,9 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   </section>
 </Site>
 <style>
-  .toc { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
-  .toc a { color: var(--amber); }
   :global(img.wide) { display: block; width: 100%; max-width: 1100px; height: auto; margin: 0 auto; }
   .ex { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .ex-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 18px 20px; border: 1px solid var(--line-dark-strong); border-left: 4px solid var(--c); border-radius: var(--radius); color: var(--text-on-dark); text-decoration: none; font-size: 15px; line-height: 1.55; }
+  .ex-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 18px 20px; border: 1px solid var(--line-dark-strong); border-left: 4px solid var(--c); border-radius: var(--radius); color: var(--text-on-dark); font-size: 15px; line-height: 1.55; }
   .ex-card strong { font-size: 18px; }
   .ex-card span { color: var(--muted-on-dark); }
   .ex-card:hover, .ex-card:focus-visible { border-color: var(--c); }
@@ -176,10 +174,9 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   .cmp thead th { font-size: 15px; white-space: nowrap; }
   .cmp th:first-child { position: sticky; left: 0; width: 170px; background: var(--surface); }
   @media (max-width: 600px) { .cmp th:first-child { width: 112px; min-width: 112px; padding: 12px 10px; font-size: 13px; white-space: normal; } }
-  .pick { color: var(--text); text-decoration: none; align-items: flex-start; }
+  .pick { color: var(--text); align-items: flex-start; }
   .pick p { flex: 1 1 auto; }
   .take { align-self: flex-start; padding: 2px 10px; border-radius: 6px; background: var(--ink); color: var(--amber); font-family: var(--mono); font-size: 13px; }
-  .more, .sec-more { color: var(--link); font-weight: 600; font-size: 15px; }
   .legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 0; padding: 0; list-style: none; }
   .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 32px; }
@@ -205,7 +202,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
      moves on hover (transform only) */
   .rows { margin: 6px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: max-content minmax(0, 1fr) 16px; gap: 10px 14px; }
   .rows li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
-  .rows .row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); line-height: 1.6; color: #2b3846; text-decoration: none; }
+  .rows .row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); line-height: 1.6; color: #2b3846; }
   .rows .badge { justify-self: stretch; }
   .rows .link { border-color: color-mix(in srgb, var(--link) 35%, var(--line)); }
   .rows .link:hover, .rows .link:focus-visible { border-color: var(--link); }

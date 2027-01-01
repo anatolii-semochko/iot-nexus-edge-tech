@@ -360,15 +360,6 @@ export const de: HardwareContent = {
       title: "Raspberry Pi oder ein Industrieserver",
       description:
         "Der Rechner, auf dem Rasbora läuft: vom Raspberry-Pi-Board über den Hutschienen-Controller und den Industrie-PC bis zum Server - die Varianten, was ein Raspberry Pi kann, technische Daten und Datenblätter.",
-      lead: "Die Plattform selbst - das Gateway, die Prozesse, die Datenbank, die Oberfläche, der KI-Assistent - läuft auf einem Rechner vor Ort: vom Raspberry Pi für einige Dutzend Euro bis zum Industrieserver. Dasselbe Rasbora auf allen.",
-      hero: [{ key: "rpi4-board", alt: "Ein Raspberry Pi 4 Model B", caption: "Raspberry Pi 4 Model B" }],
-      what: {
-        title: "Ein Raspberry Pi",
-        paragraphs: [
-          "Ein Raspberry Pi ist ein Einplatinencomputer im Kartenformat: Linux auf einem Arm-Vierkernprozessor, Speicher, Netzwerk und USB auf einer Platine. Er ist kein Mikrocontroller - auf ihm läuft ein vollständiges Betriebssystem und darauf Rasbora.",
-          "Genug für ein Haus, einen Aquarienraum oder eine Werkstatt: Dutzende Knoten am Bus, Monate an Verlauf, die Oberfläche auf jedem Handy im lokalen Netz. Wächst die Anlage, zieht die Plattform unverändert auf größere Hardware um.",
-        ],
-      },
       specs: {
         title: "Raspberry Pi 4 und Raspberry Pi 5",
         columns: ["Raspberry Pi 4 Model B", "Raspberry Pi 5"],
@@ -397,24 +388,6 @@ export const de: HardwareContent = {
       },
       sections: [
         {
-          "title": "Vom Klassenzimmer-Computer in die Fabrik",
-          "paragraphs": [
-            "Der Raspberry Pi kam 2012 aus einem Grund: Kindern einen Computer für 35 Dollar zu geben, an dem sie programmieren lernen. Es funktionierte besser, als irgendwer gehofft hatte - über 75 Millionen wurden verkauft.",
-            "Und dann geschah das Unerwartete: Ingenieure nahmen ihn mit zur Arbeit. Heute gehen etwa 70 % der Raspberry-Pi-Verkäufe an Industrie- und Embedded-Kunden - in Maschinen, Kioske, Prüfstände und Schaltschränke."
-          ]
-        },
-        {
-          id: "variants",
-          title: "Vom günstigen Board bis zum Server",
-          cards: [
-            { title: "Ein nacktes Board", text: "Ein Raspberry Pi 4 oder 5, ein Netzteil, eine SD-Karte oder SSD - einige Dutzend bis etwa hundert Euro. Ein Haus, eine Werkstatt, ein Labor, ein Pilot.", image: { key: "rpi4-board", alt: "Ein Raspberry-Pi-4-Board" } },
-            { title: "Im Hutschienengehäuse", text: "Derselbe Pi in einem Gehäuse für den Schaltschrank, mit 12 - 24 V Versorgung, geschützten Ein- und Ausgängen und Relais. Ein Gebäude, ein Gewächshaus, eine Pumpstation.", image: { key: "rpi-din-case", alt: "Ein Controller auf Raspberry-Pi-Basis im Hutschienengehäuse" } },
-            { title: "Ein Industriecontroller", text: "Eine SPS auf Basis des Raspberry Pi Compute Module: 24-V-Ein- und Ausgänge, RS-485, CAN, Echtzeituhr, weiter Temperaturbereich, Zertifizierung. Eine Fertigungslinie.", image: { key: "rpi-industrial-plc", alt: "Eine Industrie-SPS auf Raspberry-Pi-Basis auf der Hutschiene" } },
-            { title: "Ein Industrie-PC", text: "Ein lüfterloses Metallgehäuse mit SSD und mehr Speicher - nah an den Maschinen, in Staub und Vibration.", image: { key: "rpi-industrial-box", alt: "Ein Raspberry Pi in einem lüfterlosen Metallgehäuse" } },
-            { title: "Ein Server", text: "Ein Rack- oder Tower-Server oder eine virtuelle Maschine - viele Gebäude, Hunderte Knoten, Jahre an Verlauf, viele Menschen gleichzeitig.", image: { key: "servers", alt: "Rack- und Tower-Server" } },
-          ],
-        },
-        {
           title: "Was ein Raspberry Pi kann",
           chips: ["40-Pin-GPIO", "I2C", "SPI", "UART", "PWM", "Kamera (CSI)", "Display (DSI)", "USB 3.0", "Gigabit-Ethernet", "PoE", "WLAN", "Bluetooth", "PCIe (Pi 5)", "NVMe-SSD", "KI-Beschleuniger"],
           wide: true,
@@ -425,42 +398,6 @@ export const de: HardwareContent = {
             "Power over Ethernet mit einem HAT - ein Kabel für Netzwerk und Strom.",
           ],
         },
-        {
-          title: "Warum nicht nur ein Raspberry Pi",
-          paragraphs: [
-            "Linux ist kein Echtzeitsystem, eine SD-Karte verschleißt bei ständigem Schreiben, ein Rechner startet für Updates neu. Deshalb führt in Rasbora der Rechner die Plattform - den Plan, den Verlauf, die Oberfläche, die KI - und die Knoten erledigen die Echtzeitarbeit an den Maschinen und setzen sie fort, während der Rechner neu startet. Eine SSD statt der SD-Karte und ein Watchdog-Knoten daneben.",
-          ],
-        },
-        {
-          "title": "Welchen wählen",
-          "points": [
-            "Ein Haus oder eine kleine Werkstatt - ein Raspberry Pi 4 oder 5 mit 4 GB reicht für Rasbora mit einigen Dutzend Knoten. Einen Raspberry Pi 4 haben wir mit der ganzen Demo geprüft: 750 Geräte, 154 Knoten, 39 Prozesse, die meisten simuliert.",
-            "Eine größere Anlage mit langen Verläufen und den KI-Werkzeugen - ein Raspberry Pi 5 mit 8 GB und NVMe-SSD: schneller, mehr Platz, keine SD-Karte, die verschleißt.",
-            "Viele Gebäude, Hunderte Knoten, viele Menschen gleichzeitig - ein Industrie-PC oder ein Server; dasselbe Rasbora, unverändert.",
-            "Die Echtzeitarbeit machen die Knoten, also wird der Rechner nach der Größe der Anlage und ihres Verlaufs gewählt, nicht nach dem Takt der Maschinen.",
-            "Wo der Strom ausfallen kann - eine USV oder ein Backup-HAT, damit die Datenbank sauber schließt."
-          ]
-        },
-        {
-          "title": "Speicher und Strom pflegen",
-          "paragraphs": [
-            "Die Schwachstelle eines Raspberry Pi ist nicht der Prozessor, sondern die SD-Karte. Ständiges Schreiben verschleißt sie, ein plötzlicher Stromausfall kann sie beschädigen. Eine SSD löst das Erste; eine kleine USV - ein HAT mit Akku oder eine DC-USV im Schrank - das Zweite, sie gibt dem Rechner Zeit, sauber herunterzufahren. Und fällt er doch aus, halten die Knoten die Maschinen am Laufen, bis er zurück ist."
-          ]
-        },
-        {
-          "title": "Kühl halten",
-          "paragraphs": [
-            "Unter Last braucht der Raspberry Pi 5 seinen aktiven Kühler, und ein Pi im geschlossenen Schrank braucht einen Weg, seine Wärme loszuwerden - ein Metallgehäuse als Kühlkörper, eine Belüftung, etwas Platz. Über etwa 80 °C bremst sich der Prozessor selbst, um sich zu schützen; nichts geht kaputt, aber er wird langsamer."
-          ]
-        },
-        {
-          "title": "Sicher vor Ort",
-          "points": [
-            "Standardmäßig kein Port zum Internet offen - die Anlage wird aus dem lokalen Netz oder über ein VPN erreicht.",
-            "System und Docker-Images werden aktualisiert wie auf jedem Server.",
-            "In Rasbora - Rollen und Rechte für jede Person, und jeder Befehl im Protokoll mit seinem Urheber."
-          ]
-        },
       ],
       datasheets: {
         title: "Datenblätter",
@@ -469,26 +406,6 @@ export const de: HardwareContent = {
           { label: "Raspberry Pi 5 - Produktbeschreibung (raspberrypi.com)", href: "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf" },
           { label: "Compute Module 5 - Datenblatt (raspberrypi.com)", href: "https://datasheets.raspberrypi.com/cm5/cm5-datasheet.pdf" },
         ],
-      },
-      role: {
-        title: "In Rasbora",
-        points: [
-          "Der ganze Stack in Docker-Containern - dieselben Images auf einem Raspberry Pi und auf einem Server.",
-          "Er arbeitet ohne Internet: Die Steuerung bleibt vor Ort, externe Dienste (Wetter, Preise, die KI) kommen obendrauf.",
-          "Von einem eigenen Knoten überwacht: Der Steuerknoten am CAN-Bus startet einen hängenden Rechner neu.",
-        ],
-      },
-      extra: {
-        id: "server",
-        title: "Oder ein Industrieserver",
-        paragraphs: [
-          "Für eine Werkshalle, einen Hof oder mehrere Gebäude - ein Industrie-PC oder ein Server: mehr Knoten, mehr Prozesse, Jahre an Verlauf, viele Menschen gleichzeitig.",
-          "An der Plattform ändert sich nichts: derselbe Code und dieselben Pakete, nur die Hardware darunter ist größer.",
-        ],
-      },
-      examples: {
-        title: "Daneben",
-        items: [{ name: "Steuerknoten", text: "Ein STM32-Knoten am CAN-Bus des Gehäuses: der Watchdog des Rechners und das Klima im Gehäuse.", slug: "node-control-node" }],
       },
     },
   },

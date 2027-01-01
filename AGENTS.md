@@ -127,6 +127,9 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   the navigator, the energy field, heating, the AI Assistant) signed in as the guide's account, in English
   and the light theme, into `RASBORA_PATH/docs/readme/demo-walk.gif` (ImageMagick `CAPTURE_CONVERT_BIN`:
   960 px, 160 colours, ~0.8 MB). The walk follows the demo's cards - change it with the demo.
+- `manual: true` in a screens.json frame (2026-12-31) - taken only when named: the core guide's `first-*` need a new,
+  empty installation (`CAPTURE_DEMO_URL` and its admin account set for the run). `pic-*` - 3D pictures, no frame.
+- `astro dev` may keep showing a page's English fallback after sync-docs - restart `rasbora-dev`.
 - The guide's screenshots (2026-10-31) - `scripts/capture-docs-screens.mjs`:
   the frames of `RASBORA_PATH/docs/guide/_screens/screens.json` ({name,
   path, width?, height?, click?: [texts], js?, waitMs?, clip?: selector, scale?: a small clip rendered
@@ -192,6 +195,15 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   footer (an Author column, the copyright name) and the home's author line;
   de and es translate its texts over `...en.author` (names, repos, tags).
   Its e-mail - `PUBLIC_AUTHOR_EMAIL` (footer, Author, Equipment).
+  No blocks that praise the author or list "how he solves problems" - here or on the solution pages (2026-12-31, the user):
+  the reader sees it in the articles, the docs, the schemes and the demo; one photo on the site. The same facts as plain
+  text for AI agents - `/author.md` (`pages/author.md.ts`, in llms.txt too). The CV, the role sought and the work format -
+  only when the job search starts.
+  The doors into the documentation (2026-12-31): `/engineers/#begin` (after the page has shown what the platform is, before the
+  commands) - two ordered paths, Easy Start and Developer Start;
+  the link blocks `start` and `device` (`i18n/link-blocks.ts`) on the home, the Library, the protocol, hardware, platform
+  and demo pages. A new topic page an engineer may land on gets them too. The check - `ne-development/tools/audience-ways.py`
+  over a build: not only the number of clicks, also the link's words and how low on the page it stands.
   The author's documents (2026-12-12): `/author/documents/` (`views/AuthorDocuments.astro`, texts
   `i18n/documents.ts`) - the specialist diploma with its supplement, the 1990 - 1991 radio electronics
   and informatics awards, the music school; each the original's photo (`assets/documents/*.jpg`,
@@ -244,8 +256,10 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   the `animation` shorthand, which Chrome drops); no scroll-driven
   animations - sticky. The sections' row swiped without a scrollbar. The demo button - "Demo"
   (`nav.demoShort`) up to 1023px. The docs within the site's column:
-  the sidebar and the page shifted by `--ne-gutter` ((100vw - scrollbar -
-  --max) / 2; `--scrollbar` - the script in Header.astro); narrower - "On
+  the sidebar and the page shifted by `--ne-gutter` ((100% - --max) / 2 - no
+  script measures anything, so the page never re-fits while it loads; the
+  scrollbar's place is always kept, `html { overflow-y: scroll }`, global.css
+  and starlight.css, 2027-01-01); narrower - "On
   this page" first (`--ne-toc-width`: 13rem .. the sidebar's width), then
   the page. The search
   and the theme are on top of the docs' sidebar
@@ -256,7 +270,21 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   theme - Starlight uses it as the light ground in the light theme (the
   search field, its dialog). Starlight's missing UI strings (the search
   results in uk and de) - `src/content/i18n/<lang>.json`.
-- Links: no "read more" texts and no underlines - a whole card (`a.card`,
+- "Errors and fixes" (`/docs/troubleshooting/`, the core's guide) is linked where a question about an error arises:
+  `lib/troubleshooting.ts` (its parts' anchors per language - they follow the page's headings) and the link block `errors`.
+- Wording about the AI (2026-12-31, the user): permissions and safeguards (повноваження, захист від помилок), never
+  "kept within limits" / "under control".
+- The "Works with Rasbora" mark (`components/WorksWith.astro`, 2026-12-31, the user): a hint to equipment makers without a
+  word of explanation, one on a page - Demo, aquarium makers, renovators, Your equipment, Control unit (on our board's
+  picture). Its links are `TARGETS` there: now the scheme `#architecture` of the makers' / the renovators' page, later the cooperation section. No block about it.
+- An anchor to a section opens it right under the header (`main section[id]` in `styles/global.css`); no `scroll-margin-top` on
+  a page's sections - it shows a stripe of the section above.
+- Links have one look, in one file - `styles/links.css` (the colours - `chrome.css`, for the docs too): no underlines, no
+  arrows. A link in a text, a list or a table needs no class; one that stands alone - `.link-more`; a title -
+  `.title-link`; up - `.back`; a page's contents - `.toc`. A page never styles a text link itself:
+  `npm run check:links` (a part of every `npm run build`) stops the build. Never write `a:not([class])` - Astro adds a
+  class to every element of a page with styles, the rule matches nothing (so the links drifted apart until 2026-12-31).
+- A whole card (`a.card`,
   `a.block`), a section's title (`.title-link`) or a screenshot
   (`a.shot-link`) leads further (`styles/global.css`). Home's cards lead to
   the Platform's anchors (`#flow`, `#gateway`, `#model`, `#processes`,
@@ -341,6 +369,14 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   the language and the `expect` text - run it after changing the demo's
   Dashboard or roles (the cards' ids are the demo's data).
 - `src/pages/robots.txt.ts`, `src/pages/llms.txt.ts` - by `SITE_URL`.
+- `/architectures/network-security/` (2027-01-01): a 3D picture per section beside its text, the sides in turn (`beside` in
+  `views/ArchitecturePage.astro`, `src/assets/pictures/security/`, PICTURES.md sec-*); a section's `note` - a line under its points.
+  All the section's pages the same way (`NEXT` in the view - the pages with it and their link blocks).
+  How such a page is reworked - the skill `improve-page` (`../.claude/skills/`).
+- `/hardware/raspberry-pi/` has a view of its own since 2027-01-01: `views/RaspberryPi.astro`, texts `src/i18n/raspberry/`
+  (the specifications, interfaces, stages and datasheets stay in `src/i18n/hardware/`; shown open at the end, never folded - the user). The large
+  dark block `.unit` leads to `/hardware/control-unit/`; `#server` is linked from elsewhere - keep it. Pictures -
+  `src/assets/pictures/raspberry/` (PICTURES.md, rpi-*).
 - The hardware pages (2026-11-07): `/hardware/stm32/`, `/hardware/esp32/`, `/hardware/raspberry-pi/` (with
   `#server`) in every locale - what it is, its job in Rasbora, the Library's packages on it, the other
   hardware; texts `src/i18n/hardware/`, the view `views/Hardware.astro`. Filled 2026-11-07: the pictures
@@ -356,17 +392,18 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   `../images/dashboard/v2/make_folder_renders.py stages-<kind>`; the webp cut by the alpha bbox (4 %)
   with the edges' alpha faded (the shadow catcher's faint pixels otherwise show a rectangle). The page's
   sections are tighter than the product pages' (40px; no paragraph margins at a block's edges).
-  `/platform/#node` - "The node and its firmware" (layer 0, right after the value's way): six parts (reads,
-  acts, stays safe, talks over a bus, firmware, a twin) - two paragraphs and component chips each, facts
+  `/hardware/#node` - "The node and its firmware" (`NodeParts.astro`; on `/platform/` until 2026-12-31): six parts
+  (reads, acts, stays safe, talks over a bus, firmware, a twin) - two paragraphs and component chips each, facts
   from the nodes' firmware (AHT20 / BMP280 / DS18B20, PCA9685 + INA226, the watchdog's 2 s); a 3D
   diorama per part (`make_folder_renders.py node-<id>`, `src/assets/platform/node-<id>.webp`, cut and
-  faded like the stages), the three hardware cards under them (`ui.ts` `platform.node`).
-  The rest of `/platform/` (2026-11-11) - its texts in `src/i18n/platform/` (`types.ts`, uk the original,
-  en / de / es, `sources.ts`): the value's way with every step a link (devices -> /your-equipment/, nodes
-  #node, buses #node-bus, gateway #gateway, the bus #bus; the readers - #processes #model #people,
-  /integrations/#ai), one value's journey (25.8 C in an aquarium), the layers #gateway #model #bus
-  #processes #people in the home's order and numbers (the home's `layerLinks` lead to the same anchors),
-  #operations with the stack box (containers by groups, outside / people) instead of a screenshot, Sources.
+  faded like the stages); texts - `ui.ts` `platform.node`.
+  `/platform/` (shortened 2026-12-31) - its texts in `src/i18n/platform/` (`types.ts`, uk the original, en / de / es,
+  `sources.ts`): one numbering everywhere - the home's six layers: the value's way (each step a link to its section),
+  the example's six steps (25.8 C in an aquarium), `#devices` and `#node` (01, the node in four short cards), `#gateway
+  #model #bus #processes #people` (the home's `layerLinks` lead to the same anchors), `#operations` with the stack box.
+  A section - a short text, three points, one picture (3D, or a large piece of the screenshot - `PIECE`); its detail and
+  the whole screenshot are folded under "More detail" (`details`). A demo card, the stack, what is next, the sources.
+  In Ukrainian a set point is "задана температура" / "задане значення", never "уставка" (2026-12-31, the user).
   `/solutions/#hardware` - "What Rasbora runs on": the two layers, how to choose, the three pages
   (`ui.ts` `solutions.hardware`).
   Links inside a translated text - `lib/linkText.ts` `linkParts`: `[words](/site/path/)` (localized) or
@@ -490,6 +527,12 @@ no git of its own - part of this repo) built on `rasbora-aquarium`
   dispatcher); they cannot sign in (a hash bcrypt never matches - the admin
   may set a password in Users). The guest's administrator sees Users
   without e-mails (Rasbora: the guest never gets them).
+- The saved states (2027-01-01, `plugins/demo-saves`): 10 states of the system and 6-9 backups of each aquarium, their names and
+  dates in `saves.json` ("*" - an aquarium without its own list); written once (the setting `demo.saves`), the seeded
+  ones that no longer fit the schema are written again after an update. The states' files - the volume `api-system-stamps`
+  (in the nightly backup too).
+- The places are made up, from old books (migrations 118-120): Schilda, its addresses and companies; the coordinates - an empty
+  forest. Real are only the library's equipment models and the weather's forecast behind the coordinates.
 - The service visits (`046_demo_maintenance.sql`, `plugins/demo-maintenance/`
   - the demo's own process kind, 2026-11-06): "Service visits" (System
   group) acts for m.klein (Rasbora "Acts as" - his rights, his name on
@@ -852,7 +895,7 @@ card goes to the page.
   AqSection `gallery` - cut-out photos in a row with a caption (the light node's prototype on the light page's
   "Equipment and connection", `light-node-prototype-*.png`).
 - The equipment overview `/solutions/aquarium/system/` (2026-12-10; `i18n/aquarium/system.ts`, all four languages,
-  first of the articles; the main page's first hero link `systemLabel`): the short "where the system starts" above the scheme, under it the principles of building it (2026-12-30, `partsGrid` - cards; which configuration suits which type of tank and goal, with the `matrix` table - `camera-and-nodes#choosing-the-set-for-a-tank`; the card on `/solutions/` shows the page's `short`), the scheme with the legend 1-48, the order
+  first of the articles; the main page's first hero link `systemLabel`): the short "where the system starts" above the scheme, under it the principles of building it (2026-12-30, `partsGrid` - cards; which configuration suits which type of tank and goal, with the `matrix` table - `camera-and-nodes#choosing-the-set-for-a-tank`), the scheme with the legend 1-48, the order
   of the processes, the layout's rules (branches from the top, the drain 6 from below, no air locks), the optional
   parts, links to the service pages by number ranges.
 - Stage 3 of the system article (2026-12-10; `i18n/aquarium/build-en.ts`, English first): new articles `water-path`,
@@ -939,6 +982,15 @@ Shared by both calculators: `components/CalcPage.astro` (the page round the calc
 `styles/calc.css`, `lib/sizing-chart.ts` (the chart and its hover). The home page's heating card leads here, its aquarium card -
 to `/solutions/aquarium/#light`, the energy card also - to `/energy-sizing/`.
 
+## Notifications and the aquarium park on the site (2027-01-01)
+
+- The channels' table stands in two places - `/integrations/#notifications` (`src/i18n/integrations/*` `notify`) and the guide's
+  `platform/notifications.md` (the core): a new channel in the core goes into both, 4 languages.
+- The park: `src/i18n/aquarium/park.ts` (the owner's words and, in `makers`, the equipment maker's), the block
+  `components/AquariumPark.astro` - `/solutions/aquarium/#park`, `/solutions/aquarium/for-makers/#park`, and a slide of the PDF. The
+  report's format (a controller of any make) - the core's `docs/LINK.md` on GitHub (`PARK_FORMAT`).
+- `/architectures/multisite/#link` - the same link as architecture; its "Not yet" says what is not there.
+
 ## The two audience pages and their presentations (2026-12-27 - 12-28)
 
 The offer to companies as two pages, each also a PDF:
@@ -987,7 +1039,7 @@ The offer to companies as two pages, each also a PDF:
   `PROOF_MONTH`, `ui.ts` home.energy, `i18n/why` and the screen `energy-ledger-month` go together (the screen: `CAPTURE_DEMO_URL` =
   the public demo, a guest's frame - no account).
 - `/your-equipment/` itself is the first card of that group and the first of its footer links ("Equipment owners", 2026-12-29); the
-  Platform's step "Devices" leads to that page's own block `#devices` (`i18n/platform` `devices`, pictures `dev-*.webp`), as "Nodes" to `#node`.
+  Platform's step "Field" leads to that page's own block `#devices` (`i18n/platform` `devices`, pictures `dev-*.webp`).
   A chip under a node's or a device's part is a word or a link (`PfChip`).
 - `/solutions/aquarium/light-dose/` goes on after the article: how the software and the light node do it, where to
   start (`LightDoseWays.astro`, `i18n/aquarium/dose.ts`).
@@ -1006,7 +1058,7 @@ Every figure - `src/data/factory-economics.ts` (operations with their minutes by
 investment items `CAPEX` per bath / line / machine / site; `compute` - freed hours, their money, the useful share
 `usefulSharePct` (default 80 %), the payback; three `PRESETS`) - the pages' tables and texts (`{name}` filled) and
 the calculator count with the same. Pictures `src/assets/pictures/factory/` (published to the iot library
-`ne-development/images/current/site/solutions/factory/`). The factory's block on `/solutions/`; the demo link
+`ne-development/images/current/site/solutions/factory/`). `/solutions/` itself (rebuilt 2026-12-31, `src/i18n/solutions/`): five solutions, one block each, the calculators, the industries without a block of their own (`src/i18n/industries/`), what it stands on. The factory's block on `/solutions/`; the demo link
 `lib/demo.ts` `factory` (Factory/Metal shop, the visitor).
 
 **The demo's seed:** `demo/scripts/gen-factory.py` generates migrations 062-067, 070 and 073 (the line, the oven, QC,
@@ -1170,8 +1222,8 @@ emulator's field side; Rasbora only reads it over Modbus. No simulated twin. Env
   `GatewayBridge` (bridge), `SitesNetwork` (sites).
 - Honest limits stated on the pages (check before changing them): OPC UA server - security None, anonymous; the
   device broker - anonymous, no TLS, LAN only; Modbus TCP - no security; interfaces' ports on 127.0.0.1 by default
-  (Docker publishes around the host firewall); no NE-to-NE federation (multisite "possible" via a shared broker /
-  SCADA; no shared users / configuration / Dashboard over sites); the Sparkplug client configures no TLS (sites over
+  (Docker publishes around the host firewall); several sites - aquariums only on one Dashboard (the link between
+  systems, `rasbora/docs/LINK.md`), the rest via a shared broker / SCADA / an AI agent; no shared users or configuration; the Sparkplug client configures no TLS (sites over
   the internet - via a VPN); interfaces refresh exported values once a second (`INTERFACE_VALUES_REFRESH_MS`) - a
   gateway for supervision, not for interlocks; a host value with a fallback - not a map setting; offline updates -
   planned.

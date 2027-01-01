@@ -27,6 +27,9 @@
   --sans: "IBM Plex Sans", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
 }
+/* the links' colours (styles/links.css); a dark section turns them by itself */
+:root { --link: var(--blue); --link-on-dark: #7db3f5; --link-hover: var(--amber-on-light); }
+.dark { --link: var(--link-on-dark); --link-hover: var(--amber); }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 .dark { background: var(--ink); color: var(--text-on-dark); }

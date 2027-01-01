@@ -1,11 +1,10 @@
 ---
 import { sizeOf } from "../lib/shotSize";
 import { picAlt } from "../i18n/picAlts";
-// Platform - what Rasbora is made of (CONTENT_BRIEF.md 3.4, 3.8; reworked 2026-11-11): the way a
-// value travels (a diagram in markup, each step a link to its layer) and one value's journey as an
-// example; the six layers in the home page's order and numbering (01 the node ... 06 people and the AI),
-// each explained with its screenshot and links; how it runs on site (a diagram in markup); the stack,
-// what comes next, the sources (i18n/platform).
+// Platform - what Rasbora is made of (CONTENT_BRIEF.md 3.4, 3.8). Shortened 2026-12-31 (the user agreed to the
+// review): the six layers in the home page's order and numbering everywhere - the way a value travels, its example,
+// the sections. A section: a short text, three points, one picture; its detail and screenshot are folded under "More
+// detail". The node is told in full on /hardware/#node. Texts - i18n/platform, the stack and the node - ui.ts.
 import { Image } from "astro:assets";
 import Site from "../layouts/Site.astro";
 import StackLine from "../components/StackLine.astro";
@@ -16,6 +15,8 @@ import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import type { ImageMetadata } from "astro";
 import { hardware, HARDWARE_PAGES } from "../i18n/hardware";
+import { demoLink } from "../lib/demo";
+import twinPic from "../assets/platform/node-twin.webp";
 import { platformPage, PF_SOURCES } from "../i18n/platform";
 
 interface Props {
@@ -33,126 +34,115 @@ const nodePics = import.meta.glob<{ default: ImageMetadata }>("../assets/platfor
 const devPics = import.meta.glob<{ default: ImageMetadata }>("../assets/platform/dev-*.webp", { eager: true });
 const devPic = (id: string) => devPics[`../assets/platform/dev-${id}.webp`]?.default;
 const nodePic = (id: string) => nodePics[`../assets/platform/node-${id}.webp`]?.default;
+// a layer's one picture: its 3D one, the model's twin, else a large piece of its screenshot
+const PIECE = ["processes", "people"];
 // the 3D pictures of the value's way and the layers (2026-11-12): src/assets/platform/plat-<name>.webp
 const platPics = import.meta.glob<{ default: ImageMetadata }>("../assets/platform/plat-*.webp", { eager: true });
 const platPic = (name: string) => platPics[`../assets/platform/plat-${name}.webp`]?.default;
 const hw = hardware(locale);
 const n = p.node;
 // the topic pages under a layer they belong to
-const BLOCKS: Record<string, LinkBlock[] | undefined> = { gateway: ["protocols", "architectures"], processes: ["learning", "energy", "heating"], people: ["ai"], bus: ["dataflow"], operations: ["standalone", "security"] };
+const BLOCKS: Record<string, LinkBlock[] | undefined> = { gateway: ["device", "protocols", "architectures"], processes: ["learning", "energy", "heating"], people: ["ai"], bus: ["dataflow"], operations: ["start", "errors", "standalone", "security"] };
 ---
 <Site locale={locale} path="/platform/" title={p.title} description={pf.lead} ogImage={busPic}>
   <section class="dark page-hero">
-    <div class="wrap">
-      <h1>{p.title}</h1>
-      <p class="lead">{pf.lead}</p>
+    <div class="wrap title-row">
+      <div class="hero-text">
+        <div class="eyebrow">{p.title}</div>
+        <h1>{pf.title}</h1>
+        <p class="lead">{pf.lead}</p>
+        <div class="actions"><a class="btn btn-primary" href={demoLink(locale)}>{s.cta.demo}</a></div>
+      </div>
+      <Image src={busPic} alt={picAlt(locale, "bus")} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" fetchpriority="high" />
     </div>
   </section>
 
-  <!-- the way a value travels: each step a link to its layer; then one value's journey -->
+  <!-- the way a value travels: the six layers, each a link to its section; then one value's journey through them -->
   <section id="flow" class="blueprint section rule">
     <div class="wrap stack">
-      <div class="diagram-head">
-        <div class="head">
-          <h2>{pf.diagramTitle}</h2>
-          <p class="lead">{pf.diagramLead}</p>
-        </div>
-        <Image src={busPic} alt={picAlt(locale, "bus")} widths={[420, 840]} sizes="(max-width: 900px) 80vw, 480px" class="pic" />
+      <div class="head">
+        <h2>{pf.diagramTitle}</h2>
+        <p class="lead">{pf.diagramLead}</p>
       </div>
       <div class="flow">
         {pf.steps.map((c, i) => (
-          <>
-            <a class="step card" href={go(c.to)}>
-              <div class="tag">{String(i + 1).padStart(2, "0")}</div>
-              <div class="step-title">{c.title}</div>
-              <p>{c.text}</p>
-            </a>
-            <div class="arrow" aria-hidden="true" />
-          </>
+          <a class="step card" href={go(c.to)}>
+            <div class="tag">{String(i + 1).padStart(2, "0")}</div>
+            <div class="step-title">{c.title}</div>
+            <p>{c.text}</p>
+          </a>
         ))}
-        <div class="step fan">
-          <div class="tag">06</div>
-          <div class="step-title">{pf.consumers.title}</div>
-          <p>{pf.consumers.text}</p>
-          <ul>{pf.consumers.items.map((x) => <li><a href={go(x.to)}>{x.label}</a></li>)}</ul>
-        </div>
       </div>
       <div class="journey">
         <h3>{pf.journey.title}</h3>
         <p class="plain">{pf.journey.lead}</p>
-        {platPic(pf.journey.picture.name) && <Image src={platPic(pf.journey.picture.name)!} alt={pf.journey.picture.alt} widths={[720, 1080, 1440, 1800]} sizes="(max-width: 1200px) 94vw, 1100px" class="journey-pic" />}
+        {platPic(pf.journey.picture.name) && <Image src={platPic(pf.journey.picture.name)!} alt={pf.journey.picture.alt} widths={[720, 1080, 1440, 1800]} sizes="(max-width: 1200px) 94vw, 1000px" class="journey-pic" />}
         <ol class="journey-steps">
-          {pf.journey.steps.map((x, i) => <li><span class="journey-n">{String(i + 1).padStart(2, "0")}</span><p>{x}</p></li>)}
+          {pf.journey.steps.map((x, i) => <li><span class="journey-n">{String(i + 1).padStart(2, "0")} / {pf.steps[i]!.title}</span><p>{x}</p></li>)}
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- layer 01: the devices - what measures, what acts, the ready equipment (2026-12-29) -->
-  <section id="devices" class="section dev-sec">
+  <!-- layer 01: the devices - what measures, what acts, the ready equipment -->
+  <section id="devices" class="section">
     <div class="wrap stack">
       <div class="head">
         <div class="eyebrow">{pf.devices.eyebrow}</div>
         <h2>{pf.devices.title}</h2>
         <p class="lead">{pf.devices.lead}</p>
       </div>
-      {pf.devices.parts.map((x, i) => (
-        <div id={`devices-${x.id}`} class:list={["node-row", { flip: i % 2 === 1 }]}>
-          {devPic(x.id) && <Image src={devPic(x.id)!} alt={x.alt} widths={[560, 840, 1120]} sizes="(max-width: 900px) 92vw, 600px" class="node-pic" />}
-          <div class="node-text">
+      <div class="devs">
+        {pf.devices.parts.map((x) => (
+          <div id={`devices-${x.id}`} class="card dev">
+            {devPic(x.id) && <Image src={devPic(x.id)!} alt={x.alt} widths={[400, 800]} sizes="(max-width: 900px) 92vw, 380px" class="dev-pic" />}
             <h3>{x.title}</h3>
-            {x.text.map((t) => <p>{t}</p>)}
+            <p>{x.text}</p>
             <ul class="chips">{x.built.map((b) => <li>{typeof b === "string" ? b : <a href={go(b.to)}>{b.label}</a>}</li>)}</ul>
           </div>
-        </div>
-      ))}
-      <p class="plain dev-twin">{pf.devices.twin.text} <a href={go(pf.devices.twin.to)}>{pf.devices.twin.label}</a></p>
+        ))}
+      </div>
+      <p class="plain">{pf.devices.twin.text} <a class="link-more" href={go(pf.devices.twin.to)}>{pf.devices.twin.label}</a></p>
     </div>
   </section>
 
-  <!-- layer 01: the node and its firmware (the home's "one stack from the node's firmware" leads here) -->
-  <section id="node" class="section">
+  <!-- layer 01: the node in short - in full on the hardware hub -->
+  <section id="node" class="section rule">
     <div class="wrap stack">
       <div class="head">
         <div class="eyebrow">{n.eyebrow}</div>
         <h2>{n.title}</h2>
-        <p class="lead">{n.lead}</p>
+        <p class="lead">{pf.node.lead}</p>
       </div>
-      {n.parts.map((x, i) => (
-        <div id={`node-${x.id}`} class:list={["node-row", { flip: i % 2 === 1 }]}>
-          {nodePic(x.id) && <Image src={nodePic(x.id)!} alt={x.alt} widths={[560, 840, 1120]} sizes="(max-width: 900px) 92vw, 600px" class="node-pic" />}
-          <div class="node-text">
-            <h3>{x.title}</h3>
-            {x.text.map((t) => <p>{t}</p>)}
-            <ul class="chips">{x.built.map((b) => <li>{typeof b === "string" ? b : <a href={go(b.to)}>{b.label}</a>}</li>)}</ul>
+      <div class="nodes">
+        {pf.node.parts.map((x, i) => (
+          <div class="node">
+            <Image src={nodePic(n.parts[i]!.id)!} alt={n.parts[i]!.alt} widths={[300, 600]} sizes="(max-width: 600px) 92vw, 280px" class="node-pic" />
+            <h3>{n.parts[i]!.title}</h3>
+            <p>{x}</p>
           </div>
-        </div>
-      ))}
-      <h3 class="node-hw">{n.hardwareTitle}</h3>
-      <div class="grid-cards node-cards">
-        {HARDWARE_PAGES.map((x) => (
-          <a class="card" href={go(`/hardware/${x}/`)}>
-            <h3>{hw.pages[x].title}</h3>
-            <p>{s.solutions.hardware.cards[x]}</p>
-          </a>
         ))}
+      </div>
+      <div class="node-links">
+        <a class="btn btn-dark" href={go("/hardware/#node")}>{pf.node.more}</a>
+        <ul class="chips">{HARDWARE_PAGES.map((x) => <li><a href={go(`/hardware/${x}/`)}>{hw.pages[x].title}</a></li>)}</ul>
       </div>
     </div>
   </section>
 
-  <!-- the layers 02-06 and the site - each explained, its picture, its links -->
+  <!-- the layers 02-06 and the site -->
   {pf.sections.map((x, i) => (
     <section id={x.id} class={`section ${i % 2 ? "" : "white"}`}>
-      <div class={`wrap split ${i % 2 ? "" : "flip"}`}>
-        <div class="split-text">
+      <div class={`wrap layer ${i % 2 ? "" : "flip"}`}>
+        <div class="layer-text">
           <div class="eyebrow">{x.eyebrow}</div>
           <h2>{x.title}</h2>
-          {x.text.map((t, k) => <p class:list={["plain", { lead: k === 0 }]}>{t}</p>)}
+          <p class="plain">{x.text}</p>
           <ul class="points">{x.points.map((pt) => <li>{pt}</li>)}</ul>
-          <div class="pf-links">{x.links.map((l) => <a href={go(l.to)}>{l.label}</a>)}</div>
+          <div class="pf-links">{x.links.map((l) => <a class="link-more" href={go(l.to)}>{l.label}</a>)}</div>
         </div>
         {x.visual === "stack" ? (
-          <div class="split-img stack-box" role="group" aria-label={pf.stackBox.title}>
+          <div class="stack-box" role="group" aria-label={pf.stackBox.title}>
             <div class="sb-outside"><StackLine line={pf.stackBox.outside} locale={locale} /></div>
             <div class="sb-site">
               <div class="sb-head"><strong>{pf.stackBox.title}</strong><span>{pf.stackBox.site}</span></div>
@@ -167,117 +157,118 @@ const BLOCKS: Record<string, LinkBlock[] | undefined> = { gateway: ["protocols",
             </div>
             <div class="sb-outside">{pf.stackBox.people.map((l, k) => <>{k > 0 && "; "}<StackLine line={l} locale={locale} /></>)}</div>
           </div>
-        ) : x.picture && platPic(x.picture.name) ? (
-          <div class="split-img pf-visuals">
-            <Image src={platPic(x.picture.name)!} alt={x.picture.alt} widths={[560, 840, 1120]} sizes="(max-width: 900px) 92vw, 600px" class="pf-pic" />
-            <a class="shot-link" href={go(x.links[x.links.length - 1].to)}>
-              <img src={shot(x.visual, "light")} {...sizeOf(shot(x.visual, "light"))} alt={x.alt} class="shot" loading="lazy" />
-            </a>
-          </div>
-        ) : (
-          <a class="shot-link split-img" href={go(x.links[x.links.length - 1].to)}>
-            <img src={shot(x.visual, "light")} {...sizeOf(shot(x.visual, "light"))} alt={x.alt} class="shot" loading="lazy" />
+        ) : PIECE.includes(x.id) ? (
+          <a class="piece" href={go(x.links[x.links.length - 1]!.to)}>
+            <img src={shot(x.visual, "light")} {...sizeOf(shot(x.visual, "light"))} alt={x.alt} loading="lazy" />
           </a>
+        ) : (
+          <Image src={x.picture ? platPic(x.picture.name)! : twinPic} alt={x.picture ? x.picture.alt : n.parts.find((y) => y.id === "twin")!.alt} widths={[560, 840, 1120]} sizes="(max-width: 900px) 92vw, 600px" class="layer-pic" />
         )}
       </div>
-      {BLOCKS[x.id] && <div class="wrap blocks"><LinkBlocks locale={locale} keys={BLOCKS[x.id]!} /></div>}
+      <div class="wrap below">
+        <details class="detail">
+          <summary>{pf.more}</summary>
+          <div class:list={["detail-body", { two: x.visual !== "stack" && !PIECE.includes(x.id) }]}>
+            <div class="detail-text">{x.details.map((d) => <p class="plain">{d}</p>)}</div>
+            {x.visual !== "stack" && !PIECE.includes(x.id) && <img src={shot(x.visual, "light")} {...sizeOf(shot(x.visual, "light"))} alt={x.alt} class="shot" loading="lazy" />}
+          </div>
+        </details>
+        {BLOCKS[x.id] && <LinkBlocks locale={locale} keys={BLOCKS[x.id]!} />}
+      </div>
     </section>
   ))}
 
-  <!-- the stack and what comes next -->
+  <!-- the demo, the stack, what comes next, the sources -->
   <section class="blueprint section top">
-    <div class="wrap cols">
-      <div class="card">
-        <h3>{p.stackTitle}</h3>
-        <table class="stack-table">
-          <tbody>{p.stack.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}</tbody>
-        </table>
+    <div class="wrap stack">
+      <div class="card demo">
+        <div class="demo-text"><h2>{s.home.demoTitle}</h2><p>{s.home.demoLead}</p></div>
+        <a class="btn btn-dark" href={demoLink(locale)}>{s.cta.demo}</a>
       </div>
-      <div class="card next">
-        <h3>{p.nextTitle}</h3>
-        <ul class="points">{p.next.map((x) => <li>{x}</li>)}</ul>
-        <a class="more" href={localizePath("/docs/platform/", locale)}>{p.guide}</a>
+      <div class="cols">
+        <div class="card">
+          <h3>{p.stackTitle}</h3>
+          <table class="stack-table">
+            <tbody>{p.stack.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <div class="col">
+          <div class="card">
+            <h3>{p.nextTitle}</h3>
+            <ul class="points">{p.next.map((x) => <li>{x}</li>)}</ul>
+            <a class="link-more" href={go("/docs/platform/")}>{p.guide}</a>
+          </div>
+          <details class="card sources">
+            <summary>{pf.sourcesTitle}</summary>
+            <ul>{PF_SOURCES.map((x) => <li><a href={x.href} rel="noopener" target="_blank">{x.label}</a></li>)}</ul>
+          </details>
+        </div>
       </div>
-    </div>
-    <div class="wrap">
-      <section class="card sources">
-        <h4>{pf.sourcesTitle}</h4>
-        <ul>{PF_SOURCES.map((x) => <li><a href={x.href} rel="noopener" target="_blank">{x.label}</a></li>)}</ul>
-      </section>
     </div>
   </section>
 </Site>
 
 <style>
-  .page-hero { padding: 72px 0; }
-  .page-hero .wrap { display: flex; flex-direction: column; gap: 16px; }
   .rule { border-bottom: 1px solid var(--line); }
   .top { border-top: 1px solid var(--line); }
+  .white { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 32px; }
-  .head { display: flex; flex-direction: column; gap: 12px; flex: 1 1 420px; }
-  .diagram-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
-  .diagram-head :global(.pic) { width: 100%; max-width: 480px; height: auto; border-radius: var(--radius); }
-  .flow { display: flex; align-items: stretch; gap: 0; }
-  .step { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .head { display: flex; flex-direction: column; gap: 12px; }
+  .plain { margin: 0; line-height: 1.7; }
+  .actions { display: flex; margin-top: 4px; }
+  .points { margin: 0; padding-left: 20px; line-height: 1.7; color: #2b3846; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .chips li { font-family: var(--mono); font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+  @media (hover: hover) { .chips li:has(a):hover { border-color: var(--amber); } }
+  /* the six layers in a row, an arrow between two */
+  .flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; }
+  .step { position: relative; gap: 6px; padding: 16px; }
   .step p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
   .step-title { font-weight: 600; }
-  .fan { flex-grow: 1.4; border-color: var(--amber); }
-  .fan ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; }
-  .arrow { flex: 0 0 28px; align-self: center; height: 2px; background: var(--line-dark-strong); position: relative; }
-  .arrow::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--line-dark-strong); border-right: 0; }
-  @media (max-width: 1000px) {
-    .head { display: flex; flex-direction: column; gap: 12px; flex: 1 1 420px; }
-  .diagram-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
-  .diagram-head :global(.pic) { width: 100%; max-width: 480px; height: auto; border-radius: var(--radius); }
-  .flow { flex-direction: column; }
-    .arrow { flex-basis: 24px; width: 2px; height: 24px; }
-    .arrow::after { right: -4px; top: auto; bottom: -1px; border: 5px solid transparent; border-top: 7px solid var(--line-dark-strong); border-bottom: 0; }
-  }
-  .split { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
-  .split.flip { flex-direction: row-reverse; }
-  .split-text { flex: 1 1 400px; display: flex; flex-direction: column; gap: 16px; }
-  .split-img { flex: 1 1 560px; min-width: 0; width: auto; }
-  .pf-visuals { display: flex; flex-direction: column; gap: 20px; }
-  .pf-pic { width: 100%; max-width: 560px; height: auto; align-self: center; }
-  .journey-pic { width: 100%; max-width: 1100px; height: auto; align-self: center; margin: 8px 0 4px; }
-  .white { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .points { margin: 0; padding-left: 20px; line-height: 1.8; color: #2b3846; }
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }
-  .cols .card { padding: 28px; gap: 16px; }
-  .stack-table { border-collapse: collapse; font-size: 15px; }
-  .stack-table th { text-align: left; font-weight: 600; padding: 6px 16px 6px 0; vertical-align: top; white-space: nowrap; }
-  .stack-table td { padding: 6px 0; color: var(--muted); }
-  .next { border-style: dashed; }
-  .more { font-weight: 600; color: var(--link); text-decoration: none; }
-  .node-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
-  .node-row.flip :global(.node-pic) { order: 2; }
-  @media (max-width: 900px) { .node-row { grid-template-columns: minmax(0, 1fr); gap: 16px; } .node-row.flip :global(.node-pic) { order: 0; } }
-  .node-row :global(.node-pic) { width: 100%; height: auto; }
-  .node-text { display: flex; flex-direction: column; gap: 12px; }
-  .node-text h3 { font-size: 26px; }
-  .node-text p { margin: 0; line-height: 1.7; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
-  .chips li { font-family: var(--mono); font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
-  /* .head grows in the diagram's row; in the column it must not (its basis became a 420px height) */
-  #node .head, #devices .head { flex: none; }
-  .dev-sec { border-bottom: 1px solid var(--line); }
-  .dev-twin { margin: 0; }
-  .chips a { color: var(--link); text-decoration: none; }
-  @media (hover: hover) { .chips li:has(a):hover { border-color: var(--amber); } }
-  .node-hw { margin-top: 8px; }
-  .node-cards { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-  .fan p { margin: 0 0 4px; font-size: 14px; color: var(--muted); line-height: 1.45; }
-  .fan a { color: var(--link); text-decoration: none; }
+  .step:not(:last-child)::after { content: ""; position: absolute; right: -17px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-left: 9px solid var(--amber-on-light); border-right: 0; }
+  @media (max-width: 1000px) { .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } .step:nth-child(3)::after { display: none; } }
+  @media (max-width: 600px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .step::after { display: none; } }
   .journey { display: flex; flex-direction: column; gap: 10px; }
   .journey h3 { margin: 0; }
-  .journey-steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
-  .journey-steps li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-  .journey-steps p { margin: 0; font-size: 15px; line-height: 1.6; }
-  .journey-n { font-family: var(--mono); font-size: 13px; color: var(--amber-on-light); padding-top: 3px; }
-  .split-text .plain { margin: 0; line-height: 1.7; }
-  .blocks { margin-top: 40px; }
+  .journey-pic { width: 100%; max-width: 1000px; height: auto; align-self: center; margin: 8px 0 4px; }
+  .journey-steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .journey-steps li { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .journey-steps p { margin: 0; font-size: 15px; line-height: 1.55; }
+  .journey-n { font-family: var(--mono); font-size: 13px; color: var(--amber-on-light); }
+  @media (max-width: 1000px) { .journey-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .journey-steps { grid-template-columns: minmax(0, 1fr); } }
+  .devs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .dev { gap: 10px; padding: 20px 22px 22px; }
+  .dev h3 { margin: 0; }
+  .dev p { margin: 0; flex: 1; font-size: 16px; line-height: 1.6; color: #2b3846; }
+  .dev :global(.dev-pic) { display: block; width: 100%; height: 170px; object-fit: contain; }
+  .nodes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .node { display: flex; flex-direction: column; gap: 6px; }
+  .node h3 { margin: 0; font-size: 19px; }
+  .node p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--muted); }
+  .node :global(.node-pic) { display: block; width: 100%; height: 160px; object-fit: contain; margin-bottom: 4px; }
+  .node-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  @media (max-width: 1000px) { .devs { grid-template-columns: minmax(0, 1fr); } .nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .nodes { grid-template-columns: minmax(0, 1fr); } }
+  .layer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .layer.flip > :first-child { order: 2; }
+  .layer-text { display: flex; flex-direction: column; gap: 16px; }
+  .layer-text .plain { font-size: 18px; }
+  .layer :global(.layer-pic) { display: block; width: 100%; height: auto; }
+  @media (max-width: 900px) { .layer { grid-template-columns: minmax(0, 1fr); gap: 24px; } .layer.flip > :first-child { order: 0; } }
   .pf-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-  .pf-links a { color: var(--link); text-decoration: none; font-weight: 600; }
+  /* a piece of the screenshot, large enough to read: the menu and the top bar are out of the frame */
+  .piece { display: block; aspect-ratio: 5 / 4; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 18px 40px rgba(10, 14, 20, 0.12); }
+  .piece img { display: block; width: 175%; max-width: none; height: auto; transform: translate(-18%, -9%); }
+  .below { display: flex; flex-direction: column; gap: 24px; margin-top: 32px; }
+  .detail { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .detail summary, .sources summary { cursor: pointer; font-weight: 600; }
+  .detail summary { padding: 12px 0; color: var(--link); }
+  .detail-body { padding: 8px 0 24px; }
+  .detail-body.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .detail-text { display: flex; flex-direction: column; gap: 14px; max-width: 820px; }
+  .detail-body .shot { width: 100%; height: auto; }
+  @media (max-width: 900px) { .detail-body.two { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
   .stack-box { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
   .sb-outside { font-size: 14px; color: var(--muted); text-align: center; border: 1px dashed var(--line); border-radius: var(--radius); padding: 10px 14px; }
   .sb-site { border: 2px solid var(--amber); border-radius: var(--radius); background: var(--surface); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
@@ -287,8 +278,17 @@ const BLOCKS: Record<string, LinkBlock[] | undefined> = { gateway: ["protocols",
   .sb-group { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; background: var(--paper); }
   .sb-title { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--amber-on-light); }
   .sb-item { font-size: 14px; line-height: 1.4; }
-  .sources { margin-top: 24px; gap: 10px; }
-  .sources h4 { margin: 0; font-size: 18px; }
-  .sources ul { margin: 0; padding-left: 20px; line-height: 1.8; }
-  .sources a { color: var(--link); text-decoration: none; overflow-wrap: anywhere; }
+  .demo { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding: 28px 32px; background: var(--amber); border-color: var(--amber); }
+  .demo-text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 8px; }
+  .demo h2 { margin: 0; font-size: 30px; }
+  .demo p { margin: 0; font-size: 17px; color: var(--ink); }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .col { display: flex; flex-direction: column; gap: 16px; }
+  .cols .card { padding: 24px 28px; gap: 12px; }
+  @media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  .stack-table { border-collapse: collapse; font-size: 15px; }
+  .stack-table th { text-align: left; font-weight: 600; padding: 5px 16px 5px 0; vertical-align: top; }
+  .stack-table td { padding: 5px 0; color: var(--muted); }
+  .sources ul { margin: 12px 0 0; padding-left: 20px; line-height: 1.8; }
+  .sources a { overflow-wrap: anywhere; }
 </style>

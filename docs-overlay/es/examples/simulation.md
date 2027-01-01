@@ -21,7 +21,7 @@ funciona para cualquiera sin nada cableado. Todo eso es la misma simulación.
   la fotovoltaica según la radiación, un aerogenerador según el viento, el agua de
   un acuario que cambia; cada uno es un proceso de su paquete (p. ej. Planted
   Aquascape Simulation) y va al mismo ritmo que el control.
-- **El tiempo sigue la previsión**, así que el día es el día real sobre Kassel.
+- **El tiempo sigue la previsión**, así que el día es el día real en el centro de Alemania.
 - **Historia.** El pasado de la demo (meses de series, los días del Ledger) se
   generó una vez con los mismos modelos, de modo que los gráficos y la IA tienen
   historia desde la primera visita.
@@ -29,6 +29,8 @@ funciona para cualquiera sin nada cableado. Todo eso es la misma simulación.
   ve el tono azul de las filas simuladas y el distintivo Simulación de la
   cabecera; el propietario, los operadores y el técnico de servicio ven las
   unidades como reales.
+
+![La simulación del Planted Aquascape desplegada: los valores del modelo, los fallos que se pueden activar, las acciones de una persona](screen:simulator-tank)
 
 ## Las visitas de servicio
 
@@ -42,3 +44,5 @@ registra, igual que una persona que hace ese trabajo. Algunas visitas llegan un
 día tarde y algunas tareas esperan a la siguiente, como en la vida.
 
 **[Abrir la demo como ingeniero - el Simulador](demo:?account=engineer#/simulator)**
+
+![Lo que toca hacer en un acuario: la lista del técnico](screen:aq-maintenance-list)

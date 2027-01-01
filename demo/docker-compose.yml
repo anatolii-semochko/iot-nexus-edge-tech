@@ -118,6 +118,10 @@ services:
       EDGEX_DEVICE_SERVICE_HOST: ${EDGEX_DEVICE_SERVICE_HOST:-device-service}
       # the interface-service's state (routes/interfaces.ts)
       INTERFACE_SERVICE_HOST: ${INTERFACE_SERVICE_HOST:-interface-service}
+      # the demo sends nothing outside: the notifications are made and listed as held (Rasbora docs/NOTIFICATIONS.md)
+      NOTIFY_SEND: ${NOTIFY_SEND:-off}
+      TELEGRAM_API_URL: ${TELEGRAM_API_URL:-}
+      PROJECT_NAME: ${PROJECT_NAME:-Rasbora Demo}
       # Host timezone (.env TZ) - "now" (minute of day, day of week/
       # month/year) is computed in it; without it the container runs
       # in UTC and light output shifts by the host's UTC offset.
@@ -147,6 +151,8 @@ services:
       - api-avatars:${AVATAR_UPLOAD_DIR}
       # Media Store (AGENTS.md section 81) - device media, e.g. camera frames.
       - api-media:${MEDIA_DIR}
+      # the saved states (Service -> Database) - files, kept when the container is made anew
+      - api-system-stamps:${SYSTEM_STAMPS_DIR:-/workspace/apps/api/uploads/system-stamps}
       - ${AQUARIUM_PATH}/plugins:/workspace/plugins-aquarium:ro
       - ./plugins:/workspace/plugins:ro
       - ${AQUARIUM_PATH}/migrations:/workspace/migrations-aquarium:ro
@@ -170,6 +176,26 @@ services:
     depends_on:
       - redis
       - rabbitmq
+    networks:
+      - rasbora-demo-network
+
+  # The two aquariums at sites with their own systems (remote-sites/README.md): each reports over the link's interface
+  # (Rasbora docs/LINK.md) as another Rasbora does. Of the secrets - the service token only (its key is asked for at start).
+  remote-sites:
+    logging: *logging
+    image: node:22-alpine
+    container_name: rasbora-demo-remote-sites
+    restart: unless-stopped
+    command: ["node", "--experimental-strip-types", "--disable-warning=ExperimentalWarning", "/app/remote-sites/main.ts"]
+    environment:
+      API_URL: http://api:${API_PORT}
+      SERVICE_API_TOKEN: ${SERVICE_API_TOKEN:?set SERVICE_API_TOKEN in .env}
+      TZ: ${TZ:?set TZ in .env to the host timezone}
+    depends_on:
+      - api
+    volumes:
+      - ./remote-sites:/app/remote-sites:ro
+      - ${AQUARIUM_PATH}/plugins/aquarium:/app/aquarium:ro
     networks:
       - rasbora-demo-network
 
@@ -263,3 +289,4 @@ volumes:
   postgres-data:
   api-avatars:
   api-media:
+  api-system-stamps:

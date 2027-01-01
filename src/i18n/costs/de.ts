@@ -89,6 +89,19 @@ export const de: CostsContent = {
         { when: "In der Werkstatt läuft eine schwere Maschine an", does: "Die Batterien fangen die Spitze ab, der Netzbezug bleibt unter dem Limit." },
       ],
       text: "Die Strategie wählen Sie: geringste Kosten, Autarkie, Reserve, Spitzenkappung oder Verkauf zu hohem Preis. Danach erstellt das System den Tagesplan und passt ihn an, wenn sich Preise oder Wetter ändern.",
+      batteries: {
+        title: "Manche Batterien sind neuer, manche älter: So teilen sie sich die Arbeit",
+        lead: "Wann und wie viel aus den Batterien kommt, legt der Plan fest. Wie sie sich diese Arbeit teilen, bestimmen Sie.",
+        rules: [
+          { when: "Alle sind gleich", does: "Jede arbeitet nach der Energie, die sie hat. So hält es das System, bis Sie anders entscheiden." },
+          { when: "Sie wollen alle gemeinsam ersetzen", does: "Weniger verschlissene arbeiten mehr, so sind alle etwa zur gleichen Zeit fällig." },
+          { when: "Eine alte soll länger halten", does: "Die stärkeren übernehmen mehr, die schwache wird geschont." },
+          { when: "Die alten werden bald ersetzt", does: "Sie arbeiten zuerst, die neuen bleiben frisch." },
+        ],
+        text: "Eigentümer oder Bediener wählen im Energiebildschirm mit einem Klick. Dort stehen auch Zyklen, tatsächliche Kapazität und die Zeit bis zum Austausch jeder Batterie. Auch der Assistent kann eine andere Art vorschlagen, wenn Sie es erlauben.",
+        link: "So funktioniert es",
+        anchor: "#wie-sich-die-batterien-die-arbeit-teilen",
+      },
     },
     {
       id: "platform",

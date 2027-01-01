@@ -1,6 +1,6 @@
 ---
 // The network's zones (the "zones" figure): four columns left to right - the internet, the DMZ, the site's network,
-// the control zone - and the only conduits between them. Labels: internet, dmz, proxy, vpn, site, ui, scada, ifaces,
+// the control zone - and the only conduits between them. Labels: internet, user, service, dmz, proxy, vpn, site, ui, scada, ifaces,
 // control, broker, buses, https, tunnel, opc, local.
 import "./fig.css";
 import type { FigureLabels } from "../../i18n/architectures/types";
@@ -18,6 +18,8 @@ const zones = [
 ];
 // a box inside a zone: [x, y, label, kind]
 const boxes: [number, number, string, string][] = [
+  [36, 90, l.user, " out"],
+  [36, 250, l.service, " out"],
   [268, 90, l.proxy, ""],
   [268, 250, l.vpn, ""],
   [490, 90, l.ui, " ne"],
@@ -41,10 +43,10 @@ const BH = 48;
       </g>
     ))}
     <!-- the conduits -->
-    <line x1="150" y1="114" x2="264" y2="114" class="wire" marker-end="url(#zn-arrow)" />
-    <text x="150" y="104" class="tiny">{l.https}</text>
-    <line x1="150" y1="274" x2="264" y2="274" class="wire" marker-end="url(#zn-arrow)" />
-    <text x="150" y="264" class="tiny">{l.tunnel}</text>
+    <line x1="198" y1="114" x2="264" y2="114" class="wire" marker-end="url(#zn-arrow)" />
+    <text x="243" y="104" text-anchor="middle" class="tiny halo">{l.https}</text>
+    <line x1="198" y1="274" x2="264" y2="274" class="wire" marker-end="url(#zn-arrow)" />
+    <text x="243" y="264" text-anchor="middle" class="tiny halo">{l.tunnel}</text>
     <line x1="430" y1="114" x2="486" y2="114" class="wire" marker-end="url(#zn-arrow)" />
     <line x1="430" y1="274" x2="458" y2="274" class="wire" />
     <line x1="458" y1="274" x2="458" y2="128" class="wire" />
@@ -59,8 +61,5 @@ const BH = 48;
         <text x={x + BW / 2} y={y + 29} text-anchor="middle" class="note">{name}</text>
       </g>
     ))}
-    <!-- the internet: a person far away -->
-    <circle cx="80" cy="114" r="9" class="dot" />
-    <circle cx="80" cy="274" r="9" class="dot" />
   </svg>
 </figure>

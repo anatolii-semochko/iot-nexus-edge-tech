@@ -46,7 +46,7 @@ const widths = [480, 960, 1400];
       {c.team.cards.map((x) => <div class="card accent"><h3>{x.title}</h3><p class="does">{x.text}</p><ul>{x.points.map((p) => <li>{p}</li>)}</ul></div>)}
     </div>
     <p class="quote">{c.team.note}</p>
-    <a class="more-link" href={go("/ai-control/")}>{c.team.more}</a>
+    <a class="link-more" href={go("/ai-control/")}>{c.team.more}</a>
   </div>
 </section>
 
@@ -104,12 +104,11 @@ const widths = [480, 960, 1400];
   <div class="wrap stack">
     <div class="text"><div class="eyebrow">{c.details.eyebrow}</div><h2>{c.details.title}</h2><p class="lead">{c.details.lead}</p></div>
     <div class="cards">{c.details.cards.map((x) => <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
-    <a class="more-link" href={go("/solutions/factory/automation/#rollout")}>{c.details.more}</a>
+    <a class="link-more" href={go("/solutions/factory/automation/#rollout")}>{c.details.more}</a>
   </div>
 </section>
 
 <style>
-  section { scroll-margin-top: 60px; }
   .rule { border-bottom: 1px solid var(--line); }
   .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 32px; }
@@ -130,7 +129,6 @@ const widths = [480, 960, 1400];
   .does { font-weight: 600; }
   .quote { margin: 0; padding-left: 16px; border-left: 4px solid var(--amber); font-size: 18px; line-height: 1.6; }
   .quote.warn { border-left-color: #e0483c; }
-  .more-link { align-self: flex-start; }
   .sub { margin: 0; font-size: 24px; }
   .turns { width: 100%; border-collapse: collapse; background: var(--surface); }
   .turns th, .turns td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); line-height: 1.5; }

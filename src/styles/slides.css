@@ -46,6 +46,7 @@
 .slide div.cover > div:first-child { display: flex; flex-direction: column; gap: 32px; }
 .slide .col { display: flex; flex-direction: column; gap: 24px; }
 .slide .round { width: 100%; height: auto; border-radius: 16px; }
+.slide .park { display: block; height: 400px; object-fit: cover; object-position: 50% 0; border: 1px solid var(--line); }
 .slide .strip { aspect-ratio: 5 / 2; object-fit: cover; object-position: 50% 12%; }
 .slide .facts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
 .slide .facts li { position: relative; padding-left: 30px; }

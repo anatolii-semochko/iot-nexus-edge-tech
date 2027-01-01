@@ -5,7 +5,7 @@ export const de: ProcessesContent = {
   description: "Wie Rasbora von selbst steuert: ein Takt pro Sekunde, drei Arten von Prozessen, fertige Prozesse der Bibliothek für Energie, Heizung, Werkstatt und Aquarium und ein eigener Prozess in TypeScript.",
   hero: {
     eyebrow: "Prozesse",
-    title: "Jede Sekunde wird entschieden",
+    title: "Für jede Aufgabe ein eigener Prozess",
     lead: "Ein Prozess ist ein Programm mit genau einer Aufgabe: das Haus heizen, die Batterie laden, den Trockenofen fahren. Er liest seine Geräte, entscheidet und gibt Befehle. Er arbeitet vor Ort und wartet weder auf einen Menschen noch auf das Internet.",
     facts: ["Ein Takt pro Sekunde für alle Prozesse", "18 fertige Prozesse in der Bibliothek des Kerns", "Ein eigener Prozess ist eine TypeScript-Datei"],
     demo: "Prozesse in der Demo",

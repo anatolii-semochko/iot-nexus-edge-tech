@@ -8,11 +8,12 @@
     "sync-docs": "node scripts/sync-docs.mjs",
     "predev": "node scripts/sync-docs.mjs",
     "dev": "astro dev",
-    "prebuild": "node scripts/sync-docs.mjs",
+    "prebuild": "node scripts/check-links-style.mjs && node scripts/sync-docs.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
     "check:demo-links": "node --experimental-strip-types scripts/check-demo-links.mjs",
+    "check:links": "node scripts/check-links-style.mjs",
     "check:lang": "node scripts/check-lang.mjs",
     "presentations": "node scripts/build-presentations.mjs"
   },

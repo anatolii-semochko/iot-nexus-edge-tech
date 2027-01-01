@@ -16,6 +16,8 @@ propietario, un edificio de oficinas en alquiler, un taller y un hangar, un
 campo de energía con la red, calefacción en cada edificio, una estación
 meteorológica y tres acuarios.
 
+![El Panel de la demo: la energía, la calefacción, los acuarios, los edificios, la fábrica y el tiempo](screen:dashboard)
+
 - **[La instalación](site/)** - las zonas, los edificios y las plantas; cómo se
   construyen el árbol del Panel y su navegador.
 - **[Energía](energy/)** - fotovoltaica, viento, baterías y la red según los
@@ -35,3 +37,7 @@ meteorológica y tres acuarios.
 Habrá más ejemplos a medida que crezca la demo.
 
 **[Abrir la demo](demo:?account=owner)**
+
+![El campo energético del ejemplo de energía](screen:energy-overview)
+
+![El taller del ejemplo de la fábrica](screen:factory-shop)

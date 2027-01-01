@@ -120,7 +120,16 @@ const savedPct = Math.round((1 - B.paid / B.without) * 100);
         {sec.text && <p class="plain">{sec.text}</p>}
         {sec.quote && <p class="quote">{sec.quote}</p>}
         {sec.cards && <div class={sec.cards.length === 5 ? "cards five" : "cards"}>{sec.cards.map((x) => <div class="card accent"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>}
-        {sec.id === "strategies" && <p class="more"><a class="title-link" href={go("/docs/modules/energy/strategies/")}>{c.cta.docs}</a></p>}
+        {sec.id === "strategies" && <p><a class="link-more" href={go("/docs/modules/energy/strategies/")}>{c.cta.docs}</a></p>}
+        {sec.batteries && (
+          <div class="sub" id="batteries">
+            <h3>{sec.batteries.title}</h3>
+            <p class="plain">{sec.batteries.lead}</p>
+            <dl class="rules">{sec.batteries.rules.map((r) => <div class="rule-row"><dt>{r.when}</dt><dd>{r.does}</dd></div>)}</dl>
+            <p class="plain">{sec.batteries.text}</p>
+            <p><a class="link-more" href={go("/docs/modules/energy/") + sec.batteries.anchor}>{sec.batteries.link}</a></p>
+          </div>
+        )}
         {sec.id === "strategies" && <LinkBlocks locale={locale} keys={["energy", "heating", "learning"]} />}
       </div>
     </section>
@@ -158,7 +167,7 @@ const savedPct = Math.round((1 - B.paid / B.without) * 100);
   .two, .four, .cards { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
   .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .start-card { text-decoration: none; color: inherit; }
+  .start-card { color: inherit; }
   .steps { counter-reset: s; }
   .steps li { counter-increment: s; }
   .steps h3::before { content: counter(s) ". "; color: var(--link); }
@@ -169,10 +178,12 @@ const savedPct = Math.round((1 - B.paid / B.without) * 100);
   .head { display: flex; flex-direction: column; gap: 12px; }
   .head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
   .head-row .head { flex: 1 1 460px; }
+  .sub { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+  .sub h3 { margin: 0; font-size: 22px; }
+  .sub p { margin: 0; }
   .plain { margin: 0; color: #2b3846; line-height: 1.7; }
   :global(.pic) { display: block; width: 100%; height: auto; border-radius: var(--radius); }
   :global(.side-pic) { flex: 0 1 440px; max-width: 440px; }
-
   .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
   .col { padding: 24px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: 14px; }
   .col.fixed { background: #f1f3f5; }
@@ -192,9 +203,6 @@ const savedPct = Math.round((1 - B.paid / B.without) * 100);
   .cards.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   @media (max-width: 1100px) { .cards, .cards.five { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 700px) { .cards, .cards.five { grid-template-columns: minmax(0, 1fr); } }
-  .more { margin: 0; font-weight: 600; }
-  .more .title-link { color: var(--link); text-decoration: none; }
-
   /* the bridge */
   .bridge { padding: 28px; gap: 12px; }
   .step { display: grid; grid-template-columns: 170px minmax(0, 1fr) 110px; align-items: center; gap: 14px; }
@@ -207,7 +215,6 @@ const savedPct = Math.round((1 - B.paid / B.without) * 100);
   .saved { margin-top: 8px; font-size: 18px; }
   .saved b { color: #3fa34d; font-size: 1.3em; }
   .note { margin: 0; font-size: 14px; color: var(--muted); }
-
   .cta { padding: 56px 0; }
   .cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
   .cta-text { display: flex; flex-direction: column; gap: 10px; }

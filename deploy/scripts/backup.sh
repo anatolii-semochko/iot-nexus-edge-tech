@@ -24,7 +24,7 @@ docker exec rasbora-demo-postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGR
 if docker ps --format '{{.Names}}' | grep -qx rasbora-umami-db; then
   docker exec rasbora-umami-db sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > "$BACKUP_DIR/demo-umami_$STAMP.dump"
 fi
-for volume in api-media api-avatars; do
+for volume in api-media api-avatars api-system-stamps; do
   docker run --rm -v "rasbora-demo_$volume:/v:ro" -v "$BACKUP_DIR:/b" alpine \
     tar czf "/b/demo-${volume}_$STAMP.tgz" -C /v . 2>/dev/null || echo "volume $volume not found - skipped"
 done

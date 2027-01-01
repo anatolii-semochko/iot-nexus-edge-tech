@@ -1,0 +1,70 @@
+import type { RaspberryText } from "./types";
+
+export const de: RaspberryText = {
+  eyebrow: "Hardware - der Rechner",
+  title: "Raspberry Pi: das ganze System auf einem Rechner",
+  lead: "Steuerung, Verlauf, Bildschirm und KI-Assistent laufen direkt vor Ort. Fangen Sie mit einem Raspberry Pi für 60-140 € an. Wächst die Anlage, ziehen Sie auf einen Server um: Rasbora bleibt dieselbe.",
+  heroAlt: "Ein großer Raspberry Pi unter dem Rasbora-Logo: ein Aquarium und ein Kompressor sind angeschlossen, die Daten stehen auf Bildschirm und Telefon",
+  install: "Kostenlos installieren",
+  demo: "Live-Demo öffnen",
+  facts: [
+    { title: "750 Geräte", text: "So groß ist unsere Demo, dazu 154 Knoten und 39 Prozesse. Sie lief komplett auf einem Raspberry Pi 4; die meisten Geräte sind simuliert." },
+    { title: "Ohne Internet", text: "Gesteuert wird vor Ort. Wetter, Preise und ein KI-Modell aus der Cloud kommen dazu, wenn eine Verbindung da ist." },
+    { title: "Wenige Watt", text: "Der Rechner braucht weniger als eine Glühlampe. Ein kleiner Akku hält ihn stundenlang am Laufen." },
+    { title: "Bis 2034", text: "Mindestens so lange wird der Raspberry Pi 4 gebaut. Eine Ersatzplatine lässt sich also leicht finden." },
+  ],
+  split: {
+    eyebrow: "Wer was macht",
+    title: "Der Rechner plant, der Knoten handelt",
+    lead: "Linux ist kein Echtzeitsystem, und ein Rechner startet ab und zu neu, nach einem Update oder einer Störung. Deshalb stehen neben den Maschinen Knoten mit Mikrocontrollern. Sie arbeiten auch ohne ihn weiter.",
+    alt: "Links startet der Rechner neu, die Verbindung ist unterbrochen; rechts steuert der Knoten unter einem grünen Schild den Kompressor weiter",
+    computer: { title: "Der Rechner", points: ["Stellt Pläne auf und berechnet die Regeln für die ganze Anlage", "Speichert den Verlauf und hält fest, wer was geändert hat", "Zeigt alles im Browser und auf dem Telefon", "Lässt den KI-Assistenten arbeiten"] },
+    node: { title: "Der Knoten", points: ["Liest Sensoren und schaltet Relais und Ventile sofort", "Stoppt Pumpe oder Heizung selbst, wenn es gefährlich wird", "Wartet nicht auf den Rechner, während der neu startet"] },
+    more: "So ist ein Knoten aufgebaut",
+    guard: "Der Knoten, der einen hängenden Rechner neu startet",
+  },
+  choose: {
+    eyebrow: "Was nehmen?",
+    title: "Ein Rechner, der zur Anlage passt",
+    lead: "Wie schnell die Maschinen sind, spielt hier keine Rolle: Darum kümmern sich die Knoten. Entscheidend ist, wie viele Knoten es gibt, wie lang der Verlauf ist und wie viele Menschen gleichzeitig arbeiten.",
+    cards: [
+      { title: "Nackte Platine", where: "Haus, Werkstatt, erster Versuch", text: "Ein Raspberry Pi 4 oder 5 mit 4 GB Speicher. Das reicht für ein paar Dutzend Knoten.", alt: "Ein Raspberry Pi 4" },
+      { title: "Hutschienengehäuse", where: "Gebäude, Gewächshaus, Pumpwerk", text: "Derselbe Pi für den Schaltschrank: 12-24 V, geschützte Ein- und Ausgänge, Relais.", alt: "Ein Raspberry-Pi-Controller im Hutschienengehäuse" },
+      { title: "Industrie-Controller", where: "Produktionslinie", text: "Eine SPS mit Compute Module: Ein- und Ausgänge mit 24 V, RS-485, CAN, weiter Temperaturbereich, Zertifikate.", alt: "Eine Industrie-SPS auf Raspberry-Pi-Basis auf der Hutschiene" },
+      { title: "Industrie-PC", where: "Halle, Staub und Vibration", text: "Ein Metallgehäuse ohne Lüfter, eine SSD und mehr Speicher.", alt: "Ein Raspberry Pi im lüfterlosen Metallgehäuse" },
+      { title: "Server", where: "Mehrere Gebäude, Hunderte Knoten", text: "Im Rack, als Tower oder virtuelle Maschine: jahrelanger Verlauf und viele Menschen gleichzeitig.", alt: "Server im Rack und als Tower" },
+    ],
+    note: "Für eine größere Anlage mit langem Verlauf nehmen Sie einen Raspberry Pi 5 mit 8 GB und einer NVMe-SSD.",
+  },
+  unit: {
+    title: "Eine Steuereinheit, die Sie nachts allein lassen können",
+    text: "Ein Raspberry Pi, 24 V mit Akku und eine Platine, die beide überwacht. Sie übersteht einen Stromausfall und startet sich selbst neu, wenn sie hängt. Zusammen 140-325 €, alle Pläne sind offen.",
+    alt: "Das Raspberry Control Board mit Raspberry Pi 4 und Kontrollknoten",
+    go: "So bauen Sie sie",
+  },
+  grow: {
+    eyebrow: "Wenn die Anlage wächst",
+    title: "Stärkere Hardware, dieselbe Rasbora",
+    lead: "Rasbora läuft in Docker-Containern, auf dem Raspberry Pi genauso wie auf dem Server. Sie nehmen die Datenbank und die Einstellungsdatei mit; Prozesse, Knoten und Ansichten bleiben, wie sie waren.",
+    alt: "Dieselbe Rasbora auf einem Raspberry Pi, einem Industrie-PC und auf Servern im Rack",
+    when: "Einen Server brauchen Sie, wenn:",
+    points: ["es Hunderte Knoten oder mehrere Gebäude gibt", "der genaue Verlauf über Jahre erhalten bleiben soll", "viele Menschen gleichzeitig mit dem System arbeiten"],
+    more: "Sicherung und Updates",
+  },
+  care: {
+    eyebrow: "Damit er jahrelang läuft",
+    title: "Drei Dinge, um die Sie sich kümmern sollten",
+    lead: "Der Prozessor selbst geht kaum kaputt. Ärger machen Speicherkarte, Strom, Hitze und ein offener Zugang.",
+    cards: [
+      { title: "Speicher und Strom", text: "Ständiges Schreiben nutzt die SD-Karte ab, und ein plötzlicher Stromausfall kann sie beschädigen. Mit einer SSD und einem kleinen Akku hat der Rechner Zeit, sauber herunterzufahren.", alt: "Ein Raspberry Pi zwischen SSD und Akku" },
+      { title: "Kühlung", text: "Ab etwa 80 °C bremst sich der Prozessor selbst. Ein Raspberry Pi 5 braucht einen Kühler, eine Platine im geschlossenen Schrank ein Metallgehäuse oder Belüftung.", alt: "Ein Lüfter bläst über ein Metallgehäuse mit Kühlrippen" },
+      { title: "Von außen zu", text: "Zum Internet ist kein Port offen: Man kommt über das lokale Netz oder ein VPN hinein. Jeder hat eigene Rechte, und im Protokoll steht, wer welchen Befehl gegeben hat.", alt: "Ein Schild zwischen Internet und Schaltschrank" },
+    ],
+  },
+  story: {
+    title: "Vom Schultisch in den Schaltschrank",
+    text: "Der Raspberry Pi kam 2012 heraus, damit Kinder etwas zum Programmierenlernen hatten, und kostete 35 Dollar. Dann nahmen Ingenieure ihn mit zur Arbeit. 2025 gingen etwa 75 % der Platinen und Module an Industriebetriebe und Gerätehersteller.",
+  },
+  details: { eyebrow: "Technische Daten", title: "Der Raspberry Pi im Detail", interfaces: "Anschlüsse und Schnittstellen" },
+  sources: "Datenblätter und Quellen",
+};

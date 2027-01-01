@@ -1,0 +1,50 @@
+---
+// The node and its firmware in full: six parts, each with its picture and chips (ui.ts platform.node). On the
+// hardware hub since 2026-12-31 (/hardware/#node); the Platform page tells it in four short cards.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { localizePath, type Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const n = t(locale).platform.node;
+const go = (to: string) => localizePath(to, locale);
+const pics = import.meta.glob<{ default: ImageMetadata }>("../assets/platform/node-*.webp", { eager: true });
+const pic = (id: string) => pics[`../assets/platform/node-${id}.webp`]?.default;
+---
+<section id="node" class="section">
+  <div class="wrap stack">
+    <div class="head">
+      <h2>{n.title}</h2>
+      <p class="lead">{n.lead}</p>
+    </div>
+    {n.parts.map((x, i) => (
+      <div id={`node-${x.id}`} class:list={["node-row", { flip: i % 2 === 1 }]}>
+        {pic(x.id) && <Image src={pic(x.id)!} alt={x.alt} widths={[560, 840, 1120]} sizes="(max-width: 900px) 92vw, 600px" class="node-pic" />}
+        <div class="node-text">
+          <h3>{x.title}</h3>
+          {x.text.map((p) => <p>{p}</p>)}
+          <ul class="chips">{x.built.map((b) => <li>{typeof b === "string" ? b : <a href={go(b.to)}>{b.label}</a>}</li>)}</ul>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .stack { display: flex; flex-direction: column; gap: 32px; }
+  .head { display: flex; flex-direction: column; gap: 12px; }
+  .node-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .node-row.flip :global(.node-pic) { order: 2; }
+  .node-row :global(.node-pic) { width: 100%; height: auto; }
+  @media (max-width: 900px) { .node-row { grid-template-columns: minmax(0, 1fr); gap: 16px; } .node-row.flip :global(.node-pic) { order: 0; } }
+  .node-text { display: flex; flex-direction: column; gap: 12px; }
+  .node-text h3 { font-size: 26px; }
+  .node-text p { margin: 0; line-height: 1.7; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .chips li { font-family: var(--mono); font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+  @media (hover: hover) { .chips li:has(a):hover { border-color: var(--amber); } }
+</style>

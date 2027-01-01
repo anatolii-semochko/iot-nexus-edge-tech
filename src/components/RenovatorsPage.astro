@@ -1,6 +1,7 @@
 ---
 // The equipment renovators' presentation as a page (2026-12-27, the user) - texts in src/i18n/renovators/. The anchors
 // (#gain, #machine, #levels, #machines, #architecture, #ai, #work, #safety, #status) are for letters and the PDF - keep them.
+import WorksWith from "./WorksWith.astro";
 import { cardAlt } from "../i18n/cardAlts";
 import { Image } from "astro:assets";
 import { renovatorsLinks } from "../lib/deckLinks";
@@ -44,6 +45,7 @@ const MACHINES = [compressor, boilers, pumps, dryer, moulding, line];
         <a class="btn btn-primary" href={L.demo}>{c.hero.demo}</a>
         <a class="btn btn-ghost" href={L.contact}>{c.hero.contact}</a>
         <DownloadDeck deck="machine-renovators" locale={locale} />
+        <WorksWith locale={locale} to="plant" />
       </div>
     </div>
     <Image src={gate} alt={c.hero.alt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" />

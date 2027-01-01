@@ -1,6 +1,8 @@
 ---
 // The equipment makers' page as the presentation (2026-12-27, the user) - texts in src/i18n/aquarium/makers.ts. The
-// anchors (#device, #control, #line, #ai, #build) are linked from letters and the PDF - keep them.
+// anchors (#device, #control, #park, #line, #ai, #build) are linked from letters and the PDF - keep them.
+import WorksWith from "./WorksWith.astro";
+import AquariumPark from "./AquariumPark.astro";
 import { cardAlt } from "../i18n/cardAlts";
 import { Image } from "astro:assets";
 import { makersLinks } from "../lib/deckLinks";
@@ -49,6 +51,7 @@ const shot = "/docs-screens/ai-panel-light.webp";
         <a class="btn btn-primary" href={L.demo}>{c.hero.demo}</a>
         <a class="btn btn-ghost" href={L.contact}>{c.hero.contact}</a>
         <DownloadDeck deck="aquarium-makers" locale={locale} />
+        <WorksWith locale={locale} to="aquarium" />
       </div>
     </div>
     <div class="hero-pics-col">
@@ -82,7 +85,7 @@ const shot = "/docs-screens/ai-panel-light.webp";
       {c.device.cards.map((x, i) => (
         <a class="card row" href={L.device[i]}>
           <Image src={DEVICE[i]} alt={cardAlt(locale, DEVICE[i])} widths={[260, 520]} sizes="260px" class="row-pic" />
-          <span class="body"><h3>{x.title}</h3><p>{x.text}</p><span class="more">{x.more}</span></span>
+          <span class="body"><h3>{x.title}</h3><p>{x.text}</p><span class="link-more">{x.more}</span></span>
         </a>
       ))}
     </div>
@@ -106,9 +109,13 @@ const shot = "/docs-screens/ai-panel-light.webp";
       <figcaption>{c.control.caption}</figcaption>
     </figure>
     <div class="grid-cards">
-      {c.control.cards.map((x, i) => <a class="card" href={L.control[i]}><h3>{x.title}</h3><p>{x.text}</p><span class="more">{x.more}</span></a>)}
+      {c.control.cards.map((x, i) => <a class="card" href={L.control[i]}><h3>{x.title}</h3><p>{x.text}</p><span class="link-more">{x.more}</span></a>)}
     </div>
   </div>
+</section>
+
+<section id="park" class="section top">
+  <div class="wrap"><AquariumPark locale={locale} makers /></div>
 </section>
 
 <section id="architecture" class="dark section">
@@ -145,7 +152,7 @@ const shot = "/docs-screens/ai-panel-light.webp";
         <ul class="systems">{c.ai.grow.systems.map((x) => <li>{x}</li>)}</ul>
       </div>
       <ol class="cycle">{c.ai.grow.steps.map((x) => <li><h4>{x.title}</h4><p>{x.text}</p></li>)}</ol>
-      <p class="grow-links"><a class="text-link" href={L.slow}>{c.ai.grow.more}</a><a class="text-link" href={L.camera}>{c.ai.grow.camera}</a></p>
+      <p class="grow-links"><a class="link-more" href={L.slow}>{c.ai.grow.more}</a><a class="link-more" href={L.camera}>{c.ai.grow.camera}</a></p>
     </div>
     <div class="ai-row">
       <div class="head"><h3 class="big">{c.ai.levelsTitle}</h3><p class="lead">{c.ai.levelsLead}</p></div>
@@ -165,7 +172,7 @@ const shot = "/docs-screens/ai-panel-light.webp";
       <a class="paper" href={L.system}><Image src={scheme} alt={c.build.title} widths={[640, 1000, 1600]} sizes="(max-width: 1000px) 92vw, 800px" class="wide-img" /></a>
       <div class="legend">
         {c.build.groups.map((g, i) => <div><h3>{g.title} <a class="num" href={L.parts[i]} aria-label={`${g.title}: ${g.parts}`}>{g.parts}</a></h3><p>{g.text}</p></div>)}
-        <ul class="links">{c.build.more.map((x, i) => <li><a class="text-link" href={L.build[i]}>{x}</a></li>)}</ul>
+        <ul class="links">{c.build.more.map((x, i) => <li><a class="link-more" href={L.build[i]}>{x}</a></li>)}</ul>
       </div>
     </div>
   </div>
@@ -215,26 +222,26 @@ const shot = "/docs-screens/ai-panel-light.webp";
   :global(.sol-pic) { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; }
   :global(.sol-pic.cover) { object-fit: cover; object-position: 0 50%; }
   :global(.sol-pic.contain) { object-fit: contain; }
-  .ai-band { grid-column: 1 / -1; background: var(--ink); color: var(--text-on-dark); border-radius: var(--radius); padding: 28px; text-decoration: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px 32px; align-items: center; }
+  .ai-band { grid-column: 1 / -1; background: var(--ink); color: var(--text-on-dark); border-radius: var(--radius); padding: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px 32px; align-items: center; }
   .ai-band h3 { font-size: 24px; color: var(--amber); }
   .ai-band p { margin: 0; color: var(--soft-on-dark); }
   .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .row { flex-direction: row; gap: 24px; align-items: flex-start; }
   .row .body { display: flex; flex-direction: column; gap: 10px; flex: 1 1 0; min-width: 0; }
   :global(.row-pic) { flex: 0 0 230px; width: 230px; height: 154px; object-fit: contain; background: #c2e0f3; border-radius: 8px; }
-  .more { color: var(--link); font-weight: 500; font-size: 15px; margin-top: auto; }
+  .card .link-more, .body .link-more { margin-top: auto; }
   .note { margin: 0; color: var(--muted); }
   .panel { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
   :global(.wide-img) { display: block; width: 100%; height: auto; }
   .tanks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   @media (max-width: 800px) { .tanks { grid-template-columns: minmax(0, 1fr); } }
-  .tank { display: flex; flex-direction: column; gap: 4px; color: var(--text); text-decoration: none; }
+  .tank { display: flex; flex-direction: column; gap: 4px; color: var(--text); }
   .tank-name { margin-top: 8px; font-size: 19px; font-weight: 600; color: var(--link); }
   .tank-text { font-size: 15px; line-height: 1.5; color: var(--muted); }
   @media (hover: hover) { .tank:hover .tank-name { color: var(--amber-on-light); } }
   .panel figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); }
   .scheme { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.15fr); gap: 14px; }
-  .box { display: block; text-decoration: none; border-radius: var(--radius); padding: 24px; border: 2px solid transparent; }
+  .box { display: block; border-radius: var(--radius); padding: 24px; border: 2px solid transparent; }
   .box p { margin: 8px 0 0; font-size: 16px; }
   .hub { grid-column: 1 / -1; background: var(--ink); color: var(--text-on-dark); }
   .hub p { color: var(--soft-on-dark); }
@@ -269,7 +276,7 @@ const shot = "/docs-screens/ai-panel-light.webp";
   .paper { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
   .legend { display: flex; flex-direction: column; gap: 16px; }
   .legend p { margin: 2px 0 0; color: var(--muted); font-size: 16px; }
-  .num { color: var(--blue); text-decoration: none; }
+  .num { color: var(--blue); }
   @media (hover: hover) { .num:hover { color: var(--amber-on-light); } }
   .links { margin: 0; padding: 14px 0 0; list-style: none; border-top: 1px solid var(--line); }
   .state { border-top: 4px solid var(--amber); }

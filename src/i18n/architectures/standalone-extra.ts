@@ -53,7 +53,7 @@ const uk: StandaloneExtra = {
     eyebrow: "Локальний ШІ",
     title: "ШІ, якому не потрібна хмара",
     paragraphs: [
-      "Модель може працювати просто на об'єкті: на платі-прискорювачі, на комп'ютері з відеокартою чи на сервері в тій самій мережі. Тоді асистент відповідає без інтернету, а дані й знімки нікуди не виходять.",
+      "Модель може працювати на самому об'єкті: на платі-прискорювачі, на комп'ютері з відеокартою чи на сервері в тій самій мережі. Тоді асистент відповідає без інтернету, а дані й знімки нікуди не виходять.",
       "Rasbora під'єднується до будь-якого сервера моделей з API, сумісним з OpenAI: Ollama, LM Studio, vLLM. Вкажіть його адресу в налаштуваннях ШІ, і асистент перейде на нього.",
     ],
     picture: "ai",
@@ -67,10 +67,10 @@ const uk: StandaloneExtra = {
     points: [
       "Модель має вміти викликати інструменти (tool calling), інакше асистент розмовлятиме, але не побачить системи.",
       "Для знімків із камери потрібна модель, що розуміє зображення.",
-      "Мала модель помиляється частіше. Межі для неї ті самі: ролі, підтвердження людини, перевірка команд.",
+      "Мала модель помиляється частіше. Захист від помилок той самий: ролі, підтвердження людини, перевірка кожної команди.",
       "Прискорювачі Raspberry Pi й Jetson ми з Rasbora ще не випробували. Для плат Hailo потрібен їхній власний сервер, а його сумісність треба перевірити.",
     ],
-    see: [{ label: "Як обмежено доступ ШІ", to: LINKS.aiControl }, { label: "Під'єднати локальну модель", to: LINKS.connections }],
+    see: [{ label: "Повноваження ШІ та захист від помилок", to: LINKS.aiControl }, { label: "Під'єднати локальну модель", to: LINKS.connections }],
   },
   hardware: {
     id: "hardware",
@@ -82,7 +82,7 @@ const uk: StandaloneExtra = {
     cards: [
       { title: "Raspberry Pi чи сервер", text: "Від голої плати до контролера на DIN-рейці й сервера: характеристики і що обрати.", to: LINKS.pi },
       { title: "Блок керування", text: "Шафа зі сторожовою платою: стежить за комп'ютером, світить, пищить і перезапускає його.", to: LINKS.unit },
-      { title: "Усе обладнання", text: "Вузли на STM32 та ESP32, які тримають межі, навіть коли комп'ютер мовчить.", to: LINKS.hub },
+      { title: "Усе обладнання", text: "Вузли на STM32 та ESP32. Вони дбають про безпеку, навіть коли комп'ютер мовчить.", to: LINKS.hub },
     ],
   },
 };
@@ -121,10 +121,10 @@ const en: StandaloneExtra = {
     points: [
       "The model has to support tool calling; without it the assistant will talk but won't see the system.",
       "Camera pictures need a model that understands images.",
-      "A small model is wrong more often. Its limits are the same: roles, a person's confirmation, the check of every command.",
+      "A small model is wrong more often. The safeguards are the same: roles, a person's confirmation, a check of every command.",
       "We have not yet tried the Raspberry Pi accelerators or a Jetson with Rasbora. The Hailo boards need their maker's own server, and its compatibility has to be checked.",
     ],
-    see: [{ label: "How the AI's access is limited", to: LINKS.aiControl }, { label: "Connecting a local model", to: LINKS.connections }],
+    see: [{ label: "AI permissions and safeguards", to: LINKS.aiControl }, { label: "Connecting a local model", to: LINKS.connections }],
   },
   hardware: {
     id: "hardware",
@@ -136,7 +136,7 @@ const en: StandaloneExtra = {
     cards: [
       { title: "A Raspberry Pi or a server", text: "From a bare board to a DIN-rail controller and a server: the specifications and what to choose.", to: LINKS.pi },
       { title: "The control unit", text: "A cabinet with a watchdog board: it watches the computer, lights up, beeps and restarts it.", to: LINKS.unit },
-      { title: "All the hardware", text: "STM32 and ESP32 nodes that hold their limits even when the computer is silent.", to: LINKS.hub },
+      { title: "All the hardware", text: "STM32 and ESP32 nodes. They keep things safe even when the computer is silent.", to: LINKS.hub },
     ],
   },
 };
@@ -175,10 +175,10 @@ const de: StandaloneExtra = {
     points: [
       "Das Modell muss Werkzeuge aufrufen können (Tool Calling), sonst redet der Assistent, sieht aber das System nicht.",
       "Für Kamerabilder braucht es ein Modell, das Bilder versteht.",
-      "Ein kleines Modell irrt sich öfter. Seine Grenzen bleiben dieselben: Rollen, Bestätigung durch einen Menschen, Prüfung jedes Befehls.",
+      "Ein kleines Modell irrt sich öfter. Der Schutz vor Fehlern bleibt derselbe: Rollen, Bestätigung durch einen Menschen, Prüfung jedes Befehls.",
       "Die Beschleuniger für den Raspberry Pi und den Jetson haben wir mit Rasbora noch nicht getestet. Hailo-Platinen brauchen den Server ihres Herstellers, dessen Kompatibilität noch zu prüfen ist.",
     ],
-    see: [{ label: "Wie der Zugriff der KI begrenzt ist", to: LINKS.aiControl }, { label: "Ein lokales Modell anschließen", to: LINKS.connections }],
+    see: [{ label: "Befugnisse der KI und Schutz vor Fehlern", to: LINKS.aiControl }, { label: "Ein lokales Modell anschließen", to: LINKS.connections }],
   },
   hardware: {
     id: "hardware",
@@ -190,7 +190,7 @@ const de: StandaloneExtra = {
     cards: [
       { title: "Raspberry Pi oder Server", text: "Von der nackten Platine über den Controller für die Hutschiene bis zum Server: Daten und Auswahl.", to: LINKS.pi },
       { title: "Die Steuereinheit", text: "Ein Schaltschrank mit Wächterplatine: Sie beobachtet den Rechner, leuchtet, piept und startet ihn neu.", to: LINKS.unit },
-      { title: "Die gesamte Hardware", text: "Knoten mit STM32 und ESP32, die ihre Grenzen halten, auch wenn der Rechner schweigt.", to: LINKS.hub },
+      { title: "Die gesamte Hardware", text: "Knoten mit STM32 und ESP32. Sie sorgen für Sicherheit, auch wenn der Rechner schweigt.", to: LINKS.hub },
     ],
   },
 };
@@ -229,10 +229,10 @@ const es: StandaloneExtra = {
     points: [
       "El modelo tiene que saber llamar a herramientas (tool calling); si no, el asistente hablará pero no verá el sistema.",
       "Para las fotos de una cámara hace falta un modelo que entienda imágenes.",
-      "Un modelo pequeño se equivoca más. Sus límites son los mismos: roles, confirmación de una persona, control de cada orden.",
+      "Un modelo pequeño se equivoca más. La protección ante errores es la misma: funciones, confirmación de una persona, control de cada orden.",
       "Aún no hemos probado con Rasbora los aceleradores de Raspberry Pi ni una Jetson. Las placas Hailo necesitan el servidor de su fabricante, y su compatibilidad está por comprobar.",
     ],
-    see: [{ label: "Cómo se limita el acceso de la IA", to: LINKS.aiControl }, { label: "Conectar un modelo local", to: LINKS.connections }],
+    see: [{ label: "Permisos de la IA y protección ante errores", to: LINKS.aiControl }, { label: "Conectar un modelo local", to: LINKS.connections }],
   },
   hardware: {
     id: "hardware",
@@ -244,7 +244,7 @@ const es: StandaloneExtra = {
     cards: [
       { title: "Raspberry Pi o servidor", text: "De la placa desnuda al controlador en carril DIN y al servidor: características y qué elegir.", to: LINKS.pi },
       { title: "La unidad de control", text: "Un armario con placa vigilante: observa el ordenador, se ilumina, pita y lo reinicia.", to: LINKS.unit },
-      { title: "Todo el hardware", text: "Nodos STM32 y ESP32 que mantienen sus límites aunque el ordenador calle.", to: LINKS.hub },
+      { title: "Todo el hardware", text: "Nodos STM32 y ESP32. Cuidan de la seguridad aunque el ordenador calle.", to: LINKS.hub },
     ],
   },
 };

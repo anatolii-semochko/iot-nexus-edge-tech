@@ -133,7 +133,7 @@ export const de: LearningContent = {
           "Wie viel sie darf, legen Sie fest: Off, Confirm oder Auto",
         ],
         alt: "Die KI über einem aufgeschlagenen Protokollbuch, eine Linie führt zur Karte eines Vorschlags mit Knöpfen, daneben ein Mensch",
-        more: "KI unter Kontrolle: sieben Ebenen",
+        more: "Befugnisse der KI: sieben Ebenen",
       },
     ],
   },

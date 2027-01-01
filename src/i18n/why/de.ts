@@ -79,7 +79,7 @@ export const de: WhyContent = {
       { title: "Günstige Knoten auf echten Bussen", text: "STM32-Knoten am CAN und ESP32-Knoten über MQTT mit eigener Firmware; als Gateway EdgeX Foundry mit einem eigenen CAN-Device-Service." },
       { title: "Ein digitaler Zwilling für jedes Gerät", text: "Jeder Knoten und jedes Gerät ist echt oder simuliert und wird live umgeschaltet - eine Anlage lässt sich aufbauen und testen, bevor die Hardware da ist." },
       { title: "Pakete (DNP)", text: "Ein Gerät, ein Knoten oder ein Prozess ist ein Paket, das durch alle Schichten geht: das Modell, die Logik, die Oberfläche, die Dokumentation, die KI." },
-      { title: "KI in Grenzen", text: "Der Assistent liest das System und schlägt Änderungen vor; er wendet sie nur mit der Zugriffsstufe an, die Sie ihm gegeben haben - Off, Confirm oder Auto. Dieselben Werkzeuge stehen jedem Agenten über MCP offen." },
+      { title: "KI mit klaren Befugnissen", text: "Der Assistent liest das System und schlägt Änderungen vor; er wendet sie nur mit der Zugriffsstufe an, die Sie ihm gegeben haben - Off, Confirm oder Auto. Dieselben Werkzeuge stehen jedem Agenten über MCP offen." },
       { title: "Offen", text: "Der Kern ist Open Source. Das Projekt einer Anlage wird darauf gebaut, nicht in einem Fork." },
     ],
     alt: "Sechs Schichten als Stufen: die Knoten und Geräte, das Gateway, das Modell, der Bus und die Historie, die Prozesse, die Menschen und die KI",

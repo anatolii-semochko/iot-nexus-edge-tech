@@ -1,6 +1,7 @@
 ---
 // The live demo - what it is, and the ways in: each place of the demo opened in the role that shows it
 // (2026-12-12: the page had no way in from the site - linked from the footer and the home's demo card now).
+import WorksWith from "../components/WorksWith.astro";
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import { cardAlt } from "../i18n/cardAlts";
@@ -31,7 +32,7 @@ const pic = (target: string) => {
       <h1>{s.demo.title}</h1>
       <p class="lead">{s.demo.lead}</p>
       <ul>{s.demo.points.map((p) => <li>{p}</li>)}</ul>
-      <a class="btn btn-primary" href={demoUrl}>{s.cta.demo}</a>
+      <div class="actions"><a class="btn btn-primary" href={demoUrl}>{s.cta.demo}</a><WorksWith locale={locale} to="aquarium" /></div>
     </div>
   </section>
   <section class="section blueprint">
@@ -46,7 +47,7 @@ const pic = (target: string) => {
           </a>
         ))}
       </div>
-      <LinkBlocks locale={locale} keys={["costs", "factory", "autonomy"]} />
+      <LinkBlocks locale={locale} keys={["start", "costs", "factory", "autonomy"]} />
     </div>
   </section>
 </Site>
@@ -54,6 +55,7 @@ const pic = (target: string) => {
 <style>
   .page-hero { padding: 96px 0; }
   .page-hero .wrap { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .stack { display: flex; flex-direction: column; gap: 24px; }
   .places { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   .place h3 { margin: 0; }

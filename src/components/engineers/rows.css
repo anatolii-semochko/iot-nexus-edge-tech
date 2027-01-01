@@ -5,7 +5,7 @@
 .eng-rows th:first-child { width: 22%; }
 .eng-rows th:nth-child(3) { width: 27%; }
 .eng-rows.kit th:first-child { width: 42%; }
-.eng-rows a { color: var(--link); text-decoration: none; }
+
 .eng-rows .cap { display: none; }
 .eng-rows .names { display: flex; flex-wrap: wrap; gap: 6px; }
 .eng-rows .names code { padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); font-family: var(--mono); font-size: 13px; font-weight: 400; }

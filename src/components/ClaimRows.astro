@@ -42,7 +42,7 @@ const go = (to: string) => localizePath(to, locale);
 <style>
   .rows { margin: 6px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: max-content minmax(0, 1fr) 16px; gap: 10px 14px; }
   .rows li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
-  .rows .row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); line-height: 1.6; color: #2b3846; text-decoration: none; }
+  .rows .row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); line-height: 1.6; color: #2b3846; }
   .badge { justify-self: stretch; text-align: center; font-family: var(--mono); font-size: 12px; padding: 1px 8px; border-radius: 6px; border: 1px solid; }
   .badge.live { color: var(--cyan-on-light); border-color: var(--cyan-on-light); }
   .badge.possible { color: var(--amber-on-light); border-color: var(--amber-on-light); }

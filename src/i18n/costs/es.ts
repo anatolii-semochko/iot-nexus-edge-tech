@@ -89,6 +89,19 @@ export const es: CostsContent = {
         { when: "Arranca una máquina pesada en el taller", does: "Las baterías absorben el pico y el consumo de la red queda bajo el límite." },
       ],
       text: "La estrategia la elige usted: menor coste, autosuficiencia, reserva, recorte de picos o venta a precio alto. Con ella el sistema prepara el plan del día y lo ajusta cuando cambian los precios o el tiempo.",
+      batteries: {
+        title: "Unas baterías son más nuevas y otras más viejas: cómo se reparten el trabajo",
+        lead: "El plan decide cuánta energía tomar de las baterías y cuándo. Cómo repartir ese trabajo entre ellas lo elige usted.",
+        rules: [
+          { when: "Todas son iguales", does: "Cada una trabaja según la energía que tiene. Así lo hace el sistema mientras usted no decida otra cosa." },
+          { when: "Quiere cambiarlas todas a la vez", does: "Las menos gastadas trabajan más y todas llegan al cambio más o menos al mismo tiempo." },
+          { when: "Una vieja debe durar más", does: "Las más fuertes asumen más trabajo y la débil descansa." },
+          { when: "Las viejas se cambiarán pronto", does: "Trabajan ellas primero y las nuevas se conservan." },
+        ],
+        text: "Lo elige el propietario o el operador en la pantalla de energía, con un clic. Ahí mismo se ven los ciclos, la capacidad real y el tiempo hasta el cambio de cada batería. El asistente también puede proponer otro modo, si usted lo permite.",
+        link: "Cómo funciona",
+        anchor: "#cómo-se-reparten-el-trabajo-las-baterías",
+      },
     },
     {
       id: "platform",

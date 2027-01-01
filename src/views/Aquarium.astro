@@ -1,5 +1,6 @@
 ---
 import { sizeOf } from "../lib/shotSize";
+import AquariumPark from "../components/AquariumPark.astro";
 import { picAlt } from "../i18n/picAlts";
 // Aquarium systems automation (/solutions/aquarium/, the user 2026-11-01) - the page shown to
 // aquarium-equipment makers: maximum automation with AI, the light, a year of autonomy, every
@@ -124,7 +125,11 @@ const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fe
   </section>
 
   <!-- 2. the light -->
-  <section id="light" class="section">
+  <section id="park" class="section">
+    <div class="wrap"><AquariumPark locale={locale} /></div>
+  </section>
+
+  <section id="light" class="section top">
     <div class="wrap stack">
       <div class="head">
         <div class="eyebrow">{a.light.eyebrow}</div>
@@ -251,9 +256,6 @@ const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fe
 </Site>
 
 <style>
-  .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-  .toc a { padding: 6px 14px; border: 1px solid var(--line-dark-strong); border-radius: 999px; text-decoration: none; color: var(--soft-on-dark); font-size: 15px; }
-  @media (hover: hover) { .toc a:hover { color: var(--amber); border-color: var(--amber); } }
   .rule { border-bottom: 1px solid var(--line); }
   .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 32px; }
@@ -292,9 +294,7 @@ const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fe
   .thesis h3 { margin: 0; font-size: 20px; }
   .thesis p { margin: 0; line-height: 1.65; }
   .thesis .thesis-links { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 16px; font-weight: 500; }
-  .thesis .thesis-links a { color: var(--link); text-decoration: none; }
-  .thesis .thesis-links a:hover { text-decoration: underline; }
-  .chart-card { display: block; text-decoration: none; color: inherit; }
+  .chart-card { display: block; color: inherit; }
   /* the equipment makers' line */
   .makers { padding: 36px 0; }
   .makers-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; font-size: 18px; }

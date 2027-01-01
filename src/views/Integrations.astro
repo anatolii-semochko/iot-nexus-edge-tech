@@ -12,6 +12,7 @@ import { integrations } from "../i18n/integrations";
 import type { CapStatus } from "../i18n/capabilities";
 import { demoLink } from "../lib/demo";
 import servicesPic from "../assets/pictures/integrations-hub-3d.png";
+import notifyPic from "../assets/pictures/integrations-notify-3d.png";
 import aiPic from "../assets/pictures/home-industries-3d.png";
 
 interface Props {
@@ -64,7 +65,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         <p class="lead">{c.external.lead}</p>
       </div>
       <ClaimRows items={c.external.items} status={c.status} locale={locale} wide />
-      <a class="more-link" href="#mcp">MCP</a>
+      <a class="link-more" href="#mcp">MCP</a>
     </div>
   </section>
 
@@ -76,11 +77,32 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         <p class="lead">{c.people.lead}</p>
       </div>
       <ClaimRows items={c.people.items} status={c.status} locale={locale} wide />
-      <a class="more-link" href={go("/docs/getting-started/roles/")}>{c.people.more}</a>
+      <a class="link-more" href={go("/docs/getting-started/roles/")}>{c.people.more}</a>
     </div>
   </section>
 
-  <section id="ai" class="section top">
+  <section id="notifications" class="section top">
+    <div class="wrap stack">
+      <div class="split notify-head">
+        <div class="split-text">
+          <div class="eyebrow">{c.notify.eyebrow}</div>
+          <h2>{c.notify.title}</h2>
+          <p class="lead">{c.notify.lead}</p>
+        </div>
+        <Image src={notifyPic} alt={c.notify.alt} widths={[460, 920]} sizes="(max-width: 900px) 90vw, 460px" class="pic side-pic" />
+      </div>
+      <table class="channels">
+        <thead><tr>{c.notify.head.map((x) => <th scope="col">{x}</th>)}</tr></thead>
+        <tbody>
+          {c.notify.rows.map((r) => <tr><th scope="row">{r[0]}</th><td data-label={c.notify.head[1]}>{r[1]}</td><td data-label={c.notify.head[2]}>{r[2]}</td></tr>)}
+        </tbody>
+      </table>
+      <ul class="points">{[...c.notify.notes, c.notify.demo].map((x) => <li>{x}</li>)}</ul>
+      <a class="link-more" href={go("/docs/platform/notifications/")}>{c.notify.more}</a>
+    </div>
+  </section>
+
+  <section id="ai" class="blueprint section top">
     <div class="wrap stack">
       <div class="split">
         <div class="split-text">
@@ -88,8 +110,8 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
           <h2><a class="title-link" href={go("/ai-control/")}>{c.ai.title}</a></h2>
           <p class="lead">{c.ai.lead}</p>
           <ClaimRows items={c.ai.limits} status={c.status} locale={locale} />
-          <a class="more-link" href={go("/docs/ai/")}>{c.ai.more}</a>
-          <a class="more-link" href={go("/ai-control/")}>{aiControl(locale).hero.eyebrow}</a>
+          <a class="link-more" href={go("/docs/ai/")}>{c.ai.more}</a>
+          <a class="link-more" href={go("/ai-control/")}>{aiControl(locale).hero.eyebrow}</a>
         </div>
         <Image src={aiPic} alt={c.ai.alt} widths={[440, 880]} sizes="(max-width: 900px) 90vw, 460px" class="pic side-pic" />
       </div>
@@ -99,14 +121,14 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
     </div>
   </section>
 
-  <section id="mcp" class="blueprint section top">
+  <section id="mcp" class="section top">
     <div class="wrap">
       <div class="mcp">
         <div class="eyebrow">{c.mcp.eyebrow}</div>
         <h2>{c.mcp.title}</h2>
         <p class="lead">{c.mcp.text}</p>
         <ul class="points">{c.mcp.points.map((p) => <li>{p}</li>)}</ul>
-        <a class="more-link" href={go("/docs/ai/connections/")}>{c.mcp.more}</a>
+        <a class="link-more" href={go("/docs/ai/connections/")}>{c.mcp.more}</a>
       </div>
     </div>
   </section>
@@ -134,6 +156,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   .head { display: flex; flex-direction: column; gap: 12px; }
   .head h2, .split-text h2 { margin: 0; }
   .split { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  .notify-head { align-items: center; }
   .split.flip { flex-direction: row-reverse; }
   .split-text { flex: 1 1 460px; display: flex; flex-direction: column; gap: 14px; }
   :global(.pic) { display: block; width: 100%; height: auto; border-radius: var(--radius); }
@@ -149,12 +172,23 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   @media (max-width: 760px) { .pair { grid-template-columns: 1fr; } }
   .points { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; line-height: 1.6; }
+  .channels { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .channels th, .channels td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); line-height: 1.5; }
+  .channels tbody tr:last-child > * { border-bottom: 0; }
+  .channels thead th { font-size: 14px; color: var(--muted); font-weight: 600; }
+  .channels tbody th { white-space: nowrap; }
+  @media (max-width: 760px) {
+    .channels thead { display: none; }
+    .channels tr { display: block; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+    .channels tbody tr:last-child { border-bottom: 0; }
+    .channels tbody th, .channels tbody td { display: block; padding: 2px 0; border: 0; white-space: normal; }
+    .channels td::before { content: attr(data-label) ": "; color: var(--muted); }
+  }
   .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 900px) { .three { grid-template-columns: 1fr; } }
-  .link { text-decoration: none; color: inherit; }
+  .link { color: inherit; }
   @media (hover: hover) { .link:hover { border-color: var(--amber-on-light); color: inherit; } }
   .link p { -webkit-line-clamp: unset; overflow: visible; display: block; flex: 1; }
-  .more { font-weight: 600; color: var(--link); text-decoration: none; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn-outline { border: 1px solid var(--line); color: var(--text); background: var(--surface); }
   .cta { padding: 56px 0; }
@@ -166,7 +200,6 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   @media (max-width: 1100px) { .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 600px) { .stages { grid-template-columns: 1fr; } }
   .stages .card p { -webkit-line-clamp: unset; overflow: visible; display: block; }
-  .more-link { font-weight: 600; color: var(--link); text-decoration: none; }
   .mcp { display: flex; flex-direction: column; gap: 14px; padding: 28px 32px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: var(--radius); }
   .mcp h2, .mcp p { margin: 0; }
   @media (max-width: 600px) { .mcp { padding: 22px 18px; } }

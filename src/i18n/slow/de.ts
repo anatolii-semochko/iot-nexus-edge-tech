@@ -92,7 +92,7 @@ export const de: SlowContent = {
         { title: "Berichte und Empfehlungen", text: "Tages- und Wochenberichte in einfachen Worten; die empfohlene Änderung mit ihrem Grund - und die Prognose bis zum Ziel." },
         { title: "Anpassung", text: "Die KI sieht den Verlauf - die früheren Entscheidungen, ihre Ergebnisse und die Fehler - und baut die nächste Entscheidung darauf auf." },
         { title: "Die Prozesse handeln", text: "Dosierpumpen, Bewässerungsventile und Lichtprogramme liegen auf derselben Plattform: Eine bestätigte Empfehlung wird zu einer geänderten Dosis, protokolliert mit ihrem Urheber." },
-        { title: "Die KI in Grenzen", text: "Off, Confirm oder Auto - je Bereich; die Sicherheitsregeln bricht kein Befehl, egal wer ihn sendet." },
+        { title: "KI mit klaren Befugnissen", text: "Off, Confirm oder Auto - je Bereich; die Sicherheitsregeln bricht kein Befehl, egal wer ihn sendet." },
       ],
     },
     {

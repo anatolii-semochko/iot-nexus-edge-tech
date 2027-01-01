@@ -1,0 +1,265 @@
+---
+// The Raspberry Pi page (/hardware/raspberry-pi/; its own view since 2027-01-01 - was one of views/Hardware.astro's): the
+// whole system on one computer, what the computer does and what the nodes do, which computer for which site, the control
+// unit as one large link, the move to a server (#server), what keeps it running for years, the board's figures, interfaces and datasheets
+// - open at once (the user).
+// Texts - i18n/raspberry/; the figures, interfaces, stages, datasheets - i18n/hardware/ "raspberry-pi"; the 3D pictures -
+// src/assets/pictures/raspberry/ (iot images/dashboard/PICTURES.md, rpi-*), the boards' photos - src/assets/hardware/.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import LinkBlocks from "../components/LinkBlocks.astro";
+import Site from "../layouts/Site.astro";
+import { localizePath, type Locale } from "../i18n/config";
+import { CONTROL_UNIT_PATH } from "../i18n/control-unit";
+import { hardware } from "../i18n/hardware";
+import type { HardwareImage } from "../i18n/hardware/types";
+import { raspberry, RPI_SOURCES } from "../i18n/raspberry";
+import { demoLink } from "../lib/demo";
+import heroPic from "../assets/pictures/raspberry/rpi-hero.png";
+import splitPic from "../assets/pictures/raspberry/rpi-split.png";
+import growPic from "../assets/pictures/raspberry/rpi-grow.png";
+import powerPic from "../assets/pictures/raspberry/rpi-power.png";
+import coolPic from "../assets/pictures/raspberry/rpi-cool.png";
+import safePic from "../assets/pictures/raspberry/rpi-safe.png";
+import unitPic from "../assets/control-unit/rcb-iso.webp";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = raspberry(locale);
+const hw = hardware(locale);
+const p = hw.pages["raspberry-pi"];
+const go = (to: string) => localizePath(to, locale);
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/hardware/*.webp", { eager: true });
+const pic = (img: HardwareImage) => files[`../assets/hardware/${img.key}.webp`]?.default;
+const VARIANT_PICS = ["rpi4-board", "rpi-din-case", "rpi-industrial-plc", "rpi-industrial-box", "servers"];
+const CARE_PICS = [powerPic, coolPic, safePic];
+const ports = p.sections![0];
+const others = [
+  { page: "stm32", key: "blue-pill" },
+  { page: "esp32", key: "esp32-devkit" },
+] as const;
+---
+<Site locale={locale} path="/hardware/raspberry-pi/" title={p.title} description={p.description} ogImage={files["../assets/hardware/rpi4-board.webp"]?.default}>
+  <section class="dark page-hero">
+    <div class="wrap title-row">
+      <div class="hero-text">
+        <div class="eyebrow"><a class="title-link" href={go("/hardware/")}>{c.eyebrow}</a></div>
+        <h1>{c.title}</h1>
+        <p class="lead">{c.lead}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={go("/engineers/#begin")}>{c.install}</a>
+          <a class="btn btn-ghost" href={demoLink(locale)}>{c.demo}</a>
+        </div>
+      </div>
+      <Image src={heroPic} alt={c.heroAlt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" loading="eager" class="hero-pic" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap facts">
+      {c.facts.map((x) => <div class="fact"><strong>{x.title}</strong><p>{x.text}</p></div>)}
+    </div>
+  </section>
+
+  <section id="nodes" class="section white">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{c.split.eyebrow}</div>
+        <h2>{c.split.title}</h2>
+        <p class="lead">{c.split.lead}</p>
+      </div>
+      <Image src={splitPic} alt={c.split.alt} widths={[640, 960, 1600]} sizes="(max-width: 900px) 92vw, 860px" class="pic wide-pic" />
+      <div class="two">
+        {[c.split.computer, c.split.node].map((x) => <div><h3>{x.title}</h3><ul>{x.points.map((y) => <li>{y}</li>)}</ul></div>)}
+      </div>
+      <div class="links">
+        <a class="link-more" href={go("/hardware/#node")}>{c.split.more}</a>
+        <a class="link-more" href={go("/library/node-control-node/")}>{c.split.guard}</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="variants" class="section">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{c.choose.eyebrow}</div>
+        <h2>{c.choose.title}</h2>
+        <p class="lead">{c.choose.lead}</p>
+      </div>
+      <div class="variants">
+        {c.choose.cards.map((x, i) => (
+          <div class="card">
+            <Image src={pic({ key: VARIANT_PICS[i], alt: x.alt })!} alt={x.alt} widths={[240, 480]} sizes="(max-width: 620px) 84vw, 240px" class="card-pic" />
+            <h3>{x.title}</h3>
+            <div class="where">{x.where}</div>
+            <p>{x.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="note">{c.choose.note}</p>
+      <a class="unit" href={go(CONTROL_UNIT_PATH)}>
+        <Image src={unitPic} alt={c.unit.alt} widths={[440, 880]} sizes="(max-width: 820px) 84vw, 400px" />
+        <div class="unit-text">
+          <h3>{c.unit.title}</h3>
+          <p>{c.unit.text}</p>
+          <span class="unit-go">{c.unit.go} <span aria-hidden="true">{"\u2192"}</span></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="server" class="section white">
+    <div class="wrap stack">
+      <div class="grow">
+        <div class="grow-text">
+          <div class="eyebrow">{c.grow.eyebrow}</div>
+          <h2>{c.grow.title}</h2>
+          <p class="lead">{c.grow.lead}</p>
+          <div>
+            <strong>{c.grow.when}</strong>
+            <ul>{c.grow.points.map((x) => <li>{x}</li>)}</ul>
+          </div>
+          <a class="link-more" href={go("/docs/operations/")}>{c.grow.more}</a>
+        </div>
+        <Image src={growPic} alt={c.grow.alt} widths={[600, 1200]} sizes="(max-width: 1070px) 92vw, 600px" class="pic grow-pic" />
+      </div>
+    </div>
+  </section>
+
+  <section id="care" class="section">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{c.care.eyebrow}</div>
+        <h2>{c.care.title}</h2>
+        <p class="lead">{c.care.lead}</p>
+      </div>
+      <div class="care">
+        {c.care.cards.map((x, i) => (
+          <div class="card">
+            <Image src={CARE_PICS[i]} alt={x.alt} widths={[380, 760]} sizes="(max-width: 900px) 84vw, 380px" class="care-pic" />
+            <h3>{x.title}</h3>
+            <p>{x.text}</p>
+          </div>
+        ))}
+      </div>
+      <LinkBlocks locale={locale} keys={["security", "errors"]} />
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap stack">
+      <div class="head">
+        <h2>{c.story.title}</h2>
+        <p class="lead">{c.story.text}</p>
+      </div>
+      <Image src={pic(p.stages!.image)!} alt={p.stages!.image.alt} widths={[640, 1232, 1800]} sizes="(max-width: 1280px) 92vw, 1232px" class="stages" />
+      <p class="note">{p.stages!.text}</p>
+    </div>
+  </section>
+
+  <section id="data" class="section">
+    <div class="wrap stack">
+      <div class="head">
+        <div class="eyebrow">{c.details.eyebrow}</div>
+        <h2>{c.details.title}</h2>
+      </div>
+      <div class="card data">
+        <h3>{p.specs!.title}</h3>
+        <div class="table-scroll">
+          <table class="specs">
+            <thead><tr><th></th>{p.specs!.columns.map((x) => <th scope="col">{x}</th>)}</tr></thead>
+            <tbody>{p.specs!.rows.map((r) => <tr><th scope="row">{r.label}</th>{r.values.map((v) => <td>{v}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+        <p>{p.specs!.note}</p>
+      </div>
+      <div class="card data">
+        <h3>{c.details.interfaces}</h3>
+        <ul class="chips">{ports.chips!.map((x) => <li>{x}</li>)}</ul>
+        <ul class="points">{ports.points!.map((x) => <li>{x}</li>)}</ul>
+        {ports.below!.map((img) => <Image src={pic(img)!} alt={img.alt} widths={[760, 1280]} sizes="(max-width: 1280px) 88vw, 1180px" class="pinout" />)}
+      </div>
+      <div class="card data">
+        <h3>{c.sources}</h3>
+        <ul class="points">{[...p.datasheets!.links, ...RPI_SOURCES].map((l) => <li><a class="link-more" href={l.href} rel="noopener" target="_blank">{l.label}</a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap stack">
+      <h2>{hw.others}</h2>
+      <div class="others">
+        {others.map((x) => (
+          <a class="card other" href={go(`/hardware/${x.page}/`)}>
+            {pic({ key: x.key, alt: "" }) && <Image src={pic({ key: x.key, alt: "" })!} alt="" widths={[160, 320]} sizes="160px" />}
+            <div><h3>{hw.pages[x.page].title}</h3><p>{hw.pages[x.page].description}</p></div>
+          </a>
+        ))}
+      </div>
+      <LinkBlocks locale={locale} keys={["start", "standalone", "architectures"]} />
+    </div>
+  </section>
+</Site>
+
+<style>
+  .white { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .title-row .hero-pic { border-radius: 0; }
+  .stack { display: flex; flex-direction: column; gap: 28px; }
+  .head { display: flex; flex-direction: column; gap: 12px; max-width: 860px; }
+  h2, h3, .head p { margin: 0; }
+  ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; line-height: 1.6; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+  .fact { padding-left: 16px; border-left: 3px solid var(--amber); }
+  .fact strong { font-size: 22px; }
+  .fact p { margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+  .wide-pic { display: block; width: 100%; max-width: 860px; height: auto; margin: 0 auto; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 48px; }
+  .two h3 { margin-bottom: 12px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+  .variants { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 1100px) { .variants { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
+  .variants .card { padding: 18px; }
+  .card-pic { width: 100%; height: 140px; object-fit: contain; background: #fff; }
+  .where { font-size: 14px; font-weight: 600; line-height: 1.4; }
+  .note { margin: 0; color: var(--muted); }
+  /* the control unit - one large link */
+  .unit { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 20px 40px; align-items: center; padding: 28px 32px; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--ink); color: var(--soft-on-dark); transition: border-color 0.15s; }
+  .unit img { display: block; width: 100%; height: auto; padding: 14px; border-radius: 10px; background: #fff; }
+  .unit-text { display: flex; flex-direction: column; gap: 12px; }
+  .unit h3 { font-size: 26px; color: #fff; text-wrap: balance; }
+  .unit p { margin: 0; line-height: 1.6; }
+  .unit-go { font-weight: 600; color: var(--amber); }
+  @media (hover: hover) { .unit:hover { border-color: var(--amber); } }
+  @media (max-width: 820px) { .unit { grid-template-columns: minmax(0, 1fr); padding: 20px; } }
+  .grow { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center; }
+  .grow-text { flex: 1 1 440px; display: flex; flex-direction: column; gap: 16px; }
+  .grow-text p { margin: 0; }
+  .grow-text ul { margin-top: 8px; }
+  .grow-pic { flex: 0 1 600px; min-width: 0; max-width: 100%; height: auto; }
+  .care { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+  .care-pic { width: 100%; height: 190px; object-fit: contain; }
+  .stages { width: 100%; height: auto; }
+  .data { display: block; }
+  .data h3 { margin-bottom: 18px; }
+  .table-scroll { overflow-x: auto; }
+  .specs { width: 100%; min-width: 560px; margin-bottom: 14px; border-collapse: collapse; font-size: 15px; }
+  .specs th, .specs td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .specs tbody th { font-weight: 500; color: var(--muted); white-space: nowrap; }
+  @media (max-width: 620px) {
+    .specs { min-width: 0; table-layout: fixed; font-size: 13px; }
+    .specs th, .specs td { padding: 8px 6px 8px 0; overflow-wrap: break-word; hyphens: auto; }
+    .specs thead th:first-child { width: 34%; }
+    .specs tbody th { font-size: 12px; white-space: normal; }
+  }
+  .chips { flex-flow: row wrap; padding: 0; margin-bottom: 18px; list-style: none; }
+  .chips li { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--mono); font-size: 13px; line-height: 1.5; }
+  .pinout { width: 100%; height: auto; margin-top: 20px; background: #fff; }
+  .others { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+  .other { flex-direction: row; align-items: center; gap: 20px; }
+  .other img { flex: 0 0 130px; width: 130px; height: 100px; object-fit: contain; }
+  .other h3 { margin-bottom: 8px; }
+</style>

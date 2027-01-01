@@ -79,7 +79,7 @@ export const es: WhyContent = {
       { title: "Nodos baratos en buses reales", text: "Nodos STM32 en CAN y ESP32 en MQTT con firmware propio; como pasarela, EdgeX Foundry con un device-service propio para CAN." },
       { title: "Un gemelo digital para cada dispositivo", text: "Cada nodo y dispositivo es real o simulado y se cambia en vivo: un sitio se puede montar y probar antes de que llegue el hardware." },
       { title: "Paquetes (DNP)", text: "Un dispositivo, nodo o proceso es un paquete que atraviesa todas las capas: el modelo, la lógica, la interfaz, la documentación, la IA." },
-      { title: "IA dentro de límites", text: "El asistente lee el sistema y propone cambios; los aplica solo con el nivel de acceso que usted le dio: Off, Confirm o Auto. Las mismas herramientas están abiertas a cualquier agente por MCP." },
+      { title: "IA con permisos claros", text: "El asistente lee el sistema y propone cambios; los aplica solo con el nivel de acceso que usted le dio: Off, Confirm o Auto. Las mismas herramientas están abiertas a cualquier agente por MCP." },
       { title: "Abierto", text: "El núcleo es de código abierto. El proyecto de un sitio se construye encima, no en un fork." },
     ],
     alt: "Seis capas en escalones: los nodos y dispositivos, la pasarela, el modelo, el bus y el historial, los procesos, las personas y la IA",

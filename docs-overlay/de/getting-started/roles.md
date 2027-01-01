@@ -37,6 +37,8 @@ technischen Seiten, keine Simulationsmarken, keine Einstellungen.
 
 **[Demo als Eigentümer öffnen](demo:?account=owner)**
 
+![Der Eigentümer: alle Panels, ein kurzes Menü](screen:ex-role-owner)
+
 ## Bediener - die Steuerpanels
 
 Ein Bediener führt seinen Bereich - dieselben Panels, mit der Steuerung:
@@ -57,6 +59,8 @@ Stufe - ansehen, steuern, konfigurieren.
 
 **[Demo als Ingenieur öffnen](demo:?account=engineer)**
 
+![Der Ingenieur: das ganze Menü und das Abzeichen „Simulation“](screen:ex-role-engineer)
+
 ## Servicetechniker - die Wartung
 
 Der Servicetechniker hält die Anlagen in Betrieb: Tests, Kalibrierungen,
@@ -66,6 +70,8 @@ Simulationsmarkierungen, kein Systemservice (Backups, Datenbank).
 
 **[Demo als Servicetechniker öffnen](demo:?account=service)**
 
+![Der Servicetechniker: Geräte, Prozesse und Protokolle, ohne Simulationszeichen](screen:ex-role-service)
+
 ## Disponent - der ganze Standort auf einen Blick
 
 Ein Disponent sieht alles und steuert nichts: jedes Panel, die Knoten, die
@@ -73,6 +79,8 @@ Geräte, die Prozesse, die Live-Ereignisse und die Protokolle - um ein Problem
 als Erster zu bemerken und den zu rufen, der es behebt.
 
 **[Demo als Disponent öffnen](demo:?account=dispatcher)**
+
+![Der Disponent: sieht alles, ändert nichts](screen:ex-role-dispatcher)
 
 ## Vermietungsmanager und Mieter - die vermieteten Einheiten
 
@@ -83,6 +91,8 @@ gekostet hat, nichts von den anderen.
 
 **[Demo als Vermietungsmanager öffnen](demo:?account=lease)** -
 **[als Mieter](demo:?account=tenant)**
+
+![Der Mieter: weniger Karten, ein Menü mit zwei Zeilen](screen:ex-role-tenant)
 
 ## Der KI-Assistent in der Demo
 

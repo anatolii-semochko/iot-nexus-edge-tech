@@ -11,7 +11,7 @@ export interface Head {
   title: string;
   lead: string;
 }
-export type SectionKey = "repos" | "layers" | "build" | "package" | "code" | "dashboard" | "kit" | "rules" | "versions" | "work" | "start" | "assistant";
+export type SectionKey = "begin" | "repos" | "layers" | "build" | "package" | "code" | "dashboard" | "kit" | "rules" | "versions" | "work" | "start" | "assistant";
 export type RepoKey = "core" | "aquarium" | "home" | "site" | "own";
 export type SampleKey = "node" | "contract" | "process" | "api" | "ui";
 export type KitKey = "read" | "write" | "show" | "alarm" | "time" | "load" | "simulate" | "config" | "ai" | "ui";
@@ -21,12 +21,21 @@ export type VersionKey = "core" | "images" | "library" | "own" | "database" | "s
 export type AssistantKey = "state" | "install" | "config" | "advice" | "rules" | "control" | "improve" | "report" | "docs";
 export type StartKey = "clone" | "create" | "process" | "run" | "add";
 
+export interface StartPath {
+  title: string;
+  lead: string;
+  steps: Card[];
+}
+
 export interface EngineersContent {
   seoTitle: string;
   description: string;
   short: string;
   hero: { eyebrow: string; title: string; lead: string; alt: string; contents: string; code: string };
   nav: Record<SectionKey, string>;
+  // two ordered paths into the documentation (2026-12-31, the user: a newcomer didn't find the first steps);
+  // the links by position - views/Engineers.astro
+  begin: Head & { easy: StartPath; pro: StartPath; stuck: { title: string; fix: string; ask: string } };
   repos: Head & {
     alt: string;
     figure: { alt: string; open: string; closed: string; yours: string; core: string; coreSub: string; aquarium: string; home: string; own: string; ownSub: string; demo: string; on: string };
@@ -65,7 +74,8 @@ export interface EngineersContent {
     changes: string;
   };
   work: Head & { items: Record<WorkKey, Card> };
-  start: Head & { items: Record<StartKey, Card>; need: string; docs: string; guide: string; talk: string };
+  start: Head & { items: Record<StartKey, Card>; need: string; docs: string; guide: string; talk: string; };
+  join: { lead: string; links: [string, string, string] };
   assistant: Head & { shot: string; stepsTitle: string; steps: [Card, Card, Card]; canTitle: string; can: Record<AssistantKey, Card>; limit: Card; control: string; docs: string; demo: string };
   further: string;
 }

@@ -56,7 +56,7 @@ export const work: FactoryWork = {
       { title: "Die KI", text: "Erklärt und schlägt vor", points: ["Schreibt den Schichtbericht", "Zeigt den ganzen Weg einer Charge", "Findet, was aus dem Rahmen fällt", "Wertet den Verlauf aus und schlägt vor, wie der Prozess besser wird", "Schlägt Änderungen vor, statt sie heimlich zu machen"] },
     ],
     note: "Ein Beispiel: Die Prüfung findet eine zu dünne Schicht. Das System hat schon alle Messwerte der Charge. Die KI vergleicht sie und zeigt, in welchem Bad und wann etwas abgewichen ist. Der Mensch prüft das Bad und entscheidet.",
-    more: "Wie die KI begrenzt ist",
+    more: "Befugnisse der KI und Schutz vor Fehlern",
   },
   relay: {
     eyebrow: "Prinzip 3",

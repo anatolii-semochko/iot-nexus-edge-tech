@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { CNav, CNavItem, CNavLink, CSpinner } from '@coreui/react'
+import { CSpinner } from '@coreui/react'
 import { api } from 'src/api/client'
 import { useProcessesLiveState } from 'src/api/useLiveProcess'
+import ViewTabs from 'src/components/ViewTabs'
 import { usePersistedState } from 'src/hooks/usePersistedState'
 import i18n, { packageT } from 'src/i18n'
 import { BUILDINGS } from './maps'
@@ -84,24 +85,14 @@ export default function DemoNavigator({ params }) {
     <div className="demo-navigator">
       <style>{NAV_CSS}</style>
       {tree && (
-        <CNav variant="tabs" role="tablist" className="nav-tabs-scroll mb-3">
-          {tabs.map((x) => (
-            <CNavItem key={x.key} role="presentation">
-              <CNavLink
-                as="button"
-                type="button"
-                role="tab"
-                active={x === active}
-                aria-selected={x === active}
-                title={x.hint}
-                onClick={() => setState({ mode: x.key, chosen: true })}
-              >
-                {x.zone && <StatusDot status={x.zone.node.status} />}
-                {x.label}
-              </CNavLink>
-            </CNavItem>
-          ))}
-        </CNav>
+        <ViewTabs
+          tabs={tabs.map((x) => ({
+            ...x,
+            mark: x.zone && <StatusDot status={x.zone.node.status} />,
+          }))}
+          tab={active.key}
+          onChange={(mode) => setState({ mode, chosen: true })}
+        />
       )}
       {error && <div className="small text-danger">{error}</div>}
       {!tree && !error && <CSpinner size="sm" />}

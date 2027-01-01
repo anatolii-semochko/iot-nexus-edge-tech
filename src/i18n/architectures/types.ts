@@ -53,7 +53,9 @@ export interface ArchSection {
   points?: string[];
   figure?: ArchFigureKey;
   /** A 3D picture of the section (ArchitecturePage.astro's sectionPics); `alt` describes it. */
-  picture?: "offline" | "ai" | "hardware";
+  picture?: "offline" | "ai" | "hardware" | "ports" | "rights" | "writes" | "remote" | "crypt" | "backup" | "levels" | "scale" | "gone" | "agents" | "uns" | "maps" | "timing" | "link" | "broker" | "scada" | "agent";
+  /** A line under the points. */
+  note?: string;
   cards?: { title: string; text: string; to?: string }[];
   alt?: string;
   see?: ArchLink[];

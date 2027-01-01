@@ -962,7 +962,7 @@ What to link to - `../ne-development/link-map.md` (the pages and anchors by topi
 before the guide, at most three blocks in a row (2026-12-30: 12 more keys, on every topic page).
 
 The topic pages (protocols, architectures, AI control, learning, the two calculators) are offered by block-links with an
-icon where a text leads to them - the footer's Product column stays at four links (no longer than its neighbours). Texts and
+icon where a text leads to them - every footer column stays at four one-line links at most (the user, 2027-01-01; "Developers" itself links to `/engineers/`). Texts and
 paths - `i18n/link-blocks.ts`. In: the home (energy), `/platform/` (`BLOCKS` by the layer), `/solutions/` and
 `/solutions/energy-costs/`, the factory's economics, the slow processes, the calculators and the steps pages (`related`). A
 new topic page: a key there and its places, not a footer link.
@@ -1017,7 +1017,7 @@ The offer to companies as two pages, each also a PDF:
 - `/engineers/` (2026-12-30) - for integrators and engineers: `views/Engineers.astro`, texts `i18n/engineers/`, the code samples,
   commands and code links `data/engineers.ts` (keep them in step with the core), schemes `components/engineers/`. The companies' card and
   the footer lead here; `/engineers/data-flow/` - the exchange in schemes (`views/DataFlow.astro`, `i18n/data-flow/`; a sequence scheme - `Sequence.astro`,
-  its steps - `data/data-flow.ts`). `/architectures/` - from the footer's developers, Capabilities, Integrations, Your equipment (`LinkBlocks`).
+  its steps - `data/data-flow.ts`). `/architectures/` - from Capabilities, Integrations, Your equipment (`LinkBlocks`).
 - **The base style of a scheme** (the user, 2026-12-30) - `components/architectures/SystemStack.astro` + `fig.css`: a bold label and one
   muted line in a box, teal - the platform / values, amber - one's own / commands, a dashed frame - one computer.
 - `/processes/` (2026-12-29) - the technical page of the control logic: `views/Processes.astro`, texts `i18n/processes/`, the

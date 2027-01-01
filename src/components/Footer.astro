@@ -1,7 +1,7 @@
 ---
-// The site footer (dark).
+// The site footer (dark). Its height is fixed by a rule (the user, 2027-01-01): at most four links in a column, one line each -
+// a new page takes another's place here or is linked from the pages it belongs to (LinkBlocks.astro).
 import Logo from "./Logo.astro";
-import { aiControl } from "../i18n/ai-control";
 import { LOCALES, LOCALE_SHORT, localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import { companies } from "../i18n/companies";
@@ -25,10 +25,9 @@ const repoUrl = import.meta.env.PUBLIC_CORE_REPO_URL;
     </div>
     <div class="col">
       <div class="head">{s.footer.product}</div>
-      <!-- no longer than the columns beside it; the topic pages - LinkBlocks.astro where a text leads to them -->
       <a href={localizePath("/platform/", locale)}>{s.nav.platform}</a>
       <a href={localizePath("/solutions/", locale)}>{s.nav.solutions}</a>
-      <a href={localizePath("/ai-control/", locale)}>{aiControl(locale).hero.eyebrow}</a>
+      <a href={localizePath("/ai-control/", locale)}>{s.footer.ai}</a>
       <!-- the demo's own page (what it is, the ways in) - the header's button opens the demo itself -->
       <a href={localizePath("/demo/", locale)}>{s.nav.demo}</a>
     </div>
@@ -39,12 +38,10 @@ const repoUrl = import.meta.env.PUBLIC_CORE_REPO_URL;
       <a href={localizePath("/your-equipment/for-renovators/", locale)}>{co.renovators.short}</a>
     </div>
     <div class="col">
-      <div class="head">{s.footer.developers}</div>
-      <a href={localizePath("/engineers/", locale)}>{co.integrators.short}</a>
+      <a class="head" href={localizePath("/engineers/", locale)}>{s.footer.developers}</a>
       <a href={`${localizePath("/engineers/", locale)}#begin`}>Easy Start</a>
       <a href={localizePath("/docs/", locale)}>{s.nav.docs}</a>
       <a href={localizePath("/library/", locale)}>{s.nav.library}</a>
-      <a href={localizePath("/architectures/", locale)}>{s.nav.architectures}</a>
       {repoUrl && <a href={repoUrl}>GitHub</a>}
     </div>
     <div class="col">
@@ -66,11 +63,22 @@ const repoUrl = import.meta.env.PUBLIC_CORE_REPO_URL;
   .site-footer { color: var(--muted-on-dark); font-size: 15px; }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 32px 24px; padding-top: 48px; padding-bottom: 48px; }
   @media (min-width: 1100px) { .cols { grid-template-columns: 1.15fr 0.75fr 1.25fr 0.85fr 1.35fr 0.75fr; } }
+  /* a phone: the short columns in pairs - product | developers, companies | language; the brand and the author whole rows */
+  @media (max-width: 520px) {
+    .cols { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 28px 24px; }
+    .col:nth-child(1), .col:nth-child(5) { grid-column: 1 / -1; }
+    .col:nth-child(3) { order: 1; }
+    .col:nth-child(6) { order: 2; }
+    .col:nth-child(5) { order: 3; }
+    .langs { flex-wrap: wrap; }
+  }
   .col { display: flex; flex-direction: column; gap: 10px; }
   .col p { margin: 0; }
   .brand { display: flex; align-items: center; gap: 10px; color: var(--text-on-dark); font-weight: 600; }
   .head { color: var(--text-on-dark); font-weight: 600; }
   a { color: var(--muted-on-dark); text-decoration: none; }
+  a.head { color: var(--text-on-dark); }
+  @media (min-width: 1100px) { .col > a { white-space: nowrap; } }
   .legal { border-top: 1px solid var(--line-dark); padding-top: 20px; padding-bottom: 28px; font-size: 14px; }
   .langs { display: flex; gap: 14px; font-family: var(--mono); }
 </style>

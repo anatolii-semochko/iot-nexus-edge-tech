@@ -9,7 +9,7 @@ export interface CompaniesContent {
   renovators: { title: string; text: string; short: string };
   buildings: { title: string; text: string };
   // a row of its own on the home page (2026-12-30, the user): the code, the architectures, the protocols, the processes
-  integrators: { title: string; short: string; cards: { title: string; text: string }[] };
+  integrators: { title: string; cards: { title: string; text: string }[] };
   download: string;
 }
 const COMPANIES: Record<Locale, CompaniesContent> = {
@@ -21,7 +21,6 @@ const COMPANIES: Record<Locale, CompaniesContent> = {
     buildings: { title: "For owners of buildings", text: "Heating, solar panels and batteries follow the prices and the weather, and the savings are shown every day." },
     integrators: {
       title: "For integrators and engineers",
-      short: "Integrators and engineers",
       cards: [
         { title: "The code and a package from the inside", text: "The repositories, the build, sample code and the first commands." },
         { title: "Its place in your system", text: "On its own, beside a PLC, under a SCADA or as a gateway: five roles with schemes." },
@@ -39,7 +38,6 @@ const COMPANIES: Record<Locale, CompaniesContent> = {
     buildings: { title: "Власникам будівель", text: "Опалення, сонячні панелі й батареї зважають на ціни й погоду, а заощаджене видно щодня." },
     integrators: {
       title: "Інтеграторам та інженерам",
-      short: "Інтеграторам та інженерам",
       cards: [
         { title: "Код і пакет зсередини", text: "Репозиторії, збірка, взірці коду й перші команди." },
         { title: "Місце у вашій системі", text: "Самостійно, поруч із PLC, під SCADA чи як шлюз: п'ять ролей зі схемами." },
@@ -57,7 +55,6 @@ const COMPANIES: Record<Locale, CompaniesContent> = {
     buildings: { title: "Für Gebäudeeigentümer", text: "Heizung, Solarmodule und Batterien richten sich nach Preisen und Wetter, und die Ersparnis ist jeden Tag zu sehen." },
     integrators: {
       title: "Für Integratoren und Ingenieure",
-      short: "Integratoren und Ingenieure",
       cards: [
         { title: "Code und Paket von innen", text: "Repositories, Build, Codebeispiele und die ersten Befehle." },
         { title: "Der Platz in Ihrem System", text: "Allein, neben einer SPS, unter einem SCADA oder als Gateway: fünf Rollen mit Schemata." },
@@ -75,7 +72,6 @@ const COMPANIES: Record<Locale, CompaniesContent> = {
     buildings: { title: "Para propietarios de edificios", text: "La calefacción, los paneles solares y las baterías siguen los precios y el tiempo, y el ahorro se ve cada día." },
     integrators: {
       title: "Para integradores e ingenieros",
-      short: "Integradores e ingenieros",
       cards: [
         { title: "El código y un paquete por dentro", text: "Los repositorios, la compilación, ejemplos de código y las primeras órdenes." },
         { title: "Dónde encaja en su sistema", text: "Por sí sola, junto a un PLC, bajo un SCADA o como pasarela: cinco roles con esquemas." },

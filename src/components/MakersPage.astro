@@ -1,7 +1,8 @@
 ---
 // The equipment makers' page as the presentation (2026-12-27, the user) - texts in src/i18n/aquarium/makers.ts. The
-// anchors (#device, #control, #line, #ai, #build) are linked from letters and the PDF - keep them.
+// anchors (#device, #control, #park, #line, #ai, #build) are linked from letters and the PDF - keep them.
 import WorksWith from "./WorksWith.astro";
+import AquariumPark from "./AquariumPark.astro";
 import { cardAlt } from "../i18n/cardAlts";
 import { Image } from "astro:assets";
 import { makersLinks } from "../lib/deckLinks";
@@ -111,6 +112,10 @@ const shot = "/docs-screens/ai-panel-light.webp";
       {c.control.cards.map((x, i) => <a class="card" href={L.control[i]}><h3>{x.title}</h3><p>{x.text}</p><span class="link-more">{x.more}</span></a>)}
     </div>
   </div>
+</section>
+
+<section id="park" class="section top">
+  <div class="wrap"><AquariumPark locale={locale} makers /></div>
 </section>
 
 <section id="architecture" class="dark section">

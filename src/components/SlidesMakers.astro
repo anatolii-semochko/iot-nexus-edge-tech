@@ -1,8 +1,10 @@
 ---
 // The equipment makers' presentation - the page's own texts and pictures as slides (scripts/build-presentations.mjs).
 import { Image } from "astro:assets";
+import type { Locale } from "../i18n/config";
 import type { MakersContent } from "../i18n/aquarium/makers";
 import type { makersLinks } from "../lib/deckLinks";
+import { parkText } from "../i18n/aquarium/park";
 import Slide from "./Slide.astro";
 import ArchitectureScheme from "./ArchitectureScheme.astro";
 import discus from "../assets/pictures/makers/discus.jpg";
@@ -20,13 +22,15 @@ import node from "../assets/pictures/aquarium/light-node-prototype-3.png";
 import scheme from "../assets/pictures/aquarium/aquarium-equipment.png";
 
 interface Props {
+  locale: Locale;
   c: MakersContent;
   page: string;
   // the page's own links, absolute
   L: ReturnType<typeof makersLinks>;
   abs: (href: string) => string;
 }
-const { c, page, L, abs } = Astro.props;
+const { locale, c, page, L, abs } = Astro.props;
+const park = parkText(locale);
 const SOL = [{ pic: lightWide, fit: "cover" }, { pic: tanks, fit: "cover" }, { pic: node, fit: "contain" }];
 const DEV = [light, bottles, pump, co2];
 const TANKS = [{ name: "Planted Aquascape", pic: tankPlanted }, { name: "Discus Tank", pic: tankDiscus }, { name: "Calm Tank", pic: tankCalm }];
@@ -49,10 +53,14 @@ const TANKS = [{ name: "Planted Aquascape", pic: tankPlanted }, { name: "Discus 
   <div class="box tanks">{TANKS.map((x, i) => <a href={L.tanks[i]}><Image src={x.pic} alt="" width={800} /><b>{x.name}</b></a>)}</div>
   <div class="g4">{c.control.cards.map((x, i) => <a class="box" href={abs(L.control[i])}><h3>{x.title}</h3><p>{x.text}</p><span class="more">{x.more}</span></a>)}</div>
 </Slide>
-<Slide n={5} dark title={c.architecture.title} link={`${page}#architecture`}>
+<Slide n={5} eyebrow={park.makers.eyebrow} title={park.makers.title} lead={park.makers.lead} link={`${page}#park`}>
+  <a href={L.demoAll}><img src="/docs-screens/aq-park-light.webp" alt="" class="round park" /></a>
+  <div class="g4">{park.makers.cards.map((x) => <div class="box"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+</Slide>
+<Slide n={6} dark title={c.architecture.title} link={`${page}#architecture`}>
   <div class="scheme-fit"><ArchitectureScheme locale={locale} c={c.architecture} link={abs(L.addDevice)} /></div>
 </Slide>
-<Slide n={6} eyebrow={c.line.eyebrow} title={c.line.title} lead={c.line.lead} link={`${page}#line`}>
+<Slide n={7} eyebrow={c.line.eyebrow} title={c.line.title} lead={c.line.lead} link={`${page}#line`}>
   <div class="line">
     <a class="box ink" href={abs(L.line.hub)}><h3>{c.line.hub.title}</h3><p>{c.line.hub.text}</p></a>
     <a class="box base" href={abs(L.line.base)}><h3>{c.line.base.title}</h3><p>{c.line.base.text}</p></a>
@@ -61,15 +69,15 @@ const TANKS = [{ name: "Planted Aquascape", pic: tankPlanted }, { name: "Discus 
   </div>
   <div class="g2">{c.line.extra.map((x, i) => <a class="box" href={abs(L.line.extra[i])}><h3>{x.title}</h3><p>{x.text}</p></a>)}</div>
 </Slide>
-<Slide n={7} dark eyebrow={c.ai.eyebrow} title={c.ai.title} lead={c.ai.lead} link={`${page}#ai`}>
+<Slide n={8} dark eyebrow={c.ai.eyebrow} title={c.ai.title} lead={c.ai.lead} link={`${page}#ai`}>
   <div class="box panel"><div class="tagline"><span class="badge">{c.ai.grow.badge}</span><h3>{c.ai.grow.title}</h3></div><div class="g4">{c.ai.grow.steps.map((x, i) => <div><h3>{i + 1}. {x.title}</h3><p>{x.text}</p></div>)}</div></div>
   <h3 class="sub"><a href={abs(L.ai)}>{c.ai.levelsTitle}</a></h3>
   <div class="g4">{c.ai.levels.map((x) => <div class="box panel"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
 </Slide>
-<Slide n={8} title={c.build.title} lead={c.build.lead} link={`${page}#build`}>
+<Slide n={9} title={c.build.title} lead={c.build.lead} link={`${page}#build`}>
   <div class="split"><a href={abs(L.system)}><Image src={scheme} alt="" width={1771} class="paper" /></a><div class="list">{c.build.groups.map((g, i) => <div><h3>{g.title} <a class="num" href={abs(L.parts[i])}>{g.parts}</a></h3><p>{g.text}</p></div>)}</div></div>
 </Slide>
-<Slide n={9} dark title={c.next.title} lead={c.next.text} link={page}>
+<Slide n={10} dark title={c.next.title} lead={c.next.text} link={page}>
   <h3 class="sub">{c.status.title}</h3>
   <div class="g4">{c.status.cards.map((x) => <div class="box panel"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
   <div class="end"><Image src={node} alt="" width={1000} class="contain" /><div><slot /></div></div>

@@ -123,7 +123,7 @@ export const de: PlatformContent = {
       points: [
         "Zeitreihen mit stündlichen und täglichen Aggregaten",
         "Protokolle von Befehlen, Geräten und Meldungen - mit Urhebern",
-        "Warnungen und Fehler nach Stufen und Gruppen, eine Benachrichtigungszentrale",
+        "Warnungen und Fehler nach Stufen und Gruppen, eine Benachrichtigungszentrale, Nachrichten per E-Mail, Telegram und Webhook",
       ],
       visual: "live-events",
       alt: "Live-Ereignisse: Werte, Befehle und Meldungen in dem Moment, in dem sie geschehen",

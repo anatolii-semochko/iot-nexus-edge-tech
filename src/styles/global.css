@@ -13,6 +13,8 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+/* the scrollbar's place is kept from the first paint: a page still loading is as wide as the whole one */
+html { overflow-y: scroll; }
 /* a desktop: an anchor's heading below the fixed header (components/Header.astro) */
 @media (min-width: 761px) { html { scroll-padding-top: calc(var(--header-h) + 16px); } }
 /* a phone: below the sections' row that stays at the top */

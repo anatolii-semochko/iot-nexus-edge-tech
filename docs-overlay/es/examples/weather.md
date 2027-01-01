@@ -1,6 +1,6 @@
 ---
 title: "Tiempo"
-description: "La estación meteorológica de la demo: sus sensores, la previsión para Kassel y los sistemas que la leen."
+description: "La estación meteorológica de la demo: sus sensores, la previsión para su ciudad y los sistemas que la leen."
 ---
 
 ![La estación meteorológica](screen:weather)
@@ -14,11 +14,12 @@ sistemas, en lugar de un sensor para cada uno.
 El proceso **Weather Node** (`weather-control`) en su nodo, con ocho
 dispositivos: temperatura, humedad, presión, velocidad del viento, lluvia,
 luminosidad, radiación solar y un heartbeat. La **previsión**: tres días para
-Kassel (51,31 N, 9,48 E), actualizada cada hora; las **zonas** de luz (oscuro,
+Schilda, una ciudad de un libro antiguo con el tiempo real del centro de
+Alemania (51,31 N, 9,48 E), actualizada cada hora; las **zonas** de luz (oscuro,
 crepúsculo, nublado, medio, soleado, muy soleado, cada una con su umbral y su
 color). En la demo los sensores son simulados y **siguen la previsión** cada
-cinco minutos, así que el día de la instalación se parece al día real sobre
-Kassel.
+cinco minutos, así que el día de la instalación se parece al día real en el
+centro de Alemania.
 
 Quién la lee: el **Energy Field** (la radiación y el viento: la generación), el
 **Energy Ledger** (la previsión: el plan del día), cada **Heating control** (el

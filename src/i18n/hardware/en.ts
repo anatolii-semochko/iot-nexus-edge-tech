@@ -360,15 +360,6 @@ export const en: HardwareContent = {
       title: "Raspberry Pi or an industrial server",
       description:
         "The computer Rasbora runs on: from a Raspberry Pi board to a DIN-rail controller, an industrial PC and a server - the variants, what a Raspberry Pi can do, its specifications and datasheets.",
-      lead: "The platform itself - the gateway, the processes, the database, the interface, the AI assistant - runs on one computer on site: from a Raspberry Pi for a few dozen euros to an industrial server. The same Rasbora on all of them.",
-      hero: [{ key: "rpi4-board", alt: "A Raspberry Pi 4 Model B board", caption: "Raspberry Pi 4 Model B" }],
-      what: {
-        title: "A Raspberry Pi",
-        paragraphs: [
-          "A Raspberry Pi is a single-board computer the size of a card: Linux on a quad-core Arm processor, memory, network and USB on one board. It is not a microcontroller - it runs a whole operating system, and Rasbora on it.",
-          "Enough for a house, an aquarium room or a workshop: dozens of nodes on the bus, months of history, the interface on any phone in the local network. When the site grows, the platform moves to larger hardware unchanged.",
-        ],
-      },
       specs: {
         title: "Raspberry Pi 4 and Raspberry Pi 5",
         columns: ["Raspberry Pi 4 Model B", "Raspberry Pi 5"],
@@ -397,24 +388,6 @@ export const en: HardwareContent = {
       },
       sections: [
         {
-          "title": "From a classroom computer to the factory",
-          "paragraphs": [
-            "The Raspberry Pi appeared in 2012 for one reason: to give children a computer for $35 they could learn programming on. It worked better than anyone hoped - over 75 million have been sold.",
-            "And then something unexpected happened: engineers took it to work. Today about 70 % of Raspberry Pi sales go to industrial and embedded customers - inside machines, kiosks, test benches and control cabinets."
-          ]
-        },
-        {
-          id: "variants",
-          title: "From a budget board to a server",
-          cards: [
-            { title: "A bare board", text: "A Raspberry Pi 4 or 5, a power supply, an SD card or an SSD - a few dozen to about a hundred euros. A house, a workshop, a lab, a pilot.", image: { key: "rpi4-board", alt: "A Raspberry Pi 4 board" } },
-            { title: "In a DIN-rail case", text: "The same Pi in an enclosure for the electrical cabinet, with a 12 - 24 V supply, protected inputs and outputs and relays. A building, a greenhouse, a pump station.", image: { key: "rpi-din-case", alt: "A Raspberry Pi based controller in a DIN-rail enclosure" } },
-            { title: "An industrial controller", text: "A PLC built on the Raspberry Pi Compute Module: 24 V inputs and outputs, RS-485, CAN, a real-time clock, a wide temperature range, certification. A production line.", image: { key: "rpi-industrial-plc", alt: "An industrial PLC built on the Raspberry Pi, DIN-rail mounted" } },
-            { title: "An industrial PC", text: "A fanless metal box with an SSD and more memory - close to the machines, in dust and vibration.", image: { key: "rpi-industrial-box", alt: "A Raspberry Pi in a fanless metal enclosure" } },
-            { title: "A server", text: "A rack or tower server, or a virtual machine - many buildings, hundreds of nodes, years of history, many people at once.", image: { key: "servers", alt: "Rack and tower servers" } },
-          ],
-        },
-        {
           title: "What a Raspberry Pi can do",
           chips: ["40-pin GPIO", "I2C", "SPI", "UART", "PWM", "camera (CSI)", "display (DSI)", "USB 3.0", "Gigabit Ethernet", "PoE", "Wi-Fi", "Bluetooth", "PCIe (Pi 5)", "NVMe SSD", "AI accelerator"],
           wide: true,
@@ -425,42 +398,6 @@ export const en: HardwareContent = {
             "Power over Ethernet with a HAT - one cable for the network and the power.",
           ],
         },
-        {
-          title: "Why not a Raspberry Pi alone",
-          paragraphs: [
-            "Linux is not a real-time system, an SD card wears out under constant writes, a computer restarts for updates. So in Rasbora the computer runs the platform - the plan, the history, the interface, the AI - and the nodes do the real-time work at the machines and keep doing it while the computer restarts. An SSD instead of the SD card, and a watchdog node beside it.",
-          ],
-        },
-        {
-          "title": "Which one to choose",
-          "points": [
-            "A house or a small workshop - a Raspberry Pi 4 or 5 with 4 GB is enough for Rasbora with a few dozen nodes. We tested a Raspberry Pi 4 with the whole demo: 750 devices, 154 nodes, 39 processes, most of them simulated.",
-            "A bigger site with long histories and the AI tools - a Raspberry Pi 5 with 8 GB and an NVMe SSD: faster, more room, no SD card to wear out.",
-            "Many buildings, hundreds of nodes, many people at once - an industrial PC or a server; the same Rasbora, unchanged.",
-            "The nodes do the real-time work, so the computer is chosen by the size of the site and its history, not by the speed of the machines.",
-            "Where the power may drop, add a UPS or a power-backup HAT, so the database closes cleanly."
-          ]
-        },
-        {
-          "title": "Look after the storage and the power",
-          "paragraphs": [
-            "The weak spot of a Raspberry Pi is not the processor - it's the SD card. Constant writes wear it out, and a sudden power cut can corrupt it. An SSD fixes the first; a small UPS - a HAT with a battery or a DC UPS in the cabinet - fixes the second, giving the computer time to shut down cleanly. And even if it does go down, the nodes keep the machines running until it is back."
-          ]
-        },
-        {
-          "title": "Keep it cool",
-          "paragraphs": [
-            "Under load the Raspberry Pi 5 needs its active cooler, and a Pi in a closed cabinet needs a way to lose its heat - a metal case that works as a heatsink, a vent, some space around it. Above about 80 °C the processor slows itself down to protect itself; nothing breaks, but it gets slower."
-          ]
-        },
-        {
-          "title": "Safe on site",
-          "points": [
-            "No ports open to the internet by default - the installation is reached from the local network or over a VPN.",
-            "The system and Docker images updated like on any server.",
-            "In Rasbora - roles and rights for every person, and every command in the log with its author."
-          ]
-        },
       ],
       datasheets: {
         title: "Datasheets",
@@ -469,26 +406,6 @@ export const en: HardwareContent = {
           { label: "Raspberry Pi 5 - product brief (raspberrypi.com)", href: "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf" },
           { label: "Compute Module 5 - datasheet (raspberrypi.com)", href: "https://datasheets.raspberrypi.com/cm5/cm5-datasheet.pdf" },
         ],
-      },
-      role: {
-        title: "In Rasbora",
-        points: [
-          "The whole stack in Docker containers - the same images on a Raspberry Pi and on a server.",
-          "It works without the internet: the control stays on site, the outside services (weather, prices, the AI) are added on top.",
-          "Watched by a node of its own: the control node on the CAN bus resets a frozen computer.",
-        ],
-      },
-      extra: {
-        id: "server",
-        title: "Or an industrial server",
-        paragraphs: [
-          "For a factory floor, a farm or many buildings - an industrial PC or a server: more nodes, more processes, years of history, many people at once.",
-          "Nothing changes in the platform: the same code and the same packages, only the hardware under them is larger.",
-        ],
-      },
-      examples: {
-        title: "Next to it",
-        items: [{ name: "Control node", text: "An STM32 node on the enclosure's CAN bus: the computer's watchdog and the enclosure's climate.", slug: "node-control-node" }],
       },
     },
   },

@@ -151,6 +151,8 @@ services:
       - api-avatars:${AVATAR_UPLOAD_DIR}
       # Media Store (AGENTS.md section 81) - device media, e.g. camera frames.
       - api-media:${MEDIA_DIR}
+      # the saved states (Service -> Database) - files, kept when the container is made anew
+      - api-system-stamps:${SYSTEM_STAMPS_DIR:-/workspace/apps/api/uploads/system-stamps}
       - ${AQUARIUM_PATH}/plugins:/workspace/plugins-aquarium:ro
       - ./plugins:/workspace/plugins:ro
       - ${AQUARIUM_PATH}/migrations:/workspace/migrations-aquarium:ro
@@ -287,3 +289,4 @@ volumes:
   postgres-data:
   api-avatars:
   api-media:
+  api-system-stamps:

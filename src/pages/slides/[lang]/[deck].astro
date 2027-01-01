@@ -38,7 +38,7 @@ const contacts = [
   <head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>{maker ? m.hero.title : r.hero.title} - Rasbora</title></head>
   <body class="deck">
     {maker
-      ? <SlidesMakers c={m} page={page} L={mL} abs={abs}><p class="who">{OWNER}</p>{contacts.map((x) => <p><a href={x.href}>{x.text}</a></p>)}</SlidesMakers>
-      : <SlidesRenovators c={r} page={page} L={rL} abs={abs}><p class="who">{OWNER}</p>{contacts.map((x) => <p><a href={x.href}>{x.text}</a></p>)}</SlidesRenovators>}
+      ? <SlidesMakers locale={locale} c={m} page={page} L={mL} abs={abs}><p class="who">{OWNER}</p>{contacts.map((x) => <p><a href={x.href}>{x.text}</a></p>)}</SlidesMakers>
+      : <SlidesRenovators locale={locale} c={r} page={page} L={rL} abs={abs}><p class="who">{OWNER}</p>{contacts.map((x) => <p><a href={x.href}>{x.text}</a></p>)}</SlidesRenovators>}
   </body>
 </html>

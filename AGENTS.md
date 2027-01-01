@@ -256,8 +256,10 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   the `animation` shorthand, which Chrome drops); no scroll-driven
   animations - sticky. The sections' row swiped without a scrollbar. The demo button - "Demo"
   (`nav.demoShort`) up to 1023px. The docs within the site's column:
-  the sidebar and the page shifted by `--ne-gutter` ((100vw - scrollbar -
-  --max) / 2; `--scrollbar` - the script in Header.astro); narrower - "On
+  the sidebar and the page shifted by `--ne-gutter` ((100% - --max) / 2 - no
+  script measures anything, so the page never re-fits while it loads; the
+  scrollbar's place is always kept, `html { overflow-y: scroll }`, global.css
+  and starlight.css, 2027-01-01); narrower - "On
   this page" first (`--ne-toc-width`: 13rem .. the sidebar's width), then
   the page. The search
   and the theme are on top of the docs' sidebar
@@ -367,6 +369,14 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   the language and the `expect` text - run it after changing the demo's
   Dashboard or roles (the cards' ids are the demo's data).
 - `src/pages/robots.txt.ts`, `src/pages/llms.txt.ts` - by `SITE_URL`.
+- `/architectures/network-security/` (2027-01-01): a 3D picture per section beside its text, the sides in turn (`beside` in
+  `views/ArchitecturePage.astro`, `src/assets/pictures/security/`, PICTURES.md sec-*); a section's `note` - a line under its points.
+  All the section's pages the same way (`NEXT` in the view - the pages with it and their link blocks).
+  How such a page is reworked - the skill `improve-page` (`../.claude/skills/`).
+- `/hardware/raspberry-pi/` has a view of its own since 2027-01-01: `views/RaspberryPi.astro`, texts `src/i18n/raspberry/`
+  (the specifications, interfaces, stages and datasheets stay in `src/i18n/hardware/`; shown open at the end, never folded - the user). The large
+  dark block `.unit` leads to `/hardware/control-unit/`; `#server` is linked from elsewhere - keep it. Pictures -
+  `src/assets/pictures/raspberry/` (PICTURES.md, rpi-*).
 - The hardware pages (2026-11-07): `/hardware/stm32/`, `/hardware/esp32/`, `/hardware/raspberry-pi/` (with
   `#server`) in every locale - what it is, its job in Rasbora, the Library's packages on it, the other
   hardware; texts `src/i18n/hardware/`, the view `views/Hardware.astro`. Filled 2026-11-07: the pictures
@@ -517,6 +527,12 @@ no git of its own - part of this repo) built on `rasbora-aquarium`
   dispatcher); they cannot sign in (a hash bcrypt never matches - the admin
   may set a password in Users). The guest's administrator sees Users
   without e-mails (Rasbora: the guest never gets them).
+- The saved states (2027-01-01, `plugins/demo-saves`): 10 states of the system and 6-9 backups of each aquarium, their names and
+  dates in `saves.json` ("*" - an aquarium without its own list); written once (the setting `demo.saves`), the seeded
+  ones that no longer fit the schema are written again after an update. The states' files - the volume `api-system-stamps`
+  (in the nightly backup too).
+- The places are made up, from old books (migrations 118-120): Schilda, its addresses and companies; the coordinates - an empty
+  forest. Real are only the library's equipment models and the weather's forecast behind the coordinates.
 - The service visits (`046_demo_maintenance.sql`, `plugins/demo-maintenance/`
   - the demo's own process kind, 2026-11-06): "Service visits" (System
   group) acts for m.klein (Rasbora "Acts as" - his rights, his name on
@@ -966,6 +982,15 @@ Shared by both calculators: `components/CalcPage.astro` (the page round the calc
 `styles/calc.css`, `lib/sizing-chart.ts` (the chart and its hover). The home page's heating card leads here, its aquarium card -
 to `/solutions/aquarium/#light`, the energy card also - to `/energy-sizing/`.
 
+## Notifications and the aquarium park on the site (2027-01-01)
+
+- The channels' table stands in two places - `/integrations/#notifications` (`src/i18n/integrations/*` `notify`) and the guide's
+  `platform/notifications.md` (the core): a new channel in the core goes into both, 4 languages.
+- The park: `src/i18n/aquarium/park.ts` (the owner's words and, in `makers`, the equipment maker's), the block
+  `components/AquariumPark.astro` - `/solutions/aquarium/#park`, `/solutions/aquarium/for-makers/#park`, and a slide of the PDF. The
+  report's format (a controller of any make) - the core's `docs/LINK.md` on GitHub (`PARK_FORMAT`).
+- `/architectures/multisite/#link` - the same link as architecture; its "Not yet" says what is not there.
+
 ## The two audience pages and their presentations (2026-12-27 - 12-28)
 
 The offer to companies as two pages, each also a PDF:
@@ -1197,8 +1222,8 @@ emulator's field side; Rasbora only reads it over Modbus. No simulated twin. Env
   `GatewayBridge` (bridge), `SitesNetwork` (sites).
 - Honest limits stated on the pages (check before changing them): OPC UA server - security None, anonymous; the
   device broker - anonymous, no TLS, LAN only; Modbus TCP - no security; interfaces' ports on 127.0.0.1 by default
-  (Docker publishes around the host firewall); no NE-to-NE federation (multisite "possible" via a shared broker /
-  SCADA; no shared users / configuration / Dashboard over sites); the Sparkplug client configures no TLS (sites over
+  (Docker publishes around the host firewall); several sites - aquariums only on one Dashboard (the link between
+  systems, `rasbora/docs/LINK.md`), the rest via a shared broker / SCADA / an AI agent; no shared users or configuration; the Sparkplug client configures no TLS (sites over
   the internet - via a VPN); interfaces refresh exported values once a second (`INTERFACE_VALUES_REFRESH_MS`) - a
   gateway for supervision, not for interlocks; a host value with a fallback - not a map setting; offline updates -
   planned.

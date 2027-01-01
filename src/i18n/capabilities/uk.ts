@@ -61,6 +61,8 @@ export const uk: CapabilitiesContent = {
       { status: "live", text: "Ролі й права на кожен об'єкт: гість, оглядач, оператор, адміністратор.", to: "/architectures/network-security/#rights" },
       { status: "live", text: "Усе працює в контейнерах; оновлення зберігає дані, міграції виконуються самі.", to: "/architectures/standalone/#backups" },
       { status: "live", text: "Знімки системи: уся конфігурація зберігається, завантажується й застосовується назад - з перевіркою сумісності.", to: "/docs/platform/configuration/service/database/" },
+      { status: "live", text: "Проблема сама знаходить потрібну людину: поштою, у Telegram чи через вебхук, за її роллю й годинами; хто за неї взявся, видно всім.", to: "/integrations/#notifications" },
+      { status: "live", text: "Довідка там, де виникло питання: «?» на кожній сторінці пояснює її та її частини - вашою мовою й без інтернету.", to: "/docs/platform/help/" },
     ],
     alt: "Об'єкт, що працює сам: світло горить, батареї заряджаються, жодного кабелю до зовнішнього світу",
   },

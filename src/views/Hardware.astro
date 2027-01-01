@@ -1,7 +1,7 @@
 ---
 // The hardware pages (/hardware/<page>/, 2026-11-07): the pictures, what the piece of hardware is, the
 // specifications side by side, its interfaces, uses and variants, the datasheets, its job in Rasbora,
-// the packages that run on it (the Library), the other hardware. Texts - src/i18n/hardware/; the pictures -
+// the packages that run on it (the Library), the other hardware. The Raspberry Pi - views/RaspberryPi.astro. Texts - src/i18n/hardware/; the pictures -
 // src/assets/hardware/ (the user's, trimmed).
 import LinkBlocks from "../components/LinkBlocks.astro";
 import type { LinkBlock } from "../i18n/link-blocks";
@@ -15,17 +15,16 @@ import { controlUnit, CONTROL_UNIT_PATH } from "../i18n/control-unit";
 
 interface Props {
   locale: Locale;
-  page: HardwarePage;
+  page: Exclude<HardwarePage, "raspberry-pi">;
 }
 const { locale, page } = Astro.props;
 const c = hardware(locale);
 const p = c.pages[page];
 const go = (to: string) => localizePath(to, locale);
 // where each board's subject goes on (2026-12-30)
-const NEXT: Record<HardwarePage, LinkBlock[]> = {
+const NEXT: Record<Exclude<HardwarePage, "raspberry-pi">, LinkBlock[]> = {
   stm32: ["device", "errors", "protocols", "engineers"],
   esp32: ["device", "errors", "protocols", "slow"],
-  "raspberry-pi": ["start", "standalone", "architectures"],
 };
 const others = HARDWARE_PAGES.filter((x) => x !== page);
 // the pictures by their file's name
@@ -56,12 +55,12 @@ const pic = (img: HardwareImage) => files[`../assets/hardware/${img.key}.webp`]?
   <section class="section">
     <div class="wrap split">
       <div class="text">
-        <h2>{p.what.title}</h2>
-        {p.what.paragraphs.map((x) => <p>{x}</p>)}
+        <h2>{p.what!.title}</h2>
+        {p.what!.paragraphs.map((x) => <p>{x}</p>)}
       </div>
       <div class="text">
-        <h2>{p.role.title}</h2>
-        <ul>{p.role.points.map((x) => <li>{x}</li>)}</ul>
+        <h2>{p.role!.title}</h2>
+        <ul>{p.role!.points.map((x) => <li>{x}</li>)}</ul>
       </div>
     </div>
   </section>
@@ -146,17 +145,6 @@ const pic = (img: HardwareImage) => files[`../assets/hardware/${img.key}.webp`]?
     </section>
   ))}
 
-  {p.extra && (
-    <section id={p.extra.id} class="section white">
-      <div class="wrap">
-        <div class="text">
-          <h2>{p.extra.title}</h2>
-          {p.extra.paragraphs.map((x) => <p>{x}</p>)}
-        </div>
-      </div>
-    </section>
-  )}
-
   {p.datasheets && (
     <section class="section">
       <div class="wrap stack">
@@ -170,9 +158,9 @@ const pic = (img: HardwareImage) => files[`../assets/hardware/${img.key}.webp`]?
 
   <section class="section white">
     <div class="wrap stack">
-      <h2>{p.examples.title}</h2>
+      <h2>{p.examples!.title}</h2>
       <div class="grid-cards">
-        {p.examples.items.map((x) =>
+        {p.examples!.items.map((x) =>
           x.slug ? (
             <a class="card" href={go(`/library/${x.slug}/`)}>
               <h3>{x.name}</h3>

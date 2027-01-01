@@ -29,7 +29,7 @@ export const de: IntegrationsContent = {
       { status: "live", text: "Alarme und Meldungen nach Stufe und Gruppe - wer was bekommt, mit Ton und den LEDs am Knoten eines Bedieners." },
       { status: "live", text: "Die REST-API hinter der Oberfläche - jede Aktion mit denselben Rechten wie ein Mensch." },
       { status: "possible", text: "Export in Buchhaltungs- und Berichtssysteme - als Dateien oder geplant." },
-      { status: "planned", text: "Eine öffentliche, dokumentierte API und Webhooks, um die Anlage von außen zu steuern; Meldungen per E-Mail und Messenger." },
+      { status: "planned", text: "Eine öffentliche, dokumentierte API und Webhooks, um die Anlage von außen zu steuern." },
     ],
   },
   external: {
@@ -55,6 +55,26 @@ export const de: IntegrationsContent = {
       { status: "live", text: "Die Benachrichtigungszentrale: neue Meldungen, aktive Warnungen und Fehler - und das Objekt, um das es geht." },
     ],
     more: "Rollen im Handbuch",
+  },
+  notify: {
+    eyebrow: "Benachrichtigungen",
+    title: "Eine Störung findet die richtige Person",
+    alt: "Ein Kompressor mit roter Lampe; vom Schaltschrank geht die Meldung in einen Brief, auf ein Telefon und auf einen Bildschirm neben einer Person",
+    lead: "Die Plattform entscheidet selbst, was sie wem und wann meldet: nach Rolle, Stufe, Ruhezeiten und danach, ob sich schon jemand kümmert. Sie wählen nur den Weg.",
+    head: ["Weg", "Was Sie brauchen", "Was man dort tun kann"],
+    rows: [
+      ["Die Oberfläche", "Nichts, sie ist schon da", "Lesen, die Störung übernehmen, das Objekt öffnen, die KI fragen"],
+      ["Ton und Licht am Knoten", "Einen Knoten mit Summer oder LEDs", "Es im Raum bemerken, ohne Bildschirm"],
+      ["E-Mail", "Einen Mailserver (SMTP)", "Lesen, das Objekt über den Link öffnen; die Tagesübersicht"],
+      ["Telegram", "Einen eigenen Bot, keinen offenen Port", "Die Störung per Taste übernehmen; die Tagesübersicht"],
+      ["Webhook", "Eine Adresse Ihres Systems", "Was Sie wollen: Ticket, SMS, Bereitschaftsplan"],
+    ],
+    notes: [
+      "Ein Webhook ist ein POST mit JSON zu jedem Ereignis: Störung aufgetreten, übernommen, vorbei. Er ist mit Ihrem Schlüssel signiert (HMAC-SHA256) und wird wiederholt, wenn Ihr System nicht antwortet, notfalls über Stunden.",
+      "Kümmert sich niemand rechtzeitig um einen Fehler, werden die Ersatzpersonen benachrichtigt, zu jeder Uhrzeit.",
+    ],
+    demo: "Die Demo stellt diese Nachrichten zusammen und listet sie auf, verschickt aber nichts.",
+    more: "Alle Wege und das Format des Webhooks",
   },
   ai: {
     eyebrow: "Der KI-Assistent",

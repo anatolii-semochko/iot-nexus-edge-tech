@@ -21,7 +21,7 @@ funciona para cualquiera sin nada cableado. Todo eso es la misma simulación.
   la fotovoltaica según la radiación, un aerogenerador según el viento, el agua de
   un acuario que cambia; cada uno es un proceso de su paquete (p. ej. Planted
   Aquascape Simulation) y va al mismo ritmo que el control.
-- **El tiempo sigue la previsión**, así que el día es el día real sobre Kassel.
+- **El tiempo sigue la previsión**, así que el día es el día real en el centro de Alemania.
 - **Historia.** El pasado de la demo (meses de series, los días del Ledger) se
   generó una vez con los mismos modelos, de modo que los gráficos y la IA tienen
   historia desde la primera visita.

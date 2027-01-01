@@ -1,0 +1,70 @@
+import type { RaspberryText } from "./types";
+
+export const en: RaspberryText = {
+  eyebrow: "Hardware - the computer",
+  title: "Raspberry Pi: the whole system on one computer",
+  lead: "Control, history, the screen and the AI assistant all run on site. Start with a Raspberry Pi for €60-140. When the site grows, move to a server: Rasbora stays the same.",
+  heroAlt: "A large Raspberry Pi board under the Rasbora logo: an aquarium and a compressor are connected to it, the data is on a screen and a phone",
+  install: "Install for free",
+  demo: "Open the live demo",
+  facts: [
+    { title: "750 devices", text: "That is our demo, with 154 nodes and 39 processes. We ran all of it on one Raspberry Pi 4; most of the devices are simulated." },
+    { title: "No internet needed", text: "Control stays on site. Weather, prices and a cloud AI model are added when there is a connection." },
+    { title: "A few watts", text: "The computer uses less than a light bulb, so a small battery keeps it going for hours." },
+    { title: "Until 2034", text: "The Raspberry Pi 4 will be made at least until then, so a spare board will be easy to find." },
+  ],
+  split: {
+    eyebrow: "Who does what",
+    title: "The computer plans, the node acts",
+    lead: "Linux is not a real-time system, and a computer restarts now and then, after an update or a fault. So nodes with microcontrollers stand next to the machines. They keep working without it.",
+    alt: "On the left the computer restarts and its link is broken; on the right the node, under a green shield, still runs the compressor",
+    computer: { title: "The computer", points: ["Makes the plans and works out the rules for the whole site", "Keeps the history and the log of who changed what", "Shows everything in a browser and on a phone", "Runs the AI assistant's work"] },
+    node: { title: "The node", points: ["Reads the sensors and switches relays and valves at once", "Stops a pump or a heater by itself when it gets dangerous", "Does not wait for the computer while it restarts"] },
+    more: "How a node is built",
+    guard: "The node that restarts a frozen computer",
+  },
+  choose: {
+    eyebrow: "What to choose",
+    title: "A computer to fit the site",
+    lead: "How fast the machines are does not matter here: the nodes take care of that. Look at the number of nodes, the length of the history and how many people work at once.",
+    cards: [
+      { title: "A bare board", where: "A home, a workshop, a first try", text: "A Raspberry Pi 4 or 5 with 4 GB of memory. Enough for a few dozen nodes.", alt: "A Raspberry Pi 4 board" },
+      { title: "A DIN-rail case", where: "A building, a greenhouse, a pump station", text: "The same Pi for an electrical cabinet: 12-24 V power, protected inputs and outputs, relays.", alt: "A Raspberry Pi controller in a DIN-rail case" },
+      { title: "An industrial controller", where: "A production line", text: "A PLC built on the Compute Module: 24 V inputs and outputs, RS-485, CAN, a wide temperature range, certificates.", alt: "An industrial PLC based on a Raspberry Pi, on a DIN rail" },
+      { title: "An industrial computer", where: "A shop floor, dust and vibration", text: "A metal case with no fan, an SSD and more memory.", alt: "A Raspberry Pi in a fanless metal case" },
+      { title: "A server", where: "Several buildings, hundreds of nodes", text: "In a rack, under a desk or a virtual machine: years of history and many people at once.", alt: "Rack and desktop servers" },
+    ],
+    note: "For a larger site with a long history, take a Raspberry Pi 5 with 8 GB and an NVMe SSD.",
+  },
+  unit: {
+    title: "A control unit you can leave alone for the night",
+    text: "A Raspberry Pi, 24 V power with a battery and a board that watches over both. It gets through a power cut and restarts itself if it freezes. €140-325 in all, every drawing open.",
+    alt: "The Raspberry Control Board with a Raspberry Pi 4 and the control node",
+    go: "How to build it",
+  },
+  grow: {
+    eyebrow: "When the site grows",
+    title: "Stronger hardware, the same Rasbora",
+    lead: "Rasbora runs in Docker containers, the same way on a Raspberry Pi and on a server. You move the database and the settings file; the processes, nodes and screens stay as they were.",
+    alt: "The same Rasbora on a Raspberry Pi, on an industrial computer and on servers in racks",
+    when: "You need a server when:",
+    points: ["there are hundreds of nodes or several buildings", "detailed history has to be kept for years", "many people work with the system at the same time"],
+    more: "Backups and updates",
+  },
+  care: {
+    eyebrow: "To run for years",
+    title: "Three things worth taking care of",
+    lead: "The processor itself hardly ever fails. The memory card, the power, the heat and open access do.",
+    cards: [
+      { title: "Storage and power", text: "Constant writing wears an SD card out, and a sudden power cut can corrupt it. Fit an SSD and a small battery: the computer gets time to shut down properly.", alt: "A Raspberry Pi between an SSD and a battery" },
+      { title: "Cooling", text: "From about 80 °C the processor slows itself down. A Raspberry Pi 5 needs a cooler, and a board in a closed cabinet a metal case or ventilation.", alt: "A fan blows over a finned metal case" },
+      { title: "Closed from outside", text: "No port is open to the internet: people come in from the local network or over a VPN. Everyone has their own rights, and the log shows who gave each command.", alt: "A shield between the internet and the control cabinet" },
+    ],
+  },
+  story: {
+    title: "From the school desk to the control cabinet",
+    text: "The Raspberry Pi appeared in 2012 so that children had something to learn programming on, and it cost 35 dollars. Then engineers took it to work. In 2025 about 75 % of the boards and modules went to industrial companies and device makers.",
+  },
+  details: { eyebrow: "Technical data", title: "The Raspberry Pi in detail", interfaces: "Connectors and interfaces" },
+  sources: "Datasheets and sources",
+};

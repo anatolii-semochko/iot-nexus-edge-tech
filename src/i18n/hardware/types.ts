@@ -31,10 +31,11 @@ export interface HardwareSection {
 export interface HardwareText {
   title: string;
   description: string;
-  lead: string;
+  // the Raspberry Pi page has its own texts (i18n/raspberry/): of here its title, figures, interfaces, stages, datasheets
+  lead?: string;
   hero?: HardwareImage[];
   // what it is - in general
-  what: { title: string; paragraphs: string[] };
+  what?: { title: string; paragraphs: string[] };
   // the main boards' / chips' figures side by side
   specs?: { title: string; columns: string[]; rows: { label: string; values: string[] }[]; note?: string };
   // how the node is made - the stages' wide picture (chip, board, case, at its place)
@@ -42,11 +43,9 @@ export interface HardwareText {
   sections?: HardwareSection[];
   datasheets?: { title: string; links: { label: string; href: string }[] };
   // its job in Rasbora
-  role: { title: string; points: string[] };
+  role?: { title: string; points: string[] };
   // the library's packages that run on it (their slugs - /library/<slug>/), and those not in the public library
-  examples: { title: string; items: { name: string; text: string; slug?: string }[] };
-  // a section of its own (the Raspberry Pi page's "or an industrial server" - #server)
-  extra?: { id: string; title: string; paragraphs: string[] };
+  examples?: { title: string; items: { name: string; text: string; slug?: string }[] };
 }
 
 export interface HardwareContent {

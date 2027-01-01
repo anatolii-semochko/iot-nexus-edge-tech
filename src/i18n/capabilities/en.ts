@@ -61,6 +61,8 @@ export const en: CapabilitiesContent = {
       { status: "live", text: "Roles and rights on every object: a guest, a viewer, an operator, an administrator.", to: "/architectures/network-security/#rights" },
       { status: "live", text: "Everything runs in containers; an update keeps the data, the migrations run by themselves.", to: "/architectures/standalone/#backups" },
       { status: "live", text: "System stamps: the whole configuration saved, downloaded and applied back, with a compatibility check first.", to: "/docs/platform/configuration/service/database/" },
+      { status: "live", text: "A problem finds the right person: by email, in Telegram or through a webhook, by their role and hours; whoever takes it is shown to the others.", to: "/integrations/#notifications" },
+      { status: "live", text: "Help where the question arises: a \"?\" on every page explains it and its parts, in your language, without the internet.", to: "/docs/platform/help/" },
     ],
     alt: "A site that keeps working on its own: the lights on, the batteries charging, no cable to the outside world",
   },

@@ -47,8 +47,6 @@ const links = siteSections(locale);
 </Tag>
 
 <script>
-  // --scrollbar - the scrollbar's width, so the docs' columns line up with the header's centered row
-  // (styles/starlight.css)
   // --row1 - on a phone, how far the header moves up before the sections' row stays at the top: the
   // row's own offset in the header (whatever wraps above it); --header-total - the header's height
   const root = document.documentElement;
@@ -60,7 +58,6 @@ const links = siteSections(locale);
     if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value);
   };
   const update = () => {
-    set(root, "--scrollbar", `${window.innerWidth - root.clientWidth}px`);
     if (header && links) {
       set(header, "--row1", `${Math.round(links.getBoundingClientRect().top - header.getBoundingClientRect().top)}px`);
       // a phone: the space under the fixed header - its whole height

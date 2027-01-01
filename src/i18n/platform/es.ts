@@ -123,7 +123,7 @@ export const es: PlatformContent = {
       points: [
         "Series temporales con agregados por hora y por día",
         "Registros de órdenes, dispositivos y mensajes, con sus autores",
-        "Avisos y errores por niveles y grupos, un centro de notificaciones",
+        "Avisos y errores por niveles y grupos, un centro de notificaciones, mensajes por correo, Telegram y webhook",
       ],
       visual: "live-events",
       alt: "Eventos en vivo: valores, órdenes y mensajes en el momento en que ocurren",

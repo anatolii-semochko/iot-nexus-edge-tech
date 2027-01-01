@@ -5,7 +5,7 @@ export const en: ProcessesContent = {
   description: "How Rasbora runs things by itself: one tick a second, three types of processes, the Library's ready ones for energy, heating, a workshop and an aquarium, and your own in TypeScript.",
   hero: {
     eyebrow: "Processes",
-    title: "Every second, something decides",
+    title: "Every job has its own process",
     lead: "A process is a program with one job: heat the house, charge the battery, run the drying oven. It reads its devices, decides and gives commands. It works on site and waits for neither a person nor the internet.",
     facts: ["One tick a second for every process", "18 ready processes in the core's Library", "Your own process - one TypeScript file"],
     demo: "Processes in the demo",

@@ -29,7 +29,7 @@ export const en: IntegrationsContent = {
       { status: "live", text: "Alarms and messages by level and by group - who receives what, with sound and the LEDs on an operator's node." },
       { status: "live", text: "The REST API behind the interface - every action under the same rights as a person." },
       { status: "possible", text: "Export to accounting and reporting systems - files or a scheduled push." },
-      { status: "planned", text: "A public, documented API and webhooks to drive the site from outside; e-mail and messenger alerts." },
+      { status: "planned", text: "A public, documented API and webhooks to drive the site from outside." },
     ],
   },
   external: {
@@ -55,6 +55,26 @@ export const en: IntegrationsContent = {
       { status: "live", text: "The notification centre: new messages, active warnings and errors - and the object they are about." },
     ],
     more: "Roles in the guide",
+  },
+  notify: {
+    eyebrow: "Notifications",
+    title: "A problem finds the right person",
+    alt: "A compressor with a red lamp; from its cabinet a message goes to a letter, a phone and a screen beside a person",
+    lead: "The platform decides itself what is worth telling, whom and when: by the role, the level, the quiet hours and who has already taken the problem. You choose the channel.",
+    head: ["Channel", "What you need", "What a person can do"],
+    rows: [
+      ["The interface", "Nothing, it is built in", "Read, take the problem, open the object, ask the AI"],
+      ["Sound and light on a node", "A node with a buzzer or LEDs", "Notice it in the room, without a screen"],
+      ["Email", "A mail server (SMTP)", "Read it, open the object by the link; the day's summary"],
+      ["Telegram", "Your own bot, no open port", "Take the problem with a button; the day's summary"],
+      ["Webhook", "An address of your system", "Your own: a ticket, SMS, a duty schedule"],
+    ],
+    notes: [
+      "A webhook is a POST with JSON for each event: a problem opened, taken, over. It is signed with your key (HMAC-SHA256) and sent again, for hours if need be, when your system doesn't answer.",
+      "Nobody took an error in time - the backup people are told, at any hour.",
+    ],
+    demo: "The demo prepares these messages and lists them, but sends nothing out.",
+    more: "Every channel and the webhook's format",
   },
   ai: {
     eyebrow: "The AI assistant",

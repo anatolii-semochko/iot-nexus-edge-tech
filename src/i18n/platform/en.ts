@@ -123,7 +123,7 @@ export const en: PlatformContent = {
       points: [
         "Time series with hourly and daily aggregates",
         "Logs of commands, devices and messages - with their authors",
-        "Warnings and errors by level and group, a notification centre",
+        "Warnings and errors by level and group, a notification centre, messages by email, Telegram and webhook",
       ],
       visual: "live-events",
       alt: "Live events: values, commands and messages the moment they happen",

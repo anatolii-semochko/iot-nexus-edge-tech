@@ -1,5 +1,6 @@
 ---
 import { sizeOf } from "../lib/shotSize";
+import AquariumPark from "../components/AquariumPark.astro";
 import { picAlt } from "../i18n/picAlts";
 // Aquarium systems automation (/solutions/aquarium/, the user 2026-11-01) - the page shown to
 // aquarium-equipment makers: maximum automation with AI, the light, a year of autonomy, every
@@ -124,7 +125,11 @@ const moduleLinks = ["#directions", page("co2"), page("water-quality"), page("fe
   </section>
 
   <!-- 2. the light -->
-  <section id="light" class="section">
+  <section id="park" class="section">
+    <div class="wrap"><AquariumPark locale={locale} /></div>
+  </section>
+
+  <section id="light" class="section top">
     <div class="wrap stack">
       <div class="head">
         <div class="eyebrow">{a.light.eyebrow}</div>

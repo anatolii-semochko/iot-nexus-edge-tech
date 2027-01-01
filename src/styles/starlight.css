@@ -96,10 +96,14 @@ button.sl-menu-button:has(~ :popover-open),
   background-color: var(--line-dark);
 }
 
+/* the scrollbar's place is kept from the first paint: a page still loading is as wide as the whole one */
+html { overflow-y: scroll; }
+
 /* The docs within the site's column (2026-11-07): the sections, the page and "On this page" between the
-   same edges as the header's row (--max, centered; --scrollbar - the script in components/Header.astro) */
+   same edges as the header's row (--max, centered). In percent - of the frame's width without the scrollbar - so no script
+   measures it and the page does not move after it is shown (the user, 2027-01-01) */
 @media (min-width: 50rem) {
-  :root { --ne-gutter: max(0px, (100vw - var(--scrollbar, 0px) - var(--max)) / 2); }
+  :root { --ne-gutter: max(0px, (100% - var(--max)) / 2); }
   .sidebar-pane { inset-inline-start: calc(var(--ne-gutter) + 24px - var(--sl-sidebar-pad-x)); }
   .main-frame {
     padding-inline-start: calc(var(--sl-content-inline-start) + var(--ne-gutter) + 24px - var(--sl-sidebar-pad-x));
@@ -109,7 +113,12 @@ button.sl-menu-button:has(~ :popover-open),
 /* narrower: "On this page" gives up its width first (down to 13rem), then the page */
 @media (min-width: 72rem) {
   :root { --ne-toc-width: clamp(13rem, 100% - var(--sl-content-width) - 3rem, var(--sl-sidebar-width)); }
-  .right-sidebar-container { width: var(--ne-toc-width); }
+  /* at the right edge from the first paint - it stands in the page before the text, which may come later */
+  .right-sidebar-container { width: var(--ne-toc-width); margin-inline-start: auto; }
+  /* in its column, not fixed over the window: its content ends with the header's row */
+  .right-sidebar-container .right-sidebar { position: sticky; top: var(--sl-nav-height); height: calc(100vh - var(--sl-nav-height)); padding-top: 0; }
+  .right-sidebar-container .right-sidebar-panel { padding-inline-end: 24px; }
+  .right-sidebar-container .right-sidebar-panel .sl-container { width: auto; }
   [data-has-sidebar][data-has-toc] .main-pane { width: calc(100% - var(--ne-toc-width)); }
 }
 

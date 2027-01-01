@@ -22,7 +22,7 @@ Simulation.
   PV nach der Einstrahlung, ein Windrad nach dem Wind, das Wasser eines
   Aquariums, das sich verändert - jeweils ein Prozess seines Pakets (z. B.
   Planted Aquascape Simulation), im selben Takt wie die Steuerung.
-- **Das Wetter folgt der Vorhersage**, also ist der Tag der echte Tag über Kassel.
+- **Das Wetter folgt der Vorhersage**, also ist der Tag der echte Tag in der Mitte Deutschlands.
 - **Historie.** Die Vergangenheit der Demo (Monate an Reihen, die Tage des
   Ledgers) ist einmal aus denselben Modellen erzeugt, sodass Diagramme und KI vom
   ersten Besuch an eine Historie haben.

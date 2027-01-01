@@ -61,6 +61,8 @@ export const es: CapabilitiesContent = {
       { status: "live", text: "Roles y permisos en cada objeto: invitado, observador, operador, administrador.", to: "/architectures/network-security/#rights" },
       { status: "live", text: "Todo corre en contenedores; una actualización conserva los datos y las migraciones se ejecutan solas.", to: "/architectures/standalone/#backups" },
       { status: "live", text: "Instantáneas del sistema: toda la configuración se guarda, se descarga y se vuelve a aplicar, con una comprobación de compatibilidad antes.", to: "/docs/platform/configuration/service/database/" },
+      { status: "live", text: "El problema encuentra a la persona adecuada: por correo, en Telegram o por un webhook, según su rol y su horario; quien lo asume queda a la vista de todos.", to: "/integrations/#notifications" },
+      { status: "live", text: "Ayuda donde surge la duda: un «?» en cada página la explica junto con sus partes, en su idioma y sin internet.", to: "/docs/platform/help/" },
     ],
     alt: "Un sitio que sigue funcionando solo: las luces encendidas, las baterías cargando, ningún cable al mundo exterior",
   },

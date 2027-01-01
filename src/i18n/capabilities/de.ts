@@ -61,6 +61,8 @@ export const de: CapabilitiesContent = {
       { status: "live", text: "Rollen und Rechte an jedem Objekt: Gast, Betrachter, Bediener, Administrator.", to: "/architectures/network-security/#rights" },
       { status: "live", text: "Alles läuft in Containern; ein Update behält die Daten, die Migrationen laufen von selbst.", to: "/architectures/standalone/#backups" },
       { status: "live", text: "System-Snapshots: die ganze Konfiguration gespeichert, heruntergeladen und wieder angewandt - mit vorheriger Kompatibilitätsprüfung.", to: "/docs/platform/configuration/service/database/" },
+      { status: "live", text: "Eine Störung findet die richtige Person: per E-Mail, in Telegram oder über einen Webhook, nach Rolle und Uhrzeit; wer sich kümmert, sehen alle.", to: "/integrations/#notifications" },
+      { status: "live", text: "Hilfe dort, wo die Frage entsteht: Ein „?“ auf jeder Seite erklärt sie und ihre Teile, in Ihrer Sprache und ohne Internet.", to: "/docs/platform/help/" },
     ],
     alt: "Eine Anlage, die von selbst weiterläuft: das Licht an, die Batterien laden, kein Kabel zur Außenwelt",
   },

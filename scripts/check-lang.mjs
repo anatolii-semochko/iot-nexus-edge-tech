@@ -79,6 +79,7 @@ const MODULES = [
   ["factory-work", "/src/i18n/factory/index.ts", "factoryWork"],
   ["heating", "/src/i18n/heating/index.ts", "heating"],
   ["platform", "/src/i18n/platform/index.ts", "platformPage"],
+  ["raspberry", "/src/i18n/raspberry/index.ts", "raspberry"],
   ["home-blocks", "/src/i18n/home-blocks.ts", "homeBlocks"],
 ];
 const texts = Object.fromEntries(langs.map((l) => [l, []]));

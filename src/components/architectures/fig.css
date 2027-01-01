@@ -23,3 +23,5 @@
 .afig .arrow.no { fill: #c0392b; }
 .afig .refused { font: 12px var(--mono); fill: #c0392b; }
 .afig .dot { fill: var(--cyan-on-light); }
+/* a word over a line that crosses a zone edge */
+.afig .halo, .afig .refused { paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }

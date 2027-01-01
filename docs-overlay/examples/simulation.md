@@ -20,7 +20,7 @@ anyone with nothing wired. All of it is the same simulation.
   battery charging, a heat pump's heat, the PV by the radiation, a turbine by
   the wind, an aquarium's water changing - each a process of its package
   (e.g. Planted Aquascape Simulation), on the same tick as the control.
-- **The weather follows the forecast**, so the day is the real day over Kassel.
+- **The weather follows the forecast**, so the day is the real day over central Germany.
 - **History.** The demo's past (months of the series, the Ledger's days) is
   seeded once from the same models, so the charts and the AI have a history
   from the first visit.

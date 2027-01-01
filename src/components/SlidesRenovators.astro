@@ -1,6 +1,7 @@
 ---
 // The renovators' presentation - the page's own texts and pictures as slides (scripts/build-presentations.mjs).
 import { Image } from "astro:assets";
+import type { Locale } from "../i18n/config";
 import type { RenovatorsContent } from "../i18n/renovators";
 import { RENOVATOR_FLOORS } from "../lib/renovatorFloors";
 import type { renovatorsLinks } from "../lib/deckLinks";
@@ -19,13 +20,14 @@ import moulding from "../assets/pictures/renovators/arch-moulding.png";
 import line from "../assets/pictures/renovators/line.png";
 
 interface Props {
+  locale: Locale;
   c: RenovatorsContent;
   page: string;
   // the page's own links, absolute
   L: ReturnType<typeof renovatorsLinks>;
   abs: (href: string) => string;
 }
-const { c, page, L, abs } = Astro.props;
+const { locale, c, page, L, abs } = Astro.props;
 const LEVELS = [see, control, unite];
 const MACHINES = [compressor, boilers, pumps, dryer, moulding, line];
 ---

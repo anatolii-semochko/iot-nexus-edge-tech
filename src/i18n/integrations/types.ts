@@ -26,6 +26,8 @@ export interface IntegrationsContent {
   // the site as a node of a bigger system - MCP, the API
   external: IntSection;
   people: IntSection & { more: string };
+  // the channels the core has (the guide's table: docs/guide/platform/notifications.md) - keep both current
+  notify: { eyebrow: string; title: string; alt: string; lead: string; head: string[]; rows: string[][]; notes: string[]; demo: string; more: string };
   ai: {
     eyebrow: string;
     title: string;

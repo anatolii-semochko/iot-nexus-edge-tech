@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "system": [
+    { "name": "First installation", "daysAgo": 214, "at": "16:42" },
+    { "name": "Energy field connected", "daysAgo": 176, "at": "11:08" },
+    { "name": "Stable version", "daysAgo": 139, "at": "18:20" },
+    { "name": "Before the heating season", "daysAgo": 97, "at": "09:35" },
+    { "name": "Heating season - checked", "daysAgo": 83, "at": "17:51" },
+    { "name": "Metal shop connected", "daysAgo": 52, "at": "14:13" },
+    { "name": "Trial: four battery strategies", "daysAgo": 31, "at": "10:27" },
+    { "name": "Before the update to 2.0", "daysAgo": 12, "at": "19:04" },
+    { "name": "After the update to 2.0 - stable", "daysAgo": 9, "at": "12:30" },
+    { "name": "Aquarium park added", "daysAgo": 2, "at": "20:16" }
+  ],
+  "author": "m.klein",
+  "aquariums": {
+    "Planted Aquascape": [
+      { "name": "Start-up - the first four weeks", "daysAgo": 168, "at": "10:12", "set": { "aquarium-light-control": { "whDay": 900 }, "aquarium-co2-control": { "mode": "schedule" } } },
+      { "name": "After the start-up - light raised", "daysAgo": 139, "at": "18:40", "set": { "aquarium-light-control": { "whDay": 1300 }, "aquarium-co2-control": { "phDrop": { "drop": 0.8 } } } },
+      { "name": "Stable version", "daysAgo": 118, "at": "19:05", "set": { "aquarium-light-control": { "whDay": 1500 } } },
+      { "name": "Active plant growth", "daysAgo": 92, "at": "09:47", "set": { "aquarium-light-control": { "whDay": 2100 }, "aquarium-co2-control": { "phDrop": { "drop": 1.1 } }, "aquarium-nutrient-dosing": { "channels": [{ "name": "N", "dailyMl": 28, "enabled": true }, { "name": "P", "dailyMl": 7, "enabled": true }, { "name": "K", "dailyMl": 15, "enabled": true }, { "name": "Fe", "dailyMl": 5, "enabled": true }, { "name": "Micro", "dailyMl": 7, "enabled": true }] } } },
+      { "name": "Trial: less light against algae", "daysAgo": 74, "at": "20:22", "set": { "aquarium-light-control": { "whDay": 1200 } } },
+      { "name": "Holidays - two weeks away", "daysAgo": 61, "at": "08:15", "set": { "aquarium-light-control": { "whDay": 1100 }, "aquarium-nutrient-dosing": { "channels": [{ "name": "N", "dailyMl": 12, "enabled": true }, { "name": "P", "dailyMl": 3, "enabled": true }, { "name": "K", "dailyMl": 6, "enabled": true }, { "name": "Fe", "dailyMl": 2, "enabled": true }, { "name": "Micro", "dailyMl": 3, "enabled": true }] } } },
+      { "name": "Stable planted tank", "daysAgo": 40, "at": "17:33", "set": { "aquarium-light-control": { "whDay": 1700 } } },
+      { "name": "Before the update", "daysAgo": 12, "at": "18:58" },
+      { "name": "After the update - checked", "daysAgo": 9, "at": "12:41" }
+    ],
+    "Discus Tank": [
+      { "name": "New tank, no fish yet", "daysAgo": 151, "at": "15:20", "set": { "aquarium-control": { "heater": { "onBelow": 26.8, "offAbove": 27.2 } }, "aquarium-light-control": { "whDay": 400 } } },
+      { "name": "Discus moved in", "daysAgo": 124, "at": "11:36", "set": { "aquarium-control": { "heater": { "onBelow": 28.8, "offAbove": 29.2 } }, "aquarium-light-control": { "whDay": 450 } } },
+      { "name": "Stable version", "daysAgo": 101, "at": "18:11" },
+      { "name": "Treatment - warmer, dim light", "daysAgo": 77, "at": "09:02", "set": { "aquarium-control": { "heater": { "onBelow": 30.8, "offAbove": 31.2 } }, "aquarium-light-control": { "whDay": 300 } } },
+      { "name": "Spawning - softer flow", "daysAgo": 46, "at": "19:48", "set": { "aquarium-control": { "pump": { "targetFlowLph": 700 } } } },
+      { "name": "Young fish - feeding often", "daysAgo": 27, "at": "10:54", "set": { "aquarium-control": { "pump": { "targetFlowLph": 1200 } } } },
+      { "name": "Before the update", "daysAgo": 12, "at": "19:01" }
+    ],
+    "Calm Tank": [
+      { "name": "First day", "daysAgo": 133, "at": "13:25" },
+      { "name": "Stable version", "daysAgo": 95, "at": "17:12" },
+      { "name": "Summer heat - later tests", "daysAgo": 88, "at": "09:40" },
+      { "name": "Winter mode", "daysAgo": 55, "at": "18:03" },
+      { "name": "Trial: another sponge", "daysAgo": 33, "at": "20:30" },
+      { "name": "Before the update", "daysAgo": 12, "at": "19:03" }
+    ],
+    "Dutch Aquascape": [
+      { "name": "Planting day", "daysAgo": 112, "at": "16:18", "set": { "aquarium-co2-control": { "mode": "schedule" } } },
+      { "name": "Roots first - little fertilizer", "daysAgo": 101, "at": "10:05", "set": { "aquarium-nutrient-dosing": { "channels": [{ "name": "N", "dailyMl": 4, "enabled": true }, { "name": "P", "dailyMl": 1, "enabled": true }, { "name": "K", "dailyMl": 3, "enabled": true }, { "name": "Fe", "dailyMl": 1, "enabled": true }, { "name": "Micro", "dailyMl": 1, "enabled": true }] } } },
+      { "name": "Active plant growth", "daysAgo": 79, "at": "18:44", "set": { "aquarium-co2-control": { "phDrop": { "drop": 1.2 } } } },
+      { "name": "Red plants - more iron", "daysAgo": 58, "at": "11:29", "set": { "aquarium-nutrient-dosing": { "channels": [{ "name": "N", "dailyMl": 6, "enabled": true }, { "name": "P", "dailyMl": 2, "enabled": true }, { "name": "K", "dailyMl": 5, "enabled": true }, { "name": "Fe", "dailyMl": 4, "enabled": true }, { "name": "Micro", "dailyMl": 2, "enabled": true }] } } },
+      { "name": "Stable planted tank", "daysAgo": 36, "at": "19:20" },
+      { "name": "Trial: CO2 by the target value", "daysAgo": 21, "at": "09:15", "set": { "aquarium-co2-control": { "mode": "co2" } } },
+      { "name": "Before the update", "daysAgo": 12, "at": "19:06" },
+      { "name": "After the trim", "daysAgo": 5, "at": "17:37" }
+    ],
+    "Malawi Cichlids": [
+      { "name": "First version", "daysAgo": 120, "at": "14:08" },
+      { "name": "Stronger flow for the rocks", "daysAgo": 98, "at": "18:26" },
+      { "name": "Stable version", "daysAgo": 71, "at": "10:50" },
+      { "name": "New fish - quarantine values", "daysAgo": 44, "at": "16:35" },
+      { "name": "Trial: cartridges changed earlier", "daysAgo": 25, "at": "20:09" },
+      { "name": "Before the update", "daysAgo": 12, "at": "19:08" }
+    ],
+    "*": [
+      { "name": "First version", "daysAgo": 90, "at": "12:10" },
+      { "name": "After the first month", "daysAgo": 62, "at": "17:45" },
+      { "name": "Stable version", "daysAgo": 48, "at": "10:33" },
+      { "name": "Waiting room closed - quiet mode", "daysAgo": 30, "at": "18:20" },
+      { "name": "Trial: later evening light", "daysAgo": 19, "at": "09:55" },
+      { "name": "Before the update", "daysAgo": 12, "at": "19:10" }
+    ]
+  }
+}

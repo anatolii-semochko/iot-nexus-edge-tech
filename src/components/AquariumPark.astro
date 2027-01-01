@@ -1,0 +1,60 @@
+---
+// The aquarium park's block (texts - src/i18n/aquarium/park.ts): on the aquariums' page, and with `makers` - on the
+// equipment makers' page.
+import type { Locale } from "../i18n/config";
+import { localizePath } from "../i18n/config";
+import { parkText } from "../i18n/aquarium/park";
+import { demoLink } from "../lib/demo";
+import { PARK_FORMAT } from "../lib/deckLinks";
+import { Image } from "astro:assets";
+import parkPic from "../assets/pictures/aquarium/park-3d.png";
+import { sizeOf } from "../lib/shotSize";
+
+interface Props {
+  locale: Locale;
+  makers?: boolean;
+}
+const { locale, makers = false } = Astro.props;
+const c = parkText(locale);
+const x = makers ? c.makers : c;
+const shot = "/docs-screens/aq-park-light.webp";
+---
+<div class="park">
+  <div class="top-row">
+    <div class="head">
+      <div class="eyebrow">{x.eyebrow}</div>
+      <h2>{x.title}</h2>
+      <p class="lead">{x.lead}</p>
+    </div>
+    <Image src={parkPic} alt={c.picAlt} widths={[460, 920]} sizes="(max-width: 900px) 90vw, 460px" class="park-pic" />
+  </div>
+  <figure>
+    <a href={demoLink(locale, "aquariums")}><img src={shot} {...sizeOf(shot)} alt={c.alt} loading="lazy" /></a>
+    <figcaption>{c.caption}</figcaption>
+  </figure>
+  <div class="cards">{x.cards.map((k) => <div class="card"><h3>{k.title}</h3><p>{k.text}</p></div>)}</div>
+  <div class="links">
+    <a class="btn btn-primary" href={demoLink(locale, "aquariums")}>{c.demo}</a>
+    <a class="link-more" href={localizePath("/docs/modules/aquarium/park/", locale)}>{c.guide}</a>
+    {makers && <a class="link-more" href={PARK_FORMAT}>{c.link}</a>}
+  </div>
+</div>
+
+<style>
+  .park { display: flex; flex-direction: column; gap: 28px; }
+  .top-row { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; }
+  .top-row .head { flex: 1 1 420px; }
+  .top-row :global(.park-pic) { flex: 0 1 460px; min-width: 0; max-width: 100%; border: 0; border-radius: 0; }
+  .head { display: flex; flex-direction: column; gap: 12px; }
+  .head h2, .head p { margin: 0; }
+  figure { margin: 0; }
+  figure a { display: block; }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+  figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .cards { grid-template-columns: 1fr; } }
+  .card p { -webkit-line-clamp: unset; display: block; overflow: visible; }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .links .link-more { align-self: center; margin: 0; }
+</style>

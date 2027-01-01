@@ -24,6 +24,25 @@ import gatewayPic from "../assets/pictures/architectures/arch-gateway.webp";
 import multisitePic from "../assets/pictures/architectures/arch-multisite.webp";
 import offlinePic from "../assets/pictures/architectures/sa-offline.webp";
 import localAiPic from "../assets/pictures/architectures/sa-ai.webp";
+import portsPic from "../assets/pictures/security/sec-ports.png";
+import rightsPic from "../assets/pictures/security/sec-rights.png";
+import writesPic from "../assets/pictures/security/sec-writes.png";
+import remotePic from "../assets/pictures/security/sec-remote.png";
+import cryptPic from "../assets/pictures/security/sec-crypt.png";
+import backupPic from "../assets/pictures/security/sec-backup.png";
+import levelsPic from "../assets/pictures/architectures/ctl-levels.png";
+import scalePic from "../assets/pictures/architectures/ctl-scale.png";
+import gonePic from "../assets/pictures/architectures/sup-gone.png";
+import agentsPic from "../assets/pictures/architectures/sup-agents.png";
+import unsPic from "../assets/pictures/architectures/gw-uns.png";
+import mapsPic from "../assets/pictures/architectures/gw-maps.png";
+import timingPic from "../assets/pictures/architectures/gw-timing.png";
+import linkPic from "../assets/pictures/architectures/ms-link.png";
+import brokerPic from "../assets/pictures/architectures/ms-broker.png";
+import scadaPic from "../assets/pictures/architectures/ms-scada.png";
+import agentPic from "../assets/pictures/architectures/ms-agent.png";
+import type { LinkBlock } from "../i18n/link-blocks";
+import LinkBlocks from "../components/LinkBlocks.astro";
 import stagesPic from "../assets/hardware/stages-raspberry-pi.webp";
 
 interface Props {
@@ -42,17 +61,28 @@ const pictures: Record<ArchPageKey, ImageMetadata> = {
 };
 const go = (to: string) => localizePath(to, locale);
 const f = c.figures;
-// the picture in the title block (`.title-row`, global.css), not a wide one under it (2026-12-29, the user)
-const inTitle = page === "network-security" || page === "standalone";
-const sectionPics = { offline: offlinePic, ai: localAiPic, hardware: stagesPic };
+const sectionPics = { offline: offlinePic, ai: localAiPic, hardware: stagesPic, ports: portsPic, rights: rightsPic, writes: writesPic, remote: remotePic, crypt: cryptPic, backup: backupPic, levels: levelsPic, scale: scalePic, gone: gonePic, agents: agentsPic, uns: unsPic, maps: mapsPic, timing: timingPic, link: linkPic, broker: brokerPic, scada: scadaPic, agent: agentPic };
+// these pages' sections are short: the picture stands beside the text, the sides in turn (2027-01-01)
+const NEXT: Record<ArchPageKey, LinkBlock[]> = {
+  standalone: ["start", "controller", "security"],
+  "network-security": ["unit", "standalone", "errors"],
+  controller: ["start", "unit", "security"],
+  supervised: ["start", "controller", "security"],
+  gateway: ["start", "device", "security"],
+  multisite: ["start", "unit", "security"],
+};
+const next = NEXT[page];
+// a section with cards keeps its picture across the whole width
+const pictured = c.sections.filter((s) => s.picture && !s.cards).map((s) => s.id);
 // the hardware closes the page, after what Rasbora does
 const main = c.sections.filter((s) => s.id !== "hardware");
 const last = c.sections.filter((s) => s.id === "hardware");
+// the page's picture stands in the title block (`.title-row`, global.css), not wide under it (2026-12-29, the user)
 ---
 <Site locale={locale} path={`/architectures/${page}/`} title={c.title} description={c.description}>
   <section class="dark page-hero">
-    <div class:list={["wrap", { "title-row": inTitle }]}>
-      <div class:list={["hero", { "hero-text": inTitle }]}>
+    <div class="wrap title-row">
+      <div class="hero hero-text">
       <a class="back" href={go("/architectures/")}>&larr; {c.back}</a>
       <div class="eyebrow">{c.eyebrow}</div>
       <h1>{c.h1}</h1>
@@ -62,15 +92,12 @@ const last = c.sections.filter((s) => s.id === "hardware");
         {c.sections.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
       </nav>
       </div>
-      {inTitle && <Image src={pictures[page]} alt={c.pictureAlt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" />}
+      <Image src={pictures[page]} alt={c.pictureAlt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" />
     </div>
   </section>
-  {!inTitle && <section class="section">
-    <div class="wrap"><Image src={pictures[page]} alt={c.pictureAlt} widths={[720, 1080, 1440, 1800]} sizes="(max-width: 1200px) 94vw, 1100px" class="pic" /></div>
-  </section>}
   {main.map((s, i) => (
     <section id={s.id} class={`section top${i % 2 ? "" : " blueprint"}`}>
-      <div class="wrap stack">
+      <div class:list={["wrap", "stack", { beside: s.picture && !s.cards, turned: pictured.indexOf(s.id) % 2 === 1 }]}>
         <div class="head">
           <div class="eyebrow">{s.eyebrow}</div>
           <h2>{s.title}</h2>
@@ -86,6 +113,7 @@ const last = c.sections.filter((s) => s.id === "hardware");
         {s.picture && <Image src={sectionPics[s.picture]} alt={s.alt ?? ""} widths={[640, 960, 1400]} sizes="(max-width: 900px) 92vw, 860px" class="sec-pic" />}
         {s.cards && <div class="cards">{s.cards.map((x) => (x.to ? <a class="card link" href={go(x.to)}><h3>{x.title}</h3><p>{x.text}</p></a> : <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>))}</div>}
         {s.points && <ul class="points">{s.points.map((p) => <li>{p}</li>)}</ul>}
+        {s.note && <p class="note">{s.note}</p>}
         {s.see && <div class="see">{s.see.map((l) => <a class="link-more" href={go(l.to)}>{l.label}</a>)}</div>}
       </div>
     </section>
@@ -111,7 +139,7 @@ const last = c.sections.filter((s) => s.id === "hardware");
     </section>
   ))}
   <section class="section top">
-    <div class="wrap"><FactorySources title={c.sourcesTitle} items={c.sources} /></div>
+    <div class="wrap"><div class="next"><LinkBlocks locale={locale} keys={next} /></div><FactorySources title={c.sourcesTitle} items={c.sources} /></div>
   </section>
 </Site>
 <style>
@@ -119,7 +147,6 @@ const last = c.sections.filter((s) => s.id === "hardware");
   .hero { display: flex; flex-direction: column; gap: 14px; }
   /* the page's contents: its sections' anchors as a row of chips */
   .toc-head { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-on-dark); margin-right: 4px; }
-  .pic { display: block; width: 100%; max-width: 1100px; height: auto; margin: 0 auto; }
   .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 24px; }
   .head { display: flex; flex-direction: column; gap: 12px; }
@@ -131,6 +158,17 @@ const last = c.sections.filter((s) => s.id === "hardware");
   .cards .link { color: var(--text); }
   .cards .link h3::after { content: " \2192"; color: var(--amber-on-light); }
   .points { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; line-height: 1.6; overflow-wrap: anywhere; }
+  .note { margin: 0; line-height: 1.65; }
+  .next { margin-bottom: 24px; }
+  /* the text and its picture side by side; narrower - the picture after the heading's words */
+  @media (min-width: 1001px) {
+    .beside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); grid-auto-rows: min-content; gap: 20px 56px; }
+    .beside > :not(:global(.sec-pic)) { grid-column: 1; }
+    .beside > :global(.sec-pic) { grid-column: 2; grid-row: 1 / span 5; align-self: center; }
+    .beside.turned { grid-template-columns: minmax(0, 500px) minmax(0, 1fr); }
+    .beside.turned > :not(:global(.sec-pic)) { grid-column: 2; }
+    .beside.turned > :global(.sec-pic) { grid-column: 1; }
+  }
   .see { display: flex; flex-wrap: wrap; gap: 10px 22px; }
   .see a { font-size: 15px; }
   .claims { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px 14px; }

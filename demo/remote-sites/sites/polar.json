@@ -1,0 +1,968 @@
+{
+ "key": "polar",
+ "process": "Polar Station",
+ "reportSeconds": 60,
+ "channel": {
+  "everyMinutes": 60,
+  "upMinutes": 35
+ },
+ "roomTemp": 17,
+ "drift": {},
+ "issues": [],
+ "nodes": [
+  {
+   "id": 1,
+   "type": "aquarium-control",
+   "name": "Polar Station",
+   "parent_id": null,
+   "location": "Captain Hatteras's station, North Pole"
+  },
+  {
+   "id": 3,
+   "type": "aquarium-co2-control",
+   "name": "Polar Station CO2",
+   "parent_id": 1,
+   "location": null
+  },
+  {
+   "id": 4,
+   "type": "aquarium-water-quality",
+   "name": "Polar Station Water Quality",
+   "parent_id": 1,
+   "location": null
+  },
+  {
+   "id": 5,
+   "type": "aquarium-nutrient-dosing",
+   "name": "Polar Station Dosing",
+   "parent_id": 1,
+   "location": null
+  },
+  {
+   "id": 2,
+   "type": "aquarium-light-control",
+   "name": "aquarium-light-control-01",
+   "parent_id": 1,
+   "location": null
+  }
+ ],
+ "processes": [
+  {
+   "id": 1,
+   "name": "Polar Station Control",
+   "kind": "aquarium-control",
+   "node_id": 1,
+   "config": {
+    "pump": {
+     "targetFlowLph": 1100,
+     "calibrationMinutes": 3,
+     "calibrationLagSeconds": 4
+    },
+    "filters": [
+     {
+      "name": "Canister",
+      "type": "external",
+      "volumeL": 5,
+      "optional": false,
+      "efficiency": "high"
+     }
+    ],
+    "equipment": {
+     "volumeL": 180,
+     "co2FillKg": 2,
+     "co2MinBar": 10,
+     "pumpWatts": 30,
+     "co2FullBar": 80,
+     "pumpMaxLph": 1500,
+     "co2BubbleMg": 2,
+     "co2StorageL": 3.4,
+     "heaterWatts": 200,
+     "waterDepthCm": 45,
+     "co2StorageType": "liquid",
+     "surfaceWidthCm": 50,
+     "surfaceLengthCm": 90
+    },
+    "optionalFilter": {
+     "inLine": false,
+     "present": true
+    },
+    "heater": {
+     "onBelow": 24.8,
+     "offAbove": 25.2
+    }
+   },
+   "config_stamps": {},
+   "metrics": {
+    "services": {
+     "testsDue": [],
+     "calibrationDue": [],
+     "lastTests": {
+      "Fe": {
+       "value": 0.08,
+       "at": "2026-12-30T19:55:34.990Z"
+      },
+      "GH": {
+       "value": 9,
+       "at": "2026-12-30T19:55:34.990Z"
+      },
+      "KH": {
+       "value": 6,
+       "at": "2026-12-30T19:55:34.990Z"
+      },
+      "NH4": {
+       "value": 0.03,
+       "at": "2026-12-30T19:55:34.990Z"
+      },
+      "NO2": {
+       "value": 0.02,
+       "at": "2026-12-30T19:55:34.990Z"
+      },
+      "NO3": {
+       "value": 14,
+       "at": "2026-12-30T19:55:34.990Z"
+      },
+      "PO4": {
+       "value": 0.4,
+       "at": "2026-12-30T19:55:34.990Z"
+      },
+      "pH": {
+       "value": 7.2,
+       "at": "2026-12-30T19:55:34.990Z"
+      }
+     },
+     "lastCalibrations": {
+      "do": "2026-12-28T19:55:34.990Z",
+      "ec": "2026-12-28T19:55:34.990Z",
+      "nh4": "2026-12-28T19:55:34.990Z",
+      "no3": "2026-12-28T19:55:34.990Z",
+      "ph": "2026-12-28T19:55:34.990Z"
+     },
+     "probes": [
+      "ph",
+      "ec",
+      "no3",
+      "nh4",
+      "do"
+     ],
+     "testIntervals": {
+      "KH": 7,
+      "GH": 14,
+      "pH": 7,
+      "NO3": 7,
+      "NO2": 14,
+      "NH4": 7,
+      "PO4": 14,
+      "Fe": 14
+     },
+     "calibrationIntervals": {
+      "ph": 30,
+      "ec": 60,
+      "no3": 14,
+      "nh4": 14,
+      "do": 90
+     }
+    },
+    "waterTemp": 25.0,
+    "roomTemp": 22.080000000000002,
+    "heaterOn": false,
+    "heaterBlocked": null,
+    "flowLph": 366,
+    "targetFlowLph": 1100,
+    "pumpMaxLph": 1500,
+    "pumpPower": 42.2,
+    "clogPercent": 52,
+    "calibration": null,
+    "curves": {
+     "clean": 1794211417035,
+     "optional": null
+    },
+    "aerationOn": false,
+    "aerationBy": "schedule",
+    "uvOn": false,
+    "uvLampHoursLeft": 3100,
+    "uvLampSetupNeeded": false,
+    "filterCleanedAt": null,
+    "level": "normal",
+    "supplyBar": 3.0100000000000002,
+    "freshTotalL": 3394.69,
+    "cartridges": [
+     {
+      "name": "Mesh",
+      "capacityL": 3000,
+      "setupNeeded": false,
+      "leftL": 1900,
+      "percent": 63.3,
+      "zone": "ok",
+      "warnPercent": 15,
+      "errorPercent": 5,
+      "daysLeft": 105
+     },
+     {
+      "name": "Pleated",
+      "capacityL": 4000,
+      "setupNeeded": false,
+      "leftL": 210,
+      "percent": 1.3,
+      "zone": "ok",
+      "warnPercent": 15,
+      "errorPercent": 5,
+      "daysLeft": 2
+     },
+     {
+      "name": "Carbon",
+      "capacityL": 6000,
+      "setupNeeded": false,
+      "leftL": 3100,
+      "percent": 60,
+      "zone": "ok",
+      "warnPercent": 15,
+      "errorPercent": 5,
+      "daysLeft": 200
+     }
+    ],
+    "dose": null,
+    "dosePerSlotL": 4.5,
+    "waterChangeToday": {
+     "doneL": 40.7,
+     "planL": 18
+    },
+    "optionalFilterInLine": false,
+    "installedRoles": [
+     "aeration",
+     "buzzer",
+     "circulation-flow",
+     "circulation-pump",
+     "fresh-water-counter",
+     "fresh-water-pressure",
+     "fresh-water-valve",
+     "heartbeat",
+     "heater",
+     "level-high",
+     "level-low",
+     "room-temperature",
+     "uv",
+     "water-temperature",
+     "bubble-counter",
+     "co2-valve",
+     "cylinder-pressure",
+     "led-alarm",
+     "led-ok",
+     "led-warning",
+     "ph",
+     "ph-temperature",
+     "ammonium",
+     "conductivity",
+     "do-concentration",
+     "do-saturation",
+     "nitrate",
+     "bottle-1-level",
+     "bottle-2-level",
+     "bottle-3-level",
+     "bottle-4-level",
+     "bottle-5-level",
+     "pump-1",
+     "pump-1-current",
+     "pump-2",
+     "pump-2-current",
+     "pump-3",
+     "pump-3-current",
+     "pump-4",
+     "pump-4-current",
+     "pump-5",
+     "pump-5-current",
+     "light-dimmer-1",
+     "light-dimmer-2",
+     "light-dimmer-3",
+     "light-dimmer-4",
+     "light-heartbeat",
+     "light-actual-1",
+     "light-target-1",
+     "light-actual-2",
+     "light-target-2",
+     "light-actual-3",
+     "light-target-3",
+     "light-actual-4",
+     "light-target-4",
+     "light-actual-5",
+     "light-target-5",
+     "light-actual-6",
+     "light-target-6",
+     "light-actual-7",
+     "light-target-7",
+     "light-actual-8",
+     "light-target-8"
+    ],
+    "gates": {
+     "light": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "filtration": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "heating": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "aeration": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "waterExchange": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "co2": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "nutrition": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "uv": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "internalFilter1": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "internalFilter2": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "internalFilter3": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     },
+     "internalFilter4": {
+      "allowed": true,
+      "why": null,
+      "reason": null
+     }
+    },
+    "safety": {
+     "active": [],
+     "hits": []
+    },
+    "internalFilters": [],
+    "values": {
+     "temp.main": 25.07,
+     "temp.heating": 0,
+     "ec.main": 399,
+     "ec.tds": 255,
+     "o2.main": 103.3,
+     "o2.aeration": 0,
+     "ph.main": 7.04,
+     "ph.supply": 0,
+     "flow.main": 333,
+     "flow.power": 38.9,
+     "co2Days.pressure": 60.25,
+     "co2Days.supply": 0,
+     "co2Days.bubbles": 0,
+     "supply.main": 2.98,
+     "no3.main": 7.6,
+     "nh4.main": 0,
+     "roomTemp.main": 22.02,
+     "bottle1.level": 75,
+     "bottle2.level": 85,
+     "bottle3.level": 65,
+     "bottle4.level": 90,
+     "bottle5.level": 82,
+     "pump1.on": 0,
+     "pump2.on": 0,
+     "pump3.on": 0,
+     "pump4.on": 0,
+     "pump5.on": 0,
+     "cartridge1.level": 63.3,
+     "cartridge2.level": 1.3,
+     "cartridge3.level": 60,
+     "uv.on": 0,
+     "power.heater": 0,
+     "power.pump": 4.533,
+     "power.aerator": 0,
+     "power.uv": 0,
+     "power.dosing": 0,
+     "counter.freshL": 3394.69,
+     "counter.bubbles": 2362620,
+     "counter.dosed1": 1080,
+     "counter.dosed2": 270,
+     "counter.dosed3": 540,
+     "counter.dosed4": 162,
+     "counter.dosed5": 275
+    },
+    "maintenance": [
+     {
+      "id": "waterChange",
+      "title": "Water change (automatic)",
+      "detail": "4.5 L at 4 times a day",
+      "i18n": {
+       "title": {
+        "template": "Water change (automatic)",
+        "params": {}
+       },
+       "detail": {
+        "template": "{{litres}} L at {{n}} times a day",
+        "params": {
+         "litres": "4.5",
+         "n": 4
+        }
+       }
+      },
+      "days": 0.2111111111111111
+     },
+     {
+      "id": "cartridge2",
+      "title": "Water filter: Pleated cartridge",
+      "detail": "50 L left",
+      "i18n": {
+       "title": {
+        "template": "Water filter: {{name}} cartridge",
+        "params": {
+         "name": "Pleated"
+        }
+       },
+       "detail": {
+        "template": "{{n}} L left",
+        "params": {
+         "n": 50
+        }
+       }
+      },
+      "days": 2,
+      "zone": "error",
+      "popup": true
+     },
+     {
+      "id": "uvLamp",
+      "title": "UV lamp replacement",
+      "detail": "120 lamp hours left",
+      "i18n": {
+       "title": {
+        "template": "UV lamp replacement",
+        "params": {}
+       },
+       "detail": {
+        "template": "{{n}} lamp hours left",
+        "params": {
+         "n": 120
+        }
+       }
+      },
+      "days": 60,
+      "zone": null,
+      "popup": true
+     },
+     {
+      "id": "bottle1",
+      "title": "Fertilizer N",
+      "detail": "Bottle 75 % of 2 L",
+      "i18n": {
+       "title": {
+        "template": "Fertilizer {{name}}",
+        "params": {
+         "name": "N"
+        }
+       },
+       "detail": {
+        "template": "Bottle {{percent}} % of {{litres}} L",
+        "params": {
+         "percent": 75,
+         "litres": 2
+        }
+       }
+      },
+      "days": 74,
+      "color": "#2f7fe6",
+      "zone": null,
+      "popup": true
+     },
+     {
+      "id": "cartridge1",
+      "title": "Water filter: Mesh cartridge",
+      "detail": "1900 L left",
+      "i18n": {
+       "title": {
+        "template": "Water filter: {{name}} cartridge",
+        "params": {
+         "name": "Mesh"
+        }
+       },
+       "detail": {
+        "template": "{{n}} L left",
+        "params": {
+         "n": 1900
+        }
+       }
+      },
+      "days": 105,
+      "zone": null,
+      "popup": true
+     },
+     {
+      "id": "bottle3",
+      "title": "Fertilizer K",
+      "detail": "Bottle 65 % of 2 L",
+      "i18n": {
+       "title": {
+        "template": "Fertilizer {{name}}",
+        "params": {
+         "name": "K"
+        }
+       },
+       "detail": {
+        "template": "Bottle {{percent}} % of {{litres}} L",
+        "params": {
+         "percent": 65,
+         "litres": 2
+        }
+       }
+      },
+      "days": 129,
+      "color": "#8e44ad",
+      "zone": null,
+      "popup": true
+     },
+     {
+      "id": "cartridge3",
+      "title": "Water filter: Carbon cartridge",
+      "detail": "3600 L left",
+      "i18n": {
+       "title": {
+        "template": "Water filter: {{name}} cartridge",
+        "params": {
+         "name": "Carbon"
+        }
+       },
+       "detail": {
+        "template": "{{n}} L left",
+        "params": {
+         "n": 3600
+        }
+       }
+      },
+      "days": 200,
+      "zone": null,
+      "popup": true
+     },
+     {
+      "id": "bottle5",
+      "title": "Fertilizer Micro",
+      "detail": "Bottle 82 % of 2 L",
+      "i18n": {
+       "title": {
+        "template": "Fertilizer {{name}}",
+        "params": {
+         "name": "Micro"
+        }
+       },
+       "detail": {
+        "template": "Bottle {{percent}} % of {{litres}} L",
+        "params": {
+         "percent": 82,
+         "litres": 2
+        }
+       }
+      },
+      "days": 329,
+      "color": "#16a085",
+      "zone": null,
+      "popup": true
+     },
+     {
+      "id": "bottle2",
+      "title": "Fertilizer P",
+      "detail": "Bottle 85 % of 2 L",
+      "i18n": {
+       "title": {
+        "template": "Fertilizer {{name}}",
+        "params": {
+         "name": "P"
+        }
+       },
+       "detail": {
+        "template": "Bottle {{percent}} % of {{litres}} L",
+        "params": {
+         "percent": 85,
+         "litres": 2
+        }
+       }
+      },
+      "days": 339,
+      "color": "#f39c12",
+      "zone": null,
+      "popup": true
+     },
+     {
+      "id": "bottle4",
+      "title": "Fertilizer Fe",
+      "detail": "Bottle 90 % of 2 L",
+      "i18n": {
+       "title": {
+        "template": "Fertilizer {{name}}",
+        "params": {
+         "name": "Fe"
+        }
+       },
+       "detail": {
+        "template": "Bottle {{percent}} % of {{litres}} L",
+        "params": {
+         "percent": 90,
+         "litres": 2
+        }
+       }
+      },
+      "days": 599,
+      "color": "#a0522d",
+      "zone": null,
+      "popup": true
+     },
+     {
+      "id": "co2",
+      "title": "CO2 cylinder",
+      "detail": "Refill - 60.3 bar now",
+      "i18n": {
+       "title": {
+        "template": "CO2 cylinder",
+        "params": {}
+       },
+       "detail": {
+        "template": "Refill - {{bar}} bar now",
+        "params": {
+         "bar": "60.3"
+        }
+       }
+      },
+      "days": null,
+      "zone": null,
+      "popup": true
+     }
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "name": "Polar Station Water Quality",
+   "kind": "aquarium-water-quality",
+   "node_id": 4,
+   "config": {},
+   "config_stamps": {},
+   "metrics": {
+    "o2": 103.7,
+    "o2mgl": 8.41,
+    "ec": 402,
+    "no3": 11.5,
+    "nh4": 0.008,
+    "tds": 257,
+    "installed": [
+     "o2",
+     "o2mgl",
+     "ec",
+     "no3",
+     "nh4"
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "name": "Polar Station Dosing",
+   "kind": "aquarium-nutrient-dosing",
+   "node_id": 5,
+   "config": {
+    "channels": null
+   },
+   "config_stamps": {},
+   "metrics": {
+    "safety": {
+     "active": [],
+     "hits": []
+    },
+    "channels": [
+     {
+      "name": "N",
+      "enabled": true,
+      "dailyMl": 20,
+      "raw": 2959,
+      "ml": 1494,
+      "percent": 75,
+      "daysLeft": 74,
+      "mlPerSec": 1.0256410256410255,
+      "pumpCalibratedAt": 1794045406284,
+      "levelCalibrated": true,
+      "current": 0,
+      "sinceRefill": {
+       "startMl": 1596.7532467532467,
+       "dispensedMl": 0,
+       "warned": false,
+       "errorDate": null
+      }
+     },
+     {
+      "name": "P",
+      "enabled": true,
+      "dailyMl": 5,
+      "raw": 3261,
+      "ml": 1702,
+      "percent": 85,
+      "daysLeft": 340,
+      "mlPerSec": 1.0582010582010581,
+      "pumpCalibratedAt": 1794045311269,
+      "levelCalibrated": true,
+      "current": 0,
+      "sinceRefill": {
+       "startMl": 1602.6666666666667,
+       "dispensedMl": 0,
+       "warned": false,
+       "errorDate": null
+      }
+     },
+     {
+      "name": "K",
+      "enabled": true,
+      "dailyMl": 10,
+      "raw": 2658,
+      "ml": 1301,
+      "percent": 65,
+      "daysLeft": 130,
+      "mlPerSec": 0.966183574879227,
+      "pumpCalibratedAt": 1794045591308,
+      "levelCalibrated": true,
+      "current": 0,
+      "sinceRefill": {
+       "startMl": 1599.3243243243244,
+       "dispensedMl": 0,
+       "warned": false,
+       "errorDate": null
+      }
+     },
+     {
+      "name": "Fe",
+      "enabled": true,
+      "dailyMl": 3,
+      "raw": 3405,
+      "ml": 1796,
+      "percent": 90,
+      "daysLeft": 598,
+      "mlPerSec": 1.0101010101010102,
+      "pumpCalibratedAt": 1794045451287,
+      "levelCalibrated": true,
+      "current": 0,
+      "sinceRefill": {
+       "startMl": 1801.8987341772151,
+       "dispensedMl": 0,
+       "warned": false,
+       "errorDate": null
+      }
+     },
+     {
+      "name": "Micro",
+      "enabled": true,
+      "dailyMl": 5,
+      "raw": 3188,
+      "ml": 1650,
+      "percent": 83,
+      "daysLeft": 330,
+      "mlPerSec": 1.1299435028248588,
+      "pumpCalibratedAt": 1794000716532,
+      "levelCalibrated": true,
+      "current": 0,
+      "sinceRefill": {
+       "startMl": 1595.2054794520548,
+       "dispensedMl": 0,
+       "warned": false,
+       "errorDate": null
+      }
+     }
+    ],
+    "running": null,
+    "queue": [],
+    "lastDoseDate": "2026-12-31",
+    "levelCal": null,
+    "pumpCal": null,
+    "daily": [],
+    "totalMl": [
+     1080,
+     270,
+     540,
+     162,
+     275
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "name": "Polar Station CO2",
+   "kind": "aquarium-co2-control",
+   "node_id": 3,
+   "config": {},
+   "config_stamps": {},
+   "metrics": {
+    "mode": "phDrop",
+    "effectiveMode": "schedule",
+    "window": {
+     "schedule": [
+      {
+       "on": "09:00",
+       "off": "19:00"
+      }
+     ],
+     "fromLight": false
+    },
+    "windowOpen": false,
+    "valveOpen": false,
+    "reason": "outside the CO2 window",
+    "safety": {
+     "active": [],
+     "hits": []
+    },
+    "ph": 7.0600000000000005,
+    "target": null,
+    "baseline": null,
+    "kh": null,
+    "bubblesPerMin": 0,
+    "bubblesToday": 21400,
+    "bubbleCount": 412000,
+    "storageBar": 60.33,
+    "storagePercent": 35,
+    "storageType": "liquid",
+    "storageKgLeft": 0.7,
+    "daysLeft": 33,
+    "refillAt": 1796000000000,
+    "daily": []
+   }
+  },
+  {
+   "id": 5,
+   "name": "Planted Aquascape Light",
+   "kind": "aquarium-light-control",
+   "node_id": 2,
+   "config": {
+    "whDay": 1800,
+    "lightOn": true,
+    "lightNodeId": 5,
+    "panelNodeId": 6,
+    "mainChannels": [
+     {
+      "name": "Plant 1",
+      "color": "#7fd858",
+      "enabled": true,
+      "isPlant": true,
+      "maxPowerWatts": 60
+     },
+     {
+      "name": "Plant 2",
+      "color": "#4caf50",
+      "enabled": true,
+      "isPlant": true,
+      "maxPowerWatts": 60
+     },
+     {
+      "name": "Cold White",
+      "color": "#dceeff",
+      "enabled": true,
+      "isPlant": false,
+      "maxPowerWatts": 60
+     },
+     {
+      "name": "Warm White",
+      "color": "#ffe0b3",
+      "enabled": true,
+      "isPlant": false,
+      "maxPowerWatts": 60
+     },
+     {
+      "name": "Red",
+      "color": "#e55353",
+      "enabled": true,
+      "isPlant": false,
+      "maxPowerWatts": 60
+     },
+     {
+      "name": "Green",
+      "color": "#1b9e3e",
+      "enabled": true,
+      "isPlant": false,
+      "maxPowerWatts": 60
+     },
+     {
+      "name": "Blue",
+      "color": "#3b82f6",
+      "enabled": true,
+      "isPlant": false,
+      "maxPowerWatts": 60
+     },
+     {
+      "name": "Spare",
+      "color": "#adb5bd",
+      "enabled": false,
+      "isPlant": false,
+      "maxPowerWatts": 60
+     }
+    ],
+    "messageGroupId": null,
+    "activeProfileId": 2,
+    "externalChannels": [
+     {
+      "name": "Red",
+      "color": "#e55353",
+      "enabled": true,
+      "errorReact": true,
+      "warningReact": false
+     },
+     {
+      "name": "Green",
+      "color": "#1b9e3e",
+      "enabled": true,
+      "errorReact": false,
+      "warningReact": false
+     },
+     {
+      "name": "Blue",
+      "color": "#3b82f6",
+      "enabled": true,
+      "errorReact": false,
+      "warningReact": false
+     },
+     {
+      "name": "Spare",
+      "color": "#adb5bd",
+      "enabled": false,
+      "errorReact": false,
+      "warningReact": true
+     }
+    ],
+    "activeProfileType": "dailyProfile",
+    "powerTolerancePercent": 5,
+    "powerErrorGraceSeconds": 5,
+    "buttonIdleTimeoutMinutes": 5,
+    "powerCheckIntervalSeconds": 5
+   },
+   "config_stamps": {},
+   "metrics": {
+    "mode": "auto",
+    "templateName": null,
+    "totalPowerW": 32.254,
+    "plantPowerW": 4.986,
+    "nonPlantPowerW": 27.268,
+    "boardFaults": [],
+    "canClearFaults": false,
+    "serverMinute": 1257,
+    "serverDate": "2026-12-31",
+    "test": null
+   }
+  }
+ ]
+}

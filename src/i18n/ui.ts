@@ -329,7 +329,7 @@ const en = {
   demo: {
     title: "Live demo",
     lead: "A real Rasbora with simulated hardware. Look around freely: it is read-only and reset every night.",
-    points: ["Green energy, heating, aquariums and a metal shop on simulated equipment", "No sign-up: you are signed in as a demo viewer", "Every panel, chart and log is live", "Changes are not saved"],
+    points: ["Green energy, heating, aquariums and a metal shop on simulated equipment", "No sign-up: you are signed in as a demo viewer", "Every panel, chart and log is live", "Addresses and companies are made up too: you may know some of them from books", "Changes are not saved"],
     // the demo page's ways in: a place of the demo (lib/demo.ts DEMO_TARGETS) and what it shows
     placesTitle: "Where to go in",
     places: [
@@ -732,7 +732,7 @@ const es: UiStrings = {
   demo: {
     title: "Demo en vivo",
     lead: "Un Rasbora real con hardware simulado. Explora libremente: es de solo lectura y se restablece cada noche.",
-    points: ["Energía verde, calefacción, acuarios y un taller de metal con equipos simulados", "Sin registro: entras como espectador de la demo", "Cada panel, gráfico y registro está en vivo", "Los cambios no se guardan"],
+    points: ["Energía verde, calefacción, acuarios y un taller de metal con equipos simulados", "Sin registro: entras como espectador de la demo", "Cada panel, gráfico y registro está en vivo", "Las direcciones y las empresas también son inventadas: algunas salen de libros conocidos", "Los cambios no se guardan"],
     // the demo page's ways in: a place of the demo (lib/demo.ts DEMO_TARGETS) and what it shows
     placesTitle: "Por dónde entrar",
     places: [
@@ -1136,7 +1136,7 @@ const de: UiStrings = {
   demo: {
     title: "Live-Demo",
     lead: "Ein echtes Rasbora mit simulierter Hardware. Schauen Sie sich frei um: nur lesend und jede Nacht zurückgesetzt.",
-    points: ["Grüne Energie, Heizung, Aquarien und eine Metallwerkstatt mit simulierter Ausrüstung", "Ohne Registrierung: Sie sind als Demo-Betrachter angemeldet", "Jedes Panel, Diagramm und Protokoll ist live", "Änderungen werden nicht gespeichert"],
+    points: ["Grüne Energie, Heizung, Aquarien und eine Metallwerkstatt mit simulierter Ausrüstung", "Ohne Registrierung: Sie sind als Demo-Betrachter angemeldet", "Jedes Panel, Diagramm und Protokoll ist live", "Auch Adressen und Firmen sind erfunden: Manche kennen Sie vielleicht aus Büchern", "Änderungen werden nicht gespeichert"],
     // the demo page's ways in: a place of the demo (lib/demo.ts DEMO_TARGETS) and what it shows
     placesTitle: "Wohin zuerst",
     places: [
@@ -1544,7 +1544,7 @@ const uk: UiStrings = {
   demo: {
     title: "Живе демо",
     lead: "Справжній Rasbora із симульованим обладнанням. Дивіться вільно: лише перегляд, скидання щоночі.",
-    points: ["Зелена енергетика, опалення, акваріуми й металообробний цех на симульованому обладнанні", "Без реєстрації: ви увійшли як глядач демо", "Кожна панель, графік і журнал - наживо", "Зміни не зберігаються"],
+    points: ["Зелена енергетика, опалення, акваріуми й металообробний цех на симульованому обладнанні", "Без реєстрації: ви увійшли як глядач демо", "Кожна панель, графік і журнал - наживо", "Адреси й компанії теж вигадані: деякі ви, можливо, впізнаєте з книжок", "Зміни не зберігаються"],
     // the demo page's ways in: a place of the demo (lib/demo.ts DEMO_TARGETS) and what it shows
     placesTitle: "Куди зайти",
     places: [

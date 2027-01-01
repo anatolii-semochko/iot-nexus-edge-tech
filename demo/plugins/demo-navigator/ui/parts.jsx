@@ -87,22 +87,6 @@ export const NAV_CSS = `
 .nav-map-spot { cursor: pointer; fill: var(--cui-primary); fill-opacity: 0; stroke: var(--cui-primary); stroke-opacity: 0; stroke-width: 2; vector-effect: non-scaling-stroke; outline: none; }
 .nav-map-spot:hover, .nav-map-spot:focus-visible { fill-opacity: .18; stroke-opacity: .9; outline: none; }
 .nav-map-spot.item { fill: var(--cui-info); stroke: var(--cui-info); }
-.nav-tabs-scroll { flex-wrap: wrap; border-bottom: 0; }
-/* the tabs' line drawn under the other tabs and the rest of the row, not under the active one (bug-9) */
-.nav-tabs-scroll .nav-item { border-bottom: var(--cui-border-width) solid var(--cui-border-color); }
-.nav-tabs-scroll .nav-item:has(.active) { border-bottom-color: transparent; }
-.nav-tabs-scroll::after { content: ''; flex: 1 0 0; border-bottom: var(--cui-border-width) solid var(--cui-border-color); }
-.nav-tabs-scroll .nav-link { white-space: nowrap; display: flex; align-items: center; gap: 6px; margin-bottom: 0; }
-.nav-tabs-scroll .nav-link.active { border-bottom-color: transparent; }
-/* a narrow one (a phone): the tabs wrap into rows - a tab's shape can't join the content from an upper
-   row, so the chosen one is underlined instead (2026-11-10) */
-@container (max-width: 640px) {
-  .nav-tabs-scroll { gap: 2px 4px; }
-  .nav-tabs-scroll::after { display: none; }
-  .nav-tabs-scroll .nav-item, .nav-tabs-scroll .nav-item:has(.active) { border-bottom: 0; }
-  .nav-tabs-scroll .nav-link, .nav-tabs-scroll .nav-link.active { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; padding: 6px 8px; }
-  .nav-tabs-scroll .nav-link.active { border-bottom-color: var(--cui-primary); color: var(--cui-emphasis-color); }
-}
 .nav-pic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 16px; }
 .nav-pic-card { position: relative; }
 .nav-pic-button { display: block; width: 100%; padding: 0; border: 0; background: transparent; border-radius: 8px; overflow: hidden; }

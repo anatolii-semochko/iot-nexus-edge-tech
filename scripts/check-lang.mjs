@@ -109,7 +109,7 @@ for (const lang of langs) for (const base of GUIDES) {
       const f = path.join(d, e.name);
       if (e.isDirectory()) walk(f);
       else if (e.name.endsWith(".md")) {
-        const body = fs.readFileSync(f, "utf8").replace(/^---[\s\S]*?---/, "").replace(/```[\s\S]*?```/g, "");
+        const body = fs.readFileSync(f, "utf8").replace(/^---[\s\S]*?---/, "").replace(/```[\s\S]*?```/g, "").replace(/<!--[\s\S]*?-->/g, "");
         const paras = body
           .split(/\n\s*\n/)
           .map((p) => p.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[*_`#>]/g, "").replace(/\s+/g, " ").trim())

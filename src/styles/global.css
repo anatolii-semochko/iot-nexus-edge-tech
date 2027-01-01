@@ -58,8 +58,8 @@ h3 { font-size: 20px; line-height: 1.25; }
 /* Clickable blocks - a whole card, a title or a screenshot leads further
    (no "read more" texts, no underlines): the amber on hover. */
 a.card, a.block { text-decoration: none; color: inherit; }
-a.card { transition: border-color 0.15s, box-shadow 0.15s; }
-@media (hover: hover) { a.card:hover { color: inherit; border-color: var(--amber-on-light); box-shadow: 0 10px 28px rgba(14, 20, 27, 0.08); } }
+a.card { transition: border-color 0.15s; }
+@media (hover: hover) { a.card:hover { color: inherit; border-color: var(--amber-on-light); } }
 @media (hover: hover) { a.card:hover :is(h3, .step-title), a.block:hover :is(h3, .thread-title) { color: var(--amber-on-light); } }
 @media (hover: hover) { a.block:hover { color: inherit; } }
 a.shot-link { display: block; }

@@ -30,6 +30,8 @@ The **Weather** avatar on the Dashboard's top level and **Premises -> Energy
 Field -> Weather**: now, the next hours, the three days, the anemometer
 turning with the wind.
 
+![The next 24 hours and the days ahead](screen:weather-forecast)
+
 ## What to change
 
 Its process **settings** (Processes -> Weather Node -> the settings button): the place and the coordinates, the days, the refresh, the light
@@ -38,3 +40,5 @@ zones; on a real site - its devices instead of the simulation.
 More on the module - [Weather](/docs/modules/weather/).
 
 **[Open the demo - the weather](demo:?account=owner#/dashboard?at=Weather)**
+
+![The settings: the place, the forecast, the light's zones](screen:config-weather)

@@ -1,0 +1,24 @@
+/* The links' one look, for the product pages; the docs take the same colours (chrome.css) in starlight.css.
+   No underlines, no arrows (the user, 2026-11-10 and 2026-12-31). A page never styles a text link itself - scripts/check-links-style.mjs
+   stops the build. The roles:
+     - a link inside a text, a list, a table - the link's blue, the text's weight
+     - .link-more                        - a link that stands alone (a block's end, a row of links)
+     - .title-link                       - a section's title that leads further
+     - .back                             - up to the section's page
+     - .toc a                            - the page's contents, pills
+   A card (a.card, .link-blocks), a button (.btn) and a menu keep their own look. */
+a { color: inherit; text-decoration: none; }
+/* by the element, never by a:not([class]): Astro adds a class of its own to every element of a page that has
+   styles, so such a rule skips them silently (why the links kept drifting apart until 2026-12-31). :where keeps
+   it weak - a card, a button or a role below wins. */
+:where(main :is(p, li, td, th, dd, dt, figcaption)) a { color: var(--link); }
+.link-more { align-self: flex-start; color: var(--link); font-weight: 600; }
+.title-link { color: inherit; }
+.back { color: var(--muted-on-dark); font-size: 14px; }
+.toc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.toc a { padding: 4px 12px; border: 1px solid var(--line-dark-strong); border-radius: 999px; color: var(--soft-on-dark); font-size: 14px; }
+.toc.light a { border-color: var(--line); color: var(--text); }
+@media (hover: hover) {
+  :where(main :is(p, li, td, th, dd, dt, figcaption)) a:hover, .link-more:hover, a:hover > .link-more, .title-link:hover, .back:hover { color: var(--link-hover); }
+  .toc a:hover { color: var(--link-hover); border-color: var(--link-hover); }
+}

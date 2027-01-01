@@ -23,6 +23,8 @@ export interface CostsSection {
   cards?: CostsCard[];
   // a situation and what the system does then
   rules?: { when: string; does: string }[];
+  // a smaller block under the strategies: how batteries of different age share the work (`anchor` - the guide's heading)
+  batteries?: { title: string; lead: string; rules: { when: string; does: string }[]; text: string; link: string; anchor: string };
   // a short highlighted line
   quote?: string;
 }

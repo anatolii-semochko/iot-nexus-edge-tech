@@ -30,6 +30,7 @@ const { accuracyOf } = await mod("devices/processes/energy-ledger/learning.ts");
 const { optimise } = await mod("devices/processes/energy-ledger/plan.ts");
 const { dayPrices, reviewDay } = await mod("devices/processes/energy-ledger/review.ts");
 const { shape, STRATEGY_DEFAULTS } = await mod("devices/processes/energy-ledger/strategies.ts");
+const { arraySocMaxPct } = await mod("devices/lib/batteryLimits.ts");
 // date-holidays: the api's (a checkout with its packages installed), else beside this script (the server's
 // seed container - deploy/scripts/seed-history.sh installs it there)
 const Holidays = (() => {
@@ -133,7 +134,7 @@ const battery = {
 const fs0 = { socMinPct: 10, socMaxPct: 95, reservePct: 20, exportAllowed: true, gridChargeAllowed: true, ...(field.strategy ?? {}) };
 const limits: PlanLimits = {
   socMinPct: Math.max(fs0.socMinPct, fs0.reservePct),
-  socMaxPct: fs0.socMaxPct,
+  socMaxPct: arraySocMaxPct(units, fs0.socMaxPct),
   exportAllowed: fs0.exportAllowed,
   gridChargeAllowed: fs0.gridChargeAllowed,
   maxImportKw: limitsCfg.maxImportKw ?? null,
@@ -225,7 +226,7 @@ for (let n = DAYS; n >= 1; n--) {
     let kw = planned[i].batteryKw;
     const perPct = battery.capacityKwh / 100;
     if (kw > 0) kw = Math.min(kw, Math.max(0, ((soc - fs0.socMinPct) * perPct * battery.efficiency) / s.hours));
-    else kw = -Math.min(-kw, Math.max(0, ((fs0.socMaxPct - soc) * perPct) / battery.efficiency / s.hours));
+    else kw = -Math.min(-kw, Math.max(0, ((limits.socMaxPct - soc) * perPct) / battery.efficiency / s.hours));
     const socStart = soc;
     soc = clamp(soc - (kw > 0 ? (kw * s.hours) / battery.efficiency : kw * s.hours * battery.efficiency) / perPct, 0, 100);
     const net = s.loadKw - s.generationKw - kw;

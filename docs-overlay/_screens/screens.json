@@ -117,5 +117,47 @@
     "name": "ex-heating-plan",
     "path": "/dashboard/316",
     "waitMs": 5000
+  },
+  {
+    "name": "ex-role-owner",
+    "path": "/dashboard",
+    "guest": "owner",
+    "height": 760,
+    "waitMs": 2500
+  },
+  {
+    "name": "ex-role-tenant",
+    "path": "/dashboard",
+    "guest": "tenant",
+    "height": 760,
+    "waitMs": 2500
+  },
+  {
+    "name": "ex-role-service",
+    "path": "/dashboard",
+    "guest": "service",
+    "height": 760,
+    "waitMs": 2500
+  },
+  {
+    "name": "ex-role-engineer",
+    "path": "/dashboard",
+    "guest": "engineer",
+    "height": 760,
+    "waitMs": 2500
+  },
+  {
+    "name": "ex-role-dispatcher",
+    "path": "/dashboard",
+    "guest": "dispatcher",
+    "height": 760,
+    "waitMs": 2500
+  },
+  {
+    "name": "ex-role-lease",
+    "path": "/dashboard",
+    "guest": "lease",
+    "height": 760,
+    "waitMs": 2500
   }
 ]

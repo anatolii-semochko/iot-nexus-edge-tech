@@ -17,7 +17,8 @@
 // "The demo on a phone"): a mobile device emulated - touch, the phone layout, `width` x `height` (default 390 x 844,
 // a landscape one - say 844 x 390) at `dpr` (default 2), guest?: "<account>" - taken as the demo's guest of that
 // account, not signed in (2026-12-02: a guest has no `simulation.view` - the units shown as real, no simulation
-// tint or badge) }.
+// tint or badge), manual?: true - only when named (2026-12-31: "Your first system" - first-* - is taken from a new,
+// empty installation: CAPTURE_DEMO_URL and the account set to it for the run) }.
 import { spawn, execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -61,7 +62,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const frames = [outDir, ...parts].flatMap((dir) => JSON.parse(fs.readFileSync(path.join(dir, "screens.json"), "utf8")).map((f) => ({ ...f, dir })));
 const only = process.argv.slice(2);
-const todo = only.length ? frames.filter((f) => only.includes(f.name)) : frames;
+const todo = only.length ? frames.filter((f) => only.includes(f.name)) : frames.filter((f) => !f.manual);
 if (!todo.length) throw new Error(`no such frame: ${only.join(", ")}`);
 
 // sign in once - the session cookie for every shot; only guests' frames - no account needed (2026-12-29: the public

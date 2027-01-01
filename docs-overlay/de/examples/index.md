@@ -16,6 +16,8 @@ des Eigentümers, ein Bürogebäude zur Vermietung, eine Werkstatt und ein Hanga
 ein Energiefeld mit Netzanschluss, Heizung in jedem Gebäude, eine Wetterstation
 und drei Aquarien.
 
+![Das Dashboard der Demo: Energie, Heizung, Aquarien, Gebäude, Fabrik und Wetter](screen:dashboard)
+
 - **[Der Standort](site/)** - Zonen, Gebäude und Etagen; wie der Baum des
   Dashboards und sein Navigator aufgebaut sind.
 - **[Energie](energy/)** - PV, Wind, Batterien und das Netz nach den
@@ -35,3 +37,7 @@ und drei Aquarien.
 Neue Beispiele kommen dazu, wenn die Demo wächst.
 
 **[Demo öffnen](demo:?account=owner)**
+
+![Das Energiefeld aus dem Beispiel Energie](screen:energy-overview)
+
+![Die Werkstatt aus dem Beispiel Fabrik](screen:factory-shop)

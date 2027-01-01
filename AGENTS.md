@@ -127,6 +127,9 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   the navigator, the energy field, heating, the AI Assistant) signed in as the guide's account, in English
   and the light theme, into `RASBORA_PATH/docs/readme/demo-walk.gif` (ImageMagick `CAPTURE_CONVERT_BIN`:
   960 px, 160 colours, ~0.8 MB). The walk follows the demo's cards - change it with the demo.
+- `manual: true` in a screens.json frame (2026-12-31) - taken only when named: the core guide's `first-*` need a new,
+  empty installation (`CAPTURE_DEMO_URL` and its admin account set for the run). `pic-*` - 3D pictures, no frame.
+- `astro dev` may keep showing a page's English fallback after sync-docs - restart `rasbora-dev`.
 - The guide's screenshots (2026-10-31) - `scripts/capture-docs-screens.mjs`:
   the frames of `RASBORA_PATH/docs/guide/_screens/screens.json` ({name,
   path, width?, height?, click?: [texts], js?, waitMs?, clip?: selector, scale?: a small clip rendered
@@ -192,6 +195,15 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   footer (an Author column, the copyright name) and the home's author line;
   de and es translate its texts over `...en.author` (names, repos, tags).
   Its e-mail - `PUBLIC_AUTHOR_EMAIL` (footer, Author, Equipment).
+  No blocks that praise the author or list "how he solves problems" - here or on the solution pages (2026-12-31, the user):
+  the reader sees it in the articles, the docs, the schemes and the demo; one photo on the site. The same facts as plain
+  text for AI agents - `/author.md` (`pages/author.md.ts`, in llms.txt too). The CV, the role sought and the work format -
+  only when the job search starts.
+  The doors into the documentation (2026-12-31): `/engineers/#begin` (after the page has shown what the platform is, before the
+  commands) - two ordered paths, Easy Start and Developer Start;
+  the link blocks `start` and `device` (`i18n/link-blocks.ts`) on the home, the Library, the protocol, hardware, platform
+  and demo pages. A new topic page an engineer may land on gets them too. The check - `ne-development/tools/audience-ways.py`
+  over a build: not only the number of clicks, also the link's words and how low on the page it stands.
   The author's documents (2026-12-12): `/author/documents/` (`views/AuthorDocuments.astro`, texts
   `i18n/documents.ts`) - the specialist diploma with its supplement, the 1990 - 1991 radio electronics
   and informatics awards, the music school; each the original's photo (`assets/documents/*.jpg`,
@@ -256,7 +268,21 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   theme - Starlight uses it as the light ground in the light theme (the
   search field, its dialog). Starlight's missing UI strings (the search
   results in uk and de) - `src/content/i18n/<lang>.json`.
-- Links: no "read more" texts and no underlines - a whole card (`a.card`,
+- "Errors and fixes" (`/docs/troubleshooting/`, the core's guide) is linked where a question about an error arises:
+  `lib/troubleshooting.ts` (its parts' anchors per language - they follow the page's headings) and the link block `errors`.
+- Wording about the AI (2026-12-31, the user): permissions and safeguards (повноваження, захист від помилок), never
+  "kept within limits" / "under control".
+- The "Works with Rasbora" mark (`components/WorksWith.astro`, 2026-12-31, the user): a hint to equipment makers without a
+  word of explanation, one on a page - Demo, aquarium makers, renovators, Your equipment, Control unit (on our board's
+  picture). Its links are `TARGETS` there: now the scheme `#architecture` of the makers' / the renovators' page, later the cooperation section. No block about it.
+- An anchor to a section opens it right under the header (`main section[id]` in `styles/global.css`); no `scroll-margin-top` on
+  a page's sections - it shows a stripe of the section above.
+- Links have one look, in one file - `styles/links.css` (the colours - `chrome.css`, for the docs too): no underlines, no
+  arrows. A link in a text, a list or a table needs no class; one that stands alone - `.link-more`; a title -
+  `.title-link`; up - `.back`; a page's contents - `.toc`. A page never styles a text link itself:
+  `npm run check:links` (a part of every `npm run build`) stops the build. Never write `a:not([class])` - Astro adds a
+  class to every element of a page with styles, the rule matches nothing (so the links drifted apart until 2026-12-31).
+- A whole card (`a.card`,
   `a.block`), a section's title (`.title-link`) or a screenshot
   (`a.shot-link`) leads further (`styles/global.css`). Home's cards lead to
   the Platform's anchors (`#flow`, `#gateway`, `#model`, `#processes`,

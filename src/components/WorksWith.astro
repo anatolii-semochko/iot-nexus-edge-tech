@@ -1,0 +1,28 @@
+---
+// The "Works with Rasbora" mark (2026-12-31, the user): a quiet hint for those who make equipment - one on a page, beside
+// the buttons or on the corner of our own board's picture, with no text about it. Never on somebody else's product.
+// The link (2026-12-31, for now): the scheme "one control unit, any equipment" on a page for those who make or rebuild
+// equipment - the aquarium's or the plant's, by the page the mark stands on. When the cooperation section opens - both to
+// its part on using the mark (only here).
+import { localizePath, type Locale } from "../i18n/config";
+
+const TARGETS = {
+  aquarium: "/solutions/aquarium/for-makers/#architecture",
+  plant: "/your-equipment/for-renovators/#architecture",
+} as const;
+interface Props {
+  locale: Locale;
+  to: keyof typeof TARGETS;
+}
+const { locale, to } = Astro.props;
+---
+<a class="works-with" href={localizePath(TARGETS[to], locale)} translate="no"><img src="/favicon.svg" alt="" width="30" height="30" /><span><small>Works with</small> Rasbora</span></a>
+
+<style>
+  .works-with { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 10px; border: 1px solid var(--line-dark-strong); border-radius: 8px; background: var(--ink); color: #fff; }
+  /* stronger than the pages' own rules for a picture in the hero (global.css) */
+  a.works-with.works-with.works-with img { flex: none; width: 30px; height: 30px; }
+  .works-with span { display: flex; flex-direction: column; font-size: 18px; font-weight: 600; line-height: 1.1; }
+  .works-with small { font-size: 12px; font-weight: 400; color: var(--soft-on-dark); }
+  @media (hover: hover) { .works-with:hover { border-color: var(--amber); color: #fff; } }
+</style>

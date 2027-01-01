@@ -18,6 +18,10 @@ export const LINK_BLOCKS = {
   heating: "/heating-planning/",
   processes: "/processes/",
   engineers: "/engineers/",
+  // the two doors into the documentation (2026-12-31, the user: the way must be seen, not only exist)
+  start: "/engineers/#begin",
+  device: "/docs/adding-devices/",
+  errors: "/docs/troubleshooting/",
   dataflow: "/engineers/data-flow/",
   standalone: "/architectures/standalone/",
   security: "/architectures/network-security/",
@@ -73,8 +77,26 @@ const TEXTS: Record<Locale, Record<Exclude<LinkBlock, "engineers" | OwnTitle>, s
 };
 
 // [title, line] by language (2026-12-30: the pages worth reading next, wherever a text touches their subject)
-type OwnTitle = "dataflow" | "standalone" | "security" | "controller" | "factory" | "economics" | "costs" | "slow" | "equipment" | "unit" | "dose" | "autonomy";
+type OwnTitle = "errors" | "start" | "device" | "dataflow" | "standalone" | "security" | "controller" | "factory" | "economics" | "costs" | "slow" | "equipment" | "unit" | "dose" | "autonomy";
 const PAGES: Record<OwnTitle, Record<Locale, [string, string]>> = {
+  start: {
+    uk: ["Встановити безкоштовно", "Без реєстрації й обладнання: одна команда на вашому комп'ютері"],
+    en: ["Install for free", "No sign-up, no hardware: one command on your computer"],
+    de: ["Kostenlos installieren", "Ohne Anmeldung, ohne Hardware: ein Befehl auf Ihrem Computer"],
+    es: ["Instalar gratis", "Sin registro ni equipos: un comando en su ordenador"],
+  },
+  device: {
+    uk: ["Додати свій пристрій", "Опис, шина, перевірка в симуляторі, потім справжнє залізо"],
+    en: ["Add your device", "The description, the bus, a check in the simulator, then the real one"],
+    de: ["Eigenes Gerät hinzufügen", "Beschreibung, Bus, Prüfung im Simulator, dann die echte Hardware"],
+    es: ["Añadir su dispositivo", "La descripción, el bus, la prueba en el simulador y luego el real"],
+  },
+  errors: {
+    uk: ["Помилки й рішення", "Що означає повідомлення і що зробити: запуск, шини, команди, ШІ"],
+    en: ["Errors and fixes", "What a message means and what to do: the start, the buses, commands, the AI"],
+    de: ["Fehler und Lösungen", "Was eine Meldung bedeutet und was zu tun ist: Start, Busse, Befehle, KI"],
+    es: ["Errores y soluciones", "Qué significa un mensaje y qué hacer: arranque, buses, órdenes, IA"],
+  },
   dataflow: {
     uk: ["Обмін даними", "Шість схем: хто, що й кому передає всередині системи"],
     en: ["Data exchange", "Six schemes: who passes what to whom inside the system"],

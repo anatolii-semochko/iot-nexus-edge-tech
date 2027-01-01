@@ -1,10 +1,10 @@
 import type { AiControlContent } from "./index";
 
 export const es: AiControlContent = {
-  seoTitle: "IA bajo control: límites de acceso a los equipos",
+  seoTitle: "Permisos de la IA y protección ante errores",
   description: "La IA propone, el sistema comprueba, una persona decide. Siete niveles entre el asistente y una válvula: roles, Off / Confirm / Auto, propuestas que caducan, límites de valores, control manual, nodo seguro, registro.",
   hero: {
-    eyebrow: "IA bajo control",
+    eyebrow: "Permisos de la IA y protección ante errores",
     title: "La IA propone. El sistema comprueba. Usted decide",
     lead: "Un modelo de lenguaje puede equivocarse, y cuando lo hace suena convincente. Por eso Rasbora no confía en que la IA se porte bien. Entre su consejo y una válvula hay siete niveles, y cualquiera de ellos puede decir que no.",
     facts: [

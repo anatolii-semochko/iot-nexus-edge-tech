@@ -23,7 +23,7 @@ export const GET: APIRoute = ({ site }) => {
     `- [Processes](${url("/processes/")}): the control logic - one tick a second, controllable / permanent / simulation processes, the tasks they take, the Library's 18 ready kinds, a complete process of one's own in TypeScript, the limits`,
     `- [For integrators and engineers](${url("/engineers/")}): the repositories (the core, open and private projects), what each container is built from, a package's files and who reads them, sample code of a node, a device, a process, its settings and panel, the ready methods, the daily work, the first commands`,
     `- [How the parts exchange data](${url("/engineers/data-flow/")}): the channels (EdgeX, HTTP, RabbitMQ, Redis, WebSocket), a value up, a command down with its four checks, a process's turn, an alarm, a changed setting, what is lost when a link breaks`,
-    `- [AI under control](${url("/ai-control/")}): the seven layers between the AI assistant and the equipment - roles, Off / Confirm / Auto, proposals that expire and are checked again, value limits, manual control, the node's own shut-off, the log - and what they do not guarantee`,
+    `- [AI permissions and safeguards](${url("/ai-control/")}): the seven layers between the AI assistant and the equipment - roles, Off / Confirm / Auto, proposals that expire and are checked again, value limits, manual control, the node's own shut-off, the log - and what they do not guarantee`,
     `- [Learning from its own data](${url("/learning-from-data/")}): one loop in seven steps - the forecast and the fact recorded, the forecasts corrected, the day reviewed in money, day notes, similar days, the plan, the AI reading the log; three real days from the demo; what it does not do`,
     `- [Energy system calculator](${url("/energy-sizing/")}): how many panels, turbines and batteries a site needs - the grid connection, the tariff and the consumption with a real year of hourly prices, sun and wind; the best size, the payback, what decides, the limits`,
     `- [Heating planned ahead](${url("/heating-planning/")}): a thermostat and a timetable against a plan over prices, weather, sun, tanks, the rooms' own warmth and people; a calculator over a real year - four ways to run the same equipment, how many litres / heat pumps / panels pay; the limits`,
@@ -38,7 +38,8 @@ export const GET: APIRoute = ({ site }) => {
     `- [Docs](${url("/docs/")}): how to work with the system`,
     `- [Live demo](${url("/demo/")}): ${s.demo.lead}`,
     `- [Why Rasbora](${url("/why/")}): the problem, the requirements, the options that existed and the decisions behind the platform`,
-    `- [Author](${url("/author/")}): ${s.author.tagline}`,
+    `- [Author](${url("/author/")}): ${s.author.name}, ${s.author.role} - ${s.author.tagline}`,
+    `- [The author's profile as plain text](${url("/author.md")}): the same facts in one file - experience, skills, repositories, education`,
     `- [The author's education and awards](${url("/author/documents/")}): the systems engineer's diploma of Lviv Polytechnic, the school awards in radio electronics and informatics`,
     "",
   ].join("\n");

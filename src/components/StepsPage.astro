@@ -63,7 +63,7 @@ const go = (to: string) => localizePath(to, locale);
             <h3><span class="n">{i + 1}</span>{x.title}</h3>
             {x.text.map((p) => <p>{p}</p>)}
             <ul class="points">{x.points.map((p) => <li>{p}</li>)}</ul>
-            <a class="more-link" href={go(links[x.id]!)}>{x.more}</a>
+            <a class="link-more" href={go(links[x.id]!)}>{x.more}</a>
           </div>
         </article>
       ))}
@@ -99,7 +99,7 @@ const go = (to: string) => localizePath(to, locale);
           <tbody>{c.check.rows.map((r) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((v) => <td>{v}</td>)}</tr>)}</tbody>
         </table></div>
         <p class="quote">{c.check.note}</p>
-        <a class="more-link" href={go(c.check.to)}>{c.check.more}</a>
+        <a class="link-more" href={go(c.check.to)}>{c.check.more}</a>
       </div>
     </section>
   )}
@@ -141,7 +141,7 @@ const go = (to: string) => localizePath(to, locale);
   /* the layers as a row of numbered links */
   .path { counter-reset: p; margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
   .path li { counter-increment: p; }
-  .path a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px 6px 8px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); text-decoration: none; color: inherit; font-size: 15px; }
+  .path a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px 6px 8px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: inherit; font-size: 15px; }
   .path a:hover { border-color: var(--amber); }
   .path a::before { content: counter(p); width: 26px; height: 26px; border-radius: 50%; background: var(--amber); color: var(--ink); font-weight: 700; display: grid; place-items: center; flex: none; }
   .layer { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-top: 24px; scroll-margin-top: 90px; }

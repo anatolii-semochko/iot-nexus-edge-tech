@@ -2,6 +2,7 @@
 // The Library - the public catalog of CORE packages (lib/library.ts),
 // filtered by kind with plain links (no script): ?kind is not used - each
 // kind is an anchor section, so every package is indexable on one page.
+import LinkBlocks from "../components/LinkBlocks.astro";
 import Site from "../layouts/Site.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
@@ -27,6 +28,7 @@ const groups = kinds.map((k) => ({ kind: k, items: items.filter((i) => i.kind ==
     </div>
   </section>
   <div class="blueprint">
+    <div class="wrap doors"><LinkBlocks locale={locale} keys={["start", "device"]} /></div>
     {groups.map((g) => (
       <section id={g.kind} class="section group">
         <div class="wrap">
@@ -50,10 +52,11 @@ const groups = kinds.map((k) => ({ kind: k, items: items.filter((i) => i.kind ==
   .page-hero { padding: 72px 0 56px; }
   .page-hero .wrap { display: flex; flex-direction: column; gap: 16px; }
   .kinds { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; }
-  .kinds a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-dark-strong); border-radius: 999px; text-decoration: none; color: var(--text-on-dark); }
+  .kinds a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-dark-strong); border-radius: 999px; color: var(--text-on-dark); }
   .kinds span { font-family: var(--mono); font-size: 13px; color: var(--cyan); }
+  .doors { padding-top: 32px; }
   .group { padding: 56px 0; }
   .group h2 { margin-bottom: 24px; }
-  .link { text-decoration: none; color: inherit; }
+  .link { color: inherit; }
   @media (hover: hover) { .link:hover { border-color: var(--amber-on-light); color: inherit; } }
 </style>

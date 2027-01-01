@@ -2,6 +2,7 @@
 // A system for your equipment (/your-equipment/, content-notices "Титульна сторінка", step 13): five kinds
 // of work (modernise, upgrade, adapt, unite, build), new vs modernised, an example estimate, how it works,
 // how a project goes, what already runs, the contact. Texts - src/i18n/equipment/.
+import WorksWith from "../components/WorksWith.astro";
 import LinkBlocks from "../components/LinkBlocks.astro";
 import Site from "../layouts/Site.astro";
 import ClaimRows from "../components/ClaimRows.astro";
@@ -161,6 +162,7 @@ const SOURCES_TITLE: Record<string, string> = { en: "Sources", uk: "Джерел
         {AUTHOR_EMAIL && <a class="btn btn-primary" href={`mailto:${AUTHOR_EMAIL}`}>{c.cta.contact}</a>}
         {AUTHOR_LINKEDIN && <a class="btn btn-ghost" href={AUTHOR_LINKEDIN} rel="noopener" target="_blank">{c.cta.linkedin}</a>}
         <a class="btn btn-ghost" href={go("/author/")}>{c.cta.author}</a>
+        <WorksWith locale={locale} to="plant" />
       </div>
     </div>
   </section>
@@ -169,7 +171,7 @@ const SOURCES_TITLE: Record<string, string> = { en: "Sources", uk: "Джерел
 <style>
   .page-hero { padding: 64px 0; }
   .hero { display: flex; flex-direction: column; gap: 16px; }
-  .entry { display: flex; flex-direction: column; gap: 6px; max-width: 760px; margin-top: 12px; padding: 20px 24px; border: 1px solid var(--amber); border-radius: var(--radius); background: var(--panel); color: var(--text-on-dark); text-decoration: none; }
+  .entry { display: flex; flex-direction: column; gap: 6px; max-width: 760px; margin-top: 12px; padding: 20px 24px; border: 1px solid var(--amber); border-radius: var(--radius); background: var(--panel); color: var(--text-on-dark); }
   .entry strong { font-size: 20px; }
   .entry span { color: var(--soft-on-dark); }
   .entry em { font-style: normal; font-weight: 600; color: var(--amber); }
@@ -220,7 +222,7 @@ const SOURCES_TITLE: Record<string, string> = { en: "Sources", uk: "Джерел
   .steps h3::before { content: counter(st, decimal-leading-zero) " / "; font-family: var(--mono); color: var(--amber-on-light); font-size: 0.8em; }
   .quote { margin: 0; font-size: 17px; line-height: 1.6; border-left: 4px solid var(--amber); padding-left: 18px; }
   .proof { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-  .link { text-decoration: none; color: inherit; }
+  .link { color: inherit; }
   @media (hover: hover) { .link:hover { border-color: var(--amber-on-light); color: inherit; } }
   .cta { padding: 56px 0; }
   .cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }

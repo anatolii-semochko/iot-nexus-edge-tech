@@ -440,7 +440,7 @@ export const de: ArchitecturesContent = {
         paragraphs: [
           "Jedes Objekt - ein Gerät, ein Knoten, ein Prozess - hat seine Rechte nach Rolle: Gast, Betrachter, Bediener, Administrator, dazu die Gruppen. Dasselbe Modell gilt für Maschinen: Eine Schnittstelle handelt als der für sie gewählte Benutzer, ein KI-Assistent hat Zugriffsstufen je Art der Arbeit, ein MCP-Client hält ein Token, das nur als Hash gespeichert wird.",
         ],
-        see: [{ label: "Der Weg eines Befehls", to: "/architectures/controller/#command" }, { label: "KI unter Kontrolle", to: "/ai-control/" }],
+        see: [{ label: "Der Weg eines Befehls", to: "/architectures/controller/#command" }, { label: "Befugnisse der KI und Schutz vor Fehlern", to: "/ai-control/" }],
       },
       {
         id: "outside-writes",
@@ -513,7 +513,7 @@ export const de: ArchitecturesContent = {
       ],
       links: [
         { label: "Rollen im Handbuch", to: "/docs/platform/configuration/users/roles/" },
-        { label: "KI unter Kontrolle", to: "/ai-control/" },
+        { label: "Befugnisse der KI und Schutz vor Fehlern", to: "/ai-control/" },
         { label: "Der Weg eines Befehls, Schritt für Schritt", to: "/engineers/data-flow/#command" },
       ],
     },

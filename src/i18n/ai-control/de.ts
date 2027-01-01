@@ -1,10 +1,10 @@
 import type { AiControlContent } from "./index";
 
 export const de: AiControlContent = {
-  seoTitle: "KI unter Kontrolle: Grenzen für den Anlagenzugriff",
+  seoTitle: "Befugnisse der KI und Schutz vor Fehlern",
   description: "Die KI schlägt vor, das System prüft, ein Mensch entscheidet. Sieben Ebenen zwischen Assistent und Ventil: Rollen, Off / Confirm / Auto, Vorschläge mit Ablaufzeit, Wertgrenzen, Handbetrieb, sicherer Knoten, Protokoll.",
   hero: {
-    eyebrow: "KI unter Kontrolle",
+    eyebrow: "Befugnisse der KI und Schutz vor Fehlern",
     title: "Die KI schlägt vor. Das System prüft. Sie entscheiden",
     lead: "Ein Sprachmodell kann sich irren, und es klingt dabei überzeugend. Darum verlässt sich Rasbora nicht darauf, dass die KI sich gut benimmt. Zwischen ihrem Rat und einem Ventil liegen sieben Ebenen, und jede kann Nein sagen.",
     facts: [

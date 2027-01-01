@@ -133,7 +133,7 @@ export const en: LearningContent = {
           "You set how much it may do: Off, Confirm or Auto",
         ],
         alt: "The AI over an open logbook, a line from it to a proposal card with buttons, a person beside the card",
-        more: "AI under control: seven layers",
+        more: "AI permissions: seven layers",
       },
     ],
   },

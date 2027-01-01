@@ -92,7 +92,7 @@ export const es: SlowContent = {
         { title: "Informes y recomendaciones", text: "Informes diarios y semanales en palabras sencillas; el cambio recomendado con su motivo, y la previsión hasta el objetivo." },
         { title: "Adaptación", text: "La IA ve la historia - las decisiones anteriores, sus resultados y los errores - y construye sobre ella la siguiente decisión." },
         { title: "Los procesos actúan", text: "Las bombas dosificadoras, las válvulas de riego y los programas de luz están en la misma plataforma: una recomendación confirmada se convierte en una dosis cambiada, registrada con su autor." },
-        { title: "La IA, dentro de límites", text: "Off, Confirm o Auto, por área; las reglas de seguridad que ninguna orden puede romper, la envíe quien la envíe." },
+        { title: "IA con permisos claros", text: "Off, Confirm o Auto, por área; las reglas de seguridad que ninguna orden puede romper, la envíe quien la envíe." },
       ],
     },
     {

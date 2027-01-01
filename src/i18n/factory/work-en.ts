@@ -56,7 +56,7 @@ export const work: FactoryWork = {
       { title: "The AI", text: "Explains and proposes", points: ["Writes the shift report", "Shows a batch's whole way", "Finds what is out of the ordinary", "Studies the history and suggests how to improve the process", "Proposes a change, never makes it in secret"] },
     ],
     note: "An example: QC finds the coating too thin. The system already has every reading of that batch. The AI compares them and shows in which bath, and when, something drifted. The person checks the bath and decides what to do.",
-    more: "How the AI is limited",
+    more: "AI permissions and safeguards",
   },
   relay: {
     eyebrow: "Principle 3",

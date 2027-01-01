@@ -69,6 +69,7 @@ const AFTER: SequenceKey[] = ["turn", "alarm", "setting"];
         <div class="head"><div class="eyebrow">{c[k].eyebrow}</div><h2>{c[k].title}</h2><p class="lead">{c[k].lead}</p></div>
         <div class="mid"><Sequence alt={c[k].alt} lanes={c[k].lanes} steps={SEQUENCES[k]} words={c[k].steps} /></div>
         <p class="plain">{c[k].note}</p>
+        {k === "alarm" && <LinkBlocks locale={locale} keys={["errors"]} />}
       </div>
     </section>
   ))}
@@ -87,7 +88,7 @@ const AFTER: SequenceKey[] = ["turn", "alarm", "setting"];
           ))}
         </tbody>
       </table>
-      <a class="more" href={go("/engineers/")}>{c.back} &rarr;</a>
+      <a class="link-more" href={go("/engineers/")}>{c.back}</a>
       <LinkBlocks locale={locale} keys={["processes", "architectures", "protocols"]} />
     </div>
   </section>
@@ -96,18 +97,13 @@ const AFTER: SequenceKey[] = ["turn", "alarm", "setting"];
 <style>
   .page-hero { padding: 64px 0; }
   .section { padding: 80px 0; }
-  section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
   .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 32px; }
   .stack > * { min-width: 0; max-width: 100%; }
   .head { display: flex; flex-direction: column; gap: 12px; }
   h2, h3 { margin: 0; }
-  .toc { display: flex; flex-wrap: wrap; gap: 8px; }
-  .toc a { padding: 4px 12px; border: 1px solid var(--line-dark-strong); border-radius: 999px; color: var(--soft-on-dark); font-size: 14px; text-decoration: none; }
-  .toc a:hover, .toc a:focus-visible { border-color: var(--amber); color: #fff; }
   .mid { display: flex; justify-content: center; }
   .plain { margin: 0; line-height: 1.65; }
-  .more { align-self: flex-start; color: var(--link); font-weight: 600; text-decoration: none; }
   .points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
   @media (max-width: 700px) { .points { grid-template-columns: minmax(0, 1fr); } }
 </style>

@@ -238,7 +238,7 @@ const AREAS = { platform: s.nav.platform, solutions: s.nav.solutions, library: s
   .ne-search-close { display: none; border: 0; background: transparent; color: var(--soft-on-dark); font-size: 22px; line-height: 1; cursor: pointer; padding: 0 4px; }
   .ne-search-results { position: absolute; top: calc(100% + 8px); right: 0; width: min(560px, calc(100vw - 32px)); max-height: min(70vh, 640px); overflow-y: auto; overscroll-behavior: contain; padding: 6px 0; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 16px 40px rgba(14, 20, 27, 0.22); z-index: 200; text-align: start; }
   .ne-search-results :global(.ne-search-group) { padding: 10px 16px 4px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber-on-light); }
-  .ne-search-results :global(.ne-search-hit) { display: flex; flex-direction: column; gap: 2px; padding: 8px 16px; color: var(--text); text-decoration: none; }
+  .ne-search-results :global(.ne-search-hit) { display: flex; flex-direction: column; gap: 2px; padding: 8px 16px; color: var(--text); }
   .ne-search-results :global(.ne-search-hit.active), .ne-search-results :global(.ne-search-hit:focus-visible) { background: var(--paper); outline: none; }
   @media (hover: hover) { .ne-search-results :global(.ne-search-hit:hover) { background: var(--paper); color: var(--text); } }
   .ne-search-results :global(.ne-search-title) { font-weight: 600; font-size: 15px; }

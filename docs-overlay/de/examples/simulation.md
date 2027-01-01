@@ -31,6 +31,8 @@ Simulation.
   Simulation im Kopf; Eigentümer, Bediener und Servicetechniker sehen die Geräte
   wie echte.
 
+![Die aufgeklappte Simulation des Planted Aquascape: die Werte des Modells, zuschaltbare Fehler, die Handgriffe eines Menschen](screen:simulator-tank)
+
 ## Die Servicebesuche
 
 Ein eigener Prozess der Demo, **Service visits** (`demo-maintenance`), spielt den
@@ -43,3 +45,5 @@ aufzeichnet - genau wie ein Mensch, der diese Arbeit macht. Manche Besuche komme
 einen Tag zu spät, manche Punkte warten auf den nächsten - wie im Leben.
 
 **[Demo als Ingenieur öffnen - der Simulator](demo:?account=engineer#/simulator)**
+
+![Was an einem Becken fällig ist: die Liste des Technikers](screen:aq-maintenance-list)

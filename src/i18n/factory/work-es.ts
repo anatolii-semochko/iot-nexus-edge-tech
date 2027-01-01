@@ -56,7 +56,7 @@ export const work: FactoryWork = {
       { title: "La IA", text: "Explica y propone", points: ["Redacta el informe del turno", "Muestra todo el recorrido de un lote", "Encuentra lo que se sale de lo normal", "Estudia el historial y propone cómo mejorar el proceso", "Propone un cambio, no lo hace a escondidas"] },
     ],
     note: "Un ejemplo: en el control, el recubrimiento sale demasiado fino. El sistema ya tiene todas las medidas del lote. La IA las compara y muestra en qué baño y cuándo hubo una desviación. La persona revisa el baño y decide qué hacer.",
-    more: "Cómo se limita la IA",
+    more: "Permisos de la IA y protección ante errores",
   },
   relay: {
     eyebrow: "Principio 3",

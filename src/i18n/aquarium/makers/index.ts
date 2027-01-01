@@ -26,6 +26,7 @@ export interface MakersContent {
     points: Card[]; note: string; more: string;
   };
   line: { eyebrow: string; title: string; lead: string; hub: Card; base: Card; light: Card; options: Card[]; extra: Card[] };
+  // the compatibility mark (2026-12-31, the user)
   ai: {
     eyebrow: string; title: string; lead: string;
     // the AI that grows the tank - its cycle; `badge` - in development

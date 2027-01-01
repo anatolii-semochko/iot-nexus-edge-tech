@@ -73,8 +73,8 @@ const shot = "/docs-screens/processes-expanded-light.webp";
     <div class="wrap stack">
       <div class="head"><div class="eyebrow">{c.library.eyebrow}</div><h2>{c.library.title}</h2><p class="lead">{c.library.lead}</p></div>
       <dl class="lib">{groups.map((g) => <div><dt>{c.library.groups[g]}</dt><dd>{LIB[g].map(([slug, name]) => <a href={go(`/library/process-${slug}/`)}>{name}</a>)}</dd></div>)}</dl>
-      <a class="more" href={go("/library/")}>{c.library.more} &rarr;</a>
-      <div class="card also"><h3>{c.library.aquarium.title}</h3><p>{c.library.aquarium.text}</p><a class="more" href={go("/solutions/aquarium/")}>{c.library.aquarium.more} &rarr;</a></div>
+      <a class="link-more" href={go("/library/")}>{c.library.more}</a>
+      <div class="card also"><h3>{c.library.aquarium.title}</h3><p>{c.library.aquarium.text}</p><a class="link-more" href={go("/solutions/aquarium/")}>{c.library.aquarium.more}</a></div>
     </div>
   </section>
 
@@ -103,10 +103,10 @@ const shot = "/docs-screens/processes-expanded-light.webp";
       <h2>{c.read}</h2>
       <LinkBlocks locale={locale} keys={["dataflow", "ai", "engineers"]} />
       <div class="links">
-        <a class="more" href={go("/architectures/controller/#command")}>{c.readLinks.path} &rarr;</a>
-        <a class="more" href={go("/docs/platform/processes/")}>{c.readLinks.docs} &rarr;</a>
-        <a class="more" href={go("/docs/extending/")}>{c.readLinks.own} &rarr;</a>
-        {repo && <a class="more" href={`${repo}/tree/${branch}/apps/orchestrator`} target="_blank" rel="noopener">{c.readLinks.code} &rarr;</a>}
+        <a class="link-more" href={go("/architectures/controller/#command")}>{c.readLinks.path}</a>
+        <a class="link-more" href={go("/docs/platform/processes/")}>{c.readLinks.docs}</a>
+        <a class="link-more" href={go("/docs/extending/")}>{c.readLinks.own}</a>
+        {repo && <a class="link-more" href={`${repo}/tree/${branch}/apps/orchestrator`} target="_blank" rel="noopener">{c.readLinks.code}</a>}
       </div>
     </div>
   </section>
@@ -118,7 +118,6 @@ const shot = "/docs-screens/processes-expanded-light.webp";
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .section { padding: 80px 0; }
   .top { border-top: 1px solid var(--line); }
-  section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
   .stack { display: flex; flex-direction: column; gap: 28px; }
   .head { display: flex; flex-direction: column; gap: 12px; }
   h2, h3 { margin: 0; }
@@ -136,7 +135,7 @@ const shot = "/docs-screens/processes-expanded-light.webp";
   .note, .soft { margin: 0; line-height: 1.65; }
   .soft { color: var(--soft-on-dark); }
   .ex { font-size: 14px; }
-  .task { color: var(--text); text-decoration: none; }
+  .task { color: var(--text); }
   .task p { flex: 1 1 auto; }
   .task .go { color: var(--link); font-weight: 600; font-size: 14px; }
   .shot { display: block; width: 100%; max-width: 980px; height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--radius); }
@@ -144,10 +143,9 @@ const shot = "/docs-screens/processes-expanded-light.webp";
   .lib > div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
   .lib dt { font-weight: 600; }
   .lib dd { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
-  .lib a { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--link); text-decoration: none; font-size: 15px; }
+  .lib a { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--link); font-size: 15px; }
   .lib a:hover, .lib a:focus-visible { border-color: var(--link); }
   @media (max-width: 700px) { .lib > div { grid-template-columns: minmax(0, 1fr); } }
-  .more { align-self: flex-start; color: var(--link); font-weight: 600; text-decoration: none; }
   .links { display: flex; flex-wrap: wrap; gap: 12px 26px; }
   .own { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 24px 48px; align-items: center; }
   @media (max-width: 1000px) { .own { grid-template-columns: minmax(0, 1fr); } }

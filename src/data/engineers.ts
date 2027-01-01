@@ -127,7 +127,7 @@ export const KIT: { key: KitKey; names: string[] }[] = [
 ];
 
 // moving to another version of the core (#versions): a copy of the database, then the tag
-export const UPDATE = `cd my-plant
+export const UPDATE = `cd my-project
 docker compose exec -T postgres sh -c \\
   'pg_dump -Fc -U "$POSTGRES_USER" "$POSTGRES_DB"' > before-update.dump
 
@@ -135,13 +135,13 @@ cd ../rasbora
 git fetch --tags
 git checkout v2.0.0
 
-cd ../my-plant
+cd ../my-project
 make up-all`;
 
 export const COMMANDS: Record<StartKey, string> = {
   clone: "git clone https://github.com/anatolii-semochko/rasbora.git\ncd rasbora",
   create: "make new-project",
-  process: "make add-process-kind KIND=example-threshold-monitor \\\n  TARGET=../my-plant NEW_KIND=pressure-guard",
-  run: "cd ../my-plant\nnano .env\nmake up-all",
+  process: "make add-process-kind KIND=example-threshold-monitor \\\n  TARGET=../my-project NEW_KIND=pressure-guard",
+  run: "cd ../my-project\nmake up-all",
   add: "",
 };

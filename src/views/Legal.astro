@@ -28,7 +28,7 @@ const texts = [...LEGAL[page]].sort((a, b) => Number(b.lang === (locale === "de"
   <section class="dark page-hero">
     <div class="wrap">
       <h1>{title}</h1>
-      <nav class="langs">{texts.map((x) => <a href={`#${x.lang}`}>{x.title}</a>)}</nav>
+      <nav class="toc">{texts.map((x) => <a href={`#${x.lang}`}>{x.title}</a>)}</nav>
     </div>
   </section>
   <section class="section white">
@@ -59,8 +59,6 @@ const texts = [...LEGAL[page]].sort((a, b) => Number(b.lang === (locale === "de"
 <style>
   .page-hero { padding: 72px 0 56px; }
   .page-hero .wrap { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
-  .langs { display: flex; gap: 20px; flex-wrap: wrap; }
-  .langs a { color: var(--soft-on-dark); }
   .legal { max-width: 820px; display: flex; flex-direction: column; gap: 56px; }
   .legal h3 { margin: 24px 0 8px; font-size: 18px; }
   .legal p, .legal li { line-height: 1.7; }

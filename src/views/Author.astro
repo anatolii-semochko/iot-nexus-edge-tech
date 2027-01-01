@@ -1,9 +1,9 @@
 ---
 // The author's page - the person behind Rasbora (a portfolio page): the
-// role he looks for, what he built in Rasbora, the experience, the
+// role, the experience, the
 // recommendations (a summary and the link to them on LinkedIn), his other public repositories, the skills, the
 // education and languages, the links (GitHub, LinkedIn - .env
-// PUBLIC_AUTHOR_*; the live demo). JSON-LD Person with sameAs.
+// PUBLIC_AUTHOR_*; the live demo). JSON-LD ProfilePage + Person; the same facts as plain text - /author.md.
 import Site from "../layouts/Site.astro";
 import { Image } from "astro:assets";
 import photo from "../assets/author/anatolii-semochko.png";
@@ -12,7 +12,7 @@ import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
 import { authorDocs } from "../i18n/documents";
 import diplomaPic from "../assets/documents/diploma.jpg";
-import { AUTHOR_GITHUB, AUTHOR_LINKEDIN, AUTHOR_EMAIL, AUTHOR_PROFILES, AUTHOR_ADDRESS, AUTHOR_SCHOOL } from "../lib/owner";
+import { AUTHOR_GITHUB, AUTHOR_LINKEDIN, AUTHOR_EMAIL, AUTHOR_PROFILES, AUTHOR_ADDRESS, AUTHOR_SCHOOL, LICENSE_URL } from "../lib/owner";
 // the profile's recommendations section (LinkedIn's own path under the profile URL)
 const recommendationsUrl = AUTHOR_LINKEDIN ? `${AUTHOR_LINKEDIN.replace(/\/+$/, "")}/details/recommendations/` : null;
 
@@ -30,20 +30,39 @@ const docs = authorDocs(locale).card;
 const demoUrl = demoLink(locale);
 const site = Astro.site?.href ?? "";
 const repoUrl = (repo: string) => (AUTHOR_GITHUB ? `${AUTHOR_GITHUB.replace(/\/$/, "")}/${repo}` : null);
+const repo = import.meta.env.PUBLIC_CORE_REPO_URL;
+const abs = (to: string) => new URL(to, site || "http://localhost").href;
+const pageUrl = abs(localizePath("/author/", locale));
 const jsonLd = [
   {
     "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: pageUrl,
+    inLanguage: locale,
+    mainEntity: { "@id": `${pageUrl}#person` },
+  },
+  {
+    "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${pageUrl}#person`,
     name: a.name,
     jobTitle: a.role,
-    image: new URL(photo.src, site || "http://localhost").href,
+    description: a.tagline,
+    image: abs(photo.src),
     address: { "@type": "PostalAddress", ...AUTHOR_ADDRESS },
     alumniOf: { "@type": "CollegeOrUniversity", name: AUTHOR_SCHOOL },
-    url: new URL(localizePath("/author/", locale), site || "http://localhost").href,
+    hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: a.education.degree, recognizedBy: { "@type": "CollegeOrUniversity", name: AUTHOR_SCHOOL }, url: abs(localizePath("/author/documents/", locale)) },
+    hasOccupation: a.experience.map((x) => ({ "@type": "Role", roleName: x.title, description: `${x.period}, ${x.org}. ${x.text}`, hasOccupation: { "@type": "Occupation", name: x.title, skills: x.tags.join(", ") } })),
+    url: pageUrl,
     ...(AUTHOR_EMAIL ? { email: `mailto:${AUTHOR_EMAIL}` } : {}),
     sameAs: AUTHOR_PROFILES,
+    knowsLanguage: ["uk", "en", "pl"],
     knowsAbout: a.skills.flatMap((g) => g.items),
   },
+  // the code to read, by its author
+  ...(repo
+    ? [{ "@context": "https://schema.org", "@type": "SoftwareSourceCode", name: "Rasbora", codeRepository: repo, license: LICENSE_URL, programmingLanguage: ["TypeScript", "Go", "C++"], author: { "@id": `${pageUrl}#person` } }]
+    : []),
 ];
 ---
 <Site locale={locale} path="/author/" title={`${a.name} - ${a.role}`} bareTitle description={a.tagline} jsonLd={jsonLd}>
@@ -73,15 +92,6 @@ const jsonLd = [
       <div class="about">
         <h2>{a.aboutTitle}</h2>
         {a.about.map((x) => <p class="lead">{x}</p>)}
-      </div>
-      <h2>{a.builtTitle}</h2>
-      <div class="grid-cards built">
-        {a.built.map((x) => (
-          <div class="card">
-            <h3>{x.title}</h3>
-            <p>{x.text}</p>
-          </div>
-        ))}
       </div>
     </div>
   </section>
@@ -200,9 +210,8 @@ const jsonLd = [
   .rule { border-bottom: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 32px; }
   .about { display: flex; flex-direction: column; gap: 16px; }
-  .built { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
   .repos { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-  .link { text-decoration: none; color: inherit; }
+  .link { color: inherit; }
   @media (hover: hover) { .link:hover { border-color: var(--amber-on-light); color: inherit; } }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
   .chips li { padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; background: var(--paper); }
@@ -223,7 +232,7 @@ const jsonLd = [
   .edu { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; padding-top: 16px; border-top: 1px solid var(--line); }
   .edu > div { display: flex; flex-direction: column; gap: 8px; }
   .plain { margin: 0; padding-left: 18px; }
-  .docs-card { display: flex; gap: 18px; align-items: center; margin-top: 8px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); color: inherit; text-decoration: none; transition: border-color 0.15s, box-shadow 0.15s; }
+  .docs-card { display: flex; gap: 18px; align-items: center; margin-top: 8px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); color: inherit; transition: border-color 0.15s, box-shadow 0.15s; }
   @media (hover: hover) { .docs-card:hover { border-color: var(--amber-on-light); box-shadow: 0 8px 22px rgba(14, 20, 27, 0.08); color: inherit; } }
   :global(.docs-pic) { flex: 0 0 auto; width: 200px; height: auto; border-radius: 4px; }
   .docs-text { display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--muted); }

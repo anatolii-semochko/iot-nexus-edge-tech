@@ -37,6 +37,8 @@ de simulación, sin ajustes.
 
 **[Abrir la demo como propietario](demo:?account=owner)**
 
+![El propietario: todos los paneles, un menú corto](screen:ex-role-owner)
+
 ## Operador - los paneles de control
 
 Un operador lleva su área - los mismos paneles, con los controles: modos,
@@ -57,6 +59,8 @@ datos). Cada objeto en cada nivel - ver, controlar, configurar.
 
 **[Abrir la demo como ingeniero](demo:?account=engineer)**
 
+![El ingeniero: el menú completo y la insignia «Simulación»](screen:ex-role-engineer)
+
 ## Técnico de servicio - el mantenimiento
 
 El técnico de servicio mantiene el equipo en funcionamiento: pruebas,
@@ -67,6 +71,8 @@ base de datos).
 
 **[Abrir la demo como técnico de servicio](demo:?account=service)**
 
+![El técnico de servicio: los dispositivos, los procesos y los registros, sin marcas de simulación](screen:ex-role-service)
+
 ## Despachador: toda la instalación de un vistazo
 
 Un despachador lo ve todo y no maneja nada: cada panel, los nodos, los
@@ -74,6 +80,8 @@ dispositivos, los procesos, los eventos en vivo y los registros, para ver un
 problema el primero y llamar a quien lo resuelve.
 
 **[Abrir la demo como despachador](demo:?account=dispatcher)**
+
+![El despachador: lo ve todo, no cambia nada](screen:ex-role-dispatcher)
 
 ## Gestor de alquileres e inquilino: las unidades alquiladas
 
@@ -84,6 +92,8 @@ de los demás.
 
 **[Abrir la demo como gestor de alquileres](demo:?account=lease)** -
 **[como inquilino](demo:?account=tenant)**
+
+![El inquilino: menos tarjetas, un menú de dos líneas](screen:ex-role-tenant)
 
 ## El asistente de IA en la demo
 

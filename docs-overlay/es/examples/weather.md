@@ -31,6 +31,8 @@ El avatar **Weather** en el nivel superior del Panel y **Premises -> Energy Fiel
 -> Weather**: ahora, las próximas horas, los tres días y el anemómetro, que gira
 con el viento.
 
+![Las próximas 24 horas y los días siguientes](screen:weather-forecast)
+
 ## Qué cambiar
 
 Los **ajustes** de su proceso (Procesos -> Weather Node -> el botón Ajustes del
@@ -40,3 +42,5 @@ luz; en una instalación real, sus dispositivos en lugar de la simulación.
 Más sobre el módulo: [Tiempo](/es/docs/modules/weather/).
 
 **[Abrir la demo - el tiempo](demo:?account=owner#/dashboard?at=Weather)**
+
+![Los ajustes: el lugar, el pronóstico, las zonas de luz](screen:config-weather)

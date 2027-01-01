@@ -440,7 +440,7 @@ export const uk: ArchitecturesContent = {
         paragraphs: [
           "Кожен об'єкт системи - пристрій, вузол, процес - має права за ролями: гість, глядач, оператор, адміністратор, а також групи. Та сама модель поширюється на машини: інтерфейс діє від імені вибраного для нього користувача, ШІ-асистент має рівні доступу для кожного виду роботи, клієнт MCP тримає токен, який зберігається лише як хеш.",
         ],
-        see: [{ label: "Шлях команди", to: "/architectures/controller/#command" }, { label: "ШІ під контролем", to: "/ai-control/" }],
+        see: [{ label: "Шлях команди", to: "/architectures/controller/#command" }, { label: "Повноваження ШІ та захист від помилок", to: "/ai-control/" }],
       },
       {
         id: "outside-writes",
@@ -513,7 +513,7 @@ export const uk: ArchitecturesContent = {
       ],
       links: [
         { label: "Ролі в посібнику", to: "/docs/platform/configuration/users/roles/" },
-        { label: "ШІ під контролем", to: "/ai-control/" },
+        { label: "Повноваження ШІ та захист від помилок", to: "/ai-control/" },
         { label: "Шлях команди крок за кроком", to: "/engineers/data-flow/#command" },
       ],
     },

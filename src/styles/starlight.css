@@ -31,6 +31,11 @@
   --sl-color-bg: #f5f7f9;
 }
 
+/* the guide's links - the site's look (styles/links.css): blue, no underline */
+:root[data-theme="dark"] { --link: var(--link-on-dark); --link-hover: var(--amber); }
+.sl-markdown-content a:not(:where(.not-content *, .sl-anchor-link)) { color: var(--link); text-decoration: none; }
+@media (hover: hover) { .sl-markdown-content a:hover:not(:where(.not-content *, .sl-anchor-link)) { color: var(--link-hover); } }
+
 /* the guide's screenshots (scripts/sync-docs.mjs): the light or the dark one - by the site's theme */
 .sl-markdown-content .ne-shot {
   display: block;
@@ -141,3 +146,12 @@ mobile-starlight-toc li[hidden] { display: none; }
 }
 /* Starlight's hover stuck after a tap on a phone */
 @media (hover: none) { .pagination-links > a:hover { border-color: var(--sl-color-gray-5); } }
+
+/* a phone: a table of two columns (a message - what to do) - the second under the first, both the page's width */
+@media (max-width: 40rem) {
+  .sl-markdown-content table:has(th:nth-child(2):last-child) :is(tbody, tr, td) { display: block; }
+  .sl-markdown-content table:has(th:nth-child(2):last-child) thead { display: none; }
+  .sl-markdown-content table:has(th:nth-child(2):last-child) tr { padding-block: 0.75rem; border-bottom: 1px solid var(--sl-color-gray-5); }
+  .sl-markdown-content table:has(th:nth-child(2):last-child) td { padding: 0; border: 0; }
+  .sl-markdown-content table:has(th:nth-child(2):last-child) td:first-child { margin-bottom: 0.35rem; font-weight: 600; }
+}

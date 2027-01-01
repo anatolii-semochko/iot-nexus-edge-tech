@@ -2,6 +2,7 @@
 // One Library package: what it is, what it works with, its devices by
 // role (a node), its README and its other documents - wiring, firmware, PCB (from CORE; the pictures and files
 // they link to served from /library-files/), a link to its source.
+import LinkBlocks from "../components/LinkBlocks.astro";
 import Site from "../layouts/Site.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { t } from "../i18n/ui";
@@ -44,12 +45,13 @@ const s = t(locale);
       )}
     </div>
   </section>
+  <section class="section doors"><div class="wrap"><LinkBlocks locale={locale} keys={["start", "device"]} /></div></section>
 </Site>
 
 <style>
   .page-hero { padding: 56px 0; }
+  .doors { padding-top: 0; }
   .page-hero .wrap { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
-  .back { font-family: var(--mono); font-size: 14px; color: var(--muted-on-dark); text-decoration: none; }
   .body { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
   .facts { flex: 1 1 260px; display: flex; flex-direction: column; gap: 28px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
   .facts h2 { font-size: 15px; font-family: var(--mono); font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 12px; }

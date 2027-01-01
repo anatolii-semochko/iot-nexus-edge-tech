@@ -38,6 +38,8 @@ no settings to change.
 
 **[Open the demo as the owner](demo:?account=owner)**
 
+![The owner: every panel, a short menu](screen:ex-role-owner)
+
 ## Operator - the control panels
 
 An operator runs their own area - the same Dashboard panels, with the
@@ -59,6 +61,8 @@ database). Every object at every level - view, control, configure.
 
 **[Open the demo as the engineer](demo:?account=engineer)**
 
+![The engineer: the whole menu and the Simulation badge](screen:ex-role-engineer)
+
 ## Service technician - the maintenance
 
 The service technician keeps the equipment working: the tests, the
@@ -68,6 +72,8 @@ simulation marks, no system service (backups, the database).
 
 **[Open the demo as the service technician](demo:?account=service)**
 
+![The service technician: the devices, the processes and the logs, with no simulation marks](screen:ex-role-service)
+
 ## Dispatcher - the whole site at a glance
 
 A dispatcher watches everything and runs nothing: every panel, the nodes,
@@ -75,6 +81,8 @@ the devices, the processes, the live events and the logs - to see a problem
 first and call the one who fixes it.
 
 **[Open the demo as the dispatcher](demo:?account=dispatcher)**
+
+![The dispatcher: sees everything, changes nothing](screen:ex-role-dispatcher)
 
 ## Lease manager and tenant - the rented units
 
@@ -84,6 +92,8 @@ and its meter - their consumption and what it cost, nothing of the others.
 
 **[Open the demo as the lease manager](demo:?account=lease)** -
 **[as the tenant](demo:?account=tenant)**
+
+![The tenant: fewer cards, a menu of two lines](screen:ex-role-tenant)
 
 ## The AI Assistant in the demo
 

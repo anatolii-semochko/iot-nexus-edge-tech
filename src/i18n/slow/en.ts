@@ -92,7 +92,7 @@ export const en: SlowContent = {
         { title: "Reports and recommendations", text: "Daily and weekly reports in plain words; the recommended change with its reason - and the forecast to the target." },
         { title: "Adaptation", text: "The AI sees the history - the earlier decisions, their results and the mistakes - and builds the next decision on them." },
         { title: "The processes act", text: "The dosing pumps, the irrigation valves, the light programmes are on the same platform: a confirmed recommendation becomes a changed dose, logged with its author." },
-        { title: "The AI within limits", text: "Off, Confirm or Auto - per area; the safety rules no command can break, whoever sends it." },
+        { title: "AI with clear permissions", text: "Off, Confirm or Auto - per area; the safety rules no command can break, whoever sends it." },
       ],
     },
     {

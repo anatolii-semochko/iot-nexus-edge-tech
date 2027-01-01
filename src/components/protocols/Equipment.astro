@@ -131,8 +131,8 @@ END_IF;`;
       <div class="speaks" translate="no">{x.speaks.map((s) => <span>{s}</span>)}</div>
       <p>{x.text}</p>
       <div class="to">
-        {x.own ? <a href={localizePath(x.url, locale)}>{b.ownLinkLabel}</a> : <a href={x.url} target="_blank" rel="noopener nofollow">{b.makerLabel}</a>}
-        {x.library && <a href={localizePath(`/library/${x.library}/`, locale)}>{b.libraryLabel}</a>}
+        {x.own ? <a class="link-more" href={localizePath(x.url, locale)}>{b.ownLinkLabel}</a> : <a class="link-more" href={x.url} target="_blank" rel="noopener nofollow">{b.makerLabel}</a>}
+        {x.library && <a class="link-more" href={localizePath(`/library/${x.library}/`, locale)}>{b.libraryLabel}</a>}
       </div>
     </li>
   ))}
@@ -168,8 +168,7 @@ END_IF;`;
   .speaks span { font-family: var(--mono); font-size: 12px; padding: 1px 8px; border-radius: 6px; background: var(--paper); border: 1px solid var(--line); }
   .eq p { line-height: 1.6; }
   .to { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: auto; padding-top: 6px; font-size: 14px; }
-  .to a { color: var(--link); text-decoration: none; font-weight: 600; }
-  @media (hover: hover) { .to a:hover { color: var(--amber-on-light); } }
+
   figure { margin: 12px 0 0; max-width: 1100px; width: 100%; align-self: center; }
   figcaption { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--muted); }
 </style>

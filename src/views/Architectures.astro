@@ -72,7 +72,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
       <Image src={layersPic} alt={x.system.alt} widths={[560, 1120]} sizes="(max-width: 700px) 92vw, 640px" class="scene layers" />
       <div class="mid"><SystemStack labels={x.system.labels} /></div>
       <p class="plain">{x.system.note}</p>
-      <a class="more" href={go("/engineers/data-flow/")}>{x.system.more} &rarr;</a>
+      <a class="link-more" href={go("/engineers/data-flow/")}>{x.system.more}</a>
     </div>
   </section>
   <section id="properties" class="blueprint section top">
@@ -124,7 +124,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         <p>{x.numbers.pi.lead}</p>
         <dl class="stats">{x.numbers.pi.stats.map(([v, t]) => <div><dt>{v}</dt><dd>{t}</dd></div>)}</dl>
         <p>{x.numbers.pi.note}</p>
-        <a class="more" href={go("/hardware/raspberry-pi/")}>Raspberry Pi &rarr;</a>
+        <a class="link-more" href={go("/hardware/raspberry-pi/")}>Raspberry Pi</a>
       </div>
     </div>
   </section>
@@ -202,28 +202,22 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
 </Site>
 <style>
   .page-hero { padding: 64px 0; }
-  section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
-  .toc { display: flex; flex-wrap: wrap; gap: 8px; }
-  .toc a { padding: 4px 12px; border: 1px solid var(--line-dark-strong); border-radius: 999px; color: var(--soft-on-dark); font-size: 14px; text-decoration: none; }
-  .toc a:hover, .toc a:focus-visible { border-color: var(--amber); color: #fff; }
   :global(.scene) { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
   :global(.scene.layers) { max-width: 640px; }
   .stack > * { min-width: 0; max-width: 100%; }
   .mid { display: flex; justify-content: center; }
   .plain { margin: 0; line-height: 1.65; }
   .limits { padding-left: 16px; border-left: 4px solid #e0483c; }
-  .more { align-self: flex-start; color: var(--link); font-weight: 600; text-decoration: none; }
   .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 1000px) { .three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 600px) { .three { grid-template-columns: minmax(0, 1fr); } }
-  .prop { display: flex; flex-direction: column; border-top: 4px solid var(--amber); color: var(--text); text-decoration: none; }
+  .prop { display: flex; flex-direction: column; border-top: 4px solid var(--amber); color: var(--text); }
   .prop p { flex: 1 1 auto; }
   .prop .cta { color: var(--link); font-size: 14px; font-weight: 600; }
   .fails { width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--surface); border: 1px solid var(--line); font-size: 15px; line-height: 1.55; }
   .fails th, .fails td { padding: 14px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
   .fails thead th { border-top: 0; color: var(--muted); font-size: 13px; }
   .fails th:first-child { width: 19%; }
-  .fails th a { color: var(--link); text-decoration: none; }
   .fails .cap { display: none; }
   @media (max-width: 800px) {
     .fails, .fails tbody, .fails tr, .fails th, .fails td { display: block; width: auto; }
@@ -254,7 +248,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   .first { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
   @media (max-width: 1100px) { .first { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 600px) { .first { grid-template-columns: minmax(0, 1fr); } }
-  .first a { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 18px; box-sizing: border-box; border: 1px solid var(--line-dark-strong); border-radius: var(--radius); color: var(--soft-on-dark); line-height: 1.5; text-decoration: none; }
+  .first a { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 18px; box-sizing: border-box; border: 1px solid var(--line-dark-strong); border-radius: var(--radius); color: var(--soft-on-dark); line-height: 1.5; }
   .first a:hover, .first a:focus-visible { border-color: var(--amber); }
   .first strong { color: #fff; }
   .first .n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--amber); color: var(--ink); font-weight: 700; }
@@ -273,7 +267,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   /* the roles: a wide block each - its scheme, its name and status, its text; a row with a page is a link as a
      whole (the border and the arrow mark it, the arrow moves on hover - transform only) */
   .roles { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
-  .role { display: grid; grid-template-columns: 120px minmax(0, 1fr) 16px; gap: 20px; align-items: center; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: #2b3846; text-decoration: none; line-height: 1.6; }
+  .role { display: grid; grid-template-columns: 120px minmax(0, 1fr) 16px; gap: 20px; align-items: center; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: #2b3846; line-height: 1.6; }
   .role.wide { grid-template-columns: 200px minmax(0, 1fr) 16px; gap: 24px; padding: 18px 24px; }
   :global(.sec-pic) { display: block; width: 100%; height: auto; }
   .role-text { display: flex; flex-direction: column; gap: 4px; }

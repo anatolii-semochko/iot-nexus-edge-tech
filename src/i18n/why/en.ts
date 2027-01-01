@@ -79,7 +79,7 @@ export const en: WhyContent = {
       { title: "Cheap nodes on real buses", text: "STM32 nodes on CAN and ESP32 nodes on MQTT with our own firmware; EdgeX Foundry with our own CAN device-service as the gateway." },
       { title: "A digital twin for every device", text: "Every node and device is real or simulated, switched live - a site can be built and tested before the hardware arrives." },
       { title: "Packages (DNP)", text: "A device, a node or a process is one package that passes through all the layers: the model, the logic, the interface, the documentation, the AI." },
-      { title: "AI within limits", text: "The assistant reads the system and proposes changes; it applies them only at the access level you gave it - Off, Confirm or Auto. The same tools are open to any agent over MCP." },
+      { title: "AI with clear permissions", text: "The assistant reads the system and proposes changes; it applies them only at the access level you gave it - Off, Confirm or Auto. The same tools are open to any agent over MCP." },
       { title: "Open", text: "The core is open source. A project for a site is built on top of it, not in a fork." },
     ],
     alt: "Six layers as steps: the nodes and devices, the gateway, the model, the bus and the history, the processes, the people and the AI",

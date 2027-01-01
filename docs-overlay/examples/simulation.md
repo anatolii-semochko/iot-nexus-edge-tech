@@ -28,6 +28,8 @@ anyone with nothing wired. All of it is the same simulation.
   sees the blue tint on simulated rows and the header's Simulation badge;
   the owner, the operators and the service technician see the units as real.
 
+![The Planted Aquascape's simulation opened: the model's values, the faults to switch on, a person's actions](screen:simulator-tank)
+
 ## The service visits
 
 A demo process of its own, **Service visits** (`demo-maintenance`), plays the
@@ -39,3 +41,5 @@ every test and command it records - the same as a person doing the work. Some
 visits come a day late, some items wait for the next one - as in life.
 
 **[Open the demo as the engineer - the Simulator](demo:?account=engineer#/simulator)**
+
+![What is due on a tank: the technician's list](screen:aq-maintenance-list)

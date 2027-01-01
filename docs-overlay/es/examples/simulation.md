@@ -30,6 +30,8 @@ funciona para cualquiera sin nada cableado. Todo eso es la misma simulación.
   cabecera; el propietario, los operadores y el técnico de servicio ven las
   unidades como reales.
 
+![La simulación del Planted Aquascape desplegada: los valores del modelo, los fallos que se pueden activar, las acciones de una persona](screen:simulator-tank)
+
 ## Las visitas de servicio
 
 Un proceso propio de la demo, **Service visits** (`demo-maintenance`),
@@ -42,3 +44,5 @@ registra, igual que una persona que hace ese trabajo. Algunas visitas llegan un
 día tarde y algunas tareas esperan a la siguiente, como en la vida.
 
 **[Abrir la demo como ingeniero - el Simulador](demo:?account=engineer#/simulator)**
+
+![Lo que toca hacer en un acuario: la lista del técnico](screen:aq-maintenance-list)

@@ -31,6 +31,8 @@ Der Avatar **Weather** auf der obersten Ebene des Dashboards und **Premises ->
 Energy Field -> Weather**: jetzt, die nächsten Stunden, die drei Tage, das
 Anemometer, das sich mit dem Wind dreht.
 
+![Die nächsten 24 Stunden und die kommenden Tage](screen:weather-forecast)
+
 ## Was man ändert
 
 Die **Einstellungen** des Prozesses (Prozesse -> Weather Node -> die Schaltfläche
@@ -40,3 +42,5 @@ Zonen des Lichts; an einem echten Standort - seine Geräte statt der Simulation.
 Mehr zum Modul - [Wetter](/de/docs/modules/weather/).
 
 **[Demo öffnen - das Wetter](demo:?account=owner#/dashboard?at=Weather)**
+
+![Die Einstellungen: Ort, Prognose, Lichtzonen](screen:config-weather)

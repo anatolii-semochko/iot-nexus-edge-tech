@@ -36,7 +36,7 @@ const START = [aq("light-setup/"), aq("for-makers/#device"), demoLink(locale, "a
           <img src={SOFT[i].shot} {...sizeOf(SOFT[i].shot)} alt={cardAlt(locale, SOFT[i].shot)} class="crop" loading="lazy" />
           <h4>{x.title}</h4>
           <p>{x.text}</p>
-          <span class="more">{x.more}</span>
+          <span class="link-more">{x.more}</span>
         </a>
       ))}
     </div>
@@ -45,7 +45,7 @@ const START = [aq("light-setup/"), aq("for-makers/#device"), demoLink(locale, "a
         <h3 class="sub">{c.hardTitle}</h3>
         <p class="hard-lead">{c.hardLead}</p>
         {c.hard.map((x, i) => (
-          <a class="card" href={HARD[i]}><h4>{x.title}</h4><p>{x.text}</p><span class="more">{x.more}</span></a>
+          <a class="card" href={HARD[i]}><h4>{x.title}</h4><p>{x.text}</p><span class="link-more">{x.more}</span></a>
         ))}
       </div>
       <a href={HARD[0]}><Image src={node} alt={c.hard[0].title} widths={[520, 1040]} sizes="(max-width: 1000px) 92vw, 520px" class="node-photo" /></a>
@@ -72,7 +72,7 @@ const START = [aq("light-setup/"), aq("for-makers/#device"), demoLink(locale, "a
   .card p { font-size: 16px; }
   /* the top of the screenshot - enough to recognise it */
   .crop { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 0; border: 1px solid var(--line); border-radius: 8px; }
-  .more { margin-top: auto; color: var(--link); font-weight: 500; font-size: 15px; }
+  .link-more { margin-top: auto; }
   .hard-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 40px; align-items: center; margin-top: 20px; }
   .hard { display: flex; flex-direction: column; gap: 16px; }
   .hard-lead { margin: 0; color: var(--muted); }

@@ -54,6 +54,8 @@ export interface ArchSection {
   figure?: ArchFigureKey;
   /** A 3D picture of the section (ArchitecturePage.astro's sectionPics); `alt` describes it. */
   picture?: "offline" | "ai" | "hardware" | "ports" | "rights" | "writes" | "remote" | "crypt" | "backup" | "levels" | "scale" | "gone" | "agents" | "uns" | "maps" | "timing" | "link" | "broker" | "scada" | "agent" | "stopped" | "segmentOffline" | "double";
+  /** A small table, shown open; `{date}` in the caption is the day of the measurement. */
+  table?: { caption: string; date: string; cols: string[]; rows: string[][] };
   /** A line under the points. */
   note?: string;
   cards?: { title: string; text: string; to?: string }[];

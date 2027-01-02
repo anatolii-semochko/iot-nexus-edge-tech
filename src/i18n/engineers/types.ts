@@ -14,7 +14,7 @@ export interface Head {
 export type SectionKey = "begin" | "repos" | "layers" | "build" | "package" | "code" | "dashboard" | "kit" | "rules" | "versions" | "work" | "start" | "assistant";
 export type RepoKey = "core" | "aquarium" | "home" | "site" | "own";
 export type SampleKey = "node" | "contract" | "process" | "api" | "ui";
-export type KitKey = "read" | "write" | "show" | "alarm" | "time" | "load" | "simulate" | "config" | "ai" | "ui";
+export type KitKey = "read" | "write" | "show" | "alarm" | "time" | "load" | "simulate" | "config" | "ai" | "ui" | "uiParts";
 export type WorkKey = "simulate" | "test" | "frames" | "logs" | "agent" | "update";
 export type VersionKey = "core" | "images" | "library" | "own" | "database" | "settings";
 // what the assistant does - each checked in real conversations on the local demo (2026-12-30)
@@ -60,7 +60,7 @@ export interface EngineersContent {
   };
   code: Head & { items: Record<SampleKey, Card>; source: string; example: string; note: string };
   dashboard: Head & { alt: string; shot: string; items: [Card, Card, Card]; own: string; rights: string; source: string; guide: string; demo: string };
-  kit: Head & { cols: [string, string]; rows: Record<KitKey, string>; note: string };
+  kit: Head & { cols: [string, string]; rows: Record<KitKey, string>; note: string; links: [string, string, string] };
   rules: Head & { items: Card[] };
   versions: Head & {
     figure: { alt: string; core: string; today: string; next: string; packages: string; main: string; mainSub: string; move: string; database: string; databaseSub: string };

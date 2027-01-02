@@ -161,11 +161,13 @@ export const moreDe: ArchMore = {
           "Keine Verbindung? Sie sehen den letzten Zustand, und Ihre Änderung wartet.",
           "Was inzwischen vor Ort geändert wurde, überschreibt Ihre Änderung nicht.",
         ],
+        note: "Geprüft haben wir das mit zwei Rechnern: Ein Raspberry Pi 4 schickte seine Berichte an einen Laptop. Seine zehn Aquarien reihten sich im Park neben die örtlichen ein. Wir haben die Verbindung zwei Minuten lang getrennt und die Einstellungen zweier Aquarien geändert. Danach war die eine Änderung nach etwa einer halben Minute übernommen. Die andere lehnte der Raspberry Pi ab, weil dieselbe Einstellung inzwischen vor Ort geändert worden war. Geprüft wurde im Heimnetz, ohne HTTPS.",
         picture: "link",
         alt: "Ein Mensch an einem Bildschirm mit drei farbigen Kacheln; zwei entfernte Anlagen - ein Aquarium mit Rasbora-Schrank und ein Ofen mit einem anderen Controller - schicken ihre Berichte an diesen Bildschirm",
         see: [
           { label: "Der Aquarienpark", to: "/solutions/aquarium/#park" },
           { label: "So wird es eingerichtet", to: "/docs/modules/aquarium/park/" },
+          { label: "Die Zentrale wünscht, das Segment entscheidet: die Prüfung", to: "/architectures/reliability/#checked" },
         ],
       },
       {

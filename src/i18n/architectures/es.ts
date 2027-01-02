@@ -23,7 +23,7 @@ export const es: ArchBase = {
         { key: "controller", name: "El centro de control", status: "live", text: "Rasbora interroga los buses, lleva los procesos y da las órdenes: a sus propios nodos, a dispositivos Modbus, a un PLC, a máquinas CANopen.", to: "/architectures/controller/" },
         { key: "supervised", name: "Un nodo bajo SCADA o MES", status: "live", text: "Un sistema superior lee la instalación y escribe en ella - mediante un servidor OPC UA, un servidor Modbus TCP, un nodo Sparkplug B, un nodo CANopen - dentro de las reglas de la propia instalación.", to: "/architectures/supervised/" },
         { key: "gateway", name: "Una pasarela entre protocolos", status: "live", text: "Lo que entra por Modbus o CAN sale por OPC UA o Sparkplug B: un modelo en el centro, un historial, un registro de órdenes.", to: "/architectures/gateway/" },
-        { key: "multisite", name: "Una red de instalaciones", status: "possible", text: "Varias instalaciones, cada una con su Rasbora, reunidas por un broker común (un Unified Namespace) o por un SCADA. Los acuarios de otros lugares ya se reúnen en una pantalla.", to: "/architectures/multisite/" },
+        { key: "multisite", name: "Una red de instalaciones", status: "live", text: "Varias instalaciones, cada una con su Rasbora, reunidas por un broker común (un Unified Namespace) o por un SCADA. Los acuarios de otros lugares ya se reúnen en una pantalla.", to: "/architectures/multisite/" },
       ],
       soon: "Página en preparación",
     },
@@ -410,7 +410,7 @@ export const es: ArchBase = {
         { status: "live", text: "Ante un rechazo, el sistema de arriba recibe el error de su protocolo: una excepción, un código de estado o de aborto." },
         { status: "live", text: "La página Comunicación -> Interfaces: quién se conectó, qué pidió, las últimas escrituras y rechazos." },
         { status: "planned", text: "OPC UA con certificados (Sign, SignAndEncrypt) y usuarios; MQTT con TLS y autenticación." },
-        { status: "possible", text: "Un valor temporal del sistema de arriba: en cuanto deja de confirmarlo, la instalación vuelve al suyo." },
+        { status: "live", text: "Un valor temporal del sistema de arriba: si este calla, la instalación vuelve al suyo. Lo hace el proceso Central Wish, por Modbus TCP." },
       ],
       links: [
         { label: "MQTT y Sparkplug B", to: "/protocols/mqtt/" },

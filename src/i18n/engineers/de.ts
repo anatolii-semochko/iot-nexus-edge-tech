@@ -161,9 +161,11 @@ export const de: EngineersContent = {
       simulate: "Werte für simulierte Geräte aus Ihrem Modell",
       config: "Ein Schema, das die Einstellungen prüft, und die Antwort auf einen einmaligen Befehl",
       ai: "Ein eigenes Werkzeug für den Assistenten: nur lesend oder mit einem Vorschlag, den ein Mensch annimmt",
+      uiParts: "Fertige Anzeigen, Diagramme, Tabellen und Fenster für Ihr Panel",
       ui: "Die Register der Oberfläche: Panel eines Prozesses, Aussehen eines Geräts, Karte auf dem Dashboard",
     },
     note: "Fremde Programme erreichen dasselbe über REST und MCP, SCADA und MES über OPC UA, Modbus TCP und Sparkplug B.",
+    links: ["Fertige UI-Komponenten: Anzeigen, Diagramme, Tabellen", "Ein eigenes Panel, Schritt für Schritt", "Ein Prozess im Detail"],
   },
   rules: {
     eyebrow: "Grundsätze",

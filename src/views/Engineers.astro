@@ -197,6 +197,9 @@ const START: StartKey[] = ["clone", "create", "process", "run", "add"];
           ))}
         </tbody>
       </table>
+      <div class="links">
+        {["ui-components", "ui-panel", "process-code"].map((page, i) => <a class="link-more" href={go(`/docs/extending/${page}/`)}>{c.kit.links[i]}</a>)}
+      </div>
       <p class="plain">{c.kit.note}</p>
     </div>
   </section>

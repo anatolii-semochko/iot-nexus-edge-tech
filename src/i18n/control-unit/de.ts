@@ -141,6 +141,7 @@ export const de: ControlUnitText = {
       { title: "Licht und Ton", text: "Grüne, gelbe und rote LEDs und ein Summer zeigen den Zustand des Systems und den Puls des Kerns; eine Mute-Taste; Schalter, die den Summer und den automatischen Neustart abschalten." },
       { title: "Aktive Kühlung", text: "Ein Rasbora-Prozess regelt den Lüfter des Raspberry Pi nach dessen Temperaturkurve (einstellbar). Geht die Steuerung verloren, dreht der Knoten den Lüfter auf die höchste Drehzahl." },
     ],
+    screen: { title: "Was Sie in Rasbora sehen", text: "Der Ressourcenmonitor zeigt die Platine neben dem Computer selbst: wie warm und feucht es im Schrank ist, ob die Versorgung ihre 5 V hält, wie schnell der Lüfter dreht. Der Ring um jede Anzeige zeigt, wo eine Warnung beginnt und wo ein Fehler. Diese Grenzen legen Sie selbst fest.", alt: "Vier Anzeigen mit ihrem Tagesverlauf: Temperatur im Schrank, Luftfeuchte, 5-V-Versorgung und Lüfter", caption: "Die Werte der Kontrollplatine in der Demo; dort ist die Platine simuliert." },
     images: [
       { key: "rcb-bare-top", alt: "Die unbestückte Steuerplatine, Oberseite", caption: "Oberseite, unbestückt" },
       { key: "rcb-bare-bottom", alt: "Die unbestückte Steuerplatine, Unterseite", caption: "Unterseite, unbestückt" },

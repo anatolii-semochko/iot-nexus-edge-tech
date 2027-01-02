@@ -123,6 +123,7 @@ export const KIT: { key: KitKey; names: string[] }[] = [
   { key: "simulate", names: ["simulateDevice", "simulateDevices"] },
   { key: "config", names: ["registerConfigSchema", "completeCommand"] },
   { key: "ai", names: ["registerAiTool", "registerAiAction"] },
+  { key: "uiParts", names: ["ArcGauge", "SeriesChart", "UnitPopup", "useProcessLiveState"] },
   { key: "ui", names: ["processTypeRegistry", "deviceTypeRegistry", "dashboardRegistry"] },
 ];
 

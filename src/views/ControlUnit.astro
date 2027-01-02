@@ -9,6 +9,7 @@ import WorksWith from "../components/WorksWith.astro";
 import LinkBlocks from "../components/LinkBlocks.astro";
 import Site from "../layouts/Site.astro";
 import { Image } from "astro:assets";
+import { sizeOf } from "../lib/shotSize";
 import type { ImageMetadata } from "astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { controlUnit, CONTROL_UNIT_PATH, CU_SOURCES } from "../i18n/control-unit";
@@ -22,6 +23,7 @@ const p = controlUnit(locale);
 const go = (to: string) => localizePath(to, locale);
 const files = import.meta.glob<{ default: ImageMetadata }>("../assets/control-unit/*.webp", { eager: true });
 const pic = (img: CuImage) => files[`../assets/control-unit/${img.key}.webp`]?.default;
+const shot = "/docs-screens/resource-monitor-node-light.webp";
 const media = "/media/control-unit";
 ---
 <Site locale={locale} path={CONTROL_UNIT_PATH} title={p.title} description={p.description} ogImage={files["../assets/control-unit/rcb-iso.webp"]?.default}>
@@ -158,6 +160,13 @@ const media = "/media/control-unit";
       <div class="grid-cards features">
         {p.board.features.map((f) => <div class="card"><h3>{f.title}</h3><p>{f.text}</p></div>)}
       </div>
+      <div class="body with-pics screen-body">
+        <div class="text"><h3 class="sub">{p.board.screen.title}</h3><p>{p.board.screen.text}</p></div>
+        <figure>
+          <a class="shot-link" href={go("/docs/platform/processes/")}><img class="shot" src={shot} {...sizeOf(shot)} alt={p.board.screen.alt} loading="lazy" /></a>
+          <figcaption>{p.board.screen.caption}</figcaption>
+        </figure>
+      </div>
       <div class="renders">
         {p.board.images.map((img) => pic(img) && (
           <figure>
@@ -272,6 +281,9 @@ const media = "/media/control-unit";
   .body.with-pics { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 32px; align-items: start; }
   @media (max-width: 900px) { .body.with-pics { grid-template-columns: minmax(0, 1fr); } }
   .body.with-pics.power-body { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
+  .body.with-pics.screen-body { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; }
+  @media (max-width: 900px) { .body.with-pics.screen-body { grid-template-columns: minmax(0, 1fr); } }
+  .shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
   .pics.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
   @media (max-width: 900px) { .body.with-pics.power-body { grid-template-columns: minmax(0, 1fr); } .pics.two { grid-template-columns: 1fr 1fr; align-items: end; } }
   .proto-pics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: center; }

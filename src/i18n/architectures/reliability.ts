@@ -1,7 +1,7 @@
 // What keeps a site alive when something stops (/architectures/reliability/, 2027-01-02, the user): the layers, the centre stopped,
 // a system cut into segments that run by themselves, how they are joined, the second centre - PLANNED, not there. Facts: the hub's failures
-// (hub-extra.ts), the core's modbus-server / remote-system READMEs, docs/LINK.md. Never built whole yet: several Rasboras as
-// segments under one - the page says so; a ready process has no input for the centre's wish.
+// (hub-extra.ts), the core's modbus-server / remote-system READMEs, docs/LINK.md. The section `checked`: the run of 2027-01-02
+// (a Raspberry Pi 4 under a laptop, the core's process central-wish, holdMin 1 instead of 10) - re-run it before changing the numbers.
 import type { Locale } from "../config";
 import type { ArchPage } from "./types";
 import { SOURCES } from "./sources";
@@ -18,6 +18,9 @@ const OWN = [
   { title: "PostgreSQL - Failover of a standby server", url: "https://www.postgresql.org/docs/current/warm-standby-failover.html" },
 ];
 const sources = [...OWN, SOURCES.nist80082, SOURCES.isa95, SOURCES.modbusTcp];
+
+/** The day of the segment's check (the section `checked`). */
+const CHECKED_DATE = "2027-01-02";
 
 const LINKS = {
   failures: "/architectures/#failures",
@@ -98,7 +101,7 @@ const uk: Reliability = {
           "Ділити все підряд не варто. Кожен сегмент - це ще один комп'ютер, який треба оновлювати, копіювати й охороняти.",
           "Потужний комп'ютер для сегмента не потрібен: на Raspberry Pi 4 працює все наше демо з 39 процесами.",
         ],
-        note: "Чесно про стан справ. Піч із власним PLC під Rasbora працює в демо. Rasbora на Raspberry Pi і її сервер Modbus TCP теж працюють. Але кілька Rasbora в одну таку систему ми ще не збирали.",
+        note: "Обидва варіанти працюють: піч із власним PLC під Rasbora - у нашому демо, а Rasbora під центральною Rasbora ми зібрали з ноутбука й Raspberry Pi. Що показала перевірка - нижче.",
         see: [{ label: "Raspberry Pi: що обрати", to: LINKS.pi }, { label: "Сегменти в різних місцях - мережа об'єктів", to: LINKS.multisite }],
       },
       {
@@ -109,12 +112,31 @@ const uk: Reliability = {
         points: [
           "У сегменті лишаються його план, межі, тривоги, історія і власна Панель.",
           "Центр показує, що сегмент мовчить, і не видає старих значень за свіжі.",
-          "Вирішіть заздалегідь, що робити з останнім побажанням центру: тримати його чи за кілька хвилин повернутися до власного плану. Це правило має жити в сегменті.",
+          "Останнє побажання центру сегмент ще тримає, зазвичай 10 хвилин, а тоді повертається до свого значення. Час задаєте ви.",
           "Зв'язок повернувся - центр читає поточний стан. Історія за час обриву лишається в сегменті, сама вона в центр не доповниться.",
         ],
         picture: "segmentOffline",
         alt: "Ліворуч майданчик енергосистеми: шафа Rasbora керує сонячними панелями й батареєю, будинок має живлення, спереду зелений щит; праворуч на окремому майданчику центральна шафа, кабель між ними обірвано під червоним хрестиком",
         see: [{ label: "Енергія: план на добу за цінами", to: LINKS.energy }],
+      },
+      {
+        id: "checked",
+        eyebrow: "Перевірено",
+        title: "Ми обірвали зв'язок і подивилися",
+        paragraphs: ["Центром був ноутбук, сегментом - Raspberry Pi з акваріумом. З центру просили температуру води, сегмент сам вмикав нагрівач. Своє значення в нього 25 °C, дозволені межі - від 22 до 27 °C."],
+        table: {
+          caption: "Raspberry Pi 4 і ноутбук, {date}",
+          date: CHECKED_DATE,
+          cols: ["Що сталося", "Що зробив сегмент"],
+          rows: [
+            ["Центр просить 24 °C", "За кілька секунд нагрівач тримає 23,8-24,2 °C"],
+            ["Центр просить 30 °C", "Бере 27 °C, свою верхню межу, і попереджає про це"],
+            ["Центр просить 23,5 °C, і зв'язок зникає", "Пів хвилини чекає, тоді повідомляє, що центр мовчить. Далі тримає 23,5 °C"],
+            ["Минуло ще близько хвилини", "Повертається до своїх 25 °C"],
+            ["Зв'язок є знову", "Приблизно за 10 секунд виконує побажання центру"],
+          ],
+        },
+        note: "Для перевірки ми скоротили час очікування з 10 хвилин до однієї. Вода в акваріумі була змодельована, мережа - домашня, сегмент - один.",
       },
       {
         id: "links",
@@ -129,7 +151,7 @@ const uk: Reliability = {
         ],
         points: [
           "Команда ззовні має автора й права, як і команда людини. Пристрій після неї переходить у ручний режим.",
-          "Тому побажання центру, наприклад резерв батареї, передають окремим значенням, а не командою просто на обладнання. Його читає процес сегмента. У готових процесах такого входу ще немає, потрібен власний.",
+          "Тому побажання центру, наприклад резерв батареї, передають окремим значенням, а не командою просто на обладнання. Його читає готовий процес Central Wish: звіряє з дозволеними межами й записує в налаштування потрібного процесу, наприклад у температуру, яку тримає нагрівач.",
         ],
         see: [{ label: "Rasbora як сегмент під чужою SCADA", to: LINKS.supervised }],
       },
@@ -176,8 +198,8 @@ const uk: Reliability = {
         { status: "live", text: "Власний контур у PLC під Rasbora: так працює сушильна піч у демо." },
         { status: "live", text: "Сервери Modbus TCP та OPC UA, вузол Sparkplug B: вибрані значення й дозволені команди для системи згори." },
         { status: "live", text: "Мовчазний вузол видно за 3 секунди, застарілі команди не виконуються." },
-        { status: "possible", text: "Кілька Rasbora як сегменти під однією центральною. Усі частини готові, разом ми їх ще не збирали." },
-        { status: "possible", text: "Побажання центру у плані сегмента: через власний процес, який його читає." },
+        { status: "live", text: "Rasbora як сегмент під центральною Rasbora: перевірено на ноутбуці й Raspberry Pi." },
+        { status: "live", text: "Побажання центру в налаштуваннях сегмента, з межами й поверненням до свого: процес Central Wish." },
         { status: "planned", text: "Другий центральний комп'ютер, що сам підхоплює керування." },
       ],
       links: [
@@ -252,7 +274,7 @@ const en: Reliability = {
           "Don't split everything. Each segment is one more computer to update, back up and protect.",
           "A segment doesn't need a powerful computer: a Raspberry Pi 4 runs our whole demo with its 39 processes.",
         ],
-        note: "Honestly, where this stands. An oven with its own PLC under Rasbora works in the demo. Rasbora on a Raspberry Pi and its Modbus TCP server work too. But we haven't yet put several Rasboras together into one such system.",
+        note: "Both kinds work: an oven with its own PLC under Rasbora runs in our demo, and a Rasbora under a central Rasbora we built from a laptop and a Raspberry Pi. What the check showed is below.",
         see: [{ label: "Raspberry Pi: which to choose", to: LINKS.pi }, { label: "Segments in different places - a network of sites", to: LINKS.multisite }],
       },
       {
@@ -263,12 +285,31 @@ const en: Reliability = {
         points: [
           "The segment keeps its plan, limits, alarms, history and its own Dashboard.",
           "The centre shows that the segment is silent and doesn't pass old values off as fresh.",
-          "Decide in advance what to do with the centre's last wish: hold it, or return to the segment's own plan after a few minutes. This rule has to live in the segment.",
+          "The segment holds the centre's last wish for a while, usually 10 minutes, then returns to its own value. You set the time.",
           "When the link is back, the centre reads the current state. The history of the break stays in the segment; it doesn't fill in at the centre by itself.",
         ],
         picture: "segmentOffline",
         alt: "At the left the energy system's floor: a Rasbora cabinet runs the solar panels and the battery, the house has power, a green shield in front; at the right, on a floor of its own, the central cabinet; the cable between them is cut under a red cross",
         see: [{ label: "Energy: the day's plan by prices", to: LINKS.energy }],
+      },
+      {
+        id: "checked",
+        eyebrow: "Checked",
+        title: "We cut the link and watched",
+        paragraphs: ["The centre was a laptop, the segment a Raspberry Pi with an aquarium. The centre asked for a water temperature; the segment switched the heater itself. Its own value is 25 °C, its allowed limits are 22 to 27 °C."],
+        table: {
+          caption: "A Raspberry Pi 4 and a laptop, {date}",
+          date: CHECKED_DATE,
+          cols: ["What happened", "What the segment did"],
+          rows: [
+            ["The centre asks for 24 °C", "Within seconds the heater keeps 23.8-24.2 °C"],
+            ["The centre asks for 30 °C", "Takes 27 °C, its own upper limit, and warns about it"],
+            ["The centre asks for 23.5 °C, then the link breaks", "Waits half a minute, then reports that the centre is silent. Goes on keeping 23.5 °C"],
+            ["About a minute later", "Returns to its own 25 °C"],
+            ["The link is back", "In about 10 seconds it follows the centre's wish again"],
+          ],
+        },
+        note: "For the check we cut the waiting time from 10 minutes to one. The aquarium's water was simulated, the network was a home one, and there was one segment.",
       },
       {
         id: "links",
@@ -283,7 +324,7 @@ const en: Reliability = {
         ],
         points: [
           "A command from outside has an author and rights, like a person's. After it the device is in manual mode.",
-          "So the centre's wish, a battery reserve for example, is passed as a value of its own, not as a command straight to the equipment. The segment's process reads it. The ready processes have no such input yet; it takes one of your own.",
+          "So the centre's wish, a battery reserve for example, is passed as a value of its own, not as a command straight to the equipment. The ready process Central Wish reads it, checks it against the allowed limits and writes it into the setting of the process that needs it, such as the temperature a heater keeps.",
         ],
         see: [{ label: "Rasbora as a segment under another SCADA", to: LINKS.supervised }],
       },
@@ -330,8 +371,8 @@ const en: Reliability = {
         { status: "live", text: "A loop of its own in a PLC under Rasbora: the demo's drying oven works this way." },
         { status: "live", text: "Modbus TCP and OPC UA servers, a Sparkplug B node: chosen values and allowed commands for a system above." },
         { status: "live", text: "A silent node is seen in 3 seconds, stale commands are not carried out." },
-        { status: "possible", text: "Several Rasboras as segments under a central one. All the parts are there; we haven't put them together yet." },
-        { status: "possible", text: "The centre's wish in a segment's plan: through a process of your own that reads it." },
+        { status: "live", text: "A Rasbora as a segment under a central one: checked on a laptop and a Raspberry Pi." },
+        { status: "live", text: "The centre's wish in a segment's settings, with limits and a return to its own: the process Central Wish." },
         { status: "planned", text: "A second central computer that takes over by itself." },
       ],
       links: [
@@ -406,7 +447,7 @@ const de: Reliability = {
           "Alles zu teilen lohnt sich nicht. Jedes Segment ist ein weiterer Rechner, den man aktualisieren, sichern und schützen muss.",
           "Ein starker Rechner ist dafür nicht nötig: Auf einem Raspberry Pi 4 läuft unsere ganze Demo mit 39 Prozessen.",
         ],
-        note: "Ehrlich zum Stand: Ein Ofen mit eigener SPS unter Rasbora läuft in der Demo. Auch Rasbora auf einem Raspberry Pi und sein Modbus-TCP-Server laufen. Mehrere Rasbora haben wir aber noch nicht zu einem solchen System zusammengesetzt.",
+        note: "Beides funktioniert: Der Ofen mit eigener SPS unter Rasbora läuft in unserer Demo, ein Rasbora unter einem zentralen Rasbora haben wir aus einem Laptop und einem Raspberry Pi aufgebaut. Was die Prüfung ergab, steht weiter unten.",
         see: [{ label: "Raspberry Pi: welcher passt", to: LINKS.pi }, { label: "Segmente an verschiedenen Orten - mehrere Anlagen", to: LINKS.multisite }],
       },
       {
@@ -417,12 +458,31 @@ const de: Reliability = {
         points: [
           "Im Segment bleiben Plan, Grenzen, Alarme, Historie und ein eigenes Dashboard.",
           "Die Zentrale zeigt, dass das Segment schweigt, und gibt alte Werte nicht als frische aus.",
-          "Legen Sie vorher fest, was mit dem letzten Wunsch der Zentrale geschieht: halten oder nach einigen Minuten zum eigenen Plan zurückkehren. Diese Regel gehört ins Segment.",
+          "Den letzten Wunsch der Zentrale hält das Segment noch eine Weile, meist 10 Minuten, dann gilt wieder sein eigener Wert. Die Zeit legen Sie fest.",
           "Steht die Verbindung wieder, liest die Zentrale den aktuellen Zustand. Die Historie der Unterbrechung bleibt im Segment, von selbst wird sie in der Zentrale nicht nachgetragen.",
         ],
         picture: "segmentOffline",
         alt: "Links die Fläche des Energiesystems: Ein Rasbora-Schrank steuert Solarmodule und Batterie, das Haus hat Strom, davor ein grünes Schild; rechts auf eigener Fläche der zentrale Schrank; das Kabel dazwischen ist unter einem roten Kreuz gekappt",
         see: [{ label: "Energie: der Tagesplan nach Preisen", to: LINKS.energy }],
+      },
+      {
+        id: "checked",
+        eyebrow: "Geprüft",
+        title: "Wir haben die Verbindung gekappt und zugesehen",
+        paragraphs: ["Zentrale war ein Laptop, Segment ein Raspberry Pi mit einem Aquarium. Die Zentrale wünschte eine Wassertemperatur, die Heizung schaltete das Segment selbst. Sein eigener Wert ist 25 °C, erlaubt sind 22 bis 27 °C."],
+        table: {
+          caption: "Raspberry Pi 4 und Laptop, {date}",
+          date: CHECKED_DATE,
+          cols: ["Was geschah", "Was das Segment tat"],
+          rows: [
+            ["Die Zentrale wünscht 24 °C", "Nach wenigen Sekunden hält die Heizung 23,8-24,2 °C"],
+            ["Die Zentrale wünscht 30 °C", "Nimmt 27 °C, seine eigene Obergrenze, und warnt"],
+            ["Die Zentrale wünscht 23,5 °C, dann reißt die Verbindung ab", "Wartet eine halbe Minute und meldet dann, dass die Zentrale schweigt. Hält weiter 23,5 °C"],
+            ["Etwa eine Minute später", "Kehrt zu seinen 25 °C zurück"],
+            ["Die Verbindung steht wieder", "Folgt nach rund 10 Sekunden wieder dem Wunsch der Zentrale"],
+          ],
+        },
+        note: "Für die Prüfung haben wir die Wartezeit von 10 Minuten auf eine verkürzt. Das Wasser im Aquarium war simuliert, das Netz ein Heimnetz, und es gab nur ein Segment.",
       },
       {
         id: "links",
@@ -437,7 +497,7 @@ const de: Reliability = {
         ],
         points: [
           "Ein Befehl von außen hat einen Urheber und Rechte, genau wie der eines Menschen. Danach steht das Gerät auf Handbetrieb.",
-          "Darum wird ein Wunsch der Zentrale, etwa eine Batteriereserve, als eigener Wert übergeben und nicht als Befehl direkt an die Technik. Der Prozess des Segments liest ihn. Die fertigen Prozesse haben dafür noch keinen Eingang, man braucht einen eigenen.",
+          "Darum wird ein Wunsch der Zentrale, etwa eine Batteriereserve, als eigener Wert übergeben und nicht als Befehl direkt an die Technik. Der fertige Prozess Central Wish liest ihn, prüft die erlaubten Grenzen und trägt ihn beim zuständigen Prozess ein, zum Beispiel als Temperatur, die eine Heizung hält.",
         ],
         see: [{ label: "Rasbora als Segment unter einem fremden SCADA", to: LINKS.supervised }],
       },
@@ -484,8 +544,8 @@ const de: Reliability = {
         { status: "live", text: "Ein eigener Regelkreis in der SPS unter Rasbora: So arbeitet der Trockenofen in der Demo." },
         { status: "live", text: "Server für Modbus TCP und OPC UA, ein Sparkplug-B-Knoten: ausgewählte Werte und erlaubte Befehle für das System darüber." },
         { status: "live", text: "Ein stummer Knoten fällt nach 3 Sekunden auf, veraltete Befehle werden nicht ausgeführt." },
-        { status: "possible", text: "Mehrere Rasbora als Segmente unter einem zentralen. Alle Teile sind da, zusammengesetzt haben wir sie noch nicht." },
-        { status: "possible", text: "Der Wunsch der Zentrale im Plan eines Segments: über einen eigenen Prozess, der ihn liest." },
+        { status: "live", text: "Ein Rasbora als Segment unter einem zentralen: geprüft mit Laptop und Raspberry Pi." },
+        { status: "live", text: "Der Wunsch der Zentrale in den Einstellungen des Segments, mit Grenzen und Rückkehr zum eigenen Wert: der Prozess Central Wish." },
         { status: "planned", text: "Ein zweiter zentraler Rechner, der von selbst übernimmt." },
       ],
       links: [
@@ -560,7 +620,7 @@ const es: Reliability = {
           "No conviene dividirlo todo. Cada segmento es otro ordenador que hay que actualizar, copiar y proteger.",
           "No hace falta un ordenador potente: un Raspberry Pi 4 mueve toda nuestra demo con sus 39 procesos.",
         ],
-        note: "Con franqueza, en qué punto está. Un horno con su propio PLC bajo Rasbora funciona en la demo. Rasbora en un Raspberry Pi y su servidor Modbus TCP también funcionan. Pero todavía no hemos reunido varias Rasbora en un sistema así.",
+        note: "Las dos variantes funcionan: el horno con su propio PLC bajo Rasbora está en nuestra demo, y una Rasbora bajo otra central la montamos con un portátil y un Raspberry Pi. Más abajo está lo que mostró la prueba.",
         see: [{ label: "Raspberry Pi: cuál elegir", to: LINKS.pi }, { label: "Segmentos en lugares distintos: varias instalaciones", to: LINKS.multisite }],
       },
       {
@@ -571,12 +631,31 @@ const es: Reliability = {
         points: [
           "En el segmento quedan su plan, sus límites, sus alarmas, su historial y su propio Panel.",
           "El centro muestra que el segmento calla y no presenta valores viejos como recientes.",
-          "Decida de antemano qué hacer con el último deseo del centro: mantenerlo o volver al plan propio a los pocos minutos. Esa regla debe vivir en el segmento.",
+          "El segmento mantiene un rato el último deseo del centro, normalmente 10 minutos, y después vuelve a su propio valor. El tiempo lo fija usted.",
           "Cuando vuelve el enlace, el centro lee el estado actual. El historial del corte queda en el segmento; en el centro no se completa solo.",
         ],
         picture: "segmentOffline",
         alt: "A la izquierda, la plataforma de la energía: un armario Rasbora dirige los paneles solares y la batería, la casa tiene corriente y delante hay un escudo verde; a la derecha, en su propia plataforma, el armario central; el cable entre ambos está cortado bajo una cruz roja",
         see: [{ label: "Energía: el plan del día según los precios", to: LINKS.energy }],
+      },
+      {
+        id: "checked",
+        eyebrow: "Probado",
+        title: "Cortamos el enlace y miramos qué pasaba",
+        paragraphs: ["El centro era un portátil y el segmento, un Raspberry Pi con un acuario. El centro pedía una temperatura del agua y el segmento encendía el calentador por su cuenta. Su valor propio es 25 °C y sus límites, de 22 a 27 °C."],
+        table: {
+          caption: "Raspberry Pi 4 y portátil, {date}",
+          date: CHECKED_DATE,
+          cols: ["Qué ocurrió", "Qué hizo el segmento"],
+          rows: [
+            ["El centro pide 24 °C", "En unos segundos el calentador mantiene 23,8-24,2 °C"],
+            ["El centro pide 30 °C", "Toma 27 °C, su propio límite superior, y avisa"],
+            ["El centro pide 23,5 °C y se corta el enlace", "Espera medio minuto y avisa de que el centro calla. Sigue manteniendo 23,5 °C"],
+            ["Alrededor de un minuto después", "Vuelve a sus 25 °C"],
+            ["El enlace vuelve", "En unos 10 segundos sigue otra vez el deseo del centro"],
+          ],
+        },
+        note: "Para la prueba acortamos la espera de 10 minutos a uno. El agua del acuario era simulada, la red era doméstica y había un solo segmento.",
       },
       {
         id: "links",
@@ -591,7 +670,7 @@ const es: Reliability = {
         ],
         points: [
           "Una orden de fuera tiene autor y permisos, igual que la de una persona. Después de ella el dispositivo queda en modo manual.",
-          "Por eso el deseo del centro, como una reserva de batería, se pasa como un valor aparte y no como una orden directa al equipo. Lo lee el proceso del segmento. Los procesos listos aún no tienen esa entrada; hace falta uno propio.",
+          "Por eso el deseo del centro, como una reserva de batería, se pasa como un valor aparte y no como una orden directa al equipo. Lo lee el proceso listo Central Wish: lo compara con los límites permitidos y lo anota en el ajuste del proceso que corresponda, por ejemplo la temperatura que mantiene un calentador.",
         ],
         see: [{ label: "Rasbora como segmento bajo otro SCADA", to: LINKS.supervised }],
       },
@@ -638,8 +717,8 @@ const es: Reliability = {
         { status: "live", text: "Un lazo propio en un PLC bajo Rasbora: así trabaja el horno de secado de la demo." },
         { status: "live", text: "Servidores Modbus TCP y OPC UA y un nodo Sparkplug B: valores elegidos y órdenes permitidas para el sistema de arriba." },
         { status: "live", text: "Un nodo que calla se ve en 3 segundos; las órdenes caducadas no se ejecutan." },
-        { status: "possible", text: "Varias Rasbora como segmentos bajo una central. Las piezas están; todavía no las hemos reunido." },
-        { status: "possible", text: "El deseo del centro en el plan de un segmento: mediante un proceso propio que lo lea." },
+        { status: "live", text: "Una Rasbora como segmento bajo otra central: probado con un portátil y un Raspberry Pi." },
+        { status: "live", text: "El deseo del centro en los ajustes del segmento, con límites y vuelta al valor propio: el proceso Central Wish." },
         { status: "planned", text: "Un segundo ordenador central que tome el mando por sí mismo." },
       ],
       links: [

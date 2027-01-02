@@ -161,11 +161,13 @@ export const moreEn: ArchMore = {
           "The link is gone? You see the last state, and your change waits.",
           "Your change won't overwrite what was changed on site in the meantime.",
         ],
+        note: "We checked this on two computers: a Raspberry Pi 4 sent its reports to a laptop. Its ten aquariums took their places in the park beside the local ones. We cut the link for two minutes and changed the settings of two aquariums. Once it was back, one change was applied in about half a minute. The Raspberry Pi refused the other, because the same setting had been changed on site meanwhile. The check ran in a home network, without HTTPS.",
         picture: "link",
         alt: "A person at a screen with three coloured tiles; two remote sites - an aquarium with a Rasbora cabinet and an oven with another make of controller - send their reports to this screen",
         see: [
           { label: "The aquarium park", to: "/solutions/aquarium/#park" },
           { label: "How it is set up", to: "/docs/modules/aquarium/park/" },
+          { label: "The centre asks, the segment decides: the check", to: "/architectures/reliability/#checked" },
         ],
       },
       {

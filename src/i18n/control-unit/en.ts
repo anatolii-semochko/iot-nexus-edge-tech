@@ -141,6 +141,7 @@ export const en: ControlUnitText = {
       { title: "Light and sound", text: "Green, yellow and red LEDs and a buzzer show the state of the system and the core's pulse; a Mute button; switches to turn the buzzer and the automatic restart off." },
       { title: "Active cooling", text: "A Rasbora process drives the Raspberry Pi's fan by its temperature curve (configurable). When the control is lost, the node spins the fan up to its maximum speed." },
     ],
+    screen: { title: "What you see in Rasbora", text: "The resource monitor shows the board beside the computer itself: how warm and humid the cabinet is, whether the supply holds its 5 V, how fast the fan turns. The ring around each gauge shows where a warning begins and where an error does. You set these limits yourself.", alt: "Four gauges with the day's charts: the cabinet's temperature, its humidity, the 5 V supply and the fan", caption: "The control board's readings in the demo; there the board is simulated." },
     images: [
       { key: "rcb-bare-top", alt: "The bare control board, top side", caption: "Top, bare" },
       { key: "rcb-bare-bottom", alt: "The bare control board, bottom side", caption: "Bottom, bare" },

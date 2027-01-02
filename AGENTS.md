@@ -1038,7 +1038,7 @@ The offer to companies as two pages, each also a PDF:
   muted line in a box, teal - the platform / values, amber - one's own / commands, a dashed frame - one computer.
 - `/processes/` (2026-12-29) - the technical page of the control logic: `views/Processes.astro`, texts `i18n/processes/`, the
   Library's kinds, the tasks' links and the code sample `data/processes.ts`, the tick's scheme `ProcessTick.astro`. A new
-  process kind in the core's Library - add it there and correct "18" (`facts`, llms.txt).
+  process kind in the core's Library - add it there and correct "20" (`facts`, llms.txt).
   `#tempo` (2027-01-02) - the tick as a setting (0.5 - 5 s), with the measured table `data/fast-control.ts` `TEMPO` (the local demo at
   each tick: the `tick load` log line, the CPU time over 60 s of the API, the orchestrator, postgres, redis, rabbitmq, the device-service and the messaging-gateway together).
 - `/processes/fast-control/` (2027-01-02, the user) - faster than the tick: a process on an event, the loop in a node / a PLC / a service of
@@ -1250,10 +1250,10 @@ emulator's field side; Rasbora only reads it over Modbus. No simulated twin. Env
   #limits` - the other pages and the hub link to them; renaming one means fixing its links.
 - `/architectures/reliability/` (2027-01-02, the user): the weak spot of one centre - the layers, the centre stopped (the watchdog), a site
   cut into segments (`SegmentsScheme.astro`), the link gone, what joins them, the second centre. Anchors `#layers #stopped
-  #segments #offline #links #double #hardware`. Its texts with the hub's block - `i18n/architectures/reliability.ts` (four languages in
-  one file). Honest and to be kept so: **duplication is planned, not there**; several Rasboras as segments under one were never put
-  together; the ready processes have no input for the centre's wish; Rasbora is an OPC UA server, not a client; HTTPS reports - aquariums
-  only. When one of these changes - this page, the hub's `failures.limits`, multisite `#limits`. Linked from the hub (`#reliability`,
+  #segments #offline #checked #links #double #hardware`. Its texts with the hub's block - `i18n/architectures/reliability.ts` (four languages in
+  one file). Honest and to be kept so: **duplication is planned, not there**; a Rasbora as a segment under
+  a central one IS checked (2027-01-02, laptop + Raspberry Pi 4, core process `central-wish`; the section `#checked` with its table -
+  `ArchSection.table`); the link's reports so far come only from aquariums; Rasbora is an OPC UA server, not a client. When one of these changes - this page, the hub's `failures.limits`, multisite `#limits`. Linked from the hub (`#reliability`,
   the "computer stopped" row), the sections failure / scale / gone / each, `LinkBlocks` `reliability`.
 - Texts `src/i18n/architectures/<lang>.ts` (stage 2's gateway and multisite in `more-<lang>.ts`, spread in; types `ArchHub`, `ArchPage`; English the source, uk / de / es written as
   originals), the links `sources.ts` (ISA-95, IEC 62443, NIST SP 800-82r3, OPC UA Part 2, Mosquitto, Docker's firewall
@@ -1297,3 +1297,9 @@ emulator's field side; Rasbora only reads it over Modbus. No simulated twin. Env
 - Communication -> Buses: the emulated buses' addresses - a device made silent or answering an exception / an SDO
   abort from there (devices.simulate).
 
+- **The Raspberry checks on the pages (2027-01-02):** `/processes/#tempo` has two tables - the laptop (`TEMPO`) and a Raspberry Pi 4
+  (`TEMPO_PI`, `data/fast-control.ts`); `/architectures/reliability/#checked` - the two-Rasbora test; `/hardware/control-unit/` - the block
+  `board.screen` with the guide's frame `resource-monitor-node` (its board is simulated in the demo). The demo's control node:
+  `demo/plugins/demo-control-node/`, migration 124, `control-node-virtual-devices.yaml` - the readings come from a model of the load.
+- **`/engineers/#kit`** links the guide's deeper pages (`/docs/extending/ui-components/`, `ui-panel/`, `process-code/`); details go there,
+  not onto the page.

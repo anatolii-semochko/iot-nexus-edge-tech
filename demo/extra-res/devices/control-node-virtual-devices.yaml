@@ -1,0 +1,123 @@
+# The demo's control node (iot AGENTS_TO_DO.md 2027-01-02): the devices of the Raspberry Control Node board, virtual -
+# no CAN bus on a demo server. Their readings - plugins/demo-control-node; the rows and the processes - migration 124;
+# the profiles - the aquarium's (Rasbora-ControlNode-*).
+deviceList:
+  - name: "demo-control-node-led-green"
+    profileName: "Rasbora-ControlNode-Indicators"
+    description: "Control node (simulated) - Green LED"
+    labels: [ "demo" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.LedGreen": false }
+
+  - name: "demo-control-node-led-yellow"
+    profileName: "Rasbora-ControlNode-Indicators"
+    description: "Control node (simulated) - Yellow LED"
+    labels: [ "demo" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.LedYellow": false }
+
+  - name: "demo-control-node-led-red"
+    profileName: "Rasbora-ControlNode-Indicators"
+    description: "Control node (simulated) - Red LED"
+    labels: [ "demo" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.LedRed": false }
+
+  - name: "demo-control-node-buzzer"
+    profileName: "Rasbora-ControlNode-Indicators"
+    description: "Control node (simulated) - Buzzer"
+    labels: [ "demo" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.Buzzer": false }
+
+  - name: "demo-control-node-mute-button"
+    profileName: "Rasbora-ControlNode-Indicators"
+    description: "Control node (simulated) - Mute button"
+    labels: [ "demo" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.Button": false }
+
+  - name: "demo-control-node-temperature"
+    profileName: "Rasbora-ControlNode-Env"
+    description: "Control node (simulated) - Cabinet temperature"
+    labels: [ "demo" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.Temperature": 28.0 }
+
+  - name: "demo-control-node-humidity"
+    profileName: "Rasbora-ControlNode-Env"
+    description: "Control node (simulated) - Cabinet humidity"
+    labels: [ "demo" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.Humidity": 40.0 }
+
+  - name: "demo-control-node-voltage"
+    profileName: "Rasbora-ControlNode-Power"
+    description: "Control node (simulated) - Supply 5 V"
+    labels: [ "demo" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.Voltage": 5.1 }
+
+  - name: "demo-control-node-current"
+    profileName: "Rasbora-ControlNode-Power"
+    description: "Control node (simulated) - Supply current"
+    labels: [ "demo" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.Current": 0.8 }
+
+  - name: "demo-control-node-power"
+    profileName: "Rasbora-ControlNode-Power"
+    description: "Control node (simulated) - Supply power"
+    labels: [ "demo" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.Power": 4.0 }
+
+  - name: "demo-control-node-fan"
+    profileName: "Rasbora-ControlNode-Fan"
+    description: "Control node (simulated) - Fan"
+    labels: [ "demo" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.FanSpeed": 0 }
+
+  - name: "demo-control-node-fan-duty"
+    profileName: "Rasbora-ControlNode-Fan"
+    description: "Control node (simulated) - Fan duty"
+    labels: [ "demo" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.FanDuty": 0 }
+
+  - name: "demo-control-node-fan-failsafe"
+    profileName: "Rasbora-ControlNode-Fan"
+    description: "Control node (simulated) - Fan failsafe"
+    labels: [ "demo" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.FanFailsafe": false }
+
+  - name: "demo-control-node-pulse"
+    profileName: "Rasbora-Pulse"
+    description: "Control node (simulated) - Pulse"
+    labels: [ "demo" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.Pulse": false }
+
+  - name: "demo-control-node-heartbeat"
+    profileName: "Rasbora-Heartbeat"
+    description: "Control node (simulated) - Heartbeat"
+    labels: [ "demo" ]
+    protocols:
+      backend: { mode: "virtual" }
+      virtual: { "initial.Heartbeat": 0 }

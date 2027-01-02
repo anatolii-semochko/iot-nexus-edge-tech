@@ -23,7 +23,7 @@ export const uk: ArchBase = {
         { key: "controller", name: "Центр керування", status: "live", text: "Rasbora опитує шини, веде процеси й віддає команди - власним вузлам, пристроям Modbus, PLC, машинам CANopen.", to: "/architectures/controller/" },
         { key: "supervised", name: "Вузол під SCADA чи MES", status: "live", text: "Система згори читає об'єкт і пише в нього - через сервер OPC UA, сервер Modbus TCP, вузол Sparkplug B, вузол CANopen - у межах правил самого об'єкта.", to: "/architectures/supervised/" },
         { key: "gateway", name: "Шлюз між протоколами", status: "live", text: "Те, що приходить по Modbus чи CAN, виходить по OPC UA чи Sparkplug B - одна модель посередині, одна історія, один журнал команд.", to: "/architectures/gateway/" },
-        { key: "multisite", name: "Мережа об'єктів", status: "possible", text: "Кілька об'єктів, у кожного своя Rasbora, а над ними - спільний брокер (Unified Namespace) або одна SCADA. Акваріуми інших об'єктів уже сходяться на одному екрані.", to: "/architectures/multisite/" },
+        { key: "multisite", name: "Мережа об'єктів", status: "live", text: "Кілька об'єктів, у кожного своя Rasbora, а над ними - спільний брокер (Unified Namespace) або одна SCADA. Акваріуми інших об'єктів уже сходяться на одному екрані.", to: "/architectures/multisite/" },
       ],
       soon: "Сторінка готується",
     },
@@ -410,7 +410,7 @@ export const uk: ArchBase = {
         { status: "live", text: "На відмову система згори отримує помилку свого протоколу: виняток, код статусу чи код переривання." },
         { status: "live", text: "Сторінка «Зв'язок» -> «Інтерфейси»: хто під'єднувався, що запитував, останні записи й відмови." },
         { status: "planned", text: "OPC UA із сертифікатами (Sign, SignAndEncrypt) і користувачами; MQTT з TLS і автентифікацією." },
-        { status: "possible", text: "Тимчасове значення від системи згори: щойно вона перестає його підтверджувати, об'єкт повертається до свого." },
+        { status: "live", text: "Тимчасове значення від системи згори: замовкне вона - об'єкт повернеться до свого. Це робить процес Central Wish, через Modbus TCP." },
       ],
       links: [
         { label: "MQTT і Sparkplug B", to: "/protocols/mqtt/" },

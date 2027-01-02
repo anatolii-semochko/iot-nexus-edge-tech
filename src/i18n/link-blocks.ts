@@ -17,6 +17,7 @@ export const LINK_BLOCKS = {
   energy: "/energy-sizing/",
   heating: "/heating-planning/",
   processes: "/processes/",
+  fast: "/processes/fast-control/",
   engineers: "/engineers/",
   // the two doors into the documentation (2026-12-31, the user: the way must be seen, not only exist)
   start: "/engineers/#begin",
@@ -77,8 +78,14 @@ const TEXTS: Record<Locale, Record<Exclude<LinkBlock, "engineers" | OwnTitle>, s
 };
 
 // [title, line] by language (2026-12-30: the pages worth reading next, wherever a text touches their subject)
-type OwnTitle = "errors" | "start" | "device" | "dataflow" | "standalone" | "security" | "controller" | "factory" | "economics" | "costs" | "slow" | "equipment" | "unit" | "dose" | "autonomy";
+type OwnTitle = "fast" | "errors" | "start" | "device" | "dataflow" | "standalone" | "security" | "controller" | "factory" | "economics" | "costs" | "slow" | "equipment" | "unit" | "dose" | "autonomy";
 const PAGES: Record<OwnTitle, Record<Locale, [string, string]>> = {
+  fast: {
+    uk: ["Коли секунди замало", "Швидкий контур у вузлі, PLC або власному сервісі"],
+    en: ["When a second is too long", "The fast loop in a node, a PLC or a service of its own"],
+    de: ["Wenn eine Sekunde zu lang ist", "Der schnelle Regelkreis im Knoten, in der SPS oder im eigenen Dienst"],
+    es: ["Cuando un segundo es demasiado", "El lazo rápido en un nodo, un PLC o un servicio propio"],
+  },
   start: {
     uk: ["Встановити безкоштовно", "Без реєстрації й обладнання: одна команда на вашому комп'ютері"],
     en: ["Install for free", "No sign-up, no hardware: one command on your computer"],

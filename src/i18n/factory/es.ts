@@ -46,7 +46,7 @@ export const calc: CalcLabels = {
   },
   capex: {
     bathSensors: "Sensores de temperatura y nivel (por baño)",
-    hoistAutomation: "Automatización del carro (por línea)",
+    hoistAutomation: "Automatización de la grúa (por línea)",
     rectifierInterface: "Interfaz del rectificador (por línea)",
     coatingGauge: "Medidor de espesor con salida de datos (por línea)",
     cncConnection: "Conexión de una máquina CNC",

@@ -15,6 +15,7 @@ export interface WhyOption {
 }
 
 export interface WhyResult extends WhyCard {
+  alt: string;
   // where it leads: a site path ("/solutions/...") or "demo" - the live demo
   to: string;
 }
@@ -25,20 +26,14 @@ export interface WhyContent {
   eyebrow: string;
   lead: string;
   toc: { problem: string; requirements: string; options: string; decisions: string; results: string; next: string };
-  problem: {
-    eyebrow: string;
-    title: string;
-    paragraphs: string[];
-    needsTitle: string;
-    needs: string[];
-    closing: string[];
-    signature: string;
-    alt: string;
-  };
-  requirements: { eyebrow: string; title: string; lead: string; cards: WhyCard[] };
+  slogan: string; // the page's heading; `title` - the browser's and the menus'
+  alt: string; // the opening's picture
+  // the author's story in three parts, each beside its picture
+  problem: { eyebrow: string; title: string; parts: { title: string; text: string[]; alt: string }[]; needsTitle: string; needs: string[]; closing: string; signature: string };
+  requirements: { eyebrow: string; title: string; lead: string; cards: (WhyCard & { alt: string })[] };
   options: { eyebrow: string; title: string; lead: string; head: { name: string; good: string; short: string }; rows: WhyOption[]; note: string };
   decisions: { eyebrow: string; title: string; lead: string; cards: WhyCard[]; alt: string };
   results: { eyebrow: string; title: string; cards: WhyResult[] };
-  next: { eyebrow: string; title: string; text: string; chips: string[]; more: string };
+  next: { eyebrow: string; title: string; text: string; chips: string[]; more: string; alt: string };
   cta: { title: string; lead: string; demo: string; author: string };
 }

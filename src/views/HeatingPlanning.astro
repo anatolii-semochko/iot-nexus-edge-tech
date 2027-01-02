@@ -8,6 +8,17 @@ import { t } from "../i18n/ui";
 import { heating } from "../i18n/heating";
 import { HEATING_SOURCES } from "../i18n/heating/sources";
 import hero from "../assets/pictures/sizing/heating.webp";
+import calcGrid from "../assets/pictures/sizing/calc-grid.webp";
+import calcAir from "../assets/pictures/sizing/calc-air.webp";
+import calcSun from "../assets/pictures/sizing/calc-sun.webp";
+import calcTank from "../assets/pictures/sizing/calc-tank.webp";
+import calcRoom from "../assets/pictures/sizing/calc-room.webp";
+import calcPeople from "../assets/pictures/sizing/calc-people.webp";
+import heatTwo from "../assets/pictures/sizing/heat-two.webp";
+import heatWater from "../assets/pictures/sizing/heat-water.webp";
+import heatHalf from "../assets/pictures/sizing/heat-half.webp";
+import heatNight from "../assets/pictures/sizing/heat-night.webp";
+import heatReason from "../assets/pictures/sizing/heat-reason.webp";
 
 interface Props {
   locale: Locale;
@@ -15,6 +26,6 @@ interface Props {
 const { locale } = Astro.props;
 const c = heating(locale);
 ---
-<CalcPage locale={locale} path="/heating-planning/" c={c} hero={hero} second="/docs/modules/heating/" demo={{ target: "heating", label: t(locale).cta.demoHeating }} related={["energy", "costs", "learning"]} sources={HEATING_SOURCES}>
+<CalcPage locale={locale} path="/heating-planning/" c={c} hero={hero} parts={[calcGrid, calcAir, calcSun, calcTank, calcRoom, calcPeople]} halves={heatTwo} decides={[heatWater, heatHalf, heatNight, heatReason]} second="/docs/modules/heating/" demo={{ target: "heating", label: t(locale).cta.demoHeating }} related={["energy", "costs", "learning"]} sources={HEATING_SOURCES}>
   <HeatCalc locale={locale} t={c.calc} />
 </CalcPage>

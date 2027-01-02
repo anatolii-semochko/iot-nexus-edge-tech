@@ -1,4 +1,5 @@
 import type { AqContent } from "./types";
+import { servicesEn } from "./services-en";
 
 // Facts from rasbora-aquarium AGENTS.md (the modules, their settings, calibrations and guards).
 export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
@@ -119,56 +120,7 @@ export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
   },
 
   list: [
-    {
-      slug: "circulation",
-      title: "Circulation",
-      short: "A stepless pump closed on a target flow in L/h; the filter's clogging measured against a calibrated curve.",
-      lead: "The circulation pump moves the tank's water through the external filter and the heater. The system does not just switch it on: it holds the flow the tank needs and reads the filter's state from how much power that flow takes.",
-      sections: [
-        {
-          title: "What it does",
-          points: [
-            "Holds a target flow in L/h - a stepless PWM pump with the node ramping it smoothly",
-            "Feed-forward from the calibration curve, then a slow integral correction - the flow settles without overshoot",
-            "Clogging = 1 - flow / the calibrated flow at the same power, for the current filter path",
-            "Tells a jammed pump or a blocked loop (no flow at real power) from slow clogging",
-            "A sudden clogging step is read as a changed water path (a valve turned), not as dirt",
-            "The calibrated flow at 100 % becomes the loop's gain and the flow gauge's scale",
-          ],
-        },
-        {
-          title: "Equipment and installation",
-          points: [
-            "A PWM-controlled circulation pump on the external loop",
-            "A flow meter on RS-485 (Modbus RTU) in the loop, polled by the Aquarium Control node",
-            "The supply pressure sensor at the filter head's inlet",
-            "A tank without a pump is a valid profile: the pump and its meter are then absent everywhere, and nothing reports them as failed",
-          ],
-        },
-        {
-          title: "Configuration",
-          points: [
-            "The pump's power at 100 % and its rated maximum flow (until a calibration replaces it)",
-            "The target flow; the no-flow threshold the other services depend on",
-            "A schedule - all day by default; the services that depend on the flow: heating, UV, nutrition, CO2",
-          ],
-        },
-        {
-          title: "Calibration",
-          text: [
-            "The flow curve is calibrated from the panel: the pump stops until the flow settles, then sweeps 0 - 100 % over a set time (3 minutes by default) and stores L/h per 1 % of power. Readings are shifted by the pump's ramp and the sensor's update interval. A curve is kept for each filter path - the bio-filter alone, and with the optional filter pack in line. A calibration interrupted by a restart is cancelled with a message: its result would be wrong.",
-          ],
-        },
-        {
-          title: "Maintenance and protection",
-          points: [
-            "The clogging trend over 30 days predicts when the filter will need cleaning - it comes into the maintenance list",
-            "No flow stops the heater and the CO2; a low level can stop the pump",
-            "Messages: flow unreachable, not calibrated, no flow at X % power",
-          ],
-        },
-      ],
-    },
+    servicesEn.circulation,
     {
       slug: "filtration",
       title: "Filtration",
@@ -324,49 +276,7 @@ export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
         },
       ],
     },
-    {
-      slug: "water-change",
-      title: "Water change",
-      short: "The day's fresh water in metered doses, guarded against no supply, a stuck valve and overflow; the cartridges counted.",
-      lead: "Small daily water changes keep the chemistry flat - the opposite of a big weekly change. The system gives the tank its share of fresh water every day in equal doses and measures every liter.",
-      sections: [
-        {
-          title: "What it does",
-          points: [
-            "A daily percent of the tank's volume in equal doses at set times",
-            "A dose is a timed lease on the fresh-water valve, measured by the meter and closed when complete",
-            "Guards: no supply pressure, no meter progress, a dose timeout, overflow, a leaking valve (the meter moving while closed)",
-            "After a restart a running dose is closed and counted by the meter - never continued blind",
-            "Daylight-saving switches handled: a skipped hour shifts the dose, a repeated one runs it once",
-          ],
-        },
-        {
-          title: "Equipment and installation",
-          points: [
-            "A fresh-water valve (timed output), a volume meter, a supply pressure sensor",
-            "An overflow and a low-level switch; the overflow stops fresh water at once",
-            "A fresh-water filter with up to three cartridges",
-          ],
-        },
-        {
-          title: "Configuration",
-          points: [
-            "The tank's volume, the daily percent, the dose times",
-            "The guards' values: the no-progress time, the leak volume and window",
-            "The cartridges: names and their resource in liters, entered at a replacement",
-          ],
-        },
-        {
-          title: "Maintenance",
-          points: [
-            "Each cartridge: liters through it since its replacement, the share left, the days left by the daily change",
-            "Warning and error thresholds per cartridge; \"cartridge replaced\" resets one",
-            "Today's plan and what is done - on the service card",
-          ],
-        },
-      ],
-      docs: "/docs/modules/aquarium/water/",
-    },
+    servicesEn["water-change"],
     {
       slug: "co2",
       title: "CO2",
@@ -553,27 +463,7 @@ export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
       ],
       docs: "/docs/modules/aquarium/water/",
     },
-    {
-      slug: "uv",
-      title: "UV sterilizer",
-      short: "By schedule, lamp hours counted, the replacement reminded; off with no flow.",
-      lead: "A UV sterilizer clears the water of algae spores and free-floating bacteria - if its lamp still works. The system runs it by schedule and counts every hour of the lamp.",
-      sections: [
-        {
-          title: "What it does",
-          points: [
-            "Runs by its schedule; its parent is filtration - no flow, no UV",
-            "Counts the lamp's hours; a replacement reminder by its resource",
-            "A lamp never replaced in the system is \"not set up\" - the maintenance list asks to enter its resource",
-            "A treatment is a specialist's manual operation - recorded, not scheduled",
-          ],
-        },
-        {
-          title: "Equipment",
-          points: ["A UV sterilizer on a relay of the base node, on the circulation loop; its power for the statistics"],
-        },
-      ],
-    },
+    servicesEn.uv,
     {
       slug: "light",
       title: "Light",
@@ -638,55 +528,21 @@ export const en: Omit<AqContent, "calibration" | "guides" | "groups"> = {
                 "Every second the node confirms that it works. When it falls silent for a few seconds, the system reports that the node does not answer. If the node's own program hangs, a watchdog timer restarts it; the light is off during the restart.",
                 "If the system is gone but the node works, the node holds the last set power, and the first two levels of protection stay in force.",
               ],
-              link: { label: "How the system signals a fault", page: "safety#signaling" },
+              link: { label: "How the system signals a fault", page: "safety#who-hears-about-it-and-how" },
             },
             {
               title: "4. The check in the system",
               text: [
                 "The light process compares the measured watts with the set ones. If a channel falls short by more than the tolerance and for longer than the set time, an error appears with both numbers. That is how a failed LED string, a driver or a bad contact shows.",
               ],
-              link: { label: "Message levels", page: "safety#message-levels" },
+              link: { label: "Message levels", page: "safety#on-the-screen" },
             },
           ],
         },
       ],
       docs: "/docs/modules/aquarium/light/",
     },
-    {
-      slug: "safety",
-      title: "Safety and signaling",
-      short: "One matrix of rules - every condition against every service; LEDs and buzzers, message levels, quiet hours.",
-      lead: "Safety is not scattered over the modules: one evaluator decides what each measured condition does to each service - and every module follows its verdict, whatever its schedule.",
-      sections: [
-        {
-          title: "The safety matrix",
-          points: [
-            "Conditions: low level, overflow, no flow, O2 critically low, O2 low for CO2, pH too low, overheating, a failed temperature sensor",
-            "Against every service present: stop, force on, or alarm - a cell per pair",
-            "Rows only for conditions the tank's devices measure, columns only for its services",
-            "The thresholds are the real settings the processes read; built-in cells are locked",
-          ],
-        },
-        {
-          title: "Dependencies between services",
-          points: [
-            "Each service has parents: heating, UV and nutrition depend on filtration; CO2 on filtration and the light",
-            "A parent switched off locks its dependants; a parent standing still holds them",
-            "A schedule conflict - a service scheduled while its parent is not - is marked in the settings",
-          ],
-        },
-        {
-          title: "Signaling",
-          points: [
-            "Status LEDs on the nodes show the worst state; buzzers sound for the selected message groups",
-            "Message levels per service - how a warning or an error sounds: silent, continuous, N beeps every S seconds",
-            "Quiet hours: warnings silent, errors from a set level",
-            "Without the controller, the nodes fall back to their own alarm LED",
-          ],
-        },
-      ],
-      docs: "/docs/modules/aquarium/maintenance/",
-    },
+    servicesEn.safety,
     {
       slug: "maintenance",
       title: "Maintenance and service",

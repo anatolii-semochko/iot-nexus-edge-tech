@@ -1,4 +1,5 @@
 import type { AqContent } from "./types";
+import { servicesEs } from "./services-es";
 
 // Facts from rasbora-aquarium AGENTS.md (the modules, their settings, calibrations and guards).
 export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
@@ -119,56 +120,7 @@ export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
   },
 
   list: [
-    {
-      slug: "circulation",
-      title: "Circulación",
-      short: "Una bomba sin escalones cerrada sobre un caudal objetivo en L/h; la colmatación del filtro medida con una curva calibrada.",
-      lead: "La bomba de circulación mueve el agua del acuario por el filtro externo y el calentador. El sistema no se limita a encenderla: mantiene el caudal que necesita el acuario y lee el estado del filtro por la potencia que cuesta ese caudal.",
-      sections: [
-        {
-          title: "Lo que hace",
-          points: [
-            "Mantiene un caudal objetivo en L/h - una bomba PWM sin escalones que el nodo acelera y frena con suavidad",
-            "Prealimentación desde la curva de calibración y luego una corrección integral lenta - el caudal se asienta sin sobrepasarse",
-            "Colmatación = 1 - caudal / caudal calibrado a la misma potencia, para el recorrido actual del filtro",
-            "Distingue una bomba atascada o un circuito bloqueado (sin caudal con potencia real) de la colmatación lenta",
-            "Un salto brusco de la colmatación se lee como un cambio del recorrido del agua (una válvula girada), no como suciedad",
-            "El caudal calibrado al 100 % se convierte en la ganancia del lazo y en la escala del indicador de caudal",
-          ],
-        },
-        {
-          title: "Equipo e instalación",
-          points: [
-            "Una bomba de circulación controlada por PWM en el circuito externo",
-            "Un caudalímetro en RS-485 (Modbus RTU) en el circuito, consultado por el nodo Aquarium Control",
-            "El sensor de presión de suministro en la entrada del cabezal del filtro",
-            "Un acuario sin bomba es un perfil válido: la bomba y su contador faltan entonces en todas partes y nada los da por averiados",
-          ],
-        },
-        {
-          title: "Configuración",
-          points: [
-            "La potencia de la bomba al 100 % y su caudal nominal máximo (hasta que una calibración lo sustituya)",
-            "El caudal objetivo; el umbral de \"sin caudal\" del que dependen los demás servicios",
-            "Un horario - todo el día por defecto; los servicios que dependen del caudal: calefacción, UV, nutrición, CO2",
-          ],
-        },
-        {
-          title: "Calibración",
-          text: [
-            "La curva de caudal se calibra desde el panel: la bomba se detiene hasta que el caudal se calma, luego recorre 0 - 100 % en un tiempo fijado (3 minutos por defecto) y guarda los L/h de cada 1 % de potencia. Las lecturas se desplazan según la rampa de la bomba y el intervalo de actualización del sensor. Se guarda una curva para cada recorrido del filtro: el biofiltro solo y con el paquete de filtros opcional en línea. Una calibración interrumpida por un reinicio se cancela con un mensaje: su resultado sería erróneo.",
-          ],
-        },
-        {
-          title: "Mantenimiento y protección",
-          points: [
-            "La tendencia de la colmatación en 30 días predice cuándo habrá que limpiar el filtro - entra en la lista de mantenimiento",
-            "Sin caudal se paran el calentador y el CO2; un nivel bajo puede parar la bomba",
-            "Mensajes: caudal inalcanzable, sin calibrar, sin caudal al X % de potencia",
-          ],
-        },
-      ],
-    },
+    servicesEs.circulation,
     {
       slug: "filtration",
       title: "Filtración",
@@ -324,49 +276,7 @@ export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
         },
       ],
     },
-    {
-      slug: "water-change",
-      title: "Cambio de agua",
-      short: "El agua nueva del día en dosis medidas, protegida contra falta de suministro, una válvula atascada y el desbordamiento; los cartuchos contados.",
-      lead: "Los pequeños cambios de agua diarios mantienen la química estable - lo contrario de un gran cambio semanal. El sistema da al acuario cada día su parte de agua nueva en dosis iguales y mide cada litro.",
-      sections: [
-        {
-          title: "Lo que hace",
-          points: [
-            "Un porcentaje diario del volumen del acuario en dosis iguales a horas fijas",
-            "Una dosis es una concesión con tiempo de la válvula de agua nueva, medida por el contador y cerrada al completarse",
-            "Protecciones: sin presión de suministro, sin avance del contador, tiempo de dosis agotado, desbordamiento, una válvula que fuga (el contador se mueve con la válvula cerrada)",
-            "Tras un reinicio, una dosis en curso se cierra y se cuenta por el contador - nunca se continúa a ciegas",
-            "Los cambios de hora se tienen en cuenta: una hora que se salta desplaza la dosis, una que se repite la ejecuta una vez",
-          ],
-        },
-        {
-          title: "Equipo e instalación",
-          points: [
-            "Una válvula de agua nueva (salida con tiempo), un contador de volumen, un sensor de presión de suministro",
-            "Un interruptor de desbordamiento y uno de nivel bajo; el desbordamiento corta el agua nueva al instante",
-            "Un filtro de agua nueva con hasta tres cartuchos",
-          ],
-        },
-        {
-          title: "Configuración",
-          points: [
-            "El volumen del acuario, el porcentaje diario, las horas de las dosis",
-            "Los valores de las protecciones: el tiempo sin avance, el volumen de fuga y su ventana",
-            "Los cartuchos: nombres y su capacidad en litros, introducida al cambiarlos",
-          ],
-        },
-        {
-          title: "Mantenimiento",
-          points: [
-            "Cada cartucho: los litros que pasaron desde el cambio, la parte que queda, los días restantes con el cambio diario",
-            "Umbrales de aviso y de error por cartucho; \"cartucho cambiado\" pone uno a cero",
-            "El plan de hoy y lo hecho - en la tarjeta del servicio",
-          ],
-        },
-      ],
-      docs: "/docs/modules/aquarium/water/",
-    },
+    servicesEs["water-change"],
     {
       slug: "co2",
       title: "CO2",
@@ -553,27 +463,7 @@ export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
       ],
       docs: "/docs/modules/aquarium/water/",
     },
-    {
-      slug: "uv",
-      title: "Esterilizador UV",
-      short: "Por horario, con las horas de la lámpara contadas y el cambio recordado; apagado sin caudal.",
-      lead: "Un esterilizador UV limpia el agua de esporas de algas y bacterias libres - si su lámpara aún funciona. El sistema lo hace funcionar por horario y cuenta cada hora de la lámpara.",
-      sections: [
-        {
-          title: "Lo que hace",
-          points: [
-            "Funciona según su horario; su servicio padre es la filtración - sin caudal, no hay UV",
-            "Cuenta las horas de la lámpara; un recordatorio de cambio según su vida útil",
-            "Una lámpara que nunca se cambió en el sistema está \"sin configurar\" - la lista de mantenimiento pide introducir su vida útil",
-            "Un tratamiento es una operación manual de un especialista - se registra, no se programa",
-          ],
-        },
-        {
-          title: "Equipo",
-          points: ["Un esterilizador UV en un relé del nodo base, en el circuito de circulación; su potencia para las estadísticas"],
-        },
-      ],
-    },
+    servicesEs.uv,
     {
       slug: "light",
       title: "Luz",
@@ -638,55 +528,21 @@ export const es: Omit<AqContent, "calibration" | "guides" | "groups"> = {
                 "Cada segundo el nodo confirma que funciona. Si calla unos segundos, el sistema avisa de que el nodo no responde. Si se cuelga el programa del propio nodo, un temporizador de vigilancia lo reinicia; durante el reinicio la luz está apagada.",
                 "Si falta el sistema pero el nodo funciona, el nodo mantiene la última potencia fijada, y los dos primeros niveles de protección siguen activos.",
               ],
-              link: { label: "Cómo avisa el sistema de una avería", page: "safety#signaling" },
+              link: { label: "Cómo avisa el sistema de una avería", page: "safety#who-hears-about-it-and-how" },
             },
             {
               title: "4. La comprobación en el sistema",
               text: [
                 "El proceso de luz compara los vatios medidos con los fijados. Si a un canal le falta más que la tolerancia y durante más del tiempo fijado, aparece un error con las dos cifras. Así se ve una tira de LED averiada, un driver defectuoso o un mal contacto.",
               ],
-              link: { label: "Niveles de los mensajes", page: "safety#message-levels" },
+              link: { label: "Niveles de los mensajes", page: "safety#on-the-screen" },
             },
           ],
         },
       ],
       docs: "/docs/modules/aquarium/light/",
     },
-    {
-      slug: "safety",
-      title: "Seguridad y señalización",
-      short: "Una matriz de reglas - cada condición frente a cada servicio; LED y zumbadores, niveles de mensaje, horas de silencio.",
-      lead: "La seguridad no está repartida por los módulos: un solo evaluador decide qué hace cada condición medida con cada servicio - y cada módulo sigue su veredicto, sea cual sea su horario.",
-      sections: [
-        {
-          title: "La matriz de seguridad",
-          points: [
-            "Condiciones: nivel bajo, desbordamiento, sin caudal, O2 críticamente bajo, O2 bajo para el CO2, pH demasiado bajo, sobrecalentamiento, un sensor de temperatura averiado",
-            "Frente a cada servicio presente: parar, forzar encendido o alarma - una celda por pareja",
-            "Filas solo para las condiciones que miden los dispositivos del acuario, columnas solo para sus servicios",
-            "Los umbrales son los ajustes reales que leen los procesos; las celdas integradas están bloqueadas",
-          ],
-        },
-        {
-          title: "Dependencias entre servicios",
-          points: [
-            "Cada servicio tiene padres: la calefacción, el UV y la nutrición dependen de la filtración; el CO2, de la filtración y de la luz",
-            "Un padre apagado bloquea a sus dependientes; un padre parado los detiene",
-            "Un conflicto de horarios - un servicio programado cuando su padre no lo está - se marca en los ajustes",
-          ],
-        },
-        {
-          title: "Señalización",
-          points: [
-            "Los LED de estado de los nodos muestran el peor estado; los zumbadores suenan para los grupos de mensajes elegidos",
-            "Niveles de mensaje por servicio - cómo suena un aviso o un error: silencio, continuo, N pitidos cada S segundos",
-            "Horas de silencio: los avisos callan, los errores suenan a partir de un nivel fijado",
-            "Sin el controlador, los nodos vuelven a su propio LED de alarma",
-          ],
-        },
-      ],
-      docs: "/docs/modules/aquarium/maintenance/",
-    },
+    servicesEs.safety,
     {
       slug: "maintenance",
       title: "Mantenimiento y servicio",

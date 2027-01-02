@@ -3,9 +3,11 @@
 // Library's kinds and the code sample - src/data/processes.ts, pictures - src/assets/pictures/processes/.
 import { Image } from "astro:assets";
 import heroPic from "../assets/pictures/processes/proc-hero.webp";
+import tempoPic from "../assets/pictures/processes/proc-tempo.webp";
 import ownPic from "../assets/pictures/processes/proc-own.webp";
 import LinkBlocks from "../components/LinkBlocks.astro";
 import ProcessTick from "../components/ProcessTick.astro";
+import { TEMPO, TEMPO_DATE } from "../data/fast-control";
 import { LIB, SAMPLE, TASKS } from "../data/processes";
 import { localizePath, type Locale } from "../i18n/config";
 import { processes, type LibGroup } from "../i18n/processes";
@@ -22,6 +24,9 @@ const go = (to: string) => localizePath(to, locale);
 const groups = Object.keys(LIB) as LibGroup[];
 const repo = import.meta.env.PUBLIC_CORE_REPO_URL;
 const branch = import.meta.env.PUBLIC_CORE_REPO_BRANCH ?? "main";
+const num = (v: number, digits = 1) => v.toLocaleString(locale, { maximumFractionDigits: digits });
+const share = (v: number) => `${num(v, 0)} %`;
+const measured = c.tempo.measured.replace("{date}", new Date(TEMPO_DATE).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }));
 const shot = "/docs-screens/processes-expanded-light.webp";
 ---
 <Site locale={locale} path="/processes/" title={c.seoTitle} description={c.description} ogImage={heroPic}>
@@ -47,14 +52,31 @@ const shot = "/docs-screens/processes-expanded-light.webp";
     </div>
   </section>
 
-  <section id="types" class="blueprint section top">
+  <section id="tempo" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.tempo.eyebrow}</div><h2>{c.tempo.title}</h2><p class="lead">{c.tempo.lead}</p></div>
+      <Image src={tempoPic} alt={c.tempo.alt} widths={[640, 1120]} sizes="(max-width: 1200px) 92vw, 1000px" class="tempo-pic" />
+      <div class="three">{c.tempo.items.map((x) => <div class="card accent"><h3>{x.title}</h3><p>{x.text}</p><p class="ex"><strong>{c.tempo.needs}:</strong> {x.needs}</p></div>)}</div>
+      <div class="tempo-table" tabindex="0" role="region" aria-label={measured}>
+        <table>
+          <caption>{measured}</caption>
+          <thead><tr>{c.tempo.cols.map((x) => <th scope="col">{x}</th>)}</tr></thead>
+          <tbody>{TEMPO.map((x) => <tr><th scope="row">{num(x.ms / 1000)} {c.tempo.sec}</th><td>{num(x.avgMs / 1000, 2)} {c.tempo.sec}</td><td>{x.skipped}</td><td>{share(x.cpu)}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="note">{c.tempo.note}</p>
+      <a class="link-more" href={go("/processes/fast-control/")}>{c.tempo.more}</a>
+    </div>
+  </section>
+
+  <section id="types" class="section">
     <div class="wrap stack">
       <div class="head"><div class="eyebrow">{c.types.eyebrow}</div><h2>{c.types.title}</h2><p class="lead">{c.types.lead}</p></div>
       <div class="three">{c.types.items.map((x) => <div class="card accent"><h3>{x.title}</h3><p>{x.text}</p><p class="ex"><strong>{c.types.example}:</strong> {x.example}</p></div>)}</div>
     </div>
   </section>
 
-  <section id="tasks" class="section">
+  <section id="tasks" class="blueprint section top">
     <div class="wrap stack">
       <div class="head"><div class="eyebrow">{c.tasks.eyebrow}</div><h2>{c.tasks.title}</h2><p class="lead">{c.tasks.lead}</p></div>
       <div class="four">{TASKS.map((x) => <a class="card task" href={go(x.to)}><h3>{c.tasks.items[x.key].title}</h3><p>{c.tasks.items[x.key].text}</p><span class="go">{x.name} &rarr;</span></a>)}</div>
@@ -62,14 +84,14 @@ const shot = "/docs-screens/processes-expanded-light.webp";
     </div>
   </section>
 
-  <section id="platform" class="blueprint section top">
+  <section id="platform" class="section">
     <div class="wrap stack">
       <div class="head"><div class="eyebrow">{c.gives.eyebrow}</div><h2>{c.gives.title}</h2><p class="lead">{c.gives.lead}</p></div>
       <div class="four">{c.gives.items.map((x) => <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
     </div>
   </section>
 
-  <section id="library" class="section">
+  <section id="library" class="blueprint section top">
     <div class="wrap stack">
       <div class="head"><div class="eyebrow">{c.library.eyebrow}</div><h2>{c.library.title}</h2><p class="lead">{c.library.lead}</p></div>
       <dl class="lib">{groups.map((g) => <div><dt>{c.library.groups[g]}</dt><dd>{LIB[g].map(([slug, name]) => <a href={go(`/library/process-${slug}/`)}>{name}</a>)}</dd></div>)}</dl>
@@ -94,7 +116,7 @@ const shot = "/docs-screens/processes-expanded-light.webp";
   <section id="limits" class="blueprint section top">
     <div class="wrap stack">
       <div class="head"><div class="eyebrow">{c.limits.eyebrow}</div><h2>{c.limits.title}</h2></div>
-      <div class="two">{c.limits.items.map((x) => <div class="card limit"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+      <div class="two">{c.limits.items.map((x, i) => <div class="card limit"><h3>{x.title}</h3><p>{x.text}</p>{i === 0 && <a class="link-more" href={go("/processes/fast-control/")}>{c.tempo.more}</a>}</div>)}</div>
     </div>
   </section>
 
@@ -112,6 +134,7 @@ const shot = "/docs-screens/processes-expanded-light.webp";
   </section>
 </Site>
 <style>
+  #tempo tbody th { white-space: nowrap; }
   .facts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--soft-on-dark); }
   .facts li { padding-left: 20px; position: relative; }
   .facts li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
@@ -135,6 +158,13 @@ const shot = "/docs-screens/processes-expanded-light.webp";
   .note, .soft { margin: 0; line-height: 1.65; }
   .soft { color: var(--soft-on-dark); }
   .ex { font-size: 14px; }
+  :global(.tempo-pic) { display: block; width: 100%; max-width: 860px; height: auto; margin: 0 auto; }
+  .tempo-table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  caption { padding: 0 0 10px; text-align: left; color: var(--muted); font-size: 14px; }
+  th, td { padding: 11px 16px; text-align: left; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  thead th { border-top: 0; font-size: 14px; color: var(--muted); font-weight: 600; }
+  @media (max-width: 600px) { th, td { padding: 9px 8px; font-size: 14px; } }
   .task { color: var(--text); }
   .task p { flex: 1 1 auto; }
   .task .go { color: var(--link); font-weight: 600; font-size: 14px; }

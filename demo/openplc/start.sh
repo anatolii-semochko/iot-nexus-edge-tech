@@ -14,4 +14,18 @@ for i in $(seq 1 30); do
 done
 sed "s/@HOST@/${ip:-$PROBE_IO_HOST}/" /workdir/webserver/mbconfig_default.cfg > /docker_persistent/mbconfig.cfg
 cp -f /workdir/webserver/st_files_default/* /docker_persistent/st_files/
-exec /workdir/start_openplc.sh
+# The address is the one of this start: the module's container made anew (a deploy) may get another one, and the
+# runtime would poll the old for ever. Then the container ends and Docker starts it again with the new address.
+/workdir/start_openplc.sh &
+runtime=$!
+trap 'kill -TERM $(jobs -p) 2>/dev/null; pkill -TERM -f webserver.py || true; exit 0' TERM INT
+while kill -0 "$runtime" 2>/dev/null; do
+  sleep "${PROBE_IO_CHECK_S:-15}" &
+  wait $! || true
+  now=$(getent hosts "$PROBE_IO_HOST" | awk '{print $1; exit}' || true)
+  if [ -n "$now" ] && [ "$now" != "$ip" ]; then
+    echo "the probe's I/O module moved from ${ip:-nowhere} to $now - starting again"
+    exit 1
+  fi
+done
+wait "$runtime"

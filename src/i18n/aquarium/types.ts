@@ -32,7 +32,8 @@ export interface AqFigure {
   pic: string;
   alt: string;
   caption?: string;
-  layout: "side" | "full";
+  // "beside" - a landscape picture next to the text, the sides in turn (2027-01-02)
+  layout: "side" | "full" | "beside";
   // the scheme's numbers to list under it - their names from AqContent.equipment
   legend?: number[];
   // a picture with its own numbering (not the tank's scheme - the CO2 station's, 2026-12-12): the numbers with
@@ -51,6 +52,8 @@ export interface AqStub {
 // a titled block inside a section (2026-12-27: a protection's levels, a procedure's advantages and steps)
 export interface AqPart {
   title: string;
+  // a picture over the title (pictures.ts PART_PICS)
+  pic?: string;
   text?: string[];
   steps?: string[];
   points?: string[];
@@ -112,6 +115,8 @@ export interface AqDirection {
   // the card on the main page
   short: string;
   lead: string;
+  // the picture beside the title (pictures.ts HERO_PICS)
+  hero?: { pic: string; alt: string };
   sections: AqSection[];
   // the user guide's page for it, when there is one
   docs?: string;

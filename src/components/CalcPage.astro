@@ -15,12 +15,15 @@ interface Props {
   path: string;
   c: CalcPageContent;
   hero: ImageMetadata;
+  parts: ImageMetadata[]; // a small picture per card of the system
+  halves: ImageMetadata; // over the two cards
+  decides: ImageMetadata[]; // one per card, in their order
   second: string; // the opening's second button
   demo?: { target: DemoTargetKey; label: string }; // the same thing live in the demo
   related: LinkBlock[]; // under "how to get closer"
   sources: { label: string; href: string }[];
 }
-const { locale, path, c, hero, second, demo, related, sources } = Astro.props;
+const { locale, path, c, hero, parts, halves, decides, second, demo, related, sources } = Astro.props;
 const go = (to: string) => localizePath(to, locale);
 ---
 <Site locale={locale} path={path} title={c.seoTitle} description={c.description} ogImage={hero}>
@@ -40,8 +43,9 @@ const go = (to: string) => localizePath(to, locale);
   <section id="system" class="section">
     <div class="wrap stack">
       <div class="head"><div class="eyebrow">{c.intro.eyebrow}</div><h2>{c.intro.title}</h2>{c.intro.text.map((p) => <p class="lead">{p}</p>)}</div>
-      <div class="three">{c.intro.cards.map((x) => <div class="card accent"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+      <div class="three">{c.intro.cards.map((x, k) => <div class="card accent part"><div class="part-head"><h3>{x.title}</h3><Image src={parts[k]!} alt="" widths={[120, 240]} sizes="112px" loading="lazy" /></div><p>{x.text}</p></div>)}</div>
       <h3 class="sub">{c.intro.halves.title}</h3>
+      <Image src={halves} alt={c.intro.halves.alt} widths={[440, 880, 1240, 1760]} sizes="(max-width: 1280px) 92vw, 1100px" class="wide-pic" loading="lazy" />
       <div class="two">{c.intro.halves.cards.map((x) => <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
       <p class="quote">{c.intro.halves.note}</p>
     </div>
@@ -65,7 +69,7 @@ const go = (to: string) => localizePath(to, locale);
   <section id="decides" class="blueprint section rule top">
     <div class="wrap stack">
       <div class="head"><div class="eyebrow">{c.decides.eyebrow}</div><h2>{c.decides.title}</h2><p class="lead">{c.decides.lead}</p></div>
-      <div class="two">{c.decides.cards.map((x) => <div class="card accent"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+      <div class="two">{c.decides.cards.map((x, k) => <div class="card accent shown"><Image src={decides[k]!} alt={x.alt} widths={[300, 600, 900]} sizes="(max-width: 1000px) 84vw, 560px" loading="lazy" /><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
     </div>
   </section>
 
@@ -101,6 +105,10 @@ const go = (to: string) => localizePath(to, locale);
   .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .accent { border-top: 4px solid var(--amber); }
+  .part-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 92px; }
+  .part-head img { width: 112px; height: 88px; object-fit: contain; flex: none; }
+  .wide-pic { display: block; width: 100%; max-width: 1100px; height: auto; margin: 8px auto -8px; }
+  .shown img { display: block; width: 100%; height: 230px; object-fit: contain; margin-bottom: 8px; }
   .limit { border-top: 4px solid #e0483c; }
   .sub { margin: 16px 0 -12px; font-size: 26px; }
   .quote { margin: 0; padding-left: 16px; border-left: 4px solid var(--amber); font-size: 18px; line-height: 1.6; }
@@ -110,5 +118,5 @@ const go = (to: string) => localizePath(to, locale);
   .sources h3 { font-size: 18px; }
   .sources ul { margin: 8px 0 0; padding-left: 20px; font-size: 15px; }
   @media (max-width: 1000px) { .two, .three { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 700px) { .section { padding: 56px 0; } }
+  @media (max-width: 700px) { .section { padding: 56px 0; } .shown img { height: auto; } }
 </style>

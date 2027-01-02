@@ -115,30 +115,36 @@ export const moreEs: AqMore = {
     {
       slug: "calibration",
       group: "calibration",
-      title: "Calibración - resumen",
-      short: "Una pestaña para cada calibración que necesita el equipo del acuario, con su estado, la última fecha y quién la hizo.",
-      lead: "Service -> Calibration muestra una tarjeta por cada calibración que registran los nodos del acuario: las sondas, la curva de caudal de la circulación, los niveles de las botellas de abono, las bombas dosificadoras. Una tarjeta muestra su estado - nunca, pendiente, parcial, calibrada, en curso -, la última fecha y, en una sonda, quién la calibró.",
+      title: "Calibración: resumen",
+      short: "Qué hay que calibrar, cada cuánto y cómo lo recuerda el sistema.",
+      lead: "Con el tiempo un sensor empieza a desviarse y el tubo de una bomba se desgasta. La calibración devuelve la verdad a los números. El sistema avisa cuando toca, le guía paso a paso y anota el resultado.",
       sections: [
         {
           title: "Lo que se calibra",
-          points: [
-            "Sondas: pH, conductividad (EC), nitrato NO3, amonio NH4, O2 disuelto - con soluciones de referencia",
-            "La curva de caudal: la bomba de circulación frente al caudalímetro, para cada recorrido del filtro",
-            "Niveles de las botellas: los sensores de nivel de las botellas de abono, en ml",
-            "Bombas dosificadoras: el caudal real de cada bomba peristáltica, ml/s",
-            "Contrastes con instrumentos externos: la presión de suministro, el contador de agua, las temperaturas, la línea de CO2, los sensores de potencia de la luz",
+          text: [
+            "Cada calibración tiene su página: para qué sirve, cómo se hace y qué aporta.",
           ],
-          shot: { name: "aq-service-calibration", caption: "Service - Calibration: una tarjeta por calibración con su estado y su última fecha" },
+          cards: [
+            { label: "Sondas: pH, EC, NO3, NH4, O2", text: "Con soluciones de referencia, en uno o dos puntos", page: "calibration-probes", pic: "cl-probes" },
+            { label: "La curva de caudal", text: "La bomba de cero al máximo, junto al caudalímetro", page: "calibration-flow", pic: "cl-flow" },
+            { label: "Niveles de las botellas de abono", text: "La altura en la botella convertida en mililitros", page: "calibration-bottles", pic: "cl-bottles" },
+            { label: "Bombas dosificadoras", text: "Cuánto da de verdad cada bomba por segundo", page: "calibration-pumps", pic: "cl-pumps" },
+            { label: "Contrastes con instrumentos externos", text: "Sensores frente a un instrumento de confianza; en desarrollo", page: "calibration-cross-checks", pic: "cl-cross" },
+          ],
         },
         {
-          title: "Cómo las mantiene al día el sistema",
-          points: [
-            "Recordatorios por intervalo - \"calibración de sonda pendiente\", \"pruebas manuales pendientes\" - en la lista de mantenimiento",
-            "Una prueba manual que no coincide con su sonda pide una calibración con los dos números",
-            "Las calibraciones que faltan aparecen como avisos y van primero en la lista de mantenimiento",
-            "Durante una calibración los procesos no usan lo que se está calibrando: sin falsas alarmas, sin control sobre una sonda metida en un tampón",
-            "En un nodo simulado el asistente hace también la parte de la persona en el modelo - todo el procedimiento se puede probar en la demo",
+          title: "Cómo lleva el sistema los plazos",
+          text: [
+            "Todo está en un mismo lugar: Service -> Calibration. Cada tarjeta muestra si la calibración está hecha, cuándo y si vuelve a tocar; en una sonda, también quién la hizo.",
           ],
+          points: [
+            "Avisa por sí solo. Por defecto: pH cada 30 días, EC 60, NO3 y NH4 14, oxígeno 90. Los plazos se pueden cambiar",
+            "Duda. Si su test de gotas no coincide con la sonda, el sistema muestra los dos números y pide una calibración",
+            "Lo que nunca se ha calibrado va primero en la lista de mantenimiento",
+            "Mientras usted calibra, los procesos no escuchan esa sonda: no hay falsas alarmas",
+            "Puede practicar en la demo: en un nodo simulado el asistente hace también la parte de la persona",
+          ],
+          shot: { name: "aq-service-calibration", caption: "Service - Calibration: una tarjeta por calibración con su estado y su última fecha" },
         },
       ],
     },
@@ -146,44 +152,60 @@ export const moreEs: AqMore = {
       slug: "calibration-probes",
       group: "calibration",
       title: "Sondas: pH, EC, NO3, NH4, O2",
-      short: "Un asistente paso a paso con soluciones de referencia; la lectura se toma cuando es estable; desplazamiento y pendiente.",
-      lead: "Cada sonda tiene su propio procedimiento - los puntos de referencia, la tolerancia, qué hacer con la sonda entre ellos. El asistente guía el recorrido y decide solo cuándo una lectura es estable.",
+      short: "El asistente le lleva de una solución a otra y dice él mismo cuándo la lectura es estable.",
+      lead: "Una sonda se comprueba en una solución cuyo valor se conoce con exactitud. El asistente dice qué hacer a continuación, espera a que la lectura se calme y calcula la corrección.",
       sections: [
         {
+          title: "Por qué dos puntos",
+          text: [
+            "Una sonda puede equivocarse de dos maneras. O marca de más o de menos siempre en la misma cantidad: es el desplazamiento. O el error crece a lo largo de la escala: es la pendiente.",
+            "Una solución muestra solo el desplazamiento; dos muestran ambas cosas. Por eso pH, NO3 y NH4 se calibran en dos puntos. Para la conductividad y el oxígeno basta uno.",
+          ],
+        },
+        {
           title: "Los procedimientos",
-          points: [
-            "pH - electrodo de vidrio, dos puntos: enjuagar con agua destilada, tampón pH 7,00 (el desplazamiento), enjuagar, tampón pH 4,01 (la pendiente); estable dentro de 0,02 pH",
-            "EC - célula de conductividad, un punto: patrón de 1413 µS/cm a unos 25 °C; sin burbujas de aire en la célula; dentro de 5 µS/cm",
-            "NO3 - electrodo de ion selectivo, dos puntos: 10 y luego 100 mg/L, acondicionado antes en el patrón bajo; dentro de 0,6 mg/L",
-            "NH4 - electrodo de ion selectivo, dos puntos: 1 y luego 10 mg/L; no tocar la membrana; dentro de 0,02 mg/L",
-            "O2 - un punto al aire: una membrana seca en aire saturado de agua = 100 %; dentro del 1 %",
+          text: [
+            "Enjuague la sonda con agua destilada antes de cada solución. «Estable» indica cuánto pueden diferir las lecturas para que el asistente las acepte.",
+          ],
+          partsGrid: "plain",
+          parts: [
+            { title: "pH: dos puntos", text: ["Un electrodo de vidrio. Primero el tampón pH 7,00 y después pH 4,01. Estable: dentro de 0,02 pH."] },
+            { title: "EC: un punto", text: ["Una célula de conductividad. Patrón de 1413 µS/cm a unos 25 °C, sin burbujas de aire en la célula. Estable: dentro de 5 µS/cm."] },
+            { title: "NO3: dos puntos", text: ["Un electrodo de ion selectivo. Déjelo primero en el patrón más débil; después, 10 y 100 mg/L. Estable: dentro de 0,6 mg/L."] },
+            { title: "NH4: dos puntos", text: ["Un electrodo de ion selectivo. 1 y después 10 mg/L; no toque la membrana. Estable: dentro de 0,02 mg/L."] },
+            { title: "O2: un punto", text: ["Al aire, sin solución: una membrana seca en aire saturado de humedad es el 100 %. Estable: dentro del 1 %."] },
           ],
         },
         {
           title: "El asistente paso a paso",
           steps: [
-            "Abra Service -> Calibration y pulse Calibrate en la tarjeta de la sonda - la introducción dice los puntos y qué hace el proceso mientras tanto",
-            "Saque la sonda del acuario y enjuáguela - Begin",
-            "Póngala en la primera solución - la lectura en vivo se consulta cada 2 segundos",
-            "Cuando cinco lecturas seguidas se quedan dentro de la tolerancia, la lectura es estable - Record",
-            "La siguiente solución, igual",
-            "El resumen: el desplazamiento y, con dos puntos, la pendiente - Save lo guarda con la fecha y el autor",
+            "Abra Service -> Calibration y pulse Calibrate en la tarjeta de la sonda. El asistente nombra las soluciones y dice qué hará el sistema mientras tanto.",
+            "Saque la sonda del acuario, enjuáguela y pulse Begin.",
+            "Póngala en la primera solución. La lectura se actualiza cada 2 segundos.",
+            "Espere. Cuando cinco lecturas seguidas coinciden, la lectura es estable: pulse Record.",
+            "Haga lo mismo con la segunda solución.",
+            "Mire la corrección y pulse Save. Se guarda con la fecha y su nombre.",
           ],
           shot: { name: "aq-cal-ph", caption: "El asistente de pH: dos puntos de referencia; el proceso ignora la sonda y mantiene el CO2 cerrado mientras tanto" },
         },
         {
           title: "Mientras tanto en el sistema",
+          text: [
+            "Una sonda en el tampón mide el tampón, no su acuario. Por eso el sistema no la escucha hasta que usted termina: 30 minutos como máximo.",
+          ],
           points: [
-            "El proceso dueño de la sonda la ignora durante la sesión (hasta 30 minutos)",
-            "pH: la válvula de CO2 sigue cerrada con el motivo \"calibración de la sonda de pH\"",
-            "La calidad del agua no publica ningún valor - no hay alarmas de zona",
-            "Cancelar o Guardar devuelven la sonda al control",
-            "La corrección se guarda para que el firmware del nodo la aplique en origen",
+            "Mientras calibra el pH, la válvula de CO2 sigue cerrada y el motivo aparece en la pantalla",
+            "Water Quality no muestra ningún valor, así que no salta ninguna alarma",
+            "Save o Cancel, y la sonda vuelve al trabajo",
+            "La corrección se guarda con la calibración; aplicarla en el propio nodo es tarea del firmware",
           ],
         },
         {
           title: "Las pruebas manuales como control",
-          text: ["Una prueba de gotas (KH, pH, NO3, NH4 y otras) se registra con su fecha y su autor. Cuando una prueba de menos de 6 horas difiere de su sonda más allá de una tolerancia, el sistema pide una calibración con los dos números - \"el pH marca 6,8, la prueba 7,1\"."],
+          text: [
+            "Un test de gotas es una segunda opinión. Anote su resultado (KH, pH, NO3, NH4 u otro) y el sistema lo guarda con la fecha y su nombre.",
+            "Si el test tiene menos de 6 horas y difiere claramente de la sonda, el sistema pide una calibración y muestra los dos números: «el pH marca 6,8, el test 7,1».",
+          ],
         },
       ],
     },
@@ -191,36 +213,38 @@ export const moreEs: AqMore = {
       slug: "calibration-flow",
       group: "calibration",
       title: "La curva de caudal",
-      short: "La bomba de circulación recorrida de 0 a 100 % frente al caudalímetro; una curva por recorrido del filtro; la base del control de caudal y de la colmatación.",
-      lead: "La curva de caudal dice cuántos litros por hora da el circuito con cada porcentaje de potencia de la bomba y los filtros limpios. El control de caudal parte de ella, y la colmatación del biofiltro se mide con ella.",
+      short: "En 3 minutos la bomba va de cero al máximo y el sistema recuerda qué caudal da cada porcentaje.",
+      lead: "¿Cuántos litros por hora da la bomba al 40 % de su potencia? Depende de sus tuberías, codos y filtros. El sistema lo mide él mismo, y así sabe cómo mantener el caudal y cuándo se ha atascado un filtro.",
       sections: [
         {
+          title: "El procedimiento",
+          steps: [
+            "Limpie los filtros: la curva debe mostrar el circuito limpio.",
+            "Gire la válvula de derivación hacia el recorrido que va a calibrar.",
+            "Pulse Start. La bomba se detiene hasta que el agua se calma.",
+            "La bomba va de 0 a 100 %. Usted ve el avance y puede cancelar.",
+            "El sistema guarda el caudal para cada porcentaje de potencia.",
+            "¿Hay un paquete de filtros adicional? Gire la válvula, marque el paquete como en línea y empiece otra vez: ese recorrido tiene su propia curva.",
+          ],
+        },
+        {
           title: "Ajustes",
+          text: [
+            "Los valores ya están puestos; casi nunca hace falta cambiarlos.",
+          ],
           points: [
-            "Sweep length - cuánto dura el recorrido 0 - 100 % (3 minutos por defecto)",
-            "Flow meter lag - la rampa de la bomba más el intervalo de actualización del sensor (4 s por defecto): las lecturas se desplazan en ese tiempo",
-            "El recorrido del filtro: el biofiltro solo o con el paquete opcional en línea - una curva cada uno",
+            "Sweep length: cuánto tarda la bomba en ir de 0 a 100 %, 3 minutos",
+            "Flow meter lag: con cuánto retraso muestra el caudal el sensor, 4 segundos. Las lecturas se desplazan ese tiempo",
           ],
           shot: { name: "aq-cal-flow", caption: "Calibration - Flow curve: la duración del recorrido, el retardo del contador, una curva por recorrido del filtro" },
         },
         {
-          title: "El procedimiento",
-          steps: [
-            "Limpie los filtros - la curva es la referencia limpia",
-            "Ponga la válvula de derivación para el recorrido que se calibra",
-            "Start - la bomba se detiene hasta que el caudal se calma",
-            "La bomba recorre 0 - 100 %; se muestra el avance y la pasada se puede cancelar",
-            "La curva se guarda: L/h por cada 1 % de potencia",
-            "Para el segundo recorrido: gire la válvula de derivación, marque el paquete en línea y empiece otra vez",
-          ],
-        },
-        {
           title: "Lo que aporta",
           points: [
-            "El lazo de caudal: prealimentación desde la curva y luego una corrección lenta - sin oscilaciones",
-            "Colmatación = 1 - caudal / curva(potencia) - un número al día y una tendencia hasta la próxima limpieza",
-            "El máximo real de la bomba - la escala del indicador de caudal",
-            "Una calibración interrumpida por un reinicio se cancela - nunca se guarda media curva",
+            "Un caudal constante. La bomba va directa a la potencia correcta, luego se corrige con suavidad y no oscila",
+            "El atasco en porcentaje. Si con el filtro limpio pasaban 1400 L/h a esta potencia y ahora pasan 980, está atascado al 30 %. Así se ve con antelación cuándo limpiarlo",
+            "El máximo real de la bomba, no el que dice la caja",
+            "Nada de medias curvas. Si el sistema se reinicia durante la calibración, esta se cancela y le pide que empiece de nuevo",
           ],
         },
       ],
@@ -229,27 +253,34 @@ export const moreEs: AqMore = {
       slug: "calibration-bottles",
       group: "calibration",
       title: "Niveles de las botellas de abono",
-      short: "Botellas vacías y luego una porción fija vertida paso a paso - una tabla no lineal por botella, en ml.",
-      lead: "Un sensor de nivel da un número en bruto, y una botella rara vez es un cilindro perfecto. La calibración convierte el número en bruto en mililitros para cada botella, punto a punto.",
+      short: "Usted añade una porción tras otra y el sistema aprende cuántos mililitros hay detrás de cada altura.",
+      lead: "El sensor de la botella mide la altura, y lo que usted necesita son mililitros. Por eso la botella se llena en porciones iguales y el sistema recuerda el nivel después de cada una.",
       sections: [
+        {
+          title: "Por qué la altura no basta",
+          text: [
+            "Una botella rara vez es un cilindro recto. Donde se estrecha, la misma porción sube más el nivel.",
+            "Por eso el sistema no calcula el volumen con una fórmula. Guarda una tabla para cada botella: a esta altura, tantos mililitros.",
+          ],
+        },
         {
           title: "El procedimiento",
           steps: [
-            "Elija los canales que calibrar - varias botellas van en una misma pasada",
-            "Fije la porción (50 ml por defecto)",
-            "Vacíe las botellas elegidas - \"Las botellas están vacías - empezar\": se guarda el punto vacío",
-            "Vierta una porción en cada botella y regístrela - una y otra vez, hasta llenarla",
-            "Terminar - cada botella tiene su propia tabla, interpolada entre los puntos",
+            "Elija las botellas; pueden ser varias a la vez.",
+            "Fije la porción: 50 ml por defecto.",
+            "Vacíe las botellas y pulse «Bottles are empty - start». Ese es el primer punto.",
+            "Vierta una porción en cada botella y regístrela. Repita hasta que estén llenas.",
+            "Termine. Entre los puntos, el sistema calcula el volumen por su cuenta.",
           ],
           shot: { name: "aq-cal-levels", caption: "Calibration - Bottle levels: los canales, la porción, primero el punto vacío" },
         },
         {
           title: "Lo que aporta",
           points: [
-            "El contenido de cada botella en ml; los días restantes según la norma diaria; un aviso de reserva",
-            "La comprobación diaria: la bajada del nivel desde la última recarga frente a los ml dosificados - más del 5 % un aviso, más del 10 % un error",
-            "Una recarga se reconoce sola - el nivel sube de golpe",
-            "Comprobado en simulación: una tabla de 5 puntos leyó 1996 ml en una botella de 2000 ml",
+            "Los mililitros de cada botella, para cuántos días alcanzan y un aviso cuando aún hay tiempo",
+            "Una comprobación diaria: ¿ha bajado el nivel tanto como ha dado la bomba? Una diferencia de más del 5 % es un aviso; de más del 10 %, un error",
+            "Usted rellena una botella y el sistema lo nota solo: el nivel ha subido de golpe",
+            "Comprobado en simulación: con una tabla de cinco puntos, una botella de 2000 ml marcó 1996 ml",
           ],
         },
       ],
@@ -258,26 +289,33 @@ export const moreEs: AqMore = {
       slug: "calibration-pumps",
       group: "calibration",
       title: "Bombas dosificadoras",
-      short: "Botellas llenas vaciadas a impulsos - el caudal real de cada bomba, ml/s.",
-      lead: "El caudal de una bomba peristáltica depende de su tubo, de su edad y de su tensión. El sistema lo mide con el propio sensor de nivel de la botella - no hace falta probeta.",
+      short: "El sistema vacía una botella llena y calcula el caudal real de cada bomba.",
+      lead: "Una dosis es tiempo: la bomba funciona tantos segundos y da tantos mililitros. Para que la dosis sea exacta hay que saber cuánto da por segundo justo esta bomba. El sistema lo averigua con el sensor de nivel de la botella, sin probeta.",
       sections: [
+        {
+          title: "Por qué medir cada bomba",
+          text: [
+            "Una bomba dosificadora empuja el líquido apretando un tubo blando. El tubo se desgasta y la bomba da cada vez menos.",
+            "También influye la tensión. Por eso dos bombas iguales pueden dosificar distinto, y la misma bomba, dentro de un año, distinto que hoy.",
+          ],
+        },
         {
           title: "El procedimiento",
           steps: [
-            "Calibre antes los niveles de las botellas - la calibración de la bomba los lee",
-            "Elija los canales; fije el impulso (30 s) y la pausa (10 s)",
-            "Llene las botellas elegidas al 100 % - con agua: se bombea al acuario",
-            "\"Las botellas están llenas - empezar\": las bombas funcionan a impulsos hasta que el sensor de cada botella la muestra vacía",
-            "El caudal = el volumen de la botella / el tiempo efectivo de bombeo; se guarda por bomba",
+            "Calibre antes los niveles de las botellas: con ellos se mide la bomba.",
+            "Elija las bombas. Por defecto funcionan 30 segundos y descansan 10.",
+            "Llene las botellas hasta arriba con agua, no con abono: todo irá a parar al acuario.",
+            "Pulse «Bottles are full - start». Las bombas trabajan hasta que los sensores indican que las botellas están vacías.",
+            "El sistema divide el volumen de la botella entre el tiempo de bombeo y guarda el caudal de cada bomba.",
           ],
           shot: { name: "aq-cal-pumps", caption: "Calibration - Dosing pumps: impulsos y pausas hasta vaciar cada botella; se recomienda calibrar antes los niveles" },
         },
         {
           title: "Lo que aporta",
           points: [
-            "Cada dosis es una ventana con tiempo: los ml de la norma divididos por el caudal real de la bomba",
-            "En simulación, medido con un 1 % de error en cinco canales a la vez",
-            "El bombeo de calibración nunca cuenta como dosificado",
+            "Dosis exactas: los mililitros fijados divididos entre el caudal real de la bomba; ese tiempo funcionará",
+            "En simulación, el error no pasó del 1 % en cinco bombas a la vez",
+            "El agua bombeada durante la calibración no cuenta como dosis",
           ],
         },
       ],
@@ -286,27 +324,34 @@ export const moreEs: AqMore = {
       slug: "calibration-cross-checks",
       group: "calibration",
       title: "Contrastes con instrumentos externos",
-      short: "La presión de suministro, el contador de agua, las temperaturas, la línea de CO2, los sensores de potencia de la luz - frente a un instrumento de confianza.",
-      lead: "Algunos sensores no tienen solución de referencia, pero casi siempre hay al lado un instrumento de confianza. Un contraste compara el sensor con él y guarda una corrección, igual que una calibración de sonda.",
+      short: "Cómo comprobar los sensores que no tienen solución de referencia: presión, contador de agua, temperatura, CO2, luz.",
+      lead: "Para la presión o la potencia no existe solución de referencia. Pero a menudo hay al lado un instrumento de confianza: un manómetro, un termómetro, el contador de agua de la casa. Compárelos y sabrá si puede creer al sensor.",
       sections: [
         {
           title: "Lo que se contrasta",
-          points: [
-            "La presión de suministro - frente al manómetro de la acometida del edificio o al del propio filtro: un desplazamiento",
-            "El contador de agua nueva - frente al contador del edificio o un recipiente medido llenado a través de él: un factor",
-            "Las temperaturas del agua y de la sala - frente a un termómetro de referencia: un desplazamiento",
-            "La presión de la botella de CO2 - frente al manómetro de alta presión del regulador",
-            "El contador de burbujas - frente a las burbujas contadas a ojo durante un minuto",
-            "Los sensores de potencia de la luz - frente a un vatímetro en el canal",
-            "Los interruptores de nivel - levantando el flotador: se comprueba el camino de la alarma desde el sensor hasta la parada",
+          text: [
+            "La corrección es un desplazamiento (sumar o restar siempre el mismo número) o un factor por el que se multiplica.",
+          ],
+          partsGrid: "plain",
+          parts: [
+            { title: "Presión de suministro", text: ["Con el manómetro de la acometida de la casa o del filtro. Un desplazamiento."] },
+            { title: "Contador de agua nueva", text: ["Con el contador de la casa o un recipiente de volumen conocido. Un factor."] },
+            { title: "Temperatura del agua y de la habitación", text: ["Con un termómetro de referencia. Un desplazamiento."] },
+            { title: "Presión de la botella de CO2", text: ["Con el manómetro de alta presión del regulador."] },
+            { title: "Contador de burbujas", text: ["Cuente usted las burbujas durante un minuto."] },
+            { title: "Potencia de la luz", text: ["Con un vatímetro en el canal."] },
+            { title: "Interruptores de nivel", text: ["Levante el flotador con la mano: la alarma debe recorrer todo el camino, hasta detener el agua."] },
           ],
         },
         {
           title: "El procedimiento",
+          text: [
+            "La pestaña Calibration todavía no sabe hacerlo: estamos trabajando en ello. Por ahora se compara a mano, y en el sistema será así:",
+          ],
           steps: [
-            "Lea el instrumento de confianza y el sensor en el mismo momento - el sistema muestra el valor en vivo del sensor",
-            "Introduzca el valor del instrumento - para un contador: el volumen del recipiente o la diferencia del contador",
-            "La corrección se guarda con la fecha y el autor; los recordatorios siguen su intervalo",
+            "Lea el instrumento y el sensor en el mismo momento.",
+            "Introduzca el valor del instrumento. En un contador: el volumen del recipiente o la diferencia de sus lecturas.",
+            "El sistema guardará la corrección con la fecha y su nombre, y le recordará el siguiente contraste.",
           ],
         },
       ],
@@ -314,13 +359,6 @@ export const moreEs: AqMore = {
   ],
 
   extra: {
-    circulation: [
-      {
-        title: "En la interfaz",
-        text: ["La tarjeta Filtration en Service -> Control muestra el caudal en vivo y lo que frena al servicio - \"Caudal sin calibrar - haga la calibración de caudal\" mientras no exista la curva."],
-        shot: { name: "aq-service-control", caption: "Service - Control: una tarjeta por servicio con su valor, su estado y sus interruptores" },
-      },
-    ],
     filtration: [
       {
         title: "En la interfaz",
@@ -348,19 +386,6 @@ export const moreEs: AqMore = {
           "Service -> System: el umbral de emergencia de O2 que fuerza la aireación",
         ],
         shot: { name: "aq-settings-schedules", caption: "Service - Settings - Schedules: el horario de cada servicio en una tabla" },
-      },
-    ],
-    "water-change": [
-      {
-        title: "Configuración",
-        steps: [
-          "Service -> Dosing -> Water exchange: el cambio diario en % del volumen (p. ej. 10 % de 800 L - 4 dosis de 20 L)",
-          "La presión mínima de suministro - por debajo, la dosis se salta",
-          "El caudal esperado en L/min - fija el tiempo límite de la dosis (el doble del tiempo esperado)",
-          "Service -> Settings -> Schedules: las horas de las dosis",
-          "Service -> Settings -> Parameters: los umbrales de aviso y de error de los cartuchos",
-        ],
-        shot: { name: "aq-service-dosing", caption: "Service - Dosing: el cambio de agua y las normas diarias de los abonos" },
       },
     ],
     co2: [
@@ -395,30 +420,11 @@ export const moreEs: AqMore = {
         shot: { name: "aq-service-calibration", caption: "Service - Calibration: las sondas, la curva de caudal, las botellas y las bombas" },
       },
     ],
-    uv: [
-      {
-        title: "Configuración",
-        text: ["La ventana del UV es una fila de Service -> Settings -> Schedules; la vida útil de la lámpara se introduce al cambiarla, desde la lista de mantenimiento."],
-        shot: { name: "aq-settings-schedules", caption: "Service - Settings - Schedules: la esterilización UV entre los demás servicios" },
-      },
-    ],
     light: [
       {
         title: "En la interfaz",
         text: ["Toda la configuración - de los canales de la luminaria a los Wh al día - es la guía de configuración de la luz."],
         shot: { name: "aq-light-control", caption: "Main Light - Control: AUTO, los Wh del día, el pico y la potencia ahora, el gráfico del día" },
-      },
-    ],
-    safety: [
-      {
-        title: "En la interfaz",
-        text: ["Service -> System es la matriz: una fila por condición con su umbral, una columna por servicio, una celda - Stop, Force on o Error. Service -> Settings -> Messages fija el nivel de aviso y de error de cada valor y de cada regla."],
-        shot: { name: "aq-service-system", caption: "Service - System - Safety: condiciones con umbrales frente a cada servicio" },
-      },
-      {
-        title: "Niveles de mensaje",
-        text: [],
-        shot: { name: "aq-settings-messages", caption: "Service - Settings - Messages: el nivel de aviso y de error de cada valor y de cada regla de seguridad" },
       },
     ],
     maintenance: [

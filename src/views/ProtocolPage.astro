@@ -21,6 +21,7 @@ import type { ProtocolPage, ProtocolPageKey } from "../i18n/protocols/types";
 import modbusPic from "../assets/pictures/protocols/proto-modbus.webp";
 import opcuaPic from "../assets/pictures/protocols/proto-opcua.webp";
 import mqttPic from "../assets/pictures/protocols/proto-mqtt.webp";
+import { PROTOCOL_PICS } from "../i18n/protocols/pictures";
 
 interface Props {
   locale: Locale;
@@ -32,24 +33,44 @@ const c: ProtocolPage = protocols(locale)[page];
 const pictures: Partial<Record<ProtocolPageKey, ImageMetadata>> = { modbus: modbusPic, mqtt: mqttPic, opcua: opcuaPic };
 const picture = pictures[page];
 const PROTOCOL_NAMES = { modbus: "Modbus", can: "CAN", mqtt: "MQTT" } as const;
+// the small pictures: beside the title and beside the sections' texts (i18n/protocols/pictures.ts)
+const FILES = import.meta.glob<{ default: ImageMetadata }>("../assets/pictures/protocols/proto-*-*.webp", { eager: true });
+const pics = Object.fromEntries(
+  Object.entries(PROTOCOL_PICS[page]).map(([key, x]) => {
+    const file = FILES[`../assets/pictures/protocols/${x.pic}.webp`];
+    if (!file) throw new Error(`protocols: no picture ${x.pic}`);
+    return [key, { src: file.default, alt: x.alt[locale as "en"] ?? x.alt.en }];
+  }),
+);
+for (const key of Object.keys(pics)) if (key !== "hero" && key !== "rasbora" && !c.sections.some((s) => s.id === key)) throw new Error(`protocols: a picture for a missing section ${page}#${key}`);
+const hero = pics.hero!;
+const wide = picture ? { src: picture, alt: c.pictureAlt ?? "" } : pics.rasbora;
+/** A section's picture on the left - every second one. */
+const left = (i: number) => c.sections.slice(0, i).filter((s) => pics[s.id]).length % 2 === 1;
 const go = (to: string) => localizePath(to, locale);
 ---
-<Site locale={locale} path={`/protocols/${page}/`} title={c.title} description={c.description}>
+<Site locale={locale} path={`/protocols/${page}/`} title={c.title} description={c.description} ogImage={hero.src}>
   <section class="dark page-hero">
-    <div class="wrap hero">
+    <div class="wrap title-row">
+      <div class="hero hero-text">
       <a class="back" href={go("/protocols/")}>&larr; {c.back}</a>
       <div class="eyebrow">{c.eyebrow}</div>
       <h1>{c.h1}</h1>
       <p class="lead">{c.lead}</p>
+      </div>
+      <Image src={hero.src} alt={hero.alt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" fetchpriority="high" />
     </div>
   </section>
   {c.sections.map((s, i) => (
     <section id={s.id} class={`section top${i % 2 ? " blueprint" : ""}`}>
       <div class="wrap stack">
-        <div class="head">
-          <div class="eyebrow">{s.eyebrow}</div>
-          <h2>{s.title}</h2>
-          {s.paragraphs.map((p) => <p>{p}</p>)}
+        <div class:list={["intro", { pictured: pics[s.id], left: pics[s.id] && left(i) }]}>
+          <div class="head">
+            <div class="eyebrow">{s.eyebrow}</div>
+            <h2>{s.title}</h2>
+            {s.paragraphs.map((p) => <p>{p}</p>)}
+          </div>
+          {pics[s.id] && <Image src={pics[s.id]!.src} alt={pics[s.id]!.alt} widths={[480, 960]} sizes="(max-width: 860px) 92vw, 480px" class="side-pic" />}
         </div>
         {s.figure === "frames" && c.frames && <ModbusFrames labels={c.frames} alt={s.alt ?? ""} />}
         {s.figure === "bus" && c.bus && <Rs485Bus labels={c.bus} alt={s.alt ?? ""} />}
@@ -57,6 +78,8 @@ const go = (to: string) => localizePath(to, locale);
         {s.figure === "opcua" && c.opcua && <OpcuaTree labels={c.opcua} alt={s.alt ?? ""} />}
         {s.figure === "canframe" && c.canframe && <CanFrame labels={c.canframe} alt={s.alt ?? ""} />}
         {s.figure === "canbus" && c.canbus && <CanBus labels={c.canbus} alt={s.alt ?? ""} />}
+        {s.cards && <dl class:list={["facts", { pairs: s.cards.length === 4 }]}>{s.cards.map((x) => <div class="fact"><dt>{x.name}</dt><dd>{x.text}</dd></div>)}</dl>}
+        {s.faults && <dl class="faults">{s.faults.map((x) => <div class="fault"><dt>{x.sign}</dt><dd>{x.cause}</dd></div>)}</dl>}
         {s.points && <ul class="points">{s.points.map((p) => <li>{p}</li>)}</ul>}
       </div>
     </section>
@@ -80,7 +103,7 @@ const go = (to: string) => localizePath(to, locale);
         <h2>{c.nexus.title}</h2>
         <p class="lead">{c.nexus.lead}</p>
       </div>
-      {picture && <Image src={picture} alt={c.pictureAlt ?? ""} widths={[720, 1080, 1440, 1800]} sizes="(max-width: 1200px) 94vw, 1100px" class="pic" />}
+      {wide && <Image src={wide.src} alt={wide.alt} widths={[720, 1080, 1440, 1800]} sizes="(max-width: 1200px) 94vw, 1100px" class="pic" />}
       <ul class="claims">{c.nexus.items.map((x) => <li><span class={`badge ${x.status}`}>{c.status[x.status]}</span><span>{x.text}</span></li>)}</ul>
       <div class="links">{c.nexus.links.map((l) => <a class="link-more" href={go(l.to)}>{l.label}</a>)}{page !== "opcua" && <a class="link-more" href={troublePath(locale, page)}>{troubleLabel(locale, PROTOCOL_NAMES[page])}</a>}</div>
       {/* OPC UA goes outward - no device comes in over it */}
@@ -96,6 +119,27 @@ const go = (to: string) => localizePath(to, locale);
   .hero { display: flex; flex-direction: column; gap: 14px; }
   .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 24px; }
+  .intro.pictured { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 48px; align-items: center; }
+  .intro.left .side-pic { order: -1; }
+  .intro.left { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .side-pic { width: 100%; max-width: 480px; height: auto; justify-self: center; }
+  @media (max-width: 860px) {
+    .intro.pictured { grid-template-columns: minmax(0, 1fr); }
+    .intro.left .side-pic { order: 0; }
+  }
+  /* facts as cards; a sign of trouble and its cause - two columns, the cause after an arrow */
+  .facts, .faults { margin: 0; display: grid; }
+  .facts { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+  @media (min-width: 701px) { .facts.pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .fact { padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .fact dt, .fault dt { font-weight: 600; line-height: 1.4; }
+  .fact dd { margin: 6px 0 0; line-height: 1.6; color: #2b3846; overflow-wrap: anywhere; }
+  .faults { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .fault { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 4px 28px; padding: 14px 18px; }
+  .fault + .fault { border-top: 1px solid var(--line); }
+  .fault dd { margin: 0; line-height: 1.6; color: #2b3846; position: relative; padding-left: 26px; overflow-wrap: anywhere; }
+  .fault dd::before { content: "\2192"; position: absolute; left: 0; color: var(--amber-on-light); }
+  @media (max-width: 700px) { .fault { grid-template-columns: minmax(0, 1fr); } }
   .head { display: flex; flex-direction: column; gap: 12px; }
   .head h2, .head p { margin: 0; }
   .head p { line-height: 1.65; }

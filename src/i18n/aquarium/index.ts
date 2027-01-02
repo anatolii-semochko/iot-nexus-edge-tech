@@ -14,6 +14,7 @@ import { de } from "./de";
 import { es } from "./es";
 import { moreDe } from "./more-de";
 import { moreEs } from "./more-es";
+import { HERO_PICS, PART_PICS, SECTION_PICS } from "./pictures";
 
 type Base = Omit<AqContent, "calibration" | "guides" | "articles" | "groups" | "equipment" | "stubLabel" | "systemLabel">;
 
@@ -60,17 +61,16 @@ const SCHEME_PARTS: Record<string, { pic: string; layout: "side" | "full"; legen
   "light#equipment-and-connection": { pic: "aq-scheme-light", layout: "full", legend: [47], alt: { en: "Part of the scheme: the light over the tank", uk: "Частина схеми: світильник над акваріумом", de: "Ausschnitt des Schemas: die Leuchte über dem Becken", es: "Parte del esquema: la luminaria sobre el acuario" } },
   "camera-and-nodes#the-ai-camera-48": { pic: "aq-scheme-camera", layout: "side", legend: [48], alt: { en: "Part of the scheme: the AI camera beside the probe chambers", uk: "Частина схеми: ШІ-камера поруч із камерами зондів", de: "Ausschnitt des Schemas: die KI-Kamera neben den Sondenkammern", es: "Parte del esquema: la cámara IA junto a las cámaras de sondas" } },
   // the opening pictures of the safety and the maintenance pages (2026-12-27, the user)
-  "safety#the-safety-matrix": { pic: "aq-guarded", layout: "full", alt: { en: "A stormy night at sea: lightning strikes a dome of light, and the aquarium under it stays calm and lit", uk: "Штормова ніч на морі: блискавка б'є в купол світла, а під ним спокійно світиться акваріум", de: "Stürmische Nacht auf dem Meer: Ein Blitz trifft eine Kuppel aus Licht, darunter leuchtet ruhig das Aquarium", es: "Noche de tormenta en el mar: un rayo cae sobre una cúpula de luz y, debajo, el acuario sigue tranquilo e iluminado" } },
+  "safety#one-table-decides-for-every-service": { pic: "aq-guarded", layout: "full", alt: { en: "A stormy night at sea: lightning strikes a dome of light, and the aquarium under it stays calm and lit", uk: "Штормова ніч на морі: блискавка б'є в купол світла, а під ним спокійно світиться акваріум", de: "Stürmische Nacht auf dem Meer: Ein Blitz trifft eine Kuppel aus Licht, darunter leuchtet ruhig das Aquarium", es: "Noche de tormenta en el mar: un rayo cae sobre una cúpula de luz y, debajo, el acuario sigue tranquilo e iluminado" } },
   "water-quality#what-is-measured": { pic: "aq-water-drop", layout: "full", alt: { en: "A huge drop of water with a fish, plants and the molecules of oxygen, nitrate and ammonium in it; six probes lead from the drop to the gauges pH, O2, EC, NO3, NH4 and temperature", uk: "Велика крапля води, в якій плавають рибки серед рослин і молекул кисню, нітрату та амонію; шість зондів ведуть від краплі до приладів pH, O2, EC, NO3, NH4 і температури", de: "Ein großer Wassertropfen mit Fischen, Pflanzen und den Molekülen von Sauerstoff, Nitrat und Ammonium; sechs Sonden führen vom Tropfen zu den Anzeigen für pH, O2, EC, NO3, NH4 und Temperatur", es: "Una gran gota de agua con peces, plantas y las moléculas de oxígeno, nitrato y amonio; seis sondas van de la gota a los indicadores de pH, O2, EC, NO3, NH4 y temperatura" } },
   "maintenance#the-maintenance-list": { pic: "aq-care", layout: "full", alt: { en: "Soap bubbles over an aquarium by the sea, each with a part of its care: the calendar, the filters, CO2, the fertilizers, the tests, the sponge; the rings are green, amber and red", uk: "Над акваріумом біля моря - мильні бульбашки, у кожній частина догляду: календар, фільтри, CO2, добрива, тести, губка; обідки зелені, жовті й червоний", de: "Seifenblasen über einem Aquarium am Meer, in jeder ein Teil der Pflege: Kalender, Filter, CO2, Dünger, Tests, Schwamm; die Ringe sind grün, gelb und rot", es: "Pompas de jabón sobre un acuario junto al mar, cada una con una parte del cuidado: el calendario, los filtros, el CO2, los abonos, los tests, la esponja; los aros son verdes, ámbar y rojo" } },
-  "safety#water-where-it-does-not-belong": { pic: "aq-scheme-safety", layout: "side", legend: [24, 25], alt: { en: "Part of the scheme: the level sensor at the tank's rim and the leak sensor on the floor", uk: "Частина схеми: датчик рівня на краю акваріума і датчик протікання на підлозі", de: "Ausschnitt des Schemas: der Füllstandssensor am Beckenrand und der Lecksensor am Boden", es: "Parte del esquema: el sensor de nivel en el borde del acuario y el sensor de fugas en el suelo" } },
 };
 /** Links added under sections (by the English anchor): from a shared scheme to the services it shows (the
  * circulation's pump and flow sensor are on the filters' scheme); between a service and its calibration (the
  * user, 2026-12-12: the calibrations were reached only from the hubs). The label - the target page's title. */
 const SCHEME_LINKS: Record<string, string[]> = {
   "filtration#the-filters-on-the-scheme": ["circulation"],
-  "circulation#calibration": ["calibration-flow"],
+  "circulation#calibration-in-three-minutes": ["calibration-flow"],
   "fertilizers#calibration": ["calibration-pumps"],
   "maintenance#the-maintenance-list": ["calibration"],
   "calibration-flow#what-it-gives": ["circulation"],
@@ -85,14 +85,20 @@ const withSchemeParts = (c: AqContent, lang: "en" | "uk" | "de" | "es", en: AqCo
   list: c.list.map((d) => {
     const ed = en.list.find((x) => x.slug === d.slug);
     if (!ed) return d;
+    const hero = HERO_PICS[d.slug];
     return {
       ...d,
+      hero: hero && { pic: hero.pic, alt: hero.alt[lang] },
       sections: d.sections.map((sec, i) => {
         const key = `${d.slug}#${anchorOf(ed.sections[i]?.title ?? "")}`;
         const part = SCHEME_PARTS[key];
         const links = SCHEME_LINKS[key];
+        const shown = SECTION_PICS[key];
+        const partPics = PART_PICS[key];
         let out = sec;
         if (part && !sec.figure) out = { ...out, figure: { pic: part.pic, alt: part.alt[lang], layout: part.layout, legend: part.legend } };
+        if (shown && !out.figure) out = { ...out, figure: { pic: shown.pic, alt: shown.alt[lang], layout: shown.layout, legend: shown.legend } };
+        if (partPics) out = { ...out, parts: out.parts?.map((x, k) => ({ ...x, pic: partPics[k] })) };
         if (links) out = { ...out, links: [...(out.links ?? []), ...links.map((p) => ({ label: c.list.find((x) => x.slug === p)?.title ?? p, page: p }))] };
         return out;
       }),
@@ -100,7 +106,16 @@ const withSchemeParts = (c: AqContent, lang: "en" | "uk" | "de" | "es", en: AqCo
   }),
 });
 
+// a renamed section would lose its picture silently
+const checkKeys = (en: AqContent) => {
+  for (const key of [...Object.keys(SECTION_PICS), ...Object.keys(PART_PICS)]) {
+    const [page, anchor] = key.split("#");
+    if (!en.list.find((x) => x.slug === page)?.sections.some((x) => anchorOf(x.title) === anchor)) throw new Error(`aquarium picture for a missing section: ${key}`);
+  }
+};
+
 const EN_RAW = withAfter(withBuild(merge(en, moreEn), buildEn), "co2-system", CO2_STATION.en);
+checkKeys(EN_RAW);
 const EN = withSchemeParts(EN_RAW, "en", EN_RAW);
 
 /** A page written in English first (the system article's stage 3, 2026-12-10) and not yet in this language - the

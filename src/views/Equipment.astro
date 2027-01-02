@@ -1,18 +1,48 @@
 ---
 // A system for your equipment (/your-equipment/, content-notices "Титульна сторінка", step 13): five kinds
-// of work (modernise, upgrade, adapt, unite, build), new vs modernised, an example estimate, how it works,
-// how a project goes, what already runs, the contact. Texts - src/i18n/equipment/.
+// of work (modernise, extend, adapt, unite, build), new vs modernised, three estimates with the parts numbered on the picture as
+// in the table, the machines, how it works, how a project goes, what already runs, the contact (reworked 2027-01-01). Texts - src/i18n/equipment/.
 import WorksWith from "../components/WorksWith.astro";
 import LinkBlocks from "../components/LinkBlocks.astro";
 import Site from "../layouts/Site.astro";
 import ClaimRows from "../components/ClaimRows.astro";
 import { Image } from "astro:assets";
+import { cardAlt } from "../i18n/cardAlts";
 import { localizePath, type Locale } from "../i18n/config";
 import { equipment } from "../i18n/equipment";
 import { EQ_SOURCES } from "../i18n/equipment/sources";
 import { AUTHOR_EMAIL, AUTHOR_LINKEDIN } from "../lib/owner";
 import { renovators } from "../i18n/renovators";
-import heroPic from "../assets/pictures/equipment-retrofit-3d.png";
+import heroPic from "../assets/pictures/equipment/eqp-hero.webp";
+import modernPic from "../assets/pictures/equipment/eqp-modern.webp";
+import upgradePic from "../assets/pictures/equipment/eqp-upgrade.webp";
+import adaptPic from "../assets/pictures/equipment/eqp-adapt.webp";
+import unitePic from "../assets/pictures/renovators/level-unite.png";
+import buildPic from "../assets/pictures/equipment/eqp-build.webp";
+import choicePic from "../assets/pictures/equipment/eqp-choice.webp";
+import partsPic from "../assets/pictures/renovators/parts.png";
+import mouldingPic from "../assets/pictures/equipment/eqp-moulding.webp";
+import boilersPic from "../assets/pictures/equipment/eqp-boilers.webp";
+import howPic from "../assets/pictures/equipment/eqp-how.webp";
+import stepsPic from "../assets/pictures/equipment/eqp-steps.webp";
+import pressPic from "../assets/pictures/renovators/arch-press.png";
+import compressorPic from "../assets/pictures/renovators/arch-compressor.png";
+import toolPic from "../assets/pictures/equipment/eqp-tool.webp";
+import dryerPic from "../assets/pictures/renovators/arch-dryer.png";
+import pumpsPic from "../assets/pictures/renovators/arch-pumps.png";
+import roomPic from "../assets/pictures/renovators/arch-boilers.png";
+import heatPumpPic from "../assets/pictures/makers/arch-heating.png";
+import ventPic from "../assets/pictures/equipment/eqp-vent.webp";
+import greenPic from "../assets/pictures/equipment/eqp-green.webp";
+import farmPic from "../assets/pictures/equipment/eqp-farm.webp";
+import aquariumPic from "../assets/pictures/makers/arch-reduced.png";
+import energyPic from "../assets/pictures/makers/arch-energy.png";
+import shopShot from "../assets/pictures/demo/demo-factory.webp";
+import energyShot from "../assets/pictures/demo/demo-energy.webp";
+import heatingShot from "../assets/pictures/demo/demo-heating.webp";
+import aquariumsShot from "../assets/pictures/demo/demo-aquariums.webp";
+import demoShot from "../assets/pictures/demo/demo-processes.webp";
+import slowShot from "../assets/pictures/industries/ind-agriculture-3d.png";
 
 interface Props {
   locale: Locale;
@@ -22,107 +52,125 @@ const c = equipment(locale);
 // the renovators' own page (2026-12-27)
 const ren = renovators(locale);
 const go = (to: string) => localizePath(to, locale);
+// the pictures in the texts' order
+const KINDS = [modernPic, upgradePic, adaptPic, unitePic, buildPic];
+const EXAMPLES = [partsPic, mouldingPic, boilersPic];
+const MACHINES = [pressPic, compressorPic, toolPic, dryerPic, pumpsPic, roomPic, heatPumpPic, ventPic, greenPic, farmPic, aquariumPic, energyPic];
+const PROOF = [shopShot, energyShot, heatingShot, aquariumsShot, slowShot, demoShot];
 // the block's title in this language - the sources the example estimates rest on (i18n/equipment/sources.ts)
 const SOURCES_TITLE: Record<string, string> = { en: "Sources", uk: "Джерела", de: "Quellen", es: "Fuentes" };
 ---
 <Site locale={locale} path="/your-equipment/" title={c.title} description={c.description} ogImage={heroPic}>
   <section class="dark page-hero">
-    <div class="wrap hero">
-      <div class="eyebrow">{c.eyebrow}</div>
-      <h1>{c.slogan}</h1>
-      <p class="lead">{c.lead}</p>
-      <a class="entry" href={go("/your-equipment/for-renovators/")}><strong>{ren.entry.title}</strong><span>{ren.entry.text}</span><em>{ren.entry.more}</em></a>
+    <div class="wrap title-row">
+      <div class="hero-text">
+        <div class="eyebrow">{c.eyebrow}</div>
+        <h1>{c.slogan}</h1>
+        <p class="lead">{c.lead}</p>
+        <div class="actions"><a class="btn btn-primary" href="#example">{c.toExamples}</a><a class="btn btn-ghost" href="#choice">{c.toChoice}</a></div>
+      </div>
+      <Image src={heroPic} alt={c.alt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" fetchpriority="high" />
     </div>
   </section>
 
   <section id="kinds" class="section">
     <div class="wrap stack">
-      <div class="split">
-        <div class="split-text">
-          <div class="eyebrow">{c.kinds.eyebrow}</div>
-          <h2>{c.kinds.title}</h2>
-          <div class="kinds">
-            {c.kinds.cards.map((x) => <div class="card"><div class="tag">{x.tag}</div><h3>{x.title}</h3><p>{x.text}</p></div>)}
+      <div class="head">
+        <h2>{c.kinds.title}</h2>
+        <p class="lead">{c.kinds.lead}</p>
+      </div>
+      <div class="kinds">
+        {c.kinds.cards.map((x, i) => (
+          <div class="card">
+            <Image src={KINDS[i]!} alt={cardAlt(locale, KINDS[i]!)} widths={[320, 640]} sizes="(max-width: 700px) 86vw, 340px" class="kind-pic" />
+            <div class="tag">{x.tag}</div><h3>{x.title}</h3><p>{x.text}</p>
           </div>
-        </div>
-        <Image src={heroPic} alt={c.alt} widths={[440, 880]} sizes="(max-width: 900px) 90vw, 460px" class="pic side-pic" />
+        ))}
+        <a class="card entry" href={go("/your-equipment/for-renovators/")}><h3>{ren.entry.title}</h3><p>{ren.entry.text}</p><span class="more">{ren.entry.more} <i aria-hidden="true">→</i></span></a>
       </div>
     </div>
   </section>
 
   <section id="choice" class="blueprint section top">
     <div class="wrap stack">
-      <div class="head">
-        <div class="eyebrow">{c.choice.eyebrow}</div>
-        <h2>{c.choice.title}</h2>
-        <p class="lead">{c.choice.lead}</p>
+      <div class="beside">
+        <div class="head">
+          <h2>{c.choice.title}</h2>
+          <p class="lead">{c.choice.lead}</p>
+        </div>
+        <Image src={choicePic} alt={c.choice.alt} widths={[520, 1040]} sizes="(max-width: 1000px) 92vw, 520px" class="sec-pic" />
       </div>
       <div class="table-wrap">
-        <table class="cmp">
+        <table class="cmp pairs">
           <thead><tr><th>{c.choice.head.what}</th><th>{c.choice.head.buy}</th><th class="ours">{c.choice.head.ours}</th></tr></thead>
-          <tbody>{c.choice.rows.map((r) => <tr><th scope="row">{r.what}</th><td>{r.buy}</td><td class="ours">{r.ours}</td></tr>)}</tbody>
+          <tbody>{c.choice.rows.map((r) => <tr><th scope="row">{r.what}</th><td data-head={c.choice.head.buy}>{r.buy}</td><td class="ours" data-head={c.choice.head.ours}>{r.ours}</td></tr>)}</tbody>
         </table>
       </div>
     </div>
   </section>
 
-  {c.examples.items.map((x, i) => (
-    <section id={i === 0 ? "example" : undefined} class="section top">
-      <div class="wrap split">
-        <div class="split-text">
-          <div class="eyebrow">{c.examples.eyebrow}</div>
-          <h2>{x.title}</h2>
-          <p class="lead">{x.lead}</p>
-          <p class="compare">{x.compare}</p>
-          {i === c.examples.items.length - 1 && <p class="note">{c.examples.note}</p>}
-        </div>
-        <div class="table-wrap estimate">
-          <table class="cmp">
-            <thead><tr><th>{c.examples.head.part}</th><th class="num">{c.examples.head.price}</th></tr></thead>
-            <tbody>{x.rows.map((r) => <tr><td>{r.part}</td><td class="num">{r.price}</td></tr>)}</tbody>
-            <tfoot><tr><th>{x.total.part}</th><th class="num">{x.total.price}</th></tr></tfoot>
-          </table>
-        </div>
+  <section id="example" class="section top">
+    <div class="wrap stack">
+      <div class="head">
+        <h2>{c.examples.title}</h2>
+        <p class="lead">{c.examples.lead}</p>
       </div>
-    </section>
-  ))}
+      {c.examples.items.map((x, i) => (
+        <article class="example">
+          <div class="words">
+            <h3>{x.title}</h3>
+            <p>{x.lead}</p>
+            <Image src={EXAMPLES[i]!} alt={x.alt} widths={[600, 1200]} sizes="(max-width: 1000px) 92vw, 600px" class="example-pic" />
+            <dl class="versus">
+              <div class="kit"><dt>{x.total.part}</dt><dd>{x.total.price}</dd></div>
+              <div><dt>{x.fresh.part}</dt><dd>{x.fresh.price}</dd><dd class="small">{x.fresh.note}</dd></div>
+            </dl>
+          </div>
+          <div class="table-wrap estimate">
+            <table class="cmp">
+              <thead><tr><th>{c.examples.head.part}</th><th class="num">{c.examples.head.price}</th></tr></thead>
+              <tbody>{x.rows.map((r, n) => <tr><td><span class="n">{n + 1}</span>{r.part}</td><td class="num">{r.price}</td></tr>)}</tbody>
+              <tfoot><tr><th>{x.total.part}</th><th class="num">{x.total.price}</th></tr></tfoot>
+            </table>
+          </div>
+        </article>
+      ))}
+      <p class="note">{c.examples.note}</p>
+    </div>
+  </section>
 
   <section id="machines" class="blueprint section top">
     <div class="wrap stack">
       <div class="head">
-        <div class="eyebrow">{c.machines.eyebrow}</div>
         <h2>{c.machines.title}</h2>
+        <p class="lead">{c.machines.lead}</p>
       </div>
-      <ul class="chips">{c.machines.chips.map((x) => <li>{x}</li>)}</ul>
+      <ul class="machines">
+        {c.machines.names.map((x, i) => <li><Image src={MACHINES[i]!} alt="" widths={[170, 340]} sizes="170px" class="machine-pic" /><span>{x}</span></li>)}
+      </ul>
     </div>
   </section>
 
   <section id="how" class="section top">
     <div class="wrap stack">
       <div class="head">
-        <div class="eyebrow">{c.how.eyebrow}</div>
         <h2>{c.how.title}</h2>
         <p class="lead">{c.how.lead}</p>
       </div>
-      <div class="chain">
-        {c.how.chain.map((x, i) => (
-          <>
-            {i > 0 && <div class="arrow" aria-hidden="true">→</div>}
-            <div class="card"><div class="tag">{String(i + 1).padStart(2, "0")}</div><h3>{x.title}</h3><p>{x.text}</p></div>
-          </>
-        ))}
+      <Image src={howPic} alt={c.how.alt} widths={[640, 1200, 2000]} sizes="(max-width: 1232px) 92vw, 1180px" class="wide-pic" />
+      <div class="chain">{c.how.chain.map((x) => <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+      <div class="head">
+        <h3 class="sub">{c.how.gets.title}</h3>
+        <ClaimRows items={c.how.gets.items} status={c.status} locale={locale} wide />
       </div>
-      <ClaimRows items={c.how.gets} status={c.status} locale={locale} wide />
       <LinkBlocks locale={locale} keys={["architectures", "protocols", "economics"]} />
     </div>
   </section>
 
   <section id="project" class="blueprint section top">
     <div class="wrap stack">
-      <div class="head">
-        <div class="eyebrow">{c.project.eyebrow}</div>
-        <h2>{c.project.title}</h2>
-      </div>
+      <div class="head"><h2>{c.project.title}</h2></div>
+      <Image src={stepsPic} alt={c.project.alt} widths={[640, 1200, 2000]} sizes="(max-width: 1232px) 92vw, 1180px" class="wide-pic" />
       <ol class="grid-cards steps">
         {c.project.steps.map((x) => <li class="card"><h3>{x.title}</h3><p>{x.text}</p></li>)}
       </ol>
@@ -132,12 +180,14 @@ const SOURCES_TITLE: Record<string, string> = { en: "Sources", uk: "Джерел
 
   <section id="proof" class="section top">
     <div class="wrap stack">
-      <div class="head">
-        <div class="eyebrow">{c.proof.eyebrow}</div>
-        <h2>{c.proof.title}</h2>
-      </div>
-      <div class="grid-cards proof">
-        {c.proof.cards.map((x) => <a class="card link" href={go(x.to)}><h3>{x.title}</h3><p>{x.text}</p></a>)}
+      <div class="head"><h2>{c.proof.title}</h2></div>
+      <div class="proof">
+        {c.proof.cards.map((x, i) => (
+          <a class="card link" href={go(x.to)}>
+            <Image src={PROOF[i]!} alt={cardAlt(locale, PROOF[i]!)} widths={[360, 720]} sizes="(max-width: 700px) 86vw, 360px" class="proof-pic" />
+            <h3>{x.title}</h3><p>{x.text}</p>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -169,66 +219,86 @@ const SOURCES_TITLE: Record<string, string> = { en: "Sources", uk: "Джерел
 </Site>
 
 <style>
-  .page-hero { padding: 64px 0; }
-  .hero { display: flex; flex-direction: column; gap: 16px; }
-  .entry { display: flex; flex-direction: column; gap: 6px; max-width: 760px; margin-top: 12px; padding: 20px 24px; border: 1px solid var(--amber); border-radius: var(--radius); background: var(--panel); color: var(--text-on-dark); }
-  .entry strong { font-size: 20px; }
-  .entry span { color: var(--soft-on-dark); }
-  .entry em { font-style: normal; font-weight: 600; color: var(--amber); }
+  .page-hero { padding: 56px 0; }
   .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 32px; }
   .head { display: flex; flex-direction: column; gap: 12px; }
-  .head h2, .split-text h2 { margin: 0; }
-  .split { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
-  .split-text { flex: 1 1 460px; display: flex; flex-direction: column; gap: 14px; }
-  :global(.pic) { display: block; width: 100%; height: auto; border-radius: var(--radius); }
-  :global(.side-pic) { flex: 0 1 460px; max-width: 460px; position: sticky; top: 24px; }
-  @media (max-width: 900px) { :global(.side-pic) { position: static; } }
-  .kinds { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
-  .kinds .card { gap: 6px; padding: 20px 24px; }
-  .kinds .card h3 { margin: 0; }
+  h2 { margin: 0; text-wrap: balance; }
+  .card h3 { margin: 0; }
   .card p { -webkit-line-clamp: unset; overflow: visible; display: block; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .kinds, .proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+  .kinds .card { gap: 8px; padding: 20px 22px; }
+  :global(.kind-pic) { display: block; width: 100%; height: 180px; object-fit: contain; margin-bottom: 6px; }
+  .entry { justify-content: center; border-color: var(--amber); color: inherit; }
+  .entry .more { font-weight: 600; color: var(--amber-on-light); }
+  .more i { display: inline-block; font-style: normal; transition: transform 0.15s ease; }
+  .entry:hover .more i { transform: translateX(3px); }
+  .beside { display: grid; gap: 24px 56px; align-items: center; }
+  @media (min-width: 1001px) { .beside { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); } }
+  :global(.sec-pic) { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+  :global(.wide-pic) { display: block; width: 100%; height: auto; }
   .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-  .cmp { width: 100%; border-collapse: collapse; min-width: 560px; }
+  .cmp { width: 100%; border-collapse: collapse; }
   .cmp th, .cmp td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); line-height: 1.55; }
   .cmp tbody tr:last-child th, .cmp tbody tr:last-child td { border-bottom: none; }
-  .cmp thead th { font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-  .cmp tbody th { font-weight: 600; width: 20%; }
+  .cmp thead th { font-size: 15px; color: var(--muted); font-weight: 600; }
+  .cmp tbody th { font-weight: 600; width: 22%; }
   .cmp td { color: #2b3846; }
   .cmp .ours { background: rgba(245, 166, 35, 0.07); }
   .cmp thead .ours { color: var(--amber-on-light); }
   .cmp tfoot th { border-top: 2px solid var(--line); border-bottom: none; }
-  .num { text-align: right !important; white-space: nowrap; font-family: var(--mono); font-size: 14px; }
-  .estimate { flex: 1 1 420px; max-width: 560px; }
-  .estimate .cmp { min-width: 0; }
-  .compare { margin: 0; font-size: 19px; font-weight: 600; border-left: 4px solid var(--amber); padding-left: 16px; }
-  .note { margin: 0; font-size: 14px; color: var(--muted); }
+  .num { text-align: right !important; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  /* a phone: a row of the comparison is a block, both answers under its name */
+  @media (max-width: 700px) {
+    .pairs thead { display: none; }
+    .pairs, .pairs tbody, .pairs tr, .pairs th, .pairs td { display: block; width: auto; }
+    .pairs tbody th { border-bottom: none; padding-bottom: 4px; width: auto; }
+    .pairs td { padding-top: 8px; }
+    .pairs td:not(.ours) { border-bottom: none; }
+    .pairs td::before { content: attr(data-head); display: block; font-size: 13px; color: var(--muted); }
+    .pairs .ours::before { color: var(--amber-on-light); }
+  }
+  /* an estimate: the machine with its numbered parts, the parts' table beside it */
+  .example { display: grid; gap: 24px 48px; padding-top: 32px; border-top: 1px solid var(--line); }
+  @media (min-width: 1001px) { .example { grid-template-columns: minmax(0, 1fr) minmax(0, 500px); align-items: center; } }
+  .words { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .words h3 { margin: 0; font-size: 28px; }
+  .words p { margin: 0; line-height: 1.65; }
+  :global(.example-pic) { display: block; width: 100%; max-width: 620px; height: auto; }
+  .estimate .cmp { font-size: 16px; }
+  .estimate td:first-child { position: relative; padding-left: 54px; }
+  .n { position: absolute; left: 18px; top: 14px; width: 24px; height: 24px; border-radius: 50%; background: #ffb000; color: #14303a; font-size: 14px; font-weight: 700; line-height: 24px; text-align: center; }
+  .versus { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 0; }
+  .versus dt { font-size: 15px; color: var(--muted); }
+  .versus dd { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+  .versus .kit dd { color: var(--amber-on-light); }
+  .versus .small { max-width: 300px; font-size: 14px; font-weight: 400; line-height: 1.5; color: var(--muted); }
+  .note { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
   .sources-title { font-size: 20px; margin: 0; }
   .sources { margin: 0; padding-left: 20px; font-size: 14px; color: var(--muted); display: grid; gap: 4px; }
   .sources a { overflow-wrap: anywhere; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .chips li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; background: var(--surface); }
-  .chain { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: center; }
-  .arrow { font-size: 28px; color: var(--amber-on-light); }
-  @media (max-width: 900px) { .chain { grid-template-columns: 1fr; } .arrow { transform: rotate(90deg); justify-self: center; } }
-  .badge { flex: 0 0 auto; min-width: 74px; text-align: center; font-family: var(--mono); font-size: 12px; padding: 1px 8px; border-radius: 6px; border: 1px solid; }
-  .badge.live { color: var(--cyan-on-light); border-color: var(--cyan-on-light); }
-  .badge.possible { color: var(--amber-on-light); border-color: var(--amber-on-light); }
-  .badge.planned { color: var(--muted); border-color: var(--muted); }
+  .machines { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 20px; margin: 0; padding: 0; list-style: none; }
+  @media (max-width: 1000px) { .machines { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .machines { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .machines li { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; font-weight: 600; line-height: 1.35; }
+  :global(.machine-pic) { width: 100%; height: 110px; object-fit: contain; }
+  .chain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 900px) { .chain { grid-template-columns: 1fr; } }
+  .sub { margin: 0; font-size: 24px; }
   .steps { margin: 0; padding: 0; list-style: none; counter-reset: st; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   @media (max-width: 1000px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
   .steps li { counter-increment: st; }
-  .steps h3::before { content: counter(st, decimal-leading-zero) " / "; font-family: var(--mono); color: var(--amber-on-light); font-size: 0.8em; }
+  .steps h3::before { content: counter(st) ". "; color: var(--amber-on-light); }
   .quote { margin: 0; font-size: 17px; line-height: 1.6; border-left: 4px solid var(--amber); padding-left: 18px; }
-  .proof { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .proof .card { gap: 10px; padding: 16px 18px 20px; }
+  :global(.proof-pic) { display: block; width: 100%; height: 190px; object-fit: cover; object-position: top; border-radius: 8px; }
   .link { color: inherit; }
   @media (hover: hover) { .link:hover { border-color: var(--amber-on-light); color: inherit; } }
   .cta { padding: 56px 0; }
   .cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
   .cta-text { display: flex; flex-direction: column; gap: 10px; }
-  .cta-text h2 { margin: 0; }
   .mail { font-family: var(--mono); color: var(--amber); font-size: 17px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn-ghost { border: 1px solid rgba(255, 255, 255, 0.55); color: var(--text-on-dark); }
 </style>

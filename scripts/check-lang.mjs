@@ -65,6 +65,7 @@ const MODULES = [
   ["protocols-hub", "/src/i18n/protocols/hub-extra.ts", "hubExtra"],
   ["arch-hub", "/src/i18n/architectures/hub-extra.ts", "hubExtra"],
   ["processes", "/src/i18n/processes/index.ts", "processes"],
+  ["fast-control", "/src/i18n/fast-control/index.ts", "fastControl"],
   ["architectures", "/src/i18n/architectures/index.ts", "architectures"],
   ["makers", "/src/i18n/aquarium/makers/index.ts", "makersPage"],
   ["link-blocks", "/src/i18n/link-blocks.ts", "linkBlocks"],

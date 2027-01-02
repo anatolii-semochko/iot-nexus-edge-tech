@@ -28,6 +28,7 @@ export const es: SizingContent = {
       { title: "Previsiones", text: "Para dejar sitio al sol de mañana hay que saber de él hoy. En la demo, los errores de previsión se llevaron cerca de una quinta parte de lo que las baterías podían haber ahorrado." },
     ],
     halves: {
+      alt: "A la izquierda se elige sobre un plano una de tres baterías. A la derecha trabaja: el sol y las horas baratas la llenan según el reloj",
       title: "El resultado tiene dos mitades",
       cards: [
         { title: "La configuración", text: "Cuánto instalar de cada cosa. Se decide una vez, para años, y fija lo máximo que se podrá ahorrar." },
@@ -54,7 +55,7 @@ export const es: SizingContent = {
       batteryCount: "Número de baterías", batteryKwh: "Capacidad de cada una, kWh", batteryKw: "Potencia de cada una, kW", batteryEurKwh: "Precio instalado, € por kWh", batteryYears: "Vida útil, años",
     },
     profiles: { workshop: "Taller, de 7 a 19, menos el fin de semana", office: "Oficina, de 8 a 18 entre semana", shop: "Tienda, de 8 a 20 salvo domingos", constant: "Constante, día y noche", home: "Casa: mañana y noche" },
-    tariffs: { market: "Precio de mercado por horas", fixed: "Precio fijo" },
+    tariffs: { market: "Mercado, por horas", fixed: "Precio fijo" },
     units: { pv: "kW", wind: "kW", battery: "kWh" },
     total: "Total",
     noLimit: "sin límite",
@@ -87,10 +88,10 @@ export const es: SizingContent = {
     title: "Por qué a su vecino le sale otra cifra",
     lead: "Cuatro cosas cambian la respuesta más que ninguna otra. Puede probarlas todas en la calculadora.",
     cards: [
-      { title: "El sol que sobra", text: "Una batería gana dinero cuando de día hay algo que guardar y por la noche alguien que lo use. Quite los paneles y los aerogeneradores del taller y sus baterías dejarán de compensar." },
-      { title: "Los vaivenes del precio", text: "Con precio de mercado, la batería compra en las horas baratas y entrega en las caras. Con precio fijo vive solo de lo que a usted le sobra, y en el taller ya no compensa." },
-      { title: "La altura de la torre", text: "En Kassel sopla poco viento y, a 37 metros, los aerogeneradores del taller no compensan. Pruebe con 100 metros: dan el doble de energía." },
-      { title: "La conexión y el cargo por potencia", text: "Muchas empresas pagan también por su potencia más alta del año. Entonces la batería recorta ese pico y conviene una mayor. Su tarifa está en la lista de precios de la distribuidora." },
+      { title: "El sol que sobra", text: "Una batería gana dinero cuando de día hay algo que guardar y por la noche alguien que lo use. Quite los paneles y los aerogeneradores del taller y sus baterías dejarán de compensar.", alt: "De día los paneles llenan la batería; por la noche alimenta la casa" },
+      { title: "Los vaivenes del precio", text: "Con precio de mercado, la batería compra en las horas baratas y entrega en las caras. Con precio fijo vive solo de lo que a usted le sobra, y en el taller ya no compensa.", alt: "El precio salta y la batería gana. Con un precio fijo, no hace nada" },
+      { title: "La altura de la torre", text: "En Kassel sopla poco viento y, a 37 metros, los aerogeneradores del taller no compensan. Pruebe con 100 metros: dan el doble de energía.", alt: "Un aerogenerador bajo entre árboles da un rayo; uno alto, por encima, da dos" },
+      { title: "La conexión y el cargo por potencia", text: "Muchas empresas pagan también por su potencia más alta del año. Entonces la batería recorta ese pico y conviene una mayor. Su tarifa está en la lista de precios de la distribuidora.", alt: "Las barras más altas del consumo se cortan en una línea: la punta la pone la batería" },
     ],
   },
   own: {

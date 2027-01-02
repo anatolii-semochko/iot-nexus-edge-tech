@@ -7,65 +7,69 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
     {
       slug: "water-path",
       group: "article",
-      title: "Der Wasserweg: Entnahme, Ablass und Verrohrung",
-      short: "Wie das Wasser das Becken verlässt und zurückkommt: zwei Entnahmen, ein Wasserstand, der nicht wandert, ein Ablass mit Rückspülung, Abzweige von oben und ein Kreislauf, der sich ohne Luftpolster füllt.",
-      lead: "Alles im Kreislauf hängt davon ab, wie das Wasser aus dem Becken hinaus- und wieder hineinkommt. Zwei Entnahmen, ein Abwassersammler und ein paar Regeln der Verrohrung genügen: Der Wasserstand wandert nicht, der Biofilter ist in fünfzehn Sekunden rückgespült, und nach der Wartung füllt sich der Kreislauf ohne ein einziges Luftpolster.",
+      title: "Der Wasserweg: Entnahme, Ablass und Rohre",
+      short: "Wie das Wasser das Becken verlässt und zurückkommt: zwei Öffnungen, ein Wasserstand, der sich selbst hält, eine Rückspülung in 15 Sekunden und ein Kreislauf ohne Luftpolster.",
+      lead: "Wie das Wasser das Becken verlässt und zurückkommt, entscheidet über alles Weitere. Ein paar einfache Entscheidungen genügen: Der Wasserstand hält sich selbst, der Biofilter ist in 15 Sekunden gespült, und nach der Wartung bleibt keine Luft in den Rohren.",
       sections: [
         {
           title: "Entnahme und Ablass",
           figure: {
             pic: "water-release",
             alt: "Schema von Entnahme und Ablass: Bodenansaugung, Oberflächenabsaugung, mechanischer Filter und Ablasshähne",
-            caption: "Entnahme und Ablass",
+            caption: "Entnahme und Ablass. Die Nummern sind die des Gesamtschemas",
             layout: "side",
             legend: [1, 4, 5, 6, 7, 8],
           },
           text: [
-            "Zwei Öffnungen nehmen Wasser aus dem Becken, und sie haben verschiedene Aufgaben. Die Bodenansaugung 1 - ein Siebkorb, dessen Maschen fein genug für die Fische und Garnelen des Beckens sind - speist den Aufbereitungskreislauf. Die Oberflächenabsaugung 7 speist nichts: Sie ist der Überlauf des Beckens, und alles über ihrer Kante fließt in den Abwassersammler 8 und in die Kanalisation.",
-            "Gleich nach der Entnahme passiert das Wasser den mechanischen Filter 4, eine Dreiwege-Filtertasse, die groben und mittleren Schmutz zurückhält, bevor er Sonden und Pumpe erreicht. Ihr unterer Ausgang führt über den Hahn 5 in den Ablass: ein paar Sekunden offen, und die Tasse spült sich selbst; bleibt er offen, läuft das ganze Becken darüber leer - ohne Schlauch und Eimer.",
+            "Das Wasser verlässt das Becken durch zwei Öffnungen, und jede hat ihre eigene Aufgabe.",
+            "Die Bodenansaugung 1 speist den Kreislauf, in dem das Wasser gereinigt und erwärmt wird. Durch ihr feines Sieb passen weder Ihre Fische noch Ihre Garnelen.",
+            "Die Oberflächenabsaugung 7 ist der Überlauf. Was über ihre Kante steigt, fließt in den Abwassersammler 8 und weiter in die Kanalisation.",
+            "Gleich hinter der Entnahme sitzt der mechanische Filter 4. Er hält groben und mittleren Schmutz zurück, bevor dieser Sonden und Pumpe erreicht. Unten hat er den Hahn 5. Öffnen Sie ihn ein paar Sekunden, und der Filter spült sich selbst. Lassen Sie ihn offen, und das ganze Becken läuft darüber leer, ohne Schlauch und Eimer.",
           ],
         },
         {
-          title: "Ein Wasserstand, der nicht wandern kann",
+          title: "Ein Wasserstand, der sich selbst hält",
           text: [
-            "Der Wasserstand wird nicht geregelt - er ist eingebaut. Die Kante der Oberflächenabsaugung 7 ist der Wasserstand: Was darüber hinaus hereinkommt, ob Frischwasserdosis oder erste Befüllung, fließt über sie ab. Der tägliche Wasserwechsel ist dadurch von selbst exakt: Der Zähler misst die Liter, die hereinkommen, und genauso viele gehen über den Überlauf hinaus - samt Kahmhaut und Futterresten.",
-            "Der Überlauf nimmt auch gerade aufbereitetes Wasser mit, deshalb wird der Dünger am besten außerhalb des Wasserwechsels dosiert - sonst geht ein Teil der Dosis in den Abfluss, bevor die Pflanzen ihn aufnehmen.",
-            "Was die Geometrie nicht abfängt, bewachen zwei Sensoren. Der Wasserstandssensor 24 sieht einen steigenden Pegel - einen verstopften Überlauf oder Ablass - und das System stoppt sofort das Frischwasser. Der Leckagesensor 25 liegt am tiefsten Punkt unter dem Unterschrank und sieht, was 24 nie sehen wird: eine undichte Verbindung, eine gerissene Filtertasse, einen abgerutschten Schlauch.",
+            "Den Wasserstand regelt niemand: Ihn gibt die Kante des Überlaufs 7 vor. So viel Frischwasser zuläuft, so viel fließt über die Kante ab, samt Kahmhaut und Futterresten. Deshalb ist der Wasserwechsel immer exakt: Es genügt, die Liter am Zulauf zu zählen.",
+            "Der Überlauf nimmt auch gerade aufbereitetes Wasser mit. Düngen Sie zu einer anderen Zeit, sonst landet ein Teil der Dosis im Abfluss, bevor die Pflanzen etwas davon haben.",
+            "Vor Pannen schützen zwei Sensoren:",
+          ],
+          points: [
+            "Der Wasserstandssensor 24 sieht, dass das Wasser steigt: Überlauf oder Ablass ist verstopft. Das System sperrt sofort das Frischwasser.",
+            "Der Leckagesensor 25 liegt am Boden unter dem Unterschrank. Er bemerkt, was man im Becken nicht sieht: eine undichte Verbindung, einen gerissenen Filter, einen abgerutschten Schlauch.",
           ],
         },
         {
-          title: "Drei Wege durch das Glas",
+          title: "Drei Wege aus dem Becken",
           points: [
-            "Durch den Boden - unsichtbar und am zuverlässigsten; das Glas wird schon beim Bau des Beckens gebohrt.",
-            "Durch die Seitenwand auf Höhe des Wasserstands - ebenso zuverlässig, von der Seite sichtbar.",
-            "Über den Rand, mit einem wassergefüllten U-Heber - ganz ohne Bohren, aber eine Luftblase reißt den Heber ab, der Ablass stockt, und das Frischwasser kommt weiter. Ohne den Wasserstandssensor 24 steht dann das Zimmer unter Wasser; mit ihm stoppt das System das Frischwasser und schlägt Alarm. Der unzuverlässigste Weg - nur dort, wo das Glas nicht gebohrt werden kann.",
+            "Durch den Boden. Das Rohr ist unsichtbar, und zuverlässiger geht es nicht. Gebohrt wird das Glas beim Bau des Beckens.",
+            "Durch die Seitenwand auf Höhe des Wasserstands. Ebenso zuverlässig, nur ist das Rohr von der Seite zu sehen.",
+            "Über den Rand mit einem Heber - einem gebogenen Rohr voller Wasser. Gebohrt wird nichts, aber eine einzige Luftblase unterbricht den Fluss: Der Ablauf steht, und das Frischwasser läuft weiter zu. Ohne den Wasserstandssensor 24 steht dann das Zimmer unter Wasser; mit ihm sperrt das System das Wasser und schlägt Alarm. Nehmen Sie den Heber nur, wenn das Glas nicht gebohrt werden kann.",
           ],
         },
         {
           title: "Rückspülung in fünfzehn Sekunden",
-          text: [
-            "Ein Biofilter verliert langsam an Durchsatz, wenn sich Mulm sammelt. Eine kurze Rückspülung holt ihn meist zurück, ohne den Filter zu öffnen:",
-          ],
+          text: ["Im Biofilter sammelt sich Mulm, und das Wasser kommt immer schlechter hindurch. Meist genügt es, das Wasser kurz rückwärts laufen zu lassen, und der Filter bleibt zu:"],
           steps: [
-            "Die Umwälzpumpe 12 abschalten.",
-            "Den Absperrhahn der Ansaugung 2 schließen.",
-            "Den Rückspülhahn 6 für 10 - 15 Sekunden öffnen: Das Beckenwasser läuft rückwärts durch Rücklauf und Kreislauf, hebt den Mulm aus dem Filtermaterial und geht in den Ablass.",
-            "6 schließen, 2 öffnen, die Pumpe starten.",
+            "Die Pumpe 12 ausschalten.",
+            "Den Hahn der Ansaugung 2 schließen.",
+            "Den Rückspülhahn 6 für 10-15 Sekunden öffnen. Das Beckenwasser läuft in Gegenrichtung durch den Filter, löst den Mulm und trägt ihn in den Ablass.",
+            "Hahn 6 schließen, Hahn 2 öffnen, die Pumpe einschalten.",
           ],
           points: [
-            "Das verlorene Wasser bringt die nächste Frischwasserdosis zurück - die Rückspülung kostet ein paar Liter, keine Filterreinigung.",
-            "Der Ablass 6 mündet als einziger Abzweig von unten in die Hauptleitung: Jede Rückspülung nimmt auch den Bodensatz am tiefsten Punkt der Leitung mit.",
-            "Ob die Rückspülung geholfen hat, zeigt der Verstopfungstrend des Durchflusses - dieselbe Zahl, die sie fällig gemeldet hat.",
+            "Verloren gehen nur ein paar Liter, und der nächste Wasserwechsel bringt sie zurück.",
+            "Der Hahn 6 sitzt am tiefsten Punkt des Rohrs, deshalb geht mit dem Mulm auch der Bodensatz von dort hinaus.",
+            "Ob es geholfen hat, zeigt die Verstopfungskurve - dieselbe, die zur Spülung geraten hat.",
           ],
         },
         {
-          title: "Regeln der Verrohrung",
+          title: "Regeln für die Rohre",
           points: [
-            "Abzweige münden von oben in die Hauptleitung - die Sondenkammer 9, das Frischwasser 23, der Dünger 29: Schmutz, der schwerer als Wasser ist, setzt sich nicht in ihren Ventilen und Sensoren ab.",
-            "Das Wasser füllt den Kreislauf von unten nach oben durch jedes Teil, die Luft entweicht über Ein- und Auslauf im Becken und die automatischen Entlüfter an den Hochpunkten (9, 30, 39). Keine Luftpolster - das klassische Ärgernis beim Neustart eines Außenfilters nach der Reinigung.",
-            "Für die Wartung abgelassen, behält der Kreislauf nur in den Filtertassen Wasser; die Hähne 2 und 41 trennen ihn vom Becken, die Entlüftung 3 lässt ihn leerlaufen.",
-            "Verschraubungen an beiden Seiten jedes Geräts: Jedes lässt sich ausbauen, ohne das Becken zu leeren.",
-            "Jeder Hahn, jeder Bogen, jede Verschraubung kostet etwas Durchfluss. Das System schätzt es nicht: Die Durchflusskalibrierung misst den echten Kreislauf mit allen Formteilen, und jeder Filterweg bekommt seine eigene Kurve.",
+            "Abzweige münden von oben ins Rohr: die Sonden 9, das Frischwasser 23, der Dünger 29. Schmutz ist schwerer als Wasser und wandert am Boden entlang, so kommt er nicht in Ventile und Sensoren. Nur der Ablass 6 sitzt unten.",
+            "Das Wasser füllt den Kreislauf von unten nach oben und drückt die Luft hinaus: ins Becken und durch die automatischen Entlüfter an den Hochpunkten (9, 30, 39). Luftpolster, die den Neustart eines Außenfilters nach der Reinigung so mühsam machen, gibt es hier nicht.",
+            "Zur Wartung trennen die Hähne 2 und 41 den Kreislauf vom Becken, und die Entlüftung 3 lässt Luft hinein, damit das Wasser abläuft. Es bleibt nur in den Filtertassen stehen.",
+            "An beiden Seiten jedes Geräts sitzt eine Verschraubung. Jedes lässt sich ausbauen, ohne das Becken zu leeren.",
+            "Jeder Hahn und jeder Bogen kostet etwas Durchfluss. Das System schätzt ihn nicht: Bei der Kalibrierung misst es Ihren echten Kreislauf, jeden Weg durch die Filter für sich.",
           ],
           links: [
             { label: "Umwälzung: der Durchfluss und seine Kalibrierung", page: "circulation" },
@@ -74,9 +78,10 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           ],
         },
         {
-          title: "Der Rohrquerschnitt",
+          title: "Wie dick das Rohr sein soll",
           text: [
-            "Eine zu dünne Leitung frisst die Förderhöhe der Pumpe und ist laut; eine zu dicke ist teuer und lässt das Wasser so langsam fließen, dass sich Schmutz absetzt. Der Durchmesser ergibt sich aus dem Durchfluss, den das Becken braucht, und der Länge des Kreislaufs.",
+            "In einem zu dünnen Rohr rauscht das Wasser, und die Pumpe verbraucht ihre Kraft für die Reibung. Ein zu dickes kostet mehr, und das Wasser fließt so langsam, dass sich Schmutz absetzt.",
+            "Der richtige Durchmesser hängt vom Durchfluss ab, den das Becken braucht, und von der Länge des Kreislaufs. Tragen Sie Ihre Zahlen ein:",
           ],
           calc: "pipe",
           links: [{ label: "Planung und Bau automatisierter Aquarium-Wartungssysteme: Ansätze, Probleme, Lösungen", page: "system" }],
@@ -243,39 +248,45 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
       group: "article",
       title: "Die KI-Kamera und die Knoten: was wo angeschlossen wird",
       seoTitle: "KI-Kamera und Knoten: was wo angeschlossen wird",
-      short: "Die Kamera, die Pflanzen und Fische beobachtet, und die Knoten, an die die 48 Positionen des Schemas angeschlossen werden - wie man den Satz für ein bestimmtes Becken wählt.",
-      lead: "Die Sonden messen das Wasser; die Kamera sieht, was das Wasser mit dem lebenden Becken macht. Und jedes Gerät des Schemas hängt an einem von wenigen Knoten auf einem Bus - der Satz für ein bestimmtes Becken wird Knoten für Knoten gewählt, von der Basis aufwärts.",
+      short: "Die Kamera beobachtet Pflanzen und Fische, die Knoten steuern die Technik. Was jeder Knoten tut und wie Sie den Satz für Ihr Becken zusammenstellen.",
+      lead: "Die Sonden messen das Wasser, und die Kamera sieht, wie es Pflanzen und Fischen darin geht. Alle anderen Geräte hängen an wenigen kleinen Platinen, den Knoten. Beginnen können Sie mit einem, die übrigen kommen dazu, wenn Sie sie brauchen.",
       sections: [
         {
           title: "Die KI-Kamera 48",
           text: [
-            "Ein Kameraknoten fotografiert das Becken nach Zeitplan, und ein Bildmodell liest die Fotos: Größe, Farbe und Zustand der Pflanzen - Stängel und Blätter, neuer und alter Wuchs -, Farbe und Verhalten der Fische und der anderen Bewohner, Algen dort, wo sie beginnen, die Farbe des Dauertests. Das ist eine indirekte, aber unabhängige Prüfung von allem anderen: Dünger, CO2, Licht und Wasser zeigen sich an den Pflanzen lange bevor ein Test sie zeigt.",
-            "Die Kamera ist ein Knoten wie die anderen: Sie sendet ihre Bilder über MQTT, der Prozess AI Analyzer gibt sie an das Modell und speichert das Ergebnis neben dem Bild - in der Galerie des Beckens und in der Historie.",
+            "Die Kamera fotografiert das Becken nach Zeitplan, und die KI sieht sich die Fotos an. Sie erkennt, ob die Pflanzen wachsen, welche Farbe die Blätter haben, wie sich die Fische verhalten, wo Algen beginnen und welche Farbe der CO2-Dauertest zeigt.",
+            "Das ist eine unabhängige Prüfung von allem anderen. Fehlt den Pflanzen Dünger, CO2 oder Licht, zeigen es die Blätter lange vor jedem Test.",
+            "Die Fotos gehen über MQTT an den Prozess AI Analyzer. Er gibt sie an das Modell weiter und speichert die Antwort neben dem Foto - in der Galerie des Beckens und in der Historie.",
           ],
         },
         {
           title: "Warum man der Analyse trauen kann",
           points: [
-            "Referenzbilder mit bekannten Antworten - Fotos, deren Zustand bekannt ist - kalibrieren die Analyse: Das Modell wird an ihnen geprüft, bevor man seinem Urteil über das Becken traut.",
-            "Die letzten Bilder mit ihren Ergebnissen nebeneinander - der Trend zählt mehr als ein Foto: die Blätter dieser Woche gegen die der letzten.",
-            "Das Zielbild - wie das Becken aussehen soll - gibt der Analyse ihre Richtung: nicht nur „was stimmt nicht“, sondern „wie weit ist es bis zum Ziel“.",
-            "Die Farbe des Dauertests neben dem CO2 aus der pH-Sonde - zwei unabhängige Messungen eines Werts.",
-            "Die geplanten Auswertungen - Tank Health, Plant Growth - warten in den Berichten; der Assistent erklärt sie und schlägt Einstellungen vor, ändert sie aber nur in der Zugriffsstufe, die ihm der Besitzer gibt.",
+            "Zuerst eine Prüfung. Das Modell muss Fotos beurteilen, deren Ergebnis schon feststeht. Erst danach vertraut man ihm Ihr Becken an.",
+            "Ein Vergleich statt eines einzelnen Fotos. Die Blätter dieser Woche liegen neben denen der letzten.",
+            "Es gibt ein Ziel. Sie zeigen, wie das Becken werden soll, und die KI sagt nicht nur, was nicht stimmt, sondern auch, wie weit es noch ist.",
+            "Ein zweiter Zeuge. Die Farbe des Dauertests wird mit dem CO2 verglichen, das sich aus der pH-Sonde ergibt.",
+            "Das letzte Wort haben Sie. Die Berichte Tank Health und Plant Growth kommen nach Zeitplan; der Assistent erklärt sie und schlägt Änderungen vor. Selbst ändert er nur, wozu Sie ihn befugt haben.",
           ],
         },
         {
           title: "Die Knoten",
           text: [
-            "Jeder Aquarienknoten ist eine kleine STM32-Platine an einem CAN-Bus - zwei Drähte und Strom entlang des Unterschranks; die Kamera kommt über das Netzwerk dazu. Ein Knoten ist ein Paket der Bibliothek: Seine Geräte haben Rollen, und die Prozesse finden sie über die Rolle - ein Knoten wird ersetzt oder ergänzt, ohne den Rest anzufassen.",
+            "Ein Knoten ist eine kleine STM32-Platine, die direkt neben der Technik sitzt. Alle Knoten hängen an einem CAN-Bus: zwei Drähte und Strom entlang des Unterschranks. Die Kamera kommt über das Netzwerk dazu.",
+            "Jeder Knoten ist ein Paket aus der Bibliothek. Die Prozesse suchen keine Platine, sondern eine Rolle: „Pumpe“, „Wasserstandssensor“. So lässt sich ein Knoten ersetzen oder ergänzen, und alles andere bleibt, wie es ist. Die Nummern sind Positionen im Gesamtschema.",
+          ],
+          partsGrid: "plain",
+          parts: [
+            { title: "Aquarium Control - die Basis", text: ["Einer pro Becken. Wasser- und Raumtemperatur, die Pumpe 12 mit dem Durchflusssensor 13, der Heizer 26, der UV-Klärer 10, der Luftkompressor 45, die Wasserstandssensoren 24, die Innenfilter. Frischwasser: Ventil 20, Durchflusssensor 21, Druck."] },
+            { title: "CO2 Control", text: ["Die pH-Sonde mit Temperatur (in der Kammer 9), der Vorratsdruck 34, der Blasenzähler 37, das CO2-Ventil 35."] },
+            { title: "Water Quality", text: ["Gelöster Sauerstoff, Leitfähigkeit, NO3 und NH4 - alle Sonden in der Kammer 9."] },
+            { title: "Nutrient Dosing", text: ["Fünf Pumpen 28 mit Stromüberwachung und die Füllstandssensoren von fünf Behältern 27."] },
+            { title: "Light Control", text: ["Acht Hauptkanäle mit gemessener Leistung und vier externe Dimmerkanäle 47. Dazu gehört das Lichtpanel mit Display und Tasten."] },
+            { title: "Die KI-Kamera 48", text: ["Ein eigener Knoten: Er schickt die Fotos per MQTT über das Netzwerk."] },
           ],
           points: [
-            "Aquarium Control - die Basis, einer pro Becken: Wasser- und Raumtemperatur, die Umwälzpumpe 12 mit dem Durchflusssensor 13, der Heizer 26, der UV-Klärer 10, der Luftkompressor 45, die Pegelschalter 24, das Frischwasser - Ventil 20, Durchflusssensor 21, Versorgungsdruck -, die Innenfilter, der Summer.",
-            "CO2 Control: die pH-Sonde mit ihrer Temperatur (in der Kammer 9), der Vorratsdruck 34, der Blasenzähler 37, das CO2-Ventil 35, Status-LEDs und ein Summer.",
-            "Water Quality: gelöster Sauerstoff, Leitfähigkeit, NO3 und NH4 (in der Kammer 9), Status-LEDs und ein Summer.",
-            "Nutrient Dosing: fünf Pumpen 28 mit Stromüberwachung und fünf Behälterpegel 27, Status-LEDs und ein Summer.",
-            "Light Control: acht Hauptkanäle mit gemessener Leistung und vier externe Dimmerkanäle (47); das Lichtpanel - Display, Tasten und Summer.",
-            "Die KI-Kamera 48 - über MQTT.",
-            "Die neuesten Positionen des Schemas - der Leckagesensor 25, das Magnetventil der Reaktorentlüftung 40, Regenventil oder -pumpe 43 - belegen freie Kanäle dieser Knoten; sie gehören zum Entwurf, die nächsten Revisionen der Knoten geben ihnen ihre Rollen.",
+            "Jeder Knoten hat einen Summer, drei davon auch Status-LEDs: Von einem Problem erfahren Sie auch ohne Bildschirm.",
+            "Der Leckagesensor 25, das Entlüftungsventil des Reaktors 40 und der Regen 43 belegen vorerst freie Kanäle dieser Knoten. Eigene Rollen bekommen sie in den nächsten Versionen der Platinen.",
           ],
         },
         {
@@ -310,7 +321,7 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
         },
         {
           title: "Was Sie für Ihr Ziel ergänzen",
-          text: ["Dasselbe Becken richtet jemand, der viel reist, anders ein als jemand, der es für einen Wettbewerb vorbereitet."],
+          text: ["Dasselbe Becken richtet jemand, der viel reist, anders ein als jemand, der es für einen Wettbewerb vorbereitet. Hier sind sechs verbreitete Ziele und was sich für jedes zuerst lohnt."],
           partsGrid: "plain",
           parts: [
             { title: "Weniger Routine", text: ["Der automatische Wasserwechsel (16-25) und der Durchflusssensor (13), der rechtzeitig zeigt, dass sich der Filter zusetzt. Bei Pflanzen auch die Düngung."] },
@@ -324,16 +335,16 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
         },
         {
           title: "In welcher Reihenfolge die Knoten dazukommen",
-          steps: [
-            "Aquarium Control - immer: Temperatur, Durchfluss, Heizer, Wasserstand, Wasserwechsel. Ein Becken ohne Außenkreislauf ist ebenfalls ein gültiges Profil - Pumpe und Zähler fehlen dann einfach.",
-            "CO2 Control - für ein Pflanzenaquarium mit CO2; ohne CO2 kann die pH-Sonde trotzdem über Water Quality in die Kammer.",
-            "Nutrient Dosing - wenn täglich gedüngt wird, und ein Pflanzenaquarium braucht das.",
-            "Water Quality - für den Sauerstoff und den Trend der Nährstoffe; jede Sonde ist optional.",
-            "Light Control - für das Licht nach Wh pro Tag; eine vorhandene Leuchte mit Dimmereingang kommt über die externen Kanäle dazu.",
-            "Die KI-Kamera - der letzte und spannendste Schritt: die Augen für das Ergebnis.",
-          ],
           text: [
-            "Jeder Knoten kann virtuell starten - vom System simuliert - und auf die echte Platine umgestellt werden, sobald sie gebaut ist: Regelung, Regeln und Panels sind abgestimmt, bevor es die Hardware gibt.",
+            "Die Platine ist noch nicht fertig? Starten Sie den Knoten virtuell: Das System simuliert ihn samt seinen Geräten. Sie stellen Steuerung, Regeln und Panels ein und schalten dann auf die echte Platine um.",
+          ],
+          steps: [
+            "Aquarium Control - immer. Temperatur, Durchfluss, Heizer, Wasserstand, Wasserwechsel. Ohne Außenkreislauf fallen Pumpe und Durchflusssensor einfach weg.",
+            "CO2 Control - wenn die Pflanzen CO2 bekommen. Ohne CO2 lässt sich die pH-Sonde an Water Quality anschließen.",
+            "Nutrient Dosing - wenn Sie täglich düngen. Ein Pflanzenaquarium braucht das.",
+            "Water Quality - um Sauerstoff und Nährstoffe im Blick zu behalten. Jede Sonde ist optional.",
+            "Light Control - um das Licht in Wh pro Tag zu zählen. Auch Ihre vorhandene Leuchte passt, wenn sie einen Dimmereingang hat.",
+            "Die KI-Kamera - der letzte und spannendste Schritt: Das System beginnt, das Ergebnis zu sehen.",
           ],
           links: [
             { label: "So ist das System aufgebaut", page: "system" },
@@ -435,31 +446,6 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
         ],
       },
     ],
-    uv: [
-      {
-        title: "Warum er im Pflanzenaquarium meist aus ist",
-        text: [
-          "Der UV-Klärer 10 sitzt im Kreislauf vor dem Biofilter 11: Er tötet freischwebende Algen und Bakterien, und der Biofilter nimmt auf, was von ihnen bleibt. Im Pflanzenaquarium läuft er nur gezielt - bei grünem Wasser, einer Bakterienblüte - oder kurz zur Vorbeugung. Der Grund ist der Dünger: UV-Licht zerstört die Eisenchelate (EDTA und in geringerem Maß DTPA), die das Eisen für die Pflanzen verfügbar halten, und das freigesetzte Eisen fällt aus. Ein UV-Klärer, der den ganzen Tag läuft, dosiert Eisen in den Abfluss.",
-        ],
-      },
-    ],
-    circulation: [
-      {
-        title: "Die Pumpe wählen",
-        points: [
-          "Eine Gleichstrompumpe mit PWM-Steuerung - das System hält den Durchfluss stufenlos, statt eine feste Drehzahl zu schalten; eine Wechselstrompumpe geht auch, nur an oder aus.",
-          "Die Pumpe sitzt nach den Filtern, die sie sauber halten, und vor Upflow-Filter, Heizer und Reaktor, gegen deren Widerstand sie drückt.",
-          "Die Förderhöhe zählt mehr als der Durchfluss ohne Last auf der Verpackung: Gegen den echten Widerstand des Kreislaufs liefert eine Pumpe nur einen Bruchteil davon. Die Durchflusskalibrierung misst genau das - die echte Kurve dieser Pumpe in diesem Kreislauf.",
-        ],
-        calc: "pump",
-      },
-      {
-        title: "Der Durchflusssensor",
-        text: [
-          "Der Durchflusssensor 13 direkt nach der Pumpe sieht den Zustand des Kreislaufs: Flügelradsensoren sind billig, und Schmutz bremst sie langsam aus; Ultraschallsensoren haben nichts im Wasser und brauchen keine Wartung. Der Durchfluss ist auch ein Sicherheitssignal: kein Durchfluss - keine Heizung, kein CO2, kein UV. Ein Heizer in stehendem Wasser überhitzt sein eigenes Gehäuse, und CO2 in stehendem Wasser bleibt Gas.",
-        ],
-      },
-    ],
     heating: [
       {
         title: "Im Schema",
@@ -467,58 +453,6 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           "Der Durchlaufheizer 26 sitzt im Kreislauf hinter der Einspeisung des Frischwassers 23: Ein Heizer wärmt Beckenwasser und Frischwasser zugleich, und der tägliche Wechsel bringt nie kaltes Wasser ins Becken. Der Durchflusssensor 13 ist seine Verriegelung - ohne Durchfluss bleibt der Heizer aus.",
         ],
         links: [{ label: "So ist das System aufgebaut", page: "system" }],
-      },
-    ],
-    "water-change": [
-      {
-        title: "Das Frischwasser im Schema",
-        figure: {
-          pic: "water-receive",
-          alt: "Das Frischwasserschema: Leitungsanschluss, Absperrhahn, Zähler, drei Filter, Hand- und Automatikventil, Durchflusssensor und Rückschlagventil",
-          caption: "Frischwasser: von der Leitung bis in den Kreislauf",
-          layout: "full",
-          legend: [16, 17, 22, 18, 19, 20, 21, 23],
-        },
-        points: [
-          "Die Handbefüllung 19 füllt ein leeres Becken und erlaubt einen Wechsel von Hand.",
-          "Das automatische Befüllventil 20 gibt die täglichen Dosen auf Befehl des Systems.",
-          "Der Durchflusssensor 21 zählt jeden Liter, der durch eines der beiden Ventile hineinkommt.",
-          "Der Wasserzähler 22 (optional) prüft den Sensor 21 - eine Kalibrierung ganz ohne zusätzliche Geräte - und behält den Verbrauch im Blick.",
-          "Das Rückschlagventil 23 hält das Wasser des Kreislaufs aus der Leitung fern, wenn der Versorgungsdruck unter den des Kreislaufs fällt.",
-          "Das Frischwasser kommt nach dem Biofilter hinzu - Wasser anderer Temperatur und Chemie stört seine Bakterien - und vor dem Heizer, der es erwärmt.",
-        ],
-      },
-      {
-        title: "Woher das Frischwasser kommt",
-        points: [
-          "Vorbereitet - abgestandenes Leitungswasser in Behältern oder eine Mischung: volle Kontrolle, aber die meiste Handarbeit und der meiste Platz.",
-          "Direkt aus der Leitung - am billigsten; Chlor und Chloramin gehen mit ins Becken.",
-          "Umkehrosmose - das reinste Wasser, aber es muss aufgesalzen werden, ein Teil geht ins Abwasser, Membran und Vorfilter wollen überwacht werden - die anspruchsvollste Lösung.",
-          "Ein Enthärter - nimmt die Härte heraus; sein Harz braucht Salz und Regeneration.",
-          "Kartuschenfilter - die Wahl hier: drei Kartuschen (Sieb, Faltenfilter, Aktivkohle) holen Schmutz, Rost, Chlor und Geschmack heraus. Kein perfektes Wasser, aber viel besser als aus der Leitung, fast ohne Arbeit - die Kartuschen werden in Litern gezählt, und das System sagt, wann eine fällig ist.",
-        ],
-      },
-      {
-        title: "Chloramin und Wasseraufbereiter nach Litern",
-        text: [
-          "Viele Wasserwerke setzen statt Chlor Chloramin zu - es hält länger in den Leitungen. Gewöhnliche Aktivkohle holt Chlor schnell heraus, Chloramin aber schlecht; katalytische Aktivkohle in der letzten Kartusche, langsam durchströmt, schafft es viel besser.",
-          "Die automatisierte Antwort kostet fast nichts: Ein Kanal der Dosierpumpen 28 dosiert einen Wasseraufbereiter, und die Dosis folgt den Litern, die der Durchflusssensor 21 gezählt hat. Jede Portion Frischwasser bekommt ihren genauen Anteil Aufbereiter, ob der Wechsel klein oder groß war.",
-        ],
-      },
-    ],
-    safety: [
-      {
-        title: "Wasser, wo es nicht hingehört",
-        points: [
-          "Der Wasserstandssensor 24 im Becken: Ein steigender Pegel heißt verstopfter Ablass - das Frischwasser stoppt sofort, ein Alarm ertönt.",
-          "Der Leckagesensor 25 am tiefsten Punkt unter dem Unterschrank: eine undichte Verbindung, eine gerissene Filtertasse, ein abgerutschter Schlauch - das sieht der Wasserstandssensor nie. Das Frischwasser stoppt, der Mensch wird gerufen.",
-        ],
-      },
-      {
-        title: "Wenn der Strom ausfällt",
-        text: [
-          "Ein Stromausfall stoppt die Pumpe und mit ihr die vom Durchfluss abhängigen Dienste; die Ventile schließen per Feder - Frischwasser und CO2 sind stromlos geschlossen. Kommt der Strom zurück, startet jeder Dienst aus seinem gespeicherten Zustand, eine unterbrochene Dosis wird vom Zähler gezählt und geschlossen, nie blind fortgesetzt. Eine kleine USV für Steuerung und Knoten hält Historie und Alarme über den Ausfall am Leben; Pumpe und Heizer brauchen eine größere, bemessen auf die Stunden, die das Becken überstehen muss.",
-        ],
       },
     ],
     fertilizers: [
@@ -568,7 +502,7 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           "Keine Kanalkalibrierung - ab Werk wird nur die maximale Leistung jedes Kanals eingetragen.",
           "Konstantstrom für die LEDs - kein Flimmern, weder fürs Auge noch für eine Kamera.",
           "Pflanzenkanäle mit einem Spektrum für das Wachstum, eine Siesta - eine Pause im Tag gegen die Algen - und die Jahreszeiten: Tages-, Wochen-, Monats- und Jahresprofile.",
-          "Ein Gewitter: Blitzvorlagen mit den Farben der Blitze; die Lichtvorlage gibt einem Gewitter zufällige Blitze - NE schickt dem Knoten Länge und Helligkeit eines Blitzes, und die Firmware des Knotens spielt eine Folge, die einem echten Blitz so nahe kommt, wie es die LEDs erlauben.",
+          "Ein Gewitter: Blitzvorlagen mit den Farben der Blitze; die Lichtvorlage gibt einem Gewitter zufällige Blitze - Rasbora schickt dem Knoten Länge und Helligkeit eines Blitzes, und die Firmware des Knotens spielt eine Folge, die einem echten Blitz so nahe kommt, wie es die LEDs erlauben.",
           "Eine klare Oberfläche für die ganze Konfiguration, Fernzugriff darauf.",
         ],
         links: [

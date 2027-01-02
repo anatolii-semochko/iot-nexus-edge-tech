@@ -8,64 +8,68 @@ export const buildEs: { pages: AqDirection[]; extra: Record<string, AqSection[]>
       slug: "water-path",
       group: "article",
       title: "El circuito del agua: toma, desagüe y tuberías",
-      short: "Cómo sale el agua del acuario y cómo vuelve: dos tomas, un nivel que no se mueve, un desagüe con contralavado, derivaciones por arriba y un circuito que se llena sin bolsas de aire.",
-      lead: "Todo el circuito depende de cómo sale el agua del acuario y cómo vuelve. Dos tomas, un colector de desagüe y unas pocas reglas de tubería bastan: el nivel no se mueve, el biofiltro se contralava en quince segundos y, tras el mantenimiento, el circuito se llena sin una sola bolsa de aire.",
+      short: "Cómo sale el agua del acuario y cómo vuelve: dos aberturas, un nivel que se mantiene solo, un contralavado de 15 segundos y un circuito sin bolsas de aire.",
+      lead: "De cómo sale el agua del acuario y cómo vuelve depende todo lo demás. Bastan unas pocas decisiones sencillas: el nivel se mantiene solo, el biofiltro se lava en 15 segundos y, tras el mantenimiento, no queda aire en las tuberías.",
       sections: [
         {
           title: "Toma y desagüe",
           figure: {
             pic: "water-release",
             alt: "Esquema de toma y desagüe: la toma de fondo, el skimmer de superficie, el filtro mecánico y las llaves de desagüe",
-            caption: "La toma y el desagüe",
+            caption: "La toma y el desagüe. Los números son los del esquema general del sistema",
             layout: "side",
             legend: [1, 4, 5, 6, 7, 8],
           },
           text: [
-            "Dos aberturas sacan agua del acuario, y cada una tiene su función. La toma de fondo 1 - una rejilla con una malla lo bastante fina para los peces y gambas del acuario - alimenta el circuito de tratamiento. El skimmer de superficie 7 no alimenta nada: es el rebosadero del acuario, y todo lo que supera su borde va al colector de desagüe 8 y a la red de saneamiento.",
-            "Justo después de la toma, el agua pasa por el filtro mecánico 4, un vaso de tres vías que retiene la suciedad gruesa y media antes de que llegue a las sondas y a la bomba. Su salida inferior va al desagüe por la llave 5: unos segundos abierta y el vaso se limpia solo; abierta del todo, el acuario entero se vacía por ella, sin manguera ni cubo.",
+            "El agua sale del acuario por dos aberturas, y cada una tiene su trabajo.",
+            "La toma de fondo 1 alimenta el circuito donde el agua se limpia y se calienta. Por su malla no caben ni sus peces ni sus gambas.",
+            "El skimmer de superficie 7 es el rebosadero. Todo lo que sube por encima de su borde va al colector de desagüe 8 y de ahí a la red de saneamiento.",
+            "Justo después de la toma está el filtro mecánico 4. Retiene la suciedad gruesa y media antes de que llegue a las sondas y a la bomba. Abajo tiene la llave 5. Ábrala unos segundos y el filtro se limpia solo. Déjela abierta y por ella se vacía el acuario entero, sin manguera ni cubo.",
           ],
         },
         {
-          title: "Un nivel que no puede moverse",
+          title: "Un nivel que se mantiene solo",
           text: [
-            "El nivel del agua no se regula: viene dado por la construcción. El borde del skimmer 7 es el nivel: todo lo que entra por encima, sea una dosis de agua nueva o el primer llenado, sale por él. Así, el cambio diario es exacto por sí mismo: el contador mide los litros que entran, y los mismos salen por el rebosadero, junto con la película de la superficie y los restos de comida.",
-            "El rebosadero también se lleva agua recién tratada, así que conviene dosificar el abono lejos del cambio de agua; si no, parte de la dosis se va por el desagüe antes de que las plantas la aprovechen.",
-            "Lo que la geometría no resuelve lo vigilan dos sensores. El sensor de nivel 24 ve que el nivel sube - un rebosadero o un desagüe atascado - y el sistema corta el agua nueva al momento. El sensor de fugas 25 está en el punto más bajo bajo el mueble y ve lo que 24 nunca verá: una unión que gotea, un vaso agrietado, una manguera que se ha soltado.",
+            "El nivel del agua no lo regula nadie: lo marca el borde del rebosadero 7. Toda el agua nueva que entra sale por el borde en la misma cantidad, con la película de la superficie y los restos de comida. Por eso el cambio de agua siempre es exacto: basta contar los litros que entran.",
+            "El rebosadero también se lleva agua recién tratada. Dosifique los abonos en otro momento; si no, parte de la dosis se irá por el desagüe antes de que la aprovechen las plantas.",
+            "Dos sensores protegen de los accidentes:",
+          ],
+          points: [
+            "El sensor de nivel 24 ve que el agua sube: el rebosadero o el desagüe está atascado. El sistema corta el agua nueva al momento.",
+            "El sensor de fugas 25 está en el suelo, bajo el mueble. Detecta lo que no se ve en el acuario: una unión que gotea, un filtro agrietado, una manguera que se ha soltado.",
           ],
         },
         {
-          title: "Tres formas de atravesar el cristal",
+          title: "Tres formas de sacar el tubo del acuario",
           points: [
-            "Por el fondo: oculto y lo más fiable; el cristal se taladra al fabricar el acuario.",
-            "Por la pared lateral, a la altura del nivel: igual de fiable, visible de lado.",
-            "Por encima del borde, con un sifón en U lleno de agua: sin taladrar nada, pero una burbuja de aire rompe el sifón, el desagüe se para y el agua nueva sigue entrando. Sin el sensor de nivel 24 se inunda la habitación; con él, el sistema corta el agua y da la alarma. La forma menos fiable, solo donde el cristal no se puede taladrar.",
+            "Por el fondo. El tubo no se ve y es lo más fiable. El cristal se taladra al fabricar el acuario.",
+            "Por la pared lateral, a la altura del nivel. Igual de fiable, aunque el tubo se ve de lado.",
+            "Por encima del borde, con un sifón: un tubo curvado y lleno de agua. No hay que taladrar, pero una sola burbuja de aire corta el flujo: el desagüe se para y el agua nueva sigue entrando. Sin el sensor de nivel 24 se inunda la habitación; con él, el sistema corta el agua y da la alarma. Use el sifón solo cuando el cristal no se pueda taladrar.",
           ],
         },
         {
           title: "Contralavado en quince segundos",
-          text: [
-            "Un biofiltro pierde caudal poco a poco a medida que acumula lodo. Un contralavado breve suele devolvérselo sin abrir el filtro:",
-          ],
+          text: ["En el biofiltro se acumula lodo y el agua pasa cada vez peor. Casi siempre basta con hacerla correr al revés un momento, sin abrir el filtro:"],
           steps: [
-            "Parar la bomba de circulación 12.",
-            "Cerrar la llave de la toma 2.",
-            "Abrir la llave de contralavado 6 durante 10 - 15 segundos: el agua del acuario recorre al revés el retorno y el circuito, levanta el lodo del material del biofiltro y sale por el desagüe.",
-            "Cerrar 6, abrir 2, arrancar la bomba.",
+            "Pare la bomba 12.",
+            "Cierre la llave de la toma 2.",
+            "Abra la llave de contralavado 6 durante 10-15 segundos. El agua del acuario atraviesa el filtro en sentido contrario, levanta el lodo y se lo lleva al desagüe.",
+            "Cierre la 6, abra la 2 y ponga en marcha la bomba.",
           ],
           points: [
-            "El agua perdida vuelve con la siguiente dosis de agua nueva: el contralavado cuesta unos litros, no una limpieza del filtro.",
-            "El desagüe 6 entra en la línea principal por abajo, la única derivación que lo hace: cada contralavado se lleva también el sedimento del punto más bajo de la línea.",
-            "La tendencia de obstrucción del caudal muestra si el contralavado ha servido: el mismo número que avisó de que tocaba.",
+            "Solo se pierden unos litros, y los devuelve el siguiente cambio de agua.",
+            "La llave 6 está en el punto más bajo de la tubería, así que con el lodo sale también el sedimento que había allí.",
+            "Si ha servido, lo dirá la gráfica de obstrucción: la misma que aconsejó lavar el filtro.",
           ],
         },
         {
-          title: "Reglas de la tubería",
+          title: "Reglas para las tuberías",
           points: [
-            "Las derivaciones entran en la línea principal por arriba - la cámara de sondas 9, el agua nueva 23, los abonos 29: la suciedad más pesada que el agua no se deposita en sus válvulas ni sensores.",
-            "El agua llena el circuito de abajo arriba por cada parte, y el aire sale por la entrada y la salida del acuario y por las purgas automáticas de los puntos altos (9, 30, 39). Sin bolsas de aire, el clásico dolor de cabeza al arrancar un filtro externo tras limpiarlo.",
-            "Vaciado para el mantenimiento, el circuito solo conserva agua en los vasos de los filtros; las llaves 2 y 41 lo aíslan del acuario y la purga 3 permite vaciarlo.",
-            "Un racor a cada lado de cada equipo: cualquiera se desmonta sin vaciar el acuario.",
-            "Cada llave, codo y racor se lleva algo de caudal. El sistema no lo adivina: la calibración de caudal mide el circuito real, con todos sus accesorios, y cada camino por los filtros tiene su propia curva.",
+            "Las derivaciones entran en la tubería por arriba: las sondas 9, el agua nueva 23, los abonos 29. La suciedad pesa más que el agua y avanza por el fondo, así que no llega a las válvulas ni a los sensores. Solo el desagüe 6 entra por abajo.",
+            "El agua llena el circuito de abajo arriba y empuja el aire hacia fuera: al acuario y por las purgas automáticas de los puntos altos (9, 30, 39). Aquí no hay bolsas de aire, esas que tanto complican arrancar un filtro externo después de limpiarlo.",
+            "Para el mantenimiento, las llaves 2 y 41 separan el circuito del acuario y la purga 3 deja entrar aire para que el agua baje. Solo queda en los vasos de los filtros.",
+            "Hay un racor a cada lado de cada equipo. Cualquiera se desmonta sin vaciar el acuario.",
+            "Cada llave y cada codo se lleva un poco de caudal. El sistema no lo adivina: al calibrar mide su circuito real, por separado para cada camino a través de los filtros.",
           ],
           links: [
             { label: "Circulación: el caudal y su calibración", page: "circulation" },
@@ -74,9 +78,10 @@ export const buildEs: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           ],
         },
         {
-          title: "La sección de la tubería",
+          title: "Qué grosor de tubo elegir",
           text: [
-            "Una línea demasiado fina se come la altura de la bomba y hace ruido; una demasiado gruesa es cara y deja el agua tan lenta que la suciedad se deposita. El diámetro sale del caudal que necesita el acuario y de la longitud del circuito.",
+            "En un tubo demasiado fino el agua hace ruido y la bomba gasta su fuerza en el rozamiento. Uno demasiado grueso cuesta más, y el agua va tan despacio que la suciedad se deposita.",
+            "El diámetro correcto depende del caudal que necesita el acuario y de la longitud del circuito. Ponga sus números:",
           ],
           calc: "pipe",
           links: [{ label: "Diseño y construcción de sistemas automatizados de mantenimiento del acuario: enfoques, problemas, soluciones", page: "system" }],
@@ -242,39 +247,45 @@ export const buildEs: { pages: AqDirection[]; extra: Record<string, AqSection[]>
       slug: "camera-and-nodes",
       group: "article",
       title: "La cámara con IA y los nodos: qué se conecta dónde",
-      short: "La cámara que vigila las plantas y los peces, y los nodos a los que se conectan las 48 posiciones del esquema: cómo elegir el conjunto para un acuario concreto.",
-      lead: "Las sondas miden el agua; la cámara ve lo que el agua hace con el acuario vivo. Y cada equipo del esquema se conecta a uno de unos pocos nodos en un mismo bus: el conjunto para un acuario concreto se elige nodo a nodo, empezando por la base.",
+      short: "La cámara vigila las plantas y los peces; los nodos manejan los equipos. Qué hace cada nodo y cómo elegir el conjunto para su acuario.",
+      lead: "Las sondas miden el agua y la cámara ve cómo les va en ella a las plantas y a los peces. Todos los demás equipos se conectan a unas pocas placas pequeñas: los nodos. Puede empezar con uno y añadir el resto cuando haga falta.",
       sections: [
         {
           title: "La cámara con IA 48",
           text: [
-            "Un nodo cámara fotografía el acuario según un horario y un modelo de visión lee las fotos: el tamaño, el color y el estado de las plantas - tallos y hojas, crecimiento nuevo y viejo -, el color y el comportamiento de los peces y demás habitantes, las algas donde empiezan, el color del test permanente. Es una comprobación indirecta pero independiente de todo lo demás: el abono, el CO2, la luz y el agua se ven en las plantas mucho antes de que lo muestre un test.",
-            "La cámara es un nodo como los demás: envía sus imágenes por MQTT, el proceso AI Analyzer las pasa al modelo y guarda el resultado junto a la imagen, en la galería del acuario y en el historial.",
+            "La cámara fotografía el acuario según un horario y la IA examina las fotos. Ve si las plantas crecen, de qué color son las hojas, cómo se comportan los peces, dónde empiezan las algas y qué color tiene el test permanente de CO2.",
+            "Es una comprobación independiente de todo lo demás. Si a las plantas les falta abono, CO2 o luz, las hojas lo muestran mucho antes que cualquier test.",
+            "Las fotos van por MQTT al proceso AI Analyzer. Este las pasa al modelo y guarda la respuesta junto a la foto, en la galería del acuario y en el historial.",
           ],
         },
         {
           title: "Por qué el análisis es fiable",
           points: [
-            "Imágenes de referencia con respuestas conocidas - fotos cuyo estado se conoce - calibran el análisis: el modelo se comprueba con ellas antes de fiarse de su juicio sobre el acuario.",
-            "Las últimas imágenes con sus resultados, una junto a otra: la tendencia importa más que una foto, las hojas de esta semana frente a las de la anterior.",
-            "La imagen objetivo - cómo debe verse el acuario - da dirección al análisis: no solo «qué va mal», sino «cuánto falta para la meta».",
-            "El color del test permanente junto al CO2 de la sonda de pH: dos lecturas independientes de un mismo valor.",
-            "Las revisiones programadas - Tank Health, Plant Growth - esperan en los informes; el asistente las explica y propone ajustes, y solo los cambia en el nivel de acceso que le dé el propietario.",
+            "Primero, un examen. El modelo se prueba con fotos cuya respuesta ya se conoce, y solo después se le confía su acuario.",
+            "Una comparación, no una sola foto. Las hojas de esta semana se ponen junto a las de la anterior.",
+            "Hay una meta. Usted muestra cómo debe llegar a ser el acuario, y la IA dice no solo qué va mal, sino también cuánto falta.",
+            "Un segundo testigo. El color del test permanente se compara con el CO2 calculado a partir de la sonda de pH.",
+            "La última palabra es suya. Los informes Tank Health y Plant Growth salen según un horario; el asistente los explica y propone cambios. Por su cuenta solo cambia aquello para lo que usted le ha dado permiso.",
           ],
         },
         {
           title: "Los nodos",
           text: [
-            "Cada nodo del acuario es una pequeña placa STM32 en un mismo bus CAN: dos hilos y alimentación a lo largo del mueble; la cámara se une por la red. Un nodo es un paquete de la Biblioteca: sus equipos tienen roles, y los procesos los encuentran por el rol, así que un nodo se cambia o se añade sin tocar el resto.",
+            "Un nodo es una pequeña placa STM32 que está junto a los equipos. Todos comparten un bus CAN: dos hilos y la alimentación a lo largo del mueble. La cámara se une por la red.",
+            "Cada nodo es un paquete de la Biblioteca. Los procesos no buscan una placa, sino un papel: «bomba», «sensor de nivel». Por eso un nodo se puede cambiar o añadir sin rehacer lo demás. Los números son posiciones del esquema general.",
+          ],
+          partsGrid: "plain",
+          parts: [
+            { title: "Aquarium Control: la base", text: ["Uno por acuario. Temperaturas del agua y de la habitación, la bomba 12 con el sensor de caudal 13, el calentador 26, el UV 10, el compresor de aire 45, los sensores de nivel 24, los filtros internos. Agua nueva: la válvula 20, el sensor de caudal 21, la presión."] },
+            { title: "CO2 Control", text: ["La sonda de pH con su temperatura (en la cámara 9), la presión de la reserva 34, el contador de burbujas 37, la válvula de CO2 35."] },
+            { title: "Water Quality", text: ["Oxígeno disuelto, conductividad, NO3 y NH4: todas las sondas en la cámara 9."] },
+            { title: "Nutrient Dosing", text: ["Cinco bombas 28 con control de corriente y los sensores de nivel de cinco depósitos 27."] },
+            { title: "Light Control", text: ["Ocho canales principales con su potencia medida y cuatro canales externos de regulación 47. Lo acompaña el panel de luz, con pantalla y botones."] },
+            { title: "La cámara con IA 48", text: ["Un nodo aparte: envía las fotos por la red mediante MQTT."] },
           ],
           points: [
-            "Aquarium Control - la base, uno por acuario: las temperaturas del agua y de la habitación, la bomba de circulación 12 con el sensor de caudal 13, el calentador 26, el UV 10, el compresor de aire 45, los interruptores de nivel 24, el agua nueva - la válvula 20, el sensor de caudal 21, la presión de suministro -, los filtros internos y el zumbador.",
-            "CO2 Control: la sonda de pH con su temperatura (en la cámara 9), la presión de la reserva 34, el contador de burbujas 37, la válvula de CO2 35, LED de estado y un zumbador.",
-            "Water Quality: oxígeno disuelto, conductividad, NO3 y NH4 (en la cámara 9), LED de estado y un zumbador.",
-            "Nutrient Dosing: cinco bombas 28 con control de corriente y cinco niveles de depósito 27, LED de estado y un zumbador.",
-            "Light Control: ocho canales principales con su potencia medida y cuatro canales externos de regulación (47); el panel de luz, con pantalla, botones y zumbador.",
-            "La cámara con IA 48, por MQTT.",
-            "Las posiciones más nuevas del esquema - el sensor de fugas 25, la electroválvula de purga del reactor 40, la válvula o bomba de lluvia 43 - ocupan canales libres de estos nodos; forman parte del diseño, y las próximas revisiones de los nodos les darán sus roles.",
+            "Cada nodo tiene un zumbador y tres de ellos, además, LED de estado: usted se entera de un problema sin mirar la pantalla.",
+            "El sensor de fugas 25, la válvula de purga del reactor 40 y la lluvia 43 ocupan por ahora canales libres de estos nodos. Tendrán su propio papel en las próximas versiones de las placas.",
           ],
         },
         {
@@ -309,7 +320,7 @@ export const buildEs: { pages: AqDirection[]; extra: Record<string, AqSection[]>
         },
         {
           title: "Qué añadir según su objetivo",
-          text: ["Quien viaja a menudo equipa el mismo acuario de otra manera que quien lo prepara para un concurso."],
+          text: ["Quien viaja a menudo equipa el mismo acuario de otra manera que quien lo prepara para un concurso. Estos son seis objetivos frecuentes y lo que conviene añadir primero en cada uno."],
           partsGrid: "plain",
           parts: [
             { title: "Menos rutina", text: ["El cambio de agua automático (16-25) y el sensor de caudal (13), que avisa a tiempo de que el filtro se obstruye. Si hay plantas, también la dosificación de abonos."] },
@@ -323,16 +334,16 @@ export const buildEs: { pages: AqDirection[]; extra: Record<string, AqSection[]>
         },
         {
           title: "En qué orden añadir los nodos",
-          steps: [
-            "Aquarium Control, siempre: la temperatura, el caudal, el calentador, el nivel, el cambio de agua. Un acuario sin circuito externo también es un perfil válido: la bomba y su contador simplemente no están.",
-            "CO2 Control, para un acuario plantado con CO2; sin CO2, la sonda de pH puede ir igualmente a la cámara a través de Water Quality.",
-            "Nutrient Dosing, cuando se abona a diario, algo que un acuario plantado necesita.",
-            "Water Quality, para el oxígeno y la tendencia de los nutrientes; cada sonda es opcional.",
-            "Light Control, para la luz por Wh al día; una lámpara existente con entrada de regulación se une por los canales externos.",
-            "La cámara con IA, el último paso y el más interesante: los ojos sobre el resultado.",
-          ],
           text: [
-            "Cualquier nodo puede empezar siendo virtual - simulado por el sistema - y pasar a la placa real cuando esté construida: el control, las reglas y los paneles quedan ajustados antes de que exista el hardware.",
+            "¿La placa aún no está lista? Ponga en marcha el nodo como virtual: el sistema lo simula junto con sus equipos. Usted ajusta el control, las reglas y los paneles, y después pasa a la placa real.",
+          ],
+          steps: [
+            "Aquarium Control, siempre. Temperatura, caudal, calentador, nivel, cambio de agua. Si no hay circuito externo, la bomba y su sensor simplemente no se ponen.",
+            "CO2 Control, si las plantas reciben CO2. Sin CO2, la sonda de pH se puede conectar a Water Quality.",
+            "Nutrient Dosing, si abona todos los días. Un acuario plantado lo necesita.",
+            "Water Quality, para seguir el oxígeno y los nutrientes. Cada sonda es opcional.",
+            "Light Control, para contar la luz en Wh al día. Su lámpara también sirve si tiene entrada de regulación.",
+            "La cámara con IA, el último paso y el más interesante: el sistema empieza a ver el resultado.",
           ],
           links: [
             { label: "Cómo está construido el sistema", page: "system" },
@@ -434,31 +445,6 @@ export const buildEs: { pages: AqDirection[]; extra: Record<string, AqSection[]>
         ],
       },
     ],
-    uv: [
-      {
-        title: "Por qué casi siempre está apagado en un acuario plantado",
-        text: [
-          "El UV 10 está en el circuito antes del biofiltro 11: mata algas y bacterias en suspensión, y el biofiltro absorbe lo que queda de ellas. En un acuario plantado solo funciona con un fin - agua verde, una explosión bacteriana - o brevemente como prevención. La razón son los abonos: la luz UV rompe los quelatos de hierro (EDTA y, en menor medida, DTPA) que mantienen el hierro disponible para las plantas, y el hierro liberado precipita. Un UV encendido todo el día dosifica hierro al desagüe.",
-        ],
-      },
-    ],
-    circulation: [
-      {
-        title: "Elegir la bomba",
-        points: [
-          "Una bomba de corriente continua con control PWM: el sistema mantiene el caudal sin escalones en lugar de conmutar una velocidad fija; una bomba de alterna también sirve, solo encendida o apagada.",
-          "La bomba va después de los filtros, que la mantienen limpia, y antes del filtro ascendente, el calentador y el reactor, cuya resistencia debe vencer.",
-          "La altura importa más que el caudal libre de la caja: con la resistencia real del circuito, una bomba da solo una parte de esa cifra. La calibración de caudal mide justo eso, la curva real de esta bomba en este circuito.",
-        ],
-        calc: "pump",
-      },
-      {
-        title: "El sensor de caudal",
-        text: [
-          "El sensor de caudal 13, justo después de la bomba, ve el estado del circuito: los de turbina son baratos y la suciedad los frena poco a poco; los ultrasónicos no tienen nada dentro del agua y no necesitan mantenimiento. El caudal es también una señal de seguridad: sin caudal no hay calefacción, ni CO2, ni UV. Un calentador en agua quieta recalienta su propia carcasa, y el CO2 en agua quieta se queda como gas.",
-        ],
-      },
-    ],
     heating: [
       {
         title: "En el esquema",
@@ -466,58 +452,6 @@ export const buildEs: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           "El calentador en línea 26 está en el circuito después de la entrada del agua nueva 23: un solo calentador templa el agua del acuario y la nueva que la repone, así que el cambio diario nunca lleva agua fría al acuario. El sensor de caudal 13 es su bloqueo: sin caudal, el calentador está apagado.",
         ],
         links: [{ label: "Cómo está construido el sistema", page: "system" }],
-      },
-    ],
-    "water-change": [
-      {
-        title: "El agua nueva en el esquema",
-        figure: {
-          pic: "water-receive",
-          alt: "El esquema del agua nueva: la entrada de red, la llave de paso, el contador, tres filtros, las válvulas manual y automática, el sensor de caudal y el antirretorno",
-          caption: "El agua nueva: de la red al circuito",
-          layout: "full",
-          legend: [16, 17, 22, 18, 19, 20, 21, 23],
-        },
-        points: [
-          "La válvula de llenado manual 19 llena un acuario vacío y permite un cambio a mano.",
-          "La válvula automática 20 da las dosis diarias por orden del sistema.",
-          "El sensor de caudal 21 cuenta cada litro que entra por cualquiera de las dos válvulas.",
-          "El contador de agua 22 (opcional) comprueba el sensor 21 - una calibración sin ningún equipo adicional - y vigila el consumo.",
-          "El antirretorno 23 impide que el agua del circuito vuelva a la red cuando la presión de suministro cae por debajo de la del circuito.",
-          "El agua nueva entra después del biofiltro - un agua de otra temperatura y química altera sus bacterias - y antes del calentador, que la templa.",
-        ],
-      },
-      {
-        title: "De dónde sale el agua nueva",
-        points: [
-          "Preparada de antemano: agua del grifo reposada en depósitos o una mezcla; control total, pero el mayor trabajo manual y el mayor espacio.",
-          "Directa del grifo: lo más barato; el cloro y la cloramina entran con ella en el acuario.",
-          "Ósmosis inversa: el agua más pura, pero hay que remineralizarla, se desperdicia agua y la membrana y los prefiltros piden vigilancia; la opción más exigente.",
-          "Un descalcificador: quita la dureza; su resina necesita sal y regeneración.",
-          "Filtros de cartucho, la elección aquí: tres cartuchos (malla, plisado, carbón) quitan la suciedad, el óxido, el cloro y el sabor. No es un agua perfecta, pero sí mucho mejor que la del grifo, casi sin trabajo: los cartuchos se cuentan en litros y el sistema avisa cuándo toca cambiar uno.",
-        ],
-      },
-      {
-        title: "Cloramina y acondicionador por litros",
-        text: [
-          "Muchas compañías de agua añaden cloramina en vez de cloro, porque dura más en las tuberías. El carbón activo normal quita el cloro deprisa, pero la cloramina mal; un carbón catalítico en el último cartucho, con un caudal lento, lo hace mucho mejor.",
-          "La respuesta automatizada casi no cuesta nada: un canal de las bombas dosificadoras 28 dosifica un acondicionador de agua, y la dosis sigue los litros que ha contado el sensor de caudal 21. Cada dosis de agua nueva recibe su parte exacta de acondicionador, sea el cambio pequeño o grande.",
-        ],
-      },
-    ],
-    safety: [
-      {
-        title: "Agua donde no debe estar",
-        points: [
-          "El sensor de nivel 24 en el acuario: si el nivel sube, el desagüe está atascado; el agua nueva se corta al momento y suena una alarma.",
-          "El sensor de fugas 25, en el punto más bajo bajo el mueble: una unión que gotea, un vaso agrietado, una manguera suelta; eso el sensor de nivel no lo ve nunca. El agua nueva se corta y se avisa a la persona.",
-        ],
-      },
-      {
-        title: "Cuando se va la luz",
-        text: [
-          "Un corte de luz para la bomba y, con ella, los servicios que dependen del caudal; las válvulas se cierran por muelle: las del agua nueva y del CO2 son normalmente cerradas. Al volver la luz, cada servicio arranca desde su estado guardado, y una dosis interrumpida la cuenta el contador y se cierra, nunca se continúa a ciegas. Un SAI pequeño para el controlador y los nodos mantiene vivos el historial y las alarmas durante el corte; la bomba y el calentador necesitan uno mayor, dimensionado para las horas que el acuario deba aguantar.",
-        ],
       },
     ],
     fertilizers: [
@@ -567,7 +501,7 @@ export const buildEs: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           "Sin calibrar canales: de fábrica solo se introduce la potencia máxima de cada canal.",
           "Corriente constante en los LED: ningún parpadeo, ni para el ojo ni para una cámara.",
           "Canales para plantas con un espectro de crecimiento, una siesta - una pausa en el día contra las algas - y las estaciones: perfiles de día, semana, mes y año.",
-          "Una tormenta: plantillas de relámpago con los colores de los destellos; la plantilla de luz da a una tormenta destellos aleatorios: NE envía al nodo la duración y el brillo de un destello, y el firmware del nodo reproduce una secuencia tan cercana a un relámpago real como permiten los LED.",
+          "Una tormenta: plantillas de relámpago con los colores de los destellos; la plantilla de luz da a una tormenta destellos aleatorios: Rasbora envía al nodo la duración y el brillo de un destello, y el firmware del nodo reproduce una secuencia tan cercana a un relámpago real como permiten los LED.",
           "Una interfaz clara para toda la configuración y acceso remoto a ella.",
         ],
         links: [

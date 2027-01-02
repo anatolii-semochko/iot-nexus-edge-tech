@@ -62,10 +62,10 @@ const shot = (name: string) => `/docs-screens/${name}-light.webp`;
 // the site's own aquarium pictures (the user's schemes, the library's illustrations) by name; the site's
 // shared pictures (pictures/*.png - the islands) too, the aquarium's own winning on the same name
 const byName = (mods: Record<string, { default: ImageMetadata }>) =>
-  Object.entries(mods).map(([path, mod]) => [path.split("/").pop()!.replace(/\.png$/, ""), mod.default] as const);
+  Object.entries(mods).map(([path, mod]) => [path.split("/").pop()!.replace(/\.(png|webp)$/, ""), mod.default] as const);
 const PICS = Object.fromEntries([
   ...byName(import.meta.glob<{ default: ImageMetadata }>("../assets/pictures/*.png", { eager: true })),
-  ...byName(import.meta.glob<{ default: ImageMetadata }>("../assets/pictures/aquarium/*.png", { eager: true })),
+  ...byName(import.meta.glob<{ default: ImageMetadata }>("../assets/pictures/aquarium/*.{png,webp}", { eager: true })),
 ]);
 // a picture's "open full size" link: a webp up to 1800 px, not the original PNG (up to 2 MB - the release's audit)
 const fullOf = async (m: ImageMetadata) => (await getImage({ src: m, width: Math.min(m.width, 1800), format: "webp" })).src;
@@ -73,6 +73,8 @@ const FULL: Record<string, string> = Object.fromEntries(await Promise.all(
   [...new Set(d.sections.flatMap((x) => [x.figure?.pic, ...(x.gallery?.pics.map((g) => g.pic) ?? [])]).filter((x): x is string => !!x && !!PICS[x]))]
     .map(async (n) => [n, await fullOf(PICS[n])] as const),
 ));
+// the landscape pictures beside the text change sides in turn
+const besideOf = (i: number) => d.sections.slice(0, i).filter((x) => x.figure?.layout === "beside").length;
 const pic = (sec: AqSection) => {
   const p = sec.figure && PICS[sec.figure.pic];
   if (sec.figure && !p) throw new Error(`aquarium picture not found: ${sec.figure.pic}`);
@@ -124,10 +126,13 @@ const headTitle = d.seoTitle
 ---
 <Site locale={locale} path={`/solutions/aquarium/${slug}/`} title={headTitle} description={d.lead} ogImage={aquariumsPic}>
   <section class="dark page-hero">
-    <div class="wrap hero">
-      <div class="eyebrow"><a class="title-link" href={go("/solutions/aquarium/")}>{a.directions.back}</a></div>
-      <h1>{d.title}</h1>
-      <p class="lead">{d.lead}</p>
+    <div class:list={["wrap", d.hero ? "title-row" : "hero"]}>
+      <div class="hero-text hero">
+        <div class="eyebrow"><a class="title-link" href={go("/solutions/aquarium/")}>{a.directions.back}</a></div>
+        <h1>{d.title}</h1>
+        <p class="lead">{d.lead}</p>
+      </div>
+      {d.hero && <Image src={PICS[d.hero.pic]} alt={d.hero.alt} widths={[440, 880]} sizes="(max-width: 900px) 92vw, 440px" loading="eager" class="hero-pic" />}
     </div>
   </section>
 
@@ -144,10 +149,10 @@ const headTitle = d.seoTitle
             {sec.chart === "siesta" && <SiestaChart labels={a.articles.siestaChart} />}
             {sec.chart === "co2-volume" && <Co2VolumeChart labels={co2Labels.volume} />}
             {sec.figure && (
-              <figure class={`fig fig-${sec.figure.layout}${pic(sec)!.height > pic(sec)!.width ? " fig-portrait" : ""}`}>
+              <figure class={`fig fig-${sec.figure.layout}${sec.figure.layout === "beside" && besideOf(i) % 2 ? " fig-left" : ""}${pic(sec)!.height > pic(sec)!.width ? " fig-portrait" : ""}`}>
                 <Zoom {...(sec.page ? {} : { href: FULL[sec.figure.pic], target: "_blank", rel: "noopener" })}>
-                  <Image src={pic(sec)!} alt={sec.figure.alt} widths={sec.figure.layout === "full" ? [640, 1000, 1600] : [300, 600]}
-                    sizes={sec.figure.layout === "full" ? "(max-width: 1000px) 92vw, 820px" : "(max-width: 700px) 70vw, 300px"} class="fig-pic" />
+                  <Image src={pic(sec)!} alt={sec.figure.alt} widths={sec.figure.layout === "side" ? [300, 600] : [400, 640, 1000, 1600]}
+                    sizes={sec.figure.layout === "full" ? "(max-width: 1000px) 92vw, 820px" : sec.figure.layout === "beside" ? "(max-width: 700px) 92vw, 400px" : "(max-width: 700px) 70vw, 300px"} class="fig-pic" />
                 </Zoom>
                 {sec.figure.caption && <figcaption>{sec.figure.caption}</figcaption>}
                 {sec.figure.legend && (
@@ -173,6 +178,7 @@ const headTitle = d.seoTitle
             {sec.points && <ul class="points">{sec.points.map((x) => <li>{x}</li>)}</ul>}
             {sec.parts && <div class={sec.partsGrid ? `parts-grid ${sec.partsGrid}` : "parts-list"}>{sec.parts.map((x) => (
               <div class="sub">
+                {x.pic && <Image src={PICS[x.pic]} alt="" widths={[300, 600]} sizes="(max-width: 760px) 80vw, 300px" class="sub-pic" />}
                 <h3>{x.title}</h3>
                 {x.text?.map((y) => <p>{y}</p>)}
                 {x.steps && <ol class="steps">{x.steps.map((y) => <li>{y}</li>)}</ol>}
@@ -372,7 +378,8 @@ const headTitle = d.seoTitle
   /* the site's own pictures: "full" - a detailed scheme across the card; "side" - a tall one beside the text
      (floated right of the paragraphs that follow it; the card is a block for the float to work) */
   .part:has(.fig-side) { display: block; }
-  .part:has(.fig-side) > * + * { margin-top: 12px; }
+  /* :global - a neighbour may be a child component (a calculator), which this page's scope doesn't reach */
+  .part:has(.fig-side) > :global(* + *) { margin-top: 12px; }
   .part:has(.fig-side)::after { content: ""; display: block; clear: both; }
   .fig { margin: 4px 0 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; max-width: 100%; }
   .fig a { display: block; }
@@ -380,7 +387,17 @@ const headTitle = d.seoTitle
   .fig-full.fig-portrait { max-width: 560px; }
   .fig-pic { display: block; width: 100%; height: auto; }
   .fig-side { float: right; width: min(300px, 40%); margin: 4px 0 12px 24px; }
-  @media (max-width: 700px) { .fig-side { float: none; width: min(300px, 80%); margin: 4px auto 12px; } }
+  @media (max-width: 700px) { .fig-side { float: none; width: min(300px, 80%); margin: 12px auto; } }
+  .part:has(.fig-beside) { display: block; }
+  .part:has(.fig-beside) > :global(* + *) { margin-top: 12px; }
+  .part:has(.fig-beside)::after { content: ""; display: block; clear: both; }
+  .fig-beside { float: right; width: min(400px, 48%); margin: 12px 0 12px 28px; }
+  .fig-beside.fig-left { float: left; margin: 12px 28px 12px 0; }
+  .part:has(.fig-beside) .parts-grid { clear: both; }
+  .part:is(:has(.fig-beside), :has(.fig-side)) > :global(.aqcalc) { clear: both; margin-top: 18px; }
+  .part:is(:has(.fig-beside), :has(.fig-side)) > :global(.aqcalc + *) { margin-top: 18px; }
+  @media (max-width: 700px) { .fig-beside, .fig-beside.fig-left { float: none; width: 100%; margin: 12px 0; } }
+  .sub-pic { display: block; width: 100%; height: 150px; object-fit: contain; margin-bottom: 6px; }
   /* a detailed scheme stays readable on a phone - it scrolls sideways at a width its numbers can be read */
   /* a full scheme fits the phone's width (2026-12-13, the user: sideways scrolling); a tap opens the full size to zoom */
   .fig figcaption { font-size: 14px; color: var(--muted); }

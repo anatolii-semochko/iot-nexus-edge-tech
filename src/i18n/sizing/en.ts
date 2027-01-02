@@ -28,6 +28,7 @@ export const en: SizingContent = {
       { title: "Forecasts", text: "To leave room for tomorrow's sun, you have to know about it today. In the demo, forecast errors took about a fifth of what the batteries could have saved." },
     ],
     halves: {
+      alt: "On the left one of three batteries is chosen on a drawing. On the right it works: the sun and the cheap hours fill it by the clock",
       title: "The result has two halves",
       cards: [
         { title: "Configuration", text: "How much of each to install. It's decided once, for years ahead, and it sets the most you can ever save." },
@@ -54,7 +55,7 @@ export const en: SizingContent = {
       batteryCount: "Number of batteries", batteryKwh: "Capacity of one, kWh", batteryKw: "Power of one, kW", batteryEurKwh: "Installed price, € per kWh", batteryYears: "Service life, years",
     },
     profiles: { workshop: "Workshop, 7-19, less at weekends", office: "Office, 8-18 on weekdays", shop: "Shop, 8-20 except Sunday", constant: "Even, round the clock", home: "Home: morning and evening" },
-    tariffs: { market: "Exchange price, hourly", fixed: "Fixed price" },
+    tariffs: { market: "Exchange, hourly", fixed: "Fixed price" },
     units: { pv: "kW", wind: "kW", battery: "kWh" },
     total: "Total",
     noLimit: "no limit",
@@ -87,10 +88,10 @@ export const en: SizingContent = {
     title: "Why your neighbour gets a different answer",
     lead: "Four things move the answer most. You can try each of them in the calculator.",
     cards: [
-      { title: "Spare sun", text: "A battery earns when there is something to store by day and someone to use it in the evening. Take away the workshop's panels and turbines, and its batteries stop paying." },
-      { title: "Price swings", text: "On an exchange price a battery buys the cheap hours and gives back in the dear ones. On a fixed price it lives off your own surplus alone, and in the workshop it no longer pays." },
-      { title: "The height of the tower", text: "Kassel has little wind, and the workshop's turbines at 37 metres don't pay. Try 100 metres: they give twice the energy." },
-      { title: "The connection and the demand charge", text: "Many businesses also pay for their highest power of the year. A battery then cuts that peak, and a bigger one makes sense. Your grid operator's price list has your rate." },
+      { title: "Spare sun", text: "A battery earns when there is something to store by day and someone to use it in the evening. Take away the workshop's panels and turbines, and its batteries stop paying.", alt: "By day the panels fill the battery, in the evening it runs the house" },
+      { title: "Price swings", text: "On an exchange price a battery buys the cheap hours and gives back in the dear ones. On a fixed price it lives off your own surplus alone, and in the workshop it no longer pays.", alt: "The price swings and the battery earns. The price is even and it stands idle" },
+      { title: "The height of the tower", text: "Kassel has little wind, and the workshop's turbines at 37 metres don't pay. Try 100 metres: they give twice the energy.", alt: "A low turbine among the trees gives one bolt, a tall one above them gives two" },
+      { title: "The connection and the demand charge", text: "Many businesses also pay for their highest power of the year. A battery then cuts that peak, and a bigger one makes sense. Your grid operator's price list has your rate.", alt: "The tallest bars of consumption are cut at a line: the battery supplies the top" },
     ],
   },
   own: {

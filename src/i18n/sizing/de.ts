@@ -28,6 +28,7 @@ export const de: SizingContent = {
       { title: "Prognosen", text: "Wer Platz für die Sonne von morgen lassen will, muss heute von ihr wissen. In der Demo kosteten Prognosefehler etwa ein Fünftel dessen, was die Batterien hätten sparen können." },
     ],
     halves: {
+      alt: "Links wird auf einer Zeichnung eine von drei Batterien gewählt. Rechts arbeitet sie: Sonne und günstige Stunden füllen sie nach der Uhr",
       title: "Das Ergebnis hat zwei Hälften",
       cards: [
         { title: "Die Auslegung", text: "Wie viel wovon aufgestellt wird. Das entscheiden Sie einmal, für Jahre, und damit steht fest, was höchstens zu sparen ist." },
@@ -87,10 +88,10 @@ export const de: SizingContent = {
     title: "Warum beim Nachbarn etwas anderes herauskommt",
     lead: "Vier Dinge verschieben das Ergebnis am stärksten. Jedes können Sie im Rechner ausprobieren.",
     cards: [
-      { title: "Überschüssige Sonne", text: "Eine Batterie verdient, wenn es tagsüber etwas zu speichern gibt und abends jemand den Strom braucht. Nehmen Sie der Werkstatt Module und Windräder weg, und die Batterien lohnen sich nicht mehr." },
-      { title: "Schwankende Preise", text: "Beim Börsenpreis kauft die Batterie in billigen Stunden und liefert in teuren. Beim festen Preis lebt sie allein vom eigenen Überschuss, und in der Werkstatt lohnt sie sich dann nicht mehr." },
-      { title: "Die Höhe des Mastes", text: "In Kassel weht wenig Wind, und auf 37 Metern lohnen sich die Windräder der Werkstatt nicht. Probieren Sie 100 Meter: Dann liefern sie doppelt so viel." },
-      { title: "Anschluss und Leistungspreis", text: "Viele Betriebe zahlen auch für die höchste Leistung des Jahres. Dann kappt die Batterie diese Spitze, und eine größere lohnt sich. Ihren Satz finden Sie im Preisblatt des Netzbetreibers." },
+      { title: "Überschüssige Sonne", text: "Eine Batterie verdient, wenn es tagsüber etwas zu speichern gibt und abends jemand den Strom braucht. Nehmen Sie der Werkstatt Module und Windräder weg, und die Batterien lohnen sich nicht mehr.", alt: "Tagsüber füllen die Module die Batterie, abends versorgt sie das Haus" },
+      { title: "Schwankende Preise", text: "Beim Börsenpreis kauft die Batterie in billigen Stunden und liefert in teuren. Beim festen Preis lebt sie allein vom eigenen Überschuss, und in der Werkstatt lohnt sie sich dann nicht mehr.", alt: "Der Preis springt, und die Batterie verdient. Bei gleichbleibendem Preis steht sie still" },
+      { title: "Die Höhe des Mastes", text: "In Kassel weht wenig Wind, und auf 37 Metern lohnen sich die Windräder der Werkstatt nicht. Probieren Sie 100 Meter: Dann liefern sie doppelt so viel.", alt: "Ein niedriges Windrad zwischen Bäumen liefert einen Blitz, ein hohes darüber zwei" },
+      { title: "Anschluss und Leistungspreis", text: "Viele Betriebe zahlen auch für die höchste Leistung des Jahres. Dann kappt die Batterie diese Spitze, und eine größere lohnt sich. Ihren Satz finden Sie im Preisblatt des Netzbetreibers.", alt: "Die höchsten Balken des Verbrauchs sind an einer Linie gekappt: Die Spitze liefert die Batterie" },
     ],
   },
   own: {

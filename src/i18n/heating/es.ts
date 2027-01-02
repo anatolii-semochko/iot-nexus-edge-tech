@@ -28,6 +28,7 @@ export const es: HeatingContent = {
       { title: "Personas", text: "Las estancias vacías pueden estar más frescas, y las personas y los ordenadores también calientan. Lo que importa es cuándo llega la gente: para entonces ya debe hacer calor." },
     ],
     halves: {
+      alt: "A la izquierda, un reloj enciende el radiador en las horas caras. A la derecha, una bomba de calor llena el depósito mientras el precio es bajo y hace sol",
       title: "Dos maneras",
       cards: [
         { title: "Termostato u horario", text: "Reacciona a la temperatura o al reloj. Es fiable, sencillo y no necesita datos. No tiene en cuenta ni el precio ni el tiempo." },
@@ -55,7 +56,7 @@ export const es: HeatingContent = {
     },
     profiles: { office: "Oficina, 7-19 laborables", workshop: "Taller, 6-18 laborables", home: "Casa: mañana, noche, fin de semana", constant: "Día y noche" },
     insulation: { new: "Edificio nuevo", renovated: "Aislado", old: "Antiguo, sin aislar" },
-    tariffs: { market: "Precio de mercado por hora", fixed: "Precio fijo" },
+    tariffs: { market: "Mercado, por horas", fixed: "Precio fijo" },
     units: { tank: "l", pump: "kW", sun: "kW" },
     total: "Total",
     holds: "Guarda {kwh} kWh",
@@ -91,10 +92,10 @@ export const es: HeatingContent = {
     title: "Dónde está de verdad el dinero",
     lead: "Todo esto se puede comprobar en la calculadora con el ejemplo de la oficina.",
     cards: [
-      { title: "La temperatura del agua", text: "Es la palanca más grande y se fija en el proyecto. Si las estancias necesitan agua a 55 °C en vez de a 30 °C, calentar cuesta casi la mitad más. Aquí es donde se pagan el suelo radiante y los radiadores grandes." },
-      { title: "Medio grado en las estancias", text: "Los depósitos solos aportan poco a la oficina. Deje que el plan se desvíe 0,5 °C y el ahorro frente al horario pasa del 1 al 6 %. Con 2 °C llega al 12 %, pero eso la gente ya lo nota." },
-      { title: "Bajar de noche no siempre compensa", text: "Ponga en la oficina seis bombas en vez de ocho. Por la mañana no llegan a calentar a tiempo, entra la resistencia eléctrica y el horario sale más caro que una temperatura día y noche." },
-      { title: "Un depósito necesita un motivo", text: "Gana con los vaivenes del precio y con el sol que sobra. Con precio fijo y sin paneles, uno más grande no compensa ni en la oficina ni en casa." },
+      { title: "La temperatura del agua", text: "Es la palanca más grande y se fija en el proyecto. Si las estancias necesitan agua a 55 °C en vez de a 30 °C, calentar cuesta casi la mitad más. Aquí es donde se pagan el suelo radiante y los radiadores grandes.", alt: "Un radiador grande y templado con dos monedas; uno pequeño al rojo con altas pilas de monedas" },
+      { title: "Medio grado en las estancias", text: "Los depósitos solos aportan poco a la oficina. Deje que el plan se desvíe 0,5 °C y el ahorro frente al horario pasa del 1 al 6 %. Con 2 °C llega al 12 %, pero eso la gente ya lo nota.", alt: "Una habitación cálida junto a dos depósitos pequeños; el termómetro marca un poco menos" },
+      { title: "Bajar de noche no siempre compensa", text: "Ponga en la oficina seis bombas en vez de ocho. Por la mañana no llegan a calentar a tiempo, entra la resistencia eléctrica y el horario sale más caro que una temperatura día y noche.", alt: "Una bomba de calor pequeña de noche, al lado un calefactor eléctrico al rojo y pilas de monedas" },
+      { title: "Un depósito necesita un motivo", text: "Gana con los vaivenes del precio y con el sol que sobra. Con precio fijo y sin paneles, uno más grande no compensa ni en la oficina ni en casa.", alt: "Un depósito con sol y saltos de precio: sí. Un depósito con precio fijo: no" },
     ],
   },
   own: {

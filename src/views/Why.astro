@@ -9,7 +9,21 @@ import { Image } from "astro:assets";
 import { localizePath, type Locale } from "../i18n/config";
 import { why } from "../i18n/why";
 import { demoLink } from "../lib/demo";
-import storyPic from "../assets/pictures/zoo-house-3d.png";
+import heroPic from "../assets/pictures/architectures/ctl-scale.png";
+import ninthPic from "../assets/pictures/why-ninth.webp";
+import zooPic from "../assets/pictures/zoo-house-3d.png";
+import neglectedPic from "../assets/pictures/aquarium/aq-tank-neglected.png";
+import centrePic from "../assets/pictures/architectures/arch-controller.webp";
+import oncePic from "../assets/pictures/integrations-hub-3d.png";
+import offlinePic from "../assets/pictures/architectures/sa-offline.webp";
+import safePic from "../assets/pictures/security/sec-writes.png";
+import packagesPic from "../assets/pictures/home/packages.webp";
+import simplePic from "../assets/pictures/home/equipment.webp";
+import demoPic from "../assets/pictures/demo/demo-energy.webp";
+import costsPic from "../assets/pictures/costs/after.png";
+import aquariumPic from "../assets/pictures/aquarium/aq-system-3d.png";
+import libraryPic from "../assets/pictures/demo/demo-library.webp";
+import slowPic from "../assets/pictures/slow-panorama-3d.png";
 import layersPic from "../assets/pictures/layers-stack-3d.png";
 
 interface Props {
@@ -20,33 +34,45 @@ const c = why(locale);
 const go = (to: string) => localizePath(to, locale);
 // a result's link: the live demo, or a page of the site (an anchor kept)
 const target = (to: string) => (to === "demo" ? demoLink(locale) : go(to));
+const STORY = [ninthPic, zooPic, neglectedPic];
+const NEEDS = [centrePic, oncePic, offlinePic, safePic, packagesPic, simplePic];
+const RESULTS = [demoPic, costsPic, aquariumPic, libraryPic];
 const TOC = ["problem", "requirements", "options", "decisions", "results", "next"] as const;
 ---
-<Site locale={locale} path="/why/" title={c.title} description={c.description} ogImage={storyPic}>
+<Site locale={locale} path="/why/" title={c.title} description={c.description} ogImage={zooPic}>
   <section class="dark page-hero">
-    <div class="wrap hero">
-      <div class="eyebrow">{c.eyebrow}</div>
-      <h1>{c.title}</h1>
-      <p class="lead">{c.lead}</p>
-      <nav class="toc" aria-label={c.title}>
-        {TOC.map((k) => <a href={`#${k}`}>{c.toc[k]}</a>)}
-      </nav>
+    <div class="wrap title-row">
+      <div class="hero-text">
+        <div class="eyebrow">{c.eyebrow}</div>
+        <h1>{c.slogan}</h1>
+        <p class="lead">{c.lead}</p>
+        <nav class="toc" aria-label={c.title}>
+          {TOC.map((k) => <a href={`#${k}`}>{c.toc[k]}</a>)}
+        </nav>
+      </div>
+      <Image src={heroPic} alt={c.alt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" fetchpriority="high" />
     </div>
   </section>
 
   <!-- the problem - the author's story -->
   <section id="problem" class="section">
-    <div class="wrap split">
-      <div class="story">
+    <div class="wrap stack">
+      <div class="head">
         <div class="eyebrow">{c.problem.eyebrow}</div>
         <h2>{c.problem.title}</h2>
-        {c.problem.paragraphs.map((p) => <p>{p}</p>)}
-        <p class="needs-title">{c.problem.needsTitle}</p>
+      </div>
+      {c.problem.parts.map((x, k) => (
+        <div class:list={["part", { flip: k % 2 === 1 }]}>
+          <div class="part-text"><h3>{x.title}</h3>{x.text.map((p) => <p>{p}</p>)}</div>
+          <Image src={STORY[k]!} alt={x.alt} widths={[420, 840]} sizes="(max-width: 900px) 90vw, 480px" class="part-pic" />
+        </div>
+      ))}
+      <div class="wanted">
+        <h3>{c.problem.needsTitle}</h3>
         <ul class="needs">{c.problem.needs.map((n) => <li>{n}</li>)}</ul>
-        {c.problem.closing.map((p) => <p>{p}</p>)}
+        <p>{c.problem.closing}</p>
         <p class="sign"><a href={go("/author/")}>{c.problem.signature}</a></p>
       </div>
-      <Image src={storyPic} alt={c.problem.alt} widths={[420, 840]} sizes="(max-width: 900px) 90vw, 480px" class="pic story-pic" />
     </div>
   </section>
 
@@ -58,7 +84,7 @@ const TOC = ["problem", "requirements", "options", "decisions", "results", "next
         <p class="lead">{c.requirements.lead}</p>
       </div>
       <ol class="grid-cards cards numbered">
-        {c.requirements.cards.map((x) => <li class="card"><h3>{x.title}</h3><p>{x.text}</p></li>)}
+        {c.requirements.cards.map((x, k) => <li class="card"><Image src={NEEDS[k]!} alt={x.alt} widths={[300, 600]} sizes="(max-width: 560px) 84vw, 340px" class="card-pic" /><h3>{x.title}</h3><p>{x.text}</p></li>)}
       </ol>
     </div>
   </section>
@@ -75,7 +101,7 @@ const TOC = ["problem", "requirements", "options", "decisions", "results", "next
           <thead><tr><th>{c.options.head.name}</th><th>{c.options.head.good}</th><th>{c.options.head.short}</th></tr></thead>
           <tbody>
             {c.options.rows.map((r) => (
-              <tr><th scope="row">{r.name}</th><td>{r.good}</td><td>{r.short}</td></tr>
+              <tr><th scope="row">{r.name}</th><td data-label={c.options.head.good}>{r.good}</td><td data-label={c.options.head.short}>{r.short}</td></tr>
             ))}
           </tbody>
         </table>
@@ -107,8 +133,8 @@ const TOC = ["problem", "requirements", "options", "decisions", "results", "next
         <h2>{c.results.title}</h2>
       </div>
       <div class="grid-cards results">
-        {c.results.cards.map((x) => (
-          <a class="card link" href={target(x.to)}><h3>{x.title}</h3><p>{x.text}</p></a>
+        {c.results.cards.map((x, k) => (
+          <a class="card link" href={target(x.to)}><Image src={RESULTS[k]!} alt={x.alt} widths={[280, 560]} sizes="(max-width: 560px) 84vw, 260px" class:list={["card-pic", { cover: RESULTS[k] !== aquariumPic }]} /><h3>{x.title}</h3><p>{x.text}</p></a>
         ))}
       </div>
     </div>
@@ -121,6 +147,7 @@ const TOC = ["problem", "requirements", "options", "decisions", "results", "next
         <h2><a class="title-link" href={go("/solutions/slow-processes/")}>{c.next.title}</a></h2>
         <p class="lead">{c.next.text}</p>
       </div>
+      <Image src={slowPic} alt={c.next.alt} widths={[440, 880, 1240]} sizes="(max-width: 1280px) 92vw, 1100px" class="wide-pic" />
       <ul class="chips">{c.next.chips.map((x) => <li>{x}</li>)}</ul>
       <a class="link-more" href={go("/solutions/slow-processes/")}>{c.next.more}</a>
       <LinkBlocks locale={locale} keys={["equipment", "engineers", "architectures"]} />
@@ -143,22 +170,27 @@ const TOC = ["problem", "requirements", "options", "decisions", "results", "next
 
 <style>
   .page-hero { padding: 64px 0; }
-  .hero { display: flex; flex-direction: column; gap: 16px; }
   .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 32px; }
   .head { display: flex; flex-direction: column; gap: 12px; }
-  .head h2, .story h2 { margin: 0; }
+  .head h2 { margin: 0; }
   .head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
   .head-row .head { flex: 1 1 460px; }
-  .split { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
-  .story { flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; }
-  .story p { margin: 0; font-size: 17px; line-height: 1.75; color: #2b3846; }
-  .needs-title { font-weight: 600; color: var(--text) !important; }
-  .needs { margin: -8px 0 0; padding-left: 22px; font-size: 17px; line-height: 1.75; color: #2b3846; }
+  .part { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .part.flip .part-text { order: 2; }
+  .part-text, .wanted { display: flex; flex-direction: column; gap: 14px; }
+  .part h3, .wanted h3 { margin: 0; font-size: 24px; }
+  .part p, .wanted p { margin: 0; font-size: 17px; line-height: 1.7; color: #2b3846; }
+  .part :global(.part-pic) { display: block; width: 100%; max-height: 340px; object-fit: contain; }
+  @media (max-width: 900px) { .part { grid-template-columns: minmax(0, 1fr); gap: 20px; } .part.flip .part-text { order: 0; } }
+  .wanted { padding-left: 20px; border-left: 4px solid var(--amber); }
+  .needs { margin: -4px 0 0; padding-left: 22px; font-size: 17px; line-height: 1.7; color: #2b3846; }
   .sign { font-size: 15px; }
   .sign a { font-style: italic; }
+  .card :global(.card-pic) { display: block; width: 100%; height: 170px; object-fit: contain; margin-bottom: 8px; }
+  .card :global(.card-pic.cover) { object-fit: cover; object-position: top left; border-radius: 8px; }
+  :global(.wide-pic) { display: block; width: 100%; max-width: 1100px; height: auto; margin: 0 auto; }
   :global(.pic) { display: block; width: 100%; height: auto; border-radius: var(--radius); }
-  :global(.story-pic) { flex: 0 1 480px; max-width: 480px; position: sticky; top: 96px; }
   :global(.side-pic) { flex: 0 1 420px; max-width: 420px; }
   /* six cards - two rows of three */
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -175,6 +207,14 @@ const TOC = ["problem", "requirements", "options", "decisions", "results", "next
   .options tbody th { font-weight: 600; width: 24%; }
   .options td { color: #2b3846; }
   .options td:first-of-type { width: 26%; color: var(--muted); }
+  @media (max-width: 760px) {
+    .options { min-width: 0; }
+    .options thead { display: none; }
+    .options tr { display: block; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+    .options tbody tr:last-child { border-bottom: 0; }
+    .options tbody th, .options tbody td, .options td:first-of-type { display: block; width: auto; padding: 2px 0; border: 0; }
+    .options td::before { content: attr(data-label) ": "; color: var(--muted); }
+  }
   .quote { margin: 0; font-size: 20px; line-height: 1.5; border-left: 4px solid var(--amber); padding-left: 18px; }
   .results { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .link { color: inherit; }

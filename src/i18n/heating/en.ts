@@ -28,6 +28,7 @@ export const en: HeatingContent = {
       { title: "People", text: "Empty rooms can be cooler, while people and computers add warmth of their own. What matters is when people arrive: by then it has to be warm." },
     ],
     halves: {
+      alt: "On the left a clock runs the radiator through the dear hours. On the right a heat pump fills a tank while the price is low and the sun is out",
       title: "Two approaches",
       cards: [
         { title: "A thermostat or a timetable", text: "It reacts to the temperature or the clock. Reliable, simple, and it needs no data. Prices and weather don't come into it." },
@@ -55,7 +56,7 @@ export const en: HeatingContent = {
     },
     profiles: { office: "Office, 7-19 on weekdays", workshop: "Workshop, 6-18 on weekdays", home: "Home: mornings, evenings, weekends", constant: "Round the clock" },
     insulation: { new: "New building", renovated: "Insulated", old: "Old, not insulated" },
-    tariffs: { market: "Market price by the hour", fixed: "Fixed price" },
+    tariffs: { market: "Market, hourly", fixed: "Fixed price" },
     units: { tank: "l", pump: "kW", sun: "kW" },
     total: "Total",
     holds: "Holds {kwh} kWh",
@@ -91,10 +92,10 @@ export const en: HeatingContent = {
     title: "Where the money really is",
     lead: "You can check each of these in the calculator, on the office example.",
     cards: [
-      { title: "The water's temperature", text: "The biggest lever, and it's set at the design stage. If the rooms need water at 55 °C rather than 30 °C, heating costs nearly half as much again. This is where underfloor heating and large radiators earn their price." },
-      { title: "Half a degree in the rooms", text: "Tanks alone bring the office little. Let the plan drift by 0.5 °C, and the saving against the timetable goes from 1 to 6%. At 2 °C it reaches 12%, but people will notice that." },
-      { title: "Cooler nights don't always pay", text: "Give the office six heat pumps instead of eight. In the morning they can't warm the rooms in time, the electric heater steps in, and the timetable ends up dearer than one temperature round the clock." },
-      { title: "A tank needs a reason", text: "It earns on price swings and spare sun. On a fixed price and without panels, a bigger tank pays off neither in the office nor at home." },
+      { title: "The water's temperature", text: "The biggest lever, and it's set at the design stage. If the rooms need water at 55 °C rather than 30 °C, heating costs nearly half as much again. This is where underfloor heating and large radiators earn their price.", alt: "A large warm radiator with two coins, a small red-hot one with tall stacks of coins" },
+      { title: "Half a degree in the rooms", text: "Tanks alone bring the office little. Let the plan drift by 0.5 °C, and the saving against the timetable goes from 1 to 6%. At 2 °C it reaches 12%, but people will notice that.", alt: "A warm room beside two small tanks, the thermometer a little lower" },
+      { title: "Cooler nights don't always pay", text: "Give the office six heat pumps instead of eight. In the morning they can't warm the rooms in time, the electric heater steps in, and the timetable ends up dearer than one temperature round the clock.", alt: "A small heat pump at night, a red-hot electric heater beside it and stacks of coins" },
+      { title: "A tank needs a reason", text: "It earns on price swings and spare sun. On a fixed price and without panels, a bigger tank pays off neither in the office nor at home.", alt: "A tank with sun and price swings: yes. A tank with an even price: no" },
     ],
   },
   own: {

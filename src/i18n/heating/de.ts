@@ -28,6 +28,7 @@ export const de: HeatingContent = {
       { title: "Menschen", text: "Leere Räume dürfen kühler sein, und Menschen und Computer wärmen selbst mit. Entscheidend ist, wann jemand kommt: Bis dahin muss es warm sein." },
     ],
     halves: {
+      alt: "Links schaltet eine Uhr den Heizkörper in den teuren Stunden ein. Rechts füllt eine Wärmepumpe den Speicher, solange der Preis niedrig ist und die Sonne scheint",
       title: "Zwei Ansätze",
       cards: [
         { title: "Thermostat oder Zeitplan", text: "Reagiert auf die Temperatur oder die Uhr. Zuverlässig, einfach und ganz ohne Daten. Preise und Wetter spielen keine Rolle." },
@@ -91,10 +92,10 @@ export const de: HeatingContent = {
     title: "Wo das Geld wirklich steckt",
     lead: "Jede dieser Aussagen lässt sich im Rechner am Beispiel Büro nachprüfen.",
     cards: [
-      { title: "Die Wassertemperatur", text: "Der größte Hebel, und er wird in der Planung festgelegt. Brauchen die Räume Wasser mit 55 °C statt 30 °C, kostet das Heizen fast die Hälfte mehr. Genau hier zahlen sich Fußbodenheizung und große Heizkörper aus." },
-      { title: "Ein halbes Grad in den Räumen", text: "Die Speicher allein bringen dem Büro wenig. Darf der Plan um 0,5 °C abweichen, steigt die Ersparnis gegenüber dem Zeitplan von 1 auf 6 %. Bei 2 °C sind es 12 %, aber das merken die Leute." },
-      { title: "Nachts absenken lohnt nicht immer", text: "Geben Sie dem Büro sechs statt acht Wärmepumpen. Morgens bekommen sie die Räume nicht rechtzeitig warm, der Heizstab springt ein, und der Zeitplan wird teurer als eine Temperatur rund um die Uhr." },
-      { title: "Ein Speicher braucht einen Grund", text: "Er verdient an Preissprüngen und überschüssiger Sonne. Bei festem Preis und ohne Module lohnt sich ein größerer Speicher weder im Büro noch zu Hause." },
+      { title: "Die Wassertemperatur", text: "Der größte Hebel, und er wird in der Planung festgelegt. Brauchen die Räume Wasser mit 55 °C statt 30 °C, kostet das Heizen fast die Hälfte mehr. Genau hier zahlen sich Fußbodenheizung und große Heizkörper aus.", alt: "Ein großer warmer Heizkörper mit zwei Münzen, ein kleiner glühender mit hohen Münzstapeln" },
+      { title: "Ein halbes Grad in den Räumen", text: "Die Speicher allein bringen dem Büro wenig. Darf der Plan um 0,5 °C abweichen, steigt die Ersparnis gegenüber dem Zeitplan von 1 auf 6 %. Bei 2 °C sind es 12 %, aber das merken die Leute.", alt: "Ein warmes Zimmer neben zwei kleinen Speichern, das Thermometer steht etwas tiefer" },
+      { title: "Nachts absenken lohnt nicht immer", text: "Geben Sie dem Büro sechs statt acht Wärmepumpen. Morgens bekommen sie die Räume nicht rechtzeitig warm, der Heizstab springt ein, und der Zeitplan wird teurer als eine Temperatur rund um die Uhr.", alt: "Eine kleine Wärmepumpe in der Nacht, daneben ein glühender Elektroheizer und Münzstapel" },
+      { title: "Ein Speicher braucht einen Grund", text: "Er verdient an Preissprüngen und überschüssiger Sonne. Bei festem Preis und ohne Module lohnt sich ein größerer Speicher weder im Büro noch zu Hause.", alt: "Speicher mit Sonne und Preissprüngen: ja. Speicher bei gleichbleibendem Preis: nein" },
     ],
   },
   own: {

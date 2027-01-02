@@ -267,7 +267,7 @@ export const AUTONOMY: Record<"en" | "uk" | "de" | "es", AqDirection> = {
           "Тож власник знає стан акваріума звідусіль, а роботу, яку той просить, планують за тижні наперед, а не виявляють на місці.",
         ],
         demo: [{ label: "Перелік обслуговування наживо: Planted Aquascape", target: "aquarium" }],
-        links: [{ label: "ШІ-камера і ноди: що куди підключається", page: "camera-and-nodes" }],
+        links: [{ label: "ШІ-камера і вузли: що куди підключається", page: "camera-and-nodes" }],
       },
       {
         title: "Корм",

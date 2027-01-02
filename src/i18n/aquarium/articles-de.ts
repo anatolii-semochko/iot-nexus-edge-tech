@@ -123,91 +123,81 @@ export const articlesDe: AqDirection[] = [
     slug: "rain",
     group: "article",
     title: "Regen statt Luftpumpe",
-    short: "Belüftung durch Beregnung der Oberfläche: Tropfen, die aufs Wasser fallen, bringen den Sauerstoff leiser und natürlicher hinein als Blasen. Wie Regen funktioniert, worauf man in einem Pflanzenaquarium achten muss und wie Rasbora Regen und Blitze steuern wird.",
-    lead: "Jedes Aquarium braucht eine bewegte Oberfläche: Durch sie atmet das Wasser. Meist erledigt das eine Luftpumpe. Regen - die Beregnung der Oberfläche - macht dasselbe leiser, natürlicher und schöner. In Rasbora sind Regen und Blitze in das Lichtsystem und das Aquarium-Panel eingebaut; die Steuerlogik stellen wir gerade fertig.",
+    short: "Tropfen, die aufs Wasser fallen, bringen Sauerstoff leiser und natürlicher hinein als Blasen. Wie Regen funktioniert, warum er in die Nacht gehört und wie Rasbora ihn steuern wird.",
+    lead: "Ein Aquarium atmet durch die Wasseroberfläche, also muss sie sich bewegen. Meist sorgt eine Luftpumpe dafür. Regen kann das auch, nur leiser, natürlicher und schöner. Für Regen und Blitze hat Rasbora schon einen Platz, an der Steuerung arbeiten wir noch.",
     sections: [
       {
         title: "Warum sich die Oberfläche bewegen muss",
         text: [
-          "Sauerstoff gelangt durch die Oberfläche ins Wasser, und überschüssiges Kohlendioxid verlässt es auf demselben Weg. Je mehr sich die Oberfläche bewegt, desto schneller der Gasaustausch - in beide Richtungen: Das Wasser nimmt Sauerstoff schneller auf und gibt CO2 schneller ab.",
-          "Eine Luftpumpe schafft das mit Blasen: Sie steigen auf, brechen die Oberfläche und rühren das Wasser um. Aber Blasen blubbern, der Kompressor brummt, und in einem Pflanzenaquarium treibt eine Luftpumpe tagsüber das CO2 aus, das der Besitzer bezahlt, um es den Pflanzen zu geben.",
+          "Durch die Oberfläche gelangt Sauerstoff ins Wasser, und überschüssiges Kohlendioxid entweicht auf demselben Weg. Je lebhafter sie sich bewegt, desto schneller geht beides.",
+          "Eine Luftpumpe arbeitet mit Blasen: Sie steigen auf, brechen die Oberfläche und wälzen das Wasser um. Doch Blasen blubbern, und der Kompressor brummt. Im Pflanzenaquarium kommt noch etwas hinzu: Am Tag treibt die Luftpumpe das CO2 aus, das Sie für die Pflanzen kaufen.",
         ],
       },
       {
         title: "Wie Regen funktioniert",
         text: [
-          "Ein Regensystem ist ein Sprühstab: ein Rohr mit einer Reihe von Löchern über dem Wasser. Wasser aus dem Filterauslauf oder von einer eigenen Pumpe tritt in Strahlen aus den Löchern, die Tropfen fallen aufs Wasser, brechen die Oberfläche und ziehen Luft mit hinein - ganz ohne Kompressor.",
-          "Die Höhe des Stabs und die Richtung der Löcher bestimmen, wie stark der Regen ist: hoch über dem Wasser - echter Regen, starke Belüftung und das Geräusch der Tropfen; knapp über der Oberfläche - ein leichtes Kräuseln; Strahlen gegen die Scheibe - das Wasser verliert sich daran und bewegt die Oberfläche kaum. Unter Wasser liefert derselbe Stab nur eine gleichmäßige Strömung, keine Belüftung.",
+          "Über dem Wasser liegt ein Regenrohr - ein Rohr mit einer Reihe von Löchern. Der Filter oder eine eigene Pumpe speist es. Die Tropfen fallen, brechen die Oberfläche und reißen Luft mit hinein. Einen Kompressor braucht es nicht.",
+          "Wie stark es regnet, bestimmen die Höhe des Rohrs und die Richtung der Löcher. Hoch über dem Wasser ist es echter Regen: viel Sauerstoff und das Geräusch der Tropfen. Knapp darüber kräuselt sich die Oberfläche nur leicht. Zielen die Strahlen auf die Scheibe, läuft das Wasser daran ab und bewegt die Oberfläche kaum. Und unter Wasser gibt dasselbe Rohr nur eine gleichmäßige Strömung.",
         ],
         points: [
-          "Sauerstoff ohne Kompressor und ohne Blasen in der Wassersäule",
-          "Die Kahmhaut auf der Oberfläche (Eiweiß, Bakterien) reißt auf - das Wasser atmet frei",
-          "Das gleichmäßige Geräusch des Regens - ruhiger als jedes Hintergrundrauschen",
-          "Vertraut für die Bewohner: Viele Aquarienfische stammen aus tropischen Flüssen, in denen die Regenzeiten den Lebensrhythmus bestimmen",
+          "Sauerstoff ohne Kompressor und ohne Blasen im Wasser",
+          "Die Kahmhaut aus Eiweiß und Bakterien reißt auf, und das Wasser kann frei atmen",
+          "Regen rauscht gleichmäßig - das ist ruhiger als ein brummender Kompressor",
+          "Die Fische kennen ihn: Viele stammen aus tropischen Flüssen, in denen der Regen den Rhythmus des Lebens vorgibt",
+        ],
+      },
+      {
+        title: "Die Nacht gehört dem Regen",
+        text: [
+          "Nachts fehlt das Licht, und die Pflanzen erzeugen keinen Sauerstoff. Kohlendioxid geben alle ab: Fische, Pflanzen und die Bakterien im Filter. Die CO2-Zufuhr ist aus, also darf es kräftig regnen. Der Regen treibt den Überschuss aus und bringt Sauerstoff genau dann, wenn am wenigsten davon da ist.",
+          "Am Tag ist Regen nur ein leichter Schauer von ein paar Minuten bei bewölktem Licht. Ein längerer und stärkerer würde das CO2 auswaschen, das die Pflanzen gerade bekommen.",
+          "CO2 bleibt nur stabil, wenn sich die Oberfläche jeden Tag gleich bewegt. Deshalb folgt der Regen einem Zeitplan, der am Lichttag hängt, und nicht dem Zufall.",
+        ],
+        points: [
+          "Spritzer und Verdunstung: Sie füllen öfter Wasser nach, und an der Abdeckung sammelt sich Kondenswasser",
+          "Nehmen Sie eine leise Pumpe und suchen Sie die Höhe des Rohrs nach Gehör",
+          "Für Fische, die ruhiges Wasser mögen, ist starker Regen nichts",
         ],
       },
       {
         title: "Die Regenzeit - ehrlich betrachtet",
         text: [
-          "Aquarianer ahmen seit Langem die Regenzeit nach, um Fische zum Laichen zu bringen: zuerst eine \"Trockenzeit\" mit niedrigerem Wasserstand, dann mehrere Tage Wechsel mit kühlerem (1-2 °C) weichem Wasser. Ein Sprühstab, der bei diesen Wechseln regnet, gehört zur Nachahmung.",
-          "Erfahrene Halter sind sich aber einig: Die Fische reagieren zuerst auf die Änderung von Temperatur und Chemie, nicht auf die Tropfen selbst. Und die Arten unterscheiden sich - jede mit ihrem natürlichen Lebensraum abgleichen. Regen ist hier eine schöne Ergänzung, kein Zauberknopf.",
+          "Um Fische zum Laichen zu bringen, spielen Aquarianer ihnen seit Langem eine Regenzeit vor. Zuerst kommt eine „Trockenzeit“ mit niedrigerem Wasserstand. Dann folgen mehrere Tage Wasserwechsel mit weichem, um 1-2 °C kühlerem Wasser. Der Regen aus dem Rohr rundet das Bild ab.",
+          "Erfahrene Halter sind sich aber einig: Die Fische reagieren auf die veränderte Temperatur und Wasserchemie, nicht auf die Tropfen selbst. Außerdem ist jede Art anders - sehen Sie nach, wie sie in der Natur lebt. Regen ist hier eine schöne Ergänzung, kein Zauberknopf.",
         ],
       },
       {
-        title: "Am besten nachts",
+        title: "Regen in Rasbora",
         text: [
-          "Die Hauptregel für Regen im Aquarium: der richtige Regen nachts, tagsüber nur kurze leichte Schauer.",
-          "Nachts gibt es kein Licht, die Photosynthese steht, und alles gibt Kohlendioxid ab: die Fische, die Pflanzen, die Bakterien des Filters. Die CO2-Zufuhr ist aus, also treibt der Nachtregen diesen Überschuss aktiv aus und bringt Sauerstoff genau dann hinein, wenn das Becken am wenigsten davon hat. Das Wasser begrüßt den Morgen mit stabilem Sauerstoff und ohne überschüssiges CO2.",
-          "Tagsüber ist der Regen ein kurzer leichter Schauer von wenigen Minuten: schön, mit bewölktem Licht, aber nicht lang genug, um das den Pflanzen zugeführte CO2 auszuwaschen.",
-        ],
-      },
-      {
-        title: "Vorsicht: Regen und CO2",
-        text: [
-          "In einem Pflanzenaquarium mit CO2-Zufuhr wäscht starke Belüftung am Tag das Kohlendioxid aus, das den Pflanzen zugeführt wird. Deshalb ist der Regen tagsüber kurz oder leicht, und die Hauptarbeit geschieht nachts: CO2 ist aus, auch die Pflanzen veratmen Sauerstoff, und der Regen treibt das restliche Kohlendioxid aus und hebt den Sauerstoff bis zum Morgen.",
-          "Auch Gleichmäßigkeit zählt: Stabiles CO2 braucht eine gleichmäßig bewegte Oberfläche. Deshalb folgt der Regen einem an den Lichttag gebundenen Zeitplan, statt zufällig an- und auszugehen.",
-        ],
-        points: [
-          "Spritzer und Verdunstung - öfter nachfüllen, Kondenswasser an der Abdeckung",
-          "Das Geräusch der Regenpumpe - eine leise Pumpe und die richtige Höhe des Stabs",
-          "Starker Regen über ruhigen Zonen - nichts für Fische, die stilles Wasser mögen",
-        ],
-      },
-      {
-        title: "Regen in Rasbora - so wie geplant",
-        text: [
-          "Regen und Blitze sind von Anfang an Teil des Systems. Die Anzeigen sind schon auf dem Aquarium-Panel: die Wolke, der Regen und der Blitz. Die Einstellungen liegen in den Lichtvorlagen: Ein Abschnitt des Tages mit einer Regen- oder Gewittervorlage (\"Regentag\", \"Gewitter\") kann Regen und Sturm zusammen mit seinem Spektrum einschalten. Die Steuerlogik stellen wir gerade fertig.",
-          "Eine eigene Pumpe wird den Regen betreiben, in Stufen - vom Nieseln bis zum Wolkenbruch, jede Stufe mit eigener Pumpenleistung. Die Stufe kommt aus der Lichtvorlage oder einem Zeitplan, sodass eine bewölkte Siesta am Tag leichtes Nieseln bringen kann und die Nacht einen gleichmäßigen Regen, der CO2 austreibt und Sauerstoff zuführt.",
-          "Der Regen kann auch dem Regen draußen folgen: Wenn der Regensensor des Wetterknotens Regen erkennt, wechselt das System auf die Regen-Spektrumvorlage (standardmäßig \"Regentag\"), startet einen kurzen leichten Schauer und, wenn draußen ein Gewitter ist, die Blitze. Das Becken lebt mit dem Wetter vor dem Fenster.",
+          "Den Regen wird die Lichtvorlage steuern. Legen Sie „Regentag“ oder „Gewitter“ auf die Mittagszeit, und mit dem Spektrum beginnt auch der Regen.",
+          "Für den Regen sorgt dann eine eigene Pumpe mit Stufen, vom Nieseln bis zum Wolkenbruch. Die Stufe kommt aus der Vorlage oder aus einem Zeitplan: leichtes Nieseln in der bewölkten Siesta, gleichmäßiger Regen in der Nacht.",
+          "Das Becken kann auch dem Wetter vor dem Fenster folgen. Der Regensensor am Wetterknoten meldet Regen, und das System wechselt auf „Regentag“ und startet einen kurzen, leichten Schauer. Gewittert es draußen, blitzt es auch im Becken.",
         ],
         links: [{ label: "Siesta: ein Lichttag mit Pause", page: "siesta" }],
       },
       {
         title: "Blitze - auf zwei Wegen",
         points: [
-          "Nach der Vorlage: \"Gewitter\" gibt kurze Blitze der weißen Kanäle im bewölkten Licht; Häufigkeit und Helligkeit sind Parameter der Vorlage",
-          "Nach dem echten Wetter: Der Wetterknoten hat einen Lichtsensor; kurze Blitze darauf - ein Gewitter draußen - werden im Becken wiederholt, sodass das Gewitter im Becken zu dem vor dem Fenster passt",
-          "Jetzt: das Spektrum \"Gewitter\" ohne Blitze; für den Abgleich soll der Wetterknoten seinen Lichtsensor öfter lesen, um einen Blitz zu erfassen",
+          "Nach der Vorlage. „Gewitter“ lässt die weißen Kanäle im bewölkten Licht kurz aufblitzen. Wie oft und wie hell, legen Sie fest.",
+          "Nach dem echten Gewitter. Der Lichtsensor am Wetterknoten fängt einen Blitz draußen auf, und das System wiederholt ihn im Becken.",
         ],
+        text: ["Bisher ist „Gewitter“ nur ein Gewitterlicht ohne Blitze. Und um mit echten Blitzen mitzuhalten, muss der Wetterknoten seinen Lichtsensor öfter abfragen."],
       },
       {
         title: "Die Luftpumpe bleibt - als Reserve",
         points: [
-          "Eine Ergänzung - wenn der Regen nicht reicht: Warmes Wasser hält in einer Hitzewelle weniger Sauerstoff, und ein dicht besetztes Becken verbraucht ihn schnell",
-          "Ein Notfall - wenn die Regenpumpe steht oder der Sauerstoff fällt: Das System schaltet die Luftpumpe selbst ein und meldet es dem Besitzer",
-          "Der Belüftungsdienst mit seinem Zeitplan und seinen sicheren Zuständen existiert in Rasbora bereits - Regen wird ein weiterer Ausgang daneben",
+          "Wenn der Regen nicht reicht. In einer Hitzewelle hält warmes Wasser weniger Sauerstoff, und ein dicht besetztes Becken verbraucht ihn schnell.",
+          "Wenn etwas ausfällt. Steht die Regenpumpe oder sinkt der Sauerstoff, schaltet das System die Luftpumpe selbst ein und gibt Ihnen Bescheid.",
         ],
+        text: ["Der Belüftungsdienst mit Zeitplan und sicheren Zuständen läuft bereits. Der Regen wird ihm künftig helfen."],
         links: [{ label: "Der Belüftungsdienst", page: "aeration" }],
       },
       {
         title: "Was es gibt und was als Nächstes kommt",
-        points: [
-          "Vorhanden: der Belüftungsdienst mit Zeitplänen, Schutz und Meldungen",
-          "Vorhanden: die Spektrumvorlagen \"Bedeckt\", \"Regentag\", \"Gewitter\" für die bewölkten und regnerischen Abschnitte des Tages",
-          "Vorhanden: die Anzeigen auf dem Aquarium-Panel - die Wolke, der Regen, der Blitz",
-          "Vorhanden: der Wetterknoten mit Lichtsensor, Wind und Regen",
-          "In Entwicklung: die Regenpumpe in Stufen, geschaltet von den Lichtvorlagen, einem Zeitplan oder dem Regen draußen",
-          "In Entwicklung: Blitze in den Vorlagen und der Abgleich mit einem Gewitter draußen über den Wetterknoten",
+        partsGrid: "plain",
+        parts: [
+          { title: "Schon da", points: ["Der Belüftungsdienst: Zeitplan, Schutz, Meldungen", "Die Lichtvorlagen „Bedeckt“, „Regentag“, „Gewitter“", "Wolke, Regen und Blitz auf dem Aquarium-Panel", "Der Wetterknoten: Licht, Wind, Regen"] },
+          { title: "In Entwicklung", points: ["Die Regenpumpe mit Stufen: nach Lichtvorlage, Zeitplan oder Regen draußen", "Blitze in den Vorlagen", "Blitze zusammen mit dem Gewitter vor dem Fenster"] },
         ],
       },
     ],

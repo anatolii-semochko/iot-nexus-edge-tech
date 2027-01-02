@@ -68,6 +68,14 @@ export interface FQa {
   a: string;
 }
 
+// a section of the economics page: the text with its points and the picture beside them
+export interface EcoSection {
+  title: string;
+  text: string[];
+  points: string[];
+  alt: string;
+}
+
 export interface FactoryContent {
   overview: {
     title: string;
@@ -97,20 +105,26 @@ export interface FactoryContent {
     title: string;
     description: string;
     lead: string;
+    heroAlt: string;
+    go: string; // to the calculator
+    what: string; // to the automation page
+    figures: Record<"freed" | "people" | "capex" | "payback", string>; // the four numbers under the title
     // where the time really goes (the interruptions), how far people walk (2026-12-01)
-    time: { title: string; text: string[] };
-    walking: { title: string; text: string };
-    method: { title: string; text: string[] };
-    result: { title: string; total: string; notCut: string; careful: string; peopleRow: string; totalRow: string };
-    capex: { title: string; lead: string; note: string };
-    payback: { title: string; useful: string; formula: string; why: string };
+    time: EcoSection;
+    walking: EcoSection;
+    method: EcoSection;
+    result: { title: string; total: string; peopleRow: string; totalRow: string };
+    people: EcoSection;
+    capex: EcoSection;
+    payback: { title: string; useful: string; formula: string; why: string; chart: { alt: string; capex: string; line: string; months: string; unit: string } };
     // before buying - the bottleneck; beyond the hours (2026-12-01)
-    bottleneck: { title: string; text: string[] };
-    beyond: { title: string; lead: string; points: FCard[] };
+    bottleneck: EcoSection;
+    beyond: { title: string; text: string[]; points: FCard[]; alt: string };
     profiles: {
       title: string;
       cols: { profile: string; what: string; freed: string; share: string; people: string; eur: string; capex: string; payback: string };
       what: Record<"small" | "medium" | "large", string>;
+      alt: string;
     };
     calculator: { title: string; lead: string };
   };

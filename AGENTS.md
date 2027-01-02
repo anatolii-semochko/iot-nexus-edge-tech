@@ -232,6 +232,9 @@ change. The roadmap / journal of the whole package is `../AGENTS_TO_DO.md`
   of old equipment and objects from scratch); each with its own i18n
   folder `src/i18n/<page>/{types,en,uk,es,de,index}.ts`; their 3D pictures
   `capabilities-bus` / `-scale`, `integrations-hub`, `equipment-retrofit`.
+  `/why/` and `/integrations/` redone 2027-01-02: shorter texts, a picture at every section - mostly the library's, two new
+  (`why-ninth`, `int-business`); the pages' order of pictures - `STORY`, `NEEDS`, `RESULTS` (Why), `STAGES` (Integrations). Anchors
+  linked from elsewhere: `/integrations/#services`, `#external`, `#notifications`, `#mcp`.
   The home (slogan A): the block's three cards lead to them, its picture
   floats in the right column; the six-layers picture without layer marks.
 - One header everywhere: the docs render the site's dark
@@ -851,7 +854,7 @@ card goes to the page.
   the service pages. Texts: `src/i18n/aquarium/more-en.ts`, `more-uk.ts`
   (`AqMore`: pages + `extra` sections by slug, merged by `index.ts`). The
   cross-checks with external instruments are a concept the user asked to
-  show (not in the Calibration tab yet).
+  show (not in the Calibration tab yet - the page says so, 2027-01-02).
 - The site's own pictures on the aquarium pages (2026-12-10, the user's system article): `AqSection.figure`
   (`pic` - `src/assets/pictures/aquarium/<pic>.png`, published first to `ne-development/images/current/tech/aquarium/`;
   `layout` "full" - a detailed scheme above the text, fitting the width on a phone and a tablet too (2026-12-13; it
@@ -900,9 +903,18 @@ card goes to the page.
   parts, links to the service pages by number ranges.
 - Stage 3 of the system article (2026-12-10; `i18n/aquarium/build-en.ts`, English first): new articles `water-path`,
   `co2-system`, `camera-and-nodes` (right after `system`) and sections added to the service pages (`extra` - water-quality,
-  filtration, uv, circulation, heating, water-change, safety, fertilizers, aeration, co2, light), joined by `withBuild`
+  filtration, heating, fertilizers, aeration, co2, light), joined by `withBuild`
   in `index.ts`. A page not yet written in a language is the English one in its place (`withEnglishPages`) - the
   addresses and links the same everywhere; the other languages - stage 5. `AqStub.label` - a box that is not a calculator.
+- The articles' 3D pictures (2027-01-02, `rain`, `water-path`, `camera-and-nodes`): one file for the four languages, `i18n/aquarium/pictures.ts` -
+  `HERO_PICS` (beside the title, by slug), `SECTION_PICS` ("<page>#<English anchor>"; "beside" - floated next to the text, the sides in turn,
+  "full" - across), `PART_PICS` (over a section's parts, in their order; a picture of a card also needs its alt in `i18n/cardAlts.ts`); a key without its section fails the build. The files - `.webp` in
+  `pictures/aquarium/`. The three texts were rewritten shorter the same day. The six calibration pages - the same way, in `more-*.ts` (pictures `cl-*`).
+  In Ukrainian a node is "вузол", never "нода".
+- Circulation, water change, safety and UV (2027-01-02): each page whole in `i18n/aquarium/services-{en,uk,de,es}.ts` (no longer
+  spread over the base / more / build files), pictures in `pictures.ts` (`cr-*`, `wc-*`, `sf-*`, `uv-*`; a section's `legend`
+  there too). The safety rules as the shared `matrix` table - keep it equal to the plugin's `safety.ts`. Not in the software yet,
+  said so on the pages: a rule for the leak sensor 25, conditioner dosed by the liters.
 - Stage 5 (2026-12-10): `build-uk.ts` / `build-de.ts` / `build-es.ts` - the same pages and sections, uk / de written as
   originals; `withEnglishPages` stays as a guard only. A figure with words (the drop checkers) has a picture per language
   (`aq-co2-checkers-<lang>`, labels added by `images/dashboard/v2/aq_checker_labels.sh`).
@@ -978,6 +990,9 @@ starts or units; the saving less a fifth. Texts `i18n/heating/`, the picture `as
 1 -> 6 %, 2 K 12 %, 55 / 30 C, six pumps instead of eight) - a change of it or of the method: check them. The planner has no
 weekly timetable per room (working hours, holidays, closed rooms by a note) - the page says so.
 
+Pictures (2027-01-02): `calc-*` on the system's six cards (the heading names them, `alt=""`), `heat-two` / `siz-two` over the two
+halves, `heat-*` / `siz-*` on the four "what decides" cards (`alt` in the texts) - they show what the texts claim, change both together.
+
 Shared by both calculators: `components/CalcPage.astro` (the page round the calculator, texts `i18n/calc-page.ts`),
 `styles/calc.css`, `lib/sizing-chart.ts` (the chart and its hover). The home page's heating card leads here, its aquarium card -
 to `/solutions/aquarium/#light`, the energy card also - to `/energy-sizing/`.
@@ -1044,6 +1059,10 @@ The offer to companies as two pages, each also a PDF:
   steps in six equal columns - the texts stand under them. The savings' figure (42 649 -> 20 771) is September of the PUBLIC demo:
   `PROOF_MONTH`, `ui.ts` home.energy, `i18n/why` and the screen `energy-ledger-month` go together (the screen: `CAPTURE_DEMO_URL` =
   the public demo, a guest's frame - no account).
+- `/your-equipment/` was reworked on 2027-01-01 (`views/Equipment.astro`, `i18n/equipment/`): a picture by every section (renders `eqp-*`,
+  PICTURES.md; `assets/pictures/equipment/`), the three estimates under one `#example` - a part's number in the table is its number on the
+  picture, so the rows' order and the render change together; the pictures' order is the texts' order (`KINDS`, `EXAMPLES`, `MACHINES`, `PROOF`).
+  Anchors linked from elsewhere: `#example`, `#choice`, `#how`.
 - `/your-equipment/` itself is the first card of that group and the first of its footer links ("Equipment owners", 2026-12-29); the
   Platform's step "Field" leads to that page's own block `#devices` (`i18n/platform` `devices`, pictures `dev-*.webp`).
   A chip under a node's or a device's part is a word or a link (`PfChip`).
@@ -1058,7 +1077,9 @@ the demo - said to be a simulation; since 2026-12-29 the article on people, the 
 the zones' numbers - `PINS` - and the demo's steps by those numbers - `walk`), `/solutions/factory/automation/` (`views/FactoryAutomation.astro` - zone by zone: by hand /
 with Rasbora / with what / stays with people, each zone's picture), `/solutions/factory/economics/`
 (`views/FactoryEconomics.astro` - the method, the demo shop's month, the investment, the payback, three shops,
-`components/FactoryCalculator.astro`). Texts `src/i18n/factory/pages-{en,uk,de,es}.ts` (uk / de written as
+`components/FactoryCalculator.astro`; since 2027-01-01 the four main figures under the title, a picture by every section - renders
+`eco-*`, PICTURES.md section 22 -, the payback drawn by `components/FactoryPayback.astro`, a bar in the tables' main column, which
+stands second so a phone shows it; anchors `#result`, `#payback`, `#bottleneck`, `#calculator`). Texts `src/i18n/factory/pages-{en,uk,de,es}.ts` (uk / de written as
 originals), the calculator's labels `{en,uk,de,es}.ts`, the Sources `sources.ts` (`components/FactorySources.astro`).
 Every figure - `src/data/factory-economics.ts` (operations with their minutes by hand and left, `perMonth`;
 investment items `CAPEX` per bath / line / machine / site; `compute` - freed hours, their money, the useful share
@@ -1170,6 +1191,11 @@ emulator's field side; Rasbora only reads it over Modbus. No simulated twin. Env
   points, an optional figure), "In Rasbora" (claims live / possible / planned - the statuses' list is one grid:
   the badge column as wide as its widest badge), the Sources block. Texts `src/i18n/protocols/<lang>.ts` (types
   `ProtocolPage`, `ModbusPage`), the links `sources.ts`.
+- The pages' texts and pictures, 2027-01-02: short sentences for a newcomer, a 3D picture beside the title and beside a section's
+  text (`i18n/protocols/pictures.ts` - the key is the section's id, the alts in four languages; a picture for a missing section stops
+  the build; CAN's "rasbora" is the wide one of its "In Rasbora"). A section's `cards` - facts (four stand two by two), `faults` -
+  "what you see -> the cause". Anchors linked from elsewhere, keep the ids: modbus `frames`, `rs485`, `equipment`; mqtt `sparkplug`;
+  opcua `plc`; can `canopen`, `equipment`.
 - Figures (inline SVG, their words by locale, min-width 680px - a phone scrolls them): `ModbusFrames`, `Rs485Bus`,
   `SparkplugFlow` (node / broker / host lifelines - CONNECT with the Will, births, data, a command, the lost
   connection and the broker's NDEATH), `OpcuaTree` (the address space and a client's services). A page's 3D picture

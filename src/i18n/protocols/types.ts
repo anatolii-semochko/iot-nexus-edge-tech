@@ -133,7 +133,7 @@ export interface ProtocolPage {
   pictureAlt?: string;
   back: string;
   status: Record<CapStatus, string>;
-  sections: { id: string; eyebrow: string; title: string; paragraphs: string[]; points?: string[]; figure?: FigureKey; alt?: string }[];
+  sections: { id: string; eyebrow: string; title: string; paragraphs: string[]; cards?: { name: string; text: string }[]; faults?: { sign: string; cause: string }[]; points?: string[]; figure?: FigureKey; alt?: string }[];
   equipment?: EquipmentBlock;
   frames?: FrameLabels;
   bus?: BusLabels;

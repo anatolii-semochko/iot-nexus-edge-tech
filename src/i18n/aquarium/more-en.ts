@@ -116,29 +116,35 @@ export const moreEn: AqMore = {
       slug: "calibration",
       group: "calibration",
       title: "Calibration - overview",
-      short: "One tab for every calibration the tank's equipment needs, with its status, the last date and who did it.",
-      lead: "Service -> Calibration shows a card for every calibration the aquarium's nodes register: the probes, the circulation's flow curve, the fertilizer bottles' levels, the dosing pumps. A card shows its status - never, due, partly, calibrated, in progress - the last date and, for a probe, who calibrated it.",
+      short: "Which devices need calibrating, how often, and how the system reminds you.",
+      lead: "A sensor drifts with time, and a pump's tube wears out. Calibration brings their numbers back to the truth. The system reminds you when it is time, leads you step by step and writes down the result.",
       sections: [
         {
           title: "What is calibrated",
-          points: [
-            "Probes: pH, conductivity (EC), nitrate NO3, ammonium NH4, dissolved O2 - with reference solutions",
-            "The flow curve: the circulation pump against the flow meter, for each filter path",
-            "Bottle levels: the level sensors of the fertilizer bottles, in ml",
-            "Dosing pumps: the real rate of every peristaltic pump, ml/s",
-            "Cross-checks with external instruments: the supply pressure, the water meter, the temperatures, the CO2 line, the light's power sensors",
+          text: [
+            "Every calibration has its own page: what it is for, how to do it and what it gives.",
           ],
-          shot: { name: "aq-service-calibration", caption: "Service - Calibration: a card per calibration with its status and the last date" },
+          cards: [
+            { label: "Probes: pH, EC, NO3, NH4, O2", text: "With reference solutions, one or two points", page: "calibration-probes", pic: "cl-probes" },
+            { label: "The flow curve", text: "The pump from zero to full against the flow meter", page: "calibration-flow", pic: "cl-flow" },
+            { label: "Fertilizer bottle levels", text: "The height in a bottle turned into milliliters", page: "calibration-bottles", pic: "cl-bottles" },
+            { label: "Dosing pumps", text: "How much each pump really gives per second", page: "calibration-pumps", pic: "cl-pumps" },
+            { label: "Cross-checks with external instruments", text: "Sensors against an instrument you trust - in development", page: "calibration-cross-checks", pic: "cl-cross" },
+          ],
         },
         {
           title: "How the system keeps them current",
-          points: [
-            "Reminders by interval - \"probe calibration due\", \"manual tests due\" - in the maintenance list",
-            "A manual test that disagrees with its probe asks for a calibration with both numbers",
-            "Missing calibrations show as warnings and come first in the maintenance list",
-            "During a calibration the processes do not use what is being calibrated: no false alarms, no control on a probe in a buffer",
-            "On a simulated node the wizard also does the person's part in the model - the whole procedure can be tried in the demo",
+          text: [
+            "All of them are in one place: Service -> Calibration. A card for each shows whether it has been done, when, and whether it is time again; for a probe - who did it too.",
           ],
+          points: [
+            "It reminds you by itself. By default: pH every 30 days, EC 60, NO3 and NH4 14, oxygen 90. You can change the intervals",
+            "It doubts. If your drop test disagrees with the probe, the system shows both numbers and asks for a calibration",
+            "What has never been calibrated stands first in the maintenance list",
+            "While you calibrate, the processes don't use that probe: no false alarms",
+            "You can practise in the demo: on a simulated node the wizard does the person's part too",
+          ],
+          shot: { name: "aq-service-calibration", caption: "Service - Calibration: a card per calibration with its status and the last date" },
         },
       ],
     },
@@ -146,44 +152,60 @@ export const moreEn: AqMore = {
       slug: "calibration-probes",
       group: "calibration",
       title: "Probes: pH, EC, NO3, NH4, O2",
-      short: "A step-by-step wizard with reference solutions; a reading is taken when it is stable; offset and slope.",
-      lead: "Each probe has its own procedure - the reference points, the tolerance, what to do with the probe between them. The wizard leads through it and decides itself when a reading is stable.",
+      short: "The wizard leads you through the reference solutions and says itself when the reading is stable.",
+      lead: "A probe is checked in a solution whose value is known exactly. The wizard tells you what to do next, waits until the reading settles and works out the correction.",
       sections: [
         {
+          title: "Why two points",
+          text: [
+            "A probe can be wrong in two ways. Either it shows too much or too little by the same amount everywhere - that is the offset. Or the error grows along the scale - that is the slope.",
+            "One solution shows only the offset. Two solutions show both, so pH, NO3 and NH4 are calibrated at two points. For conductivity and oxygen one is enough.",
+          ],
+        },
+        {
           title: "The procedures",
-          points: [
-            "pH - glass electrode, two points: rinse with distilled water, pH 7.00 buffer (the offset), rinse, pH 4.01 buffer (the slope); stable within 0.02 pH",
-            "EC - conductivity cell, one point: 1413 µS/cm standard at about 25 °C; no air bubbles on the cell; within 5 µS/cm",
-            "NO3 - ion-selective electrode, two points: 10 then 100 mg/L, conditioned in the low standard first; within 0.6 mg/L",
-            "NH4 - ion-selective electrode, two points: 1 then 10 mg/L; do not touch the membrane; within 0.02 mg/L",
-            "O2 - one point in air: a dry membrane in water-saturated air = 100 %; within 1 %",
+          text: [
+            "Rinse the probe with distilled water before every solution. \"Stable\" is how far the readings may differ for the wizard to accept them.",
+          ],
+          partsGrid: "plain",
+          parts: [
+            { title: "pH - two points", text: ["A glass electrode. First the pH 7.00 buffer, then pH 4.01. Stable: within 0.02 pH."] },
+            { title: "EC - one point", text: ["A conductivity cell. The 1413 µS/cm standard at about 25 °C; no air bubbles on the cell. Stable: within 5 µS/cm."] },
+            { title: "NO3 - two points", text: ["An ion-selective electrode. Let it stand in the weak standard first; then 10 and 100 mg/L. Stable: within 0.6 mg/L."] },
+            { title: "NH4 - two points", text: ["An ion-selective electrode. 1, then 10 mg/L; don't touch the membrane. Stable: within 0.02 mg/L."] },
+            { title: "O2 - one point", text: ["In air, not in a solution: a dry membrane in air saturated with moisture is 100 %. Stable: within 1 %."] },
           ],
         },
         {
           title: "The wizard step by step",
           steps: [
-            "Open Service -> Calibration and press Calibrate on the probe's card - the intro says the points and what the process does meanwhile",
-            "Take the probe out of the tank and rinse it - Begin",
-            "Put it into the first solution - the live reading is polled every 2 seconds",
-            "When five readings in a row stay within the tolerance, the reading is stable - Record",
-            "The next solution, the same way",
-            "The summary: the offset, and the slope with two points - Save stores it with the date and the author",
+            "Open Service -> Calibration and press Calibrate on the probe's card. The wizard names the solutions and says what the system will do meanwhile.",
+            "Take the probe out of the tank, rinse it and press Begin.",
+            "Put it into the first solution. The reading refreshes every 2 seconds.",
+            "Wait. When five readings in a row agree, the reading is stable - press Record.",
+            "Do the same with the second solution.",
+            "Look at the correction and press Save. It is stored with the date and your name.",
           ],
           shot: { name: "aq-cal-ph", caption: "The pH wizard: two reference points; the process ignores the probe and keeps CO2 closed meanwhile" },
         },
         {
           title: "Meanwhile in the system",
+          text: [
+            "A probe in a buffer shows the buffer, not your tank. So the system doesn't listen to it until you finish - up to 30 minutes.",
+          ],
           points: [
-            "The process that owns the probe ignores it for the session (up to 30 minutes)",
-            "pH: the CO2 valve stays closed with the reason \"pH probe calibration\"",
-            "Water quality publishes no value - no zone alarms",
-            "Cancel or Save brings the probe back into control",
-            "The correction is kept for the node's firmware to apply at the source",
+            "While you calibrate pH, the CO2 valve stays closed, and the reason is on the screen",
+            "Water Quality shows no value, so no alarm goes off",
+            "Save or Cancel - and the probe is back at work",
+            "The correction is stored with the calibration; applying it in the node itself is the firmware's task",
           ],
         },
         {
           title: "Manual tests as a check",
-          text: ["A drop test (KH, pH, NO3, NH4 and others) is recorded with its date and author. When a test less than 6 hours old differs from its probe beyond a tolerance, the system asks for a calibration with both numbers - \"pH reads 6.8, test 7.1\"."],
+          text: [
+            "A drop test is a second opinion. Enter its result - KH, pH, NO3, NH4 or another - and the system keeps it with the date and your name.",
+            "If the test is under 6 hours old and differs noticeably from the probe, the system asks for a calibration and shows both numbers: \"pH reads 6.8, test 7.1\".",
+          ],
         },
       ],
     },
@@ -191,36 +213,38 @@ export const moreEn: AqMore = {
       slug: "calibration-flow",
       group: "calibration",
       title: "The flow curve",
-      short: "The circulation pump swept 0 - 100 % against the flow meter; one curve per filter path; the base of the flow control and the clogging.",
-      lead: "The flow curve says how many liters an hour the loop gives at every percent of the pump's power with clean filters. The flow control starts from it, and the bio-filter's clogging is measured against it.",
+      short: "In 3 minutes the pump runs from zero to full, and the system remembers what flow each percent of power gives.",
+      lead: "How many liters an hour does the pump give at 40 % of its power? It depends on your pipes, elbows and filters. The system measures it itself - and then knows how to hold the flow and when a filter is clogged.",
       sections: [
         {
+          title: "The procedure",
+          steps: [
+            "Clean the filters: the curve must show the clean loop.",
+            "Turn the bypass valve to the path you are calibrating.",
+            "Press Start. The pump stops until the water settles.",
+            "The pump runs from 0 to 100 %. You see the progress and can cancel.",
+            "The system stores the flow for every percent of power.",
+            "Is there an optional filter pack? Turn the valve, mark the pack as in line and start again: that path has a curve of its own.",
+          ],
+        },
+        {
           title: "Settings",
+          text: [
+            "The values are already filled in; most tanks need no change.",
+          ],
           points: [
-            "Sweep length - how long the sweep 0 - 100 % takes (3 minutes by default)",
-            "Flow meter lag - the pump's ramp plus the sensor's update interval (4 s by default): the readings are shifted by it",
-            "The filter path: the bio-filter alone, or with the optional pack in line - a curve each",
+            "Sweep length - how long the pump takes from 0 to 100 %: 3 minutes",
+            "Flow meter lag - how late the sensor shows the flow: 4 seconds. The readings are shifted by this time",
           ],
           shot: { name: "aq-cal-flow", caption: "Calibration - Flow curve: the sweep length, the meter's lag, a curve per filter path" },
         },
         {
-          title: "The procedure",
-          steps: [
-            "Clean the filters - the curve is the clean reference",
-            "Set the bypass valve for the path being calibrated",
-            "Start - the pump stops until the flow settles",
-            "The pump sweeps 0 - 100 %; the progress is shown, the run can be cancelled",
-            "The curve is stored: L/h for every 1 % of power",
-            "For the second path - turn the bypass valve, mark the pack in line, start again",
-          ],
-        },
-        {
           title: "What it gives",
           points: [
-            "The flow loop: feed-forward from the curve, then a slow correction - no hunting",
-            "Clogging = 1 - flow / curve(power) - a number per day and a trend to the next cleaning",
-            "The pump's real maximum - the flow gauge's scale",
-            "A calibration interrupted by a restart is cancelled - a half curve is never stored",
+            "A steady flow. The pump goes straight to the right power, then corrects itself gently and doesn't swing",
+            "Clogging in percent. If 1400 L/h flowed at this power through a clean filter and now it is 980, the filter is 30 % clogged. You see ahead when to clean it",
+            "The pump's real maximum - not the one on the box",
+            "No half curves. If the system restarts during the calibration, it is cancelled, and you are told to start again",
           ],
         },
       ],
@@ -229,27 +253,34 @@ export const moreEn: AqMore = {
       slug: "calibration-bottles",
       group: "calibration",
       title: "Fertilizer bottle levels",
-      short: "Empty bottles, then a set portion poured in step by step - a non-linear table per bottle, in ml.",
-      lead: "A level sensor gives a raw number, and a bottle is rarely a perfect cylinder. The calibration turns the raw number into milliliters for each bottle, point by point.",
+      short: "You add portion after portion, and the system learns how many milliliters are behind each height.",
+      lead: "The sensor in a bottle measures height, and you need milliliters. So you fill the bottle in equal portions, and the system remembers the level after each one.",
       sections: [
+        {
+          title: "Why the height is not enough",
+          text: [
+            "A bottle is rarely an even cylinder. Where it narrows, the same portion raises the level higher.",
+            "So the system doesn't work the volume out by a formula. It keeps a table for each bottle: this height - this many milliliters.",
+          ],
+        },
         {
           title: "The procedure",
           steps: [
-            "Choose the channels to calibrate - several bottles go in one run",
-            "Set the portion (50 ml by default)",
-            "Empty the chosen bottles - \"Bottles are empty - start\": the empty point is stored",
-            "Pour one portion into each bottle and record - again and again, up to full",
-            "Finish - each bottle has its own table, interpolated between the points",
+            "Choose the bottles - several can go at once.",
+            "Set the portion: 50 ml by default.",
+            "Empty the bottles and press \"Bottles are empty - start\". That is the first point.",
+            "Pour one portion into each bottle and record it. Repeat until they are full.",
+            "Finish. Between the points the system works the volume out itself.",
           ],
           shot: { name: "aq-cal-levels", caption: "Calibration - Bottle levels: channels, the portion, the empty point first" },
         },
         {
           title: "What it gives",
           points: [
-            "Each bottle's content in ml; days left by the daily norm; a reserve warning",
-            "The daily check: the level's drop since the last refill against the ml dosed - beyond 5 % a warning, beyond 10 % an error",
-            "A refill is recognized by itself - the level jumps up",
-            "Checked in simulation: a 5-point table read 1996 ml in a 2000 ml bottle",
+            "The milliliters in every bottle, how many days they will last, and a warning in good time",
+            "A check every day: did the level drop by as much as the pump gave? A difference over 5 % is a warning, over 10 % an error",
+            "You refill a bottle, and the system notices it itself: the level has jumped up",
+            "Checked in simulation: with a table of five points a 2000 ml bottle read 1996 ml",
           ],
         },
       ],
@@ -258,26 +289,33 @@ export const moreEn: AqMore = {
       slug: "calibration-pumps",
       group: "calibration",
       title: "Dosing pumps",
-      short: "Full bottles pumped empty in pulses - the real rate of each pump, ml/s.",
-      lead: "A peristaltic pump's rate depends on its tube, its age and its voltage. The system measures it with the bottle's own level sensor - no measuring cylinder needed.",
+      short: "The system pumps a full bottle empty and works out each pump's real rate.",
+      lead: "A dose is time: the pump runs for so many seconds and gives so many milliliters. For the dose to be exact, the system must know how much this very pump gives per second. It finds out with the bottle's level sensor - no measuring cylinder needed.",
       sections: [
+        {
+          title: "Why measure every pump",
+          text: [
+            "A dosing pump pushes the liquid by squeezing a soft tube. The tube wears, and the pump gives less and less.",
+            "The voltage matters too. So two identical pumps can dose differently, and one pump - differently in a year.",
+          ],
+        },
         {
           title: "The procedure",
           steps: [
-            "Calibrate the bottle levels first - the pump's calibration reads them",
-            "Choose the channels; set the pulse (30 s) and the pause (10 s)",
-            "Fill the chosen bottles to 100 % - with water: it is pumped into the tank",
-            "\"Bottles are full - start\": the pumps run in pulses until each bottle's sensor shows it empty",
-            "The rate = the bottle's volume / the effective pumping time; stored per pump",
+            "Calibrate the bottle levels first: the pump is measured by them.",
+            "Choose the pumps. By default they run for 30 seconds and rest for 10.",
+            "Fill the bottles to the top - with water, not fertilizer: all of it goes into the tank.",
+            "Press \"Bottles are full - start\". The pumps work until the sensors show the bottles empty.",
+            "The system divides the bottle's volume by the pumping time and stores the rate of each pump.",
           ],
           shot: { name: "aq-cal-pumps", caption: "Calibration - Dosing pumps: pulses and pauses until each bottle is empty; level calibration recommended first" },
         },
         {
           title: "What it gives",
           points: [
-            "Each dose is one timed window: the ml of the norm divided by the pump's real rate",
-            "In simulation, measured within 1 % of the truth on five channels at once",
-            "Calibration pumping is never counted as dosed",
+            "Exact doses: the milliliters you set are divided by the pump's real rate - that is how long it will run",
+            "In simulation the error stayed within 1 % on five pumps at once",
+            "The water pumped during a calibration is not counted as a dose",
           ],
         },
       ],
@@ -286,27 +324,34 @@ export const moreEn: AqMore = {
       slug: "calibration-cross-checks",
       group: "calibration",
       title: "Cross-checks with external instruments",
-      short: "The supply pressure, the water meter, the temperatures, the CO2 line, the light's power sensors - against a trusted instrument.",
-      lead: "Some sensors have no reference solution - but there is usually a trusted instrument next to them. A cross-check compares the sensor with it and stores a correction, the same way a probe calibration does.",
+      short: "How to check the sensors that have no reference solution: pressure, water meter, temperature, CO2, light.",
+      lead: "There is no reference solution for pressure or power. But an instrument you trust is often right beside: a manometer, a thermometer, the building's water meter. Compare them - and you will know whether to believe the sensor.",
       sections: [
         {
           title: "What is cross-checked",
-          points: [
-            "Supply pressure - against the manometer of the building's water supply or the filter's own gauge: an offset",
-            "The fresh-water meter - against the building's water meter or a measured vessel filled through it: a factor",
-            "Water and room temperatures - against a reference thermometer: an offset",
-            "The CO2 cylinder's pressure - against the regulator's high-pressure gauge",
-            "The bubble counter - against bubbles counted by eye for a minute",
-            "The light's power sensors - against a wattmeter on the channel",
-            "The level switches - lifting the float: the alarm path checked from the sensor to the stop",
+          text: [
+            "The correction is either an offset - add or subtract the same number - or a factor to multiply by.",
+          ],
+          partsGrid: "plain",
+          parts: [
+            { title: "Supply pressure", text: ["With the manometer of the building's water supply or of the filter. An offset."] },
+            { title: "Fresh-water meter", text: ["With the building's meter or a vessel of a known volume. A factor."] },
+            { title: "Water and room temperature", text: ["With a reference thermometer. An offset."] },
+            { title: "CO2 cylinder pressure", text: ["With the regulator's high-pressure gauge."] },
+            { title: "Bubble counter", text: ["Count the bubbles yourself for a minute."] },
+            { title: "The light's power", text: ["With a wattmeter on the channel."] },
+            { title: "Level switches", text: ["Lift the float by hand: the alarm must go all the way, up to stopping the water."] },
           ],
         },
         {
           title: "The procedure",
+          text: [
+            "The Calibration tab can't do this yet: we are working on it. For now the comparison is made by hand, and this is how it will work in the system:",
+          ],
           steps: [
-            "Read the trusted instrument and the sensor at the same moment - the system shows the sensor's live value",
-            "Enter the instrument's value - for a meter: the volume of the vessel or the meter's difference",
-            "The correction is stored with the date and the author; the reminders follow its interval",
+            "Read the instrument and the sensor at the same moment.",
+            "Enter the instrument's value. For a meter - the volume of the vessel or the difference of its readings.",
+            "The system will store the correction with the date and your name and remind you about the next check.",
           ],
         },
       ],
@@ -314,13 +359,6 @@ export const moreEn: AqMore = {
   ],
 
   extra: {
-    circulation: [
-      {
-        title: "In the interface",
-        text: ["The Filtration card in Service -> Control shows the live flow and what holds the service - \"Flow not calibrated - run the flow calibration\" until the curve exists."],
-        shot: { name: "aq-service-control", caption: "Service - Control: a card per service with its value, state and switches" },
-      },
-    ],
     filtration: [
       {
         title: "In the interface",
@@ -348,19 +386,6 @@ export const moreEn: AqMore = {
           "Service -> System: the emergency O2 threshold that forces aeration on",
         ],
         shot: { name: "aq-settings-schedules", caption: "Service - Settings - Schedules: every service's schedule in one table" },
-      },
-    ],
-    "water-change": [
-      {
-        title: "Setting it up",
-        steps: [
-          "Service -> Dosing -> Water exchange: the daily exchange in % of the volume (e.g. 10 % of 800 L - 4 doses of 20 L)",
-          "The minimum supply pressure - below it a dose is skipped",
-          "The expected flow, L/min - it sets the dose's time limit (twice the expected time)",
-          "Service -> Settings -> Schedules: the dose times",
-          "Service -> Settings -> Parameters: the cartridges' warning and error thresholds",
-        ],
-        shot: { name: "aq-service-dosing", caption: "Service - Dosing: the water exchange and the fertilizers' daily norms" },
       },
     ],
     co2: [
@@ -395,30 +420,11 @@ export const moreEn: AqMore = {
         shot: { name: "aq-service-calibration", caption: "Service - Calibration: the probes, the flow curve, the bottles and the pumps" },
       },
     ],
-    uv: [
-      {
-        title: "Setting it up",
-        text: ["The UV's window is one row of Service -> Settings -> Schedules; the lamp's resource is entered when it is replaced, from the maintenance list."],
-        shot: { name: "aq-settings-schedules", caption: "Service - Settings - Schedules: UV sterilizing among the other services" },
-      },
-    ],
     light: [
       {
         title: "In the interface",
         text: ["The whole setup - from the fixture's channels to the daily Wh - is the light setup guide."],
         shot: { name: "aq-light-control", caption: "Main Light - Control: AUTO, the day's Wh, peak and power now, the day's chart" },
-      },
-    ],
-    safety: [
-      {
-        title: "In the interface",
-        text: ["Service -> System is the matrix: a row per condition with its threshold, a column per service, a cell - Stop, Force on or Error. Service -> Settings -> Messages sets each value's and each rule's warning and error levels."],
-        shot: { name: "aq-service-system", caption: "Service - System - Safety: conditions with thresholds against every service" },
-      },
-      {
-        title: "Message levels",
-        text: [],
-        shot: { name: "aq-settings-messages", caption: "Service - Settings - Messages: the warning and error level of every value and every safety rule" },
       },
     ],
     maintenance: [

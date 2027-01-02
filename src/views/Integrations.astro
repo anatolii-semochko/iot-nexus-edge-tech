@@ -11,7 +11,16 @@ import { localizePath, type Locale } from "../i18n/config";
 import { integrations } from "../i18n/integrations";
 import type { CapStatus } from "../i18n/capabilities";
 import { demoLink } from "../lib/demo";
-import servicesPic from "../assets/pictures/integrations-hub-3d.png";
+import heroPic from "../assets/pictures/integrations-hub-3d.png";
+import servicesPic from "../assets/pictures/learning/forecast.webp";
+import businessPic from "../assets/pictures/int-business.webp";
+import outsidePic from "../assets/pictures/architectures/ms-scada.png";
+import peoplePic from "../assets/pictures/security/sec-rights.png";
+import mcpPic from "../assets/pictures/architectures/sup-agents.png";
+import installPic from "../assets/pictures/home/packages.webp";
+import setupPic from "../assets/pictures/ai-control/person.webp";
+import controlPic from "../assets/pictures/ai-control/sees.webp";
+import upkeepPic from "../assets/pictures/learning/notes.webp";
 import notifyPic from "../assets/pictures/integrations-notify-3d.png";
 import aiPic from "../assets/pictures/home-industries-3d.png";
 
@@ -21,15 +30,19 @@ interface Props {
 const { locale } = Astro.props;
 const c = integrations(locale);
 const go = (to: string) => localizePath(to, locale);
+const STAGES = [installPic, setupPic, controlPic, upkeepPic];
 const STATUSES: CapStatus[] = ["live", "possible", "planned"];
 ---
-<Site locale={locale} path="/integrations/" title={c.title} description={c.description} ogImage={servicesPic}>
+<Site locale={locale} path="/integrations/" title={c.title} description={c.description} ogImage={heroPic}>
   <section class="dark page-hero">
-    <div class="wrap hero">
-      <div class="eyebrow">{c.eyebrow}</div>
-      <h1>{c.slogan}</h1>
-      <p class="lead">{c.lead}</p>
-      <ul class="legend">{STATUSES.map((s) => <li><span class={`badge ${s}`}>{c.status[s]}</span></li>)}</ul>
+    <div class="wrap title-row">
+      <div class="hero-text">
+        <div class="eyebrow">{c.eyebrow}</div>
+        <h1>{c.slogan}</h1>
+        <p class="lead">{c.lead}</p>
+        <ul class="legend">{STATUSES.map((s) => <li><span class={`badge ${s}`}>{c.status[s]}</span></li>)}</ul>
+      </div>
+      <Image src={heroPic} alt={c.heroAlt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" fetchpriority="high" />
     </div>
   </section>
 
@@ -47,37 +60,46 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
 
   <section id="systems" class="blueprint section top">
     <div class="wrap stack">
-      <div class="head">
-        <div class="eyebrow">{c.systems.eyebrow}</div>
-        <h2>{c.systems.title}</h2>
-        <p class="lead">{c.systems.lead}</p>
+      <div class="split flip">
+        <div class="split-text">
+          <div class="eyebrow">{c.systems.eyebrow}</div>
+          <h2>{c.systems.title}</h2>
+          <p class="lead">{c.systems.lead}</p>
+          <ClaimRows items={c.systems.items} status={c.status} locale={locale} />
+        </div>
+        <Image src={businessPic} alt={c.systems.alt} widths={[440, 880]} sizes="(max-width: 900px) 90vw, 460px" class="pic side-pic" />
       </div>
-      <ClaimRows items={c.systems.items} status={c.status} locale={locale} wide />
       <LinkBlocks locale={locale} keys={["dataflow", "protocols", "architectures"]} />
     </div>
   </section>
 
   <section id="external" class="section top">
     <div class="wrap stack">
-      <div class="head">
-        <div class="eyebrow">{c.external.eyebrow}</div>
-        <h2>{c.external.title}</h2>
-        <p class="lead">{c.external.lead}</p>
+      <div class="split">
+        <div class="split-text">
+          <div class="eyebrow">{c.external.eyebrow}</div>
+          <h2>{c.external.title}</h2>
+          <p class="lead">{c.external.lead}</p>
+          <ClaimRows items={c.external.items} status={c.status} locale={locale} />
+          <a class="link-more" href="#mcp">{c.mcp.title}</a>
+        </div>
+        <Image src={outsidePic} alt={c.external.alt} widths={[440, 880]} sizes="(max-width: 900px) 90vw, 460px" class="pic side-pic" />
       </div>
-      <ClaimRows items={c.external.items} status={c.status} locale={locale} wide />
-      <a class="link-more" href="#mcp">MCP</a>
     </div>
   </section>
 
   <section id="people" class="blueprint section top">
     <div class="wrap stack">
-      <div class="head">
-        <div class="eyebrow">{c.people.eyebrow}</div>
-        <h2>{c.people.title}</h2>
-        <p class="lead">{c.people.lead}</p>
+      <div class="split flip">
+        <div class="split-text">
+          <div class="eyebrow">{c.people.eyebrow}</div>
+          <h2>{c.people.title}</h2>
+          <p class="lead">{c.people.lead}</p>
+          <ClaimRows items={c.people.items} status={c.status} locale={locale} />
+          <a class="link-more" href={go("/docs/getting-started/roles/")}>{c.people.more}</a>
+        </div>
+        <Image src={peoplePic} alt={c.people.alt} widths={[440, 880]} sizes="(max-width: 900px) 90vw, 460px" class="pic side-pic" />
       </div>
-      <ClaimRows items={c.people.items} status={c.status} locale={locale} wide />
-      <a class="link-more" href={go("/docs/getting-started/roles/")}>{c.people.more}</a>
     </div>
   </section>
 
@@ -116,19 +138,22 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         <Image src={aiPic} alt={c.ai.alt} widths={[440, 880]} sizes="(max-width: 900px) 90vw, 460px" class="pic side-pic" />
       </div>
       <div class="grid-cards stages">
-        {c.ai.stages.map((x) => <div class="card"><div class="tag">{x.tag}</div><h3>{x.title}</h3><p>{x.text}</p></div>)}
+        {c.ai.stages.map((x, k) => <div class="card"><Image src={STAGES[k]!} alt={x.alt} widths={[280, 560]} sizes="(max-width: 600px) 84vw, 270px" class="card-pic" /><div class="tag">{x.tag}</div><h3>{x.title}</h3><p>{x.text}</p></div>)}
       </div>
     </div>
   </section>
 
   <section id="mcp" class="section top">
     <div class="wrap">
-      <div class="mcp">
-        <div class="eyebrow">{c.mcp.eyebrow}</div>
-        <h2>{c.mcp.title}</h2>
-        <p class="lead">{c.mcp.text}</p>
-        <ul class="points">{c.mcp.points.map((p) => <li>{p}</li>)}</ul>
-        <a class="link-more" href={go("/docs/ai/connections/")}>{c.mcp.more}</a>
+      <div class="mcp split">
+        <div class="split-text">
+          <div class="eyebrow">{c.mcp.eyebrow}</div>
+          <h2>{c.mcp.title}</h2>
+          <p class="lead">{c.mcp.text}</p>
+          <ul class="points">{c.mcp.points.map((p) => <li>{p}</li>)}</ul>
+          <a class="link-more" href={go("/docs/ai/connections/")}>{c.mcp.more}</a>
+        </div>
+        <Image src={mcpPic} alt={c.mcp.alt} widths={[440, 880]} sizes="(max-width: 900px) 90vw, 420px" class="pic side-pic" />
       </div>
     </div>
   </section>
@@ -149,19 +174,18 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
 
 <style>
   .page-hero { padding: 64px 0; }
-  .hero { display: flex; flex-direction: column; gap: 16px; }
   .legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 0; padding: 0; list-style: none; }
   .top { border-top: 1px solid var(--line); }
   .stack { display: flex; flex-direction: column; gap: 32px; }
   .head { display: flex; flex-direction: column; gap: 12px; }
   .head h2, .split-text h2 { margin: 0; }
-  .split { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  .split { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
   .notify-head { align-items: center; }
   .split.flip { flex-direction: row-reverse; }
   .split-text { flex: 1 1 460px; display: flex; flex-direction: column; gap: 14px; }
   :global(.pic) { display: block; width: 100%; height: auto; border-radius: var(--radius); }
-  :global(.side-pic) { flex: 0 1 460px; max-width: 460px; position: sticky; top: 24px; }
-  @media (max-width: 900px) { :global(.side-pic) { position: static; } }
+  :global(.side-pic) { flex: 0 1 460px; max-width: 460px; }
+  @media (max-width: 900px) { .split.flip { flex-direction: row; } }
   .badge { flex: 0 0 auto; min-width: 74px; text-align: center; font-family: var(--mono); font-size: 12px; padding: 1px 8px; border-radius: 6px; border: 1px solid; }
   .badge.live { color: var(--cyan-on-light); border-color: var(--cyan-on-light); }
   .badge.possible { color: var(--amber-on-light); border-color: var(--amber-on-light); }
@@ -199,8 +223,9 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
   .stages { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   @media (max-width: 1100px) { .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 600px) { .stages { grid-template-columns: 1fr; } }
+  .stages :global(.card-pic) { display: block; width: 100%; height: 150px; object-fit: contain; margin-bottom: 8px; }
   .stages .card p { -webkit-line-clamp: unset; overflow: visible; display: block; }
-  .mcp { display: flex; flex-direction: column; gap: 14px; padding: 28px 32px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: var(--radius); }
+  .mcp { padding: 28px 32px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: var(--radius); }
   .mcp h2, .mcp p { margin: 0; }
   @media (max-width: 600px) { .mcp { padding: 22px 18px; } }
 </style>

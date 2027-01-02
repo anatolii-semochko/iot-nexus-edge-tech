@@ -113,7 +113,7 @@ export const es: FastContent = {
   },
   computer: {
     eyebrow: "Medido",
-    title: "Con qué regularidad trabaja un Linux normal",
+    title: "Un Linux normal llega a tiempo, casi siempre",
     lead: "Pusimos en marcha un bucle sencillo junto a la demo en un portátil y anotamos cuánto se retrasaba cada vuelta.",
     cols: ["Bucle", "Normalmente", "99 de cada 100 vueltas", "La peor"],
     loop: "cada {ms} ms",

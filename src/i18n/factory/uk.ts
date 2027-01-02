@@ -45,7 +45,7 @@ export const calc: CalcLabels = {
   },
   capex: {
     bathSensors: "Датчики температури й рівня (на ванну)",
-    hoistAutomation: "Автоматика автооператора (на лінію)",
+    hoistAutomation: "Автоматика крана (на лінію)",
     rectifierInterface: "Інтерфейс випрямляча (на лінію)",
     coatingGauge: "Товщиномір з передачею даних (на лінію)",
     cncConnection: "Підключення верстата ЧПК",
@@ -56,7 +56,7 @@ export const calc: CalcLabels = {
     tankLevels: "Датчики рівня ємностей хімії",
     diConductivity: "Датчик провідності DI-води",
     utilityMeters: "Лічильники енергії, датчики компресора й чилера",
-    edgeServer: "Сервер на краю й налаштування Rasbora",
+    edgeServer: "Сервер у цеху й налаштування Rasbora",
   },
   cols: {
     operation: "Операція",

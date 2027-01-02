@@ -123,91 +123,81 @@ export const articlesEn: AqDirection[] = [
     slug: "rain",
     group: "article",
     title: "Rain instead of an air pump",
-    short: "Surface spray aeration: drops falling on the water bring oxygen in more quietly and naturally than bubbles. How rain works, what to watch in a planted tank, and how Rasbora will run the rain and the lightning.",
-    lead: "Every aquarium needs a moving surface: the water breathes through it. Usually an air pump does the job. Rain - surface spray aeration - does the same more quietly, more naturally and more beautifully. In Rasbora the rain and the lightning are built into the light system and the aquarium panel; we are finishing the control logic now.",
+    short: "Drops falling on the water bring oxygen in more quietly and naturally than bubbles. How rain works, why it belongs to the night and how Rasbora will run it.",
+    lead: "An aquarium breathes through its surface, so the surface has to move. Usually an air pump sees to that. Rain does the same, only quieter, more naturally and more beautifully. Rasbora already has a place for rain and lightning; the control is still in development.",
     sections: [
       {
         title: "Why the surface must move",
         text: [
-          "Oxygen enters the water, and surplus carbon dioxide leaves it, through the surface. The more the surface moves, the faster the gas exchange - both ways: the water takes up oxygen faster and gives off CO2 faster.",
-          "An air pump does it with bubbles: they rise, break the surface and stir the water. But bubbles gurgle, the compressor hums, and in a planted tank an air pump drives out by day the CO2 the owner pays to give the plants.",
+          "Oxygen enters the water through the surface, and surplus carbon dioxide leaves the same way. The livelier the surface, the faster both of them go.",
+          "An air pump does it with bubbles: they rise, break the surface and stir the water. But bubbles gurgle and the compressor hums. In a planted tank there is one more drawback: by day the air pump drives out the CO2 you buy for the plants.",
         ],
       },
       {
         title: "How rain works",
         text: [
-          "A rain system is a spray bar: a tube with a row of holes above the water. Water from the filter's outlet or a pump of its own leaves the holes in jets, the drops fall on the water, break the surface and draw air into it - with no compressor.",
-          "The bar's height and the holes' direction decide how strong the rain is: high above the water - real rain, strong aeration and the sound of drops; just over the surface - a light ripple; jets at the glass - the water dies against it and hardly moves the surface. Under the water the same bar gives only an even current, no aeration.",
+          "A spray bar - a tube with a row of holes - lies above the water. The filter or a pump of its own feeds it. The drops fall, break the surface and take air in with them. No compressor is needed.",
+          "The height of the bar and the direction of the holes set how hard it rains. High above the water it is real rain: plenty of oxygen and the sound of drops. Just over the surface it is a light ripple. Aim the jets at the glass and the water dies against it, hardly moving the surface. Under water the same bar gives only an even current.",
         ],
         points: [
-          "Oxygen with no compressor and no bubbles in the water column",
-          "The film on the surface (protein, bacterial) breaks - the water breathes freely",
-          "The steady sound of rain - calmer than any background noise",
-          "Familiar to the inhabitants: many aquarium fish come from tropical rivers where the rains set the rhythm of life",
+          "Oxygen without a compressor and without bubbles in the water",
+          "The film of protein and bacteria on the surface breaks, and the water breathes freely",
+          "Rain sounds steady - calmer than a humming compressor",
+          "Fish know it: many come from tropical rivers where the rains set the rhythm of life",
+        ],
+      },
+      {
+        title: "Night is the time for rain",
+        text: [
+          "At night there is no light, so the plants make no oxygen. Everyone gives off carbon dioxide: the fish, the plants, the bacteria in the filter. The CO2 feed is off, so it can pour. The rain drives out the surplus and brings oxygen in exactly when there is least of it.",
+          "By day rain is a light shower of a few minutes under a cloudy sky. A longer, harder one would wash out the CO2 being fed to the plants.",
+          "CO2 stays steady only when the surface moves the same way every day. So the rain follows a schedule tied to the light day, not a whim.",
+        ],
+        points: [
+          "Splashes and evaporation: you top up more often, and the lid collects condensation",
+          "Choose a quiet pump and find the bar's height by ear",
+          "Heavy rain is not for fish that like still water",
         ],
       },
       {
         title: "The rainy season - honestly",
         text: [
-          "Aquarists have long imitated the rainy season to bring fish to spawn: first a \"dry season\" with a lower water level, then several days of changes with cooler (1-2 °C) soft water. A spray bar raining during those changes is part of the imitation.",
-          "But experienced keepers agree: the fish answer the change of temperature and chemistry first, not the drops themselves. And species differ - check each against its native habitat. Rain is a fine addition here, not a magic button.",
+          "To bring fish to spawn, aquarists have long staged a rainy season for them. First a \"dry season\" with a lower water level. Then several days of changes with soft water, 1-2 °C cooler. Rain from the bar completes the picture.",
+          "But experienced keepers agree that fish answer the change in temperature and water chemistry, not the drops themselves. And species differ: check how each one lives in the wild. Rain is a fine addition here, not a magic button.",
         ],
       },
       {
-        title: "Best at night",
+        title: "Rain in Rasbora",
         text: [
-          "The main rule of rain in an aquarium: the real rain at night, by day only short light showers.",
-          "At night there is no light, photosynthesis stops, and everything gives off carbon dioxide: the fish, the plants, the filter's bacteria. The CO2 feed is off, so the night rain actively drives out that surplus and brings oxygen in exactly when the tank has least of it. The water meets the morning with steady oxygen and no surplus CO2.",
-          "By day the rain is a short light shower of a few minutes: beautiful, with cloudy light, but not long enough to wash out the CO2 fed to the plants.",
-        ],
-      },
-      {
-        title: "Careful: rain and CO2",
-        text: [
-          "In a CO2-injected planted tank strong aeration by day washes out the carbon dioxide fed to the plants. So by day the rain is short or light, and the main work is at night: CO2 is off, the plants breathe oxygen too, and the rain drives out the rest of the carbon dioxide and lifts the oxygen until morning.",
-          "Steadiness matters as well: stable CO2 needs a steadily moving surface. So the rain follows a schedule tied to the light day rather than switching on and off at random.",
-        ],
-        points: [
-          "Splashes and evaporation - topping up more often, condensation on the lid",
-          "The rain pump's noise - a quiet pump and the right height of the bar",
-          "Strong rain over calm zones - not for fish that like still water",
-        ],
-      },
-      {
-        title: "Rain in Rasbora - as designed",
-        text: [
-          "The rain and the lightning are part of the system from the start. The indicators are already on the aquarium panel: the cloud, the rain and the lightning. The settings live in the light templates: a period of the day with a rainy or stormy template (\"Rainy Day\", \"Thunderstorm\") can switch on the rain and the storm along with its spectrum. We are finishing the control logic now.",
-          "A pump of its own will run the rain, with levels - from a drizzle to a downpour, each level its own pump power. The level comes from the light template or a schedule, so a cloudy siesta by day can bring a light drizzle and the night a steady rain that drives out CO2 and adds oxygen.",
-          "The rain can follow the rain outside too: when the weather node's rain sensor sees rain, the system switches to the rain spectrum template (\"Rainy Day\" by default), starts a short light shower and, if there is a storm outside, the lightning. The tank lives with the weather behind the window.",
+          "The light template will run the rain. Put \"Rainy Day\" or \"Thunderstorm\" on the middle of the day, and the rain comes on together with the spectrum.",
+          "A pump of its own will make the rain, in levels from a drizzle to a downpour. The template or a schedule sets the level: a light drizzle in a cloudy siesta, a steady rain at night.",
+          "The tank can also follow the weather outside. The weather node's sensor sees rain, and the system switches to \"Rainy Day\" and starts a short light shower. If there is a storm outside, lightning comes too.",
         ],
         links: [{ label: "Siesta: a light day with a break", page: "siesta" }],
       },
       {
         title: "Lightning - two ways",
         points: [
-          "By the template: \"Thunderstorm\" gives short flashes of the white channels in the cloudy light; their frequency and brightness - the template's parameters",
-          "By the real weather: the weather node has a light sensor; short flashes on it - a storm outside - are repeated in the tank, so the tank's storm matches the one behind the window",
-          "Now: the \"Thunderstorm\" spectrum without flashes; for the sync the weather node is to read its light sensor more often, to catch a flash",
+          "By the template. \"Thunderstorm\" gives short flashes of the white channels in a cloudy light. You set how often and how bright.",
+          "By a real storm. The weather node's light sensor catches a flash outside, and the system repeats it in the tank.",
         ],
+        text: ["For now \"Thunderstorm\" is only a stormy light, without flashes. And to keep up with real lightning, the weather node has to read its light sensor more often."],
       },
       {
         title: "The air pump stays - as a reserve",
         points: [
-          "An addition - when the rain isn't enough: warm water holds less oxygen in a heat wave, and a crowded tank uses it up fast",
-          "An emergency - when the rain pump stops or the oxygen falls: the system switches the air pump on by itself and tells the owner",
-          "The aeration service with its schedule and safe states already exists in Rasbora - rain will be one more output beside it",
+          "When the rain isn't enough. In a heat wave warm water holds less oxygen, and a crowded tank uses it up fast.",
+          "When something breaks. If the rain pump stops or the oxygen falls, the system switches the air pump on by itself and tells you.",
         ],
+        text: ["The aeration service with its schedule and safe states already works. Rain will be one more helper for it."],
         links: [{ label: "The aeration service", page: "aeration" }],
       },
       {
         title: "What is there and what comes next",
-        points: [
-          "There: the aeration service with schedules, protection and messages",
-          "There: the spectrum templates \"Overcast\", \"Rainy Day\", \"Thunderstorm\" for the day's cloudy and rainy periods",
-          "There: the indicators on the aquarium panel - the cloud, the rain, the lightning",
-          "There: the weather node with its light sensor, wind and rain",
-          "In development: the rain pump with levels, switched by the light templates, a schedule or the rain outside",
-          "In development: lightning flashes in the templates and the sync with a storm outside through the weather node",
+        partsGrid: "plain",
+        parts: [
+          { title: "Already there", points: ["The aeration service: schedule, protection, messages", "The light templates \"Overcast\", \"Rainy Day\", \"Thunderstorm\"", "The cloud, the rain and the lightning on the aquarium's panel", "The weather node: light, wind, rain"] },
+          { title: "In development", points: ["The rain pump with levels: by a light template, a schedule or the rain outside", "Lightning flashes in the templates", "Lightning together with the storm outside"] },
         ],
       },
     ],

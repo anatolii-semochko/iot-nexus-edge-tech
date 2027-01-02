@@ -4,12 +4,14 @@
   .presets { display: flex; flex-wrap: wrap; gap: 8px; }
   .presets button { min-height: 44px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: inherit; font: inherit; cursor: pointer; }
   .presets button[aria-pressed="true"] { background: var(--ink); color: var(--text-on-dark); border-color: var(--ink); }
-  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
   fieldset { min-width: 0; margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
-  legend { padding: 0 6px; font-weight: 700; }
+  /* floated - inside the card as its heading; a plain legend sits on the border */
+  legend { float: left; width: 100%; padding: 0; font-size: 18px; font-weight: 700; }
   label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); }
   label[hidden] { display: none; }
   input, select { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--text); font: inherit; font-size: 16px; }
+  select { padding-right: 30px; text-overflow: ellipsis; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(-45deg, transparent 50%, var(--muted) 50%); background-position: right 16px center, right 11px center; background-size: 5px 5px; background-repeat: no-repeat; }
   .sum { margin: auto 0 0; padding-top: 6px; font-size: 15px; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
   .tile { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); display: flex; flex-direction: column; gap: 4px; }

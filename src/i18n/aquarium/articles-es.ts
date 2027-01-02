@@ -123,91 +123,81 @@ export const articlesEs: AqDirection[] = [
     slug: "rain",
     group: "article",
     title: "Lluvia en lugar de bomba de aire",
-    short: "Aireación por lluvia sobre la superficie: las gotas que caen al agua meten oxígeno de forma más silenciosa y natural que las burbujas. Cómo funciona la lluvia, qué vigilar en un acuario plantado y cómo Rasbora gestionará la lluvia y los relámpagos.",
-    lead: "Todo acuario necesita una superficie en movimiento: el agua respira a través de ella. Normalmente lo hace una bomba de aire. La lluvia - la aireación por pulverización de la superficie - hace lo mismo con menos ruido, de forma más natural y más bonita. En Rasbora la lluvia y los relámpagos están integrados en el sistema de luz y en el panel del acuario; ahora terminamos la lógica de control.",
+    short: "Las gotas que caen al agua la oxigenan con menos ruido y más naturalidad que las burbujas. Cómo funciona la lluvia, por qué es cosa de la noche y cómo la manejará Rasbora.",
+    lead: "Un acuario respira por la superficie del agua, así que esta tiene que moverse. Normalmente se encarga una bomba de aire. La lluvia hace lo mismo, pero con menos ruido, más naturalidad y más belleza. Rasbora ya tiene un sitio para la lluvia y los relámpagos; su control aún está en desarrollo.",
     sections: [
       {
         title: "Por qué debe moverse la superficie",
         text: [
-          "El oxígeno entra en el agua por la superficie, y el dióxido de carbono sobrante sale por ella. Cuanto más se mueve la superficie, más rápido es el intercambio de gases - en ambos sentidos: el agua toma oxígeno más deprisa y suelta CO2 más deprisa.",
-          "Una bomba de aire lo consigue con burbujas: suben, rompen la superficie y remueven el agua. Pero las burbujas borbotean, el compresor zumba y, en un acuario plantado, una bomba de aire expulsa de día el CO2 que el propietario paga para dárselo a las plantas.",
+          "Por la superficie entra el oxígeno y sale el dióxido de carbono que sobra. Cuanto más viva está, más rápido ocurre lo uno y lo otro.",
+          "La bomba de aire lo consigue con burbujas: suben, rompen la superficie y remueven el agua. Pero las burbujas borbotean y el compresor zumba. En un acuario plantado hay otra pega: de día la bomba de aire expulsa el CO2 que usted compra para las plantas.",
         ],
       },
       {
         title: "Cómo funciona la lluvia",
         text: [
-          "Un sistema de lluvia es una flauta: un tubo con una fila de agujeros sobre el agua. El agua de la salida del filtro o de una bomba propia sale por los agujeros en chorros, las gotas caen al agua, rompen la superficie y arrastran aire hacia dentro - sin compresor.",
-          "La altura de la flauta y la dirección de los agujeros deciden la fuerza de la lluvia: muy por encima del agua, lluvia de verdad, aireación fuerte y el sonido de las gotas; justo sobre la superficie, una ligera ondulación; chorros contra el cristal, el agua muere en él y apenas mueve la superficie. Bajo el agua, la misma flauta da solo una corriente uniforme, sin aireación.",
+          "Sobre el agua hay una «flauta»: un tubo con una fila de agujeros. La alimenta el filtro o una bomba propia. Las gotas caen, rompen la superficie y arrastran aire hacia dentro. No hace falta compresor.",
+          "La altura del tubo y la dirección de los agujeros deciden cuánto llueve. Muy por encima del agua es lluvia de verdad: mucho oxígeno y el sonido de las gotas. Justo sobre la superficie, apenas unas ondas. Si los chorros apuntan al cristal, el agua muere en él y casi no mueve la superficie. Y bajo el agua, el mismo tubo solo da una corriente uniforme.",
         ],
         points: [
-          "Oxígeno sin compresor y sin burbujas en la columna de agua",
-          "La película de la superficie (proteínas, bacterias) se rompe - el agua respira libremente",
-          "El sonido constante de la lluvia - más tranquilo que cualquier ruido de fondo",
-          "Familiar para los habitantes: muchos peces de acuario vienen de ríos tropicales donde las lluvias marcan el ritmo de la vida",
+          "Oxígeno sin compresor y sin burbujas en el agua",
+          "La película de proteínas y bacterias se rompe y el agua respira libremente",
+          "La lluvia suena siempre igual: es más tranquila que el zumbido de un compresor",
+          "Los peces la conocen: muchos vienen de ríos tropicales donde las lluvias marcan el ritmo de la vida",
+        ],
+      },
+      {
+        title: "La noche es para la lluvia",
+        text: [
+          "De noche no hay luz y las plantas no producen oxígeno. Todos sueltan dióxido de carbono: los peces, las plantas y las bacterias del filtro. El CO2 está cerrado, así que puede llover con fuerza. La lluvia expulsa lo que sobra y trae oxígeno justo cuando menos hay.",
+          "De día la lluvia es un chubasco suave de unos minutos, con luz nublada. Uno más largo y más fuerte se llevaría el CO2 que se está dando a las plantas.",
+          "El CO2 solo se mantiene estable si la superficie se mueve igual todos los días. Por eso la lluvia sigue un horario ligado al día de luz, no el capricho del momento.",
+        ],
+        points: [
+          "Salpicaduras y evaporación: hay que reponer agua más a menudo y la tapa se llena de condensación",
+          "Elija una bomba silenciosa y busque de oído la altura del tubo",
+          "A los peces que prefieren aguas tranquilas no les conviene una lluvia fuerte",
         ],
       },
       {
         title: "La estación de lluvias - con honestidad",
         text: [
-          "Los acuaristas imitan desde hace tiempo la estación de lluvias para que los peces desoven: primero una \"estación seca\" con el nivel del agua más bajo, luego varios días de cambios con agua blanda más fresca (1-2 °C). Una flauta que llueve durante esos cambios forma parte de la imitación.",
-          "Pero los cuidadores con experiencia coinciden: los peces responden primero al cambio de temperatura y de química, no a las gotas en sí. Y las especies son distintas - compruebe cada una con su hábitat natural. Aquí la lluvia es un buen complemento, no un botón mágico.",
+          "Para que los peces desoven, los acuaristas les montan desde hace tiempo una estación de lluvias. Primero, una «estación seca» con el nivel más bajo. Después, varios días de cambios con agua blanda, 1-2 °C más fresca. La lluvia del tubo completa la escena.",
+          "Pero los cuidadores con experiencia coinciden: los peces responden al cambio de temperatura y de composición del agua, no a las gotas. Además, cada especie es distinta: compruebe cómo vive en la naturaleza. Aquí la lluvia es un buen complemento, no un botón mágico.",
         ],
       },
       {
-        title: "Mejor de noche",
+        title: "La lluvia en Rasbora",
         text: [
-          "La regla principal de la lluvia en el acuario: la lluvia de verdad de noche; de día, solo chubascos cortos y suaves.",
-          "De noche no hay luz, la fotosíntesis se detiene y todo suelta dióxido de carbono: los peces, las plantas, las bacterias del filtro. El aporte de CO2 está apagado, así que la lluvia nocturna expulsa activamente ese sobrante y mete oxígeno justo cuando el acuario tiene menos. El agua recibe la mañana con oxígeno estable y sin CO2 sobrante.",
-          "De día la lluvia es un chubasco corto y suave de pocos minutos: bonito, con luz nublada, pero no lo bastante largo para lavar el CO2 que se da a las plantas.",
-        ],
-      },
-      {
-        title: "Cuidado: lluvia y CO2",
-        text: [
-          "En un acuario plantado con inyección de CO2, una aireación fuerte de día lava el dióxido de carbono que se da a las plantas. Por eso de día la lluvia es corta o suave, y el trabajo principal se hace de noche: el CO2 está apagado, las plantas también respiran oxígeno y la lluvia expulsa el resto del dióxido de carbono y sube el oxígeno hasta la mañana.",
-          "La constancia también importa: un CO2 estable necesita una superficie que se mueva de forma constante. Por eso la lluvia sigue un horario ligado al día de luz en vez de encenderse y apagarse al azar.",
-        ],
-        points: [
-          "Salpicaduras y evaporación - reponer agua más a menudo, condensación en la tapa",
-          "El ruido de la bomba de lluvia - una bomba silenciosa y la altura correcta de la flauta",
-          "Lluvia fuerte sobre zonas tranquilas - no apta para peces que prefieren el agua quieta",
-        ],
-      },
-      {
-        title: "La lluvia en Rasbora - tal como está diseñada",
-        text: [
-          "La lluvia y los relámpagos forman parte del sistema desde el principio. Los indicadores ya están en el panel del acuario: la nube, la lluvia y el relámpago. Los ajustes viven en las plantillas de luz: un periodo del día con una plantilla de lluvia o de tormenta (\"Día de lluvia\", \"Tormenta\") puede encender la lluvia y la tormenta junto con su espectro. Ahora terminamos la lógica de control.",
-          "Una bomba propia hará la lluvia, con niveles - de la llovizna al chaparrón, cada nivel con su potencia de bomba. El nivel viene de la plantilla de luz o de un horario, de modo que una siesta nublada de día puede traer una llovizna suave y la noche una lluvia constante que expulsa el CO2 y aporta oxígeno.",
-          "La lluvia también puede seguir a la lluvia de fuera: cuando el sensor de lluvia del nodo meteorológico detecta lluvia, el sistema cambia a la plantilla de espectro de lluvia (\"Día de lluvia\" por defecto), lanza un chubasco corto y suave y, si fuera hay tormenta, los relámpagos. El acuario vive con el tiempo que hace tras la ventana.",
+          "La lluvia la manejará la plantilla de luz. Ponga «Día de lluvia» o «Tormenta» a mediodía y, junto con el espectro, empezará a llover.",
+          "La hará una bomba propia con niveles, de la llovizna al chaparrón. El nivel lo fija la plantilla o un horario: una llovizna suave en la siesta nublada, una lluvia constante por la noche.",
+          "El acuario también puede seguir el tiempo de fuera. El sensor del nodo meteorológico detecta lluvia, y el sistema pasa a «Día de lluvia» y lanza un chubasco corto y suave. Si fuera hay tormenta, también habrá relámpagos.",
         ],
         links: [{ label: "Siesta: un día de luz con una pausa", page: "siesta" }],
       },
       {
         title: "Relámpagos - de dos maneras",
         points: [
-          "Por la plantilla: \"Tormenta\" da destellos cortos de los canales blancos en la luz nublada; su frecuencia y su brillo son parámetros de la plantilla",
-          "Por el tiempo real: el nodo meteorológico tiene un sensor de luz; los destellos cortos que capta - una tormenta fuera - se repiten en el acuario, para que su tormenta coincida con la de la ventana",
-          "Ahora: el espectro \"Tormenta\" sin destellos; para la sincronización, el nodo meteorológico tiene que leer su sensor de luz más a menudo y captar un destello",
+          "Con la plantilla. «Tormenta» da destellos cortos de los canales blancos en medio de una luz nublada. Usted decide cada cuánto y con qué brillo.",
+          "Con la tormenta real. El sensor de luz del nodo meteorológico capta un relámpago fuera y el sistema lo repite en el acuario.",
         ],
+        text: ["Por ahora «Tormenta» es solo una luz de tormenta, sin destellos. Y para seguir el ritmo de los relámpagos de verdad, el nodo meteorológico tendrá que leer su sensor de luz más a menudo."],
       },
       {
         title: "La bomba de aire se queda - como reserva",
         points: [
-          "Un complemento - cuando la lluvia no basta: el agua caliente retiene menos oxígeno en una ola de calor, y un acuario muy poblado lo gasta deprisa",
-          "Una emergencia - cuando la bomba de lluvia se para o el oxígeno baja: el sistema enciende la bomba de aire por sí mismo y avisa al propietario",
-          "El servicio de aireación, con su horario y sus estados seguros, ya existe en Rasbora - la lluvia será una salida más a su lado",
+          "Cuando la lluvia no basta. En una ola de calor el agua caliente retiene menos oxígeno, y un acuario muy poblado lo gasta deprisa.",
+          "Cuando algo falla. Si la bomba de lluvia se para o el oxígeno baja, el sistema enciende por sí solo la bomba de aire y le avisa.",
         ],
+        text: ["El servicio de aireación, con su horario y sus estados seguros, ya funciona. La lluvia será una ayuda más para él."],
         links: [{ label: "El servicio de aireación", page: "aeration" }],
       },
       {
         title: "Lo que hay y lo que viene",
-        points: [
-          "Hay: el servicio de aireación con horarios, protección y mensajes",
-          "Hay: las plantillas de espectro \"Nublado\", \"Día de lluvia\", \"Tormenta\" para los periodos nublados y lluviosos del día",
-          "Hay: los indicadores en el panel del acuario - la nube, la lluvia, el relámpago",
-          "Hay: el nodo meteorológico con su sensor de luz, viento y lluvia",
-          "En desarrollo: la bomba de lluvia con niveles, activada por las plantillas de luz, un horario o la lluvia de fuera",
-          "En desarrollo: los destellos de relámpago en las plantillas y la sincronización con una tormenta exterior a través del nodo meteorológico",
+        partsGrid: "plain",
+        parts: [
+          { title: "Ya está", points: ["El servicio de aireación: horario, protección, avisos", "Las plantillas de luz «Nublado», «Día de lluvia», «Tormenta»", "La nube, la lluvia y el relámpago en el panel del acuario", "El nodo meteorológico: luz, viento, lluvia"] },
+          { title: "En desarrollo", points: ["La bomba de lluvia con niveles: por plantilla de luz, por horario o con la lluvia de fuera", "Los destellos de relámpago en las plantillas", "Los relámpagos al mismo tiempo que la tormenta de fuera"] },
         ],
       },
     ],

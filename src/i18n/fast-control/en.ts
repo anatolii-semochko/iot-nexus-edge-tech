@@ -113,7 +113,7 @@ export const en: FastContent = {
   },
   computer: {
     eyebrow: "Measured",
-    title: "How evenly an ordinary Linux runs",
+    title: "An ordinary Linux is on time - almost always",
     lead: "We ran a simple loop beside the demo on a laptop and noted how late each turn came.",
     cols: ["Loop", "Usually", "99 turns of 100", "The worst"],
     loop: "every {ms} ms",

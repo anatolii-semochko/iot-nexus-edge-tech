@@ -1,4 +1,5 @@
 import type { AqContent } from "./types";
+import { servicesDe } from "./services-de";
 
 // Facts from rasbora-aquarium AGENTS.md (the modules, their settings, calibrations and guards).
 export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
@@ -119,56 +120,7 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
   },
 
   list: [
-    {
-      slug: "circulation",
-      title: "Strömung",
-      short: "Eine stufenlose Pumpe, geregelt auf einen Solldurchfluss in l/h; die Verschmutzung des Filters an einer kalibrierten Kurve gemessen.",
-      lead: "Die Kreislaufpumpe bewegt das Beckenwasser durch den Außenfilter und den Heizer. Das System schaltet sie nicht einfach ein: Es hält den Durchfluss, den das Becken braucht, und liest den Zustand des Filters daraus, wie viel Leistung dieser Durchfluss kostet.",
-      sections: [
-        {
-          title: "Was er tut",
-          points: [
-            "Hält einen Solldurchfluss in l/h - eine stufenlose PWM-Pumpe, die der Knoten sanft hoch- und herunterfährt",
-            "Vorsteuerung aus der Kalibrierkurve, dann eine langsame Integralkorrektur - der Durchfluss pendelt sich ohne Überschwingen ein",
-            "Verschmutzung = 1 - Durchfluss / kalibrierter Durchfluss bei derselben Leistung, für den aktuellen Filterweg",
-            "Unterscheidet eine blockierte Pumpe oder einen verstopften Kreis (kein Durchfluss bei echter Leistung) von langsamer Verschmutzung",
-            "Ein plötzlicher Sprung der Verschmutzung wird als geänderter Wasserweg gelesen (ein gedrehtes Ventil), nicht als Schmutz",
-            "Der kalibrierte Durchfluss bei 100 % wird zur Verstärkung des Regelkreises und zur Skala der Durchflussanzeige",
-          ],
-        },
-        {
-          title: "Geräte und Einbau",
-          points: [
-            "Eine PWM-gesteuerte Kreislaufpumpe im Außenkreislauf",
-            "Ein Durchflussmesser an RS-485 (Modbus RTU) im Kreislauf, vom Aquarium-Control-Knoten abgefragt",
-            "Der Versorgungsdrucksensor am Eingang des Filterkopfs",
-            "Ein Becken ohne Pumpe ist ein gültiges Profil: Pumpe und Zähler fehlen dann überall, und nichts meldet sie als ausgefallen",
-          ],
-        },
-        {
-          title: "Konfiguration",
-          points: [
-            "Die Leistung der Pumpe bei 100 % und ihr Nenndurchfluss (bis eine Kalibrierung ihn ersetzt)",
-            "Der Solldurchfluss; die Schwelle für \"kein Durchfluss\", von der die anderen Dienste abhängen",
-            "Ein Zeitplan - standardmäßig den ganzen Tag; die Dienste, die vom Durchfluss abhängen: Heizung, UV, Düngung, CO2",
-          ],
-        },
-        {
-          title: "Kalibrierung",
-          text: [
-            "Die Durchflusskurve wird über das Bedienfeld kalibriert: Die Pumpe steht, bis sich der Durchfluss beruhigt, fährt dann in einer festgelegten Zeit (standardmäßig 3 Minuten) von 0 auf 100 % und speichert l/h für jedes Prozent Leistung. Die Messwerte werden um die Rampe der Pumpe und das Aktualisierungsintervall des Sensors verschoben. Für jeden Filterweg wird eine Kurve gespeichert - nur der Biofilter und mit dem optionalen Filterpaket im Kreis. Eine durch einen Neustart unterbrochene Kalibrierung wird mit einer Meldung abgebrochen: Ihr Ergebnis wäre falsch.",
-          ],
-        },
-        {
-          title: "Wartung und Schutz",
-          points: [
-            "Der Verlauf der Verschmutzung über 30 Tage sagt voraus, wann der Filter gereinigt werden muss - das kommt in die Wartungsliste",
-            "Kein Durchfluss hält Heizer und CO2 an; ein niedriger Wasserstand kann die Pumpe anhalten",
-            "Meldungen: Durchfluss nicht erreichbar, nicht kalibriert, kein Durchfluss bei X % Leistung",
-          ],
-        },
-      ],
-    },
+    servicesDe.circulation,
     {
       slug: "filtration",
       title: "Filterung",
@@ -324,49 +276,7 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
         },
       ],
     },
-    {
-      slug: "water-change",
-      title: "Wasserwechsel",
-      short: "Das Frischwasser des Tages in gemessenen Portionen, abgesichert gegen fehlende Versorgung, ein hängendes Ventil und Überlauf; die Kartuschen gezählt.",
-      lead: "Kleine tägliche Wasserwechsel halten die Chemie gleichmäßig - das Gegenteil eines großen wöchentlichen Wechsels. Das System gibt dem Becken jeden Tag seinen Anteil Frischwasser in gleichen Portionen und misst jeden Liter.",
-      sections: [
-        {
-          title: "Was er tut",
-          points: [
-            "Ein täglicher Prozentsatz des Beckenvolumens in gleichen Portionen zu festen Zeiten",
-            "Eine Portion ist eine zeitlich begrenzte Freigabe des Frischwasserventils, vom Zähler gemessen und geschlossen, wenn sie voll ist",
-            "Schutz: kein Versorgungsdruck, kein Fortschritt am Zähler, eine Zeitüberschreitung, Überlauf, ein undichtes Ventil (der Zähler läuft bei geschlossenem Ventil)",
-            "Nach einem Neustart wird eine laufende Portion geschlossen und vom Zähler abgerechnet - nie blind fortgesetzt",
-            "Zeitumstellungen werden berücksichtigt: Eine übersprungene Stunde verschiebt die Portion, eine doppelte führt sie einmal aus",
-          ],
-        },
-        {
-          title: "Geräte und Einbau",
-          points: [
-            "Ein Frischwasserventil (zeitbegrenzter Ausgang), ein Volumenzähler, ein Versorgungsdrucksensor",
-            "Ein Überlauf- und ein Niedrigstandschalter; der Überlauf stoppt das Frischwasser sofort",
-            "Ein Frischwasserfilter mit bis zu drei Kartuschen",
-          ],
-        },
-        {
-          title: "Konfiguration",
-          points: [
-            "Das Beckenvolumen, der tägliche Prozentsatz, die Zeiten der Portionen",
-            "Die Werte des Schutzes: die Zeit ohne Fortschritt, das Leckvolumen und sein Zeitfenster",
-            "Die Kartuschen: Namen und ihre Kapazität in Litern, beim Wechsel eingegeben",
-          ],
-        },
-        {
-          title: "Wartung",
-          points: [
-            "Jede Kartusche: die Liter seit dem Wechsel, der verbleibende Anteil, die verbleibenden Tage beim täglichen Wechsel",
-            "Warn- und Fehlerschwellen je Kartusche; \"Kartusche gewechselt\" setzt eine zurück",
-            "Der Plan für heute und was erledigt ist - auf der Karte des Dienstes",
-          ],
-        },
-      ],
-      docs: "/docs/modules/aquarium/water/",
-    },
+    servicesDe["water-change"],
     {
       slug: "co2",
       title: "CO2",
@@ -553,27 +463,7 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
       ],
       docs: "/docs/modules/aquarium/water/",
     },
-    {
-      slug: "uv",
-      title: "UV-Klärer",
-      short: "Nach Zeitplan, Lampenstunden gezählt, an den Wechsel erinnert; aus ohne Durchfluss.",
-      lead: "Ein UV-Klärer befreit das Wasser von Algensporen und freien Bakterien - wenn seine Lampe noch arbeitet. Das System betreibt ihn nach Zeitplan und zählt jede Stunde der Lampe.",
-      sections: [
-        {
-          title: "Was er tut",
-          points: [
-            "Läuft nach seinem Zeitplan; sein Elternteil ist die Filterung - kein Durchfluss, kein UV",
-            "Zählt die Stunden der Lampe; eine Erinnerung an den Wechsel nach ihrer Lebensdauer",
-            "Eine im System nie gewechselte Lampe ist \"nicht eingerichtet\" - die Wartungsliste bittet, ihre Lebensdauer einzutragen",
-            "Eine Behandlung ist ein manueller Eingriff eines Fachmanns - erfasst, nicht geplant",
-          ],
-        },
-        {
-          title: "Geräte",
-          points: ["Ein UV-Klärer an einem Relais des Basisknotens, im Kreislauf; seine Leistung für die Statistik"],
-        },
-      ],
-    },
+    servicesDe.uv,
     {
       slug: "light",
       title: "Licht",
@@ -638,55 +528,21 @@ export const de: Omit<AqContent, "calibration" | "guides" | "groups"> = {
                 "Jede Sekunde bestätigt der Knoten, dass er arbeitet. Schweigt er einige Sekunden, meldet das System, dass der Knoten nicht antwortet. Hängt das Programm des Knotens selbst, startet ein Watchdog es neu; während des Neustarts ist das Licht aus.",
                 "Ist das System weg, der Knoten aber in Betrieb, hält er die zuletzt eingestellte Leistung, und die ersten beiden Schutzebenen wirken weiter.",
               ],
-              link: { label: "Wie das System einen Fehler meldet", page: "safety#signaling" },
+              link: { label: "Wie das System einen Fehler meldet", page: "safety#who-hears-about-it-and-how" },
             },
             {
               title: "4. Die Prüfung im System",
               text: [
                 "Der Lichtprozess vergleicht die gemessenen Watt mit den vorgegebenen. Fehlt einem Kanal mehr als die Toleranz und länger als die eingestellte Zeit, erscheint ein Fehler mit beiden Zahlen. So zeigen sich ein ausgefallener LED-Strang, ein defekter Treiber oder ein schlechter Kontakt.",
               ],
-              link: { label: "Stufen der Meldungen", page: "safety#message-levels" },
+              link: { label: "Stufen der Meldungen", page: "safety#on-the-screen" },
             },
           ],
         },
       ],
       docs: "/docs/modules/aquarium/light/",
     },
-    {
-      slug: "safety",
-      title: "Sicherheit und Signalisierung",
-      short: "Eine Matrix von Regeln - jede Bedingung gegen jeden Dienst; LEDs und Summer, Meldestufen, Ruhezeiten.",
-      lead: "Die Sicherheit ist nicht über die Module verstreut: Eine einzige Auswertung entscheidet, was jede gemessene Bedingung mit jedem Dienst macht - und jedes Modul folgt ihrem Urteil, was immer sein Zeitplan sagt.",
-      sections: [
-        {
-          title: "Die Sicherheitsmatrix",
-          points: [
-            "Bedingungen: niedriger Wasserstand, Überlauf, kein Durchfluss, O2 kritisch niedrig, O2 zu niedrig für CO2, pH zu niedrig, Überhitzung, ein ausgefallener Temperatursensor",
-            "Gegen jeden vorhandenen Dienst: anhalten, zwangsweise einschalten oder Alarm - eine Zelle je Paar",
-            "Zeilen nur für Bedingungen, die die Geräte des Beckens messen, Spalten nur für seine Dienste",
-            "Die Schwellen sind die echten Einstellungen, die die Prozesse lesen; eingebaute Zellen sind gesperrt",
-          ],
-        },
-        {
-          title: "Abhängigkeiten zwischen Diensten",
-          points: [
-            "Jeder Dienst hat Eltern: Heizung, UV und Düngung hängen von der Filterung ab, CO2 von der Filterung und dem Licht",
-            "Ein ausgeschaltetes Elternteil sperrt seine Abhängigen; ein stehendes hält sie an",
-            "Ein Zeitplankonflikt - ein Dienst geplant, während sein Elternteil es nicht ist - wird in den Einstellungen markiert",
-          ],
-        },
-        {
-          title: "Signalisierung",
-          points: [
-            "Status-LEDs an den Knoten zeigen den schlechtesten Zustand; Summer ertönen für die gewählten Meldegruppen",
-            "Meldestufen je Dienst - wie eine Warnung oder ein Fehler klingt: stumm, dauerhaft, N Pieptöne alle S Sekunden",
-            "Ruhezeiten: Warnungen stumm, Fehler ab einer festgelegten Stufe",
-            "Ohne die Steuerung fallen die Knoten auf ihre eigene Alarm-LED zurück",
-          ],
-        },
-      ],
-      docs: "/docs/modules/aquarium/maintenance/",
-    },
+    servicesDe.safety,
     {
       slug: "maintenance",
       title: "Wartung und Service",

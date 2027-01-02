@@ -46,7 +46,7 @@ export const calc: CalcLabels = {
   },
   capex: {
     bathSensors: "Temperatur- und Füllstandsensoren (je Bad)",
-    hoistAutomation: "Automatisierung des Transportwagens (je Linie)",
+    hoistAutomation: "Automatik des Krans (je Linie)",
     rectifierInterface: "Schnittstelle des Gleichrichters (je Linie)",
     coatingGauge: "Schichtdickenmessgerät mit Datenausgang (je Linie)",
     cncConnection: "Anbindung einer CNC-Maschine",

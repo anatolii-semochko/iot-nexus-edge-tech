@@ -117,29 +117,35 @@ export const moreDe: AqMore = {
       slug: "calibration",
       group: "calibration",
       title: "Kalibrierung - Überblick",
-      short: "Ein Tab für jede Kalibrierung, die die Geräte des Beckens brauchen, mit ihrem Zustand, dem letzten Datum und wer sie gemacht hat.",
-      lead: "Service -> Calibration zeigt eine Karte für jede Kalibrierung, die die Knoten des Aquariums anmelden: die Sonden, die Durchflusskurve des Kreislaufs, die Füllstände der Düngerflaschen, die Dosierpumpen. Eine Karte zeigt ihren Zustand - nie, fällig, teilweise, kalibriert, läuft -, das letzte Datum und bei einer Sonde, wer sie kalibriert hat.",
+      short: "Was kalibriert werden muss, wie oft, und wie das System daran erinnert.",
+      lead: "Mit der Zeit misst ein Sensor etwas daneben, und der Schlauch einer Pumpe nutzt sich ab. Die Kalibrierung macht die Zahlen wieder richtig. Das System erinnert Sie rechtzeitig, führt Sie Schritt für Schritt und hält das Ergebnis fest.",
       sections: [
         {
           title: "Was kalibriert wird",
-          points: [
-            "Sonden: pH, Leitfähigkeit (EC), Nitrat NO3, Ammonium NH4, gelöster O2 - mit Referenzlösungen",
-            "Die Durchflusskurve: die Kreislaufpumpe gegen den Durchflussmesser, für jeden Filterweg",
-            "Füllstände der Flaschen: die Füllstandssensoren der Düngerflaschen, in ml",
-            "Dosierpumpen: die echte Förderrate jeder Schlauchpumpe, ml/s",
-            "Abgleich mit externen Instrumenten: Versorgungsdruck, Wasserzähler, Temperaturen, CO2-Leitung, die Leistungssensoren des Lichts",
+          text: [
+            "Jede Kalibrierung hat ihre eigene Seite: wozu sie dient, wie sie geht und was sie bringt.",
           ],
-          shot: { name: "aq-service-calibration", caption: "Service - Calibration: eine Karte je Kalibrierung mit Zustand und letztem Datum" },
+          cards: [
+            { label: "Sonden: pH, EC, NO3, NH4, O2", text: "Mit Referenzlösungen, an einem oder zwei Punkten", page: "calibration-probes", pic: "cl-probes" },
+            { label: "Die Durchflusskurve", text: "Die Pumpe von null bis voll, daneben der Durchflussmesser", page: "calibration-flow", pic: "cl-flow" },
+            { label: "Füllstände der Düngerflaschen", text: "Aus der Höhe in der Flasche werden Milliliter", page: "calibration-bottles", pic: "cl-bottles" },
+            { label: "Dosierpumpen", text: "Was jede Pumpe pro Sekunde wirklich fördert", page: "calibration-pumps", pic: "cl-pumps" },
+            { label: "Abgleich mit externen Messgeräten", text: "Sensoren gegen ein Messgerät, dem Sie trauen - in Entwicklung", page: "calibration-cross-checks", pic: "cl-cross" },
+          ],
         },
         {
-          title: "Wie das System sie aktuell hält",
-          points: [
-            "Erinnerungen nach Intervall - \"Kalibrierung der Sonde fällig\", \"manuelle Tests fällig\" - in der Wartungsliste",
-            "Ein manueller Test, der seiner Sonde widerspricht, verlangt eine Kalibrierung mit beiden Zahlen",
-            "Fehlende Kalibrierungen erscheinen als Warnungen und stehen in der Wartungsliste oben",
-            "Während einer Kalibrierung nutzen die Prozesse nicht, was gerade kalibriert wird: keine Fehlalarme, keine Regelung auf eine Sonde im Puffer",
-            "An einem simulierten Knoten übernimmt der Assistent auch den Teil des Menschen im Modell - das ganze Verfahren lässt sich in der Demo ausprobieren",
+          title: "Wie das System die Termine im Blick behält",
+          text: [
+            "Alles liegt an einem Ort: Service -> Calibration. Jede Karte zeigt, ob die Kalibrierung gemacht wurde, wann, und ob sie wieder fällig ist; bei einer Sonde auch, wer es war.",
           ],
+          points: [
+            "Es erinnert von selbst. Voreingestellt: pH alle 30 Tage, EC 60, NO3 und NH4 14, Sauerstoff 90. Die Abstände können Sie ändern",
+            "Es zweifelt. Passt Ihr Tropfentest nicht zur Sonde, zeigt das System beide Zahlen und bittet um eine Kalibrierung",
+            "Was noch nie kalibriert wurde, steht in der Wartungsliste ganz oben",
+            "Während Sie kalibrieren, hören die Prozesse nicht auf diese Sonde: kein Fehlalarm",
+            "Üben können Sie in der Demo: An einem simulierten Knoten übernimmt der Assistent auch Ihren Teil",
+          ],
+          shot: { name: "aq-service-calibration", caption: "Service - Calibration: eine Karte je Kalibrierung mit Zustand und letztem Datum" },
         },
       ],
     },
@@ -147,44 +153,60 @@ export const moreDe: AqMore = {
       slug: "calibration-probes",
       group: "calibration",
       title: "Sonden: pH, EC, NO3, NH4, O2",
-      short: "Ein Assistent Schritt für Schritt mit Referenzlösungen; ein Messwert wird übernommen, wenn er stabil ist; Offset und Steigung.",
-      lead: "Jede Sonde hat ihr eigenes Verfahren - die Referenzpunkte, die Toleranz, was zwischen ihnen mit der Sonde zu tun ist. Der Assistent führt hindurch und entscheidet selbst, wann ein Messwert stabil ist.",
+      short: "Der Assistent führt von Lösung zu Lösung und sagt selbst, wann der Messwert stabil ist.",
+      lead: "Eine Sonde prüft man in einer Lösung, deren Wert genau bekannt ist. Der Assistent sagt, was als Nächstes kommt, wartet, bis sich der Messwert beruhigt, und berechnet die Korrektur.",
       sections: [
         {
+          title: "Warum zwei Punkte",
+          text: [
+            "Eine Sonde kann auf zwei Arten falsch liegen. Entweder zeigt sie überall um denselben Betrag zu viel oder zu wenig - das ist der Offset. Oder der Fehler wächst entlang der Skala - das ist die Steigung.",
+            "Eine Lösung zeigt nur den Offset, zwei zeigen beides. Deshalb kalibriert man pH, NO3 und NH4 an zwei Punkten. Für Leitfähigkeit und Sauerstoff genügt einer.",
+          ],
+        },
+        {
           title: "Die Verfahren",
-          points: [
-            "pH - Glaselektrode, zwei Punkte: mit destilliertem Wasser spülen, Puffer pH 7,00 (der Offset), spülen, Puffer pH 4,01 (die Steigung); stabil innerhalb 0,02 pH",
-            "EC - Leitfähigkeitszelle, ein Punkt: Standard 1413 µS/cm bei etwa 25 °C; keine Luftblasen an der Zelle; innerhalb 5 µS/cm",
-            "NO3 - ionenselektive Elektrode, zwei Punkte: 10, dann 100 mg/l, zuerst im niedrigen Standard konditioniert; innerhalb 0,6 mg/l",
-            "NH4 - ionenselektive Elektrode, zwei Punkte: 1, dann 10 mg/l; die Membran nicht berühren; innerhalb 0,02 mg/l",
-            "O2 - ein Punkt an Luft: eine trockene Membran in wassergesättigter Luft = 100 %; innerhalb 1 %",
+          text: [
+            "Spülen Sie die Sonde vor jeder Lösung mit destilliertem Wasser. „Stabil“ sagt, wie weit die Messwerte auseinanderliegen dürfen, damit der Assistent sie annimmt.",
+          ],
+          partsGrid: "plain",
+          parts: [
+            { title: "pH - zwei Punkte", text: ["Eine Glaselektrode. Zuerst Puffer pH 7,00, dann pH 4,01. Stabil: innerhalb von 0,02 pH."] },
+            { title: "EC - ein Punkt", text: ["Eine Leitfähigkeitszelle. Standard 1413 µS/cm bei etwa 25 °C, ohne Luftblasen an der Zelle. Stabil: innerhalb von 5 µS/cm."] },
+            { title: "NO3 - zwei Punkte", text: ["Eine ionenselektive Elektrode. Lassen Sie sie erst im schwächeren Standard stehen, dann 10 und 100 mg/l. Stabil: innerhalb von 0,6 mg/l."] },
+            { title: "NH4 - zwei Punkte", text: ["Eine ionenselektive Elektrode. 1, dann 10 mg/l; die Membran nicht berühren. Stabil: innerhalb von 0,02 mg/l."] },
+            { title: "O2 - ein Punkt", text: ["An der Luft, ohne Lösung: Eine trockene Membran in feuchtegesättigter Luft entspricht 100 %. Stabil: innerhalb von 1 %."] },
           ],
         },
         {
           title: "Der Assistent Schritt für Schritt",
           steps: [
-            "Service -> Calibration öffnen und auf der Karte der Sonde Calibrate drücken - die Einführung nennt die Punkte und was der Prozess währenddessen tut",
-            "Die Sonde aus dem Becken nehmen und spülen - Begin",
-            "In die erste Lösung stellen - der Live-Wert wird alle 2 Sekunden abgefragt",
-            "Bleiben fünf Werte nacheinander in der Toleranz, ist der Messwert stabil - Record",
-            "Die nächste Lösung, genauso",
-            "Die Zusammenfassung: der Offset und mit zwei Punkten die Steigung - Save speichert sie mit Datum und Autor",
+            "Öffnen Sie Service -> Calibration und drücken Sie auf der Karte der Sonde Calibrate. Der Assistent nennt die Lösungen und sagt, was das System währenddessen tut.",
+            "Nehmen Sie die Sonde aus dem Becken, spülen Sie sie und drücken Sie Begin.",
+            "Stellen Sie sie in die erste Lösung. Der Messwert erneuert sich alle 2 Sekunden.",
+            "Warten Sie. Stimmen fünf Werte nacheinander überein, ist der Messwert stabil - drücken Sie Record.",
+            "Ebenso mit der zweiten Lösung.",
+            "Sehen Sie sich die Korrektur an und drücken Sie Save. Sie wird mit Datum und Ihrem Namen gespeichert.",
           ],
           shot: { name: "aq-cal-ph", caption: "Der pH-Assistent: zwei Referenzpunkte; der Prozess ignoriert die Sonde und hält CO2 währenddessen zu" },
         },
         {
           title: "Währenddessen im System",
+          text: [
+            "Eine Sonde im Puffer zeigt den Puffer, nicht Ihr Becken. Deshalb hört das System nicht auf sie, bis Sie fertig sind - höchstens 30 Minuten.",
+          ],
           points: [
-            "Der Prozess, dem die Sonde gehört, ignoriert sie für die Sitzung (bis zu 30 Minuten)",
-            "pH: Das CO2-Ventil bleibt zu, mit dem Grund \"Kalibrierung der pH-Sonde\"",
-            "Die Wasserqualität veröffentlicht keinen Wert - keine Zonenalarme",
-            "Abbrechen oder Speichern bringt die Sonde zurück in die Regelung",
-            "Die Korrektur wird gespeichert, damit die Firmware des Knotens sie an der Quelle anwendet",
+            "Solange Sie pH kalibrieren, bleibt das CO2-Ventil zu, und der Grund steht auf dem Bildschirm",
+            "Water Quality zeigt keinen Wert, also schlägt auch kein Alarm an",
+            "Save oder Cancel - und die Sonde arbeitet wieder",
+            "Die Korrektur wird mit der Kalibrierung gespeichert; sie im Knoten selbst anzuwenden, ist Sache der Firmware",
           ],
         },
         {
           title: "Manuelle Tests als Kontrolle",
-          text: ["Ein Tropfentest (KH, pH, NO3, NH4 und andere) wird mit Datum und Autor erfasst. Weicht ein Test, jünger als 6 Stunden, über eine Toleranz hinaus von seiner Sonde ab, verlangt das System eine Kalibrierung mit beiden Zahlen - \"pH zeigt 6,8, Test 7,1\"."],
+          text: [
+            "Ein Tropfentest ist eine zweite Meinung. Tragen Sie sein Ergebnis ein - KH, pH, NO3, NH4 oder ein anderes -, und das System speichert es mit Datum und Ihrem Namen.",
+            "Ist der Test jünger als 6 Stunden und weicht er deutlich von der Sonde ab, bittet das System um eine Kalibrierung und zeigt beide Zahlen: „pH zeigt 6,8, Test 7,1“.",
+          ],
         },
       ],
     },
@@ -192,36 +214,38 @@ export const moreDe: AqMore = {
       slug: "calibration-flow",
       group: "calibration",
       title: "Die Durchflusskurve",
-      short: "Die Kreislaufpumpe von 0 bis 100 % gegen den Durchflussmesser gefahren; eine Kurve je Filterweg; die Grundlage der Durchflussregelung und der Verschmutzung.",
-      lead: "Die Durchflusskurve sagt, wie viele Liter pro Stunde der Kreislauf bei jedem Prozent Pumpenleistung mit sauberen Filtern liefert. Die Durchflussregelung geht von ihr aus, und die Verschmutzung des Biofilters wird an ihr gemessen.",
+      short: "In 3 Minuten fährt die Pumpe von null auf volle Leistung, und das System merkt sich den Durchfluss bei jedem Prozent.",
+      lead: "Wie viele Liter pro Stunde fördert die Pumpe bei 40 % Leistung? Das hängt von Ihren Rohren, Winkeln und Filtern ab. Das System misst es selbst - und weiß dann, wie es den Durchfluss hält und wann ein Filter zu ist.",
       sections: [
         {
+          title: "Das Verfahren",
+          steps: [
+            "Reinigen Sie die Filter: Die Kurve soll den sauberen Kreislauf zeigen.",
+            "Stellen Sie das Bypassventil auf den Weg, den Sie kalibrieren.",
+            "Drücken Sie Start. Die Pumpe steht, bis sich das Wasser beruhigt hat.",
+            "Die Pumpe fährt von 0 auf 100 %. Sie sehen den Fortschritt und können abbrechen.",
+            "Das System speichert den Durchfluss für jedes Prozent Leistung.",
+            "Gibt es ein zusätzliches Filterpaket? Drehen Sie das Ventil, markieren Sie das Paket als eingeschaltet und starten Sie neu: Dieser Weg hat seine eigene Kurve.",
+          ],
+        },
+        {
           title: "Einstellungen",
+          text: [
+            "Die Werte sind schon eingetragen, meist müssen Sie nichts ändern.",
+          ],
           points: [
-            "Sweep length - wie lange der Durchgang 0 - 100 % dauert (standardmäßig 3 Minuten)",
-            "Flow meter lag - die Rampe der Pumpe plus das Aktualisierungsintervall des Sensors (standardmäßig 4 s): Die Messwerte werden darum verschoben",
-            "Der Filterweg: nur der Biofilter oder mit dem optionalen Paket im Kreis - je eine Kurve",
+            "Sweep length - wie lange die Pumpe von 0 bis 100 % braucht: 3 Minuten",
+            "Flow meter lag - wie spät der Sensor den Durchfluss zeigt: 4 Sekunden. Um diese Zeit werden die Messwerte verschoben",
           ],
           shot: { name: "aq-cal-flow", caption: "Calibration - Flow curve: die Dauer des Durchgangs, die Verzögerung des Zählers, eine Kurve je Filterweg" },
         },
         {
-          title: "Das Verfahren",
-          steps: [
-            "Die Filter reinigen - die Kurve ist die saubere Referenz",
-            "Das Bypassventil für den zu kalibrierenden Weg stellen",
-            "Start - die Pumpe steht, bis sich der Durchfluss beruhigt",
-            "Die Pumpe fährt von 0 auf 100 %; der Fortschritt wird angezeigt, der Lauf lässt sich abbrechen",
-            "Die Kurve wird gespeichert: l/h für jedes Prozent Leistung",
-            "Für den zweiten Weg - das Bypassventil drehen, das Paket als im Kreis markieren, neu starten",
-          ],
-        },
-        {
           title: "Was es bringt",
           points: [
-            "Der Durchflussregelkreis: Vorsteuerung aus der Kurve, dann eine langsame Korrektur - kein Pendeln",
-            "Verschmutzung = 1 - Durchfluss / Kurve(Leistung) - eine Zahl pro Tag und ein Verlauf bis zur nächsten Reinigung",
-            "Das echte Maximum der Pumpe - die Skala der Durchflussanzeige",
-            "Eine durch einen Neustart unterbrochene Kalibrierung wird abgebrochen - eine halbe Kurve wird nie gespeichert",
+            "Ein gleichmäßiger Durchfluss. Die Pumpe geht gleich auf die richtige Leistung, korrigiert sich dann sanft und pendelt nicht",
+            "Die Verschmutzung in Prozent. Flossen bei dieser Leistung durch den sauberen Filter 1400 l/h und jetzt 980, ist er zu 30 % zugesetzt. So sehen Sie im Voraus, wann er dran ist",
+            "Das wahre Maximum der Pumpe, nicht das auf dem Karton",
+            "Keine halben Kurven. Startet das System während der Kalibrierung neu, wird sie verworfen, und Sie werden gebeten, neu zu beginnen",
           ],
         },
       ],
@@ -230,27 +254,34 @@ export const moreDe: AqMore = {
       slug: "calibration-bottles",
       group: "calibration",
       title: "Füllstände der Düngerflaschen",
-      short: "Leere Flaschen, dann eine feste Portion Schritt für Schritt eingefüllt - eine nichtlineare Tabelle je Flasche, in ml.",
-      lead: "Ein Füllstandssensor liefert eine Rohzahl, und eine Flasche ist selten ein perfekter Zylinder. Die Kalibrierung macht aus der Rohzahl Milliliter für jede Flasche, Punkt für Punkt.",
+      short: "Sie füllen Portion für Portion ein, und das System lernt, wie viele Milliliter hinter jeder Höhe stehen.",
+      lead: "Der Sensor in der Flasche misst die Höhe, Sie brauchen aber Milliliter. Deshalb füllt man die Flasche in gleichen Portionen, und das System merkt sich den Stand nach jeder.",
       sections: [
+        {
+          title: "Warum die Höhe allein nicht reicht",
+          text: [
+            "Eine Flasche ist selten ein gerader Zylinder. Wo sie enger wird, hebt dieselbe Portion den Stand höher.",
+            "Darum rechnet das System das Volumen nicht mit einer Formel aus. Es führt für jede Flasche eine Tabelle: diese Höhe - so viele Milliliter.",
+          ],
+        },
         {
           title: "Das Verfahren",
           steps: [
-            "Die zu kalibrierenden Kanäle wählen - mehrere Flaschen gehen in einem Durchgang",
-            "Die Portion festlegen (standardmäßig 50 ml)",
-            "Die gewählten Flaschen leeren - \"Flaschen sind leer - Start\": Der Leerpunkt wird gespeichert",
-            "In jede Flasche eine Portion gießen und erfassen - immer wieder, bis sie voll ist",
-            "Fertig - jede Flasche hat ihre eigene Tabelle, zwischen den Punkten interpoliert",
+            "Wählen Sie die Flaschen - auch mehrere auf einmal.",
+            "Legen Sie die Portion fest: voreingestellt 50 ml.",
+            "Leeren Sie die Flaschen und drücken Sie „Bottles are empty - start“. Das ist der erste Punkt.",
+            "Gießen Sie in jede Flasche eine Portion und erfassen Sie sie. Wiederholen Sie das, bis alle voll sind.",
+            "Schließen Sie ab. Zwischen den Punkten berechnet das System das Volumen selbst.",
           ],
           shot: { name: "aq-cal-levels", caption: "Calibration - Bottle levels: Kanäle, die Portion, zuerst der Leerpunkt" },
         },
         {
           title: "Was es bringt",
           points: [
-            "Der Inhalt jeder Flasche in ml; die verbleibenden Tage nach der Tagesmenge; eine Reservewarnung",
-            "Die tägliche Prüfung: der Abfall des Füllstands seit der letzten Nachfüllung gegen die dosierten ml - über 5 % eine Warnung, über 10 % ein Fehler",
-            "Eine Nachfüllung wird von selbst erkannt - der Füllstand springt nach oben",
-            "In der Simulation geprüft: Eine Tabelle mit 5 Punkten las 1996 ml in einer 2000-ml-Flasche",
+            "Die Milliliter in jeder Flasche, für wie viele Tage sie reichen, und eine Warnung, solange noch Zeit ist",
+            "Eine tägliche Prüfung: Ist der Stand um so viel gefallen, wie die Pumpe abgegeben hat? Über 5 % Abweichung gibt es eine Warnung, über 10 % einen Fehler",
+            "Füllen Sie nach, merkt es das System von selbst: Der Stand ist nach oben gesprungen",
+            "In der Simulation geprüft: Mit einer Tabelle aus fünf Punkten zeigte eine 2000-ml-Flasche 1996 ml",
           ],
         },
       ],
@@ -259,26 +290,33 @@ export const moreDe: AqMore = {
       slug: "calibration-pumps",
       group: "calibration",
       title: "Dosierpumpen",
-      short: "Volle Flaschen in Impulsen leergepumpt - die echte Förderrate jeder Pumpe, ml/s.",
-      lead: "Die Förderrate einer Schlauchpumpe hängt von ihrem Schlauch, ihrem Alter und ihrer Spannung ab. Das System misst sie mit dem Füllstandssensor der Flasche selbst - kein Messzylinder nötig.",
+      short: "Das System pumpt eine volle Flasche leer und berechnet, was jede Pumpe wirklich fördert.",
+      lead: "Eine Dosis ist Zeit: Die Pumpe läuft so viele Sekunden und gibt so viele Milliliter ab. Damit die Dosis stimmt, muss man wissen, was genau diese Pumpe pro Sekunde fördert. Das System erfährt es vom Füllstandssensor der Flasche, ganz ohne Messzylinder.",
       sections: [
+        {
+          title: "Warum jede Pumpe gemessen wird",
+          text: [
+            "Eine Dosierpumpe schiebt die Flüssigkeit weiter, indem sie einen weichen Schlauch zusammendrückt. Der Schlauch nutzt sich ab, und die Pumpe fördert immer weniger.",
+            "Auch die Spannung spielt mit. Deshalb können zwei gleiche Pumpen verschieden dosieren, und dieselbe Pumpe in einem Jahr anders als heute.",
+          ],
+        },
         {
           title: "Das Verfahren",
           steps: [
-            "Zuerst die Füllstände der Flaschen kalibrieren - die Kalibrierung der Pumpe liest sie",
-            "Die Kanäle wählen; den Impuls (30 s) und die Pause (10 s) festlegen",
-            "Die gewählten Flaschen auf 100 % füllen - mit Wasser: Es wird ins Becken gepumpt",
-            "\"Flaschen sind voll - Start\": Die Pumpen laufen in Impulsen, bis der Sensor jede Flasche als leer zeigt",
-            "Die Förderrate = das Flaschenvolumen / die effektive Pumpzeit; je Pumpe gespeichert",
+            "Kalibrieren Sie zuerst die Füllstände der Flaschen: An ihnen wird die Pumpe gemessen.",
+            "Wählen Sie die Pumpen. Voreingestellt laufen sie 30 Sekunden und pausieren 10.",
+            "Füllen Sie die Flaschen randvoll - mit Wasser, nicht mit Dünger: Alles davon kommt ins Becken.",
+            "Drücken Sie „Bottles are full - start“. Die Pumpen arbeiten, bis die Sensoren leere Flaschen melden.",
+            "Das System teilt das Volumen der Flasche durch die Pumpzeit und speichert die Förderrate jeder Pumpe.",
           ],
           shot: { name: "aq-cal-pumps", caption: "Calibration - Dosing pumps: Impulse und Pausen, bis jede Flasche leer ist; vorher die Füllstände kalibrieren" },
         },
         {
           title: "Was es bringt",
           points: [
-            "Jede Dosis ist ein zeitbegrenztes Fenster: die ml der Tagesmenge geteilt durch die echte Förderrate der Pumpe",
-            "In der Simulation auf 1 % genau gemessen, an fünf Kanälen gleichzeitig",
-            "Kalibrierpumpen zählt nie als dosiert",
+            "Genaue Dosen: Die eingestellten Milliliter geteilt durch die wahre Förderrate - so lange läuft die Pumpe",
+            "In der Simulation blieb der Fehler bei fünf Pumpen gleichzeitig unter 1 %",
+            "Das beim Kalibrieren gepumpte Wasser zählt nicht als Dosis",
           ],
         },
       ],
@@ -286,28 +324,35 @@ export const moreDe: AqMore = {
     {
       slug: "calibration-cross-checks",
       group: "calibration",
-      title: "Abgleich mit externen Instrumenten",
-      short: "Versorgungsdruck, Wasserzähler, Temperaturen, CO2-Leitung, die Leistungssensoren des Lichts - gegen ein vertrauenswürdiges Instrument.",
-      lead: "Manche Sensoren haben keine Referenzlösung - aber meist steht ein vertrauenswürdiges Instrument daneben. Ein Abgleich vergleicht den Sensor damit und speichert eine Korrektur, genauso wie eine Sondenkalibrierung.",
+      title: "Abgleich mit externen Messgeräten",
+      short: "Wie Sie Sensoren prüfen, für die es keine Referenzlösung gibt: Druck, Wasserzähler, Temperatur, CO2, Licht.",
+      lead: "Für Druck oder Leistung gibt es keine Referenzlösung. Aber oft ist ein Messgerät in der Nähe, dem Sie trauen: ein Manometer, ein Thermometer, der Wasserzähler im Haus. Vergleichen Sie - und Sie wissen, ob Sie dem Sensor glauben können.",
       sections: [
         {
           title: "Was abgeglichen wird",
-          points: [
-            "Versorgungsdruck - gegen das Manometer der Hauswasserversorgung oder das des Filters: ein Offset",
-            "Der Frischwasserzähler - gegen den Wasserzähler des Gebäudes oder ein über ihn gefülltes Messgefäß: ein Faktor",
-            "Wasser- und Raumtemperatur - gegen ein Referenzthermometer: ein Offset",
-            "Der Druck der CO2-Flasche - gegen das Hochdruckmanometer des Druckminderers",
-            "Der Blasenzähler - gegen eine Minute mit dem Auge gezählter Blasen",
-            "Die Leistungssensoren des Lichts - gegen ein Wattmeter am Kanal",
-            "Die Füllstandsschalter - den Schwimmer anheben: der Alarmweg vom Sensor bis zum Stopp geprüft",
+          text: [
+            "Die Korrektur ist entweder ein Offset - immer dieselbe Zahl dazu oder weg - oder ein Faktor, mit dem man multipliziert.",
+          ],
+          partsGrid: "plain",
+          parts: [
+            { title: "Versorgungsdruck", text: ["Mit dem Manometer der Wasserleitung im Haus oder am Filter. Ein Offset."] },
+            { title: "Frischwasserzähler", text: ["Mit dem Hauszähler oder einem Gefäß mit bekanntem Volumen. Ein Faktor."] },
+            { title: "Wasser- und Raumtemperatur", text: ["Mit einem Referenzthermometer. Ein Offset."] },
+            { title: "Druck der CO2-Flasche", text: ["Mit dem Hochdruckmanometer am Druckminderer."] },
+            { title: "Blasenzähler", text: ["Zählen Sie die Blasen eine Minute lang selbst."] },
+            { title: "Leistung des Lichts", text: ["Mit einem Wattmeter am Kanal."] },
+            { title: "Füllstandsschalter", text: ["Heben Sie den Schwimmer von Hand an: Der Alarm muss den ganzen Weg gehen, bis das Wasser stoppt."] },
           ],
         },
         {
           title: "Das Verfahren",
+          text: [
+            "Der Tab Calibration kann das noch nicht: Wir arbeiten daran. Vorerst vergleicht man von Hand, und im System wird es so ablaufen:",
+          ],
           steps: [
-            "Das vertrauenswürdige Instrument und den Sensor im selben Moment ablesen - das System zeigt den Live-Wert des Sensors",
-            "Den Wert des Instruments eintragen - für einen Zähler: das Volumen des Gefäßes oder die Differenz des Zählers",
-            "Die Korrektur wird mit Datum und Autor gespeichert; die Erinnerungen folgen ihrem Intervall",
+            "Lesen Sie Messgerät und Sensor im selben Moment ab.",
+            "Tragen Sie den Wert des Messgeräts ein. Bei einem Zähler: das Volumen des Gefäßes oder die Differenz seiner Stände.",
+            "Das System speichert die Korrektur mit Datum und Ihrem Namen und erinnert an den nächsten Abgleich.",
           ],
         },
       ],
@@ -315,13 +360,6 @@ export const moreDe: AqMore = {
   ],
 
   extra: {
-    circulation: [
-      {
-        title: "In der Oberfläche",
-        text: ["Die Karte Filtration unter Service -> Control zeigt den Live-Durchfluss und was den Dienst zurückhält - \"Durchfluss nicht kalibriert - Durchflusskalibrierung starten\", solange die Kurve fehlt."],
-        shot: { name: "aq-service-control", caption: "Service - Control: eine Karte je Dienst mit Wert, Zustand und Schaltern" },
-      },
-    ],
     filtration: [
       {
         title: "In der Oberfläche",
@@ -349,19 +387,6 @@ export const moreDe: AqMore = {
           "Service -> System: die O2-Notschwelle, die die Belüftung einschaltet",
         ],
         shot: { name: "aq-settings-schedules", caption: "Service - Settings - Schedules: der Zeitplan jedes Dienstes in einer Tabelle" },
-      },
-    ],
-    "water-change": [
-      {
-        title: "Einrichten",
-        steps: [
-          "Service -> Dosing -> Water exchange: der tägliche Wechsel in % des Volumens (z. B. 10 % von 800 l - 4 Portionen zu 20 l)",
-          "Der Mindestversorgungsdruck - darunter wird eine Portion übersprungen",
-          "Der erwartete Durchfluss in l/min - er setzt die Zeitgrenze der Portion (das Doppelte der erwarteten Zeit)",
-          "Service -> Settings -> Schedules: die Zeiten der Portionen",
-          "Service -> Settings -> Parameters: die Warn- und Fehlerschwellen der Kartuschen",
-        ],
-        shot: { name: "aq-service-dosing", caption: "Service - Dosing: der Wasserwechsel und die Tagesmengen der Dünger" },
       },
     ],
     co2: [
@@ -396,30 +421,11 @@ export const moreDe: AqMore = {
         shot: { name: "aq-service-calibration", caption: "Service - Calibration: die Sonden, die Durchflusskurve, die Flaschen und die Pumpen" },
       },
     ],
-    uv: [
-      {
-        title: "Einrichten",
-        text: ["Das Fenster des UV ist eine Zeile unter Service -> Settings -> Schedules; die Lebensdauer der Lampe wird beim Wechsel aus der Wartungsliste eingetragen."],
-        shot: { name: "aq-settings-schedules", caption: "Service - Settings - Schedules: die UV-Klärung zwischen den anderen Diensten" },
-      },
-    ],
     light: [
       {
         title: "In der Oberfläche",
         text: ["Die ganze Einrichtung - von den Kanälen der Leuchte bis zu den Wh pro Tag - beschreibt die Anleitung zur Lichteinrichtung."],
         shot: { name: "aq-light-control", caption: "Main Light - Control: AUTO, die Wh des Tages, Spitze und Leistung jetzt, das Tagesdiagramm" },
-      },
-    ],
-    safety: [
-      {
-        title: "In der Oberfläche",
-        text: ["Service -> System ist die Matrix: eine Zeile je Bedingung mit ihrer Schwelle, eine Spalte je Dienst, eine Zelle - Stop, Force on oder Error. Service -> Settings -> Messages legt die Warn- und Fehlerstufe jedes Werts und jeder Regel fest."],
-        shot: { name: "aq-service-system", caption: "Service - System - Safety: Bedingungen mit Schwellen gegen jeden Dienst" },
-      },
-      {
-        title: "Meldestufen",
-        text: [],
-        shot: { name: "aq-settings-messages", caption: "Service - Settings - Messages: die Warn- und Fehlerstufe jedes Werts und jeder Sicherheitsregel" },
       },
     ],
     maintenance: [

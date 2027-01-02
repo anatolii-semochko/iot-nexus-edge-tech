@@ -113,7 +113,7 @@ export const de: FastContent = {
   },
   computer: {
     eyebrow: "Gemessen",
-    title: "Wie gleichmäßig ein normales Linux läuft",
+    title: "Ein normales Linux ist pünktlich - fast immer",
     lead: "Wir ließen auf einem Laptop neben der Demo eine einfache Schleife laufen und notierten, um wie viel sich jede Runde verspätet.",
     cols: ["Schleife", "Meistens", "99 von 100 Runden", "Die schlechteste"],
     loop: "alle {ms} ms",

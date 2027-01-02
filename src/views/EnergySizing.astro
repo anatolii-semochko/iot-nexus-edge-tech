@@ -8,6 +8,17 @@ import { t } from "../i18n/ui";
 import { sizing } from "../i18n/sizing";
 import { SIZING_SOURCES } from "../i18n/sizing/sources";
 import hero from "../assets/pictures/sizing/curves.webp";
+import calcGrid from "../assets/pictures/sizing/calc-grid.webp";
+import calcGen from "../assets/pictures/sizing/calc-gen.webp";
+import calcStore from "../assets/pictures/sizing/calc-store.webp";
+import calcUse from "../assets/pictures/sizing/calc-use.webp";
+import calcWeather from "../assets/pictures/sizing/calc-weather.webp";
+import calcForecast from "../assets/pictures/sizing/calc-forecast.webp";
+import sizTwo from "../assets/pictures/sizing/siz-two.webp";
+import sizSpare from "../assets/pictures/sizing/siz-spare.webp";
+import sizSwings from "../assets/pictures/sizing/siz-swings.webp";
+import sizMast from "../assets/pictures/sizing/siz-mast.webp";
+import sizPeak from "../assets/pictures/sizing/siz-peak.webp";
 
 interface Props {
   locale: Locale;
@@ -15,6 +26,6 @@ interface Props {
 const { locale } = Astro.props;
 const c = sizing(locale);
 ---
-<CalcPage locale={locale} path="/energy-sizing/" c={c} hero={hero} second="/learning-from-data/" demo={{ target: "energy", label: t(locale).cta.demoEnergy }} related={["costs", "heating", "learning"]} sources={SIZING_SOURCES}>
+<CalcPage locale={locale} path="/energy-sizing/" c={c} hero={hero} parts={[calcGrid, calcGen, calcStore, calcUse, calcWeather, calcForecast]} halves={sizTwo} decides={[sizSpare, sizSwings, sizMast, sizPeak]} second="/learning-from-data/" demo={{ target: "energy", label: t(locale).cta.demoEnergy }} related={["costs", "heating", "learning"]} sources={SIZING_SOURCES}>
   <EnergyCalc locale={locale} t={c.calc} />
 </CalcPage>

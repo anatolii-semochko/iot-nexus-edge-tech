@@ -1,0 +1,68 @@
+---
+// The payback drawn (/solutions/factory/economics/): what the freed hours bring, added up month by month, against the
+// investment's line - with the default useful share and with a half. The figures - data/factory-economics.ts.
+import { DEFAULTS, compute } from "../data/factory-economics";
+import type { Locale } from "../i18n/config";
+
+interface Props {
+  locale: Locale;
+  t: { alt: string; capex: string; line: string; months: string; unit: string };
+}
+const { locale, t } = Astro.props;
+const nf = (v: number, d = 0) => v.toLocaleString(locale, { maximumFractionDigits: d, minimumFractionDigits: d });
+const [W, H, L, R, T, B] = [500, 350, 50, 14, 34, 54];
+const shares = [DEFAULTS.usefulSharePct, 50].map((pct) => ({ pct, r: compute({ ...DEFAULTS, usefulSharePct: pct }) }));
+const capex = shares[0]!.r.capexEur;
+const months = Math.ceil(Math.max(...shares.map(({ r }) => r.paybackMonths ?? 0))) + 1;
+const top = Math.ceil((capex * 1.5) / 50000) * 50000;
+const x = (m: number) => L + ((W - L - R) * m) / months;
+const y = (eur: number) => H - B - ((H - T - B) * eur) / top;
+const ticks = Array.from({ length: top / 50000 + 1 }, (_, k) => k * 50000);
+const lines = shares.map(({ pct, r }, k) => {
+  const end = Math.min(months, top / r.netEurMonth);
+  return { pct, cls: k ? "half" : "main", end, net: r.netEurMonth, back: r.paybackMonths ?? 0 };
+});
+---
+<figure>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.alt} xmlns="http://www.w3.org/2000/svg">
+    <text x="4" y="16" class="tick">{t.unit}</text>
+    {ticks.map((v) => <><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} class="grid" /><text x={L - 8} y={y(v) + 5} text-anchor="end" class="tick">{nf(v / 1000)}</text></>)}
+    {Array.from({ length: months + 1 }, (_, m) => <text x={x(m)} y={H - B + 22} text-anchor="middle" class="tick">{m}</text>)}
+    <text x={W - R} y={H - 6} text-anchor="end" class="tick">{t.months}</text>
+    <line x1={L} x2={W - R} y1={y(capex)} y2={y(capex)} class="capex" />
+    <text x={L + 6} y={y(capex) - 8} class="label capex-label">{t.capex}</text>
+    {lines.map((l) => <line x1={x(0)} y1={y(0)} x2={x(l.end)} y2={y(l.net * l.end)} class:list={["save", l.cls]} />)}
+    {lines.map((l) => (
+      <>
+        <line x1={x(l.back)} x2={x(l.back)} y1={y(capex)} y2={y(0)} class="drop" />
+        <circle cx={x(l.back)} cy={y(capex)} r="6" class:list={["cross", l.cls]} />
+        <text x={x(l.back) + 7} y={y(0) - 10} class="label">{nf(l.back, 1)}</text>
+      </>
+    ))}
+  </svg>
+  <figcaption>{lines.map((l) => <span><i class={l.cls} />{t.line.replace("{share}", `${nf(l.pct)} %`)}</span>)}</figcaption>
+</figure>
+
+<style>
+  figure { margin: 0; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  svg { display: block; width: 100%; height: auto; }
+  text { font-family: inherit; fill: var(--muted); }
+  .tick { font-size: 13px; }
+  .label { font-size: 14px; font-weight: 600; fill: var(--text); }
+  /* a phone shrinks the drawing - its words grow */
+  @media (max-width: 520px) { figure { padding: 12px; } .tick { font-size: 18px; } .label { font-size: 19px; } }
+  .capex-label { fill: var(--amber-on-light); }
+  .grid { stroke: var(--line); stroke-width: 1; }
+  .capex { stroke: var(--amber-on-light); stroke-width: 2; }
+  .save { stroke-width: 2.5; stroke-linecap: round; }
+  .save.main { stroke: var(--blue); }
+  .save.half { stroke: var(--muted); stroke-dasharray: 7 6; }
+  .drop { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 4; }
+  .cross { stroke: var(--surface); stroke-width: 2; }
+  .cross.main { fill: var(--blue); }
+  .cross.half { fill: var(--muted); }
+  figcaption { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 10px; font-size: 14px; color: var(--text); }
+  figcaption span { display: inline-flex; align-items: center; gap: 8px; }
+  i { width: 22px; border-top: 3px solid var(--blue); }
+  i.half { border-top: 3px dashed var(--muted); }
+</style>

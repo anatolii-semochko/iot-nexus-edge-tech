@@ -1,10 +1,10 @@
-import type { ArchitecturesContent } from "./types";
+import type { ArchBase } from "./types";
 import { SOURCES } from "./sources";
 import { moreEs } from "./more-es";
 
 const status = { live: "Implementado", possible: "Posible", planned: "Previsto" } as const;
 
-export const es: ArchitecturesContent = {
+export const es: ArchBase = {
   hub: {
     title: "Arquitecturas",
     description:
@@ -110,7 +110,7 @@ export const es: ArchitecturesContent = {
           "Una orden peligrosa, como encender a la vez el calentador y el enfriador, Rasbora la rechaza, la dé quien la dé.",
           "Un horno o el quemador de una caldera no pueden pararse nunca. Los lleva su propio controlador; Rasbora fija el modo y vigila.",
         ],
-        see: [{ label: "Un PLC bajo Rasbora", to: "/architectures/controller/#levels" }],
+        see: [{ label: "Cuando el centro se para: capas y segmentos", to: "/architectures/reliability/" }, { label: "Un PLC bajo Rasbora", to: "/architectures/controller/#levels" }],
       },
       {
         id: "backups",
@@ -237,7 +237,7 @@ export const es: ArchitecturesContent = {
         ],
         picture: "scale",
         alt: "El armario de Rasbora con cuatro cables de distintos colores hacia sus máquinas; una casa en una superficie aparte está conectada por la red",
-        see: [{ label: "Bajo SCADA", to: "/architectures/supervised/" }, { label: "Muchas instalaciones", to: "/architectures/multisite/" }],
+        see: [{ label: "Segmentos de una instalación", to: "/architectures/reliability/#segments" }, { label: "Bajo SCADA", to: "/architectures/supervised/" }, { label: "Muchas instalaciones", to: "/architectures/multisite/" }],
       },
     ],
     figures: {
@@ -367,7 +367,7 @@ export const es: ArchitecturesContent = {
         ],
         picture: "agents",
         alt: "La IA y un portátil con un script; las dos líneas pasan por un semáforo en ámbar y solo después llegan al armario de Rasbora",
-        see: [{ label: "Controlado desde fuera", to: "/integrations/#external" }, { label: "Permisos de la IA y protección ante errores", to: "/ai-control/" }],
+        see: [{ label: "Cuando el centro se para: capas y segmentos", to: "/architectures/reliability/#offline" }, { label: "Controlado desde fuera", to: "/integrations/#external" }, { label: "Permisos de la IA y protección ante errores", to: "/ai-control/" }],
       },
     ],
     figures: {

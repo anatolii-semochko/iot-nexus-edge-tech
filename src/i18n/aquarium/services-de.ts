@@ -174,7 +174,8 @@ export const servicesDe: Record<"circulation" | "water-change" | "safety" | "uv"
         title: "Chloramin: Gewöhnliche Kohle reicht nicht",
         text: [
           "Viele Wasserwerke nehmen statt Chlor Chloramin: Es hält sich länger in den Rohren. Gewöhnliche Kohle entfernt es schlecht. Katalytische Kohle kann es besser, wenn das Wasser langsam hindurchfließt.",
-          "Einfacher ist ein Wasseraufbereiter. Die Liter zählt der Sensor 21 schon, und die Dosierpumpen 28 stehen daneben: Ein freier Kanal könnte zu jeder Portion Aufbereiter geben. Diese Verbindung gibt es im Programm noch nicht, vorerst geben Sie ihn selbst zu.",
+          "Einfacher ist ein Wasseraufbereiter. Die Liter zählt der Sensor 21 schon, und die Dosierpumpen 28 stehen daneben: Ein freier Kanal gibt den Aufbereiter genau nach diesen Litern. Ist der Wasserwechsel vorbei, gibt die Pumpe so viel, wie dieses Wasser braucht. Von Hand nachgefüllt? Auch das hat der Zähler erfasst.",
+          "Eines ist zu beachten: Eine sehr kleine Dosis ist für die Pumpe zu kurz und wartet, bis mehr Wasser zugelaufen ist. Verdünnen Sie den Aufbereiter, dann kommt er nach jedem Wechsel dazu.",
         ],
       },
       {
@@ -209,6 +210,7 @@ export const servicesDe: Record<"circulation" | "water-change" | "safety" | "uv"
           rows: [
             { label: "Zu wenig Wasser", cells: [2, 2, 0, 2, 2, 2, 2] },
             { label: "Überlauf", cells: [0, 0, 0, 2, 0, 0, 0] },
+            { label: "Wasser auf dem Boden", cells: [0, 0, 0, 2, 0, 0, 0] },
             { label: "Kein Durchfluss", cells: [0, 2, 0, 0, 2, 0, 0] },
             { label: "O2 kritisch niedrig", cells: [0, 0, 1, 0, 0, 0, 0] },
             { label: "O2 zu niedrig für CO2", cells: [0, 0, 0, 0, 2, 0, 0] },
@@ -222,7 +224,7 @@ export const servicesDe: Record<"circulation" | "water-change" | "safety" | "uv"
           "Die Tabelle zeigt nur, was Ihr Becken hat: Ohne O2-Sonde fehlen auch ihre Zeilen",
           "Die Schwellen ändern Sie, und die Prozesse arbeiten genau danach",
           "Für einen Dienst, der eine Regel nicht braucht, lässt sie sich abschalten. Ein Tauchheizer zum Beispiel braucht keinen Durchfluss",
-          "Die wichtigsten Regeln lassen sich nicht abschalten: Überlauf, O2-Mangel, niedriger pH, Überhitzung und ausgefallener Temperatursensor",
+          "Die wichtigsten Regeln lassen sich nicht abschalten: Wasser auf dem Boden, Überlauf, O2-Mangel, niedriger pH, Überhitzung und ausgefallener Temperatursensor",
         ],
       },
       {
@@ -244,7 +246,8 @@ export const servicesDe: Record<"circulation" | "water-change" | "safety" | "uv"
         points: [
           "Der Füllstandssensor 24 sitzt im Becken. Das Wasser ist gestiegen - also ist der Abfluss verstopft. Das Frischwasser stoppt sofort",
           "Der Lecksensor 25 liegt am tiefsten Punkt unter dem Schrank. Er bemerkt, was der erste nicht sieht: eine undichte Verbindung, einen gerissenen Filter, einen abgerutschten Schlauch",
-          "Der Lecksensor wird vorerst an einen freien Eingang eines Knotens angeschlossen. Eine eigene Zeile in der Tabelle, die das Wasser selbst stoppt, hat er noch nicht",
+          "Wasser auf dem Boden: Das Frischwasser stoppt sofort, und Sie bekommen Alarm. Abschalten lässt sich das nicht",
+          "Auch die Pumpe stoppt, wenn Sie es so einstellen. Ein Außenfilter leckt, solange sie läuft, doch ohne Strömung sterben seine Bakterien nach wenigen Stunden - deshalb entscheiden Sie",
         ],
       },
       {

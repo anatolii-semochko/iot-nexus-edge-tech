@@ -277,7 +277,7 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           ],
           partsGrid: "plain",
           parts: [
-            { title: "Aquarium Control - die Basis", text: ["Einer pro Becken. Wasser- und Raumtemperatur, die Pumpe 12 mit dem Durchflusssensor 13, der Heizer 26, der UV-Klärer 10, der Luftkompressor 45, die Wasserstandssensoren 24, die Innenfilter. Frischwasser: Ventil 20, Durchflusssensor 21, Druck."] },
+            { title: "Aquarium Control - die Basis", text: ["Einer pro Becken. Wasser- und Raumtemperatur, die Pumpe 12 mit dem Durchflusssensor 13, der Heizer 26, der UV-Klärer 10, der Luftkompressor 45, die Wasserstandssensoren 24, der Leckagesensor 25, die Innenfilter. Frischwasser: Ventil 20, Durchflusssensor 21, Druck."] },
             { title: "CO2 Control", text: ["Die pH-Sonde mit Temperatur (in der Kammer 9), der Vorratsdruck 34, der Blasenzähler 37, das CO2-Ventil 35."] },
             { title: "Water Quality", text: ["Gelöster Sauerstoff, Leitfähigkeit, NO3 und NH4 - alle Sonden in der Kammer 9."] },
             { title: "Nutrient Dosing", text: ["Fünf Pumpen 28 mit Stromüberwachung und die Füllstandssensoren von fünf Behältern 27."] },
@@ -286,7 +286,7 @@ export const buildDe: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           ],
           points: [
             "Jeder Knoten hat einen Summer, drei davon auch Status-LEDs: Von einem Problem erfahren Sie auch ohne Bildschirm.",
-            "Der Leckagesensor 25, das Entlüftungsventil des Reaktors 40 und der Regen 43 belegen vorerst freie Kanäle dieser Knoten. Eigene Rollen bekommen sie in den nächsten Versionen der Platinen.",
+            "Der Leckagesensor 25 hat am Basisknoten einen eigenen Eingang. Das Entlüftungsventil des Reaktors 40 und der Regen 43 belegen vorerst freie Kanäle: Eigene Rollen bekommen sie in den nächsten Versionen der Platinen.",
           ],
         },
         {

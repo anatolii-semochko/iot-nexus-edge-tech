@@ -276,7 +276,7 @@ export const buildEs: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           ],
           partsGrid: "plain",
           parts: [
-            { title: "Aquarium Control: la base", text: ["Uno por acuario. Temperaturas del agua y de la habitación, la bomba 12 con el sensor de caudal 13, el calentador 26, el UV 10, el compresor de aire 45, los sensores de nivel 24, los filtros internos. Agua nueva: la válvula 20, el sensor de caudal 21, la presión."] },
+            { title: "Aquarium Control: la base", text: ["Uno por acuario. Temperaturas del agua y de la habitación, la bomba 12 con el sensor de caudal 13, el calentador 26, el UV 10, el compresor de aire 45, los sensores de nivel 24, el sensor de fugas 25, los filtros internos. Agua nueva: la válvula 20, el sensor de caudal 21, la presión."] },
             { title: "CO2 Control", text: ["La sonda de pH con su temperatura (en la cámara 9), la presión de la reserva 34, el contador de burbujas 37, la válvula de CO2 35."] },
             { title: "Water Quality", text: ["Oxígeno disuelto, conductividad, NO3 y NH4: todas las sondas en la cámara 9."] },
             { title: "Nutrient Dosing", text: ["Cinco bombas 28 con control de corriente y los sensores de nivel de cinco depósitos 27."] },
@@ -285,7 +285,7 @@ export const buildEs: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           ],
           points: [
             "Cada nodo tiene un zumbador y tres de ellos, además, LED de estado: usted se entera de un problema sin mirar la pantalla.",
-            "El sensor de fugas 25, la válvula de purga del reactor 40 y la lluvia 43 ocupan por ahora canales libres de estos nodos. Tendrán su propio papel en las próximas versiones de las placas.",
+            "El sensor de fugas 25 tiene su propia entrada en el nodo base. La válvula de purga del reactor 40 y la lluvia 43 ocupan por ahora canales libres: tendrán su propio papel en las próximas versiones de las placas.",
           ],
         },
         {

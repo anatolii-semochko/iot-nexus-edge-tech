@@ -245,10 +245,10 @@ export const SECTION_PICS: Record<string, { pic: string; layout: "beside" | "ful
     de: "Drei Filterkartuschen, jede mit einer Anzeige für den Rest; die dritte ist fast verbraucht",
     es: "Tres cartuchos, cada uno con una barra de lo que queda; el tercero está casi agotado" } },
   "water-change#chloramine-ordinary-carbon-is-not-enough": { pic: "wc-conditioner", layout: "beside", alt: {
-    en: "The idea: the meter on the pipe tells the dosing pump how much conditioner to add",
-    uk: "Задум: лічильник на трубі підказує помпі-дозатору, скільки кондиціонера додати",
-    de: "Die Idee: Der Zähler am Rohr sagt der Dosierpumpe, wie viel Wasseraufbereiter sie zugeben soll",
-    es: "La idea: el contador del tubo indica a la bomba dosificadora cuánto acondicionador añadir" } },
+    en: "The meter on the pipe tells the dosing pump how much conditioner to add",
+    uk: "Лічильник на трубі підказує помпі-дозатору, скільки кондиціонера додати",
+    de: "Der Zähler am Rohr sagt der Dosierpumpe, wie viel Wasseraufbereiter sie zugeben soll",
+    es: "El contador del tubo indica a la bomba dosificadora cuánto acondicionador añadir" } },
   "safety#a-service-waits-for-the-one-it-depends-on": { pic: "sf-parents", layout: "beside", alt: {
     en: "The pump stands still; the heater, the UV lamp and the fertilizer, chained to it, are on pause",
     uk: "Помпа стоїть; нагрівач, УФ-лампа і добриво, зв'язані з нею ланцюгом, - на паузі",

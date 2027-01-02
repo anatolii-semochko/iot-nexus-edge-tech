@@ -1,0 +1,657 @@
+// What keeps a site alive when something stops (/architectures/reliability/, 2027-01-02, the user): the layers, the centre stopped,
+// a system cut into segments that run by themselves, how they are joined, the second centre - PLANNED, not there. Facts: the hub's failures
+// (hub-extra.ts), the core's modbus-server / remote-system READMEs, docs/LINK.md. Never built whole yet: several Rasboras as
+// segments under one - the page says so; a ready process has no input for the centre's wish.
+import type { Locale } from "../config";
+import type { ArchPage } from "./types";
+import { SOURCES } from "./sources";
+
+export interface Reliability {
+  page: ArchPage;
+  /** The hub's block (a wide link) and the short word of its contents. */
+  hub: { nav: string; eyebrow: string; title: string; text: string };
+}
+
+const OWN = [
+  { title: "Siemens - SIMATIC S7-1500R/H, redundant controllers (two CPUs, one takes over)", url: "https://www.siemens.com/s7-1500-rh" },
+  { title: "Caterpillar - Distributed synchronization and paralleling control (each generator its own controller)", url: "https://www.cat.com/en_US/by-industry/electric-power/Articles/White-papers/distributed-synchronization-and-paralleling-control.html" },
+  { title: "PostgreSQL - Failover of a standby server", url: "https://www.postgresql.org/docs/current/warm-standby-failover.html" },
+];
+const sources = [...OWN, SOURCES.nist80082, SOURCES.isa95, SOURCES.modbusTcp];
+
+const LINKS = {
+  failures: "/architectures/#failures",
+  unit: "/hardware/control-unit/",
+  pi: "/hardware/raspberry-pi/",
+  piNodes: "/hardware/raspberry-pi/#nodes",
+  hub: "/hardware/",
+  levels: "/architectures/controller/#levels",
+  fast: "/processes/fast-control/",
+  multisite: "/architectures/multisite/",
+  link: "/architectures/multisite/#link",
+  modbus: "/protocols/modbus/",
+  mqtt: "/protocols/mqtt/",
+  opcua: "/protocols/opcua/",
+  energy: "/solutions/energy-costs/",
+  backups: "/architectures/standalone/#backups",
+  supervised: "/architectures/supervised/",
+};
+
+const uk: Reliability = {
+  hub: {
+    nav: "Надійність",
+    eyebrow: "Надійність і живучість",
+    title: "Що працює, коли центр зупинився",
+    text: "Один центр - це і сила, і слабке місце. Які шари тримають обладнання, як поділити об'єкт на самостійні сегменти й чого поки немає: другого центру, що підхопить керування.",
+  },
+  page: {
+    title: "Надійність і живучість",
+    description: "Що станеться, коли центральний комп'ютер зупиниться: шари захисту, сторожова плата, поділ об'єкта на самостійні сегменти на Raspberry Pi чи PLC, зв'язок між ними й дублювання центру, яке поки в планах.",
+    eyebrow: "Архітектури / Надійність",
+    h1: "Щось колись зупиниться. Решта має працювати",
+    lead: "Один центр бачить увесь об'єкт і керує ним за спільним планом. Це його сила, але й слабке місце: зупиниться він - зупиниться і спільне керування. Ця сторінка про те, що тримає об'єкт у таку мить і як зробити, щоб стояло якнайменше.",
+    pictureAlt: "Позаду сіра шафа з чорним екраном, кабелі від неї обірвані під червоними хрестиками; спереду три окремі майданчики - енергія, опалення й піч - працюють, у кожного своя шафа Rasbora і зелений щит",
+    back: "Архітектури",
+    status: { live: "Реалізовано", possible: "Можливо", planned: "Заплановано" },
+    contents: "На цій сторінці",
+    sections: [
+      {
+        id: "layers",
+        eyebrow: "Шари",
+        title: "Чотири шари, і нижній не чекає на верхній",
+        paragraphs: ["Що ближче до обладнання, то простіша логіка і то менше вона від когось залежить. Зупинився верхній шар - нижні працюють далі."],
+        cards: [
+          { title: "1. Саме обладнання", text: "Аварійна кнопка, запобіжник, термостат, клапан. Працюють без жодної програми, і жодна програма їх не замінить." },
+          { title: "2. Вузол або PLC", text: "Тримає свої межі й свій швидкий контур, навіть коли комп'ютер мовчить.", to: LINKS.levels },
+          { title: "3. Сегмент", text: "Частина об'єкта з власним комп'ютером і власним планом: наприклад, енергосистема або опалення." },
+          { title: "4. Центр", text: "Бачить усіх одразу: спільний план, гроші, звіти, одна Панель для людей." },
+        ],
+        see: [{ label: "Що робити, коли секунди замало", to: LINKS.fast }],
+      },
+      {
+        id: "stopped",
+        eyebrow: "Центр зупинився",
+        title: "Центр мовчить, і це помітять за дві секунди",
+        paragraphs: ["Якщо всім об'єктом керує один комп'ютер, разом із ним стануть процеси, Панель та історія. Вузли, PLC і машини з власним контролером лишаться у своїх межах. А щоб комп'ютер не стояв довго, за ним стежить окрема плата в блоці керування."],
+        points: [
+          "Через 2 секунди мовчання плата засвічує червоний світлодіод, за хвилину вмикає звук.",
+          "Далі вона тричі пробує перезапустити комп'ютер: через 5, 15 і 30 хвилин.",
+          "Комп'ютер піднявся - усі служби стартують самі.",
+          "Команди процесів, старші за 10 хвилин, не виконуються: обладнання не отримає вчорашнього наказу.",
+        ],
+        picture: "stopped",
+        alt: "Сіра центральна шафа з чорним екраном під червоним хрестиком; сонячні панелі, компресор, теплова помпа й піч з'єднані тільки з нею. Перед шафою маленька плата з червоною лампою",
+        see: [{ label: "Блок керування зі сторожовою платою", to: LINKS.unit }, { label: "Усі відмови в одній таблиці", to: LINKS.failures }],
+      },
+      {
+        id: "segments",
+        eyebrow: "Сегменти",
+        title: "Поділіть об'єкт, і зупиниться тільки частина",
+        paragraphs: [
+          "Лінія підвіски, цех, енергосистема й опалення не мусять жити в одному комп'ютері. Кожна частина може мати свій: Raspberry Pi чи промисловий комп'ютер із Rasbora або PLC. Центр каже, чого хоче від сегмента. Як цього досягти, сегмент вирішує сам.",
+        ],
+        figure: "segments",
+        alt: "Схема: нагорі центр зі спільним планом, звітами й Панеллю; від нього лінії Modbus TCP і MQTT ведуть до чотирьох сегментів - лінії підвіски на PLC, цеху на промисловому комп'ютері з Rasbora, енергосистеми й опалення на Raspberry Pi з Rasbora; кожен має власний план, межі й історію, а під ним свої пристрої",
+        points: [
+          "Ділять там, де частина має сенс сама по собі. Будинок треба гріти й тоді, коли цех стоїть.",
+          "Першим власний контролер отримує те, що небезпечно або дорого зупиняти.",
+          "Ділити все підряд не варто. Кожен сегмент - це ще один комп'ютер, який треба оновлювати, копіювати й охороняти.",
+          "Потужний комп'ютер для сегмента не потрібен: на Raspberry Pi 4 працює все наше демо з 39 процесами.",
+        ],
+        note: "Чесно про стан справ. Піч із власним PLC під Rasbora працює в демо. Rasbora на Raspberry Pi і її сервер Modbus TCP теж працюють. Але кілька Rasbora в одну таку систему ми ще не збирали.",
+        see: [{ label: "Raspberry Pi: що обрати", to: LINKS.pi }, { label: "Сегменти в різних місцях - мережа об'єктів", to: LINKS.multisite }],
+      },
+      {
+        id: "offline",
+        eyebrow: "Зв'язок зник",
+        title: "Без центру енергосистема працює далі",
+        paragraphs: ["Енергосистема знає свої панелі, батарею й ціни на завтра. План на добу вона складає сама. Від центру приходить тільки побажання: скільки лишити для цеху, коли чекати великого навантаження. Зникне зв'язок - працюватиме за власним планом."],
+        points: [
+          "У сегменті лишаються його план, межі, тривоги, історія і власна Панель.",
+          "Центр показує, що сегмент мовчить, і не видає старих значень за свіжі.",
+          "Вирішіть заздалегідь, що робити з останнім побажанням центру: тримати його чи за кілька хвилин повернутися до власного плану. Це правило має жити в сегменті.",
+          "Зв'язок повернувся - центр читає поточний стан. Історія за час обриву лишається в сегменті, сама вона в центр не доповниться.",
+        ],
+        picture: "segmentOffline",
+        alt: "Ліворуч майданчик енергосистеми: шафа Rasbora керує сонячними панелями й батареєю, будинок має живлення, спереду зелений щит; праворуч на окремому майданчику центральна шафа, кабель між ними обірвано під червоним хрестиком",
+        see: [{ label: "Енергія: план на добу за цінами", to: LINKS.energy }],
+      },
+      {
+        id: "links",
+        eyebrow: "Зв'язок",
+        title: "Чим з'єднати центр і сегмент",
+        paragraphs: ["Звичайними промисловими протоколами. Тому сегментом може бути не тільки Rasbora, а й PLC чи готова машина іншого виробника, а центром - ваша SCADA."],
+        cards: [
+          { title: "Modbus TCP", text: "Сегмент виставляє вибрані значення як регістри. Центр читає їх як звичайний пристрій і пише лише туди, де ви дозволили.", to: LINKS.modbus },
+          { title: "MQTT", text: "Для малих контролерів і вузлів у мережі: вони самі надсилають значення, а брокер каже, хто зник.", to: LINKS.mqtt },
+          { title: "OPC UA", text: "Rasbora в ролі сервера: сегмент читає SCADA чи MES. Читати чужий сервер OPC UA сама Rasbora ще не вміє.", to: LINKS.opcua },
+          { title: "Звіти через HTTPS", text: "Для далеких місць: віддалена Rasbora дзвонить сама, портів не відкриває. Поки так уміють лише акваріуми.", to: LINKS.link },
+        ],
+        points: [
+          "Команда ззовні має автора й права, як і команда людини. Пристрій після неї переходить у ручний режим.",
+          "Тому побажання центру, наприклад резерв батареї, передають окремим значенням, а не командою просто на обладнання. Його читає процес сегмента. У готових процесах такого входу ще немає, потрібен власний.",
+        ],
+        see: [{ label: "Rasbora як сегмент під чужою SCADA", to: LINKS.supervised }],
+      },
+      {
+        id: "double",
+        eyebrow: "Дублювання - у планах",
+        title: "Другий центр, який підхопить керування",
+        paragraphs: ["Два комп'ютери роблять одну роботу: перший керує, другий тримає копію даних і стає на його місце. Великі PLC так уміють давно. Rasbora ще ні: це в планах, і ось що треба розв'язати."],
+        points: [
+          "Хто зараз головний? Якщо зникне зв'язок між ними, головним може вважати себе кожен, і обладнання отримає дві різні команди. Потрібен третій, хто розсудить.",
+          "Копія бази має встигати за оригіналом, інакше другий почне зі старих даних.",
+          "До шин CAN і RS-485 мають бути під'єднані обидва, а говорити - тільки один.",
+        ],
+        note: "Що можна вже сьогодні: тримати поруч запасний комп'ютер і свіжі копії налаштувань та бази. Перемикає людина.",
+        picture: "double",
+        alt: "Ліворуч шафа Rasbora керує компресором; праворуч друга така сама, але прозора, як креслення: її ще немає. Між ними дуга з копією даних",
+        see: [{ label: "Копії налаштувань", to: LINKS.backups }],
+      },
+      {
+        id: "hardware",
+        eyebrow: "Залізо",
+        title: "На чому тримається живучість",
+        paragraphs: ["Програма не може стежити сама за собою. Тому частину роботи виконують окремі плати."],
+        cards: [
+          { title: "Блок керування", text: "Raspberry Pi і сторожова плата в одній шафі. Плата світить, пищить і перезапускає комп'ютер.", to: LINKS.unit },
+          { title: "Raspberry Pi серед іншого обладнання", text: "Один комп'ютер на сегмент: що він робить сам, а що лишає вузлам і PLC.", to: LINKS.piNodes },
+          { title: "Вузли", text: "Плати на STM32 та ESP32 біля датчиків. Межі записано в прошивці.", to: LINKS.hub },
+        ],
+      },
+    ],
+    figures: {
+      segments: {
+        central: "Центр", centralSub: "спільний план, звіти, Панель", link: "побажання вниз, стан угору", protocols: "Modbus TCP, MQTT",
+        s1: "Лінія підвіски", c1: "PLC", s2: "Цех", c2: "Rasbora, панельний ПК", s3: "Енергосистема", c3: "Rasbora, Raspberry Pi", s4: "Опалення", c4: "Rasbora, Raspberry Pi",
+        own: "власний план і межі", d1: "візок, ванни, піч", d2: "верстати, повітря", d3: "сонце, батарея", d4: "помпи, кімнати", keeps: "Працює без центру",
+      },
+    },
+    nexus: {
+      eyebrow: "У Rasbora",
+      title: "Що є сьогодні, а чого ще немає",
+      lead: "Тут важливо не переплутати, тож без прикрас.",
+      items: [
+        { status: "live", text: "Сторожова плата стежить за комп'ютером, попереджає і перезапускає його." },
+        { status: "live", text: "Власний контур у PLC під Rasbora: так працює сушильна піч у демо." },
+        { status: "live", text: "Сервери Modbus TCP та OPC UA, вузол Sparkplug B: вибрані значення й дозволені команди для системи згори." },
+        { status: "live", text: "Мовчазний вузол видно за 3 секунди, застарілі команди не виконуються." },
+        { status: "possible", text: "Кілька Rasbora як сегменти під однією центральною. Усі частини готові, разом ми їх ще не збирали." },
+        { status: "possible", text: "Побажання центру у плані сегмента: через власний процес, який його читає." },
+        { status: "planned", text: "Другий центральний комп'ютер, що сам підхоплює керування." },
+      ],
+      links: [
+        { label: "Що буде, якщо…", to: LINKS.failures },
+        { label: "Блок керування", to: LINKS.unit },
+        { label: "Місце контуру: PLC чи Rasbora", to: LINKS.levels },
+      ],
+    },
+    sourcesTitle: "Джерела",
+    sources,
+  },
+};
+
+const en: Reliability = {
+  hub: {
+    nav: "Reliability",
+    eyebrow: "Reliability and survival",
+    title: "What works when the centre has stopped",
+    text: "One centre is a strength and a weak spot at once. Which layers hold the equipment, how to split a site into segments that run by themselves, and what isn't there yet: a second centre that takes over.",
+  },
+  page: {
+    title: "Reliability and survival",
+    description: "What happens when the central computer stops: layers of protection, the watchdog board, a site split into independent segments on a Raspberry Pi or a PLC, the links between them, and the duplicated centre that is still planned.",
+    eyebrow: "Architectures / Reliability",
+    h1: "Something will stop one day. The rest should go on",
+    lead: "One centre sees the whole site and runs it on one plan. That is its strength and its weak spot too: when it stops, the shared control stops with it. This page is about what holds the site at that moment, and how to make as little as possible stand still.",
+    pictureAlt: "At the back a grey cabinet with a black screen, its cables cut under red crosses; in front three separate floors - energy, heating and an oven - go on working, each with its own Rasbora cabinet and a green shield",
+    back: "Architectures",
+    status: { live: "Implemented", possible: "Possible", planned: "Planned" },
+    contents: "On this page",
+    sections: [
+      {
+        id: "layers",
+        eyebrow: "Layers",
+        title: "Four layers, and the lower never waits for the upper",
+        paragraphs: ["The closer to the equipment, the simpler the logic and the less it depends on anyone. When an upper layer stops, the lower ones carry on."],
+        cards: [
+          { title: "1. The equipment itself", text: "An emergency button, a fuse, a thermostat, a valve. They work without any program, and no program replaces them." },
+          { title: "2. A node or a PLC", text: "Holds its limits and its fast loop even while the computer is silent.", to: LINKS.levels },
+          { title: "3. A segment", text: "A part of the site with its own computer and its own plan: the energy system, for example, or the heating." },
+          { title: "4. The centre", text: "Sees everyone at once: the shared plan, the money, the reports, one Dashboard for people." },
+        ],
+        see: [{ label: "What to do when a second is too long", to: LINKS.fast }],
+      },
+      {
+        id: "stopped",
+        eyebrow: "The centre has stopped",
+        title: "The centre is silent, and it is noticed in two seconds",
+        paragraphs: ["If one computer runs the whole site, the processes, the Dashboard and the history stop with it. Nodes, PLCs and machines with their own controller stay within their limits. And so that the computer doesn't stand for long, a separate board in the control unit watches it."],
+        points: [
+          "After 2 seconds of silence the board lights a red LED, after a minute it sounds the buzzer.",
+          "Then it tries to restart the computer three times: after 5, 15 and 30 minutes.",
+          "Once the computer is up, all the services start by themselves.",
+          "Process commands older than 10 minutes are not carried out: the equipment won't get yesterday's order.",
+        ],
+        picture: "stopped",
+        alt: "A grey central cabinet with a black screen under a red cross; solar panels, a compressor, a heat pump and an oven are wired to it alone. In front of the cabinet a small board with a red lamp",
+        see: [{ label: "The control unit with its watchdog board", to: LINKS.unit }, { label: "All the failures in one table", to: LINKS.failures }],
+      },
+      {
+        id: "segments",
+        eyebrow: "Segments",
+        title: "Split the site, and only a part will stop",
+        paragraphs: [
+          "The hanging line, the shop, the energy system and the heating don't have to live in one computer. Each can have its own: a Raspberry Pi or an industrial computer with Rasbora, or a PLC. The centre says what it wants from a segment. How to get there, the segment decides itself.",
+        ],
+        figure: "segments",
+        alt: "Scheme: on top the centre with the shared plan, the reports and the Dashboard; lines of Modbus TCP and MQTT lead to four segments - the hanging line on a PLC, the shop on an industrial computer with Rasbora, the energy system and the heating on a Raspberry Pi with Rasbora; each has its own plan, limits and history, and its own devices below",
+        points: [
+          "Split where a part makes sense on its own. A house needs heat even when the shop stands still.",
+          "The first to get a controller of its own is whatever is dangerous or expensive to stop.",
+          "Don't split everything. Each segment is one more computer to update, back up and protect.",
+          "A segment doesn't need a powerful computer: a Raspberry Pi 4 runs our whole demo with its 39 processes.",
+        ],
+        note: "Honestly, where this stands. An oven with its own PLC under Rasbora works in the demo. Rasbora on a Raspberry Pi and its Modbus TCP server work too. But we haven't yet put several Rasboras together into one such system.",
+        see: [{ label: "Raspberry Pi: which to choose", to: LINKS.pi }, { label: "Segments in different places - a network of sites", to: LINKS.multisite }],
+      },
+      {
+        id: "offline",
+        eyebrow: "The link is gone",
+        title: "Without the centre the energy system carries on",
+        paragraphs: ["The energy system knows its panels, its battery and tomorrow's prices. It makes the day's plan itself. The centre only sends a wish: how much to leave for the shop, when to expect a heavy load. If the link goes, it works on its own plan."],
+        points: [
+          "The segment keeps its plan, limits, alarms, history and its own Dashboard.",
+          "The centre shows that the segment is silent and doesn't pass old values off as fresh.",
+          "Decide in advance what to do with the centre's last wish: hold it, or return to the segment's own plan after a few minutes. This rule has to live in the segment.",
+          "When the link is back, the centre reads the current state. The history of the break stays in the segment; it doesn't fill in at the centre by itself.",
+        ],
+        picture: "segmentOffline",
+        alt: "At the left the energy system's floor: a Rasbora cabinet runs the solar panels and the battery, the house has power, a green shield in front; at the right, on a floor of its own, the central cabinet; the cable between them is cut under a red cross",
+        see: [{ label: "Energy: the day's plan by prices", to: LINKS.energy }],
+      },
+      {
+        id: "links",
+        eyebrow: "The link",
+        title: "What joins the centre and a segment",
+        paragraphs: ["Ordinary industrial protocols. So a segment can be not only a Rasbora but a PLC or another maker's machine, and the centre can be your SCADA."],
+        cards: [
+          { title: "Modbus TCP", text: "The segment offers chosen values as registers. The centre reads them as an ordinary device and writes only where you allowed it.", to: LINKS.modbus },
+          { title: "MQTT", text: "For small controllers and nodes in the network: they send their values themselves, and the broker tells who is gone.", to: LINKS.mqtt },
+          { title: "OPC UA", text: "Rasbora as the server: a SCADA or an MES reads the segment. Rasbora itself can't read someone else's OPC UA server yet.", to: LINKS.opcua },
+          { title: "Reports over HTTPS", text: "For distant places: the remote Rasbora calls by itself and opens no ports. So far only aquariums can do this.", to: LINKS.link },
+        ],
+        points: [
+          "A command from outside has an author and rights, like a person's. After it the device is in manual mode.",
+          "So the centre's wish, a battery reserve for example, is passed as a value of its own, not as a command straight to the equipment. The segment's process reads it. The ready processes have no such input yet; it takes one of your own.",
+        ],
+        see: [{ label: "Rasbora as a segment under another SCADA", to: LINKS.supervised }],
+      },
+      {
+        id: "double",
+        eyebrow: "Duplication - planned",
+        title: "A second centre that takes over",
+        paragraphs: ["Two computers do one job: the first controls, the second keeps a copy of the data and steps into its place. Large PLCs have long been able to do this. Rasbora can't yet: it is planned, and this is what has to be solved."],
+        points: [
+          "Who leads now? If the link between them breaks, each may think it is the leader, and the equipment gets two different commands. A third party has to decide.",
+          "The copy of the database has to keep up with the original, or the second computer starts from old data.",
+          "Both have to be wired to the CAN and RS-485 buses, and only one may speak.",
+        ],
+        note: "What you can do today: keep a spare computer beside and fresh copies of the settings and the database. A person makes the switch.",
+        picture: "double",
+        alt: "At the left a Rasbora cabinet runs a compressor; at the right a second one just like it, but transparent like a drawing: it isn't there yet. Between them an arc carries a copy of the data",
+        see: [{ label: "Copies of the settings", to: LINKS.backups }],
+      },
+      {
+        id: "hardware",
+        eyebrow: "Hardware",
+        title: "What survival rests on",
+        paragraphs: ["A program can't watch over itself. So separate boards do a part of the work."],
+        cards: [
+          { title: "The control unit", text: "A Raspberry Pi and a watchdog board in one cabinet. The board lights up, beeps and restarts the computer.", to: LINKS.unit },
+          { title: "A Raspberry Pi among other equipment", text: "One computer per segment: what it does itself and what it leaves to nodes and PLCs.", to: LINKS.piNodes },
+          { title: "Nodes", text: "STM32 and ESP32 boards next to the sensors. Their limits are written in the firmware.", to: LINKS.hub },
+        ],
+      },
+    ],
+    figures: {
+      segments: {
+        central: "The centre", centralSub: "shared plan, reports, Dashboard", link: "wishes down, state up", protocols: "Modbus TCP, MQTT",
+        s1: "Hanging line", c1: "PLC", s2: "Shop", c2: "Rasbora, industrial PC", s3: "Energy system", c3: "Rasbora, Raspberry Pi", s4: "Heating", c4: "Rasbora, Raspberry Pi",
+        own: "its own plan and limits", d1: "hoist, baths, oven", d2: "machines, air", d3: "sun, battery", d4: "pumps, rooms", keeps: "Works without the centre",
+      },
+    },
+    nexus: {
+      eyebrow: "In Rasbora",
+      title: "What is there today and what isn't",
+      lead: "This is no place for a mix-up, so here it is plainly.",
+      items: [
+        { status: "live", text: "The watchdog board watches the computer, warns and restarts it." },
+        { status: "live", text: "A loop of its own in a PLC under Rasbora: the demo's drying oven works this way." },
+        { status: "live", text: "Modbus TCP and OPC UA servers, a Sparkplug B node: chosen values and allowed commands for a system above." },
+        { status: "live", text: "A silent node is seen in 3 seconds, stale commands are not carried out." },
+        { status: "possible", text: "Several Rasboras as segments under a central one. All the parts are there; we haven't put them together yet." },
+        { status: "possible", text: "The centre's wish in a segment's plan: through a process of your own that reads it." },
+        { status: "planned", text: "A second central computer that takes over by itself." },
+      ],
+      links: [
+        { label: "What happens if…", to: LINKS.failures },
+        { label: "The control unit", to: LINKS.unit },
+        { label: "Where a loop belongs: a PLC or Rasbora", to: LINKS.levels },
+      ],
+    },
+    sourcesTitle: "Sources",
+    sources,
+  },
+};
+
+const de: Reliability = {
+  hub: {
+    nav: "Zuverlässigkeit",
+    eyebrow: "Zuverlässigkeit und Ausfall",
+    title: "Was läuft, wenn die Zentrale steht",
+    text: "Eine Zentrale ist Stärke und Schwachstelle zugleich. Welche Schichten die Technik halten, wie man eine Anlage in selbstständige Segmente teilt und was noch fehlt: eine zweite Zentrale, die übernimmt.",
+  },
+  page: {
+    title: "Zuverlässigkeit und Ausfall",
+    description: "Was passiert, wenn der zentrale Rechner stehen bleibt: Schutzschichten, Watchdog-Platine, Aufteilung in selbstständige Segmente auf Raspberry Pi oder SPS, die Verbindungen dazwischen und die doppelte Zentrale, die noch geplant ist.",
+    eyebrow: "Architekturen / Zuverlässigkeit",
+    h1: "Irgendwann bleibt etwas stehen. Der Rest soll weiterlaufen",
+    lead: "Eine Zentrale sieht die ganze Anlage und steuert sie nach einem gemeinsamen Plan. Das ist ihre Stärke und zugleich ihre Schwachstelle: Bleibt sie stehen, steht auch die gemeinsame Steuerung. Hier geht es darum, was die Anlage in diesem Moment hält und wie möglichst wenig stillsteht.",
+    pictureAlt: "Hinten ein grauer Schrank mit schwarzem Bildschirm, seine Kabel sind unter roten Kreuzen gekappt; vorn arbeiten drei getrennte Flächen weiter - Energie, Heizung und Ofen -, jede mit eigenem Rasbora-Schrank und grünem Schild",
+    back: "Architekturen",
+    status: { live: "Umgesetzt", possible: "Möglich", planned: "Geplant" },
+    contents: "Auf dieser Seite",
+    sections: [
+      {
+        id: "layers",
+        eyebrow: "Schichten",
+        title: "Vier Schichten, und die untere wartet nie auf die obere",
+        paragraphs: ["Je näher an der Technik, desto einfacher die Logik und desto weniger hängt sie von anderen ab. Fällt eine obere Schicht aus, arbeiten die unteren weiter."],
+        cards: [
+          { title: "1. Die Technik selbst", text: "Not-Aus, Sicherung, Thermostat, Ventil. Sie arbeiten ganz ohne Programm, und kein Programm ersetzt sie." },
+          { title: "2. Knoten oder SPS", text: "Hält die eigenen Grenzen und den schnellen Regelkreis, auch wenn der Rechner schweigt.", to: LINKS.levels },
+          { title: "3. Segment", text: "Ein Teil der Anlage mit eigenem Rechner und eigenem Plan, zum Beispiel das Energiesystem oder die Heizung." },
+          { title: "4. Zentrale", text: "Sieht alle zugleich: gemeinsamer Plan, Kosten, Berichte, ein Dashboard für die Menschen." },
+        ],
+        see: [{ label: "Wenn eine Sekunde zu lang ist", to: LINKS.fast }],
+      },
+      {
+        id: "stopped",
+        eyebrow: "Die Zentrale steht",
+        title: "Die Zentrale schweigt, und nach zwei Sekunden fällt es auf",
+        paragraphs: ["Steuert ein einziger Rechner die ganze Anlage, stehen mit ihm auch die Prozesse, das Dashboard und die Historie. Knoten, SPS und Maschinen mit eigener Steuerung bleiben in ihren Grenzen. Damit der Rechner nicht lange steht, überwacht ihn eine eigene Platine in der Steuereinheit."],
+        points: [
+          "Nach 2 Sekunden Stille leuchtet eine rote LED, nach einer Minute ertönt der Summer.",
+          "Danach versucht die Platine dreimal einen Neustart: nach 5, 15 und 30 Minuten.",
+          "Läuft der Rechner wieder, starten alle Dienste von selbst.",
+          "Prozessbefehle, die älter als 10 Minuten sind, werden nicht mehr ausgeführt: Die Technik bekommt keinen Befehl von gestern.",
+        ],
+        picture: "stopped",
+        alt: "Ein grauer zentraler Schrank mit schwarzem Bildschirm unter einem roten Kreuz; Solarmodule, Kompressor, Wärmepumpe und Ofen hängen nur an ihm. Davor eine kleine Platine mit roter Lampe",
+        see: [{ label: "Die Steuereinheit mit Watchdog-Platine", to: LINKS.unit }, { label: "Alle Ausfälle in einer Tabelle", to: LINKS.failures }],
+      },
+      {
+        id: "segments",
+        eyebrow: "Segmente",
+        title: "Teilen Sie die Anlage, dann steht nur ein Teil",
+        paragraphs: [
+          "Gehängelinie, Werkstatt, Energiesystem und Heizung müssen nicht in einem Rechner wohnen. Jeder Teil kann seinen eigenen haben: einen Raspberry Pi oder Industrie-PC mit Rasbora oder eine SPS. Die Zentrale sagt, was sie vom Segment möchte. Wie es dorthin kommt, entscheidet das Segment selbst.",
+        ],
+        figure: "segments",
+        alt: "Schema: oben die Zentrale mit gemeinsamem Plan, Berichten und Dashboard; Leitungen mit Modbus TCP und MQTT führen zu vier Segmenten - Gehängelinie mit SPS, Werkstatt mit Rasbora auf einem Industrie-PC, Energiesystem und Heizung mit Rasbora auf einem Raspberry Pi; jedes hat eigenen Plan, eigene Grenzen und Historie, darunter seine Geräte",
+        points: [
+          "Geteilt wird dort, wo ein Teil für sich allein Sinn ergibt. Ein Haus braucht Wärme, auch wenn die Werkstatt steht.",
+          "Zuerst bekommt das eine eigene Steuerung, dessen Stillstand gefährlich oder teuer ist.",
+          "Alles zu teilen lohnt sich nicht. Jedes Segment ist ein weiterer Rechner, den man aktualisieren, sichern und schützen muss.",
+          "Ein starker Rechner ist dafür nicht nötig: Auf einem Raspberry Pi 4 läuft unsere ganze Demo mit 39 Prozessen.",
+        ],
+        note: "Ehrlich zum Stand: Ein Ofen mit eigener SPS unter Rasbora läuft in der Demo. Auch Rasbora auf einem Raspberry Pi und sein Modbus-TCP-Server laufen. Mehrere Rasbora haben wir aber noch nicht zu einem solchen System zusammengesetzt.",
+        see: [{ label: "Raspberry Pi: welcher passt", to: LINKS.pi }, { label: "Segmente an verschiedenen Orten - mehrere Anlagen", to: LINKS.multisite }],
+      },
+      {
+        id: "offline",
+        eyebrow: "Die Verbindung ist weg",
+        title: "Auch ohne Zentrale läuft das Energiesystem weiter",
+        paragraphs: ["Das Energiesystem kennt seine Module, seine Batterie und die Preise von morgen. Den Tagesplan macht es selbst. Von der Zentrale kommt nur ein Wunsch: wie viel für die Werkstatt bleiben soll, wann mit einer großen Last zu rechnen ist. Reißt die Verbindung ab, gilt der eigene Plan."],
+        points: [
+          "Im Segment bleiben Plan, Grenzen, Alarme, Historie und ein eigenes Dashboard.",
+          "Die Zentrale zeigt, dass das Segment schweigt, und gibt alte Werte nicht als frische aus.",
+          "Legen Sie vorher fest, was mit dem letzten Wunsch der Zentrale geschieht: halten oder nach einigen Minuten zum eigenen Plan zurückkehren. Diese Regel gehört ins Segment.",
+          "Steht die Verbindung wieder, liest die Zentrale den aktuellen Zustand. Die Historie der Unterbrechung bleibt im Segment, von selbst wird sie in der Zentrale nicht nachgetragen.",
+        ],
+        picture: "segmentOffline",
+        alt: "Links die Fläche des Energiesystems: Ein Rasbora-Schrank steuert Solarmodule und Batterie, das Haus hat Strom, davor ein grünes Schild; rechts auf eigener Fläche der zentrale Schrank; das Kabel dazwischen ist unter einem roten Kreuz gekappt",
+        see: [{ label: "Energie: der Tagesplan nach Preisen", to: LINKS.energy }],
+      },
+      {
+        id: "links",
+        eyebrow: "Verbindung",
+        title: "Womit Zentrale und Segment verbunden sind",
+        paragraphs: ["Mit üblichen Industrieprotokollen. Deshalb kann ein Segment nicht nur ein Rasbora sein, sondern auch eine SPS oder die Maschine eines anderen Herstellers, und die Zentrale kann Ihr SCADA sein."],
+        cards: [
+          { title: "Modbus TCP", text: "Das Segment bietet ausgewählte Werte als Register an. Die Zentrale liest sie wie ein gewöhnliches Gerät und schreibt nur dort, wo Sie es erlaubt haben.", to: LINKS.modbus },
+          { title: "MQTT", text: "Für kleine Steuerungen und Knoten im Netz: Sie senden ihre Werte selbst, und der Broker meldet, wer verschwunden ist.", to: LINKS.mqtt },
+          { title: "OPC UA", text: "Rasbora als Server: SCADA oder MES liest das Segment. Einen fremden OPC-UA-Server kann Rasbora selbst noch nicht lesen.", to: LINKS.opcua },
+          { title: "Berichte über HTTPS", text: "Für entfernte Orte: Das entfernte Rasbora meldet sich selbst und öffnet keine Ports. Bisher können das nur Aquarien.", to: LINKS.link },
+        ],
+        points: [
+          "Ein Befehl von außen hat einen Urheber und Rechte, genau wie der eines Menschen. Danach steht das Gerät auf Handbetrieb.",
+          "Darum wird ein Wunsch der Zentrale, etwa eine Batteriereserve, als eigener Wert übergeben und nicht als Befehl direkt an die Technik. Der Prozess des Segments liest ihn. Die fertigen Prozesse haben dafür noch keinen Eingang, man braucht einen eigenen.",
+        ],
+        see: [{ label: "Rasbora als Segment unter einem fremden SCADA", to: LINKS.supervised }],
+      },
+      {
+        id: "double",
+        eyebrow: "Doppelte Zentrale - geplant",
+        title: "Eine zweite Zentrale, die übernimmt",
+        paragraphs: ["Zwei Rechner machen eine Arbeit: Der erste steuert, der zweite hält eine Kopie der Daten und springt ein. Große SPS können das seit Langem. Rasbora kann es noch nicht: Es ist geplant, und das hier ist zu lösen."],
+        points: [
+          "Wer führt gerade? Reißt die Verbindung zwischen beiden ab, kann sich jeder für den Ersten halten, und die Technik bekommt zwei verschiedene Befehle. Ein Dritter muss entscheiden.",
+          "Die Kopie der Datenbank muss mit dem Original Schritt halten, sonst beginnt der zweite Rechner mit alten Daten.",
+          "An CAN und RS-485 müssen beide angeschlossen sein, sprechen darf nur einer.",
+        ],
+        note: "Was schon heute geht: einen Ersatzrechner danebenstellen und frische Kopien der Einstellungen und der Datenbank bereithalten. Umschalten muss ein Mensch.",
+        picture: "double",
+        alt: "Links steuert ein Rasbora-Schrank einen Kompressor; rechts steht ein zweiter, gleicher, aber durchsichtig wie eine Zeichnung: Es gibt ihn noch nicht. Dazwischen trägt ein Bogen die Kopie der Daten",
+        see: [{ label: "Kopien der Einstellungen", to: LINKS.backups }],
+      },
+      {
+        id: "hardware",
+        eyebrow: "Hardware",
+        title: "Worauf das alles ruht",
+        paragraphs: ["Ein Programm kann nicht über sich selbst wachen. Deshalb übernehmen eigene Platinen einen Teil der Arbeit."],
+        cards: [
+          { title: "Steuereinheit", text: "Raspberry Pi und Watchdog-Platine in einem Schrank. Die Platine leuchtet, piept und startet den Rechner neu.", to: LINKS.unit },
+          { title: "Raspberry Pi zwischen anderer Technik", text: "Ein Rechner je Segment: was er selbst tut und was er Knoten und SPS überlässt.", to: LINKS.piNodes },
+          { title: "Knoten", text: "Platinen mit STM32 und ESP32 direkt bei den Sensoren. Ihre Grenzen stehen in der Firmware.", to: LINKS.hub },
+        ],
+      },
+    ],
+    figures: {
+      segments: {
+        central: "Zentrale", centralSub: "gemeinsamer Plan, Berichte, Dashboard", link: "Wünsche nach unten, Zustand nach oben", protocols: "Modbus TCP, MQTT",
+        s1: "Gehängelinie", c1: "SPS", s2: "Werkstatt", c2: "Rasbora, Industrie-PC", s3: "Energiesystem", c3: "Rasbora, Raspberry Pi", s4: "Heizung", c4: "Rasbora, Raspberry Pi",
+        own: "eigener Plan, eigene Grenzen", d1: "Wagen, Bäder, Ofen", d2: "Maschinen, Druckluft", d3: "Sonne, Batterie", d4: "Pumpen, Räume", keeps: "Läuft ohne Zentrale",
+      },
+    },
+    nexus: {
+      eyebrow: "In Rasbora",
+      title: "Was es heute gibt und was noch nicht",
+      lead: "Hier darf nichts verwechselt werden, also ganz nüchtern.",
+      items: [
+        { status: "live", text: "Die Watchdog-Platine überwacht den Rechner, warnt und startet ihn neu." },
+        { status: "live", text: "Ein eigener Regelkreis in der SPS unter Rasbora: So arbeitet der Trockenofen in der Demo." },
+        { status: "live", text: "Server für Modbus TCP und OPC UA, ein Sparkplug-B-Knoten: ausgewählte Werte und erlaubte Befehle für das System darüber." },
+        { status: "live", text: "Ein stummer Knoten fällt nach 3 Sekunden auf, veraltete Befehle werden nicht ausgeführt." },
+        { status: "possible", text: "Mehrere Rasbora als Segmente unter einem zentralen. Alle Teile sind da, zusammengesetzt haben wir sie noch nicht." },
+        { status: "possible", text: "Der Wunsch der Zentrale im Plan eines Segments: über einen eigenen Prozess, der ihn liest." },
+        { status: "planned", text: "Ein zweiter zentraler Rechner, der von selbst übernimmt." },
+      ],
+      links: [
+        { label: "Was passiert, wenn…", to: LINKS.failures },
+        { label: "Steuereinheit", to: LINKS.unit },
+        { label: "Wohin der Regelkreis gehört: SPS oder Rasbora", to: LINKS.levels },
+      ],
+    },
+    sourcesTitle: "Quellen",
+    sources,
+  },
+};
+
+const es: Reliability = {
+  hub: {
+    nav: "Fiabilidad",
+    eyebrow: "Fiabilidad y continuidad",
+    title: "Qué sigue funcionando cuando el centro se para",
+    text: "Un solo centro es una ventaja y también un punto débil. Qué capas sostienen los equipos, cómo dividir la instalación en segmentos independientes y qué falta todavía: un segundo centro que tome el mando.",
+  },
+  page: {
+    title: "Fiabilidad y continuidad",
+    description: "Qué ocurre cuando se para el ordenador central: capas de protección, placa de vigilancia, instalación dividida en segmentos independientes con Raspberry Pi o PLC, los enlaces entre ellos y el centro duplicado, que aún está previsto.",
+    eyebrow: "Arquitecturas / Fiabilidad",
+    h1: "Algún día algo se parará. Lo demás debe seguir",
+    lead: "Un solo centro ve toda la instalación y la dirige con un plan común. Es su ventaja y también su punto débil: si se para, se para el control común. Esta página explica qué sostiene la instalación en ese momento y cómo lograr que se pare lo menos posible.",
+    pictureAlt: "Al fondo, un armario gris con la pantalla negra y los cables cortados bajo cruces rojas; delante, tres plataformas separadas - energía, calefacción y horno - siguen trabajando, cada una con su armario Rasbora y un escudo verde",
+    back: "Arquitecturas",
+    status: { live: "Implementado", possible: "Posible", planned: "Previsto" },
+    contents: "En esta página",
+    sections: [
+      {
+        id: "layers",
+        eyebrow: "Capas",
+        title: "Cuatro capas, y la de abajo nunca espera a la de arriba",
+        paragraphs: ["Cuanto más cerca del equipo, más sencilla es la lógica y menos depende de otros. Si se para una capa superior, las inferiores siguen trabajando."],
+        cards: [
+          { title: "1. El propio equipo", text: "Botón de emergencia, fusible, termostato, válvula. Funcionan sin ningún programa, y ningún programa los sustituye." },
+          { title: "2. Un nodo o un PLC", text: "Mantiene sus límites y su lazo rápido aunque el ordenador calle.", to: LINKS.levels },
+          { title: "3. Un segmento", text: "Una parte de la instalación con su propio ordenador y su propio plan: la energía, por ejemplo, o la calefacción." },
+          { title: "4. El centro", text: "Ve todo a la vez: el plan común, el dinero, los informes y un Panel para las personas." },
+        ],
+        see: [{ label: "Qué hacer cuando un segundo es demasiado", to: LINKS.fast }],
+      },
+      {
+        id: "stopped",
+        eyebrow: "El centro se ha parado",
+        title: "El centro calla, y se nota en dos segundos",
+        paragraphs: ["Si un solo ordenador dirige toda la instalación, con él se paran los procesos, el Panel y el historial. Los nodos, los PLC y las máquinas con controlador propio siguen dentro de sus límites. Y para que el ordenador no quede parado mucho tiempo, lo vigila una placa aparte en la unidad de control."],
+        points: [
+          "A los 2 segundos de silencio la placa enciende un LED rojo; al minuto hace sonar el zumbador.",
+          "Después intenta reiniciar el ordenador tres veces: a los 5, 15 y 30 minutos.",
+          "Cuando el ordenador arranca, todos los servicios se inician solos.",
+          "Las órdenes de los procesos con más de 10 minutos no se ejecutan: el equipo no recibirá la orden de ayer.",
+        ],
+        picture: "stopped",
+        alt: "Un armario central gris con la pantalla negra bajo una cruz roja; paneles solares, compresor, bomba de calor y horno están conectados solo a él. Delante, una placa pequeña con una lámpara roja",
+        see: [{ label: "La unidad de control con su placa de vigilancia", to: LINKS.unit }, { label: "Todos los fallos en una tabla", to: LINKS.failures }],
+      },
+      {
+        id: "segments",
+        eyebrow: "Segmentos",
+        title: "Divida la instalación y se parará solo una parte",
+        paragraphs: [
+          "La línea de colgado, el taller, la energía y la calefacción no tienen que vivir en un mismo ordenador. Cada parte puede tener el suyo: un Raspberry Pi o un PC industrial con Rasbora, o bien un PLC. El centro dice qué quiere del segmento. Cómo lograrlo lo decide el propio segmento.",
+        ],
+        figure: "segments",
+        alt: "Esquema: arriba el centro con el plan común, los informes y el Panel; líneas de Modbus TCP y MQTT llevan a cuatro segmentos: la línea de colgado con PLC, el taller con Rasbora en un PC industrial, la energía y la calefacción con Rasbora en un Raspberry Pi; cada uno tiene su plan, sus límites y su historial, y debajo sus dispositivos",
+        points: [
+          "Se divide donde una parte tiene sentido por sí sola. Una casa necesita calor aunque el taller esté parado.",
+          "El primero en recibir controlador propio es aquello cuya parada es peligrosa o cara.",
+          "No conviene dividirlo todo. Cada segmento es otro ordenador que hay que actualizar, copiar y proteger.",
+          "No hace falta un ordenador potente: un Raspberry Pi 4 mueve toda nuestra demo con sus 39 procesos.",
+        ],
+        note: "Con franqueza, en qué punto está. Un horno con su propio PLC bajo Rasbora funciona en la demo. Rasbora en un Raspberry Pi y su servidor Modbus TCP también funcionan. Pero todavía no hemos reunido varias Rasbora en un sistema así.",
+        see: [{ label: "Raspberry Pi: cuál elegir", to: LINKS.pi }, { label: "Segmentos en lugares distintos: varias instalaciones", to: LINKS.multisite }],
+      },
+      {
+        id: "offline",
+        eyebrow: "Se ha perdido el enlace",
+        title: "Sin el centro, la energía sigue funcionando",
+        paragraphs: ["El sistema de energía conoce sus paneles, su batería y los precios de mañana. El plan del día lo hace él mismo. Del centro solo llega un deseo: cuánto dejar para el taller, cuándo esperar una carga grande. Si se pierde el enlace, trabaja con su propio plan."],
+        points: [
+          "En el segmento quedan su plan, sus límites, sus alarmas, su historial y su propio Panel.",
+          "El centro muestra que el segmento calla y no presenta valores viejos como recientes.",
+          "Decida de antemano qué hacer con el último deseo del centro: mantenerlo o volver al plan propio a los pocos minutos. Esa regla debe vivir en el segmento.",
+          "Cuando vuelve el enlace, el centro lee el estado actual. El historial del corte queda en el segmento; en el centro no se completa solo.",
+        ],
+        picture: "segmentOffline",
+        alt: "A la izquierda, la plataforma de la energía: un armario Rasbora dirige los paneles solares y la batería, la casa tiene corriente y delante hay un escudo verde; a la derecha, en su propia plataforma, el armario central; el cable entre ambos está cortado bajo una cruz roja",
+        see: [{ label: "Energía: el plan del día según los precios", to: LINKS.energy }],
+      },
+      {
+        id: "links",
+        eyebrow: "El enlace",
+        title: "Con qué se unen el centro y un segmento",
+        paragraphs: ["Con protocolos industriales corrientes. Por eso un segmento puede ser no solo una Rasbora, sino también un PLC o la máquina de otro fabricante, y el centro puede ser su SCADA."],
+        cards: [
+          { title: "Modbus TCP", text: "El segmento ofrece los valores elegidos como registros. El centro los lee como un dispositivo más y escribe solo donde usted lo permitió.", to: LINKS.modbus },
+          { title: "MQTT", text: "Para controladores pequeños y nodos en la red: envían sus valores ellos mismos y el broker avisa de quién ha desaparecido.", to: LINKS.mqtt },
+          { title: "OPC UA", text: "Rasbora como servidor: un SCADA o un MES lee el segmento. Leer el servidor OPC UA de otro es algo que Rasbora todavía no sabe hacer.", to: LINKS.opcua },
+          { title: "Informes por HTTPS", text: "Para lugares lejanos: la Rasbora remota llama ella misma y no abre puertos. Por ahora solo saben hacerlo los acuarios.", to: LINKS.link },
+        ],
+        points: [
+          "Una orden de fuera tiene autor y permisos, igual que la de una persona. Después de ella el dispositivo queda en modo manual.",
+          "Por eso el deseo del centro, como una reserva de batería, se pasa como un valor aparte y no como una orden directa al equipo. Lo lee el proceso del segmento. Los procesos listos aún no tienen esa entrada; hace falta uno propio.",
+        ],
+        see: [{ label: "Rasbora como segmento bajo otro SCADA", to: LINKS.supervised }],
+      },
+      {
+        id: "double",
+        eyebrow: "Duplicación: prevista",
+        title: "Un segundo centro que toma el mando",
+        paragraphs: ["Dos ordenadores hacen un mismo trabajo: el primero dirige y el segundo guarda una copia de los datos y ocupa su lugar. Los PLC grandes lo hacen desde hace tiempo. Rasbora todavía no: está previsto, y esto es lo que hay que resolver."],
+        points: [
+          "¿Quién manda ahora? Si se corta el enlace entre los dos, cada uno puede creerse el principal y el equipo recibirá dos órdenes distintas. Hace falta un tercero que decida.",
+          "La copia de la base de datos debe ir al paso del original; si no, el segundo empezará con datos viejos.",
+          "Los dos deben estar conectados a los buses CAN y RS-485, pero solo uno puede hablar.",
+        ],
+        note: "Lo que se puede hacer hoy: tener al lado un ordenador de repuesto y copias recientes de los ajustes y de la base de datos. El cambio lo hace una persona.",
+        picture: "double",
+        alt: "A la izquierda, un armario Rasbora dirige un compresor; a la derecha hay otro igual, pero transparente como un plano: todavía no existe. Entre ambos, un arco lleva la copia de los datos",
+        see: [{ label: "Copias de los ajustes", to: LINKS.backups }],
+      },
+      {
+        id: "hardware",
+        eyebrow: "Equipo",
+        title: "En qué se apoya todo esto",
+        paragraphs: ["Un programa no puede vigilarse a sí mismo. Por eso una parte del trabajo la hacen placas aparte."],
+        cards: [
+          { title: "La unidad de control", text: "Un Raspberry Pi y una placa de vigilancia en un armario. La placa se ilumina, pita y reinicia el ordenador.", to: LINKS.unit },
+          { title: "Un Raspberry Pi entre otros equipos", text: "Un ordenador por segmento: qué hace él mismo y qué deja a los nodos y a los PLC.", to: LINKS.piNodes },
+          { title: "Nodos", text: "Placas con STM32 y ESP32 junto a los sensores. Sus límites están escritos en el firmware.", to: LINKS.hub },
+        ],
+      },
+    ],
+    figures: {
+      segments: {
+        central: "El centro", centralSub: "plan común, informes, Panel", link: "deseos hacia abajo, estado hacia arriba", protocols: "Modbus TCP, MQTT",
+        s1: "Línea de colgado", c1: "PLC", s2: "Taller", c2: "Rasbora, PC industrial", s3: "Energía", c3: "Rasbora, Raspberry Pi", s4: "Calefacción", c4: "Rasbora, Raspberry Pi",
+        own: "plan y límites propios", d1: "carro, baños, horno", d2: "máquinas, aire", d3: "sol, batería", d4: "bombas, salas", keeps: "Funciona sin el centro",
+      },
+    },
+    nexus: {
+      eyebrow: "En Rasbora",
+      title: "Qué hay hoy y qué falta",
+      lead: "Aquí no conviene confundirse, así que sin adornos.",
+      items: [
+        { status: "live", text: "La placa de vigilancia observa el ordenador, avisa y lo reinicia." },
+        { status: "live", text: "Un lazo propio en un PLC bajo Rasbora: así trabaja el horno de secado de la demo." },
+        { status: "live", text: "Servidores Modbus TCP y OPC UA y un nodo Sparkplug B: valores elegidos y órdenes permitidas para el sistema de arriba." },
+        { status: "live", text: "Un nodo que calla se ve en 3 segundos; las órdenes caducadas no se ejecutan." },
+        { status: "possible", text: "Varias Rasbora como segmentos bajo una central. Las piezas están; todavía no las hemos reunido." },
+        { status: "possible", text: "El deseo del centro en el plan de un segmento: mediante un proceso propio que lo lea." },
+        { status: "planned", text: "Un segundo ordenador central que tome el mando por sí mismo." },
+      ],
+      links: [
+        { label: "Qué ocurre si…", to: LINKS.failures },
+        { label: "La unidad de control", to: LINKS.unit },
+        { label: "El lugar del lazo: PLC o Rasbora", to: LINKS.levels },
+      ],
+    },
+    sourcesTitle: "Fuentes",
+    sources,
+  },
+};
+
+const BY_LOCALE: Record<Locale, Reliability> = { uk, en, de, es };
+export const reliability = (locale: Locale): Reliability => BY_LOCALE[locale] ?? en;

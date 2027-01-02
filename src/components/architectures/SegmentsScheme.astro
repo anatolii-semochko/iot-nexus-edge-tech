@@ -1,0 +1,43 @@
+---
+// A site cut into segments (the "segments" figure, /architectures/reliability/#segments): the centre on top, one line of ordinary
+// protocols, four segments - each with its own controller, its own plan and limits, its own devices; the dashed frame - what goes on
+// without the centre. Labels: central, centralSub, link, protocols, s1-s4, c1-c4, d1-d4, own, keeps.
+import "./fig.css";
+import type { FigureLabels } from "../../i18n/architectures/types";
+
+interface Props {
+  labels: FigureLabels;
+  alt: string;
+}
+const { labels: l, alt } = Astro.props;
+const W = 196;
+const segments = [1, 2, 3, 4].map((n, i) => ({ x: 36 + i * 211, name: l[`s${n}`], by: l[`c${n}`], devices: l[`d${n}`] }));
+---
+<figure class="afig" tabindex="0" role="region" aria-label={alt}>
+  <svg viewBox="0 0 900 452" role="img" aria-label={alt} xmlns="http://www.w3.org/2000/svg">
+    <rect x="250" y="14" width="400" height="66" rx="10" class="box ne" />
+    <text x="450" y="42" text-anchor="middle" class="label">{l.central}</text>
+    <text x="450" y="64" text-anchor="middle" class="sub">{l.centralSub}</text>
+    <line x1="450" y1="80" x2="450" y2="106" class="wire" />
+    <rect x="36" y="106" width="829" height="44" rx="22" class="box" />
+    <text x="450" y="125" text-anchor="middle" class="note">{l.protocols}</text>
+    <text x="450" y="142" text-anchor="middle" class="sub">{l.link}</text>
+    <rect x="16" y="196" width="868" height="242" rx="16" class="frame" />
+    {segments.map((s) => (
+      <g>
+        <line x1={s.x + W / 2} y1="150" x2={s.x + W / 2} y2="244" class="wire" />
+        <rect x={s.x} y="244" width={W} height="92" rx="10" class="box ne" />
+        <text x={s.x + W / 2} y="271" text-anchor="middle" class="label">{s.name}</text>
+        <text x={s.x + W / 2} y="294" text-anchor="middle" class="note">{s.by}</text>
+        <text x={s.x + W / 2} y="317" text-anchor="middle" class="sub">{l.own}</text>
+        <line x1={s.x + W / 2} y1="336" x2={s.x + W / 2} y2="366" class="wire" />
+        <rect x={s.x} y="366" width={W} height="50" rx="8" class="box" />
+        <text x={s.x + W / 2} y="396" text-anchor="middle" class="note">{s.devices}</text>
+      </g>
+    ))}
+    <text x="450" y="226" text-anchor="middle" class="head over">{l.keeps}</text>
+  </svg>
+</figure>
+<style>
+  .over { paint-order: stroke; stroke: var(--paper); stroke-width: 6; }
+</style>

@@ -1,10 +1,10 @@
-import type { ArchitecturesContent } from "./types";
+import type { ArchBase } from "./types";
 import { SOURCES } from "./sources";
 import { moreDe } from "./more-de";
 
 const status = { live: "Umgesetzt", possible: "Möglich", planned: "Geplant" } as const;
 
-export const de: ArchitecturesContent = {
+export const de: ArchBase = {
   hub: {
     title: "Architekturen",
     description:
@@ -110,7 +110,7 @@ export const de: ArchitecturesContent = {
           "Einen gefährlichen Befehl, etwa Heizung und Kühlung zugleich einzuschalten, lehnt Rasbora ab, egal von wem er kommt.",
           "Ein Ofen oder der Brenner eines Kessels darf nie stehen bleiben. Ihn führt ein eigener Regler, Rasbora gibt die Betriebsart vor und passt auf.",
         ],
-        see: [{ label: "Eine SPS unter Rasbora", to: "/architectures/controller/#levels" }],
+        see: [{ label: "Wenn die Zentrale steht: Schichten und Segmente", to: "/architectures/reliability/" }, { label: "Eine SPS unter Rasbora", to: "/architectures/controller/#levels" }],
       },
       {
         id: "backups",
@@ -237,7 +237,7 @@ export const de: ArchitecturesContent = {
         ],
         picture: "scale",
         alt: "Der Rasbora-Schrank mit vier Kabeln in verschiedenen Farben zu seinen Maschinen; ein Haus auf einer eigenen Fläche ist über das Netzwerk verbunden",
-        see: [{ label: "Unter SCADA", to: "/architectures/supervised/" }, { label: "Viele Standorte", to: "/architectures/multisite/" }],
+        see: [{ label: "Segmente einer Anlage", to: "/architectures/reliability/#segments" }, { label: "Unter SCADA", to: "/architectures/supervised/" }, { label: "Viele Standorte", to: "/architectures/multisite/" }],
       },
     ],
     figures: {
@@ -367,7 +367,7 @@ export const de: ArchitecturesContent = {
         ],
         picture: "agents",
         alt: "Die KI und ein Laptop mit einem Skript; beide Leitungen führen durch eine Ampel, die Gelb zeigt, und erst dann zum Rasbora-Schrank",
-        see: [{ label: "Von außen gesteuert", to: "/integrations/#external" }, { label: "Befugnisse der KI und Schutz vor Fehlern", to: "/ai-control/" }],
+        see: [{ label: "Wenn die Zentrale steht: Schichten und Segmente", to: "/architectures/reliability/#offline" }, { label: "Von außen gesteuert", to: "/integrations/#external" }, { label: "Befugnisse der KI und Schutz vor Fehlern", to: "/ai-control/" }],
       },
     ],
     figures: {

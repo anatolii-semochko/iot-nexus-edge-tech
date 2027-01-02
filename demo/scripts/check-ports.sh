@@ -114,7 +114,7 @@ case "$mode" in
       echo "check-ports: WARNING - could not find a free port near $var=$current within 50 tries, leaving as-is - check manually before make up-all." >&2
     fi
   done
-  [ "$changed" -eq 1 ] && echo "check-ports: .env updated."
+  if [ "$changed" -eq 1 ]; then echo "check-ports: .env updated."; fi
   ;;
 --check)
   for var in $PORT_VARS; do

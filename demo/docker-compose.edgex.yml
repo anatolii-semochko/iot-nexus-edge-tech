@@ -91,7 +91,7 @@ services:
     logging: *logging
     container_name: rasbora-demo-edgex-names
     build:
-      context: ${RASBORA_SOURCE_PATH:-${NEXUS_EDGE_SOURCE_PATH}}
+      context: ${RASBORA_SOURCE_PATH:-${NEXUS_EDGE_SOURCE_PATH:-}}
       dockerfile: apps/api/Dockerfile
     restart: "no"
     depends_on:
@@ -321,7 +321,7 @@ services:
     logging: *logging
     container_name: rasbora-demo-device-service
     build:
-      context: ${RASBORA_SOURCE_PATH:-${NEXUS_EDGE_SOURCE_PATH}}
+      context: ${RASBORA_SOURCE_PATH:-${NEXUS_EDGE_SOURCE_PATH:-}}
       dockerfile: apps/device-service/Dockerfile
     restart: unless-stopped
     depends_on:
@@ -385,7 +385,7 @@ services:
     logging: *logging
     container_name: rasbora-demo-device-emulator
     build:
-      context: ${RASBORA_SOURCE_PATH:-${NEXUS_EDGE_SOURCE_PATH}}
+      context: ${RASBORA_SOURCE_PATH:-${NEXUS_EDGE_SOURCE_PATH:-}}
       dockerfile: apps/device-service/Dockerfile
       target: device-emulator
     restart: unless-stopped
@@ -419,7 +419,7 @@ services:
     logging: *logging
     container_name: rasbora-demo-can-hub
     build:
-      context: ${RASBORA_SOURCE_PATH:-${NEXUS_EDGE_SOURCE_PATH}}
+      context: ${RASBORA_SOURCE_PATH:-${NEXUS_EDGE_SOURCE_PATH:-}}
       dockerfile: apps/device-service/Dockerfile
       target: can-hub
     restart: unless-stopped

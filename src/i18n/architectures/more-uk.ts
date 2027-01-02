@@ -146,7 +146,7 @@ export const moreUk: ArchMore = {
         ],
         alt: "Внизу три об'єкти, на кожному своя Rasbora; від них захищений канал (VPN або HTTPS) веде нагору до трьох місць: спільного брокера зі SCADA чи платформою даних, вашої Rasbora і ШІ-агента",
         figure: "sites",
-        see: [{ label: "Автономний об'єкт", to: "/architectures/standalone/" }],
+        see: [{ label: "Сегменти одного об'єкта", to: "/architectures/reliability/#segments" }, { label: "Автономний об'єкт", to: "/architectures/standalone/" }],
       },
       {
         id: "link",

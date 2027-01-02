@@ -12,6 +12,7 @@ import CommandPath from "../components/architectures/CommandPath.astro";
 import SupervisedStack from "../components/architectures/SupervisedStack.astro";
 import NetworkZones from "../components/architectures/NetworkZones.astro";
 import GatewayBridge from "../components/architectures/GatewayBridge.astro";
+import SegmentsScheme from "../components/architectures/SegmentsScheme.astro";
 import SitesNetwork from "../components/architectures/SitesNetwork.astro";
 import { localizePath, type Locale } from "../i18n/config";
 import { architectures } from "../i18n/architectures";
@@ -22,6 +23,10 @@ import supervisedPic from "../assets/pictures/architectures/arch-supervised.webp
 import securityPic from "../assets/pictures/architectures/arch-security.webp";
 import gatewayPic from "../assets/pictures/architectures/arch-gateway.webp";
 import multisitePic from "../assets/pictures/architectures/arch-multisite.webp";
+import reliabilityPic from "../assets/pictures/architectures/rel-hero.png";
+import stoppedPic from "../assets/pictures/architectures/rel-one.png";
+import segmentOfflinePic from "../assets/pictures/architectures/rel-link.png";
+import doublePic from "../assets/pictures/architectures/rel-double.png";
 import offlinePic from "../assets/pictures/architectures/sa-offline.webp";
 import localAiPic from "../assets/pictures/architectures/sa-ai.webp";
 import portsPic from "../assets/pictures/security/sec-ports.png";
@@ -57,19 +62,21 @@ const pictures: Record<ArchPageKey, ImageMetadata> = {
   supervised: supervisedPic,
   gateway: gatewayPic,
   multisite: multisitePic,
+  reliability: reliabilityPic,
   "network-security": securityPic,
 };
 const go = (to: string) => localizePath(to, locale);
 const f = c.figures;
-const sectionPics = { offline: offlinePic, ai: localAiPic, hardware: stagesPic, ports: portsPic, rights: rightsPic, writes: writesPic, remote: remotePic, crypt: cryptPic, backup: backupPic, levels: levelsPic, scale: scalePic, gone: gonePic, agents: agentsPic, uns: unsPic, maps: mapsPic, timing: timingPic, link: linkPic, broker: brokerPic, scada: scadaPic, agent: agentPic };
+const sectionPics = { offline: offlinePic, ai: localAiPic, hardware: stagesPic, ports: portsPic, rights: rightsPic, writes: writesPic, remote: remotePic, crypt: cryptPic, backup: backupPic, levels: levelsPic, scale: scalePic, gone: gonePic, agents: agentsPic, uns: unsPic, maps: mapsPic, timing: timingPic, link: linkPic, broker: brokerPic, scada: scadaPic, agent: agentPic, stopped: stoppedPic, segmentOffline: segmentOfflinePic, double: doublePic };
 // these pages' sections are short: the picture stands beside the text, the sides in turn (2027-01-01)
 const NEXT: Record<ArchPageKey, LinkBlock[]> = {
-  standalone: ["start", "controller", "security"],
+  standalone: ["reliability", "controller", "security"],
+  reliability: ["unit", "fast", "controller"],
   "network-security": ["unit", "standalone", "errors"],
-  controller: ["fast", "unit", "security"],
-  supervised: ["start", "controller", "security"],
+  controller: ["fast", "reliability", "security"],
+  supervised: ["reliability", "controller", "security"],
   gateway: ["start", "device", "security"],
-  multisite: ["start", "unit", "security"],
+  multisite: ["reliability", "unit", "security"],
 };
 const next = NEXT[page];
 // a section with cards keeps its picture across the whole width
@@ -110,6 +117,7 @@ const last = c.sections.filter((s) => s.id === "hardware");
         {s.figure === "zones" && f.zones && <NetworkZones labels={f.zones} alt={s.alt ?? ""} />}
         {s.figure === "bridge" && f.bridge && <GatewayBridge labels={f.bridge} alt={s.alt ?? ""} />}
         {s.figure === "sites" && f.sites && <SitesNetwork labels={f.sites} alt={s.alt ?? ""} />}
+        {s.figure === "segments" && f.segments && <SegmentsScheme labels={f.segments} alt={s.alt ?? ""} />}
         {s.picture && <Image src={sectionPics[s.picture]} alt={s.alt ?? ""} widths={[640, 960, 1400]} sizes="(max-width: 900px) 92vw, 860px" class="sec-pic" />}
         {s.cards && <div class="cards">{s.cards.map((x) => (x.to ? <a class="card link" href={go(x.to)}><h3>{x.title}</h3><p>{x.text}</p></a> : <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>))}</div>}
         {s.points && <ul class="points">{s.points.map((p) => <li>{p}</li>)}</ul>}

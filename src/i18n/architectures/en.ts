@@ -1,10 +1,10 @@
-import type { ArchitecturesContent } from "./types";
+import type { ArchBase } from "./types";
 import { SOURCES } from "./sources";
 import { moreEn } from "./more-en";
 
 const status = { live: "Implemented", possible: "Possible", planned: "Planned" } as const;
 
-export const en: ArchitecturesContent = {
+export const en: ArchBase = {
   hub: {
     title: "Architectures",
     description:
@@ -110,7 +110,7 @@ export const en: ArchitecturesContent = {
           "A dangerous command, such as switching a heater and a cooler on together, is refused by Rasbora, whoever gives it.",
           "An oven or a boiler's burner must never stop. Its own controller runs it; Rasbora sets the mode and watches.",
         ],
-        see: [{ label: "A PLC under Rasbora", to: "/architectures/controller/#levels" }],
+        see: [{ label: "When the centre stops: layers and segments", to: "/architectures/reliability/" }, { label: "A PLC under Rasbora", to: "/architectures/controller/#levels" }],
       },
       {
         id: "backups",
@@ -237,7 +237,7 @@ export const en: ArchitecturesContent = {
         ],
         picture: "scale",
         alt: "The Rasbora cabinet with four cables of different colours to its machines; a house on a separate floor is joined over the network",
-        see: [{ label: "Under SCADA", to: "/architectures/supervised/" }, { label: "Many sites", to: "/architectures/multisite/" }],
+        see: [{ label: "Segments of one site", to: "/architectures/reliability/#segments" }, { label: "Under SCADA", to: "/architectures/supervised/" }, { label: "Many sites", to: "/architectures/multisite/" }],
       },
     ],
     figures: {
@@ -367,7 +367,7 @@ export const en: ArchitecturesContent = {
         ],
         picture: "agents",
         alt: "The AI and a laptop with a script; both lines pass a traffic light showing amber and only then lead to the Rasbora cabinet",
-        see: [{ label: "Controlled from outside", to: "/integrations/#external" }, { label: "AI permissions and safeguards", to: "/ai-control/" }],
+        see: [{ label: "When the centre stops: layers and segments", to: "/architectures/reliability/#offline" }, { label: "Controlled from outside", to: "/integrations/#external" }, { label: "AI permissions and safeguards", to: "/ai-control/" }],
       },
     ],
     figures: {

@@ -146,7 +146,7 @@ export const moreEs: ArchMore = {
         ],
         alt: "Abajo, tres instalaciones, cada una con su Rasbora; un canal protegido (VPN o HTTPS) sube desde ellas a tres lugares: un broker común con un SCADA o una plataforma de datos, su Rasbora y un agente de IA",
         figure: "sites",
-        see: [{ label: "Instalación autónoma", to: "/architectures/standalone/" }],
+        see: [{ label: "Segmentos de una instalación", to: "/architectures/reliability/#segments" }, { label: "Instalación autónoma", to: "/architectures/standalone/" }],
       },
       {
         id: "link",

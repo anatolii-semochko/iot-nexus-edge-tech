@@ -146,7 +146,7 @@ export const moreDe: ArchMore = {
         ],
         alt: "Unten drei Anlagen, jede mit eigenem Rasbora; ein geschützter Kanal (VPN oder HTTPS) führt von ihnen nach oben an drei Stellen: zum gemeinsamen Broker mit SCADA oder Datenplattform, zu Ihrem Rasbora und zu einem KI-Agenten",
         figure: "sites",
-        see: [{ label: "Autarke Anlage", to: "/architectures/standalone/" }],
+        see: [{ label: "Segmente einer Anlage", to: "/architectures/reliability/#segments" }, { label: "Autarke Anlage", to: "/architectures/standalone/" }],
       },
       {
         id: "link",

@@ -26,6 +26,7 @@ export const LINK_BLOCKS = {
   dataflow: "/engineers/data-flow/",
   standalone: "/architectures/standalone/",
   security: "/architectures/network-security/",
+  reliability: "/architectures/reliability/",
   controller: "/architectures/controller/",
   factory: "/solutions/factory/",
   economics: "/solutions/factory/economics/#calculator",
@@ -78,8 +79,14 @@ const TEXTS: Record<Locale, Record<Exclude<LinkBlock, "engineers" | OwnTitle>, s
 };
 
 // [title, line] by language (2026-12-30: the pages worth reading next, wherever a text touches their subject)
-type OwnTitle = "fast" | "errors" | "start" | "device" | "dataflow" | "standalone" | "security" | "controller" | "factory" | "economics" | "costs" | "slow" | "equipment" | "unit" | "dose" | "autonomy";
+type OwnTitle = "fast" | "errors" | "start" | "device" | "dataflow" | "standalone" | "security" | "reliability" | "controller" | "factory" | "economics" | "costs" | "slow" | "equipment" | "unit" | "dose" | "autonomy";
 const PAGES: Record<OwnTitle, Record<Locale, [string, string]>> = {
+  reliability: {
+    uk: ["Коли центр зупинився", "Шари захисту, самостійні сегменти і другий центр у планах"],
+    en: ["When the centre has stopped", "Layers of protection, independent segments, a second centre planned"],
+    de: ["Wenn die Zentrale steht", "Schutzschichten, selbstständige Segmente, zweite Zentrale geplant"],
+    es: ["Cuando el centro se para", "Capas de protección, segmentos independientes y un segundo centro previsto"],
+  },
   fast: {
     uk: ["Коли секунди замало", "Швидкий контур у вузлі, PLC або власному сервісі"],
     en: ["When a second is too long", "The fast loop in a node, a PLC or a service of its own"],

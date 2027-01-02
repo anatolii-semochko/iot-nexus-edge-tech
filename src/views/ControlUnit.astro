@@ -238,7 +238,7 @@ const media = "/media/control-unit";
       <div class="grid-cards">
         {p.more.links.map((l) => <a class="card" href={go(l.href)}><h3>{l.label}</h3><p>{l.text}</p></a>)}
       </div>
-      <LinkBlocks locale={locale} keys={["standalone", "security", "equipment"]} />
+      <LinkBlocks locale={locale} keys={["reliability", "security", "equipment"]} />
       <section class="card sources">
         <h4>{p.sourcesTitle}</h4>
         <ul>{CU_SOURCES.map((s) => <li><a href={s.href} target="_blank" rel="noopener nofollow">{s.label}</a></li>)}</ul>

@@ -146,7 +146,7 @@ export const moreEn: ArchMore = {
         ],
         alt: "Three sites at the bottom, each with its own Rasbora; a protected channel (VPN or HTTPS) leads up from them to three places: a shared broker with a SCADA or a data platform, your Rasbora and an AI agent",
         figure: "sites",
-        see: [{ label: "Standalone site", to: "/architectures/standalone/" }],
+        see: [{ label: "Segments of one site", to: "/architectures/reliability/#segments" }, { label: "Standalone site", to: "/architectures/standalone/" }],
       },
       {
         id: "link",

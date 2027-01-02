@@ -18,6 +18,8 @@ import layersPic from "../assets/pictures/architectures/arch-layers.webp";
 import holdsPic from "../assets/pictures/architectures/arch-holds.webp";
 import SystemStack from "../components/architectures/SystemStack.astro";
 import { HUB_SOURCES, hubExtra, type FailureKey, type PropertyKey, type StartKey } from "../i18n/architectures/hub-extra";
+import { reliability } from "../i18n/architectures/reliability";
+import reliabilityPic from "../assets/pictures/architectures/rel-hero.png";
 import { demoLink } from "../lib/demo";
 
 interface Props {
@@ -27,6 +29,7 @@ const { locale } = Astro.props;
 const c = architectures(locale).hub;
 const go = (to: string) => localizePath(to, locale);
 const x = hubExtra(locale);
+const rel = reliability(locale);
 const repo = import.meta.env.PUBLIC_CORE_REPO_URL;
 const NAV = ["system", "properties", "failures", "numbers", "roles", "start"] as const;
 const PROPERTIES: [PropertyKey, string][] = [
@@ -39,7 +42,7 @@ const PROPERTIES: [PropertyKey, string][] = [
 ];
 const FAILURES: [FailureKey, string][] = [
   ["internet", "/architectures/standalone/#internet"],
-  ["computer", "/hardware/control-unit/"],
+  ["computer", "/architectures/reliability/#stopped"],
   ["node", "/platform/#node"],
   ["bus", "/protocols/can/"],
   ["process", "/processes/#tick"],
@@ -61,7 +64,7 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         <div class="eyebrow">{c.eyebrow}</div>
         <h1>{c.slogan}</h1>
         <p class="lead">{x.lead}</p>
-        <nav class="toc" aria-label={x.contents}>{NAV.map((k) => <a href={`#${k}`}>{x.nav[k]}</a>)}</nav>
+        <nav class="toc" aria-label={x.contents}>{NAV.map((k) => <a href={`#${k}`}>{x.nav[k]}</a>)}<a href="#reliability">{rel.hub.nav}</a></nav>
       </div>
       <Image src={hubPic} alt={c.pictureAlt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" fetchpriority="high" />
     </div>
@@ -102,6 +105,16 @@ const STATUSES: CapStatus[] = ["live", "possible", "planned"];
         </tbody>
       </table>
       <p class="plain limits">{x.failures.limits}</p>
+      {/* the page on it: the weak spot of one centre and what to do about it (2027-01-02, the user) */}
+      <a id="reliability" class="role link wide" href={go("/architectures/reliability/")}>
+        <Image src={reliabilityPic} alt={rel.page.pictureAlt} widths={[200, 400]} sizes="200px" class="sec-pic" />
+        <span class="role-text">
+          <span class="eyebrow">{rel.hub.eyebrow}</span>
+          <strong class="big">{rel.hub.title}</strong>
+          <span>{rel.hub.text}</span>
+        </span>
+        <span class="go" aria-hidden="true">{"→"}</span>
+      </a>
     </div>
   </section>
   <section id="numbers" class="blueprint section top">

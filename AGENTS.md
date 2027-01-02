@@ -913,8 +913,9 @@ card goes to the page.
   In Ukrainian a node is "вузол", never "нода".
 - Circulation, water change, safety and UV (2027-01-02): each page whole in `i18n/aquarium/services-{en,uk,de,es}.ts` (no longer
   spread over the base / more / build files), pictures in `pictures.ts` (`cr-*`, `wc-*`, `sf-*`, `uv-*`; a section's `legend`
-  there too). The safety rules as the shared `matrix` table - keep it equal to the plugin's `safety.ts`. Not in the software yet,
-  said so on the pages: a rule for the leak sensor 25, conditioner dosed by the liters.
+  there too). The safety rules as the shared `matrix` table - keep it equal to the plugin's `safety.ts`. The leak sensor's
+  rule and the conditioner by the liters came into the software the same day (rasbora-aquarium AGENTS.md); in the demo -
+  Malawi Cichlids' fifth pump (migration 122).
 - Stage 5 (2026-12-10): `build-uk.ts` / `build-de.ts` / `build-es.ts` - the same pages and sections, uk / de written as
   originals; `withEnglishPages` stays as a guard only. A figure with words (the drop checkers) has a picture per language
   (`aq-co2-checkers-<lang>`, labels added by `images/dashboard/v2/aq_checker_labels.sh`).
@@ -1240,13 +1241,20 @@ emulator's field side; Rasbora only reads it over Modbus. No simulated twin. Env
   rows with a small scheme each (`components/architectures/RoleGlyph.astro`; a row with a page is a link as a whole,
   `roles.soon` - "Page in preparation" for a row without `to`; since stage 2 every role has its page), four sizes of a system (cards to the pages / anchors), the
   Network and security block-link, Sources. One view for the pages `src/views/ArchitecturePage.astro` (prop `page`:
-  standalone, controller, supervised, gateway, multisite, network-security; `src/pages/[lang]/architectures/<page>.astro`): hero with the
+  standalone, controller, supervised, gateway, multisite, reliability, network-security; `src/pages/[lang]/architectures/<page>.astro`): hero with the
   page's contents (its sections' anchors as chips), the 3D picture, sections (paragraphs, points, an optional figure,
   `see` - cross-links to the other pages' anchors), "In Rasbora" claims, Sources.
 - The anchors are a contract: network-security `#zones #ports #rights #outside-writes #remote #encryption #backups`,
   standalone `#inside #internet #failure #backups`, controller `#star #levels #command #scale`, supervised
   `#interfaces #writes #gone #also`, gateway `#bridge #uns #maps #timing`, multisite `#each #broker #scada #agent
   #limits` - the other pages and the hub link to them; renaming one means fixing its links.
+- `/architectures/reliability/` (2027-01-02, the user): the weak spot of one centre - the layers, the centre stopped (the watchdog), a site
+  cut into segments (`SegmentsScheme.astro`), the link gone, what joins them, the second centre. Anchors `#layers #stopped
+  #segments #offline #links #double #hardware`. Its texts with the hub's block - `i18n/architectures/reliability.ts` (four languages in
+  one file). Honest and to be kept so: **duplication is planned, not there**; several Rasboras as segments under one were never put
+  together; the ready processes have no input for the centre's wish; Rasbora is an OPC UA server, not a client; HTTPS reports - aquariums
+  only. When one of these changes - this page, the hub's `failures.limits`, multisite `#limits`. Linked from the hub (`#reliability`,
+  the "computer stopped" row), the sections failure / scale / gone / each, `LinkBlocks` `reliability`.
 - Texts `src/i18n/architectures/<lang>.ts` (stage 2's gateway and multisite in `more-<lang>.ts`, spread in; types `ArchHub`, `ArchPage`; English the source, uk / de / es written as
   originals), the links `sources.ts` (ISA-95, IEC 62443, NIST SP 800-82r3, OPC UA Part 2, Mosquitto, Docker's firewall
   note, WireGuard, Ollama + the protocols' ones). The hub's `home` - the home page's block-link (Home.astro, after the

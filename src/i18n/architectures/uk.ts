@@ -1,10 +1,10 @@
-import type { ArchitecturesContent } from "./types";
+import type { ArchBase } from "./types";
 import { SOURCES } from "./sources";
 import { moreUk } from "./more-uk";
 
 const status = { live: "Реалізовано", possible: "Можливо", planned: "Заплановано" } as const;
 
-export const uk: ArchitecturesContent = {
+export const uk: ArchBase = {
   hub: {
     title: "Архітектури",
     description:
@@ -110,7 +110,7 @@ export const uk: ArchitecturesContent = {
           "Небезпечну команду, наприклад увімкнути нагрівач і охолоджувач разом, Rasbora відхилить, хто б її не дав.",
           "Піч чи пальник котла не мають права зупинитися. Ними керує власний контролер, а Rasbora задає режим і стежить.",
         ],
-        see: [{ label: "PLC під Rasbora", to: "/architectures/controller/#levels" }],
+        see: [{ label: "Коли центр зупинився: шари й сегменти", to: "/architectures/reliability/" }, { label: "PLC під Rasbora", to: "/architectures/controller/#levels" }],
       },
       {
         id: "backups",
@@ -237,7 +237,7 @@ export const uk: ArchitecturesContent = {
         ],
         picture: "scale",
         alt: "Шафа Rasbora з чотирма кабелями різних кольорів до своїх машин; будинок на окремому майданчику під'єднано через мережу",
-        see: [{ label: "Під SCADA", to: "/architectures/supervised/" }, { label: "Багато об'єктів", to: "/architectures/multisite/" }],
+        see: [{ label: "Сегменти одного об'єкта", to: "/architectures/reliability/#segments" }, { label: "Під SCADA", to: "/architectures/supervised/" }, { label: "Багато об'єктів", to: "/architectures/multisite/" }],
       },
     ],
     figures: {
@@ -367,7 +367,7 @@ export const uk: ArchitecturesContent = {
         ],
         picture: "agents",
         alt: "ШІ і ноутбук зі скриптом; обидві лінії проходять через світлофор, на якому горить жовте, і лише потім ведуть до шафи Rasbora",
-        see: [{ label: "Керування ззовні", to: "/integrations/#external" }, { label: "Повноваження ШІ та захист від помилок", to: "/ai-control/" }],
+        see: [{ label: "Коли центр зупинився: шари й сегменти", to: "/architectures/reliability/#offline" }, { label: "Керування ззовні", to: "/integrations/#external" }, { label: "Повноваження ШІ та захист від помилок", to: "/ai-control/" }],
       },
     ],
     figures: {

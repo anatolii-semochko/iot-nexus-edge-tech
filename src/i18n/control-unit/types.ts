@@ -57,6 +57,8 @@ export interface ControlUnitText {
     title: string;
     intro: string;
     features: CuCard[];
+    // the resource monitor's screenshot (the guide's frame resource-monitor-node)
+    screen: { title: string; text: string; alt: string; caption: string };
     images: CuImage[];
     pricesTitle: string;
     prices: CuPrice[];

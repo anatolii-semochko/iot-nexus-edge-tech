@@ -6,7 +6,7 @@ export const LIB: Record<LibGroup, [slug: string, name: string][]> = {
   energy: [["energy-field", "Energy Field"], ["energy-grid", "Energy Grid"], ["energy-ledger", "Energy Ledger"]],
   heating: [["heating-control", "Heating Control"], ["heating-planner", "Heating Planner"], ["weather-control", "Weather Control"]],
   shop: [["machining", "Machining"], ["anodizing-line", "Anodizing Line"], ["drying-oven", "Drying Oven"], ["quality-control", "Quality Control"], ["chem-wastewater", "Chemistry and Wastewater"], ["shop-utilities", "Shop Utilities"], ["metal-shop", "Metal Shop"]],
-  outside: [["modbus-server", "Modbus TCP Server"], ["opcua-server", "OPC UA Server"], ["sparkplug-b", "Sparkplug B Edge Node"], ["canopen-device", "CANopen Device"]],
+  outside: [["modbus-server", "Modbus TCP Server"], ["opcua-server", "OPC UA Server"], ["sparkplug-b", "Sparkplug B Edge Node"], ["canopen-device", "CANopen Device"], ["central-wish", "Central Wish"], ["remote-system", "Remote System"]],
   other: [["ai-analyzer", "AI Analyzer"], ["example-threshold-monitor", "Threshold Monitor (template)"]],
 };
 export const TASKS: { key: TaskKey; to: string; name: string }[] = [

@@ -85,6 +85,7 @@ const pictured = c.sections.filter((s) => s.picture && !s.cards).map((s) => s.id
 const main = c.sections.filter((s) => s.id !== "hardware");
 const last = c.sections.filter((s) => s.id === "hardware");
 // the page's picture stands in the title block (`.title-row`, global.css), not wide under it (2026-12-29, the user)
+const dated = (t: { caption: string; date: string }) => t.caption.replace("{date}", new Date(t.date).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }));
 ---
 <Site locale={locale} path={`/architectures/${page}/`} title={c.title} description={c.description}>
   <section class="dark page-hero">
@@ -121,6 +122,15 @@ const last = c.sections.filter((s) => s.id === "hardware");
         {s.picture && <Image src={sectionPics[s.picture]} alt={s.alt ?? ""} widths={[640, 960, 1400]} sizes="(max-width: 900px) 92vw, 860px" class="sec-pic" />}
         {s.cards && <div class="cards">{s.cards.map((x) => (x.to ? <a class="card link" href={go(x.to)}><h3>{x.title}</h3><p>{x.text}</p></a> : <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>))}</div>}
         {s.points && <ul class="points">{s.points.map((p) => <li>{p}</li>)}</ul>}
+        {s.table && (
+          <div class="table" tabindex="0" role="region" aria-label={dated(s.table)}>
+            <table>
+              <caption>{dated(s.table)}</caption>
+              <thead><tr>{s.table.cols.map((x) => <th scope="col">{x}</th>)}</tr></thead>
+              <tbody>{s.table.rows.map(([head, ...rest]) => <tr><th scope="row">{head}</th>{rest.map((x) => <td>{x}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        )}
         {s.note && <p class="note">{s.note}</p>}
         {s.see && <div class="see">{s.see.map((l) => <a class="link-more" href={go(l.to)}>{l.label}</a>)}</div>}
       </div>
@@ -167,6 +177,13 @@ const last = c.sections.filter((s) => s.id === "hardware");
   .cards .link h3::after { content: " \2192"; color: var(--amber-on-light); }
   .points { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; line-height: 1.6; overflow-wrap: anywhere; }
   .note { margin: 0; line-height: 1.65; }
+  .table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  caption { padding: 0 0 10px; text-align: left; color: var(--muted); font-size: 14px; }
+  th, td { padding: 11px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); line-height: 1.5; }
+  thead th { border-top: 0; font-size: 14px; color: var(--muted); font-weight: 600; }
+  tbody th { width: 38%; font-weight: 600; }
+  @media (max-width: 600px) { th, td { padding: 9px 8px; font-size: 14px; } }
   .next { margin-bottom: 24px; }
   /* the text and its picture side by side; narrower - the picture after the heading's words */
   @media (min-width: 1001px) {

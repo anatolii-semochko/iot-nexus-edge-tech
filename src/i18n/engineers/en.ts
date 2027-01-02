@@ -161,9 +161,11 @@ export const en: EngineersContent = {
       simulate: "Values for simulated devices from your model",
       config: "A schema that checks the settings, and an answer to a one-time command",
       ai: "A tool of your own for the assistant: a reading one, or one that makes a proposal a person accepts",
+      uiParts: "Gauges, charts, tables and popups for your panel, ready to use",
       ui: "The interface's registries: a process's panel, a device's look, a card on the Dashboard",
     },
     note: "Outside programs get the same through REST and MCP, a SCADA or an MES - through OPC UA, Modbus TCP and Sparkplug B.",
+    links: ["Ready UI components: gauges, charts, tables", "A panel of your own, step by step", "A process in depth"],
   },
   rules: {
     eyebrow: "Principles",

@@ -161,9 +161,11 @@ export const es: EngineersContent = {
       simulate: "Valores para dispositivos simulados a partir de su modelo",
       config: "Un esquema que comprueba los ajustes y la respuesta a una orden puntual",
       ai: "Una herramienta propia para el asistente: de lectura o con una propuesta que acepta una persona",
+      uiParts: "Indicadores, gráficos, tablas y ventanas listos para su panel",
       ui: "Los registros de la interfaz: el panel de un proceso, el aspecto de un dispositivo, una tarjeta en el Panel",
     },
     note: "Los programas externos acceden a lo mismo por REST y MCP; un SCADA o un MES, por OPC UA, Modbus TCP y Sparkplug B.",
+    links: ["Componentes de UI listos: indicadores, gráficos, tablas", "Un panel propio, paso a paso", "Un proceso a fondo"],
   },
   rules: {
     eyebrow: "Principios",

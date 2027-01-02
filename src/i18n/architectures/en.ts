@@ -23,7 +23,7 @@ export const en: ArchBase = {
         { key: "controller", name: "The centre of control", status: "live", text: "Rasbora polls the buses, runs the processes and gives the commands - to its own nodes, Modbus devices, a PLC, CANopen machines.", to: "/architectures/controller/" },
         { key: "supervised", name: "A node under SCADA or MES", status: "live", text: "A system above reads the site and writes to it - as an OPC UA server, a Modbus TCP server, a Sparkplug B edge node, a CANopen node - within the site's own rules.", to: "/architectures/supervised/" },
         { key: "gateway", name: "A gateway between protocols", status: "live", text: "What comes in over Modbus or CAN goes out over OPC UA or Sparkplug B - one model in the middle, one history, one log of commands.", to: "/architectures/gateway/" },
-        { key: "multisite", name: "A network of sites", status: "possible", text: "Several sites, each with its own Rasbora, gathered by a shared broker (a Unified Namespace) or one SCADA. The aquariums of other sites already come together on one screen.", to: "/architectures/multisite/" },
+        { key: "multisite", name: "A network of sites", status: "live", text: "Several sites, each with its own Rasbora, gathered by a shared broker (a Unified Namespace) or one SCADA. The aquariums of other sites already come together on one screen.", to: "/architectures/multisite/" },
       ],
       soon: "Page in preparation",
     },
@@ -410,7 +410,7 @@ export const en: ArchBase = {
         { status: "live", text: "When refused, the system above gets its own protocol's error: an exception, a status code or an abort code." },
         { status: "live", text: "The page Communication -> Interfaces: who connected, what they asked for, the last writes and refusals." },
         { status: "planned", text: "OPC UA with certificates (Sign, SignAndEncrypt) and users; MQTT with TLS and authentication." },
-        { status: "possible", text: "A temporary value from the system above: once it stops confirming it, the site returns to its own." },
+        { status: "live", text: "A temporary value from the system above: if it goes silent, the site returns to its own. The process Central Wish does this, over Modbus TCP." },
       ],
       links: [
         { label: "MQTT and Sparkplug B", to: "/protocols/mqtt/" },

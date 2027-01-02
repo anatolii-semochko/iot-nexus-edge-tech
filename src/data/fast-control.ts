@@ -8,6 +8,13 @@ export const TEMPO: { ms: number; avgMs: number; skipped: number; cpu: number }[
   { ms: 2000, avgMs: 160, skipped: 0, cpu: 23 },
   { ms: 5000, avgMs: 320, skipped: 0, cpu: 17 },
 ];
+/** The aquariums on a Raspberry Pi 4 (ten tanks, the real control node on its CAN bus; the light board simulated): the load here is the whole computer's, its four cores = 100 % (the Pi has little else to do). The first minute after a restart left out. */
+export const TEMPO_PI: typeof TEMPO = [
+  { ms: 500, avgMs: 298, skipped: 0, cpu: 40 },
+  { ms: 1000, avgMs: 371, skipped: 0, cpu: 28 },
+  { ms: 2000, avgMs: 480, skipped: 0, cpu: 21 },
+  { ms: 5000, avgMs: 715, skipped: 0, cpu: 15 },
+];
 /** How late a turn of a plain loop comes on the same laptop beside the demo, ms. */
 export const JITTER: { ms: number; p50: number; p99: number; max: number }[] = [
   { ms: 50, p50: 0.1, p99: 0.21, max: 0.87 },

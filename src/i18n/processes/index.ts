@@ -29,7 +29,7 @@ export interface ProcessesContent {
     note: string;
   };
   // the pace: shorter, a second, longer; the measured table (data/fast-control.ts)
-  tempo: Head & { alt: string; items: (Card & { needs: string })[]; needs: string; measured: string; cols: [string, string, string, string]; note: string; more: string; sec: string };
+  tempo: Head & { alt: string; items: (Card & { needs: string })[]; needs: string; measured: string; cols: [string, string, string, string]; measuredPi: string; colPi: string; pi: string; note: string; more: string; sec: string };
   types: Head & { items: (Card & { example: string })[]; example: string };
   tasks: Head & { items: Record<TaskKey, Card> };
   gives: Head & { items: Card[] };

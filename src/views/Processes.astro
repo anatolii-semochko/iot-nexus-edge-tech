@@ -7,7 +7,7 @@ import tempoPic from "../assets/pictures/processes/proc-tempo.webp";
 import ownPic from "../assets/pictures/processes/proc-own.webp";
 import LinkBlocks from "../components/LinkBlocks.astro";
 import ProcessTick from "../components/ProcessTick.astro";
-import { TEMPO, TEMPO_DATE } from "../data/fast-control";
+import { TEMPO, TEMPO_PI, TEMPO_DATE } from "../data/fast-control";
 import { LIB, SAMPLE, TASKS } from "../data/processes";
 import { localizePath, type Locale } from "../i18n/config";
 import { processes, type LibGroup } from "../i18n/processes";
@@ -26,7 +26,11 @@ const repo = import.meta.env.PUBLIC_CORE_REPO_URL;
 const branch = import.meta.env.PUBLIC_CORE_REPO_BRANCH ?? "main";
 const num = (v: number, digits = 1) => v.toLocaleString(locale, { maximumFractionDigits: digits });
 const share = (v: number) => `${num(v, 0)} %`;
-const measured = c.tempo.measured.replace("{date}", new Date(TEMPO_DATE).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }));
+const measuredOn = (text: string) => text.replace("{date}", new Date(TEMPO_DATE).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }));
+const tempoTables = [
+  { caption: measuredOn(c.tempo.measured), cols: c.tempo.cols, rows: TEMPO },
+  { caption: measuredOn(c.tempo.measuredPi), cols: [...c.tempo.cols.slice(0, 3), c.tempo.colPi], rows: TEMPO_PI },
+];
 const shot = "/docs-screens/processes-expanded-light.webp";
 ---
 <Site locale={locale} path="/processes/" title={c.seoTitle} description={c.description} ogImage={heroPic}>
@@ -57,13 +61,16 @@ const shot = "/docs-screens/processes-expanded-light.webp";
       <div class="head"><div class="eyebrow">{c.tempo.eyebrow}</div><h2>{c.tempo.title}</h2><p class="lead">{c.tempo.lead}</p></div>
       <Image src={tempoPic} alt={c.tempo.alt} widths={[640, 1120]} sizes="(max-width: 1200px) 92vw, 1000px" class="tempo-pic" />
       <div class="three">{c.tempo.items.map((x) => <div class="card accent"><h3>{x.title}</h3><p>{x.text}</p><p class="ex"><strong>{c.tempo.needs}:</strong> {x.needs}</p></div>)}</div>
-      <div class="tempo-table" tabindex="0" role="region" aria-label={measured}>
-        <table>
-          <caption>{measured}</caption>
-          <thead><tr>{c.tempo.cols.map((x) => <th scope="col">{x}</th>)}</tr></thead>
-          <tbody>{TEMPO.map((x) => <tr><th scope="row">{num(x.ms / 1000)} {c.tempo.sec}</th><td>{num(x.avgMs / 1000, 2)} {c.tempo.sec}</td><td>{x.skipped}</td><td>{share(x.cpu)}</td></tr>)}</tbody>
-        </table>
-      </div>
+      <div class="tempo-tables">{tempoTables.map((x) => (
+        <div class="tempo-table" tabindex="0" role="region" aria-label={x.caption}>
+          <table>
+            <caption>{x.caption}</caption>
+            <thead><tr>{x.cols.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+            <tbody>{x.rows.map((r) => <tr><th scope="row">{num(r.ms / 1000)} {c.tempo.sec}</th><td>{num(r.avgMs / 1000, 2)} {c.tempo.sec}</td><td>{r.skipped}</td><td>{share(r.cpu)}</td></tr>)}</tbody>
+          </table>
+        </div>
+      ))}</div>
+      <p class="note">{c.tempo.pi}</p>
       <p class="note">{c.tempo.note}</p>
       <a class="link-more" href={go("/processes/fast-control/")}>{c.tempo.more}</a>
     </div>
@@ -159,7 +166,8 @@ const shot = "/docs-screens/processes-expanded-light.webp";
   .soft { color: var(--soft-on-dark); }
   .ex { font-size: 14px; }
   :global(.tempo-pic) { display: block; width: 100%; max-width: 860px; height: auto; margin: 0 auto; }
-  .tempo-table { overflow-x: auto; }
+  .tempo-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px 32px; }
+  .tempo-table { overflow-x: auto; min-width: 0; }
   table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
   caption { padding: 0 0 10px; text-align: left; color: var(--muted); font-size: 14px; }
   th, td { padding: 11px 16px; text-align: left; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }

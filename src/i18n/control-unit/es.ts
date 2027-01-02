@@ -141,6 +141,7 @@ export const es: ControlUnitText = {
       { title: "Luz y sonido", text: "LED verde, amarillo y rojo y un zumbador muestran el estado del sistema y el pulso del núcleo; un botón Mute; interruptores para desactivar el zumbador y el reinicio automático." },
       { title: "Refrigeración activa", text: "Un proceso de Rasbora regula el ventilador de la Raspberry Pi según su curva de temperatura (configurable). Si se pierde el control, el nodo lleva el ventilador a su velocidad máxima." },
     ],
+    screen: { title: "Lo que se ve en Rasbora", text: "El monitor de recursos muestra la placa junto al propio ordenador: qué temperatura y humedad hay en el armario, si la alimentación mantiene sus 5 V, a qué velocidad gira el ventilador. El anillo de cada indicador marca dónde empieza un aviso y dónde un error. Esos límites los fija usted.", alt: "Cuatro indicadores con su gráfico del día: temperatura del armario, humedad, alimentación de 5 V y ventilador", caption: "Los datos de la placa de control en la demo; allí la placa es simulada." },
     images: [
       { key: "rcb-bare-top", alt: "La placa de control sin componentes, cara superior", caption: "Cara superior, sin componentes" },
       { key: "rcb-bare-bottom", alt: "La placa de control sin componentes, cara inferior", caption: "Cara inferior, sin componentes" },

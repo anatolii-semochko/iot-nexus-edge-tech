@@ -161,11 +161,13 @@ export const moreEs: ArchMore = {
           "¿Se ha perdido la conexión? Usted ve el último estado y su cambio espera.",
           "Su cambio no sobrescribe lo que entretanto se cambió en el lugar.",
         ],
+        note: "Lo probamos con dos ordenadores: un Raspberry Pi 4 enviaba sus informes a un portátil. Sus diez acuarios aparecieron en el parque junto a los locales. Cortamos la conexión dos minutos y cambiamos los ajustes de dos acuarios. Al volver, un cambio se aplicó en cerca de medio minuto. El otro lo rechazó el Raspberry Pi, porque ese mismo ajuste se había cambiado entretanto en el lugar. La prueba se hizo en una red doméstica, sin HTTPS.",
         picture: "link",
         alt: "Una persona ante una pantalla con tres fichas de colores; dos instalaciones remotas - un acuario con un armario de Rasbora y un horno con otro controlador - envían sus informes a esa pantalla",
         see: [
           { label: "El parque de acuarios", to: "/solutions/aquarium/#park" },
           { label: "Cómo se configura", to: "/docs/modules/aquarium/park/" },
+          { label: "El centro pide, el segmento decide: la prueba", to: "/architectures/reliability/#checked" },
         ],
       },
       {

@@ -23,7 +23,7 @@ export const de: ArchBase = {
         { key: "controller", name: "Die Steuerzentrale", status: "live", text: "Rasbora fragt die Busse ab, führt die Prozesse und gibt die Befehle - an eigene Knoten, Modbus-Geräte, eine SPS, CANopen-Maschinen.", to: "/architectures/controller/" },
         { key: "supervised", name: "Ein Knoten unter SCADA oder MES", status: "live", text: "Ein übergeordnetes System liest die Anlage und schreibt in sie - über einen OPC-UA-Server, einen Modbus-TCP-Server, einen Sparkplug-B-Knoten, einen CANopen-Knoten - innerhalb der Regeln der Anlage selbst.", to: "/architectures/supervised/" },
         { key: "gateway", name: "Ein Gateway zwischen Protokollen", status: "live", text: "Was über Modbus oder CAN hereinkommt, geht über OPC UA oder Sparkplug B hinaus - ein Modell in der Mitte, ein Verlauf, ein Befehlsprotokoll.", to: "/architectures/gateway/" },
-        { key: "multisite", name: "Ein Netz von Anlagen", status: "possible", text: "Mehrere Anlagen mit je eigenem Rasbora, zusammengeführt über einen gemeinsamen Broker (Unified Namespace) oder ein SCADA. Die Aquarien anderer Orte kommen bereits auf einem Bildschirm zusammen.", to: "/architectures/multisite/" },
+        { key: "multisite", name: "Ein Netz von Anlagen", status: "live", text: "Mehrere Anlagen mit je eigenem Rasbora, zusammengeführt über einen gemeinsamen Broker (Unified Namespace) oder ein SCADA. Die Aquarien anderer Orte kommen bereits auf einem Bildschirm zusammen.", to: "/architectures/multisite/" },
       ],
       soon: "Seite in Vorbereitung",
     },
@@ -410,7 +410,7 @@ export const de: ArchBase = {
         { status: "live", text: "Bei einer Ablehnung bekommt das System darüber den Fehler seines Protokolls: Exception, Statuscode oder Abbruchcode." },
         { status: "live", text: "Die Seite Kommunikation -> Schnittstellen: wer verbunden war, was angefragt wurde, die letzten Schreibzugriffe und Ablehnungen." },
         { status: "planned", text: "OPC UA mit Zertifikaten (Sign, SignAndEncrypt) und Benutzern; MQTT mit TLS und Authentifizierung." },
-        { status: "possible", text: "Ein zeitweiliger Wert vom System darüber: Bestätigt es ihn nicht mehr, kehrt die Anlage zu ihrem eigenen zurück." },
+        { status: "live", text: "Ein zeitweiliger Wert vom System darüber: Verstummt es, kehrt die Anlage zu ihrem eigenen zurück. Das erledigt der Prozess Central Wish über Modbus TCP." },
       ],
       links: [
         { label: "MQTT und Sparkplug B", to: "/protocols/mqtt/" },

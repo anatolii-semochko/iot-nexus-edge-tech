@@ -276,7 +276,7 @@ export const buildEn: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           ],
           partsGrid: "plain",
           parts: [
-            { title: "Aquarium Control - the base", text: ["One per tank. The water and room temperatures, the pump 12 with the flow sensor 13, the heater 26, the UV 10, the air compressor 45, the level sensors 24, the internal filters. Fresh water: the valve 20, the flow sensor 21, the pressure."] },
+            { title: "Aquarium Control - the base", text: ["One per tank. The water and room temperatures, the pump 12 with the flow sensor 13, the heater 26, the UV 10, the air compressor 45, the level sensors 24, the leak sensor 25, the internal filters. Fresh water: the valve 20, the flow sensor 21, the pressure."] },
             { title: "CO2 Control", text: ["The pH probe with its temperature (in the chamber 9), the supply pressure 34, the bubble counter 37, the CO2 valve 35."] },
             { title: "Water Quality", text: ["Dissolved oxygen, conductivity, NO3 and NH4 - all the probes in the chamber 9."] },
             { title: "Nutrient Dosing", text: ["Five pumps 28 with their current checked, and the level sensors of five containers 27."] },
@@ -285,7 +285,7 @@ export const buildEn: { pages: AqDirection[]; extra: Record<string, AqSection[]>
           ],
           points: [
             "Every node has a buzzer, and three of them have status LEDs too: you learn about a problem without a screen.",
-            "The leak sensor 25, the reactor's vent valve 40 and the rain 43 take free channels of these nodes for now. They get roles of their own in the next versions of the boards.",
+            "The leak sensor 25 has an input of its own on the base node. The reactor's vent valve 40 and the rain 43 take free channels for now: they get roles of their own in the next versions of the boards.",
           ],
         },
         {

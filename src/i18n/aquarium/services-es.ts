@@ -174,7 +174,8 @@ export const servicesEs: Record<"circulation" | "water-change" | "safety" | "uv"
         title: "Cloramina: el carbón normal no basta",
         text: [
           "Muchas compañías de agua usan cloramina en lugar de cloro: dura más en las tuberías. El carbón normal la elimina mal. El catalítico lo hace mejor si el agua pasa despacio.",
-          "Es más sencillo un acondicionador de agua. El sensor 21 ya cuenta los litros y las bombas dosificadoras 28 están al lado: un canal libre podría añadirlo a cada dosis. El programa todavía no une ambas cosas, así que por ahora lo añade usted.",
+          "Es más sencillo un acondicionador de agua. El sensor 21 ya cuenta los litros y las bombas dosificadoras 28 están al lado: un canal libre lo añade según esos litros. Termina el cambio y la bomba da lo que esa agua necesita. ¿Añadió agua a mano? El contador también la midió.",
+          "Una condición: una dosis muy pequeña es demasiado corta para la bomba y espera a que entre más agua. Diluya el acondicionador y se añadirá después de cada cambio.",
         ],
       },
       {
@@ -209,6 +210,7 @@ export const servicesEs: Record<"circulation" | "water-change" | "safety" | "uv"
           rows: [
             { label: "Poca agua", cells: [2, 2, 0, 2, 2, 2, 2] },
             { label: "Desbordamiento", cells: [0, 0, 0, 2, 0, 0, 0] },
+            { label: "Agua en el suelo", cells: [0, 0, 0, 2, 0, 0, 0] },
             { label: "Sin caudal", cells: [0, 2, 0, 0, 2, 0, 0] },
             { label: "O2 críticamente bajo", cells: [0, 0, 1, 0, 0, 0, 0] },
             { label: "O2 bajo para el CO2", cells: [0, 0, 0, 0, 2, 0, 0] },
@@ -222,7 +224,7 @@ export const servicesEs: Record<"circulation" | "water-change" | "safety" | "uv"
           "La tabla muestra solo lo que tiene su acuario: sin sonda de O2, tampoco están sus filas",
           "Los umbrales los cambia usted, y los procesos trabajan justo con ellos",
           "Una regla se puede desactivar para un servicio que no la necesita. Un calentador sumergido, por ejemplo, no necesita caudal",
-          "Las reglas más importantes no se pueden desactivar: desbordamiento, falta de O2, pH bajo, sobrecalentamiento y fallo del sensor de temperatura",
+          "Las reglas más importantes no se pueden desactivar: agua en el suelo, desbordamiento, falta de O2, pH bajo, sobrecalentamiento y fallo del sensor de temperatura",
         ],
       },
       {
@@ -244,7 +246,8 @@ export const servicesEs: Record<"circulation" | "water-change" | "safety" | "uv"
         points: [
           "El sensor de nivel 24 está en el acuario. Si el agua ha subido, el desagüe está obstruido. El agua nueva se corta al momento",
           "El sensor de fugas 25 está en el punto más bajo, bajo el mueble. Nota lo que el primero no ve: una unión que gotea, un filtro agrietado, una manguera suelta",
-          "Por ahora, el sensor de fugas se conecta a una entrada libre de un nodo. Todavía no tiene en la tabla una fila propia que corte el agua por sí sola",
+          "Agua en el suelo: el agua fresca se corta al instante y usted recibe la alarma. Esto no se puede desactivar",
+          "La bomba también se detiene si usted lo decide. Un filtro externo pierde agua mientras ella funciona, pero sin corriente sus bacterias mueren en pocas horas: por eso elige usted",
         ],
       },
       {

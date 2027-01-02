@@ -174,7 +174,8 @@ export const servicesEn: Record<"circulation" | "water-change" | "safety" | "uv"
         title: "Chloramine: ordinary carbon is not enough",
         text: [
           "Many waterworks add chloramine instead of chlorine: it lasts longer in the pipes. Ordinary carbon removes it poorly. Catalytic carbon does better if the water runs through it slowly.",
-          "A water conditioner is simpler. The sensor 21 already counts the liters, and the dosing pumps 28 stand nearby: a free channel could add conditioner to every dose. The software doesn't link the two yet, so for now you add the conditioner yourself.",
+          "A water conditioner is simpler. The sensor 21 already counts the liters, and the dosing pumps 28 stand nearby: a free channel gives the conditioner by those liters. A water change has ended - the pump adds as much as that water needs. Filled by hand? The meter counted it too.",
+          "One thing to mind: a small dose is too short for the pump, so it waits until more water comes in. Dilute the conditioner, and it goes in after every change.",
         ],
       },
       {
@@ -209,6 +210,7 @@ export const servicesEn: Record<"circulation" | "water-change" | "safety" | "uv"
           rows: [
             { label: "Low water", cells: [2, 2, 0, 2, 2, 2, 2] },
             { label: "Overflow", cells: [0, 0, 0, 2, 0, 0, 0] },
+            { label: "Water on the floor", cells: [0, 0, 0, 2, 0, 0, 0] },
             { label: "No flow", cells: [0, 2, 0, 0, 2, 0, 0] },
             { label: "O2 critically low", cells: [0, 0, 1, 0, 0, 0, 0] },
             { label: "O2 low for CO2", cells: [0, 0, 0, 0, 2, 0, 0] },
@@ -222,7 +224,7 @@ export const servicesEn: Record<"circulation" | "water-change" | "safety" | "uv"
           "The table shows only what your tank has: without an O2 probe its rows aren't there",
           "You change the thresholds, and the processes work by exactly those",
           "A rule can be switched off for a service that doesn't need it. An immersed heater, for one, needs no flow",
-          "The most important rules can't be switched off: overflow, lack of O2, low pH, overheating and a failed temperature sensor",
+          "The most important rules can't be switched off: water on the floor, overflow, lack of O2, low pH, overheating and a failed temperature sensor",
         ],
       },
       {
@@ -244,7 +246,8 @@ export const servicesEn: Record<"circulation" | "water-change" | "safety" | "uv"
         points: [
           "The level sensor 24 is in the tank. The water has risen - so the drain is clogged. The fresh water stops at once",
           "The leak sensor 25 lies at the lowest point under the cabinet. It notices what the first one can't see: a leaking joint, a cracked filter, a hose that slipped off",
-          "For now the leak sensor is connected to a free input of a node. It doesn't have a row of its own in the table yet, one that would stop the water by itself",
+          "Water on the floor - fresh water stops at once and you get an alarm. This can't be switched off",
+          "The circulation pump stops too if you choose so. An external filter leaks while the pump runs, but without flow its bacteria starve within hours - so the choice is yours",
         ],
       },
       {

@@ -1,0 +1,196 @@
+---
+// Faster than the tick (/processes/fast-control/, 2027-01-02, the user). Texts - src/i18n/fast-control/, measurements, code and sources -
+// src/data/fast-control.ts, pictures - src/assets/pictures/processes/fast-*.webp (in the order of `places.items`).
+import { Image } from "astro:assets";
+import heroPic from "../assets/pictures/processes/fast-hero.webp";
+import linePic from "../assets/pictures/processes/fast-line.webp";
+import nodePic from "../assets/pictures/processes/fast-node.webp";
+import plcPic from "../assets/pictures/processes/fast-plc.webp";
+import servicePic from "../assets/pictures/processes/fast-service.webp";
+import stopPic from "../assets/pictures/processes/fast-stop.webp";
+import FastScheme from "../components/FastScheme.astro";
+import LinkBlocks from "../components/LinkBlocks.astro";
+import { EVENT_SAMPLE, FAST_SOURCES, JITTER, OVEN_CODE_URL, OVEN_SAMPLE } from "../data/fast-control";
+import { localizePath, type Locale } from "../i18n/config";
+import { fastControl } from "../i18n/fast-control";
+import { processes } from "../i18n/processes";
+import Site from "../layouts/Site.astro";
+import { demoLink } from "../lib/demo";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = fastControl(locale);
+const go = (to: string) => localizePath(to, locale);
+const PLACES = [nodePic, plcPic, servicePic];
+const ms = (v: number) => `${v.toLocaleString(locale, { maximumFractionDigits: v < 1 ? 1 : 0 })} ${locale === "uk" ? "мс" : "ms"}`;
+---
+<Site locale={locale} path="/processes/fast-control/" title={c.seoTitle} description={c.description} ogImage={heroPic}>
+  <section class="dark page-hero">
+    <div class="wrap title-row">
+      <div class="hero-text">
+        <div class="eyebrow"><a class="title-link" href={go("/processes/")}>{c.parent}</a></div>
+        <h1>{c.hero.title}</h1>
+        <p class="lead">{c.hero.lead}</p>
+        <ul class="facts">{c.hero.facts.map((x) => <li>{x}</li>)}</ul>
+        <div class="actions"><a class="btn btn-primary" href={demoLink(locale, "factory")}>{c.hero.demo}</a></div>
+      </div>
+      <Image src={heroPic} alt={c.hero.alt} widths={[440, 880]} sizes="(max-width: 1100px) 92vw, 440px" class="hero-pic" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section id="need" class="section">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.need.eyebrow}</div><h2>{c.need.title}</h2><p class="lead">{c.need.lead}</p></div>
+      <table class="rows">
+        <thead><tr>{c.need.cols.map((x) => <th scope="col">{x}</th>)}</tr></thead>
+        <tbody>{c.need.rows.map(([a, b, d]) => <tr><th scope="row">{a}</th><td data-l={c.need.cols[1]}>{b}</td><td data-l={c.need.cols[2]}>{d}</td></tr>)}</tbody>
+      </table>
+      <p class="note">{c.need.note}</p>
+      <a class="link-more" href={go("/processes/#tempo")}>{processes(locale).tempo.title}</a>
+    </div>
+  </section>
+
+  <section id="event" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.event.eyebrow}</div><h2>{c.event.title}</h2><p class="lead">{c.event.lead}</p></div>
+      <div class="pair">
+        <div class="stack-s"><ul class="points">{c.event.points.map((x) => <li>{x}</li>)}</ul><p class="note">{c.event.note}</p></div>
+        <figure class="code"><figcaption>{c.event.code}</figcaption><pre translate="no" tabindex="0"><code>{EVENT_SAMPLE}</code></pre></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="places" class="section">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.places.eyebrow}</div><h2>{c.places.title}</h2><p class="lead">{c.places.lead}</p></div>
+      <div class="three">{c.places.items.map((x, i) => (
+        <div class="card place">
+          <Image src={PLACES[i]!} alt={x.alt} widths={[380, 760]} sizes="(max-width: 900px) 92vw, 380px" class="place-pic" />
+          <h3>{x.title}</h3><p>{x.text}</p><p><strong>{c.places.when}:</strong> {x.when}.</p><p class="now">{x.now}</p>
+        </div>
+      ))}</div>
+    </div>
+  </section>
+
+  <section id="service" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.service.eyebrow}</div><h2>{c.service.title}</h2><p class="lead">{c.service.lead}</p></div>
+      <FastScheme t={c.service.scheme} />
+      <ol class="three steps">{c.service.steps.map((x, i) => <li class="card"><h3><span class="n">{i + 1}</span>{x.title}</h3><p>{x.text}</p></li>)}</ol>
+      <div class="pair">
+        <div class="stack-s">
+          <h3>{c.service.table.title}</h3>
+          <table class="regs">
+            <thead><tr>{c.service.table.cols.map((x) => <th scope="col">{x}</th>)}</tr></thead>
+            <tbody>{c.service.table.rows.map(([a, b, d]) => <tr><td class="mono" translate="no">{a}</td><td>{b}</td><td>{d}</td></tr>)}</tbody>
+          </table>
+          <p class="note">{c.service.table.note}</p>
+        </div>
+        <figure class="code"><figcaption>{c.service.code}</figcaption><pre translate="no" tabindex="0"><code>{OVEN_SAMPLE}</code></pre></figure>
+      </div>
+      <div class="card why"><h3>{c.device.title}</h3>{c.device.text.map((x) => <p>{x}</p>)}<a class="link-more" href={go("/docs/adding-devices/")}>{c.device.more}</a></div>
+    </div>
+  </section>
+
+  <section id="mind" class="section">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.mind.eyebrow}</div><h2>{c.mind.title}</h2></div>
+      {[[linePic, c.mind.lineAlt, 0], [stopPic, c.mind.stopAlt, 2]].map(([pic, alt, from]) => (
+        <div class:list={["mind", { flip: from === 2 }]}>
+          <Image src={pic as ImageMetadata} alt={alt as string} widths={[560, 1120]} sizes="(max-width: 1000px) 92vw, 560px" class="mind-pic" />
+          <div class="stack-s">{c.mind.items.slice(from as number, (from as number) + 2).map((x) => <div><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+        </div>
+      ))}
+      <div class="two">{c.mind.items.slice(4).map((x) => <div class="card"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section id="computer" class="blueprint section top">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.computer.eyebrow}</div><h2>{c.computer.title}</h2><p class="lead">{c.computer.lead}</p></div>
+      <table class="regs">
+        <thead><tr>{c.computer.cols.map((x) => <th scope="col">{x}</th>)}</tr></thead>
+        <tbody>{JITTER.map((x) => <tr><th scope="row">{c.computer.loop.replace("{ms}", String(x.ms))}</th><td>{ms(x.p50)}</td><td>{ms(x.p99)}</td><td>{ms(x.max)}</td></tr>)}</tbody>
+      </table>
+      <p class="note">{c.computer.note}</p>
+    </div>
+  </section>
+
+  <section id="limits" class="section">
+    <div class="wrap stack">
+      <div class="head"><div class="eyebrow">{c.limits.eyebrow}</div><h2>{c.limits.title}</h2></div>
+      <div class="three">{c.limits.items.map((x) => <div class="card limit"><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section id="read" class="blueprint section top">
+    <div class="wrap stack">
+      <h2>{c.read}</h2>
+      <LinkBlocks locale={locale} keys={["processes", "controller", "engineers"]} />
+      <div class="links">
+        <a class="link-more" href={go("/architectures/controller/")}>{c.links.controller}</a>
+        <a class="link-more" href={go("/protocols/modbus/")}>{c.links.modbus}</a>
+        <a class="link-more" href={go("/docs/platform/processes/")}>{c.links.docs}</a>
+        <a class="link-more" href={OVEN_CODE_URL} target="_blank" rel="noopener">{c.links.code}</a>
+      </div>
+      <div id="sources" class="stack-s">
+        <h2 class="sources-title">{c.sources}</h2>
+        <ul class="sources">{FAST_SOURCES.map((x) => <li><a href={x.href} target="_blank" rel="noopener nofollow">{x.label}</a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+</Site>
+<style>
+  .facts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--soft-on-dark); }
+  .facts li, .points li { padding-left: 20px; position: relative; }
+  .facts li::before, .points li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .section { padding: 80px 0; }
+  .top { border-top: 1px solid var(--line); }
+  .stack { display: flex; flex-direction: column; gap: 28px; }
+  .stack-s { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .stack > * { min-width: 0; max-width: 100%; }
+  .head { display: flex; flex-direction: column; gap: 12px; }
+  h2, h3 { margin: 0; }
+  p { line-height: 1.6; }
+  .two, .three { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .two, .three { grid-template-columns: minmax(0, 1fr); } }
+  .pair, .mind { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; align-items: center; }
+  .pair { align-items: start; }
+  .mind.flip > :global(img) { order: 2; }
+  @media (max-width: 1000px) { .pair, .mind { grid-template-columns: minmax(0, 1fr); } .mind.flip > :global(img) { order: 0; } }
+  :global(.mind-pic), :global(.place-pic) { display: block; width: 100%; height: auto; }
+  .mind p { margin: 6px 0 0; }
+  .place { display: flex; flex-direction: column; gap: 10px; border-top: 4px solid var(--amber); }
+  .place p { margin: 0; }
+  .now { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  .limit { border-top: 4px solid #e0483c; }
+  .why { border-left: 4px solid var(--amber); }
+  .points { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; line-height: 1.6; }
+  .n { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 10px; border-radius: 50%; background: var(--amber); color: var(--ink); font-size: 15px; font-weight: 700; }
+  .steps h3 { font-size: 18px; }
+  .note { margin: 0; line-height: 1.65; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); }
+  th, td { padding: 12px 16px; text-align: left; border-top: 1px solid var(--line); vertical-align: top; font-variant-numeric: tabular-nums; }
+  thead th { border-top: 0; font-size: 14px; color: var(--muted); font-weight: 600; }
+  .mono { font-family: var(--mono); font-size: 14px; white-space: nowrap; }
+  @media (max-width: 700px) {
+    .regs th, .regs td { padding: 9px 8px; font-size: 14px; }
+    .rows thead { display: none; }
+    .rows tr, .rows th, .rows td { display: block; }
+    .rows tr { padding: 12px 14px; border-top: 1px solid var(--line); }
+    .rows th, .rows td { padding: 2px 0; border: 0; }
+    .rows td::before { content: attr(data-l) ": "; color: var(--muted); font-size: 14px; }
+  }
+  .code { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .code figcaption { color: var(--muted); font-size: 14px; }
+  .code pre { margin: 0; padding: 18px 20px; overflow-x: auto; border-radius: var(--radius); background: #0a0f15; color: #dce6ef; font-family: var(--mono); font-size: 13.5px; line-height: 1.6; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px 26px; }
+  .sources-title { font-size: 20px; }
+  .sources { margin: 0; padding-left: 20px; font-size: 14px; color: var(--muted); display: grid; gap: 4px; }
+  .sources a { overflow-wrap: anywhere; }
+</style>

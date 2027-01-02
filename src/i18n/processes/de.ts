@@ -2,12 +2,12 @@ import type { ProcessesContent } from "./index";
 
 export const de: ProcessesContent = {
   seoTitle: "Prozesse: die Steuerungslogik von Rasbora",
-  description: "Wie Rasbora von selbst steuert: ein Takt pro Sekunde, drei Arten von Prozessen, fertige Prozesse der Bibliothek für Energie, Heizung, Werkstatt und Aquarium und ein eigener Prozess in TypeScript.",
+  description: "Wie Rasbora von selbst steuert: ein gemeinsamer Takt, drei Arten von Prozessen, fertige Prozesse der Bibliothek für Energie, Heizung, Werkstatt und Aquarium und ein eigener Prozess in TypeScript.",
   hero: {
     eyebrow: "Prozesse",
     title: "Für jede Aufgabe ein eigener Prozess",
     lead: "Ein Prozess ist ein Programm mit genau einer Aufgabe: das Haus heizen, die Batterie laden, den Trockenofen fahren. Er liest seine Geräte, entscheidet und gibt Befehle. Er arbeitet vor Ort und wartet weder auf einen Menschen noch auf das Internet.",
-    facts: ["Ein Takt pro Sekunde für alle Prozesse", "18 fertige Prozesse in der Bibliothek des Kerns", "Ein eigener Prozess ist eine TypeScript-Datei"],
+    facts: ["Ein gemeinsamer Takt, meist jede Sekunde", "18 fertige Prozesse in der Bibliothek des Kerns", "Ein eigener Prozess ist eine TypeScript-Datei"],
     demo: "Prozesse in der Demo",
     docs: "Dokumentation",
     alt: "Eine große Uhr in der Mitte eines Tisches gibt den Takt vor; vier Bögen mit Nachrichten führen zu den Prozessen, jeder auf seinem runden Podest: Wärmepumpe, Batterie, Aquarium, Zahnrad",
@@ -32,7 +32,24 @@ export const de: ProcessesContent = {
       background: "endet im Hintergrund",
       names: ["Heizung", "Batterie", "Ofen", "Tagesplan"],
     },
-    note: "Wer nach 850 ms nicht fertig ist, rechnet im Hintergrund weiter und setzt nur selbst aus. Die Startreihenfolge verschiebt sich jedes Mal, der Letzte ist also nie derselbe. Schwere Rechnungen wie ein Plan für zwei Tage laufen in einem eigenen Thread.",
+    note: "Zum Arbeiten bleiben 85 % des Takts, bei einer Sekunde 850 ms. Wer dann nicht fertig ist, rechnet im Hintergrund weiter und setzt nur selbst aus. Die Startreihenfolge verschiebt sich jedes Mal, der Letzte ist also nie derselbe. Schwere Rechnungen wie ein Plan für zwei Tage laufen in einem eigenen Thread.",
+  },
+  tempo: {
+    eyebrow: "Tempo",
+    title: "Reicht Ihnen eine Sekunde?",
+    lead: "Normalerweise dauert ein Takt eine Sekunde, und den meisten Anlagen genügt das. Für das ganze System lässt er sich ändern: von 0,5 bis 5 Sekunden.",
+    alt: "Drei Inseln: eine Stoppuhr über einer Pumpe und einem Serverschrank; eine gewöhnliche Uhr über einem Schaltschrank und einer Wärmepumpe; eine große langsame Uhr über einem Tank und einer kleinen Platine",
+    needs: "Computer",
+    items: [
+      { title: "Eine halbe Sekunde: schneller reagieren", text: "Alarm, Befehl und Umschalten kommen doppelt so schnell. Dafür arbeitet der Prozessor mehr: in der Demo etwa ein Sechstel.", needs: "ein moderner Mini-PC oder ein Server mit Reserve" },
+      { title: "Eine Sekunde: für die meisten", text: "Heizung, Energie, Aquarium, Werkstatt: So läuft die ganze Demo. Fangen Sie hier an.", needs: "ein Raspberry Pi 4 genügt" },
+      { title: "2-5 Sekunden: Ressourcen sparen", text: "Langsame Prozesse, alte Geräte, die lange zum Antworten brauchen, oder sehr viele Geräte. Aber auch ein Alarm kommt dann später.", needs: "ein schwächerer Computer oder ein größeres System" },
+    ],
+    measured: "Die Demo auf einem Laptop, {date}",
+    cols: ["Takt", "Arbeit pro Takt", "Ausgelassen von 60", "Last, Anteil eines Kerns"],
+    sec: "s",
+    note: "Wegen eines Prozesses müssen Sie nicht alles verlangsamen: Jede Art kann einen eigenen Schritt haben. Im Aquarium wird CO2 alle 2 Sekunden geprüft, Dünger alle 5, das Licht jede Sekunde. Den Takt ändern Sie in der Einstellungsdatei auf dem Server, danach starten Sie Rasbora neu.",
+    more: "Noch schneller: ein Regelkreis in Millisekunden",
   },
   types: {
     eyebrow: "Arten",
@@ -103,7 +120,7 @@ export const de: ProcessesContent = {
     title: "Wo ein Prozess nicht hilft",
     lead: "",
     items: [
-      { title: "Millisekunden sind nicht seine Sache", text: "Der Takt ist eine Sekunde. Ein schneller Regelkreis bleibt in SPS, Umrichter oder Firmware des Knotens, der Prozess gibt ihm die Betriebsart vor." },
+      { title: "Millisekunden sind nicht seine Sache", text: "Der kürzeste Takt ist eine halbe Sekunde. Ein schneller Regelkreis bleibt in SPS, Umrichter oder Firmware des Knotens, der Prozess gibt ihm die Betriebsart vor." },
       { title: "Der Rechner kann stehen bleiben", text: "Dann stehen auch die Prozesse. Deshalb sitzen die Grenzen, die Menschen und Technik schützen, im Knoten: Er hält sie allein." },
       { title: "Eine neue Art braucht einen Neustart", text: "Instanzen legt man im laufenden Betrieb an und löscht sie wieder. Neuen Code liest der Orchestrator erst nach einem Neustart, und die Oberfläche erinnert daran." },
       { title: "Die Werkstatt der Demo ist simuliert", text: "Ihre Prozesse laufen seit über einem Monat rund um die Uhr auf Simulatoren. An einer echten Maschine muss man sie noch einstellen." },

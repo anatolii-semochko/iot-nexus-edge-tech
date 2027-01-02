@@ -1,0 +1,10 @@
+---
+import FastControl from "../../../views/FastControl.astro";
+import { prefixedLocales } from "../../../i18n/config";
+
+export function getStaticPaths() {
+  return prefixedLocales();
+}
+const { locale } = Astro.props;
+---
+<FastControl locale={locale} />

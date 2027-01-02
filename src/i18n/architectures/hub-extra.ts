@@ -117,7 +117,7 @@ const uk: HubExtra = {
     lead: "Спершу те, що задано в налаштуваннях і прошивці. Далі те, що ми виміряли на трьох комп'ютерах.",
     set: "Задано",
     settings: [
-      { value: "1 с", text: "такт усіх процесів, з них 850 мс на роботу" },
+      { value: "1 с", text: "типовий такт усіх процесів, з них 850 мс на роботу; можна від 0,5 до 5 с" },
       { value: "2 с", text: "сторожова плата помічає, що комп'ютер мовчить" },
       { value: "3 с", text: "шлюз помічає, що мовчить вузол" },
       { value: "10 хв", text: "строк дії команди процесу" },
@@ -217,7 +217,7 @@ const en: HubExtra = {
     lead: "First what is set in the configuration and firmware. Then what we measured on three computers.",
     set: "Set",
     settings: [
-      { value: "1 s", text: "the tick of all processes, 850 ms of it for work" },
+      { value: "1 s", text: "the usual tick of all processes, 850 ms of it for work; 0.5 to 5 s can be set" },
       { value: "2 s", text: "the watchdog board notices a silent computer" },
       { value: "3 s", text: "the gateway notices a silent node" },
       { value: "10 min", text: "a process command's lifetime" },
@@ -317,7 +317,7 @@ const de: HubExtra = {
     lead: "Zuerst, was in Einstellungen und Firmware festgelegt ist. Dann, was wir auf drei Rechnern gemessen haben.",
     set: "Festgelegt",
     settings: [
-      { value: "1 s", text: "Takt aller Prozesse, davon 850 ms zum Arbeiten" },
+      { value: "1 s", text: "üblicher Takt aller Prozesse, davon 850 ms zum Arbeiten; einstellbar von 0,5 bis 5 s" },
       { value: "2 s", text: "bis die Wächterplatine merkt, dass der Rechner schweigt" },
       { value: "3 s", text: "bis das Gateway merkt, dass ein Knoten schweigt" },
       { value: "10 min", text: "Gültigkeit eines Prozessbefehls" },
@@ -417,7 +417,7 @@ const es: HubExtra = {
     lead: "Primero, lo fijado en la configuración y el firmware. Después, lo que hemos medido en tres ordenadores.",
     set: "Fijado",
     settings: [
-      { value: "1 s", text: "ciclo de todos los procesos, 850 ms para trabajar" },
+      { value: "1 s", text: "ciclo habitual de todos los procesos, 850 ms para trabajar; ajustable de 0,5 a 5 s" },
       { value: "2 s", text: "la placa vigilante nota que el ordenador calla" },
       { value: "3 s", text: "la pasarela nota que un nodo calla" },
       { value: "10 min", text: "validez de la orden de un proceso" },

@@ -1,0 +1,44 @@
+---
+// The fast service beside the platform (/processes/fast-control/#service): a process writes the goal and reads the state once a tick,
+// the service turns its own loop with the machine over a line of its own. The look - architectures/fig.css.
+import "./architectures/fig.css";
+import type { FastContent } from "../i18n/fast-control";
+
+interface Props {
+  t: FastContent["service"]["scheme"];
+}
+const { t } = Astro.props;
+const boxes = [
+  { x: 40, title: t.slow, sub: t.slowSub, cls: "box" },
+  { x: 350, title: t.fast, sub: t.fastSub, cls: "box ne" },
+  { x: 690, title: t.machine, sub: t.machineSub, cls: "box out" },
+];
+---
+<figure class="afig" tabindex="0" role="region" aria-label={t.alt}>
+  <svg viewBox="0 0 900 250" role="img" aria-label={t.alt} xmlns="http://www.w3.org/2000/svg">
+    <rect x="14" y="34" width="532" height="170" rx="16" class="frame" />
+    <text x="280" y="228" text-anchor="middle" class="head">{t.computer}</text>
+    {boxes.map((b) => (
+      <g>
+        <rect x={b.x} y="72" width="170" height="92" rx="10" class={b.cls} />
+        <text x={b.x + 85} y="112" text-anchor="middle" class="label">{b.title}</text>
+        <text x={b.x + 85} y="135" text-anchor="middle" class="sub">{b.sub}</text>
+      </g>
+    ))}
+    <line x1="210" x2="336" y1="96" y2="96" class="flow down" /><path d="M350 96 l-14 -8 v16 z" class="down-t" />
+    <text x="280" y="82" text-anchor="middle" class="note">{t.down}</text>
+    <line x1="350" x2="224" y1="140" y2="140" class="flow up" /><path d="M210 140 l14 -8 v16 z" class="up-t" />
+    <text x="280" y="182" text-anchor="middle" class="note">{t.up}</text>
+    <path d="M522 92 C 570 60, 640 60, 680 86" class="flow down" /><path d="M690 93 l-17 -2 l8 -13 z" class="down-t" />
+    <path d="M688 144 C 640 176, 570 176, 532 150" class="flow up" /><path d="M521 143 l17 2 l-8 13 z" class="up-t" />
+    <text x="605" y="124" text-anchor="middle" class="label">{t.loop}</text>
+  </svg>
+</figure>
+<style>
+  .afig { max-width: 100%; }
+  .flow { stroke-width: 4; fill: none; }
+  .up { stroke: #1fa9a0; }
+  .up-t { fill: #1fa9a0; }
+  .down { stroke: #ffb000; }
+  .down-t { fill: #ffb000; }
+</style>

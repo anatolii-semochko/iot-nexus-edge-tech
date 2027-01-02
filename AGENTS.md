@@ -1023,6 +1023,12 @@ The offer to companies as two pages, each also a PDF:
 - `/processes/` (2026-12-29) - the technical page of the control logic: `views/Processes.astro`, texts `i18n/processes/`, the
   Library's kinds, the tasks' links and the code sample `data/processes.ts`, the tick's scheme `ProcessTick.astro`. A new
   process kind in the core's Library - add it there and correct "18" (`facts`, llms.txt).
+  `#tempo` (2027-01-02) - the tick as a setting (0.5 - 5 s), with the measured table `data/fast-control.ts` `TEMPO` (the local demo at
+  each tick: the `tick load` log line, the CPU time over 60 s of the API, the orchestrator, postgres, redis, rabbitmq, the device-service and the messaging-gateway together).
+- `/processes/fast-control/` (2027-01-02, the user) - faster than the tick: a process on an event, the loop in a node / a PLC / a service of
+  its own; `views/FastControl.astro`, `i18n/fast-control/`, `FastScheme.astro`, samples, jitter and sources `data/fast-control.ts`. Its live example is the
+  oven's PLC (`demo/openplc/oven_control.st` - the register table and the sample are its; keep them in step). Not claimed: a ready fast
+  service, a service key narrower than SERVICE_API_TOKEN (the API has none). Pictures `fast-*`, `proc-tempo` (PICTURES.md).
 - `/architectures/` (the hub, 2026-12-29) - first the engineering part: `i18n/architectures/hub-extra.ts` (the scheme
   `SystemStack.astro`, six properties, the failures, the figures, the first steps), then the roles, sizes, security. The figures
   are dated measurements of the orchestrator's `tick load` log lines (demo server, laptop): re-measure them together, with the date;
@@ -1143,6 +1149,9 @@ emulator's field side; Rasbora only reads it over Modbus. No simulated twin. Env
   start, Modbus 502, DNP3 / EtherNet-IP / S7 off; `start.sh` - the image's program and settings forced over a kept
   anonymous volume). Not published: Modbus inside the network only, the web editor (8080, the upstream default
   login) unreachable from outside.
+- **The probe's address** is resolved once, as the runtime starts; `start.sh` checks it every `PROBE_IO_CHECK_S` (15) and ends the container
+  when it moved (Docker starts it again with the new one). Before 2027-01-02 an emulator made anew by a deploy left the PLC
+  polling the old address for ever - the heater stuck, the chamber at 170 C.
 - The program (100 ms task): `%IW100` the chamber's probe (since 2026-12-21 - its remote analog input module, the
   emulator's `oven-io` line, polled as OpenPLC's slave device - `setup.py` writes `Slave_dev` and the runtime's
   `mbconfig.cfg`, `start.sh` resolves `PROBE_IO_HOST`: libmodbus takes addresses only), `%MW0` temperature (the

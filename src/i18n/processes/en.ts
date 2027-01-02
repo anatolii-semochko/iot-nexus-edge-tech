@@ -2,12 +2,12 @@ import type { ProcessesContent } from "./index";
 
 export const en: ProcessesContent = {
   seoTitle: "Processes: the control logic of Rasbora",
-  description: "How Rasbora runs things by itself: one tick a second, three types of processes, the Library's ready ones for energy, heating, a workshop and an aquarium, and your own in TypeScript.",
+  description: "How Rasbora runs things by itself: a shared tick, three types of processes, the Library's ready ones for energy, heating, a workshop and an aquarium, and your own in TypeScript.",
   hero: {
     eyebrow: "Processes",
     title: "Every job has its own process",
     lead: "A process is a program with one job: heat the house, charge the battery, run the drying oven. It reads its devices, decides and gives commands. It works on site and waits for neither a person nor the internet.",
-    facts: ["One tick a second for every process", "18 ready processes in the core's Library", "Your own process - one TypeScript file"],
+    facts: ["A shared tick, usually once a second", "18 ready processes in the core's Library", "Your own process - one TypeScript file"],
     demo: "Processes in the demo",
     docs: "Documentation",
     alt: "A large clock in the middle of a table sets the rhythm; four arcs with messages run from it to the processes, each on its own round pad: a heat pump, a battery, an aquarium, a gear",
@@ -32,7 +32,24 @@ export const en: ProcessesContent = {
       background: "finishes in the background",
       names: ["Heating", "Battery", "Oven", "Day plan"],
     },
-    note: "Whoever is not done in 850 ms finishes in the background and misses only its own turn. The starting order shifts every time, so the last one is never the same. Heavy sums, such as a two-day plan, run in a thread of their own.",
+    note: "Work takes 85 % of the tick, 850 ms of a second. Whoever is not done finishes in the background and misses only its own turn. The starting order shifts every time, so the last one is never the same. Heavy sums, such as a two-day plan, run in a thread of their own.",
+  },
+  tempo: {
+    eyebrow: "Pace",
+    title: "Is a second enough for you?",
+    lead: "The tick is usually one second, and most sites need no more. It can be changed for the whole system: from 0.5 to 5 seconds.",
+    alt: "Three islands: a stopwatch over a pump and a server rack; an ordinary clock over a cabinet and a heat pump; a big slow clock over a tank and a small board",
+    needs: "Computer",
+    items: [
+      { title: "Half a second: react sooner", text: "An alarm, a command, a switch-over come twice as fast. The processor pays for it: in the demo, about a sixth more work.", needs: "a modern mini PC or a server with room to spare" },
+      { title: "A second: for most", text: "Heating, energy, an aquarium, a workshop: the whole demo runs this way. Start here.", needs: "a Raspberry Pi 4 is enough" },
+      { title: "2-5 seconds: save resources", text: "Slow processes, old equipment that takes long to answer, or very many devices. But an alarm comes later too.", needs: "a weaker computer or a larger system" },
+    ],
+    measured: "The demo on a laptop, {date}",
+    cols: ["Tick", "Work in a tick", "Skipped out of 60", "Load, share of a core"],
+    sec: "s",
+    note: "There is no need to slow everything down for one process: each kind can have a step of its own. In the aquarium CO2 is checked every 2 seconds, fertilizers every 5, the light every second. The tick is changed in the settings file on the server; Rasbora is restarted after that.",
+    more: "Faster still: a loop in milliseconds",
   },
   types: {
     eyebrow: "Types",
@@ -103,7 +120,7 @@ export const en: ProcessesContent = {
     title: "Where a process won't help",
     lead: "",
     items: [
-      { title: "Milliseconds are not its job", text: "The tick is one second. A fast loop stays in a PLC, a drive or a node's firmware, and the process sets its mode." },
+      { title: "Milliseconds are not its job", text: "The shortest tick is half a second. A fast loop stays in a PLC, a drive or a node's firmware, and the process sets its mode." },
       { title: "The computer can stop", text: "Then the processes stop too. That is why the limits that protect people and equipment live in the node: it holds them by itself." },
       { title: "A new kind needs a restart", text: "Instances are added and removed on the fly. New code is read only when the orchestrator restarts, and the interface reminds you." },
       { title: "The demo's workshop is simulated", text: "Its processes have run on simulators around the clock for over a month. On a real machine they still have to be tuned." },

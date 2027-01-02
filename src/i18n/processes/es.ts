@@ -2,12 +2,12 @@ import type { ProcessesContent } from "./index";
 
 export const es: ProcessesContent = {
   seoTitle: "Procesos: la lógica de control de Rasbora",
-  description: "Cómo controla Rasbora por sí misma: un ciclo por segundo, tres tipos de procesos, los ya hechos de la Biblioteca para energía, calefacción, taller y acuario, y un proceso propio en TypeScript.",
+  description: "Cómo controla Rasbora por sí misma: un ciclo común, tres tipos de procesos, los ya hechos de la Biblioteca para energía, calefacción, taller y acuario, y un proceso propio en TypeScript.",
   hero: {
     eyebrow: "Procesos",
     title: "Cada tarea tiene su proceso",
     lead: "Un proceso es un programa con una sola tarea: calentar la casa, cargar la batería, llevar el horno de secado. Lee sus dispositivos, decide y da órdenes. Trabaja en la propia instalación y no espera ni a una persona ni a internet.",
-    facts: ["Un ciclo por segundo para todos los procesos", "18 procesos listos en la Biblioteca del núcleo", "Un proceso propio es un archivo TypeScript"],
+    facts: ["Un ciclo común, normalmente cada segundo", "18 procesos listos en la Biblioteca del núcleo", "Un proceso propio es un archivo TypeScript"],
     demo: "Los procesos en la demo",
     docs: "Documentación",
     alt: "Un gran reloj en el centro de una mesa marca el ritmo; de él salen cuatro arcos con mensajes hacia los procesos, cada uno en su pedestal redondo: una bomba de calor, una batería, un acuario, un engranaje",
@@ -32,7 +32,24 @@ export const es: ProcessesContent = {
       background: "acaba en segundo plano",
       names: ["Calefacción", "Batería", "Horno", "Plan del día"],
     },
-    note: "Quien no acaba en 850 ms termina en segundo plano y pierde solo su propio turno. El orden de salida cambia cada vez, así que el último nunca es el mismo. Los cálculos pesados, como un plan de dos días, van en un hilo aparte.",
+    note: "Para trabajar queda el 85 % del ciclo: 850 ms de cada segundo. Quien no acaba a tiempo termina en segundo plano y pierde solo su propio turno. El orden de salida cambia cada vez, así que el último nunca es el mismo. Los cálculos pesados, como un plan de dos días, van en un hilo aparte.",
+  },
+  tempo: {
+    eyebrow: "Ritmo",
+    title: "¿Le basta con un segundo?",
+    lead: "El ciclo suele durar un segundo, y a la mayoría de las instalaciones les basta. Se puede cambiar para todo el sistema: de 0,5 a 5 segundos.",
+    alt: "Tres islas: un cronómetro sobre una bomba y un armario de servidores; un reloj normal sobre un armario eléctrico y una bomba de calor; un gran reloj lento sobre un depósito y una placa pequeña",
+    needs: "Ordenador",
+    items: [
+      { title: "Medio segundo: reaccionar antes", text: "La alarma, la orden y el cambio llegan el doble de rápido. A cambio, el procesador trabaja más: en la demo, cerca de una sexta parte.", needs: "un mini PC moderno o un servidor con margen" },
+      { title: "Un segundo: para la mayoría", text: "Calefacción, energía, acuario, taller: así funciona toda la demo. Empiece por aquí.", needs: "basta una Raspberry Pi 4" },
+      { title: "De 2 a 5 segundos: ahorrar recursos", text: "Procesos lentos, equipos antiguos que tardan en responder o muchísimos dispositivos. Pero la alarma también llegará más tarde.", needs: "un ordenador más modesto o un sistema más grande" },
+    ],
+    measured: "La demo en un portátil, {date}",
+    cols: ["Ciclo", "Trabajo por ciclo", "Saltados de 60", "Carga, parte de un núcleo"],
+    sec: "s",
+    note: "No hace falta frenarlo todo por un solo proceso: cada tipo puede tener su propio paso. En el acuario, el CO2 se revisa cada 2 segundos, los abonos cada 5 y la luz cada segundo. El ciclo se cambia en el archivo de ajustes del servidor; después hay que reiniciar Rasbora.",
+    more: "Aún más rápido: un lazo en milisegundos",
   },
   types: {
     eyebrow: "Tipos",
@@ -103,7 +120,7 @@ export const es: ProcessesContent = {
     title: "Dónde no ayuda un proceso",
     lead: "",
     items: [
-      { title: "Los milisegundos no son lo suyo", text: "El ciclo es de un segundo. El lazo rápido se queda en el PLC, el variador o el firmware del nodo, y el proceso le marca el modo." },
+      { title: "Los milisegundos no son lo suyo", text: "El ciclo más corto es de medio segundo. El lazo rápido se queda en el PLC, el variador o el firmware del nodo, y el proceso le marca el modo." },
       { title: "El ordenador puede pararse", text: "Entonces se paran también los procesos. Por eso los límites que protegen a personas y equipos están en el nodo: los mantiene él solo." },
       { title: "Una clase nueva pide reiniciar", text: "Las instancias se añaden y se borran en marcha. El código nuevo el orquestador lo lee solo al reiniciar, y la interfaz lo recuerda." },
       { title: "El taller de la demo es simulado", text: "Sus procesos llevan más de un mes funcionando día y noche en simuladores. En una máquina real todavía hay que ajustarlos." },
